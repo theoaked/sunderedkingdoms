@@ -37,7 +37,7 @@ static func sells(item_id: String, shop_id := "") -> bool:
 	if not ItemDB.is_equipable(item_id):
 		return true
 	var tier := ItemDB.tier(item_id)
-	if shop_id.is_empty() or shop_id in STARTING_SHOPS:
+	if shop_id.is_empty() or shop_id in STARTING_SHOPS or shop_id.ends_with("_bastiao"):
 		return tier == "common"
 	return tier in ["common", "uncommon", "rare"]
 

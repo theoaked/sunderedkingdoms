@@ -39,9 +39,12 @@ static func focus_index(root: Node, index: int) -> void:
 ## grab_focus adiado, ignorando Controls que saíram da árvore até lá (ex:
 ## lista reconstruída de novo no mesmo frame).
 static func grab_deferred(c: Control) -> void:
+	# Uma troca de página pode liberar o botão antes de a chamada ser executada.
+	var target: WeakRef = weakref(c)
 	var cb := func():
-		if is_instance_valid(c) and c.is_inside_tree() and c.is_visible_in_tree():
-			c.grab_focus()
+		var control := target.get_ref() as Control
+		if control and control.is_inside_tree() and control.is_visible_in_tree():
+			control.grab_focus()
 	cb.call_deferred()
 
 ## Índice do Control com foco entre os focáveis de `root` (-1 se nenhum).

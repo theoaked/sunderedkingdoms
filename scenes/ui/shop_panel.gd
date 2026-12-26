@@ -27,6 +27,8 @@ const ICON_SIZE := Vector2(32, 32)
 @onready var _cols: HBoxContainer = $Root/Margin/VBox/Cols
 
 var _shop_data: Dictionary = {}
+var _bank_mode := false
+var _all_units := CheckButton.new()
 var _player_inventory: Inventory = null
 var _refresh_queued := false
 var details: ItemDetails
@@ -42,11 +44,14 @@ func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	hide()
 	EventBus.shop_requested.connect(_on_shop_requested)
+	EventBus.bank_requested.connect(_open.bind(true))
+	_all_units.text = "Todas as unidades"
+	$Root/Margin/VBox/CloseRow.add_child(_all_units)
+	$Root/Margin/VBox/CloseRow.move_child(_all_units, 1)
 	close_button.pressed.connect(_close)
 	buy_list.set_meta("focus_list", true)
 	sell_list.set_meta("focus_list", true)
 	details = ItemDetails.new()
-	details.set_hint("Navegue pelos itens para ver detalhes, preço de venda e a comparação com o que você tem equipado.")
 	_cols.add_child(details)
 	_build_confirm()
 
@@ -54,13 +59,26 @@ func _on_shop_requested(shop_id: String) -> void:
 	_shop_data = ShopDB.get_shop(shop_id)
 	if _shop_data.is_empty():
 		return
+	_open(false)
+
+func _open(bank_mode: bool) -> void:
+	_bank_mode = bank_mode
+	if bank_mode:
+		details.set_hint("Guarde itens da mochila e retire em qualquer cidade. Marque Todas as unidades para transferir a quantidade inteira do item escolhido.")
+	else:
+		details.set_hint("Navegue pelos itens para ver detalhes, preço de venda e a comparação com o que você tem equipado.")
+	_all_units.visible = bank_mode
+	_all_units.button_pressed = false
+	_cols.get_node("BuyCol/BuyTitle").text = "Cofre" if bank_mode else "Comprar"
+	_cols.get_node("SellCol/SellTitle").text = "Mochila" if bank_mode else "Vender"
+	$Root/Margin/VBox/CloseRow/Hint.text = "A / clique para transferir · B / Esc para fechar" if bank_mode else "A / clique: comprar ou vender 1 · B / Esc: fechar"
 	_player_inventory = _find_player_inventory()
 	if _player_inventory == null:
 		push_error("ShopPanel: player.Inventory não encontrado")
 		return
 	if not _player_inventory.changed.is_connected(_queue_refresh):
 		_player_inventory.changed.connect(_queue_refresh)
-	shop_name_label.text = _shop_data.get("name", "Loja")
+	shop_name_label.text = "Banco · Cofre compartilhado" if bank_mode else _shop_data.get("name", "Loja")
 	show()
 	UIPause.acquire(self)
 	_refresh()
@@ -91,8 +109,12 @@ func _deferred_refresh() -> void:
 func _refresh() -> void:
 	var memo := UIFocus.remember($Root)
 	gold_label.text = "Ouro: %d" % _player_inventory.gold
-	_rebuild_buy_list()
-	_rebuild_sell_list()
+	if _bank_mode:
+		_bank_list(buy_list, _player_inventory.bank, true)
+		_bank_list(sell_list, _bag_totals(), false)
+	else:
+		_rebuild_buy_list()
+		_rebuild_sell_list()
 	UIFocus.restore($Root, memo)
 	details.refresh()
 
@@ -117,15 +139,44 @@ func _rebuild_buy_list() -> void:
 		btn.pressed.connect(_on_buy_pressed.bind(item_id, price))
 		buy_list.add_child(_make_row(item_id, String(ItemDB.get_item(item_id).get("name", item_id)), sub, sub_color, btn))
 
-func _rebuild_sell_list() -> void:
-	_clear(sell_list)
-	var ratio := _sell_ratio()
+func _bank_list(list: VBoxContainer, items: Dictionary, stored: bool) -> void:
+	_clear(list)
+	if items.is_empty():
+		var empty := Label.new()
+		empty.theme_type_variation = &"MutedLabel"
+		empty.text = "Cofre vazio." if stored else "Mochila vazia."
+		list.add_child(empty)
+	for id: String in items:
+		var btn := _make_button("Retirar" if stored else "Guardar", id)
+		UIFocus.set_key(btn, ("bank:" if stored else "bag:") + id)
+		btn.pressed.connect(_transfer.bind(id, stored))
+		var title := String(ItemDB.get_item(id).get("name", id))
+		list.add_child(_make_row(id, title, "Quantidade: %d" % items[id], "", btn))
+
+func _transfer(id: String, stored: bool) -> void:
+	var inv := _player_inventory
+	if not _bank_mode or inv == null:
+		return
+	if stored:
+		var amount := int(inv.bank.get(id, 0)) if _all_units.button_pressed else 1
+		if not inv.withdraw(id, amount):
+			EventBus.toast_requested.emit("Sem espaço na mochila para essa quantidade.")
+	else:
+		inv.deposit(id, inv.count_item(id) if _all_units.button_pressed else 1)
+
+func _bag_totals() -> Dictionary:
 	# Agrega inventário por item_id pra mostrar 1 linha por tipo.
 	var totals: Dictionary = {}
 	for slot: Dictionary in _player_inventory.slots:
 		if slot.has("item_id"):
 			var id: String = slot["item_id"]
 			totals[id] = int(totals.get(id, 0)) + int(slot["count"])
+	return totals
+
+func _rebuild_sell_list() -> void:
+	_clear(sell_list)
+	var ratio := _sell_ratio()
+	var totals := _bag_totals()
 	for item_id: String in totals.keys():
 		var item := ItemDB.get_item(item_id)
 		# Ouro e itens de quest não são vendáveis.

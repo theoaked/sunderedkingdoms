@@ -178,6 +178,8 @@ func _options() -> void:
 		_ornament()
 		_option_button(_row("Godmode  (F12)"), "", _toggle_godmode, 210).name = "Godmode"
 		_label("Imortalidade, mana e vigor infinitos e abate em um golpe.", 22, MUTED)
+		_option_button(_row("Revelar todo o mapa"), "", _toggle_map, 210).name = "RevealMap"
+		_label("Mostra áreas ocultas sem alterar a exploração ou liberar viagens.", 22, MUTED)
 		_button("Recursos de teste", _resources)
 	_button("Voltar", open_pause)
 	_update_options()
@@ -213,10 +215,18 @@ func _update_options() -> void:
 	_panel.find_child("Crosshair", true, false).text = "Sim" if GameOptions.show_crosshair else "Não"
 	_panel.find_child("Rate", true, false).text = GameOptions.rate_label()
 	_panel.get_node("Example").text = "A cada 100 XP de combate e missões, você recebe %d XP." % roundi(100 * GameOptions.xp_multiplier)
-	var god := _panel.find_child("Godmode", true, false)
-	if god:
-		god.text = "Ligado" if DebugMode.godmode else "Desligado"
-		god.modulate = Color("98ffbc") if DebugMode.godmode else Color.WHITE
+	_show_toggle("Godmode", DebugMode.godmode)
+	_show_toggle("RevealMap", DebugMode.reveal_map)
+
+func _show_toggle(id: String, active: bool) -> void:
+	var button := _panel.find_child(id, true, false) as Button
+	if button:
+		button.text = "Ligado" if active else "Desligado"
+		button.modulate = Color("98ffbc") if active else Color.WHITE
+
+func _toggle_map() -> void:
+	DebugMode.reveal_map = not DebugMode.reveal_map
+	_update_options()
 
 func _toggle_crosshair() -> void:
 	GameOptions.show_crosshair = not GameOptions.show_crosshair

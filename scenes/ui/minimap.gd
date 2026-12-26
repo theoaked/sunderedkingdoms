@@ -259,6 +259,7 @@ func _draw() -> void:
 	var r := Rect2(Vector2.ZERO, size)
 	draw_rect(r, C_BG)
 	var s := px_per_tile()
+	var show_fog := mode == Mode.BIG and not DebugMode.reveal_map
 	if texture:
 		# Só o pedaço da imagem que cabe na moldura (mapa grande).
 		var top_left := size / 2.0 - _view_center_img() * s
@@ -267,13 +268,13 @@ func _draw() -> void:
 		if vis.size.x > 0.0 and vis.size.y > 0.0:
 			var src := Rect2((vis.position - top_left) / s, vis.size / s)
 			draw_texture_rect_region(texture, vis, src)
-		if mode == Mode.BIG:
+		if show_fog:
 			_update_fog()
 			if _fog_tex:
 				var fog_tl := top_left + Vector2(_fog_origin - _origin) * s
 				draw_texture_rect(_fog_tex, Rect2(fog_tl, Vector2(_fog_size) * MapFog.CELL * s), false, C_FOG)
 	var dot := 2.5 if mode == Mode.MINI else 3.5
-	var fog_map := QuestTarget.current_map_id(get_tree()) if mode == Mode.BIG else ""
+	var fog_map := QuestTarget.current_map_id(get_tree()) if show_fog else ""
 	for ex in get_tree().get_nodes_in_group("map_exit"):
 		if ex is Node2D:
 			if not fog_map.is_empty() and not MapFog.is_revealed(fog_map, Vector2i((ex.global_position / _tile_size).floor())):

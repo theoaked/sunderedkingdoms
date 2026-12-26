@@ -46,7 +46,7 @@ func _player_has(item_id: String) -> bool:
 	if player == null:
 		return false
 	var inv := player.get_node_or_null("Inventory") as Inventory
-	if inv and inv.has_item(item_id):
+	if inv and (inv.has_item(item_id) or inv.bank.has(item_id)):
 		return true
 	var eq := player.get_node_or_null("Equipment")
 	if eq and eq.has_method("get_item"):

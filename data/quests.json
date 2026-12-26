@@ -1,4 +1,189 @@
 {
+	"market_guilda_bastiao_1": {
+		"name": "Uivos no portão",
+		"description": "Derrube 3 lobos nas trilhas ao norte do Bastião para que a ronda possa sair.",
+		"giver_npc_id": "market_guilda_bastiao",
+		"return_to": "Vigias do Carvalho — bairro norte de Bastião do Carvalho",
+		"objective": {
+			"type": "kill",
+			"target": "wolf",
+			"count": 3
+		},
+		"reward": {
+			"gold": 70,
+			"xp": 120
+		}
+	},
+	"market_guilda_bastiao_2": {
+		"name": "Machados roubados",
+		"description": "Elimine 4 goblins na floresta. Eles usam os machados dos lenhadores para derrubar os carvalhos.",
+		"giver_npc_id": "market_guilda_bastiao",
+		"return_to": "Vigias do Carvalho — bairro norte de Bastião do Carvalho",
+		"objective": {
+			"type": "kill",
+			"target": "goblin",
+			"count": 4
+		},
+		"reward": {
+			"gold": 125,
+			"xp": 225,
+			"items": [
+				{
+					"item_id": "pine_elixir",
+					"count": 3
+				}
+			]
+		},
+		"requires": "market_guilda_bastiao_1"
+	},
+	"market_guilda_altarrubra_1": {
+		"name": "Sulcos na cinza",
+		"description": "Abata 4 javalis selvagens que reviram os campos das Planícies de Cinza.",
+		"giver_npc_id": "market_guilda_altarrubra",
+		"return_to": "Ceifeiros de Cinza — bairro norte de Altarrubra",
+		"objective": {
+			"type": "kill",
+			"target": "wild_boar",
+			"count": 4
+		},
+		"reward": {
+			"gold": 240,
+			"xp": 440
+		}
+	},
+	"market_guilda_altarrubra_2": {
+		"name": "Escolta do trigo",
+		"description": "Derrote 5 lobos pardos nas planícies para abrir caminho às carroças de trigo.",
+		"giver_npc_id": "market_guilda_altarrubra",
+		"return_to": "Ceifeiros de Cinza — bairro norte de Altarrubra",
+		"objective": {
+			"type": "kill",
+			"target": "plains_wolf",
+			"count": 5
+		},
+		"reward": {
+			"gold": 350,
+			"xp": 620,
+			"items": [
+				{
+					"item_id": "altar_elixir",
+					"count": 3
+				}
+			]
+		},
+		"requires": "market_guilda_altarrubra_1"
+	},
+	"market_guilda_porto_bruma_1": {
+		"name": "Redes rasgadas",
+		"description": "Elimine 4 goblins pardos nas planícies. Eles vêm cortando as redes deixadas na praia.",
+		"giver_npc_id": "market_guilda_porto_bruma",
+		"return_to": "Irmandade da Bruma — bairro norte de Porto da Bruma",
+		"objective": {
+			"type": "kill",
+			"target": "plains_goblin",
+			"count": 4
+		},
+		"reward": {
+			"gold": 280,
+			"xp": 490
+		}
+	},
+	"market_guilda_porto_bruma_2": {
+		"name": "O preço da travessia",
+		"description": "Derrube 4 bandoleiros nas terras afastadas da estrada de Porto da Bruma.",
+		"giver_npc_id": "market_guilda_porto_bruma",
+		"return_to": "Irmandade da Bruma — bairro norte de Porto da Bruma",
+		"objective": {
+			"type": "kill",
+			"target": "bandit",
+			"count": 4
+		},
+		"reward": {
+			"gold": 440,
+			"xp": 760,
+			"items": [
+				{
+					"item_id": "tide_elixir",
+					"count": 3
+				}
+			]
+		},
+		"requires": "market_guilda_porto_bruma_1"
+	},
+	"market_guilda_solmorto_1": {
+		"name": "Odres furados",
+		"description": "Abata 4 chacais nas trilhas do Deserto Rubro para proteger os carregadores de água.",
+		"giver_npc_id": "market_guilda_solmorto",
+		"return_to": "Guardiões da Cisterna — bairro norte de Solmorto",
+		"objective": {
+			"type": "kill",
+			"target": "jackal",
+			"count": 4
+		},
+		"reward": {
+			"gold": 530,
+			"xp": 980
+		}
+	},
+	"market_guilda_solmorto_2": {
+		"name": "A guarda enterrada",
+		"description": "Derrote 5 esqueletos das areias no deserto. A antiga guarda ainda cobra tributo pela água.",
+		"giver_npc_id": "market_guilda_solmorto",
+		"return_to": "Guardiões da Cisterna — bairro norte de Solmorto",
+		"objective": {
+			"type": "kill",
+			"target": "sand_skeleton",
+			"count": 5
+		},
+		"reward": {
+			"gold": 750,
+			"xp": 1450,
+			"items": [
+				{
+					"item_id": "sun_elixir",
+					"count": 3
+				}
+			]
+		},
+		"requires": "market_guilda_solmorto_1"
+	},
+	"market_guilda_fortefrio_1": {
+		"name": "Rastros na neve",
+		"description": "Abata 5 lobos da neve nos Ermos Gelados. A lenha precisa chegar aos postos.",
+		"giver_npc_id": "market_guilda_fortefrio",
+		"return_to": "Sentinelas da Geada — bairro norte de Fortefrio",
+		"objective": {
+			"type": "kill",
+			"target": "snow_wolf",
+			"count": 5
+		},
+		"reward": {
+			"gold": 870,
+			"xp": 1720
+		}
+	},
+	"market_guilda_fortefrio_2": {
+		"name": "A última fogueira",
+		"description": "Derrube 2 trolls do gelo longe das estradas dos Ermos Gelados. Eles soterraram a fogueira do último posto.",
+		"giver_npc_id": "market_guilda_fortefrio",
+		"return_to": "Sentinelas da Geada — bairro norte de Fortefrio",
+		"objective": {
+			"type": "kill",
+			"target": "ice_troll",
+			"count": 2
+		},
+		"reward": {
+			"gold": 1280,
+			"xp": 2550,
+			"items": [
+				{
+					"item_id": "rime_elixir",
+					"count": 3
+				}
+			]
+		},
+		"requires": "market_guilda_fortefrio_1"
+	},
 	"rat_problem": {
 		"name": "O problema dos ratos",
 		"description": "Mate 3 ratos perto da cidade.",

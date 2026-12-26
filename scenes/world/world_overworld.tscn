@@ -18,7 +18,8 @@ display_name = "Reinos Partidos"
 
 [node name="SafeZone" type="Node2D" parent="."]
 script = ExtResource("6_safe")
-size = Vector2(1280, 704)
+position = Vector2(0, -192)
+size = Vector2(1280, 1088)
 
 [node name="PlayerSpawn" type="Marker2D" parent="." groups=["spawn_point"]]
 position = Vector2(-16, -16)
@@ -134,17 +135,17 @@ enemy_scene = ExtResource("1_enemy")
 mob_id = "bat"
 
 [node name="WolfSpawn1" parent="." instance=ExtResource("3_spawner")]
-position = Vector2(-48, -752)
+position = Vector2(-144, -1072)
 enemy_scene = ExtResource("1_enemy")
 mob_id = "wolf"
 
 [node name="WolfSpawn2" parent="." instance=ExtResource("3_spawner")]
-position = Vector2(80, -752)
+position = Vector2(48, -1104)
 enemy_scene = ExtResource("1_enemy")
 mob_id = "wolf"
 
 [node name="SpiderSpawn1" parent="." instance=ExtResource("3_spawner")]
-position = Vector2(16, -848)
+position = Vector2(-48, -1168)
 enemy_scene = ExtResource("1_enemy")
 mob_id = "spider"
 
@@ -179,7 +180,7 @@ enemy_scene = ExtResource("1_enemy")
 mob_id = "bat"
 
 [node name="GoblinSpawn1" parent="." instance=ExtResource("3_spawner")]
-position = Vector2(784, -816)
+position = Vector2(816, -1008)
 enemy_scene = ExtResource("1_enemy")
 mob_id = "goblin"
 
@@ -211,107 +212,107 @@ mob_id = "orc"
 [node name="SafeZone_musgo" type="Node2D" parent="."]
 position = Vector2(2256, -2544)
 script = ExtResource("6_safe")
-size = Vector2(736, 608)
+size = Vector2(992, 608)
 
 [node name="SafeZone_corvos" type="Node2D" parent="."]
 position = Vector2(-2384, -2224)
 script = ExtResource("6_safe")
-size = Vector2(736, 608)
+size = Vector2(992, 608)
 
 [node name="SafeZone_lenhafria" type="Node2D" parent="."]
 position = Vector2(-2224, 2096)
 script = ExtResource("6_safe")
-size = Vector2(736, 608)
+size = Vector2(992, 608)
 
 [node name="SafeZone_altarrubra" type="Node2D" parent="."]
-position = Vector2(7056, -144)
+position = Vector2(7056, -336)
 script = ExtResource("6_safe")
-size = Vector2(1184, 928)
+size = Vector2(1184, 1312)
 
 [node name="SafeZone_porto_bruma" type="Node2D" parent="."]
-position = Vector2(13296, 2256)
+position = Vector2(13296, 2064)
 script = ExtResource("6_safe")
-size = Vector2(1184, 928)
+size = Vector2(1184, 1312)
 
 [node name="SafeZone_trigal" type="Node2D" parent="."]
 position = Vector2(4496, -2544)
 script = ExtResource("6_safe")
-size = Vector2(736, 608)
+size = Vector2(992, 608)
 
 [node name="SafeZone_vau_sereno" type="Node2D" parent="."]
 position = Vector2(8176, -2544)
 script = ExtResource("6_safe")
-size = Vector2(736, 608)
+size = Vector2(992, 608)
 
 [node name="SafeZone_moinho" type="Node2D" parent="."]
 position = Vector2(10576, -944)
 script = ExtResource("6_safe")
-size = Vector2(736, 608)
+size = Vector2(992, 608)
 
 [node name="SafeZone_ponte" type="Node2D" parent="."]
 position = Vector2(4976, 1936)
 script = ExtResource("6_safe")
-size = Vector2(736, 608)
+size = Vector2(992, 608)
 
 [node name="SafeZone_cruz" type="Node2D" parent="."]
 position = Vector2(9936, 1456)
 script = ExtResource("6_safe")
-size = Vector2(736, 608)
+size = Vector2(992, 608)
 
 [node name="SafeZone_campo_ossos" type="Node2D" parent="."]
 position = Vector2(11856, 4816)
 script = ExtResource("6_safe")
-size = Vector2(736, 608)
+size = Vector2(992, 608)
 
 [node name="SafeZone_solmorto" type="Node2D" parent="."]
-position = Vector2(3376, 4816)
+position = Vector2(3376, 4624)
 script = ExtResource("6_safe")
-size = Vector2(1184, 928)
+size = Vector2(1184, 1312)
 
 [node name="SafeZone_poco" type="Node2D" parent="."]
 position = Vector2(-1584, 3856)
 script = ExtResource("6_safe")
-size = Vector2(736, 608)
+size = Vector2(992, 608)
 
 [node name="SafeZone_oasis" type="Node2D" parent="."]
 position = Vector2(496, 5616)
 script = ExtResource("6_safe")
-size = Vector2(736, 608)
+size = Vector2(992, 608)
 
 [node name="SafeZone_duna" type="Node2D" parent="."]
 position = Vector2(6096, 5616)
 script = ExtResource("6_safe")
-size = Vector2(736, 608)
+size = Vector2(992, 608)
 
 [node name="SafeZone_escorpiao" type="Node2D" parent="."]
 position = Vector2(8336, 3856)
 script = ExtResource("6_safe")
-size = Vector2(736, 608)
+size = Vector2(992, 608)
 
 [node name="SafeZone_pedra_sol" type="Node2D" parent="."]
 position = Vector2(1296, 3856)
 script = ExtResource("6_safe")
-size = Vector2(736, 608)
+size = Vector2(992, 608)
 
 [node name="SafeZone_fortefrio" type="Node2D" parent="."]
-position = Vector2(3376, -5424)
+position = Vector2(3376, -5616)
 script = ExtResource("6_safe")
-size = Vector2(1184, 928)
+size = Vector2(1184, 1312)
 
 [node name="SafeZone_pinhal" type="Node2D" parent="."]
 position = Vector2(-1584, -6064)
 script = ExtResource("6_safe")
-size = Vector2(736, 608)
+size = Vector2(992, 608)
 
 [node name="SafeZone_nevasca" type="Node2D" parent="."]
 position = Vector2(-304, -3984)
 script = ExtResource("6_safe")
-size = Vector2(736, 608)
+size = Vector2(992, 608)
 
 [node name="SafeZone_lareira" type="Node2D" parent="."]
 position = Vector2(6096, -3984)
 script = ExtResource("6_safe")
-size = Vector2(736, 608)
+size = Vector2(992, 608)
 
 [node name="Dungeon_raizes" type="Area2D" parent="."]
 position = Vector2(-2864, -1264)
@@ -1588,7 +1589,7 @@ mob_id = "snow_wolf"
 metadata/mob_pool = "snow_deep"
 
 [node name="Spawn_snow_road_076" parent="." instance=ExtResource("3_spawner")]
-position = Vector2(-880, -6384)
+position = Vector2(-752, -6384)
 enemy_scene = ExtResource("1_enemy")
 mob_id = "ice_slime"
 metadata/mob_pool = "snow_road"
@@ -1642,13 +1643,13 @@ mob_id = "snow_wolf"
 metadata/mob_pool = "snow_wild"
 
 [node name="Spawn_snow_road_085" parent="." instance=ExtResource("3_spawner")]
-position = Vector2(3696, -6256)
+position = Vector2(4304, -6064)
 enemy_scene = ExtResource("1_enemy")
 mob_id = "frost_spider"
 metadata/mob_pool = "snow_road"
 
 [node name="Spawn_snow_wild_086" parent="." instance=ExtResource("3_spawner")]
-position = Vector2(3920, -6512)
+position = Vector2(3824, -6608)
 enemy_scene = ExtResource("1_enemy")
 mob_id = "frost_spider"
 metadata/mob_pool = "snow_wild"
@@ -2284,7 +2285,7 @@ mob_id = "snow_wolf"
 metadata/mob_pool = "snow_road"
 
 [node name="Spawn_snow_road_192" parent="." instance=ExtResource("3_spawner")]
-position = Vector2(5296, -3696)
+position = Vector2(5264, -3728)
 enemy_scene = ExtResource("1_enemy")
 mob_id = "snow_wolf"
 metadata/mob_pool = "snow_road"
@@ -2440,7 +2441,7 @@ mob_id = "plains_goblin"
 metadata/mob_pool = "plains_wild"
 
 [node name="Spawn_plains_road_218" parent="." instance=ExtResource("3_spawner")]
-position = Vector2(3792, -2736)
+position = Vector2(3664, -2864)
 enemy_scene = ExtResource("1_enemy")
 mob_id = "plains_wolf"
 metadata/mob_pool = "plains_road"
@@ -2464,7 +2465,7 @@ mob_id = "plains_wolf"
 metadata/mob_pool = "plains_wild"
 
 [node name="Spawn_plains_road_222" parent="." instance=ExtResource("3_spawner")]
-position = Vector2(8880, -2768)
+position = Vector2(8592, -3184)
 enemy_scene = ExtResource("1_enemy")
 mob_id = "plains_goblin"
 metadata/mob_pool = "plains_road"
@@ -2542,7 +2543,7 @@ mob_id = "bat"
 metadata/mob_pool = "forest_wild"
 
 [node name="Spawn_forest_road_235" parent="." instance=ExtResource("3_spawner")]
-position = Vector2(2960, -2640)
+position = Vector2(3088, -2768)
 enemy_scene = ExtResource("1_enemy")
 mob_id = "spider"
 metadata/mob_pool = "forest_road"
@@ -2554,7 +2555,7 @@ mob_id = "plains_wolf"
 metadata/mob_pool = "plains_road"
 
 [node name="Spawn_plains_road_237" parent="." instance=ExtResource("3_spawner")]
-position = Vector2(5200, -2320)
+position = Vector2(5328, -2448)
 enemy_scene = ExtResource("1_enemy")
 mob_id = "plains_wolf"
 metadata/mob_pool = "plains_road"
@@ -2848,13 +2849,13 @@ mob_id = "plains_wolf"
 metadata/mob_pool = "plains_road"
 
 [node name="Spawn_plains_wild_286" parent="." instance=ExtResource("3_spawner")]
-position = Vector2(6576, -1168)
+position = Vector2(6416, -1328)
 enemy_scene = ExtResource("1_enemy")
 mob_id = "bandit"
 metadata/mob_pool = "plains_wild"
 
 [node name="Spawn_plains_road_287" parent="." instance=ExtResource("3_spawner")]
-position = Vector2(7824, -1104)
+position = Vector2(7984, -1264)
 enemy_scene = ExtResource("1_enemy")
 mob_id = "plains_goblin"
 metadata/mob_pool = "plains_road"
@@ -3094,7 +3095,7 @@ mob_id = "bandit"
 metadata/mob_pool = "plains_wild"
 
 [node name="Spawn_plains_wild_327" parent="." instance=ExtResource("3_spawner")]
-position = Vector2(10704, 912)
+position = Vector2(10768, 848)
 enemy_scene = ExtResource("1_enemy")
 mob_id = "orc"
 metadata/mob_pool = "plains_wild"
@@ -3106,7 +3107,7 @@ mob_id = "plains_goblin"
 metadata/mob_pool = "plains_road"
 
 [node name="Spawn_plains_road_329" parent="." instance=ExtResource("3_spawner")]
-position = Vector2(13424, 1232)
+position = Vector2(13264, 1072)
 enemy_scene = ExtResource("1_enemy")
 mob_id = "plains_goblin"
 metadata/mob_pool = "plains_road"
@@ -3190,7 +3191,7 @@ mob_id = "wild_boar"
 metadata/mob_pool = "plains_wild"
 
 [node name="Spawn_plains_road_343" parent="." instance=ExtResource("3_spawner")]
-position = Vector2(5744, 1456)
+position = Vector2(5584, 1296)
 enemy_scene = ExtResource("1_enemy")
 mob_id = "plains_wolf"
 metadata/mob_pool = "plains_road"
@@ -3232,7 +3233,7 @@ mob_id = "wild_boar"
 metadata/mob_pool = "plains_road"
 
 [node name="Spawn_plains_road_350" parent="." instance=ExtResource("3_spawner")]
-position = Vector2(13840, 1392)
+position = Vector2(14224, 1616)
 enemy_scene = ExtResource("1_enemy")
 mob_id = "plains_goblin"
 metadata/mob_pool = "plains_road"
@@ -3466,7 +3467,7 @@ mob_id = "jackal"
 metadata/mob_pool = "desert_road"
 
 [node name="Spawn_desert_road_389" parent="." instance=ExtResource("3_spawner")]
-position = Vector2(-848, 3536)
+position = Vector2(-752, 3536)
 enemy_scene = ExtResource("1_enemy")
 mob_id = "sand_spider"
 metadata/mob_pool = "desert_road"
@@ -3478,13 +3479,13 @@ mob_id = "sand_spider"
 metadata/mob_pool = "desert_road"
 
 [node name="Spawn_desert_wild_391" parent="." instance=ExtResource("3_spawner")]
-position = Vector2(3024, 3792)
+position = Vector2(2864, 3632)
 enemy_scene = ExtResource("1_enemy")
 mob_id = "mummy"
 metadata/mob_pool = "desert_wild"
 
 [node name="Spawn_desert_road_392" parent="." instance=ExtResource("3_spawner")]
-position = Vector2(3888, 3856)
+position = Vector2(4112, 3632)
 enemy_scene = ExtResource("1_enemy")
 mob_id = "sand_spider"
 metadata/mob_pool = "desert_road"
@@ -3598,7 +3599,7 @@ mob_id = "sand_spider"
 metadata/mob_pool = "desert_road"
 
 [node name="Spawn_desert_road_411" parent="." instance=ExtResource("3_spawner")]
-position = Vector2(7536, 4208)
+position = Vector2(7504, 4176)
 enemy_scene = ExtResource("1_enemy")
 mob_id = "sand_spider"
 metadata/mob_pool = "desert_road"
@@ -3742,7 +3743,7 @@ mob_id = "bandit"
 metadata/mob_pool = "plains_wild"
 
 [node name="Spawn_plains_wild_435" parent="." instance=ExtResource("3_spawner")]
-position = Vector2(12592, 5264)
+position = Vector2(12400, 5456)
 enemy_scene = ExtResource("1_enemy")
 mob_id = "orc"
 metadata/mob_pool = "plains_wild"
@@ -3790,7 +3791,7 @@ mob_id = "sand_skeleton"
 metadata/mob_pool = "desert_deep"
 
 [node name="Spawn_desert_road_443" parent="." instance=ExtResource("3_spawner")]
-position = Vector2(-240, 5776)
+position = Vector2(48, 6256)
 enemy_scene = ExtResource("1_enemy")
 mob_id = "jackal"
 metadata/mob_pool = "desert_road"
@@ -3976,7 +3977,7 @@ mob_id = "sand_spider"
 metadata/mob_pool = "desert_road"
 
 [node name="Spawn_desert_wild_474" parent="." instance=ExtResource("3_spawner")]
-position = Vector2(6864, 6224)
+position = Vector2(6832, 6256)
 enemy_scene = ExtResource("1_enemy")
 mob_id = "sand_spider"
 metadata/mob_pool = "desert_wild"
@@ -4167,6 +4168,52 @@ enemy_scene = ExtResource("1_enemy")
 mob_id = "goblin_archer"
 metadata/mob_pool = "forest_deep"
 
+[node name="NPC_market_armas_bastiao" parent="." instance=ExtResource("2_npc")]
+position = Vector2(-400, -464)
+npc_id = "market_armas_bastiao"
+npc_name = "Armas"
+dialogue_id = "market_armas_bastiao"
+shop_id = "market_armas_bastiao"
+metadata/place = "bastiao"
+
+[node name="NPC_market_pocoes_bastiao" parent="." instance=ExtResource("2_npc")]
+position = Vector2(176, -464)
+npc_id = "market_pocoes_bastiao"
+npc_name = "Poções"
+dialogue_id = "market_pocoes_bastiao"
+shop_id = "market_pocoes_bastiao"
+metadata/place = "bastiao"
+
+[node name="NPC_market_armaduras_bastiao" parent="." instance=ExtResource("2_npc")]
+position = Vector2(-176, -464)
+npc_id = "market_armaduras_bastiao"
+npc_name = "Armaduras"
+dialogue_id = "market_armaduras_bastiao"
+shop_id = "market_armaduras_bastiao"
+metadata/place = "bastiao"
+
+[node name="NPC_market_magia_bastiao" parent="." instance=ExtResource("2_npc")]
+position = Vector2(400, -464)
+npc_id = "market_magia_bastiao"
+npc_name = "Itens mágicos"
+dialogue_id = "market_magia_bastiao"
+shop_id = "market_magia_bastiao"
+metadata/place = "bastiao"
+
+[node name="NPC_market_guilda_bastiao" parent="." instance=ExtResource("2_npc")]
+position = Vector2(-176, -624)
+npc_id = "market_guilda_bastiao"
+npc_name = "Guilda"
+dialogue_id = "market_guilda_bastiao"
+metadata/place = "bastiao"
+
+[node name="NPC_market_banco_bastiao" parent="." instance=ExtResource("2_npc")]
+position = Vector2(176, -624)
+npc_id = "market_banco_bastiao"
+npc_name = "Banco"
+dialogue_id = "market_banco_bastiao"
+metadata/place = "bastiao"
+
 [node name="NPC_bastiao_cocheiro" parent="." instance=ExtResource("2_npc")]
 position = Vector2(464, 48)
 npc_id = "bastiao_cocheiro"
@@ -4197,6 +4244,52 @@ npc_id = "bastiao_tito"
 npc_name = "Aprendiz Tito"
 dialogue_id = "bastiao_tito_greet"
 metadata/place = "bastiao"
+
+[node name="NPC_market_armas_altarrubra" parent="." instance=ExtResource("2_npc")]
+position = Vector2(6640, -720)
+npc_id = "market_armas_altarrubra"
+npc_name = "Armas"
+dialogue_id = "market_armas_altarrubra"
+shop_id = "market_armas_altarrubra"
+metadata/place = "altarrubra"
+
+[node name="NPC_market_pocoes_altarrubra" parent="." instance=ExtResource("2_npc")]
+position = Vector2(7216, -720)
+npc_id = "market_pocoes_altarrubra"
+npc_name = "Poções"
+dialogue_id = "market_pocoes_altarrubra"
+shop_id = "market_pocoes_altarrubra"
+metadata/place = "altarrubra"
+
+[node name="NPC_market_armaduras_altarrubra" parent="." instance=ExtResource("2_npc")]
+position = Vector2(6864, -720)
+npc_id = "market_armaduras_altarrubra"
+npc_name = "Armaduras"
+dialogue_id = "market_armaduras_altarrubra"
+shop_id = "market_armaduras_altarrubra"
+metadata/place = "altarrubra"
+
+[node name="NPC_market_magia_altarrubra" parent="." instance=ExtResource("2_npc")]
+position = Vector2(7440, -720)
+npc_id = "market_magia_altarrubra"
+npc_name = "Itens mágicos"
+dialogue_id = "market_magia_altarrubra"
+shop_id = "market_magia_altarrubra"
+metadata/place = "altarrubra"
+
+[node name="NPC_market_guilda_altarrubra" parent="." instance=ExtResource("2_npc")]
+position = Vector2(6864, -880)
+npc_id = "market_guilda_altarrubra"
+npc_name = "Guilda"
+dialogue_id = "market_guilda_altarrubra"
+metadata/place = "altarrubra"
+
+[node name="NPC_market_banco_altarrubra" parent="." instance=ExtResource("2_npc")]
+position = Vector2(7216, -880)
+npc_id = "market_banco_altarrubra"
+npc_name = "Banco"
+dialogue_id = "market_banco_altarrubra"
+metadata/place = "altarrubra"
 
 [node name="NPC_altarrubra_ferreira" parent="." instance=ExtResource("2_npc")]
 position = Vector2(7184, -80)
@@ -4265,6 +4358,52 @@ npc_id = "altarrubra_joca"
 npc_name = "Mensageiro Joca"
 dialogue_id = "altarrubra_joca_greet"
 metadata/place = "altarrubra"
+
+[node name="NPC_market_armas_porto_bruma" parent="." instance=ExtResource("2_npc")]
+position = Vector2(12880, 1680)
+npc_id = "market_armas_porto_bruma"
+npc_name = "Armas"
+dialogue_id = "market_armas_porto_bruma"
+shop_id = "market_armas_porto_bruma"
+metadata/place = "porto_bruma"
+
+[node name="NPC_market_pocoes_porto_bruma" parent="." instance=ExtResource("2_npc")]
+position = Vector2(13456, 1680)
+npc_id = "market_pocoes_porto_bruma"
+npc_name = "Poções"
+dialogue_id = "market_pocoes_porto_bruma"
+shop_id = "market_pocoes_porto_bruma"
+metadata/place = "porto_bruma"
+
+[node name="NPC_market_armaduras_porto_bruma" parent="." instance=ExtResource("2_npc")]
+position = Vector2(13104, 1680)
+npc_id = "market_armaduras_porto_bruma"
+npc_name = "Armaduras"
+dialogue_id = "market_armaduras_porto_bruma"
+shop_id = "market_armaduras_porto_bruma"
+metadata/place = "porto_bruma"
+
+[node name="NPC_market_magia_porto_bruma" parent="." instance=ExtResource("2_npc")]
+position = Vector2(13680, 1680)
+npc_id = "market_magia_porto_bruma"
+npc_name = "Itens mágicos"
+dialogue_id = "market_magia_porto_bruma"
+shop_id = "market_magia_porto_bruma"
+metadata/place = "porto_bruma"
+
+[node name="NPC_market_guilda_porto_bruma" parent="." instance=ExtResource("2_npc")]
+position = Vector2(13104, 1520)
+npc_id = "market_guilda_porto_bruma"
+npc_name = "Guilda"
+dialogue_id = "market_guilda_porto_bruma"
+metadata/place = "porto_bruma"
+
+[node name="NPC_market_banco_porto_bruma" parent="." instance=ExtResource("2_npc")]
+position = Vector2(13456, 1520)
+npc_id = "market_banco_porto_bruma"
+npc_name = "Banco"
+dialogue_id = "market_banco_porto_bruma"
+metadata/place = "porto_bruma"
 
 [node name="NPC_porto_armeiro" parent="." instance=ExtResource("2_npc")]
 position = Vector2(13424, 2320)
@@ -4344,6 +4483,52 @@ npc_name = "Vigia Gil"
 dialogue_id = "porto_vigia_greet"
 metadata/place = "porto_bruma"
 
+[node name="NPC_market_armas_solmorto" parent="." instance=ExtResource("2_npc")]
+position = Vector2(2960, 4240)
+npc_id = "market_armas_solmorto"
+npc_name = "Armas"
+dialogue_id = "market_armas_solmorto"
+shop_id = "market_armas_solmorto"
+metadata/place = "solmorto"
+
+[node name="NPC_market_pocoes_solmorto" parent="." instance=ExtResource("2_npc")]
+position = Vector2(3536, 4240)
+npc_id = "market_pocoes_solmorto"
+npc_name = "Poções"
+dialogue_id = "market_pocoes_solmorto"
+shop_id = "market_pocoes_solmorto"
+metadata/place = "solmorto"
+
+[node name="NPC_market_armaduras_solmorto" parent="." instance=ExtResource("2_npc")]
+position = Vector2(3184, 4240)
+npc_id = "market_armaduras_solmorto"
+npc_name = "Armaduras"
+dialogue_id = "market_armaduras_solmorto"
+shop_id = "market_armaduras_solmorto"
+metadata/place = "solmorto"
+
+[node name="NPC_market_magia_solmorto" parent="." instance=ExtResource("2_npc")]
+position = Vector2(3760, 4240)
+npc_id = "market_magia_solmorto"
+npc_name = "Itens mágicos"
+dialogue_id = "market_magia_solmorto"
+shop_id = "market_magia_solmorto"
+metadata/place = "solmorto"
+
+[node name="NPC_market_guilda_solmorto" parent="." instance=ExtResource("2_npc")]
+position = Vector2(3184, 4080)
+npc_id = "market_guilda_solmorto"
+npc_name = "Guilda"
+dialogue_id = "market_guilda_solmorto"
+metadata/place = "solmorto"
+
+[node name="NPC_market_banco_solmorto" parent="." instance=ExtResource("2_npc")]
+position = Vector2(3536, 4080)
+npc_id = "market_banco_solmorto"
+npc_name = "Banco"
+dialogue_id = "market_banco_solmorto"
+metadata/place = "solmorto"
+
 [node name="NPC_solmorto_ferreiro" parent="." instance=ExtResource("2_npc")]
 position = Vector2(3504, 4880)
 npc_id = "solmorto_ferreiro"
@@ -4411,6 +4596,52 @@ npc_id = "solmorto_daro"
 npc_name = "Oleiro Daro"
 dialogue_id = "solmorto_daro_greet"
 metadata/place = "solmorto"
+
+[node name="NPC_market_armas_fortefrio" parent="." instance=ExtResource("2_npc")]
+position = Vector2(2960, -6000)
+npc_id = "market_armas_fortefrio"
+npc_name = "Armas"
+dialogue_id = "market_armas_fortefrio"
+shop_id = "market_armas_fortefrio"
+metadata/place = "fortefrio"
+
+[node name="NPC_market_pocoes_fortefrio" parent="." instance=ExtResource("2_npc")]
+position = Vector2(3536, -6000)
+npc_id = "market_pocoes_fortefrio"
+npc_name = "Poções"
+dialogue_id = "market_pocoes_fortefrio"
+shop_id = "market_pocoes_fortefrio"
+metadata/place = "fortefrio"
+
+[node name="NPC_market_armaduras_fortefrio" parent="." instance=ExtResource("2_npc")]
+position = Vector2(3184, -6000)
+npc_id = "market_armaduras_fortefrio"
+npc_name = "Armaduras"
+dialogue_id = "market_armaduras_fortefrio"
+shop_id = "market_armaduras_fortefrio"
+metadata/place = "fortefrio"
+
+[node name="NPC_market_magia_fortefrio" parent="." instance=ExtResource("2_npc")]
+position = Vector2(3760, -6000)
+npc_id = "market_magia_fortefrio"
+npc_name = "Itens mágicos"
+dialogue_id = "market_magia_fortefrio"
+shop_id = "market_magia_fortefrio"
+metadata/place = "fortefrio"
+
+[node name="NPC_market_guilda_fortefrio" parent="." instance=ExtResource("2_npc")]
+position = Vector2(3184, -6160)
+npc_id = "market_guilda_fortefrio"
+npc_name = "Guilda"
+dialogue_id = "market_guilda_fortefrio"
+metadata/place = "fortefrio"
+
+[node name="NPC_market_banco_fortefrio" parent="." instance=ExtResource("2_npc")]
+position = Vector2(3536, -6160)
+npc_id = "market_banco_fortefrio"
+npc_name = "Banco"
+dialogue_id = "market_banco_fortefrio"
+metadata/place = "fortefrio"
 
 [node name="NPC_fortefrio_ferreiro" parent="." instance=ExtResource("2_npc")]
 position = Vector2(3504, -5360)

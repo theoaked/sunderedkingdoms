@@ -154,9 +154,10 @@ func _teleport(cell: Vector2i) -> void:
 func _settlement_rect(s: Dictionary) -> Rect2i:
 	var c := Vector2i(int(s["cell"][0]), int(s["cell"][1]))
 	if bool(s.get("town_block", false)):
-		return Rect2i(Vector2i(-20, -11), Vector2i(40, 22))
-	var half := Vector2i(18, 14) if String(s["type"]) in ["city", "port"] else (Vector2i(17, 14) if String(s["type"]) == "ruin" else Vector2i(11, 9))
-	return Rect2i(c - half, half * 2 + Vector2i.ONE)
+		return Rect2i(Vector2i(-20, -23), Vector2i(40, 34))
+	var half := Vector2i(18, 14) if String(s["type"]) in ["city", "port"] else (Vector2i(17, 14) if String(s["type"]) == "ruin" else Vector2i(15, 9))
+	var bounds := Rect2i(c - half, half * 2 + Vector2i.ONE)
+	return bounds.grow_side(SIDE_TOP, 12) if s.type in ["city", "port"] else bounds
 
 func _check_npcs() -> void:
 	var wr: Node = _g("WorldRegions")

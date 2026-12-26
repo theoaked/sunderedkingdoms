@@ -21,6 +21,7 @@ class_name MapExit
 @export_enum("down", "up", "none") var stairs_style: String = "down"
 @export var area_size: Vector2 = Vector2(32, 32)
 
+const Art := preload("res://scripts/world/architecture.gd")
 var _player_inside: bool = false
 var _label: Label
 
@@ -46,6 +47,7 @@ func _ready() -> void:
 	_label.add_theme_color_override("font_outline_color", Color.BLACK)
 	_label.add_theme_constant_override("outline_size", 3)
 	_label.visible = false
+	_label.z_index = 3
 	add_child(_label)
 	queue_redraw()
 
@@ -55,19 +57,10 @@ func _draw() -> void:
 	var w := area_size.x
 	var h := area_size.y
 	var r := Rect2(-w / 2.0, -h / 2.0, w, h)
-	draw_rect(r, Color(0.08, 0.07, 0.07))
-	# Degraus: claros em cima (escada descendo) ou embaixo (subindo).
-	var steps := 5
-	for i in steps:
-		var t := float(i) / float(steps - 1)
-		if stairs_style == "up":
-			t = 1.0 - t
-		var shade := lerpf(0.62, 0.18, t)
-		var inset := lerpf(1.0, 6.0, t)
-		var y := r.position.y + i * h / steps
-		draw_rect(Rect2(r.position.x + inset, y + 1, w - inset * 2.0, h / steps - 2),
-			Color(shade, shade * 0.95, shade * 0.88))
-	draw_rect(r, Color(0.35, 0.3, 0.25), false, 1.0)
+	var up := stairs_style == "up"
+	var destination := str(get_parent().get("map_id")) if up else target_map
+	var style := Art.MATERIALS.find(destination)
+	Art.draw_item(self, Vector2(-16,-16), "stairs" if up else "entry", style if style >= 5 else 6)
 	if not is_open():
 		# Grades de ferro: entrada reservada (ainda sem mapa).
 		for i in 4:

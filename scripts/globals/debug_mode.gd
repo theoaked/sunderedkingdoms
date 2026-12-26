@@ -9,6 +9,8 @@ extends RefCounted
 const DEBUG_PATH := "res://data/debug.json"
 
 static var godmode := false
+## Apenas visual. MapFog continua registrando as áreas realmente visitadas.
+static var reveal_map := false
 
 static func toggle_godmode() -> void:
 	godmode = not godmode

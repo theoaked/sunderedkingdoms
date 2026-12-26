@@ -74,6 +74,8 @@ const TOWN_PORTS := {
 const CITY_HALF := Vector2i(18, 14)
 const RUIN_HALF := Vector2i(17, 14)
 const VILLAGE_HALF := Vector2i(11, 9)
+const MARKET_DEPTH := 12
+const VILLAGE_WING := 4
 const CAMP_R := 7
 const DUNGEON_R := 3
 
@@ -137,7 +139,8 @@ const PH_COLORS := {
 const TOWN_NODES := """
 [node name="SafeZone" type="Node2D" parent="."]
 script = ExtResource("6_safe")
-size = Vector2(1280, 704)
+position = Vector2(0, -192)
+size = Vector2(1280, 1088)
 
 [node name="PlayerSpawn" type="Marker2D" parent="." groups=["spawn_point"]]
 position = Vector2(-16, -16)
@@ -228,11 +231,11 @@ const TOWN_SPAWNERS := [
 	["RatSpawn1", Vector2(-48, 784), "rat"], ["RatSpawn2", Vector2(80, 784), "rat"],
 	["RatSpawn3", Vector2(16, 880), "rat"], ["SlimeSpawn1", Vector2(-944, 752), "slime"],
 	["SlimeSpawn2", Vector2(-816, 816), "slime"], ["BatSpawn1", Vector2(-880, 688), "bat"],
-	["WolfSpawn1", Vector2(-48, -752), "wolf"], ["WolfSpawn2", Vector2(80, -752), "wolf"],
-	["SpiderSpawn1", Vector2(16, -848), "spider"], ["SpiderSpawn2", Vector2(-1168, 48), "spider"],
+	["WolfSpawn1", Vector2(-144, -1072), "wolf"], ["WolfSpawn2", Vector2(48, -1104), "wolf"],
+	["SpiderSpawn1", Vector2(-48, -1168), "spider"], ["SpiderSpawn2", Vector2(-1168, 48), "spider"],
 	["SpiderSpawn3", Vector2(-1040, 144), "spider"], ["SpiderSpawn4", Vector2(848, 752), "spider"],
 	["SkeletonSpawn1", Vector2(-1040, -752), "skeleton"], ["SkeletonSpawn2", Vector2(-848, -816), "skeleton"],
-	["BatSpawn2", Vector2(-1008, -848), "bat"], ["GoblinSpawn1", Vector2(784, -816), "goblin"],
+	["BatSpawn2", Vector2(-1008, -848), "bat"], ["GoblinSpawn1", Vector2(816, -1008), "goblin"],
 	["GoblinSpawn2", Vector2(880, -752), "goblin"], ["GoblinArcherSpawn", Vector2(912, -880), "goblin_archer"],
 	["GoblinSpawn3", Vector2(976, 816), "goblin"], ["TrollSpawn", Vector2(1168, 16), "troll"],
 	["OrcSpawn", Vector2(1072, -80), "orc"],
@@ -344,10 +347,13 @@ func _run() -> int:
 	_paint_roads()
 	_apply_plan()
 	_decorate()
-	_compute_blend()  # v9 (Agente P): transição entre biomas
 	_step("pintura")
 	_compute_walk_and_reach()
 	_place_spawners()
+	_expand_districts()
+	_compute_blend()
+	_compute_walk_and_reach()
+	_move_border_spawners()
 	_step("spawners (%d)" % _spawners.size())
 	_place_npcs()
 	_step("npcs (%d)" % _npcs.size())
@@ -643,7 +649,7 @@ func _plan_structures() -> void:
 		var sign_cell := c + Vector2i(-2, -2)
 		_signs.append({"id": sid, "name": String(s["name"]), "cell": sign_cell, "kind": String(s["type"]), "post": true})
 		if String(s["type"]) != "ruin":
-			_safe_zones.append({"id": sid, "rect": Rect2i(c - half, half * 2 + Vector2i.ONE)})
+			_safe_zones.append({"id": sid, "rect": _safe_rect_of(sid)})
 		_mark_keepout(Rect2i(c - half, half * 2 + Vector2i.ONE).grow(SPAWN_KEEPOUT))
 	for cp: Dictionary in _layout["camps"]:
 		_plan_camp(cp)
@@ -1356,6 +1362,106 @@ func _apply_plan() -> void:
 			_ground[i] = int(e[0])
 		_obj[i] = int(e[1])
 
+## Expansões feitas sobre o terreno pronto para preservar a semente das
+## estradas e dos encontros. A entrada antiga continua sendo a via central.
+func _expand_districts() -> void:
+	_plan.clear()
+	var previous_state := _rng.state
+	for sid: String in _settle:
+		var s: Dictionary = _settle[sid]
+		var c := _v2(s.cell)
+		var st := _style(s.biome, false)
+		if s.type == "ruin":
+			continue
+		var bounds := _safe_rect_of(sid)
+		_mark_keepout(bounds.grow(SPAWN_KEEPOUT))
+		if s.type == "village":
+			# Um beco entre as duas fileiras de casas de cada lado da praça.
+			for side in [-1, 1]:
+				for x in range(9, 16):
+					for y in range(-9, 10):
+						var g := c + Vector2i(side * x, y)
+						var fence := ""
+						if absi(y) == 9:
+							fence = "fence_h"
+						elif x == 15 and absi(y) > 1:
+							fence = "fence_v"
+						var paving := absi(y) <= 1 or _blocked_code(_ground[_idx(g)])
+						var surface := _pick(st.path, [3,1]) if paving else -1
+						_plan_set(g, surface, -1 if fence.is_empty() else _c(fence), fence.is_empty())
+				for y in [-6, 3]:
+					var a := c + Vector2i(-13 if side < 0 else 9, y)
+					var door := a + (Vector2i(4,2) if side < 0 else Vector2i(0,1))
+					_plan_house(a, a + Vector2i(4,3), door, st, false)
+			continue
+		var north := bounds.position.y
+		var old_wall := north + MARKET_DEPTH
+		for x in range(bounds.position.x, bounds.end.x):
+			var dx := x - c.x
+			var side := x == bounds.position.x or x == bounds.end.x - 1
+			for y in range(north, old_wall + 1):
+				var wall := side or (y == north and absi(dx) > 1)
+				if y == old_wall:
+					# Trechos da antiga muralha dividem os bairros, com três passagens.
+					wall = side or (absi(dx) >= 2 and absi(dx) <= 7) or absi(dx) >= 11
+				var tile := _pick(st.wall if wall else st.street, [3, 1])
+				_plan_set(Vector2i(x,y), tile, -1, not wall)
+		# Liga o novo portão ao terreno externo, mesmo se houver rochas na saída.
+		for x in range(-1, 2):
+			for y in range(north - 2, north):
+				_plan_set(Vector2i(c.x + x, y), _pick(st.path, [3, 1]), -1, true)
+		for x in [-16, -9, 3, 10]:
+			for y in [-10, -5]:
+				var a := Vector2i(c.x + x, old_wall + y)
+				var door := a + Vector2i(3 if x < 0 else 2, 3)
+				_plan_house(a, a + Vector2i(5,3), door, st, false)
+		for side in [-1, 1]:
+			var tree: String = {"forest":"tree_0", "desert":"palm_tree", "plains":"tall_tree_0", "snow":"pine_snow_0"}[s.biome]
+			_plan_obj(Vector2i(c.x + 2 * side, old_wall - 8), tree)
+			_plan_obj(Vector2i(c.x + 2 * side, old_wall - 10), "barrel")
+			_plan_obj(Vector2i(c.x + 2 * side, old_wall - 4), "well" if side < 0 else tree)
+	_plan_north_trail()
+	_rng.state = previous_state
+	_apply_plan()
+
+## A muralha ampliada do Bastião corta a estrada antiga em x=10.
+## Religa o portão à estrada e abre uma clareira para as caçadas no norte.
+func _plan_north_trail() -> void:
+	for x in range(0, 11):
+		for y in range(-26, -24):
+			_plan_set(Vector2i(x, y), _pick(["dirt_0", "dirt_1"], [3, 1]), -1, true)
+	for y in range(-37, -31):
+		for x in range(-6, 3):
+			# Contorno irregular entre as árvores. Mantém a grama original.
+			if (y <= -36 and x < -3) or (y == -32 and x < -2):
+				continue
+			_plan_set(Vector2i(x, y), -1, -1, true)
+
+## O sorteio original ocorre antes das ampliações. Reposicionamos somente
+## os encontros atingidos pelo perímetro novo, na mesma faixa do bioma.
+func _move_border_spawners() -> void:
+	for sp: Dictionary in _spawners:
+		var old: Vector2i = sp.cell
+		if not _keepout[_idx(old)] or sp.pool.ends_with("_tribe") or sp.pool == "snow_ruin":
+			continue
+		_spawn_cells.erase(old)
+		for radius in range(1, 32):
+			for y in range(-radius, radius + 1):
+				for x in range(-radius, radius + 1):
+					if maxi(absi(x), absi(y)) != radius:
+						continue
+					var g := old + Vector2i(x,y)
+					if _spawn_ok(g, true) and _pool_at(g) == sp.pool:
+						sp.cell = g
+						break
+				if sp.cell != old:
+					break
+			if sp.cell != old:
+				break
+		if sp.cell == old:
+			push_error("Sem posição livre para %s" % sp.name)
+		_spawn_cells[sp.cell] = true
+
 func _near_road(u: int, v: int) -> bool:
 	for dy in range(-1, 2):
 		for dx in range(-1, 2):
@@ -1620,10 +1726,13 @@ func _spawn_ok_relaxed(g: Vector2i) -> bool:
 func _safe_rect_of(sid: String) -> Rect2i:
 	var s: Dictionary = _settle[sid]
 	if bool(s.get("town_block", false)):
-		return Rect2i(Vector2i(-20, -11), Vector2i(40, 22))
+		return Rect2i(Vector2i(-20, -11), Vector2i(40, 22)).grow_side(SIDE_TOP, MARKET_DEPTH)
 	var c := _v2(s["cell"])
 	var half: Vector2i = s["half"]
-	return Rect2i(c - half, half * 2 + Vector2i.ONE)
+	var rect := Rect2i(c - half, half * 2 + Vector2i.ONE)
+	if s.type == "village":
+		return rect.grow_individual(VILLAGE_WING, 0, VILLAGE_WING, 0)
+	return rect.grow_side(SIDE_TOP, MARKET_DEPTH) if s.type != "ruin" else rect
 
 func _npc_ok(g: Vector2i) -> bool:
 	if not _in(g):
@@ -1810,6 +1919,8 @@ func _write_regions() -> int:
 				rr["priority"] = 5
 			if rid == "town_walls":
 				rr["name"] = String(_settle["bastiao"]["name"])
+				var walls := _safe_rect_of("bastiao")
+				rr["rects"] = [[walls.position.x, walls.position.y, walls.size.x, walls.size.y]]
 			town.append(rr)
 		elif m != "overworld":
 			kept.append(r)

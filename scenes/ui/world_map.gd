@@ -275,9 +275,14 @@ func _prepare() -> bool:
 	var title := String(cur.get("display_name")) if cur and cur.get("display_name") != null else _map_id
 	_title.text = "Mapa — %s" % title
 	_info.text = "Explorado: %d%%" % int(round(MapFog.revealed_ratio(_map_id) * 100.0))
+	if DebugMode.reveal_map:
+		_info.text += " · Mapa revelado"
 	return true
 
 func _refresh_fog() -> void:
+	if DebugMode.reveal_map:
+		_fog_tex = null
+		return
 	var f: Dictionary = MapFog.fog_image(_map_id, _origin, _img_size)
 	var img: Image = f["image"]
 	_fog_tex = ImageTexture.create_from_image(img)
@@ -561,13 +566,13 @@ func _draw_overlay() -> void:
 		_text(font, p, String(b["name"]).to_upper(), 22, C_BIOME, true)
 	# Saídas (escadas) já vistas.
 	for ex in get_tree().get_nodes_in_group("map_exit"):
-		if ex is Node2D and MapFog.is_revealed(_map_id, Grid.world_to_cell(ex.global_position)):
+		if ex is Node2D and (DebugMode.reveal_map or MapFog.is_revealed(_map_id, Grid.world_to_cell(ex.global_position))):
 			var p := img_to_view(world_to_img(ex.global_position))
 			_overlay.draw_rect(Rect2(p - Vector2(4, 4), Vector2(8, 8)), C_EXIT)
 	# Assentamentos/entradas já visitados.
 	for pl in _places:
 		var cell: Vector2 = pl["cell"]
-		if not MapFog.is_revealed(_map_id, Vector2i(floori(cell.x), floori(cell.y))):
+		if not DebugMode.reveal_map and not MapFog.is_revealed(_map_id, Vector2i(floori(cell.x), floori(cell.y))):
 			continue
 		var st: Dictionary = KIND_STYLE.get(pl["kind"], KIND_STYLE["village"])
 		var p := img_to_view(cell_to_img(cell))

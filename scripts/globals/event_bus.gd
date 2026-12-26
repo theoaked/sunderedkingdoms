@@ -16,6 +16,7 @@ signal flag_changed(key: String, value: Variant)
 signal dialogue_requested(npc: Node)
 signal dialogue_closed()
 signal shop_requested(shop_id: String)
+signal bank_requested
 signal shop_closed()
 
 # Quests. QuestLog emite quando o estado muda; HUD/UI escutam.

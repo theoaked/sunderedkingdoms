@@ -1,4 +1,479 @@
 {
+	"market_armas_bastiao": {
+		"lines": [
+			"Equilibre a lâmina na palma da mão. Se pender demais, experimente outra."
+		],
+		"choices": [
+			{
+				"label": "Ver armas",
+				"action": "open_shop",
+				"shop_id": "market_armas_bastiao"
+			},
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"market_pocoes_bastiao": {
+		"lines": [
+			"Os frascos pequenos cabem no cinto. Também tenho um preparado da região."
+		],
+		"choices": [
+			{
+				"label": "Ver poções",
+				"action": "open_shop",
+				"shop_id": "market_pocoes_bastiao"
+			},
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"market_armaduras_bastiao": {
+		"lines": [
+			"Ajusto cada fivela antes de você partir. Que peça está faltando?"
+		],
+		"choices": [
+			{
+				"label": "Ver armaduras",
+				"action": "open_shop",
+				"shop_id": "market_armaduras_bastiao"
+			},
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"market_magia_bastiao": {
+		"lines": [
+			"Anéis, focos e armas arcanas. Não deixe dois encantamentos brigarem no mesmo dedo."
+		],
+		"choices": [
+			{
+				"label": "Ver itens mágicos",
+				"action": "open_shop",
+				"shop_id": "market_magia_bastiao"
+			},
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"market_guilda_bastiao": {
+		"lines": [
+			"[b]Vigias do Carvalho[/b] · O Carvalho ainda guarda os nomes de quem defendeu a mata. Quer gravar o seu?"
+		],
+		"choices": [
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		],
+		"thanks": "Os lenhadores já voltaram à mata. Agora também guardamos o seu nome.",
+		"contracts": [
+			"market_guilda_bastiao_1",
+			"market_guilda_bastiao_2"
+		]
+	},
+	"market_banco_bastiao": {
+		"lines": [
+			"Os cofres das cinco cidades estão ligados. O que guardar aqui pode retirar em qualquer agência."
+		],
+		"choices": [
+			{
+				"label": "Acessar cofre",
+				"action": "open_bank"
+			},
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"market_armas_altarrubra": {
+		"lines": [
+			"Equilibre a lâmina na palma da mão. Se pender demais, experimente outra."
+		],
+		"choices": [
+			{
+				"label": "Ver armas",
+				"action": "open_shop",
+				"shop_id": "market_armas_altarrubra"
+			},
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"market_pocoes_altarrubra": {
+		"lines": [
+			"Os frascos pequenos cabem no cinto. Também tenho um preparado da região."
+		],
+		"choices": [
+			{
+				"label": "Ver poções",
+				"action": "open_shop",
+				"shop_id": "market_pocoes_altarrubra"
+			},
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"market_armaduras_altarrubra": {
+		"lines": [
+			"Ajusto cada fivela antes de você partir. Que peça está faltando?"
+		],
+		"choices": [
+			{
+				"label": "Ver armaduras",
+				"action": "open_shop",
+				"shop_id": "market_armaduras_altarrubra"
+			},
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"market_magia_altarrubra": {
+		"lines": [
+			"Anéis, focos e armas arcanas. Não deixe dois encantamentos brigarem no mesmo dedo."
+		],
+		"choices": [
+			{
+				"label": "Ver itens mágicos",
+				"action": "open_shop",
+				"shop_id": "market_magia_altarrubra"
+			},
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"market_guilda_altarrubra": {
+		"lines": [
+			"[b]Ceifeiros de Cinza[/b] · Protegemos as colheitas de Altarrubra. A próxima ceifa depende de nós."
+		],
+		"choices": [
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		],
+		"thanks": "Os celeiros estão cheios. Na festa da colheita haverá um lugar para você.",
+		"contracts": [
+			"market_guilda_altarrubra_1",
+			"market_guilda_altarrubra_2"
+		]
+	},
+	"market_banco_altarrubra": {
+		"lines": [
+			"Os cofres das cinco cidades estão ligados. O que guardar aqui pode retirar em qualquer agência."
+		],
+		"choices": [
+			{
+				"label": "Acessar cofre",
+				"action": "open_bank"
+			},
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"market_armas_porto_bruma": {
+		"lines": [
+			"Equilibre a lâmina na palma da mão. Se pender demais, experimente outra."
+		],
+		"choices": [
+			{
+				"label": "Ver armas",
+				"action": "open_shop",
+				"shop_id": "market_armas_porto_bruma"
+			},
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"market_pocoes_porto_bruma": {
+		"lines": [
+			"Os frascos pequenos cabem no cinto. Também tenho um preparado da região."
+		],
+		"choices": [
+			{
+				"label": "Ver poções",
+				"action": "open_shop",
+				"shop_id": "market_pocoes_porto_bruma"
+			},
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"market_armaduras_porto_bruma": {
+		"lines": [
+			"Ajusto cada fivela antes de você partir. Que peça está faltando?"
+		],
+		"choices": [
+			{
+				"label": "Ver armaduras",
+				"action": "open_shop",
+				"shop_id": "market_armaduras_porto_bruma"
+			},
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"market_magia_porto_bruma": {
+		"lines": [
+			"Anéis, focos e armas arcanas. Não deixe dois encantamentos brigarem no mesmo dedo."
+		],
+		"choices": [
+			{
+				"label": "Ver itens mágicos",
+				"action": "open_shop",
+				"shop_id": "market_magia_porto_bruma"
+			},
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"market_guilda_porto_bruma": {
+		"lines": [
+			"[b]Irmandade da Bruma[/b] · Nossos barcos chegam cheios, mas as cargas somem na estrada do cais."
+		],
+		"choices": [
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		],
+		"thanks": "As cargas chegaram com o selo intacto. A Irmandade lhe deve uma passagem segura.",
+		"contracts": [
+			"market_guilda_porto_bruma_1",
+			"market_guilda_porto_bruma_2"
+		]
+	},
+	"market_banco_porto_bruma": {
+		"lines": [
+			"Os cofres das cinco cidades estão ligados. O que guardar aqui pode retirar em qualquer agência."
+		],
+		"choices": [
+			{
+				"label": "Acessar cofre",
+				"action": "open_bank"
+			},
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"market_armas_solmorto": {
+		"lines": [
+			"Equilibre a lâmina na palma da mão. Se pender demais, experimente outra."
+		],
+		"choices": [
+			{
+				"label": "Ver armas",
+				"action": "open_shop",
+				"shop_id": "market_armas_solmorto"
+			},
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"market_pocoes_solmorto": {
+		"lines": [
+			"Os frascos pequenos cabem no cinto. Também tenho um preparado da região."
+		],
+		"choices": [
+			{
+				"label": "Ver poções",
+				"action": "open_shop",
+				"shop_id": "market_pocoes_solmorto"
+			},
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"market_armaduras_solmorto": {
+		"lines": [
+			"Ajusto cada fivela antes de você partir. Que peça está faltando?"
+		],
+		"choices": [
+			{
+				"label": "Ver armaduras",
+				"action": "open_shop",
+				"shop_id": "market_armaduras_solmorto"
+			},
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"market_magia_solmorto": {
+		"lines": [
+			"Anéis, focos e armas arcanas. Não deixe dois encantamentos brigarem no mesmo dedo."
+		],
+		"choices": [
+			{
+				"label": "Ver itens mágicos",
+				"action": "open_shop",
+				"shop_id": "market_magia_solmorto"
+			},
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"market_guilda_solmorto": {
+		"lines": [
+			"[b]Guardiões da Cisterna[/b] · Em Solmorto, cada jarro de água passa pela nossa guarda."
+		],
+		"choices": [
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		],
+		"thanks": "Os jarros voltarão a cruzar as dunas. Beba da nossa cisterna sempre que quiser.",
+		"contracts": [
+			"market_guilda_solmorto_1",
+			"market_guilda_solmorto_2"
+		]
+	},
+	"market_banco_solmorto": {
+		"lines": [
+			"Os cofres das cinco cidades estão ligados. O que guardar aqui pode retirar em qualquer agência."
+		],
+		"choices": [
+			{
+				"label": "Acessar cofre",
+				"action": "open_bank"
+			},
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"market_armas_fortefrio": {
+		"lines": [
+			"Equilibre a lâmina na palma da mão. Se pender demais, experimente outra."
+		],
+		"choices": [
+			{
+				"label": "Ver armas",
+				"action": "open_shop",
+				"shop_id": "market_armas_fortefrio"
+			},
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"market_pocoes_fortefrio": {
+		"lines": [
+			"Os frascos pequenos cabem no cinto. Também tenho um preparado da região."
+		],
+		"choices": [
+			{
+				"label": "Ver poções",
+				"action": "open_shop",
+				"shop_id": "market_pocoes_fortefrio"
+			},
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"market_armaduras_fortefrio": {
+		"lines": [
+			"Ajusto cada fivela antes de você partir. Que peça está faltando?"
+		],
+		"choices": [
+			{
+				"label": "Ver armaduras",
+				"action": "open_shop",
+				"shop_id": "market_armaduras_fortefrio"
+			},
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"market_magia_fortefrio": {
+		"lines": [
+			"Anéis, focos e armas arcanas. Não deixe dois encantamentos brigarem no mesmo dedo."
+		],
+		"choices": [
+			{
+				"label": "Ver itens mágicos",
+				"action": "open_shop",
+				"shop_id": "market_magia_fortefrio"
+			},
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"market_guilda_fortefrio": {
+		"lines": [
+			"[b]Sentinelas da Geada[/b] · Mantemos as fogueiras dos passos de Fortefrio acesas até o degelo."
+		],
+		"choices": [
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		],
+		"thanks": "Da muralha já se vê a luz de cada posto. Que o fogo das Sentinelas guie seus passos.",
+		"contracts": [
+			"market_guilda_fortefrio_1",
+			"market_guilda_fortefrio_2"
+		]
+	},
+	"market_banco_fortefrio": {
+		"lines": [
+			"Os cofres das cinco cidades estão ligados. O que guardar aqui pode retirar em qualquer agência."
+		],
+		"choices": [
+			{
+				"label": "Acessar cofre",
+				"action": "open_bank"
+			},
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
 	"merchant_greet": {
 		"lines": [
 			"Bem-vindo, aventureiro!",

@@ -33,6 +33,15 @@ func _ready() -> void:
 		if map_id == "overworld":
 			WorldManager.place_exploration_chests(self)
 
+	elif is_dungeon:
+		var architecture := preload("res://scripts/world/architecture.gd")
+		var ground := get_ground()
+		if ground and ground.has_node("../Objects") and architecture.MATERIALS.has(map_id):
+			var relief := architecture.new()
+			relief.name = "DungeonRelief"
+			add_child(relief)
+			relief.setup(ground, map_id)
+
 ## TileMapLayer de chão (primeiro do grupo `minimap_ground` dentro do mapa).
 func get_ground() -> TileMapLayer:
 	if not is_inside_tree():

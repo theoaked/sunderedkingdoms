@@ -5,7 +5,7 @@ extends CanvasLayer
 ##
 ## Choice fields:
 ##  - label  (str)  texto do botão
-##  - action (str)  "close" | "goto" | "open_shop" | "start_quest" | "turn_in_quest"
+##  - action (str)  "close" | "goto" | "open_shop" | "open_bank" | "start_quest" | "turn_in_quest"
 ##                  | "talk_quest_target" | "reset_perks" | "travel_menu"
 ##  - next   (str)  id da próxima entrada (para `goto`/após `start_quest`/
 ##                  após `turn_in_quest`/após `talk_quest_target`)
@@ -54,6 +54,13 @@ func _show_dialogue(dialogue_id: String) -> void:
 		_close()
 		return
 	name_label.text = _current_npc.npc_name if _current_npc else ""
+	if data.has("contracts"):
+		# A sede oferece o primeiro contrato pendente da facção.
+		data = data.duplicate()
+		for contract: String in data.contracts:
+			data.quest = contract
+			if QuestLog.get_status_string(contract) != "completed":
+				break
 	if data.has("quest"):
 		data = _request_page(dialogue_id, data)
 	var lines: Array = data.get("lines", [])
@@ -161,6 +168,9 @@ func _on_choice_pressed(choice: Dictionary) -> void:
 				_close()
 			else:
 				_show_dialogue(next_id)
+		"open_bank":
+			_close()
+			EventBus.bank_requested.emit()
 		"open_shop":
 			var shop_id := String(choice.get("shop_id", _current_npc.shop_id if _current_npc else ""))
 			_close()

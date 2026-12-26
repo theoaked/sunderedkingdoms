@@ -39,6 +39,11 @@ func _draw() -> void:
 
 ## Texto curto de prompt ("Falar com Ferreiro") — interface `interactable`.
 func get_interact_label() -> String:
+	if npc_id.begins_with("market_"):
+		match npc_id.get_slice("_", 1):
+			"banco": return "Acessar o banco"
+			"guilda": return "Consultar a guilda"
+		return "Ver %s" % npc_name.to_lower()
 	return "Falar com %s" % npc_name
 
 func interact(_player: Node = null) -> void:

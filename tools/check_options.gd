@@ -96,5 +96,77 @@ func _run() -> void:
 	_check(legendary_ids.size() > 0 and inv.has_item(legendary_ids[0]), "lendários na mochila")
 	await _click("Adicionar itens lendários")
 	_check(current_scene.get_node("SaveMenu").find_child("Result", true, false).text == "Lendários  +0", "sem duplicar lendários")
+	await _check_map_preview()
 	print("check_options: %d falha(s)" % failures)
 	quit(1 if failures else 0)
+
+func _check_map_preview() -> void:
+	await _key(KEY_ESCAPE) # Recursos de teste → Opções
+	var debug = load("res://scripts/globals/debug_mode.gd")
+	var travel = load("res://scripts/world/travel.gd")
+	var fog := root.get_node("MapFog")
+	var world := root.get_node("WorldManager")
+	var map := current_scene.get_node("HUD/WorldMap")
+	var mini := current_scene.get_node("HUD/Root/Minimap")
+	var toggle := current_scene.get_node("SaveMenu").find_child("RevealMap", true, false) as Button
+	# A criação e o retorno de uma dungeon usam células vizinhas. Inclui o
+	# ponto de retorno antes da comparação para isolar o efeito da opção.
+	var spawn: Node2D = current_scene.get_node("World/PlayerSpawn")
+	fog.reveal("overworld", root.get_node("Grid").world_to_cell(spawn.global_position))
+	var seen: Dictionary = fog.serialize()
+	_check(not debug.reveal_map and toggle.text == "Desligado", "mapa oculto por padrão")
+	# Clique real, seguido de confirmação no teclado e no controle.
+	for down in [true, false]:
+		var mouse := InputEventMouseButton.new()
+		mouse.position = toggle.get_global_rect().get_center()
+		mouse.button_index = MOUSE_BUTTON_LEFT
+		mouse.pressed = down
+		root.push_input(mouse, true)
+		await process_frame
+	_check(debug.reveal_map and toggle.text == "Ligado", "revelar com mouse")
+	toggle.grab_focus()
+	await _key(KEY_ENTER)
+	_check(not debug.reveal_map, "ocultar com teclado")
+	for down in [true, false]:
+		var pad := InputEventJoypadButton.new()
+		pad.button_index = JOY_BUTTON_A
+		pad.pressed = down
+		root.push_input(pad)
+		await process_frame
+	_check(debug.reveal_map, "revelar com controle")
+	await _shot("opcoes_revelar")
+	await _key(KEY_ESCAPE)
+	await _key(KEY_ESCAPE)
+	mini.set_mode(mini.Mode.BIG)
+	await _wait_frames()
+	await _shot("minimapa_revelado")
+	await _key(KEY_M)
+	_check(map.is_open() and map._fog_tex == null and map._info.text.contains("Mapa revelado"), "mapa aberto sem névoa")
+	map.zoom_by(0.01)
+	await _wait_frames()
+	await _shot("mapa_revelado")
+	_check(fog.serialize() == seen and not travel.is_open(self, "cart", "fortefrio"), "progresso e viagens intactos")
+	map.close()
+	_check(saves.save_game() and saves.load_game(), "salvar e carregar com a prévia ligada")
+	await _wait_frames()
+	_check(fog.serialize() == seen and debug.reveal_map, "save preserva apenas a exploração real")
+	for id in ["cave", "dg_tumba"]:
+		world.load_map_now(id)
+		await _wait_frames()
+		map.open()
+		await _wait_frames()
+		_check(map._map_id == id and map._fog_tex == null, "mapa revelado em " + id)
+		await _shot(id + "_revelado")
+		map.close()
+	world.load_map_now("overworld")
+	await _wait_frames()
+	await _key(KEY_ESCAPE)
+	await _click("Opções")
+	await _click("RevealMap")
+	await _key(KEY_ESCAPE)
+	await _key(KEY_ESCAPE)
+	map.open()
+	await _wait_frames()
+	_check(not debug.reveal_map and map._fog_tex != null and not map._info.text.contains("Mapa revelado"), "volta da névoa")
+	_check(fog.serialize().maps.overworld == seen.maps.overworld, "descobertas do mundo preservadas")
+	await _shot("mapa_normal")

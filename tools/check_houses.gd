@@ -29,7 +29,7 @@ func _run() -> void:
 		return
 	check(relief._door_fronts.z_index > 0, "Parede da entrada atrás dos personagens")
 	var layout: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/world_layout.json"))
-	check(doors.size() == 120 and layouts.size() == doors.size(), "Quantidade incorreta de entradas ou plantas")
+	check(doors.size() == 120 + 5 * 8 + 17 * 4 and layouts.size() == doors.size(), "Quantidade incorreta de entradas ou plantas")
 	var wings := 0
 	var finishes := {}
 	var counts := {}

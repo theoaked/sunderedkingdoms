@@ -31,6 +31,8 @@ const QUICK_DEFAULT_EFFECT := ["heal", "mana"]
 const QUICK_DEFAULT_ICON := ["health_potion", "mana_potion"]
 
 var slots: Array = []
+## Um único cofre por personagem, independente do mapa e da agência.
+var bank: Dictionary = {}
 var gold: int = 0
 var quick: Array[String] = ["", ""]
 var _quick_ready_at := 0.0
@@ -245,6 +247,29 @@ func spend_gold(amount: int) -> bool:
 	changed.emit()
 	return true
 
+func deposit(item_id: String, count: int = 1) -> bool:
+	if count <= 0 or not has_item(item_id, count):
+		return false
+	var item := ItemDB.get_item(item_id)
+	if item.is_empty() or item.get("type") == "currency":
+		return false
+	# remove_item e add_item emitem changed. Observadores já devem ver o saldo final.
+	bank[item_id] = int(bank.get(item_id, 0)) + count
+	return remove_item(item_id, count)
+
+func withdraw(item_id: String, count: int = 1) -> bool:
+	var stored := int(bank.get(item_id, 0))
+	if count <= 0 or count > stored or not ItemDB.has_item(item_id):
+		return false
+	if not can_fit_all([{"item_id": item_id, "count": count}]):
+		return false
+	if stored == count:
+		bank.erase(item_id)
+	else:
+		bank[item_id] = stored - count
+	add_item(item_id, count)
+	return true
+
 func serialize() -> Dictionary:
 	# Guarda só slots ocupados como pares index→{item_id,count} — fica mais
 	# legível no JSON e tolerante a mudança de SLOTS_COUNT no futuro.
@@ -253,10 +278,16 @@ func serialize() -> Dictionary:
 		var slot: Dictionary = slots[i]
 		if slot.has("item_id"):
 			packed.append({"index": i, "item_id": slot["item_id"], "count": slot["count"]})
-	return {"bag_upgrades": _upgrades(), "slots": packed, "gold": gold, "quick": quick.duplicate()}
+	return {"bag_upgrades": _upgrades(), "slots": packed, "bank": bank.duplicate(), "gold": gold, "quick": quick.duplicate()}
 
 func deserialize(data: Dictionary) -> void:
 	slots.clear()
+	bank.clear()
+	var stored = data.get("bank", {})
+	if stored is Dictionary:
+		for id: String in stored:
+			if ItemDB.has_item(id) and ItemDB.get_item(id).get("type") != "currency" and int(stored[id]) > 0:
+				bank[id] = int(stored[id])
 	var upgrades := clampi(int(data.get("bag_upgrades", 0)), 0, EXPANSION_PRICES.size())
 	_resize_bag(SLOTS_COUNT + EXPANSION_SIZE * upgrades)
 	for entry: Dictionary in data.get("slots", []):
