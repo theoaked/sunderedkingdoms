@@ -1,0 +1,1136 @@
+{
+	"court_porto_bruma_3": {
+		"name": "Lista de naufrágios",
+		"description": "Examine os destroços espalhados pela costa e devolva à Escrivã Alda os nomes dos barcos.",
+		"giver_npc_id": "court_porto_bruma",
+		"return_to": "Rainha Ondina, Porto da Bruma",
+		"requires": "court_porto_bruma_2",
+		"offer": [
+			"O farol voltou. Agora quero saber quantos barcos ele nos custou. Ninguém fez essa lista porque ninguém queria somar.",
+			"Leia os nomes nos cascos e leve-os à Alda. Ela escreve sem borrar."
+		],
+		"done": [
+			"Quatro nomes. Mandei gravá-los no cais, onde os aprendizes amarram as cordas. Vão ler antes de zarpar."
+		],
+		"steps": [
+			{
+				"type": "use",
+				"kind": "wreck",
+				"verb": "Ler o casco",
+				"text": "Encontre os destroços na costa",
+				"points": [
+					{
+						"cell": [
+							640,
+							56
+						],
+						"label": "Casco virado",
+						"lines": [
+							"“Boa Esperança.” Alguém riscou o “Boa”."
+						]
+					},
+					{
+						"cell": [
+							612,
+							65
+						],
+						"label": "Proa enterrada",
+						"lines": [
+							"“Dona Marta”, em letras azuis bem cuidadas."
+						]
+					},
+					{
+						"cell": [
+							603,
+							120
+						],
+						"label": "Popa partida",
+						"lines": [
+							"“Volto Já.”"
+						],
+						"ambush": {
+							"mob": "bandit",
+							"count": 3
+						}
+					},
+					{
+						"cell": [
+							638,
+							130
+						],
+						"label": "Bote sem remos",
+						"lines": [
+							"Sem nome. Um desenho de criança: um peixe de chapéu."
+						]
+					}
+				],
+				"hold": 1.5
+			},
+			{
+				"type": "talk",
+				"target": "porto_alda",
+				"target_name": "Escrivã Alda (Porto da Bruma)",
+				"lines": [
+					"Esperança, Marta, Volto Já... e o do peixe era do filho do Rui. Eu mesma escrevo esse.",
+					"Diga à rainha que a lista está pronta. E que eu não borrei."
+				],
+				"reply": "Eu digo.",
+				"ask": "Entregar os nomes dos barcos"
+			}
+		],
+		"reward": {
+			"gold": 960,
+			"xp": 2400,
+			"items": [
+				{
+					"item_id": "tide_elixir",
+					"count": 3
+				}
+			]
+		}
+	},
+	"court_porto_bruma_4": {
+		"name": "O contrabandista honesto",
+		"description": "Procure o viajante Duarte, ouça o que ele sabe e decida o destino da carga.",
+		"giver_npc_id": "court_porto_bruma",
+		"return_to": "Rainha Ondina, Porto da Bruma",
+		"requires": "court_porto_bruma_3",
+		"offer": [
+			"Uma carga sem imposto entrou pelo cais do sul. O Duarte sabe de quem é. Ele sabe de tudo, menos de onde deixou a vergonha.",
+			"Descubra o que há nas caixas antes de me trazer uma opinião."
+		],
+		"done": [
+			"Entendido. O mar traz o que quer, eu só posso escolher a quem entrego."
+		],
+		"steps": [
+			{
+				"type": "talk",
+				"target": "inn_trader_porto_bruma",
+				"target_name": "Duarte (Porto da Bruma)",
+				"lines": [
+					"Imposto? Que palavra feia para uma manhã tão bonita.",
+					"As caixas estão na praia do sul. Abra uma. Depois venha me dizer que eu sou o bandido."
+				],
+				"reply": "Vou ver com meus olhos.",
+				"ask": "A carga do cais do sul"
+			},
+			{
+				"type": "use",
+				"kind": "crate",
+				"verb": "Abrir",
+				"text": "Abra as caixas na praia do sul",
+				"points": [
+					{
+						"cell": [
+							600,
+							132
+						],
+						"label": "Caixa sem selo",
+						"lines": [
+							"Ataduras. Dezenas de rolos de atadura."
+						]
+					},
+					{
+						"cell": [
+							612,
+							140
+						],
+						"label": "Caixa úmida",
+						"lines": [
+							"Frascos de remédio com o rótulo de Solmorto. Destino: Campo dos Ossos."
+						]
+					}
+				],
+				"hold": 1.5
+			},
+			{
+				"type": "choice",
+				"target": "court_porto_bruma",
+				"target_name": "Rainha Ondina (Porto da Bruma)",
+				"lines": [
+					"Remédio para o Campo dos Ossos, sem pagar imposto. O que faço com isso?"
+				],
+				"options": [
+					{
+						"id": "liberar",
+						"label": "Deixe passar. É remédio.",
+						"reply": [
+							"Passa. E a partir de hoje remédio não paga cais. Devia ter sido assim sempre."
+						]
+					},
+					{
+						"id": "taxar",
+						"label": "Cobre o imposto. A lei é uma só.",
+						"reply": [
+							"A lei é uma só, e a fila de doentes também. Vou cobrar. Não vou gostar."
+						]
+					}
+				],
+				"ask": "Contar o que havia nas caixas"
+			},
+			{
+				"type": "talk",
+				"target": "campo_ossos_coveiro",
+				"target_name": "Coveira Ágata (Campo dos Ossos)",
+				"lines": [
+					"Ouvi dizer que a rainha andou mexendo com as nossas caixas. Pois chegaram. As feridas daqui não perguntam pelo selo."
+				],
+				"reply": "Que façam bom uso.",
+				"ask": "A carga de remédios",
+				"text": "Avise a Coveira Ágata, no Campo dos Ossos"
+			}
+		],
+		"reward": {
+			"gold": 960,
+			"xp": 2400,
+			"by_choice": {
+				"liberar": {
+					"items": [
+						{
+							"item_id": "crimson_silk_gloves",
+							"count": 1
+						}
+					]
+				},
+				"taxar": {
+					"gold": 600
+				}
+			}
+		}
+	},
+	"court_porto_bruma_5": {
+		"name": "Os três faroletes",
+		"description": "Acenda à noite os faroletes da costa e enfrente quem os apaga.",
+		"giver_npc_id": "court_porto_bruma",
+		"return_to": "Rainha Ondina, Porto da Bruma",
+		"requires": "court_porto_bruma_4",
+		"offer": [
+			"Um farol só não basta. Meu pai tinha três faroletes na costa para os barcos pequenos. Alguém os apaga toda noite.",
+			"Acenda-os no escuro e espere no último. Quem apaga luz costuma voltar para conferir."
+		],
+		"done": [
+			"Vi os três da minha janela. O barco dos camaroneiros entrou cantando."
+		],
+		"steps": [
+			{
+				"type": "use",
+				"kind": "brazier",
+				"verb": "Acender",
+				"text": "Acenda os faroletes da costa",
+				"points": [
+					{
+						"cell": [
+							646,
+							70
+						],
+						"label": "Farolete do norte"
+					},
+					{
+						"cell": [
+							652,
+							95
+						],
+						"label": "Farolete do cais"
+					},
+					{
+						"cell": [
+							636,
+							120
+						],
+						"label": "Farolete do sul"
+					}
+				],
+				"hold": 2,
+				"period": "noite"
+			},
+			{
+				"type": "bounty",
+				"mob": "bandit",
+				"name": "Vela-Morta, o Apagador",
+				"cell": [
+					622,
+					138
+				],
+				"power": 3.2,
+				"guards": {
+					"mob": "bandit",
+					"count": 4
+				},
+				"text": "Espere o apagador perto do farolete do sul"
+			}
+		],
+		"reward": {
+			"gold": 1340,
+			"xp": 3360,
+			"items": [
+				{
+					"item_id": "harbor_trident",
+					"count": 1
+				}
+			]
+		}
+	},
+	"court_porto_bruma_6": {
+		"name": "A coroa afogada",
+		"description": "Recupere no Farol Afogado a coroa do pai da rainha e entregue-a ao mar.",
+		"giver_npc_id": "court_porto_bruma",
+		"return_to": "Rainha Ondina, Porto da Bruma",
+		"requires": "court_porto_bruma_5",
+		"offer": [
+			"Meu pai não morreu no farol. Ele entrou lá por vontade própria, para negociar com o Capitão. Nunca contei isso a ninguém.",
+			"A coroa dele está em pedaços, lá embaixo. Não a quero na cabeça. Quero que descanse."
+		],
+		"done": [
+			"Você a jogou de onde ele gostava de pescar? Não respondi, estou só molhada de maresia.",
+			"O Porto tem uma rainha, um farol e, agora, um amigo. Já é mais do que tinha."
+		],
+		"steps": [
+			{
+				"type": "use",
+				"kind": "satchel",
+				"verb": "Recolher",
+				"text": "Recolha os pedaços da coroa no Farol Afogado",
+				"points": [
+					{
+						"cell": [
+							11,
+							7
+						],
+						"label": "Aro de prata",
+						"lines": [
+							"Verde de limo. Uma alga cresceu exatamente onde ficava a testa."
+						]
+					},
+					{
+						"cell": [
+							24,
+							22
+						],
+						"label": "Três pérolas"
+					},
+					{
+						"cell": [
+							35,
+							14
+						],
+						"label": "A safira partida",
+						"lines": [
+							"Dentro da pedra, uma bolha de ar. Muito antiga."
+						]
+					}
+				],
+				"hold": 2,
+				"map": "dg_farol"
+			},
+			{
+				"type": "talk",
+				"target": "porto_ervanaria",
+				"target_name": "Ervanária Salina (Porto da Bruma)",
+				"lines": [
+					"A coroa do velho Olavo... Lave com esta água de alga antes. Sal tira o que o Capitão deixou nela.",
+					"Leve-a ao rochedo, onde ele pescava. E não olhe para trás. Não por magia, por respeito."
+				],
+				"reply": "Obrigado, Salina.",
+				"ask": "Preparar a coroa"
+			},
+			{
+				"type": "use",
+				"kind": "altar",
+				"verb": "Entregar ao mar",
+				"text": "Entregue a coroa ao mar, ao entardecer ou à noite",
+				"points": [
+					{
+						"cell": [
+							652,
+							62
+						],
+						"label": "Rochedo do velho rei",
+						"lines": [
+							"A água se fecha sem barulho. Lá no fundo, por um instante, alguma coisa brilha de volta."
+						]
+					}
+				],
+				"hold": 2.5,
+				"period": "noite",
+				"keep": true
+			}
+		],
+		"reward": {
+			"gold": 1920,
+			"xp": 4800,
+			"items": [
+				{
+					"item_id": "storm_wand",
+					"count": 1
+				},
+				{
+					"item_id": "tide_elixir",
+					"count": 4
+				}
+			]
+		}
+	},
+	"market_guilda_porto_bruma_3": {
+		"name": "Redes ao mar",
+		"description": "Solte as cinco redes presas ao longo da costa.",
+		"giver_npc_id": "market_guilda_porto_bruma",
+		"return_to": "Guilda, Porto da Bruma",
+		"requires": "market_guilda_porto_bruma_2",
+		"offer": [
+			"O pessoal largou as redes quando o farol mentiu. Agora estão presas nas pedras, pescando nada para ninguém.",
+			"Solte sem cortar. Rede leva um inverno para fazer."
+		],
+		"done": [
+			"Cinco inteiras! E numa delas veio um peixe com um anel. O anel é seu, o peixe já virou almoço."
+		],
+		"steps": [
+			{
+				"type": "use",
+				"kind": "net",
+				"verb": "Soltar",
+				"text": "Solte as redes presas",
+				"points": [
+					{
+						"cell": [
+							644,
+							81
+						],
+						"label": "Rede do cais"
+					},
+					{
+						"cell": [
+							650,
+							109
+						],
+						"label": "Rede dos camarões"
+					},
+					{
+						"cell": [
+							630,
+							129
+						],
+						"label": "Rede velha"
+					},
+					{
+						"cell": [
+							621,
+							77
+						],
+						"label": "Rede com algo dentro",
+						"lines": [
+							"Algo se debate, dá um tapa na sua mão e vai embora."
+						]
+					},
+					{
+						"cell": [
+							636,
+							64
+						],
+						"label": "Rede de fundo"
+					}
+				],
+				"hold": 2
+			}
+		],
+		"reward": {
+			"gold": 770,
+			"xp": 1920,
+			"items": [
+				{
+					"item_id": "ring_sail",
+					"count": 1
+				}
+			]
+		}
+	},
+	"market_guilda_porto_bruma_4": {
+		"name": "Carga viva",
+		"description": "Escolte Marejada, a navegadora, da estrada da Cruz até o porto.",
+		"giver_npc_id": "market_guilda_porto_bruma",
+		"return_to": "Guilda, Porto da Bruma",
+		"requires": "market_guilda_porto_bruma_3",
+		"offer": [
+			"A Marejada conhece os recifes de cor. Sem ela, nem com farol a gente sai para o norte. Vem a pé pela estrada da Cruz das Viúvas.",
+			"Alguém prometeu prata para que ela não chegue. Então faça-a chegar."
+		],
+		"done": [
+			"Ela já está no cais xingando o nó dos aprendizes. Tudo voltou ao normal."
+		],
+		"steps": [
+			{
+				"type": "escort",
+				"npc": "porto_cocheira",
+				"name": "Navegadora Marejada",
+				"text": "Leve Marejada até o porto",
+				"cell": [
+					560,
+					78
+				],
+				"to": [
+					596,
+					88
+				],
+				"radius": 4,
+				"ambush": [
+					{
+						"at": 0.2,
+						"mob": "bandit",
+						"count": 3
+					},
+					{
+						"at": 0.6,
+						"mob": "bandit",
+						"count": 4
+					}
+				],
+				"verb": "Partir juntos",
+				"start": "“Se eu disser para correr, corra. Se eu disser para nadar, também.”"
+			}
+		],
+		"reward": {
+			"gold": 960,
+			"xp": 2400,
+			"items": [
+				{
+					"item_id": "bronze_buckler",
+					"count": 1
+				},
+				{
+					"item_id": "stamina_potion",
+					"count": 4
+				}
+			]
+		}
+	},
+	"market_guilda_porto_bruma_5": {
+		"name": "O troll do pedágio",
+		"description": "Expulse o troll que cobra pedágio na estrada ao norte do porto.",
+		"giver_npc_id": "market_guilda_porto_bruma",
+		"return_to": "Guilda, Porto da Bruma",
+		"requires": "market_guilda_porto_bruma_4",
+		"offer": [
+			"Um troll descobriu o que é pedágio. Alguém ensinou a palavra a ele, e eu quero saber quem.",
+			"Cobra um cavalo por carroça. Só que cada carroça só tem um cavalo."
+		],
+		"done": [
+			"Morto? E a plaquinha de “PEGADIO”? Você trouxe a plaquinha? Que pena."
+		],
+		"steps": [
+			{
+				"type": "bounty",
+				"mob": "troll",
+				"name": "Dom Pedágio",
+				"cell": [
+					606,
+					50
+				],
+				"power": 4.2,
+				"guards": {
+					"mob": "plains_goblin",
+					"count": 4
+				},
+				"text": "Encontre o troll na estrada do norte"
+			}
+		],
+		"reward": {
+			"gold": 1150,
+			"xp": 2880,
+			"items": [
+				{
+					"item_id": "bronze_tower_shield",
+					"count": 1
+				}
+			]
+		}
+	},
+	"market_guilda_porto_bruma_6": {
+		"name": "Noite de desembarque",
+		"description": "Defenda a praia do sul contra o desembarque dos saqueadores.",
+		"giver_npc_id": "market_guilda_porto_bruma",
+		"return_to": "Guilda, Porto da Bruma",
+		"requires": "market_guilda_porto_bruma_5",
+		"offer": [
+			"A Capitã Gancho tem irmãs. Três, para ser exato, e vêm juntas buscar a parte da família.",
+			"A maré boa é a da noite. Segure a praia do sul. Se a maré virar com você de pé, vencemos."
+		],
+		"done": [
+			"Contamos quatro botes vazios na maré baixa. Vamos pintar de azul e pôr o seu nome num deles.",
+			"A Irmandade é feita de gente que volta. Você sempre volta. Sente à mesa."
+		],
+		"steps": [
+			{
+				"type": "defend",
+				"text": "Segure a praia do sul",
+				"cell": [
+					610,
+					126
+				],
+				"radius": 10,
+				"waves": [
+					[
+						{
+							"mob": "bandit",
+							"count": 5
+						}
+					],
+					[
+						{
+							"mob": "bandit",
+							"count": 4
+						},
+						{
+							"mob": "orc",
+							"count": 2
+						}
+					],
+					[
+						{
+							"mob": "orc",
+							"count": 3
+						},
+						{
+							"mob": "bandit",
+							"count": 3
+						}
+					],
+					[
+						{
+							"mob": "troll",
+							"count": 1
+						},
+						{
+							"mob": "bandit",
+							"count": 4
+						}
+					]
+				],
+				"period": "noite"
+			},
+			{
+				"type": "talk",
+				"target": "porto_vigia",
+				"target_name": "Vigia Gil (Porto da Bruma)",
+				"lines": [
+					"Vi tudo daqui de cima. Contei as tochas entrando e contei as tochas apagando.",
+					"Deu a mesma conta. Vá descansar, eu fico de olho."
+				],
+				"reply": "Boa vigia, Gil.",
+				"ask": "A praia está segura"
+			}
+		],
+		"reward": {
+			"gold": 1730,
+			"xp": 4320,
+			"items": [
+				{
+					"item_id": "raven_boots",
+					"count": 1
+				},
+				{
+					"item_id": "tide_elixir",
+					"count": 3
+				}
+			]
+		}
+	},
+	"rust_and_salt": {
+		"name": "Ferrugem e sal",
+		"description": "Entregue 3 Couros de Troll ao Armeiro Quilha.",
+		"giver_npc_id": "porto_armeiro",
+		"return_to": "Armeiro Quilha, Porto da Bruma",
+		"offer": [
+			"Maresia come aço em um mês. Untei com óleo de baleia, de peixe, de cozinha. Nada.",
+			"Couro de troll sua uma gordura que a ferrugem detesta. Eu também detesto, mas eu não sou o problema."
+		],
+		"done": [
+			"Olhe esta lâmina: uma semana na água do porto e nem uma pinta. Fede como o inferno. Vendo com desconto."
+		],
+		"steps": [
+			{
+				"type": "deliver",
+				"target": "porto_armeiro",
+				"target_name": "Armeiro Quilha (Porto da Bruma)",
+				"lines": [
+					"Isso! Sinta esse cheiro! Não, espere, não sinta."
+				],
+				"missing": [
+					"Três couros de troll. Quanto mais gordurosos, melhor."
+				],
+				"item": "troll_hide",
+				"count": 3,
+				"ask": "Entregar os couros"
+			}
+		],
+		"reward": {
+			"gold": 580,
+			"xp": 1440,
+			"items": [
+				{
+					"item_id": "hunter_longbow",
+					"count": 1
+				}
+			]
+		}
+	},
+	"green_tide": {
+		"name": "Maré verde",
+		"description": "Colha algas-de-lanterna na praia, à noite.",
+		"giver_npc_id": "porto_ervanaria",
+		"return_to": "Ervanária Salina, Porto da Bruma",
+		"offer": [
+			"Tem uma alga que acende quando a maré sobe. Moída, cura febre de marinheiro. Sem moer, ilumina o banheiro.",
+			"Só aparece à noite. Se a alga piscar para você, essa não pegue."
+		],
+		"done": [
+			"Todas acesas! E nenhuma piscou? Uma piscou. Está bem, vou plantar essa num vaso."
+		],
+		"steps": [
+			{
+				"type": "use",
+				"kind": "herbs",
+				"verb": "Colher",
+				"text": "Colha algas-de-lanterna",
+				"points": [
+					{
+						"cell": [
+							643,
+							76
+						],
+						"label": "Alga-de-lanterna"
+					},
+					{
+						"cell": [
+							648,
+							100
+						],
+						"label": "Alga-de-lanterna"
+					},
+					{
+						"cell": [
+							633,
+							126
+						],
+						"label": "Alga que pisca",
+						"lines": [
+							"Ela piscou. Vocês dois fingem que não."
+						]
+					},
+					{
+						"cell": [
+							614,
+							132
+						],
+						"label": "Alga-de-lanterna"
+					}
+				],
+				"hold": 1.2,
+				"period": "noite"
+			}
+		],
+		"reward": {
+			"gold": 620,
+			"xp": 1560,
+			"items": [
+				{
+					"item_id": "tide_elixir",
+					"count": 3
+				}
+			]
+		}
+	},
+	"three_lies": {
+		"name": "Três histórias, uma verdade",
+		"description": "Confira as três histórias de marinheiro e diga a Gaivão qual é verdadeira.",
+		"giver_npc_id": "porto_taverneiro",
+		"return_to": "Taverneiro Gaivão, Porto da Bruma",
+		"offer": [
+			"Apostei um barril. Três marinheiros, três histórias, e só uma é verdade.",
+			"O primeiro jura que há uma âncora de ouro no norte. O segundo, um sino que toca sozinho no oeste. O terceiro, uma cova com o próprio nome, ao sul. Vá ver e me diga em quem acreditar."
+		],
+		"done": [
+			"Barril é barril. Ganhando ou perdendo, a gente bebe do mesmo."
+		],
+		"steps": [
+			{
+				"type": "use",
+				"kind": "clue",
+				"verb": "Conferir",
+				"text": "Confira as três histórias",
+				"points": [
+					{
+						"cell": [
+							626,
+							58
+						],
+						"label": "A âncora",
+						"lines": [
+							"É ferro pintado de amarelo. A tinta sai na unha."
+						]
+					},
+					{
+						"cell": [
+							596,
+							94
+						],
+						"label": "O sino",
+						"lines": [
+							"Amarrado a um galho. O barbante ainda está novo."
+						]
+					},
+					{
+						"cell": [
+							618,
+							136
+						],
+						"label": "A cova",
+						"lines": [
+							"A pedra diz “Bastos”. Embaixo, menor: “ainda não”. O musgo dentro das letras tem muitos anos."
+						]
+					}
+				]
+			},
+			{
+				"type": "choice",
+				"target": "porto_taverneiro",
+				"target_name": "Taverneiro Gaivão (Porto da Bruma)",
+				"lines": [
+					"Então? Quem falou a verdade?"
+				],
+				"options": [
+					{
+						"id": "ancora",
+						"label": "O da âncora de ouro.",
+						"reply": [
+							"Pintada! O Mota pintou ontem, eu vi a mão dele. Perdi o barril."
+						]
+					},
+					{
+						"id": "sino",
+						"label": "O do sino sozinho.",
+						"reply": [
+							"Com barbante? Ah, meu barril..."
+						]
+					},
+					{
+						"id": "cova",
+						"label": "O da cova com o próprio nome.",
+						"reply": [
+							"O Bastos! Ele mesmo mandou fazer, por garantia. Ganhei! Ganhamos! Tome a sua parte."
+						]
+					}
+				],
+				"ask": "Dizer quem falou a verdade"
+			}
+		],
+		"reward": {
+			"gold": 670,
+			"xp": 1680,
+			"by_choice": {
+				"cova": {
+					"items": [
+						{
+							"item_id": "ring_ink",
+							"count": 1
+						}
+					],
+					"gold": 300
+				}
+			}
+		}
+	},
+	"ferry_song": {
+		"name": "A canção do barqueiro",
+		"description": "Leve um recado de Tobias à Barqueira Mara, na Enseada do Sol Poente.",
+		"giver_npc_id": "porto_barqueiro",
+		"return_to": "Barqueiro Tobias, Porto da Bruma",
+		"offer": [
+			"Há vinte anos faço a rota da Enseada. Há vinte anos dou bom-dia à Mara e mais nada.",
+			"Leve este recado. É curto. Levei vinte anos para encurtar."
+		],
+		"done": [
+			"Ela riu? Riu como? Não, não me conte. Conte. Não. ...Riu bonito?"
+		],
+		"steps": [
+			{
+				"type": "talk",
+				"target": "enseada_barqueira",
+				"target_name": "Barqueira Mara (Enseada do Sol Poente)",
+				"lines": [
+					"“O mar entre nós é pequeno.” Vinte anos para isso? Aquele homem rema mais depressa do que fala.",
+					"Diga que o jantar é às sete. E que, se atrasar vinte anos de novo, como sozinha."
+				],
+				"reply": "Jantar às sete.",
+				"ask": "Um recado de Tobias"
+			}
+		],
+		"reward": {
+			"gold": 620,
+			"xp": 1560,
+			"items": [
+				{
+					"item_id": "silent_moss_boots",
+					"count": 1
+				}
+			]
+		}
+	},
+	"watch_for_gil": {
+		"name": "Olhos emprestados",
+		"description": "Suba aos três mirantes da costa e conte os navios para o Vigia Gil.",
+		"giver_npc_id": "porto_vigia",
+		"return_to": "Vigia Gil, Porto da Bruma",
+		"offer": [
+			"Minha vista já não alcança o horizonte. Se contarem, me trocam por um menino com luneta.",
+			"Vá aos três mirantes e me diga o que vê. Eu escrevo como se fosse eu. É mentira pequena, para o farol grande."
+		],
+		"done": [
+			"Três velas brancas, uma preta parada, e gaivotas. Já escrevi. Obrigado por enxergar por mim."
+		],
+		"steps": [
+			{
+				"type": "visit",
+				"text": "Vá ao mirante do norte",
+				"cell": [
+					640,
+					50
+				],
+				"radius": 4,
+				"lines": [
+					"Duas velas brancas, bem longe. Uma delas acena com o sol."
+				]
+			},
+			{
+				"type": "visit",
+				"text": "Vá ao mirante do cais",
+				"cell": [
+					652,
+					90
+				],
+				"radius": 4,
+				"lines": [
+					"Uma vela branca, perto. Dá para ouvir alguém desafinando."
+				]
+			},
+			{
+				"type": "visit",
+				"text": "Vá ao mirante do sul",
+				"cell": [
+					628,
+					138
+				],
+				"radius": 4,
+				"lines": [
+					"Uma vela preta, parada. Não tem ninguém no convés. Vale a pena anotar."
+				]
+			}
+		],
+		"reward": {
+			"gold": 580,
+			"xp": 1440,
+			"items": [
+				{
+					"item_id": "ring_sail",
+					"count": 1
+				}
+			]
+		}
+	},
+	"lamp_oil": {
+		"name": "Óleo para o farol",
+		"description": "Compre óleo na Cruz das Viúvas e leve-o ao Faroleiro Rui antes que o farol se apague.",
+		"giver_npc_id": "porto_rui",
+		"return_to": "Faroleiro Rui, Porto da Bruma",
+		"requires": "false_beacon",
+		"again": [
+			"Passamos a noite batendo panela na ponta do cais. Ainda preciso do óleo."
+		],
+		"offer": [
+			"Voltei ao posto e descobri que o óleo acabou no ano passado. Bem na minha vez.",
+			"A Vânia, da Cruz das Viúvas, vende óleo bom. Peça fiado em meu nome. Se ela rir, pague."
+		],
+		"done": [
+			"Encha até a borda. Isso. Hoje ninguém bate em pedra nenhuma, nem que se esforce."
+		],
+		"steps": [
+			{
+				"type": "deliver",
+				"target": "cruz_mercador",
+				"target_name": "Mercadora Vânia (Cruz das Viúvas)",
+				"lines": [
+					"Fiado? O Rui? HA! Cento e cinquenta. Pronto, óleo do bom, queima até na chuva.",
+					"Diga a ele que a dívida do ano retrasado continua aqui."
+				],
+				"missing": [
+					"São cento e cinquenta moedas. Fiado, só no enterro."
+				],
+				"gold": 150,
+				"ask": "Comprar óleo para o farol"
+			},
+			{
+				"type": "talk",
+				"target": "porto_rui",
+				"target_name": "Faroleiro Rui (Porto da Bruma)",
+				"lines": [
+					"Chegou! Passe o barril, devagar, longe da vela."
+				],
+				"reply": "Pronto.",
+				"ask": "Entregar o óleo",
+				"limit": 300,
+				"late": "o farol passou a noite apagado",
+				"text": "Leve o óleo a Rui antes da noite"
+			}
+		],
+		"reward": {
+			"gold": 720,
+			"xp": 1800,
+			"items": [
+				{
+					"item_id": "furn_lamp_porto_bruma",
+					"count": 1
+				},
+				{
+					"item_id": "stamina_potion",
+					"count": 4
+				}
+			]
+		}
+	},
+	"ledger_ghost": {
+		"name": "O estivador que não existe",
+		"description": "Descubra quem recebe o salário do estivador “José Cais”.",
+		"giver_npc_id": "porto_alda",
+		"return_to": "Escrivã Alda, Porto da Bruma",
+		"requires": "stolen_wages",
+		"offer": [
+			"Pago um tal José Cais há três anos. Hoje fui dar parabéns pelo aniversário dele. Ninguém conhece.",
+			"Alguém recebe por ele. Pergunte ao Gil e ao Tobias, que veem tudo, e me diga o que fazer."
+		],
+		"done": [
+			"Fechei o livro do José Cais. Na última linha escrevi “aposentado”. Ficou bonito."
+		],
+		"steps": [
+			{
+				"type": "talk",
+				"target": "porto_vigia",
+				"target_name": "Vigia Gil (Porto da Bruma)",
+				"lines": [
+					"José Cais? Quem busca essa paga é uma menina, toda sexta. Vai para a casa verde, a dos seis irmãos."
+				],
+				"reply": "Seis irmãos...",
+				"ask": "Perguntar por José Cais"
+			},
+			{
+				"type": "talk",
+				"target": "porto_barqueiro",
+				"target_name": "Barqueiro Tobias (Porto da Bruma)",
+				"lines": [
+					"O pai deles era estivador. Morreu no “Volto Já”. Chamava-se José. O Cais fui eu que sugeri.",
+					"Se tem culpado, sou eu. Mas os meninos comem."
+				],
+				"reply": "Vou pensar no que dizer.",
+				"ask": "Perguntar por José Cais"
+			},
+			{
+				"type": "choice",
+				"target": "porto_alda",
+				"target_name": "Escrivã Alda (Porto da Bruma)",
+				"lines": [
+					"Descobriu quem é José Cais?"
+				],
+				"options": [
+					{
+						"id": "contar",
+						"label": "Seis órfãos do “Volto Já”.",
+						"reply": [
+							"...E eu achando que era ladrão. A paga continua. Com o nome certo e aumento."
+						]
+					},
+					{
+						"id": "calar",
+						"label": "Um homem calado. Trabalha à noite.",
+						"reply": [
+							"Trabalha à noite. Hum. Sei. Vou acreditar em você, porque escrever isso é mais fácil que escrever a verdade."
+						]
+					}
+				],
+				"ask": "Contar sobre José Cais"
+			}
+		],
+		"reward": {
+			"gold": 670,
+			"xp": 1680,
+			"by_choice": {
+				"contar": {
+					"xp": 900
+				},
+				"calar": {
+					"items": [
+						{
+							"item_id": "raven_dagger",
+							"count": 1
+						}
+					]
+				}
+			}
+		}
+	},
+	"captains_chair": {
+		"name": "A cadeira do capitão",
+		"description": "Recolha madeira de naufrágio para Caio.",
+		"giver_npc_id": "market_carpintaria_porto_bruma",
+		"return_to": "Caio, Porto da Bruma",
+		"offer": [
+			"Madeira que afundou e voltou não racha nunca mais. Já passou pelo pior.",
+			"Tem pedaços bons na praia. Traga três e faço uma peça para mim e outra para você."
+		],
+		"done": [
+			"Sente. Não range, viu? E se fechar os olhos, balança um pouco. Isso eu não sei explicar."
+		],
+		"steps": [
+			{
+				"type": "use",
+				"kind": "wreck",
+				"verb": "Recolher",
+				"text": "Recolha madeira de naufrágio",
+				"points": [
+					{
+						"cell": [
+							634,
+							60
+						],
+						"label": "Costela de navio"
+					},
+					{
+						"cell": [
+							646,
+							116
+						],
+						"label": "Leme quebrado",
+						"ambush": {
+							"mob": "plains_goblin",
+							"count": 4
+						}
+					},
+					{
+						"cell": [
+							604,
+							125
+						],
+						"label": "Pedaço de mastro"
+					}
+				],
+				"hold": 2
+			}
+		],
+		"reward": {
+			"gold": 580,
+			"xp": 1440,
+			"items": [
+				{
+					"item_id": "furn_showcase_porto_bruma",
+					"count": 1
+				}
+			]
+		}
+	}
+}

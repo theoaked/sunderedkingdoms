@@ -1,0 +1,1492 @@
+{
+	"court_bastiao_3": {
+		"name": "Quatro mudas",
+		"description": "Plante as quatro mudas da Semente do Carvalho em volta do Bastião e proteja a última até a terra assentar.",
+		"giver_npc_id": "court_bastiao",
+		"return_to": "Rei Aldren, Bastião do Carvalho",
+		"requires": "court_bastiao_2",
+		"offer": [
+			"A semente rendeu quatro mudas. Uma para cada portão, como no tempo do meu avô.",
+			"Plante-as fora dos muros. Os bichos sentem o cheiro da seiva nova, então fique perto da última até a terra assentar."
+		],
+		"done": [
+			"Quatro mudas de pé. Daqui a trinta anos alguém vai reclamar da sombra, e eu vou rir de onde estiver."
+		],
+		"steps": [
+			{
+				"type": "use",
+				"kind": "sapling",
+				"verb": "Plantar",
+				"text": "Plante as mudas em volta do Bastião",
+				"points": [
+					{
+						"cell": [
+							22,
+							-26
+						],
+						"label": "Muda do leste"
+					},
+					{
+						"cell": [
+							-30,
+							-22
+						],
+						"label": "Muda do oeste"
+					},
+					{
+						"cell": [
+							-33,
+							20
+						],
+						"label": "Muda do sul"
+					}
+				],
+				"hold": 2,
+				"keep": true
+			},
+			{
+				"type": "use",
+				"kind": "sapling",
+				"verb": "Plantar",
+				"text": "Plante a última muda",
+				"points": [
+					{
+						"cell": [
+							33,
+							24
+						],
+						"label": "Muda do sudeste"
+					}
+				],
+				"hold": 2,
+				"keep": true
+			},
+			{
+				"type": "defend",
+				"text": "Proteja a muda do sudeste",
+				"cell": [
+					31,
+					21
+				],
+				"radius": 9,
+				"waves": [
+					[
+						{
+							"mob": "rat",
+							"count": 4
+						}
+					],
+					[
+						{
+							"mob": "wolf",
+							"count": 2
+						},
+						{
+							"mob": "rat",
+							"count": 2
+						}
+					],
+					[
+						{
+							"mob": "goblin",
+							"count": 3
+						}
+					]
+				],
+				"kind": "banner",
+				"verb": "Ficar de guarda"
+			}
+		],
+		"reward": {
+			"gold": 240,
+			"xp": 530,
+			"items": [
+				{
+					"item_id": "health_potion",
+					"count": 3
+				}
+			]
+		}
+	},
+	"court_bastiao_4": {
+		"name": "O conselho da madeira",
+		"description": "Ouça Lenhafria e a Aldeia do Musgo sobre o corte de árvores e leve sua opinião ao Rei Aldren.",
+		"giver_npc_id": "court_bastiao",
+		"return_to": "Rei Aldren, Bastião do Carvalho",
+		"requires": "court_bastiao_3",
+		"offer": [
+			"Os lenhadores querem cortar. A Anciã Raiz quer que ninguém toque num galho. Os dois lados juram que a floresta concorda com eles.",
+			"Já ouvi conselheiros demais. Vá até lá, escute, e me diga o que você faria."
+		],
+		"done": [
+			"Já mandei escrever. Lei boa é a que os dois lados reclamam na mesma altura."
+		],
+		"steps": [
+			{
+				"type": "talk",
+				"target": "lenhafria_moradora",
+				"target_name": "Moradora Clara (Lenhafria)",
+				"lines": [
+					"O rei quer saber da lenha? Diga que o inverno aqui não espera decreto.",
+					"Cortamos o que já está doente. Mas, se proibirem tudo, queimamos os móveis."
+				],
+				"reply": "Vou contar a ele.",
+				"ask": "O rei perguntou sobre o corte"
+			},
+			{
+				"type": "talk",
+				"target": "musgo_ancia",
+				"target_name": "Anciã Raiz (Aldeia do Musgo)",
+				"lines": [
+					"Cada árvore tombada abre um buraco por onde a doença respira.",
+					"Mas a mentira também adoece: há troncos podres que ninguém teve coragem de derrubar. Diga isso ao rei. Vindo de mim, ele vai estranhar."
+				],
+				"reply": "Ele vai saber.",
+				"ask": "O rei perguntou sobre as árvores"
+			},
+			{
+				"type": "choice",
+				"target": "court_bastiao",
+				"target_name": "Rei Aldren (Bastião do Carvalho)",
+				"lines": [
+					"Então, o que você viu? Corte livre para os doentes, ou machado nenhum até a mata sarar?"
+				],
+				"options": [
+					{
+						"id": "cortar",
+						"label": "Corte só o que está podre.",
+						"reply": [
+							"Machado com regra. Lenhafria passa o inverno e a Anciã escolhe as árvores."
+						]
+					},
+					{
+						"id": "poupar",
+						"label": "Machado nenhum por um ano.",
+						"reply": [
+							"Um ano, então. Mandarei carvão da mina para Lenhafria. Vai custar caro ao tesouro e barato à floresta."
+						]
+					}
+				],
+				"ask": "Trazer sua opinião"
+			}
+		],
+		"reward": {
+			"gold": 220,
+			"xp": 480,
+			"by_choice": {
+				"cortar": {
+					"items": [
+						{
+							"item_id": "lumber_greataxe",
+							"count": 1
+						}
+					]
+				},
+				"poupar": {
+					"items": [
+						{
+							"item_id": "grove_totem",
+							"count": 1
+						}
+					]
+				}
+			}
+		}
+	},
+	"court_bastiao_5": {
+		"name": "Marcos da estrada",
+		"description": "Reerga os marcos de pedra da estrada do norte e acabe com o orc que os derruba.",
+		"giver_npc_id": "court_bastiao",
+		"return_to": "Rei Aldren, Bastião do Carvalho",
+		"requires": "court_bastiao_4",
+		"offer": [
+			"Alguém derruba os marcos da estrada do norte. Sem eles, a carroça se perde na neblina e aparece vazia no dia seguinte.",
+			"Reerga os três. Se encontrar quem anda fazendo isso, não precisa trazer aqui para julgamento."
+		],
+		"done": [
+			"O cocheiro já contou os marcos na ida e na volta. Três e três. Fazia tempo que essa conta não fechava."
+		],
+		"steps": [
+			{
+				"type": "use",
+				"kind": "cairn",
+				"verb": "Reerguer",
+				"text": "Reerga os marcos da estrada do norte",
+				"points": [
+					{
+						"cell": [
+							2,
+							-58
+						],
+						"label": "Marco da curva",
+						"lines": [
+							"Pedras espalhadas e pegadas largas em volta. O pé esquerdo pisa torto."
+						]
+					},
+					{
+						"cell": [
+							-6,
+							-92
+						],
+						"label": "Marco da neblina"
+					},
+					{
+						"cell": [
+							4,
+							-124
+						],
+						"label": "Marco da serra",
+						"lines": [
+							"A última pedra foi quebrada a pancadas. As pegadas tortas descem para o leste."
+						]
+					}
+				],
+				"hold": 2,
+				"keep": true
+			},
+			{
+				"type": "bounty",
+				"mob": "orc",
+				"name": "Pé-Torto, o Quebra-Marcos",
+				"cell": [
+					39,
+					-110
+				],
+				"power": 2.6,
+				"guards": {
+					"mob": "goblin",
+					"count": 3
+				},
+				"text": "Siga as pegadas tortas a leste da serra"
+			}
+		],
+		"reward": {
+			"gold": 310,
+			"xp": 670,
+			"items": [
+				{
+					"item_id": "stamina_potion",
+					"count": 4
+				}
+			]
+		}
+	},
+	"court_bastiao_6": {
+		"name": "A noite das raízes",
+		"description": "Entre na Toca das Raízes, sele as três raízes-mestras e enfrente o que nasceu da Raiz-Mãe.",
+		"giver_npc_id": "court_bastiao",
+		"return_to": "Rei Aldren, Bastião do Carvalho",
+		"requires": "court_bastiao_5",
+		"offer": [
+			"A Raiz-Mãe caiu, mas sonhei com ela três noites seguidas. A Anciã Raiz também. Isso não é sonho, é aviso.",
+			"Sele as raízes-mestras lá embaixo, na ordem em que cresceram: primeiro a que bebe água, depois a que bebe pedra, por fim a que bebe luz."
+		],
+		"done": [
+			"Esta noite dormi sem sonhar.",
+			"Você fez pelo Bastião o que reis prometem em discurso. De hoje em diante, quando perguntarem quem é o herói deste lugar, não vou apontar para as estátuas."
+		],
+		"steps": [
+			{
+				"type": "use",
+				"kind": "rune",
+				"verb": "Selar",
+				"text": "Sele as raízes: água, pedra e luz, nesta ordem",
+				"points": [
+					{
+						"cell": [
+							8,
+							8
+						],
+						"label": "A raiz que bebe água",
+						"lines": [
+							"A casca está úmida e fria."
+						]
+					},
+					{
+						"cell": [
+							20,
+							20
+						],
+						"label": "A raiz que bebe pedra",
+						"lines": [
+							"Lascas de rocha presas entre os nós."
+						]
+					},
+					{
+						"cell": [
+							31,
+							7
+						],
+						"label": "A raiz que bebe luz",
+						"lines": [
+							"Fungos claros brilham em volta."
+						]
+					}
+				],
+				"hold": 1.5,
+				"map": "dg_raizes",
+				"ordered": true,
+				"wrong": "As raízes se soltam. Comece de novo pela que bebe água."
+			},
+			{
+				"type": "talk",
+				"target": "musgo_ancia",
+				"target_name": "Anciã Raiz (Aldeia do Musgo)",
+				"lines": [
+					"Selou as três? Então falta a que fugiu. Vi uma árvore andando perto do meu cercado, e não era por causa do vento.",
+					"Fogo e coragem, já lhe disse uma vez. Hoje talvez a coragem baste."
+				],
+				"reply": "Eu cuido dela.",
+				"ask": "As raízes estão seladas"
+			},
+			{
+				"type": "bounty",
+				"mob": "blighted_treant",
+				"name": "Filha da Raiz-Mãe",
+				"cell": [
+					128,
+					-124
+				],
+				"power": 3.0,
+				"guards": {
+					"mob": "blighted_treant",
+					"count": 2
+				},
+				"text": "Encontre a árvore que anda perto da Aldeia do Musgo"
+			}
+		],
+		"reward": {
+			"gold": 440,
+			"xp": 960,
+			"items": [
+				{
+					"item_id": "druid_mantle",
+					"count": 1
+				},
+				{
+					"item_id": "pine_elixir",
+					"count": 3
+				}
+			]
+		}
+	},
+	"market_guilda_bastiao_3": {
+		"name": "Ronda completa",
+		"description": "Acenda à noite os quatro braseiros da ronda em volta do Bastião.",
+		"giver_npc_id": "market_guilda_bastiao",
+		"return_to": "Guilda, Bastião do Carvalho",
+		"requires": "market_guilda_bastiao_2",
+		"offer": [
+			"Vigia que dorme cedo não é vigia. A ronda se faz no escuro, com os quatro braseiros acesos.",
+			"Se um deles amanhecer frio, o turno inteiro é seu de novo."
+		],
+		"done": [
+			"Da torre deu para contar os quatro. Alguém até bateu palma."
+		],
+		"steps": [
+			{
+				"type": "use",
+				"kind": "brazier",
+				"verb": "Acender",
+				"text": "Acenda os braseiros da ronda",
+				"points": [
+					{
+						"cell": [
+							21,
+							-14
+						],
+						"label": "Braseiro do leste"
+					},
+					{
+						"cell": [
+							-18,
+							-41
+						],
+						"label": "Braseiro do norte"
+					},
+					{
+						"cell": [
+							-38,
+							5
+						],
+						"label": "Braseiro do oeste"
+					},
+					{
+						"cell": [
+							8,
+							42
+						],
+						"label": "Braseiro do sul"
+					}
+				],
+				"hold": 1.5,
+				"period": "noite"
+			}
+		],
+		"reward": {
+			"gold": 180,
+			"xp": 380,
+			"items": [
+				{
+					"item_id": "stamina_potion",
+					"count": 2
+				}
+			]
+		}
+	},
+	"market_guilda_bastiao_4": {
+		"name": "Dentes no mato",
+		"description": "Desarme as cinco armadilhas espalhadas a leste do Bastião.",
+		"giver_npc_id": "market_guilda_bastiao",
+		"return_to": "Guilda, Bastião do Carvalho",
+		"requires": "market_guilda_bastiao_3",
+		"offer": [
+			"Encontramos um cervo com a pata presa num ferro. Ninguém da vila usa armadilha assim.",
+			"São cinco, pelas nossas contas. Desarme devagar e olhe para os lados: quem põe a armadilha costuma ficar por perto."
+		],
+		"done": [
+			"Cinco ferros. O ferreiro vai fazer dobradiças com eles. Melhor destino, impossível."
+		],
+		"steps": [
+			{
+				"type": "use",
+				"kind": "snare",
+				"verb": "Desarmar",
+				"text": "Desarme as armadilhas a leste",
+				"points": [
+					{
+						"cell": [
+							44,
+							-34
+						],
+						"label": "Armadilha enferrujada"
+					},
+					{
+						"cell": [
+							52,
+							-44
+						],
+						"label": "Armadilha com isca"
+					},
+					{
+						"cell": [
+							62,
+							-35
+						],
+						"label": "Armadilha nova",
+						"lines": [
+							"O ferro ainda está limpo. Foi posta hoje."
+						],
+						"ambush": {
+							"mob": "goblin",
+							"count": 3
+						}
+					},
+					{
+						"cell": [
+							70,
+							-24
+						],
+						"label": "Armadilha escondida"
+					},
+					{
+						"cell": [
+							51,
+							-14
+						],
+						"label": "Armadilha partida"
+					}
+				],
+				"hold": 2
+			}
+		],
+		"reward": {
+			"gold": 210,
+			"xp": 460,
+			"items": [
+				{
+					"item_id": "deer_leather_boots",
+					"count": 1
+				}
+			]
+		}
+	},
+	"market_guilda_bastiao_5": {
+		"name": "Dente-Cinzento",
+		"description": "Cace o lobo Dente-Cinzento, que só sai à noite no Bosque dos Lobos.",
+		"giver_npc_id": "market_guilda_bastiao",
+		"return_to": "Guilda, Bastião do Carvalho",
+		"requires": "market_guilda_bastiao_4",
+		"offer": [
+			"Tem um lobo velho que ensina os outros a abrir portão. Já o feriram quatro vezes e ele aprendeu com cada uma.",
+			"Só sai à noite, perto do Bosque dos Lobos. Leve luz e não leve pressa."
+		],
+		"done": [
+			"Então ele existia mesmo. O Nilo me deve dez moedas e eu devo a você bem mais que isso."
+		],
+		"steps": [
+			{
+				"type": "bounty",
+				"mob": "wolf",
+				"name": "Dente-Cinzento",
+				"cell": [
+					-17,
+					-63
+				],
+				"power": 4.0,
+				"guards": {
+					"mob": "wolf",
+					"count": 3
+				},
+				"text": "Cace Dente-Cinzento no Bosque dos Lobos",
+				"period": "noite"
+			}
+		],
+		"reward": {
+			"gold": 260,
+			"xp": 580,
+			"items": [
+				{
+					"item_id": "wolf_pelt_hood",
+					"count": 1
+				}
+			]
+		}
+	},
+	"market_guilda_bastiao_6": {
+		"name": "O cerco ao corte",
+		"description": "Segure o Corte dos Lenhadores contra três ondas de goblins e orcs.",
+		"giver_npc_id": "market_guilda_bastiao",
+		"return_to": "Guilda, Bastião do Carvalho",
+		"requires": "market_guilda_bastiao_5",
+		"offer": [
+			"Os goblins juntaram gente. Batedores contaram tochas de orc no meio.",
+			"Os lenhadores se recusam a sair. Segure o corte até eles cansarem de atacar. Se cair, voltamos e tentamos outra vez."
+		],
+		"done": [
+			"Os lenhadores gravaram seu nome no tronco do meio. Com um erro de escrita, mas gravaram fundo.",
+			"A mesa do mestre é sua quando quiser. Tem mais contratos do que eu consigo ler."
+		],
+		"steps": [
+			{
+				"type": "defend",
+				"text": "Segure o Corte dos Lenhadores",
+				"cell": [
+					55,
+					-22
+				],
+				"radius": 10,
+				"waves": [
+					[
+						{
+							"mob": "goblin",
+							"count": 4
+						}
+					],
+					[
+						{
+							"mob": "goblin",
+							"count": 3
+						},
+						{
+							"mob": "goblin_archer",
+							"count": 2
+						}
+					],
+					[
+						{
+							"mob": "orc",
+							"count": 2
+						},
+						{
+							"mob": "goblin_archer",
+							"count": 2
+						}
+					]
+				]
+			},
+			{
+				"type": "talk",
+				"target": "lenhafria_mercador",
+				"target_name": "Lenhador Bruno (Lenhafria)",
+				"lines": [
+					"Ouvi os tambores daqui! E depois ouvi eles pararem, o que foi bem melhor.",
+					"Diga à guilda que mando lenha seca. Da boa, da que pega fogo."
+				],
+				"reply": "Eu digo.",
+				"ask": "O corte está seguro"
+			}
+		],
+		"reward": {
+			"gold": 370,
+			"xp": 820,
+			"items": [
+				{
+					"item_id": "lumber_greataxe",
+					"count": 1
+				},
+				{
+					"item_id": "pine_elixir",
+					"count": 3
+				}
+			]
+		}
+	},
+	"grave_flowers": {
+		"name": "Flores para o cemitério",
+		"description": "Leve velas e flores aos quatro túmulos do Cemitério Esquecido, à tarde.",
+		"giver_npc_id": "villager",
+		"return_to": "Aldeã, Bastião do Carvalho",
+		"requires": "rat_problem",
+		"offer": [
+			"Desde que a cripta reabriu, ninguém visita os túmulos do noroeste. Minha avó está lá, e não gosta de ficar sozinha.",
+			"Leva estas flores à tarde? De noite eu não pediria isso nem a você."
+		],
+		"done": [
+			"Obrigada. Sonhei que ela reclamava das flores. Então chegaram direitinho."
+		],
+		"steps": [
+			{
+				"type": "use",
+				"kind": "grave",
+				"verb": "Deixar flores",
+				"text": "Deixe flores nos túmulos do noroeste",
+				"points": [
+					{
+						"cell": [
+							-33,
+							-31
+						],
+						"label": "“Berto, que não sabia nadar”"
+					},
+					{
+						"cell": [
+							-30,
+							-28
+						],
+						"label": "“Dona Alma, avó de todos”",
+						"lines": [
+							"A pedra está mais limpa que as outras. Alguém ainda cuida dela."
+						]
+					},
+					{
+						"cell": [
+							-34,
+							-22
+						],
+						"label": "Sem nome"
+					},
+					{
+						"cell": [
+							-27,
+							-22
+						],
+						"label": "“Os três irmãos”"
+					}
+				],
+				"period": "tarde",
+				"keep": true
+			}
+		],
+		"reward": {
+			"gold": 100,
+			"xp": 220
+		}
+	},
+	"honest_ore": {
+		"name": "Minério de verdade",
+		"description": "Extraia minério de quatro veios perto da Mina dos Anões Perdidos.",
+		"giver_npc_id": "blacksmith",
+		"return_to": "Ferreiro, Bastião do Carvalho",
+		"requires": "urgent_letter",
+		"offer": [
+			"As lanças do Guarda ficaram prontas. Metade entortou. O minério que me vendem tem mais areia que ferro.",
+			"Perto da mina dos anões há veios de verdade. Traga-me pedra que mereça a bigorna."
+		],
+		"done": [
+			"Escute só. Este som, limpo, sem chiado. Isso sim é ferro. Fique com esta, foi a primeira da fornada."
+		],
+		"steps": [
+			{
+				"type": "use",
+				"kind": "ore",
+				"verb": "Minerar",
+				"text": "Extraia minério perto da mina",
+				"points": [
+					{
+						"cell": [
+							95,
+							51
+						],
+						"label": "Veio exposto"
+					},
+					{
+						"cell": [
+							103,
+							62
+						],
+						"label": "Veio da encosta"
+					},
+					{
+						"cell": [
+							117,
+							60
+						],
+						"label": "Veio fundo",
+						"ambush": {
+							"mob": "skeleton",
+							"count": 3
+						}
+					},
+					{
+						"cell": [
+							85,
+							42
+						],
+						"label": "Veio do barranco"
+					}
+				],
+				"hold": 2.5
+			}
+		],
+		"reward": {
+			"gold": 160,
+			"xp": 360,
+			"items": [
+				{
+					"item_id": "iron_sword",
+					"count": 1
+				}
+			]
+		}
+	},
+	"three_mute_runes": {
+		"name": "Três runas mudas",
+		"description": "Acorde as três runas ao redor do Bastião na ordem certa.",
+		"giver_npc_id": "mage_trainer",
+		"return_to": "Mestre Arcano, Bastião do Carvalho",
+		"offer": [
+			"Há três pedras em volta da cidade que todos usam para amarrar cavalo. São runas. Dormem há séculos.",
+			"Acordam uma a uma, e têm ciúme: a mais velha primeiro. A mais velha fica onde o sol nasce. A do meio, onde ele se põe. A caçula olha para o norte."
+		],
+		"done": [
+			"Sentiu? Um zumbido nos dentes. É a cidade inteira afinada na mesma nota. Aproveite, dura pouco."
+		],
+		"steps": [
+			{
+				"type": "use",
+				"kind": "rune",
+				"verb": "Despertar",
+				"text": "Desperte as runas: nascente, poente e norte",
+				"points": [
+					{
+						"cell": [
+							38,
+							2
+						],
+						"label": "Runa do nascente"
+					},
+					{
+						"cell": [
+							-45,
+							-4
+						],
+						"label": "Runa do poente"
+					},
+					{
+						"cell": [
+							8,
+							-45
+						],
+						"label": "Runa do norte"
+					}
+				],
+				"hold": 1.5,
+				"ordered": true,
+				"wrong": "A runa se cala, ofendida. Comece de novo pela mais velha."
+			}
+		],
+		"reward": {
+			"gold": 160,
+			"xp": 360,
+			"items": [
+				{
+					"item_id": "ring_elm",
+					"count": 1
+				},
+				{
+					"item_id": "mana_potion",
+					"count": 2
+				}
+			]
+		}
+	},
+	"first_nail": {
+		"name": "O primeiro prego",
+		"description": "Mostre o prego torto de Tito ao Ferreiro e ao carpinteiro Tonho.",
+		"giver_npc_id": "bastiao_tito",
+		"return_to": "Aprendiz Tito, Bastião do Carvalho",
+		"offer": [
+			"Fiz outro prego! Este ficou... quase reto. Você mostra ao Ferreiro? Se eu for, ele me manda varrer.",
+			"E depois ao Tonho, da carpintaria. Ele entende de prego. Não diga que fui eu. Ou diga, se ele gostar."
+		],
+		"done": [
+			"O Tonho usou? Na escada da capela? Vou subir essa escada todo dia. Bem naquele degrau."
+		],
+		"steps": [
+			{
+				"type": "talk",
+				"target": "blacksmith",
+				"target_name": "Ferreiro (Bastião do Carvalho)",
+				"lines": [
+					"Hum. Cabeça gorda, corpo torto. Foi o Tito, não foi?",
+					"O meu primeiro saiu pior. Não conte a ele. Leve ao Tonho, quero ver a cara dele."
+				],
+				"reply": "Pode deixar.",
+				"ask": "Mostrar o prego"
+			},
+			{
+				"type": "talk",
+				"target": "market_carpintaria_bastiao",
+				"target_name": "Tonho (Bastião do Carvalho)",
+				"lines": [
+					"Torto para a esquerda. Sabe que é disso que eu precisava? O terceiro degrau da capela entorta para a direita.",
+					"Diga ao menino que o prego dele está segurando um padre inteiro."
+				],
+				"reply": "Ele vai gostar de saber.",
+				"ask": "Mostrar o prego de Tito"
+			}
+		],
+		"reward": {
+			"gold": 80,
+			"xp": 170,
+			"items": [
+				{
+					"item_id": "iron_mace",
+					"count": 1
+				}
+			]
+		}
+	},
+	"hot_bread_run": {
+		"name": "Pão ainda quente",
+		"description": "Leve a fornada de Berta à Anciã Raiz, na Aldeia do Musgo, antes que esfrie.",
+		"giver_npc_id": "inn_keeper_bastiao",
+		"return_to": "Berta, Bastião do Carvalho",
+		"again": [
+			"Esfriou? Tem outra fornada saindo. Desta vez, sem parar para brigar com lobo."
+		],
+		"offer": [
+			"A Anciã Raiz já me curou de tudo, menos da teimosia. Hoje é aniversário dela e saiu uma fornada.",
+			"Tem de chegar quente. Conheço a carroça do Tomé: ele para em cada curva para conversar. Vá a pé, e vá depressa."
+		],
+		"done": [
+			"Chegou quente? Então ela vai fingir que não chorou. Coma um, sobrou."
+		],
+		"steps": [
+			{
+				"type": "talk",
+				"target": "musgo_ancia",
+				"target_name": "Anciã Raiz (Aldeia do Musgo)",
+				"lines": [
+					"Isso é pão da Berta. Senti o cheiro antes de ouvir seus passos.",
+					"Ela ainda põe erva-doce, depois de todos esses anos. Diga que estava... diga que estava bom."
+				],
+				"reply": "Feliz aniversário.",
+				"ask": "Entregar o pão quente",
+				"limit": 130,
+				"late": "o pão esfriou",
+				"text": "Leve o pão à Anciã Raiz"
+			}
+		],
+		"reward": {
+			"gold": 110,
+			"xp": 240,
+			"items": [
+				{
+					"item_id": "health_potion",
+					"count": 2
+				}
+			]
+		}
+	},
+	"room_three": {
+		"name": "O hóspede do quarto três",
+		"description": "Descubra quem anda assaltando a despensa da estalagem de Berta.",
+		"giver_npc_id": "inn_keeper_bastiao",
+		"return_to": "Berta, Bastião do Carvalho",
+		"requires": "hot_bread_run",
+		"offer": [
+			"Toda noite some comida da minha despensa. Queijo, linguiça, até um pote de picles. Quem rouba picles?",
+			"Procure pistas em volta da estalagem e me diga um nome. Mas tenha certeza: já expulsei o hóspede errado uma vez."
+		],
+		"done": [
+			"Pronto, assunto encerrado. A despensa agora tem tranca, e eu tenho a chave no pescoço."
+		],
+		"steps": [
+			{
+				"type": "use",
+				"kind": "clue",
+				"verb": "Examinar",
+				"text": "Procure pistas em volta da estalagem",
+				"points": [
+					{
+						"cell": [
+							-12,
+							23
+						],
+						"label": "Miolo de pão",
+						"lines": [
+							"Farelos em linha reta, na altura de quem anda carregando demais. Vão da cozinha para a rua, não para os quartos."
+						]
+					},
+					{
+						"cell": [
+							-4,
+							27
+						],
+						"label": "Pote de picles vazio",
+						"lines": [
+							"Mordidas pequenas nos picles. No vidro, marcas de dedo pretas, de fuligem."
+						]
+					},
+					{
+						"cell": [
+							5,
+							19
+						],
+						"label": "Banco encostado na janela",
+						"lines": [
+							"O banco serve para alguém baixo alcançar o trinco. Embaixo dele, um prego torto."
+						]
+					}
+				]
+			},
+			{
+				"type": "choice",
+				"target": "inn_keeper_bastiao",
+				"target_name": "Berta (Bastião do Carvalho)",
+				"lines": [
+					"E então? Quem é o meu ladrão de picles?"
+				],
+				"options": [
+					{
+						"id": "corin",
+						"label": "Corin, o viajante.",
+						"reply": [
+							"O Corin? Ele paga adiantado e almoça de luvas. Bem... vou ficar de olho. Mas o picles continua sumindo, viu?"
+						]
+					},
+					{
+						"id": "tito",
+						"label": "Tito, o aprendiz do ferreiro.",
+						"reply": [
+							"Fuligem, prego torto e altura de menino. Claro! Ele trabalha até tarde e ninguém lembra de lhe dar janta. A partir de hoje tem um prato no fogão com o nome dele."
+						]
+					},
+					{
+						"id": "gato",
+						"label": "Foi o gato.",
+						"reply": [
+							"O gato não gosta de picles. Mas gosto da sua fé nele."
+						]
+					}
+				],
+				"ask": "Dizer quem foi"
+			}
+		],
+		"reward": {
+			"gold": 180,
+			"xp": 380,
+			"by_choice": {
+				"tito": {
+					"items": [
+						{
+							"item_id": "health_potion",
+							"count": 3
+						}
+					]
+				}
+			}
+		}
+	},
+	"singing_wood": {
+		"name": "Madeira que canta",
+		"description": "Leve 3 Cascas Apodrecidas à Moradora Clara e volte com a resposta para Tonho.",
+		"giver_npc_id": "market_carpintaria_bastiao",
+		"return_to": "Tonho, Bastião do Carvalho",
+		"offer": [
+			"Fiz uma cama com madeira de Lenhafria. À noite ela geme. O casal devolveu a cama e quase devolveu o casamento.",
+			"A Clara entende de tora doente. Leve três cascas das árvores podres para ela comparar."
+		],
+		"done": [
+			"Banho de sal? Só isso? Vou salgar a oficina inteira. O gato vai adorar."
+		],
+		"steps": [
+			{
+				"type": "deliver",
+				"target": "lenhafria_moradora",
+				"target_name": "Moradora Clara (Lenhafria)",
+				"lines": [
+					"Deixe ver. Preta por dentro, e o veio vira contra a mão... É a mesma doença.",
+					"Diga ao Tonho para lavar a tora com sal grosso e secar sete dias. A madeira para de gemer. A gente se acostuma, mas os outros não."
+				],
+				"missing": [
+					"Preciso de três cascas das Árvores Apodrecidas para comparar."
+				],
+				"item": "rotten_bark",
+				"count": 3,
+				"ask": "Levar as cascas de Tonho"
+			}
+		],
+		"reward": {
+			"gold": 140,
+			"xp": 310,
+			"items": [
+				{
+					"item_id": "furn_bookshelf_bastiao",
+					"count": 1
+				}
+			]
+		}
+	},
+	"morning_scale": {
+		"name": "A escala da manhã",
+		"description": "Afine os três sinos de estrada na ordem que Nilo ensinou: grave, médio, agudo.",
+		"giver_npc_id": "bastiao_nilo",
+		"return_to": "Sineiro Nilo, Bastião do Carvalho",
+		"requires": "bell_bats",
+		"offer": [
+			"Sem os morcegos, o sino toca limpo. O problema é que agora ouço os outros três, os da estrada. Desafinados!",
+			"O grave fica ao sul, o médio ao leste e o agudo a oeste. Toque nessa ordem, do grave ao agudo. Fora de ordem, dói o dente."
+		],
+		"done": [
+			"Ouvi daqui! Grave, médio, agudo. Até o guarda parou de reclamar por um instante."
+		],
+		"steps": [
+			{
+				"type": "use",
+				"kind": "bell",
+				"verb": "Tocar",
+				"text": "Toque os sinos: sul, leste e oeste",
+				"points": [
+					{
+						"cell": [
+							4,
+							47
+						],
+						"label": "Sino grave"
+					},
+					{
+						"cell": [
+							49,
+							10
+						],
+						"label": "Sino médio"
+					},
+					{
+						"cell": [
+							-46,
+							2
+						],
+						"label": "Sino agudo"
+					}
+				],
+				"ordered": true,
+				"wrong": "Que barulho horrível. Recomece pelo grave, ao sul."
+			}
+		],
+		"reward": {
+			"gold": 130,
+			"xp": 290,
+			"items": [
+				{
+					"item_id": "ring_copper",
+					"count": 1
+				}
+			]
+		}
+	},
+	"night_watch": {
+		"name": "Vigília no portão",
+		"description": "Segure o portão sul do Bastião durante a noite.",
+		"giver_npc_id": "guard",
+		"return_to": "Guarda, Bastião do Carvalho",
+		"requires": "wolf_hunt",
+		"offer": [
+			"Três noites seguidas alguma coisa testou o portão sul. Não é lobo. Lobo não testa, lobo entra.",
+			"Meus homens estão gastos. Fique com o posto uma noite. Só uma."
+		],
+		"done": [
+			"Esqueletos? Subindo pelo sul? Vou precisar de mais lanças. E de mais coragem, mas essa o Ferreiro não faz."
+		],
+		"steps": [
+			{
+				"type": "defend",
+				"text": "Guarde o portão sul",
+				"cell": [
+					0,
+					36
+				],
+				"radius": 9,
+				"waves": [
+					[
+						{
+							"mob": "skeleton",
+							"count": 2
+						}
+					],
+					[
+						{
+							"mob": "goblin",
+							"count": 3
+						}
+					],
+					[
+						{
+							"mob": "skeleton",
+							"count": 3
+						},
+						{
+							"mob": "goblin_archer",
+							"count": 1
+						}
+					]
+				],
+				"period": "noite",
+				"verb": "Assumir o posto"
+			}
+		],
+		"reward": {
+			"gold": 200,
+			"xp": 430,
+			"items": [
+				{
+					"item_id": "iron_helmet",
+					"count": 1
+				}
+			]
+		}
+	},
+	"forest_patient": {
+		"name": "O paciente da floresta",
+		"description": "Encontre o lenhador ferido a oeste e traga-o vivo até a Curandeira.",
+		"giver_npc_id": "healer",
+		"return_to": "Curandeira, Bastião do Carvalho",
+		"requires": "herbal_remedy",
+		"offer": [
+			"Um lenhador mandou recado por um corvo: perna machucada, a oeste, sem conseguir andar sozinho.",
+			"Eu iria, mas não sei usar espada. Traga-o andando devagar. Se ele disser que está bem, não acredite."
+		],
+		"done": [
+			"Perna, costela e orgulho. O orgulho vai demorar mais. Você fez bem em não o deixar vir sozinho."
+		],
+		"steps": [
+			{
+				"type": "escort",
+				"npc": "lenhafria_mercador",
+				"name": "Lenhador Rufino",
+				"text": "Traga o lenhador ferido até a cidade",
+				"cell": [
+					-78,
+					7
+				],
+				"to": [
+					-14,
+					2
+				],
+				"radius": 4,
+				"ambush": [
+					{
+						"at": 0.25,
+						"mob": "wolf",
+						"count": 2
+					},
+					{
+						"at": 0.6,
+						"mob": "spider",
+						"count": 3
+					}
+				],
+				"verb": "Ajudar a levantar",
+				"start": "Rufino se apoia em você. Não vá longe dele."
+			}
+		],
+		"reward": {
+			"gold": 180,
+			"xp": 380,
+			"items": [
+				{
+					"item_id": "health_potion",
+					"count": 3
+				}
+			]
+		}
+	},
+	"winter_blanket": {
+		"name": "Remendo de família",
+		"description": "Leve 3 Peles de Lobo ao coureiro Davi e busque a manta pronta para Lia.",
+		"giver_npc_id": "bastiao_lia",
+		"return_to": "Costureira Lia, Bastião do Carvalho",
+		"requires": "seamstress_thread",
+		"offer": [
+			"Minha irmã vai ter um bebê em Lenhafria, e inverno lá não perdoa. Quero mandar uma manta.",
+			"O Davi, dos couros, curte peles melhor do que eu costuro. Leve três peles de lobo para ele."
+		],
+		"done": [
+			"Ficou macia. Já costurei o nome dentro. Só falta minha irmã escolher um nome. Costurei “Bebê”."
+		],
+		"steps": [
+			{
+				"type": "deliver",
+				"target": "market_couro_bastiao",
+				"target_name": "Davi (Bastião do Carvalho)",
+				"lines": [
+					"Para a irmã da Lia? Então não cobro. Dê uma volta no quarteirão... Pronto. Não me pergunte como, segredo do Baltar."
+				],
+				"missing": [
+					"Três peles de lobo, sem furo de flecha, se der."
+				],
+				"item": "wolf_pelt",
+				"count": 3,
+				"ask": "Levar as peles de Lia"
+			}
+		],
+		"reward": {
+			"gold": 120,
+			"xp": 260,
+			"items": [
+				{
+					"item_id": "furn_rug_bastiao",
+					"count": 1
+				}
+			]
+		}
+	},
+	"coach_wheel": {
+		"name": "A roda que foge",
+		"description": "Conserte a carroça quebrada na estrada do leste e volte de carona com qualquer cocheiro.",
+		"giver_npc_id": "bastiao_cocheiro",
+		"return_to": "Cocheiro Tomé, Bastião do Carvalho",
+		"offer": [
+			"Minha segunda carroça perdeu a roda na estrada do leste. O ajudante voltou a pé, chorando.",
+			"Ponha a roda no lugar. Depois faça uma viagem de carroça, qualquer uma, e me diga se o eixo range. O cliente nunca me conta a verdade."
+		],
+		"done": [
+			"Não rangeu? Nem na descida? Então o ajudante pode voltar a sorrir."
+		],
+		"steps": [
+			{
+				"type": "use",
+				"kind": "wreck",
+				"verb": "Consertar",
+				"text": "Conserte a carroça na estrada do leste",
+				"points": [
+					{
+						"cell": [
+							62,
+							8
+						],
+						"label": "Carroça sem roda",
+						"ambush": {
+							"mob": "goblin",
+							"count": 2
+						}
+					}
+				],
+				"hold": 3,
+				"keep": true
+			},
+			{
+				"type": "event",
+				"event": "travel",
+				"count": 1,
+				"text": "Faça uma viagem de carroça ou barco"
+			}
+		],
+		"reward": {
+			"gold": 140,
+			"xp": 310,
+			"items": [
+				{
+					"item_id": "stamina_potion",
+					"count": 3
+				}
+			]
+		}
+	},
+	"peddler_crates": {
+		"name": "Quem perde, acha",
+		"description": "Recupere as três caixas que caíram da carga do Vendedor.",
+		"giver_npc_id": "merchant",
+		"return_to": "Vendedor, Bastião do Carvalho",
+		"offer": [
+			"Vim da estrada com doze caixas e cheguei com nove. Eu conto muito bem quando é prejuízo.",
+			"Devem ter caído ao sul e a oeste, onde a estrada sacode. Traga o que achar. Se abrir uma, finja que não abriu."
+		],
+		"done": [
+			"Poções, corda e... isto não é meu. Fique com isso, por favor. Antes que se mexa."
+		],
+		"steps": [
+			{
+				"type": "use",
+				"kind": "crate",
+				"verb": "Recolher",
+				"text": "Recolha as caixas perdidas",
+				"points": [
+					{
+						"cell": [
+							-26,
+							41
+						],
+						"label": "Caixa de poções"
+					},
+					{
+						"cell": [
+							-52,
+							10
+						],
+						"label": "Caixa de cordas",
+						"ambush": {
+							"mob": "spider",
+							"count": 2
+						}
+					},
+					{
+						"cell": [
+							18,
+							52
+						],
+						"label": "Caixa que faz barulho",
+						"lines": [
+							"Alguma coisa arranha por dentro. Você decide carregar de longe do corpo."
+						]
+					}
+				]
+			}
+		],
+		"reward": {
+			"gold": 110,
+			"xp": 240,
+			"items": [
+				{
+					"item_id": "small_health_potion",
+					"count": 4
+				},
+				{
+					"item_id": "small_mana_potion",
+					"count": 4
+				}
+			]
+		}
+	},
+	"strange_wares": {
+		"name": "Mercadoria sem origem",
+		"description": "Leve a caixa lacrada de Corin até Selma, na estalagem de Altarrubra.",
+		"giver_npc_id": "inn_trader_bastiao",
+		"return_to": "Corin, Bastião do Carvalho",
+		"offer": [
+			"Nós, viajantes, temos uma regra: cada caixa passa por cinco mãos e ninguém pergunta o que é.",
+			"Esta aqui está na segunda mão. A próxima é a Selma, na estalagem de Altarrubra. Você me faria um favor e quebraria só um pouquinho da regra."
+		],
+		"done": [
+			"Chegou à Selma? Ótimo. Eu também não sei o que tem dentro, se serve de consolo."
+		],
+		"steps": [
+			{
+				"type": "talk",
+				"target": "inn_trader_altarrubra",
+				"target_name": "Selma (Altarrubra)",
+				"lines": [
+					"Uma caixa do Corin! Sacudiu? Não? Que pena, eu esperava que você soubesse.",
+					"Diga a ele que a terceira mão recebeu. E que ele me deve um jantar."
+				],
+				"reply": "Eu aviso.",
+				"ask": "Entregar a caixa de Corin"
+			}
+		],
+		"reward": {
+			"gold": 290,
+			"xp": 700,
+			"items": [
+				{
+					"item_id": "ring_copper",
+					"count": 1
+				},
+				{
+					"item_id": "stamina_potion",
+					"count": 2
+				}
+			]
+		}
+	},
+	"last_page": {
+		"name": "A última página",
+		"description": "Desça à Cripta e recupere as três páginas arrancadas do livro da loja.",
+		"giver_npc_id": "market_magia_bastiao",
+		"return_to": "Itens mágicos, Bastião do Carvalho",
+		"requires": "rat_problem",
+		"offer": [
+			"Um cliente alugou um livro. Alugou! E devolveu sem as três últimas páginas. Foram parar na cripta, com o cliente.",
+			"As páginas não queimam, não molham e não perdoam quem lê em voz alta. Traga-as de boca fechada."
+		],
+		"done": [
+			"Uma, duas, três. E você leu, não leu? Está com a orelha azul. Passa até domingo."
+		],
+		"steps": [
+			{
+				"type": "use",
+				"kind": "clue",
+				"verb": "Recolher",
+				"text": "Recolha as páginas na Cripta",
+				"points": [
+					{
+						"cell": [
+							20,
+							11
+						],
+						"label": "Página 212",
+						"lines": [
+							"“...e por isso nunca se deve abrir a tampa pelo lado de dentro.”"
+						]
+					},
+					{
+						"cell": [
+							36,
+							20
+						],
+						"label": "Página 213",
+						"lines": [
+							"“O guardião não dorme. Ele espera que você pense que dorme.”"
+						]
+					},
+					{
+						"cell": [
+							46,
+							10
+						],
+						"label": "Página 214",
+						"lines": [
+							"“Fim.” Embaixo, em outra letra: “será?”"
+						]
+					}
+				],
+				"map": "crypt"
+			}
+		],
+		"reward": {
+			"gold": 190,
+			"xp": 410,
+			"items": [
+				{
+					"item_id": "apprentice_tome",
+					"count": 1
+				},
+				{
+					"item_id": "mana_potion",
+					"count": 2
+				}
+			]
+		}
+	}
+}

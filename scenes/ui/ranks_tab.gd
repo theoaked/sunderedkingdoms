@@ -90,11 +90,20 @@ func _show_faction(id: String) -> void:
 	_label(_details, giver, &"MutedLabel")
 	_details.add_child(HSeparator.new())
 	var items := Reputation.stock(id)
+	var grid := GridContainer.new()
+	grid.columns = 2
+	grid.add_theme_constant_override("h_separation", 8)
+	grid.add_theme_constant_override("v_separation", 8)
+	_details.add_child(grid)
 	for i in quests.size():
+		var perk := Reputation.perk_text(id, i + 1)
+		if not perk.is_empty():
+			_perk(grid, id, i, perk, level)
+			continue
 		var card := PanelContainer.new()
 		card.theme_type_variation = &"InsetPanel"
-		card.size_flags_vertical = SIZE_EXPAND_FILL
-		_details.add_child(card)
+		card.size_flags_horizontal = SIZE_EXPAND_FILL
+		grid.add_child(card)
 		var body := VBoxContainer.new()
 		body.size_flags_vertical = SIZE_SHRINK_CENTER
 		card.add_child(body)
@@ -103,22 +112,41 @@ func _show_faction(id: String) -> void:
 		var rank := _label(row, "Rank %d  ·  %s" % [i + 1, Reputation.rank_name(id, i + 1)], &"HeaderLabel")
 		rank.size_flags_horizontal = SIZE_EXPAND_FILL
 		var unlocked := level >= i + 1
-		var status := _label(row, "Compra liberada" if unlocked else "Bloqueado", &"MutedLabel")
+		var status := _label(row, "Liberado" if unlocked else "Bloqueado", &"MutedLabel")
 		if unlocked:
 			status.add_theme_color_override("font_color", GREEN)
 		var quest := quests[i]
-		var progress := "A iniciar"
-		match QuestLog.get_status(quest):
-			QuestLog.Status.ACTIVE: progress = QuestLog.describe_progress(quest)
-			QuestLog.Status.COMPLETABLE: progress = "Volte para entregar"
-			QuestLog.Status.COMPLETED: progress = "Concluída"
-		_label(body, "%s  ·  %s" % [QuestDB.get_quest(quest).name, progress])
+		_label(body, "%s  ·  %s" % [QuestDB.get_quest(quest).name, _progress(quest)])
 		for entry: Dictionary in items:
 			if int(entry.rank) == i + 1:
 				_reward(body, entry)
 	var vendor := "Intendente da guilda" if guild else "Intendente da corte"
 	var room := "na sala da guilda" if guild else "no palácio"
-	_label(_details, "Cada entrega libera um item. Procure o %s %s." % [vendor, room], &"MutedLabel")
+	_label(_details, "Cada missão entregue sobe um rank. Os itens ficam com o %s %s." % [vendor, room], &"MutedLabel")
+
+func _progress(quest: String) -> String:
+	match QuestLog.get_status(quest):
+		QuestLog.Status.ACTIVE: return "Em andamento"
+		QuestLog.Status.COMPLETABLE: return "Volte para entregar"
+		QuestLog.Status.COMPLETED: return "Concluída"
+	return "A iniciar"
+
+## Posto que dá um privilégio na cidade, em vez de um item.
+func _perk(parent: Control, id: String, i: int, perk: String, level: int) -> void:
+	var card := PanelContainer.new()
+	card.theme_type_variation = &"InsetPanel"
+	card.size_flags_horizontal = SIZE_EXPAND_FILL
+	parent.add_child(card)
+	var body := VBoxContainer.new()
+	body.add_theme_constant_override("separation", 0)
+	card.add_child(body)
+	_label(body, "Rank %d  ·  %s" % [i + 1, Reputation.rank_name(id, i + 1)], &"HeaderLabel")
+	var quest: String = Reputation.quest_ids(id)[i]
+	for line: String in ["%s  ·  %s" % [QuestDB.get_quest(quest).name, _progress(quest)], perk]:
+		var label := _label(body, line, &"MutedLabel" if line != perk else &"")
+		label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		if line == perk and level >= i + 1:
+			label.add_theme_color_override("font_color", GREEN)
 
 func _reward(parent: Control, entry: Dictionary) -> void:
 	var item := String(entry.item_id)

@@ -1,0 +1,642 @@
+{
+	"bastiao": {
+		"gold": 90,
+		"xp": 200,
+		"cards": {
+			"hunt": [
+				{
+					"mob": "wolf",
+					"count": 5,
+					"place": "Bosque dos Lobos"
+				},
+				{
+					"mob": "goblin",
+					"count": 6,
+					"place": "Acampamento Goblin"
+				},
+				{
+					"mob": "spider",
+					"count": 5,
+					"place": "matas do leste"
+				}
+			],
+			"gather": [
+				{
+					"item": "spider_silk",
+					"count": 4,
+					"who": "A Costureira Lia"
+				},
+				{
+					"item": "wolf_pelt",
+					"count": 4,
+					"who": "O coureiro Davi"
+				},
+				{
+					"item": "bat_wing",
+					"count": 5,
+					"who": "A loja de poções"
+				}
+			],
+			"express": [
+				{
+					"target": "musgo_ancia",
+					"target_name": "Anciã Raiz",
+					"place": "Aldeia do Musgo",
+					"limit": 200
+				},
+				{
+					"target": "lenhafria_moradora",
+					"target_name": "Moradora Clara",
+					"place": "Lenhafria",
+					"limit": 200
+				},
+				{
+					"target": "corvos_pescadora",
+					"target_name": "Pescadora Nena",
+					"place": "Vau dos Corvos",
+					"limit": 220
+				}
+			],
+			"patrol": [
+				{
+					"place": "Bastião do Carvalho",
+					"cells": [
+						[
+							28,
+							-22
+						],
+						[
+							-26,
+							-27
+						],
+						[
+							-29,
+							29
+						]
+					]
+				},
+				{
+					"place": "estrada do norte",
+					"cells": [
+						[
+							6,
+							-51
+						],
+						[
+							-4,
+							-80
+						],
+						[
+							8,
+							-105
+						]
+					]
+				}
+			],
+			"wanted": [
+				{
+					"mob": "goblin",
+					"name": "Orelha-Rasgada",
+					"cell": [
+						66,
+						-29
+					],
+					"place": "o leste do Bastião",
+					"power": 2.4
+				},
+				{
+					"mob": "wolf",
+					"name": "Uivo-Rouco",
+					"cell": [
+						-20,
+						-54
+					],
+					"place": "o Bosque dos Lobos",
+					"power": 2.4
+				},
+				{
+					"mob": "orc",
+					"name": "Grumo, o Lento",
+					"cell": [
+						51,
+						-20
+					],
+					"place": "a mata a leste",
+					"power": 2.4
+				}
+			]
+		}
+	},
+	"altarrubra": {
+		"gold": 190,
+		"xp": 520,
+		"cards": {
+			"hunt": [
+				{
+					"mob": "plains_goblin",
+					"count": 6,
+					"place": "Trigal Cinzento"
+				},
+				{
+					"mob": "wild_boar",
+					"count": 5,
+					"place": "Altarrubra"
+				},
+				{
+					"mob": "plains_wolf",
+					"count": 6,
+					"place": "estrada do porto"
+				}
+			],
+			"gather": [
+				{
+					"item": "boar_tusk",
+					"count": 4,
+					"who": "O Entalhador Ivo"
+				},
+				{
+					"item": "plains_wolf_pelt",
+					"count": 4,
+					"who": "A coureira Íria"
+				},
+				{
+					"item": "plains_goblin_ear",
+					"count": 6,
+					"who": "A guarda da cidade"
+				}
+			],
+			"express": [
+				{
+					"target": "vau_sereno_barqueiro",
+					"target_name": "Barqueiro Ivo",
+					"place": "Vau Sereno",
+					"limit": 260
+				},
+				{
+					"target": "trigal_camponesa",
+					"target_name": "Camponesa Rosa",
+					"place": "Trigal Cinzento",
+					"limit": 320
+				},
+				{
+					"target": "moinho_moleira",
+					"target_name": "Moleira Dalva",
+					"place": "Moinho do Enforcado",
+					"limit": 380
+				}
+			],
+			"patrol": [
+				{
+					"place": "campos de Altarrubra",
+					"cells": [
+						[
+							351,
+							-30
+						],
+						[
+							366,
+							14
+						],
+						[
+							310,
+							24
+						]
+					]
+				},
+				{
+					"place": "estrada do Vau Sereno",
+					"cells": [
+						[
+							340,
+							-51
+						],
+						[
+							359,
+							-70
+						],
+						[
+							375,
+							-94
+						]
+					]
+				}
+			],
+			"wanted": [
+				{
+					"mob": "bandit",
+					"name": "Navalha Zeca",
+					"cell": [
+						372,
+						24
+					],
+					"place": "a estrada do porto",
+					"power": 2.4
+				},
+				{
+					"mob": "wild_boar",
+					"name": "Quebra-Cerca",
+					"cell": [
+						300,
+						-34
+					],
+					"place": "os trigais",
+					"power": 2.4
+				},
+				{
+					"mob": "troll",
+					"name": "Pedregulho",
+					"cell": [
+						336,
+						100
+					],
+					"place": "as colinas do sul",
+					"power": 2.4
+				}
+			]
+		}
+	},
+	"porto_bruma": {
+		"gold": 330,
+		"xp": 900,
+		"cards": {
+			"hunt": [
+				{
+					"mob": "bandit",
+					"count": 6,
+					"place": "Porto da Bruma"
+				},
+				{
+					"mob": "plains_goblin",
+					"count": 7,
+					"place": "estrada do porto"
+				},
+				{
+					"mob": "plains_wolf",
+					"count": 7,
+					"place": "colinas da costa"
+				}
+			],
+			"gather": [
+				{
+					"item": "stolen_pouch",
+					"count": 4,
+					"who": "A Escrivã Alda"
+				},
+				{
+					"item": "plains_wolf_pelt",
+					"count": 5,
+					"who": "O coureiro Téo"
+				},
+				{
+					"item": "troll_hide",
+					"count": 2,
+					"who": "O estaleiro"
+				}
+			],
+			"express": [
+				{
+					"target": "cruz_viuva",
+					"target_name": "Viúva Celeste",
+					"place": "Cruz das Viúvas",
+					"limit": 340
+				},
+				{
+					"target": "campo_ossos_coveiro",
+					"target_name": "Coveira Ágata",
+					"place": "Campo dos Ossos",
+					"limit": 320
+				},
+				{
+					"target": "estrada_raul",
+					"target_name": "Tropeiro Raul",
+					"place": "estrada do porto",
+					"limit": 400
+				}
+			],
+			"patrol": [
+				{
+					"place": "costa do porto",
+					"cells": [
+						[
+							600,
+							70
+						],
+						[
+							590,
+							109
+						],
+						[
+							630,
+							124
+						]
+					]
+				},
+				{
+					"place": "estrada da Cruz",
+					"cells": [
+						[
+							580,
+							84
+						],
+						[
+							545,
+							74
+						],
+						[
+							505,
+							67
+						]
+					]
+				}
+			],
+			"wanted": [
+				{
+					"mob": "bandit",
+					"name": "Capitã Gancho",
+					"cell": [
+						596,
+						120
+					],
+					"place": "a praia do sul",
+					"power": 2.4
+				},
+				{
+					"mob": "troll",
+					"name": "Come-Âncora",
+					"cell": [
+						639,
+						30
+					],
+					"place": "os rochedos do norte",
+					"power": 2.4
+				},
+				{
+					"mob": "orc",
+					"name": "Maré-Ruim",
+					"cell": [
+						575,
+						140
+					],
+					"place": "os charcos do sul",
+					"power": 2.4
+				}
+			]
+		}
+	},
+	"solmorto": {
+		"gold": 520,
+		"xp": 1500,
+		"cards": {
+			"hunt": [
+				{
+					"mob": "jackal",
+					"count": 7,
+					"place": "Oásis da Viúva"
+				},
+				{
+					"mob": "sand_skeleton",
+					"count": 7,
+					"place": "Solmorto"
+				},
+				{
+					"mob": "sand_spider",
+					"count": 7,
+					"place": "Duna Partida"
+				}
+			],
+			"gather": [
+				{
+					"item": "mummy_wrappings",
+					"count": 4,
+					"who": "A Tecelã Nara"
+				},
+				{
+					"item": "jackal_pelt",
+					"count": 5,
+					"who": "A coureira Zara"
+				},
+				{
+					"item": "sand_spider_silk",
+					"count": 5,
+					"who": "O Alfaiate Zafir"
+				}
+			],
+			"express": [
+				{
+					"target": "duna_pastora",
+					"target_name": "Pastora Yara",
+					"place": "Duna Partida",
+					"limit": 360
+				},
+				{
+					"target": "oasis_viuvo",
+					"target_name": "Velho Karim",
+					"place": "Oásis da Viúva",
+					"limit": 360
+				},
+				{
+					"target": "ponte_pedreiro",
+					"target_name": "Pedreira Olga",
+					"place": "Ponte Quebrada",
+					"limit": 360
+				}
+			],
+			"patrol": [
+				{
+					"place": "poços de Solmorto",
+					"cells": [
+						[
+							179,
+							177
+						],
+						[
+							184,
+							222
+						],
+						[
+							134,
+							224
+						]
+					]
+				},
+				{
+					"place": "estrada da Duna",
+					"cells": [
+						[
+							195,
+							205
+						],
+						[
+							230,
+							219
+						],
+						[
+							261,
+							231
+						]
+					]
+				}
+			],
+			"wanted": [
+				{
+					"mob": "giant_scorpion",
+					"name": "Ferrão-de-Vidro",
+					"cell": [
+						130,
+						178
+					],
+					"place": "as dunas do oeste",
+					"power": 2.4
+				},
+				{
+					"mob": "mummy",
+					"name": "O Escriba Calado",
+					"cell": [
+						200,
+						244
+					],
+					"place": "a tumba",
+					"power": 2.4
+				},
+				{
+					"mob": "nomad_raider",
+					"name": "Sombra de Lua Seca",
+					"cell": [
+						251,
+						167
+					],
+					"place": "as Tendas da Lua Seca",
+					"power": 2.4
+				}
+			]
+		}
+	},
+	"fortefrio": {
+		"gold": 850,
+		"xp": 2700,
+		"cards": {
+			"hunt": [
+				{
+					"mob": "snow_wolf",
+					"count": 7,
+					"place": "Fortefrio"
+				},
+				{
+					"mob": "frost_skeleton",
+					"count": 7,
+					"place": "estradas de neve"
+				},
+				{
+					"mob": "ice_troll",
+					"count": 4,
+					"place": "Lareira Velha"
+				}
+			],
+			"gather": [
+				{
+					"item": "snow_wolf_pelt",
+					"count": 5,
+					"who": "O coureiro Bram"
+				},
+				{
+					"item": "ice_gel",
+					"count": 5,
+					"who": "A Boticária Saga"
+				},
+				{
+					"item": "yeti_fur",
+					"count": 3,
+					"who": "A Estalajadeira Gerda"
+				}
+			],
+			"express": [
+				{
+					"target": "lareira_velha",
+					"target_name": "Velha Ingrid",
+					"place": "Lareira Velha",
+					"limit": 400
+				},
+				{
+					"target": "nevasca_moradora",
+					"target_name": "Moradora Freya",
+					"place": "Aldeia da Nevasca",
+					"limit": 480
+				},
+				{
+					"target": "pico_siv",
+					"target_name": "Alpinista Siv",
+					"place": "picos do norte",
+					"limit": 420
+				}
+			],
+			"patrol": [
+				{
+					"place": "muralhas de Fortefrio",
+					"cells": [
+						[
+							185,
+							-246
+						],
+						[
+							122,
+							-236
+						],
+						[
+							159,
+							-196
+						]
+					]
+				},
+				{
+					"place": "estrada da Lareira",
+					"cells": [
+						[
+							196,
+							-215
+						],
+						[
+							233,
+							-197
+						],
+						[
+							263,
+							-180
+						]
+					]
+				}
+			],
+			"wanted": [
+				{
+					"mob": "snow_wolf",
+					"name": "Presa de Vidro",
+					"cell": [
+						199,
+						-252
+					],
+					"place": "as muralhas",
+					"power": 2.4
+				},
+				{
+					"mob": "ice_troll",
+					"name": "Avô-Nevasca",
+					"cell": [
+						118,
+						-254
+					],
+					"place": "as colinas do norte",
+					"power": 2.4
+				},
+				{
+					"mob": "yeti",
+					"name": "O Que Derruba Pedras",
+					"cell": [
+						233,
+						-276
+					],
+					"place": "os picos do norte",
+					"power": 2.0
+				}
+			]
+		}
+	}
+}

@@ -17,7 +17,8 @@ mago de batalha, feiticeiro, necromante, bruxo, druida, xamã, curandeiro),
 491 nós (109 ativas e 382 passivas) com invisibilidade, armadilhas, investida,
 encantamentos de arma, invocações, transmutação (lobo, urso, corvo, até
 virar o inimigo), portais, maldições, ressurreição… Qualquer item serve
-para qualquer personagem. O mundo tem **100 NPCs** e **37 missões**.
+para qualquer personagem. O mundo tem **100 NPCs** com falas próprias e
+**213 missões** (ver [Missões por etapas](#missões-por-etapas)), além de contratos novos todo dia.
 Os biomas ganharam **11 dungeons** com chefes e baús, **12 lojas**
 novas e **viagem rápida** de carroça e barco. Ver [Testar a
 v9](#testar-a-v9-personagem-sem-classe-e-árvore-livre), [Testar a v7 parte
@@ -248,9 +249,9 @@ de fundo fica mais baixo. O jogo usa apenas efeitos e ambientes, sem música.
 ### Modo de teste (ouro e talentos)
 
 Em **Esc → Opções**, você pode ocultar a mira e ajustar o multiplicador
-de XP de **0,25× a 10×**. Sem a mira, o cursor normal continua disponível.
-O padrão de **0,25×** dá 25 XP a cada 100 de combate e missões. Selecione
-**0,5×** para voltar ao ritmo anterior. Essas preferências são compartilhadas
+de XP de **5% a 1000%**, de 5% em 5% (segure o botão para avançar rápido). Sem a mira, o cursor normal continua disponível.
+O padrão de **25%** dá 25 XP a cada 100 de combate e missões. Selecione
+**50%** para voltar ao ritmo anterior. Essas preferências são compartilhadas
 entre partidas e ficam em `user://options.cfg`.
 
 Quando o modo de teste está ativo, o mesmo menu permite ligar o **Godmode**
@@ -314,16 +315,14 @@ ligado. Roteiro rápido:
 4. **Loot por tier**: mate mobs na Cripta/Caverna; o corpo traz, além do
    loot fixo do mob, ouro e às vezes poções/itens extras do tier da região.
    Matar mob acima do seu level rende mais.
-5. **Lendários**. Só chefes podem derrubá-los. Na Cripta, o chefe tem
-   3% de chance antes do bônus de nível. Três baús de exploração em áreas
-   avançadas também concedem um lendário disponível do bioma. Para testar
+5. **Lendários**. Só chefes de nível 60 ou mais podem derrubá-los, e dois
+   baús da cratera também dão um. Para testar
    o equipamento, use **Esc → Opções → Recursos de teste**. Para validar
    o sorteio de chefes, rode `check_v7_integration.gd`. Com um lendário
    equipado, o arco do golpe, o projétil e o número de dano saem **na cor
    do elemento**; no inventário o nome e a borda do slot ficam
    **laranja**; o tooltip lista os efeitos (◆) e "Único"; no chão ele
-   brilha. Como cada lendário é único por save, depois de cair os 3 da
-   floresta não cai mais nenhum de floresta naquele save.
+   brilha. Cada lendário é único por save.
 
 ### Testar a v7 parte 2 (mundo grande)
 
@@ -373,9 +372,8 @@ Roteiro:
 	(que na parte 2 mostravam "Em breve") **abriram na parte 4** — ver
 	[Testar a v7 parte 4](#testar-a-v7-parte-4-dungeons-por-bioma). A
 	Cripta e a Caverna funcionam como antes.
-11. **Lendários de todos os biomas**: agora há regiões de Planícies,
-	Deserto, Neve e Cataclismo, então os lendários desses biomas também
-	podem cair (continua raro).
+11. **Lendários de todos os biomas**: os chefes da Neve e da cratera
+	(nível 60+) sorteiam também os da Floresta, das Planícies e do Deserto.
 12. **Desempenho**: mobs só existem perto de você (~40 tiles). Longe, o
 	ponto de mob "dorme"; ao voltar, os mobs reaparecem.
 
@@ -1149,8 +1147,8 @@ morte e deixam um **corpo** com o loot já sorteado.
 5. **Loot por região** (v7): além do loot fixo do mob (`mobs.json`), o
    corpo recebe o loot extra do **tier** da região (ouro, poções, às vezes
    um equipamento raro). Matar um mob **acima do seu nível** aumenta
-   o ouro e a chance de equipamentos raros. Só os chefes têm um sorteio
-   adicional de lendário do bioma.
+   o ouro e a chance de equipamentos raros. Chefes de nível 60 ou mais têm
+   um sorteio adicional de lendário.
 
 ## Equipamento e aparência
 
@@ -1536,20 +1534,37 @@ lugar**:
  [Sudoeste]          [Sul]                     [Sudeste]
 ```
 
-- **Cidade (zona segura)**: no centro, cercada por muralha, com portões ao
-  **norte, sul e leste**. Lá ficam os 6 NPCs, a praça com fonte, 4 casas e
+- **Cidade (zona segura)**: no centro, cercada por muralha com **11 portões**
+  (as outras quatro cidades têm 10). Uma estrada em anel liga todos eles às
+  estradas do mundo. Lá ficam os 6 NPCs, a praça com fonte, 4 casas e
   um lago. **Nenhum mob nasce dentro dos muros** e os que perseguem você até
   lá desistem e voltam.
 - **Arredores**: uma estrada em anel contorna a muralha; dela saem trilhas
   para **clareiras** na floresta, onde ficam os mobs (ver [Mobs](#mobs)).
-- **Entrada da Cripta**: escada no **cemitério a noroeste** (saia pelo
-  portão norte, siga o anel para oeste e pegue a trilha do canto noroeste).
+- **Entrada da Cripta**: escada no **cemitério a noroeste**, em frente ao
+  portão norte da corte (ou siga o anel para oeste a partir do portão norte).
   Chegando na escada aparece "E para descer à Cripta".
 - **Entrada da Caverna**: bem mais longe, a **nordeste além da floresta** —
   vá até a clareira nordeste (goblins) e continue pela trilha que sai dela.
   Prompt: "E para entrar na Caverna".
 - Na troca de mapa a tela escurece rapidamente e o nome do lugar aparece no
   topo. O minimapa mostra as escadas em **ciano**.
+
+### Encontros ao acaso
+
+Nas estradas e cidades surgem **16 tipos** de encontro, um por vez e no máximo
+8 por dia do jogo, conforme a hora:
+
+- **Na estrada**: patrulha (acompanhe-a, se a corte conhece você), assaltantes
+  (pague, lute ou intimide), destroços de uma caravana com os atacantes ainda
+  por perto, mercador ambulante, viajante ferido (às vezes é isca), peregrinos,
+  guardas em combate, viajante em fuga, pedágio falso, caçador de recompensas e
+  uma luz misteriosa à noite.
+- **Na cidade**: batedor de carteira, arauto com as notícias do dia, músico,
+  jogo de dados e discussão na padaria.
+
+Dar as costas a um assaltante vira luta. Emboscadas não acontecem à vista de uma
+cidade ou vila, nem com a vida abaixo da metade.
 
 ## Dungeons e chefes
 
@@ -1627,8 +1642,8 @@ Chegue perto e aperte `E` / `A`. Cada baú abre **uma única vez por save**.
 
 - Há **25 baús de exploração** nos cinco biomas. Os das áreas iniciais
   trazem suprimentos e equipamentos simples. Em áreas de nível alto há
-  épicos. Três tesouros em regiões de nível mínimo 55 ou superior também
-  entregam um lendário do bioma se ainda houver algum disponível. Se a
+  épicos. Dois tesouros da cratera também entregam um lendário se ainda
+  houver algum disponível. Se a
   mochila estiver cheia, o baú permanece fechado até caber todo o conteúdo.
 - Os **baús de masmorra** ficam na sala do chefe. Os itens que não cabem
   na mochila caem no chão ao lado.
@@ -1670,7 +1685,7 @@ um bairro ao sul da muralha com três construções:
 Você acorda às 6 (de dia, dorme 8 h) com vida, mana e vigor cheios e **+10% de
 XP por 24 horas do jogo**. O sono volta 12 h depois de acordar.
 
-**Comprar a casa.** Conclua as duas missões da corte e fale com o rei ou líder:
+**Comprar a casa.** Conclua as duas primeiras missões da corte e fale com o rei ou líder:
 
 | Cidade | Preço |
 |---|---|
@@ -1739,11 +1754,43 @@ As Ruínas de Valgelo não têm NPCs.
 
 ## Quests
 
-As **37 missões** ficam em `data/quests.json`. Você pode aceitar várias de
+São **213 missões**: 58 pedidos simples em `data/quests.json` e 155 missões por
+etapas em `data/quests/`. Você pode aceitar várias de
 uma vez. O painel abaixo do minimapa e os mapas mostram até três objetivos
 por vez. Abra a aba **Missões** do [menu de personagem](#menu-de-personagem-abas)
 e pressione **A**, **Enter** ou clique em uma missão para colocá-la em
 primeiro lugar. O destaque dourado fica salvo com a partida.
+
+### Missões por etapas
+
+Fale com quem tem **!** sobre a cabeça e escolha **Missão: nome**. O painel do
+HUD mostra só a etapa atual. O diário guarda as etapas já cumpridas e a sua
+decisão. O marcador do mapa muda a cada etapa.
+
+| Etapa | O que fazer |
+|---|---|
+| Conversar, entregar | Procurar alguém, às vezes em outra cidade, com itens ou ouro |
+| Usar | Interagir (`E` / `A`) com os pontos marcados: plantar, acender, minerar, tocar sinos, examinar pistas. Fique parado até terminar; andar ou levar dano interrompe |
+| Ordem certa | Runas, sinos e comportas que só aceitam uma sequência. A pista está na conversa. Errar volta ao começo |
+| Escoltar | A pessoa segue você. Se ela cair ou ficar longe demais, volte ao começo da escolta |
+| Defender | Segure um lugar por ondas. Sair de perto ou morrer reinicia a defesa |
+| Caçar | Uma criatura com nome próprio, mais forte, que aparece perto do covil |
+| Decidir | Sua escolha muda a recompensa e, em três missões, abre uma missão que a outra escolha não abre |
+| Dormir, viajar | Use uma cama ou uma carroça, trenó ou barco |
+
+Algumas etapas só valem **de manhã, à tarde ou à noite**. Outras têm **prazo** em
+horas do jogo, que corre também durante as viagens. Quem perde o prazo fala com
+quem pediu e tenta de novo; nenhuma missão se perde.
+
+**A estrela caída** é a história que liga os cinco reinos. São dez capítulos, que
+vão do Bastião ao Coração da Cratera, com dois finais. Começa com o Mestre Arcano, depois
+de **Três runas mudas**.
+
+### Contratos do dia
+
+Cada guilda tem um quadro (**Contratos do dia**) que muda à meia-noite: caça,
+encomenda, entrega urgente, ronda e procurado. São três por dia, até três
+abertos ao mesmo tempo. O diário permite abandonar um contrato.
 
 ### Pedidos independentes
 
@@ -1890,7 +1937,7 @@ aberta o jogo **pausa**.
 ### Reputação nas cidades e guildas
 
 Em cada uma das cinco cidades, o líder e o mestre da guilda oferecem
-duas missões cada. Entregue a missão para subir um rank com quem fez o
+seis missões cada, em sequência. Entregue a missão para subir um rank com quem fez o
 pedido. A reputação da cidade e a da guilda são independentes. O diário
 também reconhece entregas feitas em partidas antigas.
 
@@ -1898,6 +1945,15 @@ também reconhece entregas feitas em partidas antigas.
 |---|---|---|---|
 | Intendente da corte, no palácio | Visitante | Aliado · manto | Campeão · escudo |
 | Intendente da guilda, na sala da guilda | Aspirante | Membro · luvas | Veterano · botas |
+
+Os ranks 3 a 6 dão privilégios naquela cidade:
+
+| Rank | Corte | Guilda |
+|---|---|---|
+| 3 | Protetor · 5% de desconto nas lojas | Batedor · contratos pagam 15% a mais |
+| 4 | Conselheiro · quarto de graça na estalagem | Capitão · quarto contrato por dia |
+| 5 | Guardião · 10% de desconto | Mestre · contratos pagam 30% a mais |
+| 6 | Herói · 15% de desconto | Grão-mestre · quinto contrato e 50% a mais |
 
 As peças são exclusivas de cada sede. As anteriores continuam à venda
 quando você sobe de rank. Consulte preços, atributos e a próxima missão
@@ -2056,9 +2112,11 @@ pelo `tools/build_overworld.gd` — não edite à mão (ver
 15 itens **únicos** (3 por bioma), com nome e borda **laranja**. Cada um
 só existe **uma vez por save**: depois que caiu, não cai de novo (salvo se
 o corpo sumir sem você pegar — aí ele volta ao sorteio). Nenhum exige
-level. Cada um cai só em regiões do **seu bioma** (a Cripta e a Caverna
-usam `loot_biome` floresta). Desde a v7 parte 2 o mundo tem regiões dos
-5 biomas, então **todos os 15** podem cair.
+level. São da **reta final**: só chefes de **nível 60 ou mais** (Cripta
+Congelada, Caverna do Wyrm Branco, Coração da Cratera e Abismo de Cinzas) e
+dois baús da cratera os dão. Esses chefes sorteiam os do próprio bioma e
+também os da Floresta, das Planícies e do Deserto, então **todos os 15**
+podem cair.
 
 | Lendário | Bioma | Slot | Classe | Bônus | Efeitos |
 |---|---|---|---|---|---|
@@ -2253,6 +2311,11 @@ falhas**, save isolado):
 | `check_hud_v8.gd` | (v8) orbes, vigor, XP, faixa de nível, selo, nada se sobrepõe (com `--shots=` sem `--headless`: prints) | 142 ok |
 | `check_controls_v8.gd` | (v8) ataque padrão, seletor, travar mira, input map sem teclas repetidas | 81 ok |
 | `check_menu_v8.gd` | (v8) menu com abas, inventário, Skills, Missões, loja e saque (com `--shots=`: prints) | 115 ok |
+| `check_road_events.gd` | os 16 encontros do começo ao fim, com cada escolha, ritmo, save no meio e limpeza (com `--shots=`: prints) | 756 ok |
+| `check_city_roads.gd` | portões das cidades, rede de estradas até cidades, vilas, Cripta, Caverna e masmorras, e enquadramento das salas de chefe (com `--shots=`: prints) | 351 ok |
+| `check_quest_steps.gd` | casos difíceis das etapas: ordem, período, prazo, escolta, defesa, caça, decisão, contratos, save no meio, diário e HUD (com `--shots=`: prints) | 67 ok |
+| `check_quest_content_<arquivo>.gd` | joga cada missão de `data/quests/<arquivo>.json` do aceite à recompensa e valida os dados. `check_quest_content.gd` joga todas (`--only=<parte do id>` filtra) | 0 falhas |
+| `check_contracts.gd` | joga todas as fichas de `data/contracts.json` | 595 ok |
 | `check_dungeons_v7.gd` | (v7 parte 4) as 11 dungeons: mapa, regiões, população, chefe, baú, entrada e volta (`FromDungeon_<id>`) | 496 ok |
 | `check_cities_v7.gd` | (v7 parte 5) NPCs nas cidades/vilarejos, lojas, carroça e barco (preço, só visitados), confirmação de lendário, F8 (com `--shots=`: prints) | 886 ok |
 | `check_skills_v9.gd` | (v9 S) skills, fórmulas, pontos, criação, arquétipo, kit, sem trava de classe, migração v3 → v4 | 258 ok |

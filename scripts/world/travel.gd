@@ -169,4 +169,5 @@ static func _arrive(tree: SceneTree, dest: Vector2i, to_id: String, length: floa
 	if cam:
 		cam.reset_smoothing()
 	GameClock.advance(length)
+	EventBus.world_event.emit("travel")
 	EventBus.toast_requested.emit("Você chegou: %s, às %s" % [stop_name(to_id), GameClock.clock_text()])

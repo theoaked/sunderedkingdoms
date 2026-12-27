@@ -52,6 +52,7 @@ func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	hide()
 	EventBus.dialogue_requested.connect(_on_dialogue_requested)
+	EventBus.note_requested.connect(_show_note)
 
 func _on_dialogue_requested(npc: NPC) -> void:
 	if not is_instance_valid(npc) or npc.dialogue_id.is_empty():
@@ -72,16 +73,34 @@ func _show_dialogue(dialogue_id: String, confirm_bag := false) -> void:
 		data = _leather_page(data, confirm_bag)
 	if data.has("contracts"):
 		# A sede oferece o primeiro contrato pendente da facção.
+		# As que têm fala própria entram pelo QuestTalk.
 		data = data.duplicate()
 		for contract: String in data.contracts:
+			if QuestDB.is_scripted(contract):
+				data.erase("quest")
+				break
 			data.quest = contract
 			if QuestLog.get_status_string(contract) != "completed":
 				break
+		if data.contracts.all(func(id: String) -> bool: return QuestLog.get_status_string(id) == "completed"):
+			data.lines = [data.thanks]
 	var home_city := String(data.get("house", ""))
 	if data.has("quest"):
 		data = _request_page(dialogue_id, data)
 	if not home_city.is_empty():
 		data = HouseDeed.add_offer(home_city, data)
+	if _current_npc and dialogue_id == _current_npc.dialogue_id and not confirm_bag:
+		data = QuestTalk.add_choices(_current_npc.npc_id, data)
+	_render(data)
+
+## Pista, carta ou placa: texto sem NPC.
+func _show_note(title: String, lines: Array) -> void:
+	_current_npc = null
+	_shown_id = ""
+	name_label.text = title
+	_render({"lines": lines, "choices": [{"label": "Continuar.", "action": "close"}]})
+
+func _render(data: Dictionary) -> void:
 	var lines: Array = data.get("lines", [])
 	lines_label.text = _format("\n\n".join(lines))
 	_clear_choices()
@@ -277,6 +296,14 @@ func _on_choice_pressed(choice: Dictionary) -> void:
 				_show_dialogue(id)
 			else:
 				_close()
+		"quest":
+			var page := QuestTalk.act(choice, _current_npc.npc_id) if _current_npc else {}
+			if page.has("root"):
+				_show_dialogue(_current_npc.dialogue_id)
+			elif page.is_empty():
+				_close()
+			else:
+				_render(page)
 		_:
 			push_warning("DialoguePanel: action desconhecida: %s" % action)
 			_close()

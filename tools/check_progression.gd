@@ -52,7 +52,7 @@ func _run() -> void:
 	var master := _main.get_node("World/NPC_market_couro_duna")
 	_check(not log.start_quest("crow_satchel"), "missão bloqueada antes dos 80")
 	master.interact(_player())
-	_check(dialog.choices_box.get_child_count() == 1, "sem compra quando falta ouro")
+	_check(not dialog.choices_box.get_children().any(func(b: Button) -> bool: return b.text.contains("Ampliar")), "sem compra quando falta ouro")
 	dialog._close()
 	inv.add_item("gold_coin", 45000)
 	for i in 6:
@@ -99,10 +99,10 @@ func _run() -> void:
 	_check(inv.add_item("iron_sword", 99) == 0 and inv.slots[99].item_id == "iron_sword", "último espaço utilizável")
 	var chest := _main.get_node("World/ow_valgelo")
 	_check(chest.open().is_empty() and not chest.is_opened() and inv.gold == 2000, "mochila cheia mantém tesouro intacto")
-	_check(inv.take_from_slot(99) and inv.take_from_slot(98), "libera dois espaços extras")
+	_check(inv.take_from_slot(99), "libera um espaço extra")
 	var items: Array = chest.open()
 	var found := reg.found_ids() as Array
-	_check(items.size() == 3 and found.size() == 1 and inv.has_item(found[0]), "lendário de exploração registrado")
+	_check(items.size() == 2 and found.is_empty(), "Valgelo começa no nível 58: baú sem lendário")
 	_check(chest.open().is_empty(), "baú único")
 	_check(saves.save_game() and saves.load_game(), "salva e carrega mochila e baú")
 	await _wait(4)
@@ -113,7 +113,7 @@ func _run() -> void:
 		var needed: int = _g("WorldManager").get_chest(id).items.size() + 1
 		inv.remove_item("iron_sword", needed)
 		_check(not _main.get_node("World/" + id).open().is_empty(), "espaço para " + id)
-	_check(reg.found_ids().size() == 3 and reg.available("cataclysm").size() == 1, "dois baús dão lendários distintos")
+	_check(reg.found_ids().size() == 2, "dois baús dão lendários distintos")
 	inv.remove_item("iron_sword", 1)
 	var before: int = inv.gold
 	_g("EventBus").shop_requested.emit("altarrubra_forja")

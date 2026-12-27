@@ -1,0 +1,1124 @@
+{
+	"court_solmorto_3": {
+		"name": "O caminho da água",
+		"description": "Abra as três comportas do canal antigo, da nascente até a cidade.",
+		"giver_npc_id": "court_solmorto",
+		"return_to": "Rei Nadir, Solmorto",
+		"requires": "court_solmorto_2",
+		"offer": [
+			"A chave girou e a água correu um dia. Depois parou. As comportas do deserto continuam fechadas.",
+			"Abra a da nascente, depois a do meio, por fim a da cidade. Na ordem errada, a água volta e leva o canal junto."
+		],
+		"done": [
+			"Uma criança me perguntou que barulho era aquele. Tem seis anos e nunca tinha ouvido um rio."
+		],
+		"steps": [
+			{
+				"type": "use",
+				"kind": "totem",
+				"verb": "Girar",
+				"text": "Abra as comportas: nascente, meio, cidade",
+				"points": [
+					{
+						"cell": [
+							120,
+							238
+						],
+						"label": "Comporta da nascente",
+						"lines": [
+							"O bronze geme. Por baixo da areia, um gorgolejo."
+						]
+					},
+					{
+						"cell": [
+							138,
+							223
+						],
+						"label": "Comporta do meio"
+					},
+					{
+						"cell": [
+							150,
+							232
+						],
+						"label": "Comporta da cidade",
+						"lines": [
+							"A água passa sob seus pés, gelada, com pressa."
+						],
+						"ambush": {
+							"mob": "sand_spider",
+							"count": 4
+						}
+					}
+				],
+				"hold": 2,
+				"ordered": true,
+				"wrong": "A água recua com um estrondo. Recomece pela nascente."
+			}
+		],
+		"reward": {
+			"gold": 1440,
+			"xp": 3500,
+			"items": [
+				{
+					"item_id": "sun_elixir",
+					"count": 3
+				}
+			]
+		}
+	},
+	"court_solmorto_4": {
+		"name": "Três copos, um rei",
+		"description": "Leve a proposta do Rei Nadir ao Oásis da Viúva e a Duna Partida e aconselhe-o sobre a partilha da água.",
+		"giver_npc_id": "court_solmorto",
+		"return_to": "Rei Nadir, Solmorto",
+		"requires": "court_solmorto_3",
+		"offer": [
+			"Agora que há água, há inimigos. O oásis diz que a nascente é dele. Duna Partida diz que o canal passa por cima dos seus mortos.",
+			"Ouça os dois. Depois diga-me como reparto três copos quando só tenho dois."
+		],
+		"done": [
+			"Que assim seja. Meu avô repartia com a espada. Vamos ver se com a balança dura mais."
+		],
+		"steps": [
+			{
+				"type": "talk",
+				"target": "oasis_viuvo",
+				"target_name": "Velho Karim (Oásis da Viúva)",
+				"lines": [
+					"A nascente era da minha mulher. Ela dizia: água que não corre apodrece.",
+					"Diga ao rei que pode levar. Mas que venha ele mesmo beber aqui, uma vez por ano, e lavar a própria caneca."
+				],
+				"reply": "Ele vai lavar.",
+				"ask": "A proposta do rei"
+			},
+			{
+				"type": "talk",
+				"target": "duna_pastora",
+				"target_name": "Pastora Yara (Duna Partida)",
+				"lines": [
+					"Meu avô está enterrado sob aquele canal. Não quero ouro. Quero que a água passe devagar por ali.",
+					"E um bebedouro para as cabras. O avô gostava das cabras."
+				],
+				"reply": "Um bebedouro. Certo.",
+				"ask": "A proposta do rei"
+			},
+			{
+				"type": "choice",
+				"target": "court_solmorto",
+				"target_name": "Rei Nadir (Solmorto)",
+				"lines": [
+					"Como reparto a água?"
+				],
+				"options": [
+					{
+						"id": "igual",
+						"label": "Partes iguais para os três.",
+						"reply": [
+							"Iguais. A cidade é dez vezes maior e vai reclamar dez vezes mais. Que reclame com sede de justiça."
+						]
+					},
+					{
+						"id": "sede",
+						"label": "Mais para quem tem mais gente.",
+						"reply": [
+							"A cidade bebe primeiro, então. Eu mesmo explicarei ao Karim. Lavando a caneca."
+						]
+					}
+				],
+				"ask": "Dar seu conselho"
+			}
+		],
+		"reward": {
+			"gold": 1440,
+			"xp": 3500,
+			"by_choice": {
+				"igual": {
+					"items": [
+						{
+							"item_id": "solar_pauldrons",
+							"count": 1
+						}
+					]
+				},
+				"sede": {
+					"items": [
+						{
+							"item_id": "dune_hourglass",
+							"count": 1
+						}
+					]
+				}
+			}
+		}
+	},
+	"court_solmorto_5": {
+		"name": "Quem bebe sombra",
+		"description": "Examine os poços envenenados e cace a criatura que os visita à noite.",
+		"giver_npc_id": "court_solmorto",
+		"return_to": "Rei Nadir, Solmorto",
+		"requires": "court_solmorto_4",
+		"offer": [
+			"Três poços amanheceram negros. Os guardas viram uma sombra beber neles, e os guardas não bebem.",
+			"Olhe os poços de perto. Depois espere a noite."
+		],
+		"done": [
+			"Um escriba do Rei Sem Nome, ainda cumprindo ordens. Já tive ministros menos dedicados."
+		],
+		"steps": [
+			{
+				"type": "use",
+				"kind": "clue",
+				"verb": "Examinar",
+				"text": "Examine os poços escuros",
+				"points": [
+					{
+						"cell": [
+							182,
+							186
+						],
+						"label": "Poço do norte",
+						"lines": [
+							"Tinta. É tinta de escrever, não veneno."
+						]
+					},
+					{
+						"cell": [
+							190,
+							214
+						],
+						"label": "Poço do leste",
+						"lines": [
+							"Na borda, uma palavra repetida mil vezes: “sede, sede, sede”."
+						]
+					},
+					{
+						"cell": [
+							172,
+							232
+						],
+						"label": "Poço do sul",
+						"lines": [
+							"Uma tira de bandagem molhada de tinta. Aponta para o sudeste."
+						]
+					}
+				],
+				"hold": 1.5
+			},
+			{
+				"type": "bounty",
+				"mob": "mummy",
+				"name": "O Escriba Sedento",
+				"cell": [
+					196,
+					238
+				],
+				"power": 3.4,
+				"guards": {
+					"mob": "mummy",
+					"count": 3
+				},
+				"text": "Espere o escriba perto do último poço",
+				"period": "noite"
+			}
+		],
+		"reward": {
+			"gold": 2020,
+			"xp": 4900,
+			"items": [
+				{
+					"item_id": "pharaoh_hammer",
+					"count": 1
+				}
+			]
+		}
+	},
+	"court_solmorto_6": {
+		"name": "O nome do rei",
+		"description": "Reúna as letras do nome perdido na tumba e decida o que fazer com ele.",
+		"giver_npc_id": "court_solmorto",
+		"return_to": "Rei Nadir, Solmorto",
+		"requires": "court_solmorto_5",
+		"offer": [
+			"O rei da tumba não morreu do corpo, morreu do nome. Um inimigo mandou apagá-lo de cada pedra. É por isso que ele volta: ninguém sabe a quem chorar.",
+			"Há três letras que escaparam. Traga-as ao Leitor Amin."
+		],
+		"done": [
+			"O sol nasceu diferente hoje. Mais perto, talvez.",
+			"Eu sou Nadir, filho de Samir, e meu nome está em todas as paredes. Acrescentei o seu embaixo. Pedra dura muito, amigo."
+		],
+		"steps": [
+			{
+				"type": "use",
+				"kind": "rune",
+				"verb": "Decalcar",
+				"text": "Decalque as letras escondidas na tumba",
+				"points": [
+					{
+						"cell": [
+							18,
+							30
+						],
+						"label": "Letra atrás do vaso",
+						"lines": [
+							"Um traço e dois pontos."
+						]
+					},
+					{
+						"cell": [
+							35,
+							13
+						],
+						"label": "Letra no teto",
+						"lines": [
+							"Um círculo aberto."
+						]
+					},
+					{
+						"cell": [
+							43,
+							20
+						],
+						"label": "Letra sob o pé da estátua",
+						"lines": [
+							"Três ondas, como água."
+						]
+					}
+				],
+				"hold": 2,
+				"map": "dg_tumba"
+			},
+			{
+				"type": "choice",
+				"target": "solmorto_amin",
+				"target_name": "Leitor Amin (Solmorto)",
+				"lines": [
+					"Um traço, um círculo, três ondas... Eu consigo ler. É um nome bonito. Dá para dizê-lo sem medo.",
+					"Escrevo na pedra, para que o chorem? Ou guardo comigo, para que descanse em silêncio?"
+				],
+				"options": [
+					{
+						"id": "escrever",
+						"label": "Escreva. Todo mundo merece um nome.",
+						"reply": [
+							"Então a pedra vai dizer: “Aqui dorme Azil, que teve sede”. Pronto. Ouviu? O vento parou."
+						]
+					},
+					{
+						"id": "guardar",
+						"label": "Guarde. Ele já foi chamado demais.",
+						"reply": [
+							"Fica entre mim, você e a areia. Ele que durma sem que ninguém bata à porta."
+						]
+					}
+				],
+				"ask": "Mostrar as letras do nome"
+			}
+		],
+		"reward": {
+			"gold": 3020,
+			"xp": 7350,
+			"items": [
+				{
+					"item_id": "health_potion",
+					"count": 6
+				}
+			],
+			"by_choice": {
+				"escrever": {
+					"items": [
+						{
+							"item_id": "sultan_turban",
+							"count": 1
+						}
+					]
+				},
+				"guardar": {
+					"items": [
+						{
+							"item_id": "mirage_staff",
+							"count": 1
+						}
+					]
+				}
+			}
+		}
+	},
+	"market_guilda_solmorto_3": {
+		"name": "Doze jarros",
+		"description": "Encha os jarros de quatro poços do deserto antes que o sol os seque.",
+		"giver_npc_id": "market_guilda_solmorto",
+		"return_to": "Guilda, Solmorto",
+		"requires": "market_guilda_solmorto_2",
+		"again": [
+			"Secou? O sol não perdoa conversa. Pegue outros jarros."
+		],
+		"offer": [
+			"Cada guardião enche doze jarros no primeiro mês. Você já matou demais e carregou de menos.",
+			"São quatro poços. Se um jarro quebrar, a gente ri e você volta."
+		],
+		"done": [
+			"Doze cheios. Nenhum trincado. Metade dos meus homens não conseguiu isso na primeira vez. Eu incluído."
+		],
+		"steps": [
+			{
+				"type": "use",
+				"kind": "satchel",
+				"verb": "Encher",
+				"text": "Encha os jarros nos poços",
+				"points": [
+					{
+						"cell": [
+							180,
+							174
+						],
+						"label": "Poço das palmeiras"
+					},
+					{
+						"cell": [
+							138,
+							179
+						],
+						"label": "Poço raso",
+						"ambush": {
+							"mob": "jackal",
+							"count": 4
+						}
+					},
+					{
+						"cell": [
+							128,
+							210
+						],
+						"label": "Poço coberto"
+					},
+					{
+						"cell": [
+							160,
+							246
+						],
+						"label": "Poço salgado"
+					}
+				],
+				"hold": 2,
+				"limit": 420,
+				"late": "o sol secou os jarros"
+			}
+		],
+		"reward": {
+			"gold": 1150,
+			"xp": 2800,
+			"items": [
+				{
+					"item_id": "sun_elixir",
+					"count": 2
+				}
+			]
+		}
+	},
+	"market_guilda_solmorto_4": {
+		"name": "Caravana sem rastro",
+		"description": "Siga os rastros de uma caravana sumida a leste e traga de volta o sobrevivente.",
+		"giver_npc_id": "market_guilda_solmorto",
+		"return_to": "Guilda, Solmorto",
+		"requires": "market_guilda_solmorto_3",
+		"offer": [
+			"Uma caravana de sete camelos saiu de Duna Partida e não chegou. Sete camelos não somem. São camelos, dão trabalho até para sumir.",
+			"Siga o que sobrou. Se houver alguém vivo, traga."
+		],
+		"done": [
+			"O rapaz não fala desde ontem, mas pediu água duas vezes. É assim que começa. Obrigado."
+		],
+		"steps": [
+			{
+				"type": "use",
+				"kind": "clue",
+				"verb": "Seguir",
+				"text": "Siga os rastros a leste de Solmorto",
+				"points": [
+					{
+						"cell": [
+							232,
+							214
+						],
+						"label": "Sino de camelo",
+						"lines": [
+							"Meio enterrado. Ainda toca."
+						]
+					},
+					{
+						"cell": [
+							240,
+							204
+						],
+						"label": "Areia preta",
+						"lines": [
+							"Uma fogueira apagada às pressas. A panela ainda está cheia."
+						]
+					},
+					{
+						"cell": [
+							236,
+							192
+						],
+						"label": "Pegadas de uma pessoa só",
+						"lines": [
+							"Curtas e tortas. Quem andou aqui estava ferido."
+						]
+					}
+				]
+			},
+			{
+				"type": "escort",
+				"npc": "solmorto_cameleiro",
+				"name": "Cameleiro Jafar",
+				"text": "Traga Jafar até Solmorto",
+				"cell": [
+					228,
+					187
+				],
+				"to": [
+					180,
+					196
+				],
+				"radius": 4,
+				"ambush": [
+					{
+						"at": 0.25,
+						"mob": "jackal",
+						"count": 4
+					},
+					{
+						"at": 0.6,
+						"mob": "nomad_raider",
+						"count": 3
+					}
+				],
+				"verb": "Dar água",
+				"start": "Jafar bebe, engasga e aponta para trás de você."
+			}
+		],
+		"reward": {
+			"gold": 1440,
+			"xp": 3500,
+			"items": [
+				{
+					"item_id": "dune_runner_boots",
+					"count": 1
+				}
+			]
+		}
+	},
+	"market_guilda_solmorto_5": {
+		"name": "Mãe das Dunas",
+		"description": "Cace a aranha gigante que faz a areia afundar ao oeste.",
+		"giver_npc_id": "market_guilda_solmorto",
+		"return_to": "Guilda, Solmorto",
+		"requires": "market_guilda_solmorto_4",
+		"offer": [
+			"A areia a oeste anda engolindo gente. Não é areia movediça. Movediça não deixa teia.",
+			"A gente a chama de Mãe das Dunas. Ela chama a gente de almoço."
+		],
+		"done": [
+			"A teia está dando a volta no salão, e ainda sobra para uma rede. Durma nela, se tiver coragem."
+		],
+		"steps": [
+			{
+				"type": "bounty",
+				"mob": "sand_spider",
+				"name": "Mãe das Dunas",
+				"cell": [
+					118,
+					191
+				],
+				"power": 4.6,
+				"guards": {
+					"mob": "sand_spider",
+					"count": 5
+				},
+				"text": "Encontre a Mãe das Dunas a oeste"
+			}
+		],
+		"reward": {
+			"gold": 1800,
+			"xp": 4380,
+			"items": [
+				{
+					"item_id": "chitin_cuirass",
+					"count": 1
+				}
+			]
+		}
+	},
+	"market_guilda_solmorto_6": {
+		"name": "A sede do Crânio Branco",
+		"description": "Defenda a cisterna do sul e leve água ao inimigo, se achar que deve.",
+		"giver_npc_id": "market_guilda_solmorto",
+		"return_to": "Guilda, Solmorto",
+		"requires": "market_guilda_solmorto_5",
+		"offer": [
+			"O Clã do Crânio Branco vem buscar a cisterna do sul. Toda ela. Vão chegar de noite, quando a pedra esfria.",
+			"Segure o ataque. E depois quero lhe pedir outra coisa, mais difícil."
+		],
+		"done": [
+			"Meu pai dizia: um guardião não guarda a água. Guarda quem bebe.",
+			"A cadeira da ponta estava vazia desde que ele se foi. Sente."
+		],
+		"steps": [
+			{
+				"type": "defend",
+				"text": "Defenda a cisterna do sul",
+				"cell": [
+					164,
+					251
+				],
+				"radius": 10,
+				"waves": [
+					[
+						{
+							"mob": "desert_orc",
+							"count": 3
+						}
+					],
+					[
+						{
+							"mob": "nomad_raider",
+							"count": 4
+						}
+					],
+					[
+						{
+							"mob": "desert_orc",
+							"count": 3
+						},
+						{
+							"mob": "nomad_raider",
+							"count": 3
+						}
+					]
+				],
+				"period": "noite"
+			},
+			{
+				"type": "choice",
+				"target": "market_guilda_solmorto",
+				"target_name": "Guilda (Solmorto)",
+				"lines": [
+					"Seguraram. Agora a coisa difícil. Entre os que fugiram havia crianças carregando odres vazios.",
+					"Mandaria água para eles? Eu não sei. Por isso estou perguntando."
+				],
+				"options": [
+					{
+						"id": "agua",
+						"label": "Mande água. Criança não tem clã.",
+						"reply": [
+							"Vou eu mesmo, então, com dois camelos e nenhuma lança. Se eu não voltar, a culpa é sua. Se voltar, também."
+						]
+					},
+					{
+						"id": "muro",
+						"label": "Reforce o muro primeiro.",
+						"reply": [
+							"Muro. Sim. É mais seguro. Vou dormir pior, mas mais seguro."
+						]
+					}
+				],
+				"ask": "A coisa mais difícil"
+			}
+		],
+		"reward": {
+			"gold": 2590,
+			"xp": 6300,
+			"by_choice": {
+				"agua": {
+					"items": [
+						{
+							"item_id": "scarab_buckler",
+							"count": 1
+						}
+					]
+				},
+				"muro": {
+					"items": [
+						{
+							"item_id": "sandstone_wall",
+							"count": 1
+						}
+					]
+				}
+			}
+		}
+	},
+	"noon_forge": {
+		"name": "A forja do meio-dia",
+		"description": "Arranque vidro-do-raio de três crateras no deserto.",
+		"giver_npc_id": "solmorto_ferreiro",
+		"return_to": "Ferreiro Azhar, Solmorto",
+		"offer": [
+			"Quando o raio cai na areia, nasce vidro. Moído no aço, a lâmina canta.",
+			"Caíram três na última tempestade. Vá de manhã ou à tarde, à noite não se acha nem o próprio pé."
+		],
+		"done": [
+			"Ouça: encosto o dedo e ela canta um fá. Ou um fá sustenido, não entendo de música, entendo de faca."
+		],
+		"steps": [
+			{
+				"type": "use",
+				"kind": "crystal",
+				"verb": "Arrancar",
+				"text": "Arranque vidro-do-raio",
+				"points": [
+					{
+						"cell": [
+							206,
+							176
+						],
+						"label": "Cratera rasa"
+					},
+					{
+						"cell": [
+							214,
+							160
+						],
+						"label": "Cratera funda",
+						"ambush": {
+							"mob": "giant_scorpion",
+							"count": 2
+						}
+					},
+					{
+						"cell": [
+							186,
+							166
+						],
+						"label": "Cratera rachada"
+					}
+				],
+				"hold": 2.5
+			}
+		],
+		"reward": {
+			"gold": 860,
+			"xp": 2100,
+			"items": [
+				{
+					"item_id": "caliph_scimitar",
+					"count": 1
+				}
+			]
+		}
+	},
+	"mummy_tears": {
+		"name": "Lágrima de múmia",
+		"description": "Leve 4 Bandagens de Múmia à Alquimista Zafira para o soro.",
+		"giver_npc_id": "solmorto_alquimista",
+		"return_to": "Alquimista Zafira, Solmorto",
+		"offer": [
+			"Todo mundo ri quando peço lágrima de múmia. Pois elas choram, sim: fica na bandagem.",
+			"Traga quatro. Torço, coo e vira remédio para os olhos. Irônico, não acha?"
+		],
+		"done": [
+			"Cristalina. Alguém deve ter morrido com muita saudade. Os cegos da rua do poço vão agradecer sem saber a quem."
+		],
+		"steps": [
+			{
+				"type": "deliver",
+				"target": "solmorto_alquimista",
+				"target_name": "Alquimista Zafira (Solmorto)",
+				"lines": [
+					"Úmidas ainda! Estas choraram ontem."
+				],
+				"missing": [
+					"Quatro bandagens. Não lave, pelo amor do sol, não lave."
+				],
+				"item": "mummy_wrappings",
+				"count": 4,
+				"ask": "Entregar as bandagens"
+			}
+		],
+		"reward": {
+			"gold": 940,
+			"xp": 2280,
+			"items": [
+				{
+					"item_id": "altar_elixir",
+					"count": 2
+				},
+				{
+					"item_id": "sun_elixir",
+					"count": 2
+				}
+			]
+		}
+	},
+	"scorpion_free_beds": {
+		"name": "Camas sem escorpião",
+		"description": "Tape as tocas de escorpião em volta da cidade para a Estalajadeira Nadi.",
+		"giver_npc_id": "solmorto_estalajadeira",
+		"return_to": "Estalajadeira Nadi, Solmorto",
+		"offer": [
+			"Prometo camas sem escorpião. Quase sempre. Ontem um hóspede bateu na bota e a bota bateu de volta.",
+			"Eles vêm de três tocas. Tape com pedra. Não com o pé."
+		],
+		"done": [
+			"Duas noites sem grito! Os hóspedes acham que fechei. Vou pôr uma placa: “aberto, só está calmo”."
+		],
+		"steps": [
+			{
+				"type": "use",
+				"kind": "cairn",
+				"verb": "Tapar",
+				"text": "Tape as tocas de escorpião",
+				"points": [
+					{
+						"cell": [
+							182,
+							206
+						],
+						"label": "Toca do leste"
+					},
+					{
+						"cell": [
+							137,
+							193
+						],
+						"label": "Toca do oeste",
+						"ambush": {
+							"mob": "giant_scorpion",
+							"count": 2
+						}
+					},
+					{
+						"cell": [
+							148,
+							240
+						],
+						"label": "Toca do sul"
+					}
+				],
+				"hold": 2,
+				"keep": true
+			}
+		],
+		"reward": {
+			"gold": 940,
+			"xp": 2280,
+			"items": [
+				{
+					"item_id": "chitin_boots",
+					"count": 1
+				}
+			]
+		}
+	},
+	"camel_named_king": {
+		"name": "Um camelo chamado Rei",
+		"description": "Siga as pegadas do camelo fugido de Rashid e mostre a ele o caminho de casa.",
+		"giver_npc_id": "solmorto_cameleiro",
+		"return_to": "Cameleiro Rashid, Solmorto",
+		"offer": [
+			"Meu melhor camelo se chama Rei. Pus o nome antes de saber que o rei ia saber. Fugiu ontem.",
+			"Ele só volta para casa se achar que a ideia foi dele. Chacoalhe este sino onde vir pegadas e finja que não liga."
+		],
+		"done": [
+			"Chegou sozinho, de nariz em pé, como se tivesse ido resolver negócios. Obrigado por não ter olhado para ele."
+		],
+		"steps": [
+			{
+				"type": "use",
+				"kind": "bell",
+				"verb": "Chacoalhar",
+				"text": "Toque o sino junto às pegadas do camelo",
+				"points": [
+					{
+						"cell": [
+							196,
+							196
+						],
+						"label": "Pegadas largas"
+					},
+					{
+						"cell": [
+							212,
+							190
+						],
+						"label": "Cacto mastigado",
+						"lines": [
+							"Até os espinhos. Esse camelo é um homem duro."
+						]
+					},
+					{
+						"cell": [
+							222,
+							176
+						],
+						"label": "Camelo ao longe",
+						"lines": [
+							"Uma silhueta para, olha para o outro lado e começa a voltar “por acaso”."
+						]
+					}
+				],
+				"ordered": true,
+				"wrong": "O camelo se ofendeu e mudou de rumo. Recomece pelas pegadas largas."
+			}
+		],
+		"reward": {
+			"gold": 860,
+			"xp": 2100,
+			"items": [
+				{
+					"item_id": "sandwalker_sandals",
+					"count": 1
+				}
+			]
+		}
+	},
+	"second_verse": {
+		"name": "A linha que falta",
+		"description": "Copie as inscrições das três estelas do deserto para o Leitor Amin.",
+		"giver_npc_id": "solmorto_amin",
+		"return_to": "Leitor Amin, Solmorto",
+		"requires": "nameless_procession",
+		"offer": [
+			"A história do rei tem um pedaço em cada estela. Quem as espalhou não queria que alguém lesse tudo numa tarde.",
+			"Copie as três. Não corrija os erros. Os erros são a melhor parte."
+		],
+		"done": [
+			"“...e o rei deu a última água ao inimigo.” Então ele não era cruel. Era só alguém com sede. Preciso me sentar."
+		],
+		"steps": [
+			{
+				"type": "use",
+				"kind": "rune",
+				"verb": "Copiar",
+				"text": "Copie as três estelas",
+				"points": [
+					{
+						"cell": [
+							140,
+							172
+						],
+						"label": "Estela do norte",
+						"lines": [
+							"“O rei abriu a cisterna no ano sem chuva...”"
+						]
+					},
+					{
+						"cell": [
+							112,
+							214
+						],
+						"label": "Estela do oeste",
+						"lines": [
+							"“...bebeu o povo, beberam as cabras, beberam os escribas...”"
+						],
+						"ambush": {
+							"mob": "sand_skeleton",
+							"count": 4
+						}
+					},
+					{
+						"cell": [
+							186,
+							248
+						],
+						"label": "Estela do sul",
+						"lines": [
+							"“...e quando nada restava, o rei...” O resto está em outra letra, tremida."
+						]
+					}
+				],
+				"hold": 2
+			}
+		],
+		"reward": {
+			"gold": 1080,
+			"xp": 2620,
+			"items": [
+				{
+					"item_id": "scarab_relic",
+					"count": 1
+				}
+			]
+		}
+	},
+	"cistern_cloth": {
+		"name": "Pano para o rei",
+		"description": "Leve a trama dupla de Nara ao Alfaiate Zafir e volte com as medidas.",
+		"giver_npc_id": "solmorto_nara",
+		"return_to": "Tecelã Nara, Solmorto",
+		"requires": "well_linen",
+		"offer": [
+			"O rei quer um manto com a trama das múmias. Não contei a ele de onde vem a trama.",
+			"O Zafir, nas Tendas da Lua Seca, é o único que corta esse pano sem desfiar. Leve a amostra."
+		],
+		"done": [
+			"Ele cortou no viés? Claro, no viés! Passei um mês cortando reto feito um açougueiro."
+		],
+		"steps": [
+			{
+				"type": "talk",
+				"target": "lua_zafir",
+				"target_name": "Alfaiate Zafir (Tendas da Lua Seca)",
+				"lines": [
+					"Trama dupla... Quem teceu isso devia estar com pressa de ficar para sempre.",
+					"Corte no viés, uma linha sim, outra não. E diga à Nara que sinto inveja. Ela vai gostar mais disso que do conselho."
+				],
+				"reply": "Eu digo as duas coisas.",
+				"ask": "Mostrar a trama de Nara"
+			}
+		],
+		"reward": {
+			"gold": 860,
+			"xp": 2100,
+			"items": [
+				{
+					"item_id": "silk_dune_turban",
+					"count": 1
+				}
+			]
+		}
+	},
+	"buried_jars": {
+		"name": "Potes enterrados",
+		"description": "Enterre quatro potes de água na rota das caravanas para o Oleiro Daro.",
+		"giver_npc_id": "solmorto_daro",
+		"return_to": "Oleiro Daro, Solmorto",
+		"offer": [
+			"Se cada rota tiver um pote enterrado, ninguém mais morre a meio caminho. Meu filho morreu a meio caminho.",
+			"Enterre até o gargalo e ponha a tampa. Quem precisar vai achar."
+		],
+		"done": [
+			"Quatro. Ele tinha quatro anos quando fez o primeiro pote. Torto como um camelo sentado. Este aqui é para você."
+		],
+		"steps": [
+			{
+				"type": "use",
+				"kind": "satchel",
+				"verb": "Enterrar",
+				"text": "Enterre os potes na rota",
+				"points": [
+					{
+						"cell": [
+							192,
+							206
+						],
+						"label": "Primeiro pote"
+					},
+					{
+						"cell": [
+							214,
+							214
+						],
+						"label": "Segundo pote"
+					},
+					{
+						"cell": [
+							236,
+							226
+						],
+						"label": "Terceiro pote",
+						"ambush": {
+							"mob": "jackal",
+							"count": 4
+						}
+					},
+					{
+						"cell": [
+							258,
+							234
+						],
+						"label": "Quarto pote",
+						"lines": [
+							"Alguém já deixou uma pedra marcando o lugar. Outra pessoa teve a mesma ideia."
+						]
+					}
+				],
+				"hold": 2,
+				"keep": true
+			}
+		],
+		"reward": {
+			"gold": 860,
+			"xp": 2100,
+			"items": [
+				{
+					"item_id": "furn_barrel_solmorto",
+					"count": 1
+				},
+				{
+					"item_id": "sun_elixir",
+					"count": 2
+				}
+			]
+		}
+	},
+	"mirage_guest": {
+		"name": "O hóspede que não paga",
+		"description": "Descubra quem é o hóspede que Soraya só vê à noite.",
+		"giver_npc_id": "inn_keeper_solmorto",
+		"return_to": "Soraya, Solmorto",
+		"offer": [
+			"Tem um hóspede no quarto do fundo. Janta, agradece e sai andando para o deserto. A cama amanhece feita e fria.",
+			"Siga-o. Ele sai à noite, para o norte."
+		],
+		"done": [
+			"Um guardião que morreu no posto... e vinha jantar porque eu dizia “volte sempre”. Bom. Vou continuar dizendo."
+		],
+		"steps": [
+			{
+				"type": "use",
+				"kind": "clue",
+				"verb": "Seguir",
+				"text": "Siga o hóspede, à noite, para o norte",
+				"points": [
+					{
+						"cell": [
+							163,
+							172
+						],
+						"label": "Pegadas que somem",
+						"lines": [
+							"Vão ficando mais rasas, como se ele pesasse cada vez menos."
+						]
+					},
+					{
+						"cell": [
+							168,
+							160
+						],
+						"label": "Prato de Soraya",
+						"lines": [
+							"Limpo, dobrado num guardanapo. Ao lado, uma moeda de duzentos anos."
+						]
+					},
+					{
+						"cell": [
+							174,
+							148
+						],
+						"label": "Lança cravada",
+						"lines": [
+							"Um elmo de guardião por cima. O nome gravado: “Hassan, do turno da noite”."
+						]
+					}
+				],
+				"period": "noite"
+			}
+		],
+		"reward": {
+			"gold": 1010,
+			"xp": 2450,
+			"items": [
+				{
+					"item_id": "nomad_robe",
+					"count": 1
+				},
+				{
+					"item_id": "furn_rug_solmorto",
+					"count": 1
+				}
+			]
+		}
+	}
+}

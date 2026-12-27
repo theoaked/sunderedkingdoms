@@ -8,8 +8,24 @@ const CITIES := {
 	"solmorto": "Solmorto",
 	"fortefrio": "Fortefrio",
 }
-const COURT := ["Visitante", "Aliado", "Campeão"]
-const GUILD := ["Aspirante", "Membro", "Veterano"]
+const COURT := ["Visitante", "Aliado", "Campeão", "Protetor", "Conselheiro", "Guardião", "Herói"]
+const GUILD := ["Aspirante", "Membro", "Veterano", "Batedor", "Capitão", "Mestre", "Grão-mestre"]
+## Os dois primeiros postos liberam itens no intendente. Daí em diante, cada
+## um traz um privilégio na cidade. Posto -> texto da aba Ranks.
+const COURT_PERKS := {
+	3: "5% de desconto nas lojas da cidade",
+	4: "Quarto de graça na estalagem",
+	5: "10% de desconto nas lojas da cidade",
+	6: "15% de desconto nas lojas da cidade",
+}
+const GUILD_PERKS := {
+	3: "Contratos do dia pagam 15% a mais",
+	4: "Um quarto contrato por dia",
+	5: "Contratos do dia pagam 30% a mais",
+	6: "Um quinto contrato por dia, com 50% a mais em todos",
+}
+## Lojas da praça antiga, sem o nome da cidade no id.
+const SHOP_CITIES := {"general_store": "bastiao", "blacksmith_shop": "bastiao", "healer_shop": "bastiao", "mage_shop": "bastiao"}
 
 func factions() -> Array[String]:
 	var ids: Array[String] = []
@@ -38,6 +54,33 @@ func rank(id: String) -> int:
 		if QuestLog.get_status(quest) == QuestLog.Status.COMPLETED:
 			level += 1
 	return level
+
+func perk_text(id: String, level: int) -> String:
+	return (COURT_PERKS if id.begins_with("court_") else GUILD_PERKS).get(level, "")
+
+func discount(city: String) -> float:
+	var level := rank("court_" + city)
+	return 0.15 if level >= 6 else (0.10 if level >= 5 else (0.05 if level >= 3 else 0.0))
+
+func free_room(city: String) -> bool:
+	return CITIES.has(city) and rank("court_" + city) >= 4
+
+func contract_bonus(city: String) -> float:
+	var level := rank("market_guilda_" + city)
+	return 1.5 if level >= 6 else (1.3 if level >= 5 else (1.15 if level >= 3 else 1.0))
+
+func contract_slots(city: String) -> int:
+	var level := rank("market_guilda_" + city)
+	return 5 if level >= 6 else (4 if level >= 4 else 3)
+
+## Cidade dona da loja ("" para vilas, intendentes e viajantes).
+func city_of_shop(shop_id: String) -> String:
+	if shop_id.begins_with("rank_") or shop_id.begins_with(Inn.TRADER_PREFIX):
+		return ""
+	for city: String in CITIES:
+		if shop_id.ends_with(city) or shop_id.begins_with(city.get_slice("_", 0) + "_"):
+			return city
+	return SHOP_CITIES.get(shop_id, "")
 
 func rank_name(id: String, level: int) -> String:
 	return COURT[level] if id.begins_with("court_") else GUILD[level]

@@ -1338,6 +1338,27 @@ ativas ao mesmo tempo. Objetivos `kill` (por `enemy_id`), `collect`
 `gold`, `xp`, `items` (o que não cabe cai no chão). Loot com
 `only_during_quest` só cai com a quest ativa.
 
+### Etapas (`data/quests/*.json`)
+
+`QuestDB.steps(id)` devolve sempre uma lista; a missão antiga vira uma lista de
+uma etapa. `QuestLog` guarda `step`, `progress`, `done` (pontos usados), `choice`,
+`deadline` e `failed`, e emite `step_changed`. Quem cumpre cada tipo:
+
+| Tipo | Quem cumpre |
+|---|---|
+| `kill`, `collect`, `event` | `QuestLog`, pelos sinais do `EventBus` (`world_event`: `sleep`, `travel`, `chest`) |
+| `talk`, `deliver`, `choice` | `QuestTalk` (`scripts/npcs/quest_talk.gd`), que soma as opções à conversa de qualquer NPC |
+| `visit`, `use`, `defend`, `escort`, `bounty` | `QuestWorld` (`scripts/world/quest_world.gd`), um por `GameMap` |
+
+`QuestWorld` refaz tudo a partir do `QuestLog` a cada `step_changed`. Por isso
+trocar de mapa ou carregar só recomeça a luta ou a escolta em curso; os pontos
+usados ficam. `QuestPoint` é o ponto de interação e `QuestEscort` estende o
+aliado das invocações. A arte vem de `tools/build_quest_props.py`.
+
+`Contracts` (`scripts/npcs/contracts.gd`) sorteia o quadro por cidade e dia e
+registra o contrato aceito com `QuestDB.register`. A definição vai no save
+(`def`), porque não existe em arquivo.
+
 Campo novo opcional **`marker_map`** (`"crypt"`, `"cave"`): o objetivo está
 naquele mapa — fora dele o marcador do minimapa aponta para a escada que
 leva até lá. Não altera a lógica do QuestLog.
@@ -1569,11 +1590,13 @@ UI/testes). A placa (`nameplate.gd`) mostra o `level` real do nó.
   de item), `item_chance` (por tentativa), `legendary_chance` (base) e
   `items` (`{item_id, weight, rare?, count?}`, sorteio por peso).
   Base de lendário: 0,0003 · 0,0008 · 0,002 · 0,004 · 0,012.
-- Apenas `boss` participa do sorteio de lendários (×15). Chefes dão ouro
+- Apenas `boss` de nível 60 ou mais participa do sorteio de lendários (×15).
+  `late_legendary_pool` soma aos do bioma os da Floresta, das Planícies e do
+  Deserto, que não têm chefe desse nível. Chefes dão ouro
   ×6 e mais dois sorteios de itens. Elites dão ouro ×2,5 e mais um sorteio.
 - Em `data/chests.json`, `cell` posiciona um baú no mapa aberto antes de
-  construir o Grid. O campo `legendary` habilita uma recompensa do bioma em
-  área hostil de nível mínimo 55 ou superior. O registro de itens únicos é
+  construir o Grid. O campo `legendary` habilita um lendário em área hostil
+  de nível mínimo `WorldRegions.LEGENDARY_MIN_LEVEL` (60). O registro de itens únicos é
   compartilhado com os chefes. A mochila precisa comportar o lote inteiro.
 - `level_bonus`: `mult = 1 + min(0,05 × diferença, 1,5)` (diferença =
   level do mob − do player, só positiva). Ouro e `item_chance` × `mult`
@@ -1581,7 +1604,7 @@ UI/testes). A placa (`nameplate.gd`) mostra o `level` real do nó.
   chance de lendário × `1 + (mult−1) × 2`.
 
 Chance final de lendário = `base do tier × rank × bônus de lendário`
-(clamp 0–1), sorteado só da lista `legendary_pool(loot_biome)`.
+(clamp 0–1), sorteado só da lista `late_legendary_pool(loot_biome)`.
 
 ## Efeitos de itens (ItemEffects, v7)
 
@@ -1673,6 +1696,12 @@ assets/tiles/biome_tiles.json ────┤
   `TOWN_NODES` e `TOWN_SPAWNERS` do gerador, nas mesmas posições. Por isso
   a migração do save é só trocar o `map_id`. A placa do Bastião fica num
   poste na praça (`TOWN_SIGN_CELL = (-4, -5)`, QA).
+- **Portões e anel** (`_ring_roads`, no fim de `_expand_south`): cada cidade
+  murada ganha os portões de `GATES` além dos centrais, e uma estrada em anel
+  (faixas 2 e 3 a partir do muro) liga todos eles às estradas que chegam.
+  `_link_villages` faz o mesmo com a cerca das vilas, e `_move_river` afasta o
+  rio da muralha de Altarrubra. Tudo depois dos sorteios: o resto do mundo não
+  sai do lugar. Checagem: `tools/check_city_roads.gd`.
 - **Etapas do gerador** (`_run`): tabela de tiles (source 0 = atlas da v6,
   source 1 = biomas, por nome) → `_compute_terrain` (bioma por posição +
   ruído: neve no norte, deserto no sul, floresta no oeste, planícies no
@@ -2343,6 +2372,10 @@ Merge `9e30d2a` (`247d44b`); crédito do Wyrm `10fd22c`.
   `assets/chars/pl_mob_<chefe>.png/.json` e atualiza só as chaves dos
   chefes em `mobs.json`/`appearance.json`. O Wyrm Branco tem sheet
   PixelLab própria (`build_pixellab.py`); o script só põe os dados.
+- **Câmera**: nas masmorras o `WorldManager` solta os limites da câmera
+  (`CAMERA_MARGIN`) e o nó `BossCamera` (`scripts/world/boss_camera.gd`) leva o
+  centro da tela ao centro da região `*_boss` enquanto o player está nela. Só
+  mexe em `Camera2D.position`; o tremor usa `offset`.
 - **Baús**: `data/chests.json` → `dg_<id>_reward` (tier → ouro/itens;
   `by_class` knight/mage/paladin).
 - **Overworld**: o gerador abre as entradas (`Dungeon_<id>` sem "em
@@ -2484,3 +2517,19 @@ Merge `2fe700f` (`d38b9bb`, `d74edc8`, `abbf9c3`, `6126285`, `71a4821`).
 - **Save v7**: blocos `clock` e `housing`, e `world.life`. Save anterior começa
   às 08:00 do dia 1, sem casa; quem ficaria dentro de uma parede nova vai para a
   célula livre mais próxima.
+
+## Encontros ao acaso (dezembro de 2026)
+
+- **`RoadEvents`** (`scripts/world/road_events.gd`, filho do `GameMap`, só no
+  overworld) sorteia e conduz um encontro por vez. Acha a rua pelos tiles do
+  chão em volta do player, sem célula fixa.
+- **Dados**: pesos por período e falas em `data/road_events.json`. O
+  comportamento fica em `road_event_kinds.gd` (base `road_event.gd`). Pessoas
+  são `RoadActor` (NPC) ou `RoadAlly`; inimigos usam `event_enemy.gd`. As
+  conversas usam a página `road_event`.
+- **Tipo novo**: cartão no JSON, classe em `make()` e roteiro `_ev_<id>` em
+  `tools/check_road_events.gd`.
+- **Save**: só o ritmo (`road_events: {wait, day, seen}`). O encontro em curso
+  some ao carregar, viajar, dormir ou morrer.
+- **Testes**: com `--script` o sorteio fica desligado (`RoadEvents.enabled`);
+  eles chamam `start(id)`.

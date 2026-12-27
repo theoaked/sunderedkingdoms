@@ -22,7 +22,11 @@
 		],
 		"contracts": [
 			"court_bastiao_1",
-			"court_bastiao_2"
+			"court_bastiao_2",
+			"court_bastiao_3",
+			"court_bastiao_4",
+			"court_bastiao_5",
+			"court_bastiao_6"
 		],
 		"thanks": "A muda pegou. Seus netos ainda vão descansar sob esta copa.",
 		"choices": [
@@ -44,7 +48,11 @@
 		],
 		"contracts": [
 			"court_altarrubra_1",
-			"court_altarrubra_2"
+			"court_altarrubra_2",
+			"court_altarrubra_3",
+			"court_altarrubra_4",
+			"court_altarrubra_5",
+			"court_altarrubra_6"
 		],
 		"thanks": "Hoje a cidade vai dormir em silêncio. Guarde um pouco do bronze.",
 		"choices": [
@@ -66,7 +74,11 @@
 		],
 		"contracts": [
 			"court_porto_bruma_1",
-			"court_porto_bruma_2"
+			"court_porto_bruma_2",
+			"court_porto_bruma_3",
+			"court_porto_bruma_4",
+			"court_porto_bruma_5",
+			"court_porto_bruma_6"
 		],
 		"thanks": "O primeiro barco já respondeu ao nosso sinal. Leve a estrela que o guiou.",
 		"choices": [
@@ -88,7 +100,11 @@
 		],
 		"contracts": [
 			"court_solmorto_1",
-			"court_solmorto_2"
+			"court_solmorto_2",
+			"court_solmorto_3",
+			"court_solmorto_4",
+			"court_solmorto_5",
+			"court_solmorto_6"
 		],
 		"thanks": "Ouça. É a água correndo sob o salão pela primeira vez em cem anos.",
 		"choices": [
@@ -110,7 +126,11 @@
 		],
 		"contracts": [
 			"court_fortefrio_1",
-			"court_fortefrio_2"
+			"court_fortefrio_2",
+			"court_fortefrio_3",
+			"court_fortefrio_4",
+			"court_fortefrio_5",
+			"court_fortefrio_6"
 		],
 		"thanks": "Os passos estão abertos. Com a escama fizemos este elo para você.",
 		"choices": [
@@ -252,7 +272,11 @@
 		"thanks": "Os lenhadores já voltaram à mata. Agora também guardamos o seu nome.",
 		"contracts": [
 			"market_guilda_bastiao_1",
-			"market_guilda_bastiao_2"
+			"market_guilda_bastiao_2",
+			"market_guilda_bastiao_3",
+			"market_guilda_bastiao_4",
+			"market_guilda_bastiao_5",
+			"market_guilda_bastiao_6"
 		]
 	},
 	"market_banco_bastiao": {
@@ -347,7 +371,11 @@
 		"thanks": "Os celeiros estão cheios. Na festa da colheita haverá um lugar para você.",
 		"contracts": [
 			"market_guilda_altarrubra_1",
-			"market_guilda_altarrubra_2"
+			"market_guilda_altarrubra_2",
+			"market_guilda_altarrubra_3",
+			"market_guilda_altarrubra_4",
+			"market_guilda_altarrubra_5",
+			"market_guilda_altarrubra_6"
 		]
 	},
 	"market_banco_altarrubra": {
@@ -442,7 +470,11 @@
 		"thanks": "As cargas chegaram com o selo intacto. A Irmandade lhe deve uma passagem segura.",
 		"contracts": [
 			"market_guilda_porto_bruma_1",
-			"market_guilda_porto_bruma_2"
+			"market_guilda_porto_bruma_2",
+			"market_guilda_porto_bruma_3",
+			"market_guilda_porto_bruma_4",
+			"market_guilda_porto_bruma_5",
+			"market_guilda_porto_bruma_6"
 		]
 	},
 	"market_banco_porto_bruma": {
@@ -537,7 +569,11 @@
 		"thanks": "Os jarros voltarão a cruzar as dunas. Beba da nossa cisterna sempre que quiser.",
 		"contracts": [
 			"market_guilda_solmorto_1",
-			"market_guilda_solmorto_2"
+			"market_guilda_solmorto_2",
+			"market_guilda_solmorto_3",
+			"market_guilda_solmorto_4",
+			"market_guilda_solmorto_5",
+			"market_guilda_solmorto_6"
 		]
 	},
 	"market_banco_solmorto": {
@@ -632,7 +668,11 @@
 		"thanks": "Da muralha já se vê a luz de cada posto. Que o fogo das Sentinelas guie seus passos.",
 		"contracts": [
 			"market_guilda_fortefrio_1",
-			"market_guilda_fortefrio_2"
+			"market_guilda_fortefrio_2",
+			"market_guilda_fortefrio_3",
+			"market_guilda_fortefrio_4",
+			"market_guilda_fortefrio_5",
+			"market_guilda_fortefrio_6"
 		]
 	},
 	"market_banco_fortefrio": {

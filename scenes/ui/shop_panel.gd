@@ -109,6 +109,8 @@ func _open(bank_mode: bool) -> void:
 		var faction: String = _shop_data.faction
 		shop_name_label.text += "  ·  " + Reputation.rank_name(faction, Reputation.rank(faction))
 		details.set_hint("Entregue missões para subir de rank. Veja as missões e os itens na aba Ranks do personagem.")
+	elif _shop_data.has("discount"):
+		shop_name_label.text += "  ·  %d%% de desconto da corte" % roundi(float(_shop_data.discount) * 100)
 	show()
 	UIPause.acquire(self)
 	_refresh()

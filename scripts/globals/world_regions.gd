@@ -333,9 +333,13 @@ func _merge(out: Array, id: String, count: int) -> void:
 			return
 	out.append({"item_id": id, "count": count})
 
+## Lendários são da reta final: nenhum chefe ou baú abaixo deste nível os dá.
+const LEGENDARY_MIN_LEVEL := 60
+const EARLY_BIOMES: Array[String] = ["forest", "plains", "desert"]
+
 ## Chance final de lendário (tier × rank × bônus de level).
 func legendary_chance(t: int, rank: String, mob_level: int, player_level: int) -> float:
-	if rank != "boss":
+	if rank != "boss" or mob_level < LEGENDARY_MIN_LEVEL:
 		return 0.0
 	var base := float(_tier_cfg(t).get("legendary_chance", 0.0))
 	var lb: Dictionary = loot_tiers.get("level_bonus", {})
@@ -343,12 +347,12 @@ func legendary_chance(t: int, rank: String, mob_level: int, player_level: int) -
 	var lmult := 1.0 + (mult - 1.0) * float(lb.get("legendary_scale", 2.0))
 	return clampf(base * float(_rank_cfg(rank).get("legendary", 1.0)) * lmult, 0.0, 1.0)
 
-## Sorteia um lendário do bioma da região (excluindo os já obtidos). Não
+## Sorteia um lendário da reta final (excluindo os já obtidos). Não
 ## marca como obtido — quem entrega o item (Enemy) chama mark_legendary_found.
 func roll_legendary(region: Dictionary, rank: String, mob_level: int, player_level: int, rng: RandomNumberGenerator = null) -> String:
 	if rank != "boss" or region.is_empty():
 		return ""
-	var pool := legendary_pool(loot_biome(region))
+	var pool := late_legendary_pool(loot_biome(region))
 	if pool.is_empty():
 		return ""
 	if rng == null:
@@ -357,6 +361,15 @@ func roll_legendary(region: Dictionary, rank: String, mob_level: int, player_lev
 	if rng.randf() >= legendary_chance(tier(region), rank, mob_level, player_level):
 		return ""
 	return String(pool[rng.randi_range(0, pool.size() - 1)])
+
+## O que chefes e baús da reta final podem dar: os lendários do próprio bioma
+## e os dos biomas iniciais, que não têm chefe de LEGENDARY_MIN_LEVEL.
+func late_legendary_pool(biome_id: String) -> Array:
+	var out := legendary_pool(biome_id)
+	for early: String in EARLY_BIOMES:
+		if early != biome_id:
+			out.append_array(legendary_pool(early))
+	return out
 
 ## Lendários do bioma ainda não obtidos neste save. [] enquanto o Agente L
 ## não existir (checagem por has_method).

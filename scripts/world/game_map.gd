@@ -20,6 +20,9 @@ class_name GameMap
 
 func _ready() -> void:
 	add_to_group("game_map")
+	var quests := QuestWorld.new()
+	quests.name = "QuestWorld"
+	add_child(quests)
 	var tiles := get_node_or_null("OverworldTiles")
 	if tiles and tiles.has_node("Ground") and tiles.has_node("Objects"):
 		# As fileiras do cenário e os NPCs compartilham a ordenação por Y.
@@ -42,8 +45,14 @@ func _ready() -> void:
 			var homes := preload("res://scripts/world/house_world.gd").new()
 			homes.name = "Homes"
 			add_child(homes)
+			var events := RoadEvents.new()
+			events.name = "RoadEvents"
+			add_child(events)
 
 	elif is_dungeon:
+		var framing := BossCamera.new()
+		framing.name = "BossCamera"
+		add_child(framing)
 		var architecture := preload("res://scripts/world/architecture.gd")
 		var ground := get_ground()
 		if ground and ground.has_node("../Objects") and architecture.MATERIALS.has(map_id):

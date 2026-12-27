@@ -148,6 +148,7 @@ func save_game(slot := 1) -> bool:
 		"map_fog": MapFog.serialize(),
 		"clock": GameClock.serialize(),
 		"housing": Housing.serialize(),
+		"road_events": RoadEvents.serialize(),
 	}
 	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(path).get_base_dir())
 	# Só substitui a partida anterior depois de escrever o arquivo inteiro.
@@ -184,6 +185,7 @@ func restore_game(parsed: Dictionary, slot: int) -> bool:
 	# Relógio e casas antes do mapa: a luz e a mobília são montadas com ele.
 	GameClock.deserialize(data.get("clock", {}))
 	Housing.deserialize(data.get("housing", {}))
+	RoadEvents.deserialize(data.get("road_events", {}))
 	# Mapa primeiro (troca o World sem fade): o player.deserialize abaixo
 	# restaura a posição DENTRO desse mapa. Save antigo sem `world` = town.
 	WorldManager.deserialize(data.get("world", {}))

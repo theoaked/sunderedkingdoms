@@ -31,7 +31,7 @@ func _npc(id: String) -> Node:
 	return null
 
 func _labels(panel: Node) -> Array:
-	return panel.choices_box.get_children().map(func(b): return b.text)
+	return panel.choices_box.get_children().map(func(b): return b.text).filter(func(s: String) -> bool: return not s.contains("Missão: "))
 
 func _check_keeper(city: String) -> void:
 	var housing := _g("Housing")

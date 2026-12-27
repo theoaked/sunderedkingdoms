@@ -79,6 +79,11 @@ func _ready() -> void:
 	EventBus.quest_completable.connect(_on_quest_event)
 	EventBus.quest_completed.connect(_on_quest_completed)
 	QuestLog.tracking_changed.connect(_refresh_tracker)
+	QuestLog.step_changed.connect(func(_id: String) -> void: _refresh_tracker())
+	var countdown := Timer.new()
+	countdown.timeout.connect(_tick_deadlines)
+	add_child(countdown)
+	countdown.start(1.0)
 	EventBus.game_saved.connect(_on_game_saved)
 	EventBus.game_loaded.connect(_on_game_loaded)
 	EventBus.toast_requested.connect(show_toast)
@@ -409,6 +414,13 @@ func _on_quest_progress(_quest_id: String, _current: int, _total: int) -> void:
 
 func _on_quest_completed(_quest_id: String) -> void:
 	_refresh_tracker()
+
+## Só mexe no rastreador quando alguma missão em destaque tem prazo.
+func _tick_deadlines() -> void:
+	for id in QuestLog.get_active_ids().slice(0, QuestLog.TRACKER_LIMIT):
+		if QuestLog.time_left(id) >= 0.0:
+			_refresh_tracker()
+			return
 
 ## O diário mantém a lista completa. O HUD e o minimapa destacam as primeiras.
 func _refresh_tracker() -> void:

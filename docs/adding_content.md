@@ -420,8 +420,8 @@ O personagem pode equipá-lo em qualquer nível.
    `check_paperdoll.gd` ([Validações](#rodar-as-validações-headless)).
 5. Use `check_v7_integration.gd` para testar os chefes e `check_progression.gd`
    para validar os baús. Em `data/chests.json`, use `"legendary": true` em
-   um baú com `cell` de região hostil de nível mínimo 55 ou superior.
-   O jogo escolhe um item ainda disponível no bioma ao abrir o baú.
+   um baú com `cell` de região hostil de nível mínimo 60 ou superior.
+   O jogo escolhe um item ainda disponível ao abrir o baú.
 
 ## Magia nova
 
@@ -1920,7 +1920,61 @@ quando ele for `giver_npc_id` ou alvo de alguma quest.
 
 ## Quests
 
-Todas em `data/quests.json`. Estrutura comum:
+Missões novas vão em **`data/quests/<arquivo>.json`**, por etapas, e não precisam
+de nada em `dialogues.json`. As antigas, de um objetivo só, ficam em
+`data/quests.json` (formato mais abaixo).
+
+### Missão por etapas
+
+```json
+"morning_scale": {
+  "name": "A escala da manhã",
+  "description": "Resumo que aparece na oferta e no diário.",
+  "giver_npc_id": "bastiao_nilo",
+  "return_to": "Sineiro Nilo, Bastião do Carvalho",
+  "requires": "bell_bats",
+  "offer": ["Fala de quem pede."],
+  "done": ["Fala ao entregar."],
+  "again": ["Fala depois de uma falha (opcional)."],
+  "steps": [ { "type": "use", "...": "..." } ],
+  "reward": { "gold": 130, "xp": 290, "items": [{ "item_id": "ring_copper", "count": 1 }] }
+}
+```
+
+| `type` | Campos |
+|---|---|
+| `kill` | `target` (mob), `count`, `also` (outros mobs que contam) |
+| `collect` | `target` (item), `count`. Só como última etapa |
+| `talk` | `target` (NPC), `target_name`, `ask` (texto da opção), `lines`, `reply` |
+| `deliver` | como `talk`, com `item` + `count` ou `gold`, e `missing` (fala se faltar) |
+| `choice` | como `talk`, com `options: [{id, label, reply}]` |
+| `visit` | `cell`, `radius`, `lines` |
+| `use` | `kind` (arte), `verb`, `points: [{cell, label, lines, ambush}]`, `hold` (segundos), `ordered` + `wrong`, `keep` (fica no mundo depois) |
+| `defend` | `cell`, `radius`, `waves: [[{mob, count}]]` |
+| `escort` | `npc` (aparência), `name`, `cell`, `to`, `ambush: [{at: 0 a 1, mob, count}]` |
+| `bounty` | `mob`, `name`, `cell`, `power` (vida), `guards` |
+| `event` | `event`: `sleep`, `travel` ou `chest` |
+
+- Qualquer etapa aceita `text` (objetivo no HUD), `map` (padrão `overworld`),
+  `period` (`manha`, `tarde`, `noite`), `limit` (prazo em minutos do jogo) com
+  `late` (motivo da falha) e `if` (só para quem tomou a decisão com esse `id`).
+- `reward.by_choice.<id>` **soma** ouro, XP e itens à recompensa base.
+- `requires_choice: {quest, option}` abre a missão só para uma decisão.
+- `offer`, `done`, `again`, `lines`, `missing` e `reply` são sempre **listas**.
+- Missão de corte ou guilda também entra na lista `contracts` da sede em
+  `data/dialogues.json`; cada uma vale um rank.
+- Artes de `kind`: ver `assets/tiles/quest_props.json`.
+- Contratos do dia: fichas por cidade em `data/contracts.json`.
+
+Depois rode `check_quest_content.gd -- --save-path=<pasta>/ --only=<id>`: ele joga
+a missão e acusa célula bloqueada, NPC, item ou criatura que não existe.
+
+Os textos foram escritos com os scripts de `docs/missoes_fontes/`, que encaixam
+cada ponto em uma célula alcançável. O JSON é a fonte final.
+
+### Missão de um objetivo só
+
+Em `data/quests.json`. Estrutura comum:
 
 ```json
 "quest_id": {

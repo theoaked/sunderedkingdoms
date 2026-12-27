@@ -5,17 +5,18 @@ extends Node
 ##  - "completable" (objetivo atingido; falta entregar pro NPC)
 ##  - "completed"   (entregue, reward dado)
 ##
-## Tipos de objetivo (`objective.type` em quests.json):
-##  - "kill":    ouve `EventBus.enemy_killed` e conta mobs com `enemy_id ==
-##               target`.
-##  - "collect": progresso = quantos `target` (item_id) o player TEM no
-##               inventário agora. Recalcula a cada `EventBus.inventory_changed`
-##               — se vender/usar os itens, a quest volta de completable pra
-##               active. Ao entregar, os itens são removidos.
-##  - "talk":    falar com o NPC `target` (npc_id). O diálogo do NPC alvo
-##               tem uma choice com action `talk_quest_target`, que chama
-##               `talk_to()`. Se o objetivo tiver `item`, ele é entregue
-##               (removido do inventário) nesse momento.
+## A missão é uma lista de etapas (`QuestDB.steps`); a atual sai de
+## `objective(id)`. Quem cumpre cada tipo:
+##  - "kill":    `EventBus.enemy_killed` com `target` (ou um de `also`).
+##  - "collect": quantos `target` o jogador tem agora. Só como última etapa:
+##               vender os itens volta a missão para active, e a entrega os
+##               remove.
+##  - "talk", "deliver", "choice": conversa (scripts/npcs/quest_talk.gd e as
+##               páginas antigas com `talk_quest_target`).
+##  - "visit", "use", "defend", "escort", "bounty": scripts/world/quest_world.gd.
+##  - "event":   `EventBus.world_event` (dormir, viajar, abrir baú…).
+## `period` limita a etapa a um período do dia, `limit` dá um prazo em
+## minutos do jogo e `if` faz a etapa existir só para uma decisão.
 ##
 ## Campos opcionais da quest:
 ##  - `requires`: quest_id (ou array de ids) que precisa estar "completed"
@@ -33,6 +34,8 @@ signal tracking_changed
 ## Algo que muda os destinos nos mapas: aceite, progresso, meta cumprida,
 ## entrega, missão em destaque ou save carregado. Emitido com o estado pronto.
 signal markers_changed
+## A etapa mudou (ou voltou ao começo): o mundo refaz pontos e lutas.
+signal step_changed(quest_id: String)
 
 const TRACKER_LIMIT := 3
 var _tracked := ""
@@ -41,12 +44,22 @@ func is_retired_item(item_id: String) -> bool:
 	var quest := String(ItemDB.get_item(item_id).get("quest_until", ""))
 	return not quest.is_empty() and get_status(quest) == Status.COMPLETED
 
-# quest_id -> { status: int, progress: int }
+# quest_id -> { status, progress, step, done: [pontos usados], choice,
+#               deadline: minuto do jogo (0 = sem prazo), failed: motivo }
 var _state: Dictionary = {}
+## Contratos entregues por cidade, e os do dia já aceitos.
+var contracts_done: Dictionary = {}
+var contracts_taken: Array = []
 
 func _ready() -> void:
 	EventBus.enemy_killed.connect(_on_enemy_killed)
 	EventBus.inventory_changed.connect(_refresh_collect_quests)
+	EventBus.world_event.connect(_on_world_event)
+	EventBus.chest_opened.connect(func(_id: String, _items: Array) -> void: _on_world_event("chest"))
+	var timer := Timer.new()
+	timer.timeout.connect(_check_deadlines)
+	add_child(timer)
+	timer.start(0.5)
 
 func get_status(quest_id: String) -> int:
 	return int(_state.get(quest_id, {}).get("status", Status.NOT_STARTED))
@@ -62,7 +75,49 @@ func get_progress(quest_id: String) -> int:
 	return int(_state.get(quest_id, {}).get("progress", 0))
 
 func get_total(quest_id: String) -> int:
-	return int(QuestDB.get_quest(quest_id).get("objective", {}).get("count", 1))
+	return total_of(objective(quest_id))
+
+static func total_of(step: Dictionary) -> int:
+	match String(step.get("type", "")):
+		"use": return int(step.get("count", step.points.size()))
+		"defend": return step.waves.size()
+		"deliver", "talk", "choice", "visit", "escort", "bounty": return 1
+	return int(step.get("count", 1))
+
+## Etapa atual (a última, depois de cumprida).
+func objective(quest_id: String) -> Dictionary:
+	var steps := QuestDB.steps(quest_id)
+	return steps[clampi(step_index(quest_id), 0, steps.size() - 1)] if not steps.is_empty() else {}
+
+func step_index(quest_id: String) -> int:
+	return int(_state.get(quest_id, {}).get("step", 0))
+
+func choice_of(quest_id: String) -> String:
+	return String(_state.get(quest_id, {}).get("choice", ""))
+
+func failure(quest_id: String) -> String:
+	return String(_state.get(quest_id, {}).get("failed", ""))
+
+func used_points(quest_id: String) -> Array:
+	return _state.get(quest_id, {}).get("done", [])
+
+## A etapa está valendo agora (ativa, sem falha)?
+func is_live(quest_id: String) -> bool:
+	return get_status(quest_id) == Status.ACTIVE and failure(quest_id).is_empty()
+
+## Quem recebe a entrega.
+func ender(quest_id: String) -> String:
+	var q := QuestDB.get_quest(quest_id)
+	return String(q.get("end_npc_id", q.get("giver_npc_id", "")))
+
+static func period_ok(step: Dictionary) -> bool:
+	var period := String(step.get("period", ""))
+	return period.is_empty() or period == GameClock.period()
+
+## Minutos do jogo até o prazo (-1 = sem prazo).
+func time_left(quest_id: String) -> float:
+	var deadline := float(_state.get(quest_id, {}).get("deadline", 0.0))
+	return maxf(0.0, deadline - GameClock.minutes) if deadline > 0.0 and is_live(quest_id) else -1.0
 
 ## A missão escolhida no diário tem prioridade sobre as demais.
 func get_active_ids() -> Array[String]:
@@ -94,6 +149,14 @@ func requirements_met(quest_id: String) -> bool:
 		var inv := _player_inventory()
 		if not inv or inv.slots.size() < int(quest.bag_capacity):
 			return false
+	if quest.has("min_level"):
+		var player := get_tree().get_first_node_in_group("player")
+		var stats := player.get_node_or_null("Stats") as Stats if player else null
+		if stats == null or stats.level < int(quest.min_level):
+			return false
+	var past: Dictionary = quest.get("requires_choice", {})
+	if not past.is_empty() and choice_of(past.quest) != String(past.option):
+		return false
 	var req = quest.get("requires", null)
 	if req == null:
 		return true
@@ -112,25 +175,167 @@ func is_available(quest_id: String) -> bool:
 func start_quest(quest_id: String) -> bool:
 	if not is_available(quest_id):
 		return false
-	_state[quest_id] = {"status": Status.ACTIVE, "progress": 0}
+	_state[quest_id] = {"status": Status.ACTIVE, "progress": 0, "step": 0}
 	var quest := QuestDB.get_quest(quest_id)
 	for entry in quest.get("on_start", {}).get("give_items", []):
 		_give_item(String(entry.get("item_id", "")), int(entry.get("count", 1)))
 	EventBus.quest_started.emit(quest_id)
-	EventBus.quest_progress.emit(quest_id, 0, get_total(quest_id))
-	# Collect: o player pode já ter os itens no inventário ao aceitar.
-	if _objective_type(quest_id) == "collect":
-		_refresh_collect_quest(quest_id)
+	_enter_step(quest_id, 0)
 	EventBus.toast_requested.emit("Nova quest: %s" % quest.get("name", quest_id))
 	markers_changed.emit()
 	return true
+
+## Começa a etapa `index`, ou a próxima que valha para a decisão tomada.
+func _enter_step(quest_id: String, index: int) -> void:
+	var steps := QuestDB.steps(quest_id)
+	var entry: Dictionary = _state[quest_id]
+	while index < steps.size() and steps[index].has("if") and String(steps[index]["if"]) != choice_of(quest_id):
+		index += 1
+	if index >= steps.size():
+		entry["status"] = Status.COMPLETABLE
+		entry.erase("deadline")
+		EventBus.quest_completable.emit(quest_id)
+		step_changed.emit(quest_id)
+		return
+	var step: Dictionary = steps[index]
+	entry["step"] = index
+	entry["progress"] = 0
+	entry["done"] = []
+	entry.erase("failed")
+	entry.erase("deadline")
+	if step.has("limit"):
+		entry["deadline"] = GameClock.minutes + float(step.limit)
+	EventBus.quest_progress.emit(quest_id, 0, total_of(step))
+	# O jogador pode já ter os itens na mochila.
+	if step.get("type") == "collect":
+		_refresh_collect_quest(quest_id)
+	step_changed.emit(quest_id)
+
+func _add_progress(quest_id: String, amount := 1) -> void:
+	var entry: Dictionary = _state[quest_id]
+	var total := get_total(quest_id)
+	entry["progress"] = mini(int(entry["progress"]) + amount, total)
+	EventBus.quest_progress.emit(quest_id, int(entry["progress"]), total)
+	if int(entry["progress"]) >= total:
+		_step_done(quest_id)
+	markers_changed.emit()
+
+func _step_done(quest_id: String) -> void:
+	var before := step_index(quest_id)
+	_enter_step(quest_id, before + 1)
+	if get_status(quest_id) == Status.ACTIVE:
+		EventBus.toast_requested.emit(describe_progress(quest_id))
+
+## Fecha a etapa atual de uma vez (visita, escolta, caça única, conversa).
+func finish_step(quest_id: String) -> bool:
+	if not is_live(quest_id):
+		return false
+	_add_progress(quest_id, get_total(quest_id))
+	return true
+
+## Progresso parcial vindo do mundo (ondas da defesa). `value` é absoluto.
+func set_progress(quest_id: String, value: int) -> void:
+	if is_live(quest_id) and value != get_progress(quest_id):
+		_state[quest_id]["progress"] = 0
+		_add_progress(quest_id, value)
+
+## Ponto `index` da etapa `use`. "" = valeu; senão o motivo da recusa.
+func use_point(quest_id: String, index: int) -> String:
+	var step := objective(quest_id)
+	if not is_live(quest_id) or step.get("type") != "use":
+		return "Isso não serve agora."
+	var done: Array = _state[quest_id].get_or_add("done", [])
+	if index in done:
+		return "Já está feito."
+	if not period_ok(step):
+		return "Só %s." % PERIOD_WHEN[step.period]
+	if step.get("ordered", false) and index != done.size():
+		done.clear()
+		_state[quest_id]["progress"] = 0
+		EventBus.quest_progress.emit(quest_id, 0, get_total(quest_id))
+		step_changed.emit(quest_id)
+		markers_changed.emit()
+		return String(step.get("wrong", "Ordem errada. Tudo volta ao começo."))
+	done.append(index)
+	_add_progress(quest_id)
+	return ""
+
+## Entrega itens ou ouro da etapa `deliver`.
+func can_deliver(quest_id: String) -> bool:
+	var step := objective(quest_id)
+	var inv := _player_inventory()
+	if inv == null or not is_live(quest_id):
+		return false
+	return inv.gold >= int(step.gold) if step.has("gold") else inv.has_item(String(step.item), int(step.get("count", 1)))
+
+func deliver(quest_id: String) -> bool:
+	if not can_deliver(quest_id):
+		return false
+	var step := objective(quest_id)
+	var inv := _player_inventory()
+	if step.has("gold"):
+		inv.spend_gold(int(step.gold))
+	else:
+		inv.remove_item(String(step.item), int(step.get("count", 1)))
+	return finish_step(quest_id)
+
+func choose(quest_id: String, option: String) -> bool:
+	if not is_live(quest_id) or objective(quest_id).get("type") != "choice":
+		return false
+	_state[quest_id]["choice"] = option
+	return finish_step(quest_id)
+
+func fail(quest_id: String, reason: String) -> void:
+	if not is_live(quest_id):
+		return
+	_state[quest_id]["failed"] = reason
+	_state[quest_id].erase("deadline")
+	EventBus.toast_requested.emit("%s: %s" % [QuestDB.get_quest(quest_id).get("name", quest_id), reason])
+	EventBus.quest_progress.emit(quest_id, 0, get_total(quest_id))
+	step_changed.emit(quest_id)
+	markers_changed.emit()
+
+## Recomeça a etapa que falhou (ou a indicada em `retry`).
+func retry(quest_id: String) -> bool:
+	if failure(quest_id).is_empty():
+		return false
+	_enter_step(quest_id, int(objective(quest_id).get("retry", step_index(quest_id))))
+	markers_changed.emit()
+	return true
+
+## Só contratos: as demais nunca se perdem.
+func abandon(quest_id: String) -> bool:
+	if not QuestDB.get_quest(quest_id).get("dynamic", false) or not _state.has(quest_id):
+		return false
+	_forget(quest_id)
+	return true
+
+func _forget(quest_id: String) -> void:
+	_state.erase(quest_id)
+	if _tracked == quest_id:
+		_tracked = ""
+	step_changed.emit(quest_id)
+	tracking_changed.emit()
+	markers_changed.emit()
+	QuestDB.unregister(quest_id)
+
+func _check_deadlines() -> void:
+	for id in get_active_ids():
+		if time_left(id) == 0.0:
+			fail(id, String(objective(id).get("late", "o prazo acabou")))
+
+func _on_world_event(event: String) -> void:
+	for id in get_active_ids():
+		var step := objective(id)
+		if is_live(id) and step.get("type") == "event" and step.event == event and period_ok(step):
+			_add_progress(id)
 
 ## Entrega a quest e aplica reward no player. Retorna true se entregou.
 ## Para `collect`, confere e remove os itens do inventário antes.
 func complete_quest(quest_id: String) -> bool:
 	if get_status(quest_id) != Status.COMPLETABLE:
 		return false
-	var obj: Dictionary = QuestDB.get_quest(quest_id).get("objective", {})
+	var obj := objective(quest_id)
 	if String(obj.get("type", "")) == "collect":
 		var inv := _player_inventory()
 		var item_id := String(obj.get("target", ""))
@@ -154,9 +359,16 @@ func complete_quest(quest_id: String) -> bool:
 	var message := "Quest concluída: %s" % QuestDB.get_quest(quest_id).get("name", quest_id)
 	var faction := Reputation.faction_for_quest(quest_id)
 	if not faction.is_empty():
-		message += "\n%s · %s   —   Novo item no intendente" % [
-			Reputation.title(faction), Reputation.rank_name(faction, Reputation.rank(faction))]
+		var level := Reputation.rank(faction)
+		var perk := Reputation.perk_text(faction, level)
+		message += "\n%s · %s   —   %s" % [
+			Reputation.title(faction), Reputation.rank_name(faction, level), "Novo item no intendente" if perk.is_empty() else perk]
 	EventBus.toast_requested.emit(message)
+	if QuestDB.get_quest(quest_id).get("dynamic", false):
+		var city := String(QuestDB.get_quest(quest_id).get("city", ""))
+		contracts_done[city] = int(contracts_done.get(city, 0)) + 1
+		_forget(quest_id)
+	step_changed.emit(quest_id)
 	markers_changed.emit()
 	return true
 
@@ -168,10 +380,10 @@ func talk_to(npc_id: String, quest_id: String = "") -> bool:
 	for id in get_active_ids():
 		if not quest_id.is_empty() and id != quest_id:
 			continue
-		if get_status(id) != Status.ACTIVE:
+		if not is_live(id):
 			continue
-		var obj: Dictionary = QuestDB.get_quest(id).get("objective", {})
-		if String(obj.get("type", "")) != "talk" or String(obj.get("target", "")) != npc_id:
+		var obj := objective(id)
+		if String(obj.get("type", "")) != "talk" or String(obj.get("target", "")) != npc_id or not period_ok(obj):
 			continue
 		var item_id := String(obj.get("item", ""))
 		if not item_id.is_empty():
@@ -180,39 +392,75 @@ func talk_to(npc_id: String, quest_id: String = "") -> bool:
 				var item_name := String(ItemDB.get_item(item_id).get("name", item_id))
 				EventBus.toast_requested.emit("Você não tem: %s." % item_name)
 				continue
-		var total := get_total(id)
-		_state[id]["progress"] = total
-		_state[id]["status"] = Status.COMPLETABLE
-		EventBus.quest_progress.emit(id, total, total)
-		EventBus.quest_completable.emit(id)
-		advanced = true
-	if advanced:
-		markers_changed.emit()
+		advanced = finish_step(id) or advanced
 	return advanced
 
-## Texto curto do progresso pro tracker da HUD, conforme o tipo.
+const PERIOD_WHEN := {"manha": "de manhã", "tarde": "à tarde", "noite": "à noite"}
+const EVENT_TEXT := {"sleep": "Durma numa cama", "travel": "Viaje de carroça ou barco", "chest": "Abra um baú"}
+
+## Texto curto do progresso para o rastreador e o diário.
 func describe_progress(quest_id: String) -> String:
 	if get_status(quest_id) == Status.COMPLETABLE:
 		return "Concluído — entregar!"
-	var obj: Dictionary = QuestDB.get_quest(quest_id).get("objective", {})
-	var target := String(obj.get("target", ""))
+	if not failure(quest_id).is_empty():
+		var q := QuestDB.get_quest(quest_id)
+		return "Falhou: %s. Fale com %s para tentar de novo." % [failure(quest_id), String(q.get("return_to", "quem pediu")).get_slice(",", 0)]
+	var step := objective(quest_id)
 	var cur := get_progress(quest_id)
 	var total := get_total(quest_id)
-	match String(obj.get("type", "")):
-		"kill":
-			return "%s: %d / %d" % [MobDB.get_mob(target).get("name", target), cur, total]
-		"collect":
-			return "%s: %d / %d" % [ItemDB.get_item(target).get("name", target), cur, total]
-		"talk":
-			return "Falar com %s" % obj.get("target_name", target)
-	return "%d / %d" % [cur, total]
+	var text := step_name(step)
+	if step.get("type") == "deliver":
+		var inv := _player_inventory()
+		var need := int(step.get("gold", step.get("count", 1)))
+		var have := 0
+		if inv:
+			have = inv.gold if step.has("gold") else inv.count_item(String(step.item))
+		if need > 1 or have < need:
+			text += ": %d / %d" % [mini(have, need), need]
+	elif total > 1 or step.get("type") in ["kill", "collect"]:
+		text += ": %d / %d" % [cur, total]
+	if step.has("period"):
+		text += " (%s)" % PERIOD_WHEN[step.period]
+	var left := time_left(quest_id)
+	if left >= 0.0:
+		text += " · resta %s" % duration_text(left)
+	return text
+
+## O que a etapa pede, sem o progresso.
+func step_name(step: Dictionary) -> String:
+	return String(step.get("text", _default_text(step)))
+
+## Rótulo da decisão tomada ("" se não houve).
+func choice_text(quest_id: String) -> String:
+	for step: Dictionary in QuestDB.steps(quest_id):
+		for option: Dictionary in step.get("options", []):
+			if String(option.id) == choice_of(quest_id):
+				return String(option.label)
+	return ""
+
+static func duration_text(minutes: float) -> String:
+	var m := ceili(minutes)
+	@warning_ignore("integer_division")
+	return "%dh%02d" % [m / 60, m % 60] if m >= 60 else "%d min" % m
+
+func _default_text(step: Dictionary) -> String:
+	var target := String(step.get("target", ""))
+	match String(step.get("type", "")):
+		"kill": return String(MobDB.get_mob(target).get("name", target))
+		"collect": return String(ItemDB.get_item(target).get("name", target))
+		"talk", "choice": return "Falar com %s" % step.get("target_name", target)
+		"deliver":
+			var what := "ouro" if step.has("gold") else String(ItemDB.get_item(String(step.item)).get("name", step.item))
+			return "Levar %s a %s" % [what, step.get("target_name", target)]
+		"bounty": return "Derrotar %s" % step.get("name", "a criatura")
+		"event": return EVENT_TEXT.get(step.event, "")
+	return ""
 
 func _objective_type(quest_id: String) -> String:
-	return String(QuestDB.get_quest(quest_id).get("objective", {}).get("type", ""))
+	return String(objective(quest_id).get("type", ""))
 
 func _apply_reward(quest_id: String) -> void:
-	var quest := QuestDB.get_quest(quest_id)
-	var reward: Dictionary = quest.get("reward", {})
+	var reward := QuestDB.reward(quest_id, choice_of(quest_id))
 	var player := get_tree().get_first_node_in_group("player")
 	if player == null:
 		return
@@ -253,6 +501,8 @@ func _player_inventory() -> Inventory:
 
 func _refresh_collect_quests() -> void:
 	for quest_id in get_active_ids():
+		if _objective_type(quest_id) == "deliver":
+			EventBus.quest_progress.emit(quest_id, 0, 1)
 		if _objective_type(quest_id) == "collect":
 			_refresh_collect_quest(quest_id)
 
@@ -266,7 +516,7 @@ func _refresh_collect_quest(quest_id: String) -> void:
 	var inv := _player_inventory()
 	if inv == null:
 		return
-	var obj: Dictionary = QuestDB.get_quest(quest_id).get("objective", {})
+	var obj := objective(quest_id)
 	var total := int(obj.get("count", 1))
 	var have := mini(inv.count_item(String(obj.get("target", ""))), total)
 	var new_status := Status.COMPLETABLE if have >= total else Status.ACTIVE
@@ -276,29 +526,47 @@ func _refresh_collect_quest(quest_id: String) -> void:
 	entry["status"] = new_status
 	EventBus.quest_progress.emit(quest_id, have, total)
 	if new_status == Status.COMPLETABLE and status != Status.COMPLETABLE:
+		entry.erase("deadline")
 		EventBus.quest_completable.emit(quest_id)
 	markers_changed.emit()
 
 func serialize() -> Dictionary:
-	# JSON não suporta int como chave de dict — _state já é {String: Dict},
-	# então passa direto. Só convertemos status pra int explícito.
 	var packed: Dictionary = {}
-	for quest_id in _state.keys():
-		packed[quest_id] = {
-			"status": int(_state[quest_id].get("status", Status.NOT_STARTED)),
-			"progress": int(_state[quest_id].get("progress", 0)),
-		}
-	return {"quests": packed, "tracked": _tracked}
+	for quest_id: String in _state:
+		packed[quest_id] = _state[quest_id].duplicate(true)
+		var quest := QuestDB.get_quest(quest_id)
+		if quest.get("dynamic", false):
+			packed[quest_id]["def"] = quest
+	return {"quests": packed, "tracked": _tracked, "contracts_done": contracts_done.duplicate(), "contracts_taken": contracts_taken.duplicate()}
 
 func deserialize(data: Dictionary) -> void:
+	for quest_id: String in _state:
+		QuestDB.unregister(quest_id)
 	_state.clear()
 	_tracked = String(data.get("tracked", ""))
-	for quest_id in data.get("quests", {}).keys():
+	contracts_done = {}
+	for city: String in data.get("contracts_done", {}):
+		contracts_done[city] = int(data.contracts_done[city])
+	contracts_taken = data.get("contracts_taken", []).duplicate()
+	for quest_id: String in data.get("quests", {}):
 		var entry: Dictionary = data["quests"][quest_id]
-		_state[quest_id] = {
+		if entry.has("def"):
+			QuestDB.register(quest_id, entry.def.duplicate(true))
+		if not QuestDB.has_quest(quest_id):
+			continue
+		var state := {
 			"status": int(entry.get("status", Status.NOT_STARTED)),
 			"progress": int(entry.get("progress", 0)),
+			"step": clampi(int(entry.get("step", 0)), 0, QuestDB.steps(quest_id).size() - 1),
+			"done": entry.get("done", []).map(func(i: float) -> int: return int(i)),
 		}
+		for key in ["choice", "failed", "deadline"]:
+			if entry.has(key):
+				state[key] = entry[key]
+		_state[quest_id] = state
+		# A luta e a escolta recomeçam: os inimigos não vão no save.
+		if state.status == Status.ACTIVE and _objective_type(quest_id) in ["defend", "escort"]:
+			state.progress = 0
 	# Saves antigos podem ter sobras de itens exclusivos de uma missão.
 	var inv := _player_inventory()
 	if inv:
@@ -331,18 +599,9 @@ func _on_enemy_killed(enemy: Node, _xp_reward: int) -> void:
 		enemy_id = String(enemy.enemy_id)
 	if enemy_id.is_empty():
 		return
-	for quest_id in _state.keys():
-		var entry: Dictionary = _state[quest_id]
-		if entry["status"] != Status.ACTIVE:
+	for quest_id in get_active_ids():
+		var step := objective(quest_id)
+		if step.get("type") != "kill" or not is_live(quest_id) or not period_ok(step):
 			continue
-		var quest := QuestDB.get_quest(quest_id)
-		var obj: Dictionary = quest.get("objective", {})
-		if obj.get("type", "") != "kill" or obj.get("target", "") != enemy_id:
-			continue
-		var total: int = int(obj.get("count", 1))
-		entry["progress"] = mini(int(entry["progress"]) + 1, total)
-		EventBus.quest_progress.emit(quest_id, int(entry["progress"]), total)
-		if int(entry["progress"]) >= total:
-			entry["status"] = Status.COMPLETABLE
-			EventBus.quest_completable.emit(quest_id)
-		markers_changed.emit()
+		if step.get("target") == enemy_id or enemy_id in step.get("also", []):
+			_add_progress(quest_id)

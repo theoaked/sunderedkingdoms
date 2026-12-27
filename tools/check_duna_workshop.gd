@@ -60,7 +60,8 @@ func _talk(id: String) -> String:
 	return _panel.lines_label.text
 
 func _choices() -> Array:
-	return _panel.choices_box.get_children().map(func(b): return b.text)
+	return _panel.choices_box.get_children().map(func(b): return b.text).filter(
+		func(c: String) -> bool: return not c.contains("O forro de Baltar"))
 
 func _press(i := 0) -> void:
 	_panel.choices_box.get_child(i).pressed.emit()

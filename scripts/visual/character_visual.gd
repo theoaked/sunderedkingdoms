@@ -118,9 +118,9 @@ func _ready() -> void:
 	var p := get_parent()
 	if p == null:
 		return
-	if p.get("enemy_id") != null:
+	if p.get("enemy_id") != null and not p.has_meta("appearance_id"):
 		kind = "enemy"
-	elif p.get("npc_id") != null:
+	elif p.get("npc_id") != null or p.has_meta("appearance_id"):
 		kind = "npc"
 	else:
 		kind = "player"

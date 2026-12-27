@@ -28,6 +28,10 @@ signal quest_started(quest_id: String)
 signal quest_progress(quest_id: String, current: int, total: int)
 signal quest_completable(quest_id: String)
 signal quest_completed(quest_id: String)
+# Algo que as missões do tipo `event` contam: "sleep", "travel", "chest".
+signal world_event(event: String)
+# Texto para ler (pista, carta, placa). O DialoguePanel mostra.
+signal note_requested(title: String, lines: Array)
 
 # Magias. SpellCaster emite spell_cast quando consegue lançar. (v9: o antigo
 # skill_changed saiu — skills mudam por pontos, ver Stats.skills_changed.)

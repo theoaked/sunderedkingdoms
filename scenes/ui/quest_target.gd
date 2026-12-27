@@ -73,17 +73,23 @@ static func find_target(tree: SceneTree, quest_id: String, from: Vector2) -> Dic
 	var status := QuestLog.get_status_string(quest_id)
 	if status != "active":
 		_choice.erase(quest_id)
-	var obj: Dictionary = q.get("objective", {})
+	var obj := QuestLog.objective(quest_id)
 	var otype := String(obj.get("type", ""))
 	var target := String(obj.get("target", ""))
 	var cur_map := current_map_id(tree)
-	var marker_map := String(q.get("marker_map", ""))
+	var marker_map := String(obj.get("map", q.get("marker_map", "")))
 	var found := {}
 	if status == "completable":
-		found = _npc(tree, String(q.get("giver_npc_id", "")))
+		found = _npc(tree, QuestLog.ender(quest_id))
 		if found.is_empty():
 			return _exit_to(tree, HOME_MAP, from) if cur_map != HOME_MAP else {}
 		return found
+	if not QuestLog.failure(quest_id).is_empty():
+		found = _npc(tree, String(q.get("giver_npc_id", "")))
+		return found if not found.is_empty() else _exit_to(tree, HOME_MAP, from)
+	if otype in PLACE_STEPS:
+		var home := String(obj.get("map", HOME_MAP))
+		return _place(tree, quest_id, obj, from) if home == cur_map else _exit_to(tree, home if cur_map == HOME_MAP else HOME_MAP, from)
 	if status != "active":
 		return {}
 	# Coleta já feita e guardada no banco: o destino é o cofre, não outra luta.
@@ -95,8 +101,14 @@ static func find_target(tree: SceneTree, quest_id: String, from: Vector2) -> Dic
 		var ex := _exit_to(tree, marker_map, from)
 		if not ex.is_empty():
 			return ex
+	if otype == "deliver" and not obj.has("gold") and not QuestLog.can_deliver(quest_id):
+		if _in_bank(tree, String(obj.item), int(obj.get("count", 1))):
+			found = _nearest_bank(tree, from)
+			return found if not found.is_empty() else _exit_to(tree, HOME_MAP, from)
+		otype = "collect"
+		target = String(obj.item)
 	match otype:
-		"talk":
+		"talk", "choice", "deliver":
 			found = _npc(tree, target)
 		"kill":
 			if String(MobDB.get_mob(target).get("rank", "normal")) == "boss":
@@ -112,6 +124,38 @@ static func find_target(tree: SceneTree, quest_id: String, from: Vector2) -> Dic
 	if found.is_empty() and cur_map != HOME_MAP and marker_map != cur_map:
 		found = _exit_to(tree, HOME_MAP, from)
 	return found
+
+## Etapas com lugar marcado: `pos` no centro e `radius` quando é uma área.
+const PLACE_STEPS := ["visit", "use", "defend", "escort", "bounty"]
+
+static func _place(tree: SceneTree, quest_id: String, step: Dictionary, from: Vector2) -> Dictionary:
+	var cell := Vector2i.ZERO
+	var radius := 0.0
+	match String(step.type):
+		"use":
+			var used := QuestLog.used_points(quest_id)
+			var best := INF
+			for i: int in step.points.size():
+				var c := QuestWorld.cell_of(step.points[i])
+				var d := from.distance_squared_to(Grid.cell_to_world(c))
+				# Em ordem secreta, o mapa mostra só o conjunto.
+				if (step.get("ordered", false) and i == 0) or (not step.get("ordered", false) and not i in used and d < best):
+					best = d
+					cell = c
+			if step.get("ordered", false):
+				radius = 9.0
+		"escort":
+			cell = QuestWorld.cell_of(step, "to" if QuestWorld.escort_running(tree, quest_id) else "cell")
+		"bounty":
+			cell = QuestWorld.cell_of(step)
+			radius = 8.0
+		_:
+			cell = QuestWorld.cell_of(step)
+			radius = float(step.get("radius", 4)) if step.type == "defend" or int(step.get("radius", 4)) > 5 else 0.0
+	var out := {"pos": Grid.cell_to_world(cell), "kind": "place", "node": null}
+	if radius > 0.0:
+		out["radius"] = radius
+	return out
 
 # --- Mapa atual / chão -----------------------------------------------------
 
@@ -439,8 +483,8 @@ static func describe(quest_id: String, m: Dictionary) -> String:
 	var done := QuestLog.get_status_string(quest_id) == "completable"
 	match String(m["kind"]):
 		"npc":
-			var otype := String(QuestDB.get_quest(quest_id).get("objective", {}).get("type", ""))
-			var verb := "Entregar" if done else ("Retirar do cofre" if otype == "collect" else "Falar com")
+			var otype := String(QuestLog.objective(quest_id).get("type", ""))
+			var verb := "Entregar" if done else ("Retirar do cofre" if otype == "collect" else ("Levar a" if otype == "deliver" else "Falar com"))
 			return "%s: %s" % [verb, m["node"].get("npc_name")]
 		"exit":
 			return "Entregar: siga pela saída" if done else "Siga por aqui"

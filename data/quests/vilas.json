@@ -1,0 +1,3514 @@
+{
+	"musgo_seven_years": {
+		"name": "O broto de sete anos",
+		"description": "Proteja o broto da Anciã Raiz e espalhe seu pólen em três clareiras.",
+		"giver_npc_id": "musgo_ancia",
+		"return_to": "Anciã Raiz, Aldeia do Musgo",
+		"requires": "sick_roots",
+		"offer": [
+			"O broto do quintal cresceu um palmo desde ontem. A floresta percebeu. Os famintos também.",
+			"Leve o pólen a três clareiras. Depois volte para o quintal, vai ter visita."
+		],
+		"done": [
+			"Três clareiras. Eu não vou ver as árvores grandes. Você vai. Quando vir, tire o chapéu."
+		],
+		"steps": [
+			{
+				"type": "use",
+				"kind": "sapling",
+				"verb": "Espalhar pólen",
+				"text": "Leve o pólen às clareiras",
+				"points": [
+					{
+						"cell": [
+							132,
+							-121
+						],
+						"label": "Clareira úmida"
+					},
+					{
+						"cell": [
+							131,
+							-98
+						],
+						"label": "Clareira queimada",
+						"lines": [
+							"Debaixo da cinza, a terra está morna. Já tem algo querendo nascer."
+						]
+					},
+					{
+						"cell": [
+							83,
+							-93
+						],
+						"label": "Clareira das pedras"
+					}
+				],
+				"hold": 1.5,
+				"keep": true
+			},
+			{
+				"type": "defend",
+				"text": "Proteja o broto da Anciã",
+				"cell": [
+					118,
+					-120
+				],
+				"radius": 9,
+				"waves": [
+					[
+						{
+							"mob": "spider",
+							"count": 3
+						}
+					],
+					[
+						{
+							"mob": "wolf",
+							"count": 4
+						}
+					]
+				]
+			}
+		],
+		"reward": {
+			"gold": 150,
+			"xp": 340,
+			"items": [
+				{
+					"item_id": "ring_pine",
+					"count": 1
+				}
+			]
+		}
+	},
+	"musgo_boots": {
+		"name": "Botas de quem fica",
+		"description": "Recolha musgo-de-sola em volta da aldeia para o Mascate Folhas.",
+		"giver_npc_id": "musgo_mercador",
+		"return_to": "Mascate Folhas, Aldeia do Musgo",
+		"offer": [
+			"Vendi botas para três viajantes. Voltaram os três: escorrega! Claro que escorrega, isto é a Aldeia do Musgo.",
+			"Há um musgo que gruda em vez de escorregar. Forro as solas e ninguém mais cai na minha porta."
+		],
+		"done": [
+			"Gruda mesmo. Gruda demais, perdi um sapato no chão da loja. Leve um par, já com a sola certa."
+		],
+		"steps": [
+			{
+				"type": "use",
+				"kind": "herbs",
+				"verb": "Raspar",
+				"text": "Recolha musgo-de-sola",
+				"points": [
+					{
+						"cell": [
+							122,
+							-103
+						],
+						"label": "Pedra verde"
+					},
+					{
+						"cell": [
+							89,
+							-119
+						],
+						"label": "Tronco caído",
+						"ambush": {
+							"mob": "spider",
+							"count": 3
+						}
+					},
+					{
+						"cell": [
+							110,
+							-88
+						],
+						"label": "Raiz coberta"
+					}
+				],
+				"hold": 1.2
+			}
+		],
+		"reward": {
+			"gold": 90,
+			"xp": 190,
+			"items": [
+				{
+					"item_id": "woodcutter_boots",
+					"count": 1
+				}
+			]
+		}
+	},
+	"corvos_silver_fish": {
+		"name": "O peixe que fala",
+		"description": "Procure à tarde, no vau, o peixe prateado que Nena jura ter ouvido falar.",
+		"giver_npc_id": "corvos_pescadora",
+		"return_to": "Pescadora Nena, Vau dos Corvos",
+		"requires": "rubra_fangs",
+		"offer": [
+			"Um peixe me disse “bom dia”. Eu não bebo. Bebo pouco. Naquele dia, não.",
+			"Ele aparece à tarde nos remansos. Vá ouvir, para eu saber se preciso de descanso ou de testemunha."
+		],
+		"done": [
+			"“Boa tarde”? Ele disse BOA TARDE? E sabe as horas! Nunca mais como peixe às quartas."
+		],
+		"steps": [
+			{
+				"type": "use",
+				"kind": "net",
+				"verb": "Escutar",
+				"text": "Escute os remansos, à tarde",
+				"points": [
+					{
+						"cell": [
+							-123,
+							-82
+						],
+						"label": "Remanso das pedras",
+						"lines": [
+							"Só água."
+						]
+					},
+					{
+						"cell": [
+							-100,
+							-79
+						],
+						"label": "Remanso do salgueiro",
+						"lines": [
+							"Uma bolha sobe e estoura. Parecia uma tosse."
+						]
+					},
+					{
+						"cell": [
+							-94,
+							-101
+						],
+						"label": "Remanso fundo",
+						"lines": [
+							"Um peixe prateado põe a cabeça para fora. “Boa tarde”, diz. E vai embora."
+						]
+					}
+				],
+				"hold": 2,
+				"period": "tarde"
+			}
+		],
+		"reward": {
+			"gold": 110,
+			"xp": 240,
+			"items": [
+				{
+					"item_id": "swamp_trident",
+					"count": 1
+				}
+			]
+		}
+	},
+	"corvos_crow_post": {
+		"name": "Correio de corvo",
+		"description": "Pendure os três poleiros do correio de corvos do Vigia Odo.",
+		"giver_npc_id": "corvos_guarda",
+		"return_to": "Vigia Odo, Vau dos Corvos",
+		"offer": [
+			"Vigio sozinho. Se eu dormir, ninguém avisa ninguém. Então treinei corvos! Só faltam poleiros.",
+			"São três. Se um corvo lhe entregar um botão, aceite e agradeça. Eles levam a sério."
+		],
+		"done": [
+			"Primeira mensagem recebida: “comida”. A segunda também. Vamos trabalhar o vocabulário."
+		],
+		"steps": [
+			{
+				"type": "use",
+				"kind": "banner",
+				"verb": "Pendurar",
+				"text": "Pendure os poleiros",
+				"points": [
+					{
+						"cell": [
+							-92,
+							-88
+						],
+						"label": "Árvore torta"
+					},
+					{
+						"cell": [
+							-132,
+							-99
+						],
+						"label": "Poste velho",
+						"lines": [
+							"Um corvo larga um botão na sua mão e espera. Você agradece. Ele aprova."
+						]
+					},
+					{
+						"cell": [
+							-110,
+							-113
+						],
+						"label": "Rocha alta",
+						"ambush": {
+							"mob": "goblin",
+							"count": 3
+						}
+					}
+				],
+				"hold": 1.5,
+				"keep": true
+			}
+		],
+		"reward": {
+			"gold": 110,
+			"xp": 240,
+			"items": [
+				{
+					"item_id": "ring_copper",
+					"count": 1
+				},
+				{
+					"item_id": "stamina_potion",
+					"count": 2
+				}
+			]
+		}
+	},
+	"lenhafria_dry_wood": {
+		"name": "Lenha que pega fogo",
+		"description": "Marque as árvores secas para o corte do Lenhador Bruno.",
+		"giver_npc_id": "lenhafria_mercador",
+		"return_to": "Lenhador Bruno, Lenhafria",
+		"offer": [
+			"Todo mundo compra lenha minha uma vez. Depois compra casaco.",
+			"Tem árvore boa, sim, seca em pé, a leste. Marque três e eu corto antes da chuva."
+		],
+		"done": [
+			"Olhe esse fogo! Nem precisei soprar! Vou mudar o nome da vila."
+		],
+		"steps": [
+			{
+				"type": "use",
+				"kind": "banner",
+				"verb": "Marcar",
+				"text": "Marque as árvores secas",
+				"points": [
+					{
+						"cell": [
+							-88,
+							81
+						],
+						"label": "Carvalho seco"
+					},
+					{
+						"cell": [
+							-79,
+							93
+						],
+						"label": "Pinheiro oco",
+						"lines": [
+							"Alguma coisa dorme lá dentro. Dormia."
+						],
+						"ambush": {
+							"mob": "bat",
+							"count": 4
+						}
+					},
+					{
+						"cell": [
+							-89,
+							103
+						],
+						"label": "Olmo partido"
+					}
+				],
+				"hold": 1.2,
+				"keep": true
+			}
+		],
+		"reward": {
+			"gold": 110,
+			"xp": 240,
+			"items": [
+				{
+					"item_id": "woodcutter_axe",
+					"count": 1
+				},
+				{
+					"item_id": "pine_elixir",
+					"count": 1
+				}
+			]
+		}
+	},
+	"lenhafria_lullaby": {
+		"name": "A canção de Clara",
+		"description": "Encontre a filha de Clara, perdida na mata, e traga-a de volta.",
+		"giver_npc_id": "lenhafria_moradora",
+		"return_to": "Moradora Clara, Lenhafria",
+		"offer": [
+			"Minha menina foi atrás de um vaga-lume e o dia já virou. Ela se chama Bel e canta quando está com medo.",
+			"Se ouvir cantoria desafinada na mata, é ela. Por favor."
+		],
+		"done": [
+			"Bel! Você está de castigo até casar! ...Venha cá. Mais perto. Mais."
+		],
+		"steps": [
+			{
+				"type": "escort",
+				"npc": "folk_runner_bastiao",
+				"name": "Menina Bel",
+				"text": "Traga Bel para casa",
+				"cell": [
+					-75,
+					71
+				],
+				"to": [
+					-100,
+					83
+				],
+				"radius": 4,
+				"ambush": [
+					{
+						"at": 0.4,
+						"mob": "wolf",
+						"count": 3
+					}
+				],
+				"verb": "Cantar junto",
+				"start": "Bel segura a sua mão. “Você também canta mal”, ela diz, aliviada."
+			}
+		],
+		"reward": {
+			"gold": 120,
+			"xp": 260,
+			"items": [
+				{
+					"item_id": "health_potion",
+					"count": 3
+				},
+				{
+					"item_id": "ring_elm",
+					"count": 1
+				}
+			]
+		}
+	},
+	"trigal_hat_hen": {
+		"name": "A galinha de chapéu",
+		"description": "Siga as penas até o acampamento dos goblins e resgate a galinha de chapéu.",
+		"giver_npc_id": "trigal_camponesa",
+		"return_to": "Camponesa Rosa, Trigal Cinzento",
+		"requires": "grain_thieves",
+		"offer": [
+			"A Generala sumiu. É a galinha de chapéu. Sim, o chapéu era dos goblins. Agora é dela.",
+			"Eles a querem de volta para ser rainha, imagino. Siga as penas."
+		],
+		"done": [
+			"Generala! De capa, agora? Eles puseram uma CAPA nela? ...Ficou bem."
+		],
+		"steps": [
+			{
+				"type": "use",
+				"kind": "clue",
+				"verb": "Seguir",
+				"text": "Siga as penas da Generala",
+				"points": [
+					{
+						"cell": [
+							227,
+							-117
+						],
+						"label": "Pena marrom"
+					},
+					{
+						"cell": [
+							237,
+							-110
+						],
+						"label": "Grãos em fila"
+					},
+					{
+						"cell": [
+							248,
+							-101
+						],
+						"label": "Um trono de gravetos",
+						"lines": [
+							"Vazio. Mas o assento ainda está quente."
+						]
+					}
+				]
+			},
+			{
+				"type": "use",
+				"kind": "cage",
+				"verb": "Abrir",
+				"text": "Liberte a Generala",
+				"points": [
+					{
+						"cell": [
+							256,
+							-95
+						],
+						"label": "Gaiola enfeitada",
+						"lines": [
+							"A Generala sai sem pressa, de capa. Olha os goblins como quem demite."
+						],
+						"ambush": {
+							"mob": "plains_goblin",
+							"count": 5
+						}
+					}
+				],
+				"hold": 2
+			}
+		],
+		"reward": {
+			"gold": 350,
+			"xp": 840,
+			"items": [
+				{
+					"item_id": "straw_belt",
+					"count": 1
+				},
+				{
+					"item_id": "ring_clay",
+					"count": 1
+				}
+			]
+		}
+	},
+	"trigal_flour_debt": {
+		"name": "A dívida do trigo",
+		"description": "Leve 150 moedas de Joaquim ao Moleiro Anselmo e traga o recibo.",
+		"giver_npc_id": "trigal_mercador",
+		"return_to": "Mercador Joaquim, Trigal Cinzento",
+		"offer": [
+			"Devo farinha ao Anselmo desde a cheia. Ele nunca cobrou. É isso que me tira o sono.",
+			"Adiante cento e cinquenta para mim? Devolvo com juros quando você voltar. Joaquim não esquece."
+		],
+		"done": [
+			"Um recibo com um coração desenhado. Anselmo, seu velho mole. Aqui está o seu dinheiro, e mais o meu sossego."
+		],
+		"steps": [
+			{
+				"type": "deliver",
+				"target": "moinho_mercador",
+				"target_name": "Moleiro Anselmo (Moinho do Enforcado)",
+				"lines": [
+					"Do Joaquim? Eu tinha perdoado essa dívida no mesmo dia. Mas não contei, porque ele ia ficar ofendido. Leve o recibo."
+				],
+				"missing": [
+					"São cento e cinquenta. Se não tiver, diga que esqueci. Esqueci mesmo."
+				],
+				"gold": 150,
+				"ask": "Pagar a dívida de Joaquim"
+			}
+		],
+		"reward": {
+			"gold": 320,
+			"xp": 770,
+			"items": [
+				{
+					"item_id": "wheat_staff",
+					"count": 1
+				}
+			]
+		}
+	},
+	"vau_dark_river": {
+		"name": "Rio escuro",
+		"description": "Recolha água em três pontos do rio e leve as amostras ao Boticário Orlan.",
+		"giver_npc_id": "vau_sereno_barqueiro",
+		"return_to": "Barqueiro Ivo, Vau Sereno",
+		"offer": [
+			"O rio está escuro desde que a estrela caiu. A gente se acostuma, e é isso que me assusta.",
+			"Encha três frascos, cada um mais ao norte. O Orlan, de Altarrubra, sabe ler água."
+		],
+		"done": [
+			"Cinza da cratera, então. Tão longe... Vou avisar quem bebe rio abaixo. E remar com luvas."
+		],
+		"steps": [
+			{
+				"type": "use",
+				"kind": "satchel",
+				"verb": "Encher",
+				"text": "Recolha amostras do rio",
+				"points": [
+					{
+						"cell": [
+							391,
+							-96
+						],
+						"label": "Água do vau"
+					},
+					{
+						"cell": [
+							400,
+							-116
+						],
+						"label": "Água da curva",
+						"lines": [
+							"Um peixe nada em círculos perfeitos. Sem parar."
+						]
+					},
+					{
+						"cell": [
+							395,
+							-130
+						],
+						"label": "Água da serra",
+						"lines": [
+							"Morna. Um rio que desce da neve não devia ser morno."
+						]
+					}
+				],
+				"hold": 1.5
+			},
+			{
+				"type": "talk",
+				"target": "altarrubra_boticario",
+				"target_name": "Boticário Orlan (Altarrubra)",
+				"lines": [
+					"Isto aqui é cinza de estrela. Vem da cratera, do outro lado das montanhas.",
+					"Não mata ninguém este ano. Nem no próximo. No outro, eu não sei."
+				],
+				"reply": "Vou contar a ele.",
+				"ask": "Mostrar a água do rio"
+			}
+		],
+		"reward": {
+			"gold": 380,
+			"xp": 910,
+			"items": [
+				{
+					"item_id": "ring_clay",
+					"count": 1
+				},
+				{
+					"item_id": "mana_potion",
+					"count": 4
+				}
+			]
+		}
+	},
+	"vau_north_coat": {
+		"name": "Casaco para o norte",
+		"description": "Reúna 4 Peles de Lobo Pardo para os casacos de Lia do Vau.",
+		"giver_npc_id": "vau_sereno_mercador",
+		"return_to": "Mercadora Lia, Vau Sereno",
+		"offer": [
+			"Todo dia um herói passa aqui de camisa, a caminho da neve. Todo mês um volta de camisa, só que azul.",
+			"Traga peles de lobo pardo. Faço casacos e empurro no próximo teimoso."
+		],
+		"done": [
+			"Dão três casacos. O primeiro é seu. Não discuta, já vi sua camisa."
+		],
+		"steps": [
+			{
+				"type": "collect",
+				"target": "plains_wolf_pelt",
+				"count": 4,
+				"text": "Reúna Peles de Lobo Pardo"
+			}
+		],
+		"reward": {
+			"gold": 290,
+			"xp": 700,
+			"items": [
+				{
+					"item_id": "ash_wanderer_coat",
+					"count": 1
+				}
+			]
+		}
+	},
+	"moinho_creaking_rope": {
+		"name": "A corda que range",
+		"description": "Passe a noite no moinho e descubra o que faz a corda ranger.",
+		"giver_npc_id": "moinho_moleira",
+		"return_to": "Moleira Dalva, Moinho do Enforcado",
+		"offer": [
+			"A corda range toda noite, à mesma hora. O Anselmo diz que é o vento. O Anselmo dorme de vela acesa.",
+			"Fique lá quando escurecer. Olhe a corda, olhe embaixo da corda e olhe para cima. Nessa ordem."
+		],
+		"done": [
+			"Um saco de farinha pendurado, com um bilhete? “Devolvo com cem anos de atraso.” ...Então ele não era tão ladrão assim."
+		],
+		"steps": [
+			{
+				"type": "use",
+				"kind": "clue",
+				"verb": "Olhar",
+				"text": "Investigue o moinho, à noite",
+				"points": [
+					{
+						"cell": [
+							507,
+							-51
+						],
+						"label": "A corda",
+						"lines": [
+							"Range, e não há vento."
+						]
+					},
+					{
+						"cell": [
+							512,
+							-43
+						],
+						"label": "O chão embaixo",
+						"lines": [
+							"Farinha fresca, em forma de pegadas. Vão e voltam."
+						]
+					},
+					{
+						"cell": [
+							505,
+							-56
+						],
+						"label": "A viga do alto",
+						"lines": [
+							"Um saco pendurado. A corda para de ranger quando você o tira de lá."
+						]
+					}
+				],
+				"period": "noite",
+				"ordered": true,
+				"wrong": "Primeiro a corda, depois o chão, por fim a viga. Foi o que Dalva pediu."
+			}
+		],
+		"reward": {
+			"gold": 580,
+			"xp": 1440,
+			"items": [
+				{
+					"item_id": "iron_warhammer",
+					"count": 1
+				}
+			]
+		}
+	},
+	"moinho_toll_road": {
+		"name": "O caminho do porto",
+		"description": "Derrube as barreiras dos bandidos e capture o chefe do bando.",
+		"giver_npc_id": "moinho_guarda",
+		"return_to": "Guarda Silas, Moinho do Enforcado",
+		"offer": [
+			"Os bandidos cansaram de se esconder. Agora fazem barreira, com cadeira e tudo. Um deles cobra em cadeira de balanço.",
+			"Derrube as três barreiras. O da cadeira é o chefe. A cadeira pode ficar para mim?"
+		],
+		"done": [
+			"Ela balança tão bem... Quero dizer: a estrada está livre, bom trabalho, cidadão."
+		],
+		"steps": [
+			{
+				"type": "use",
+				"kind": "wreck",
+				"verb": "Derrubar",
+				"text": "Derrube as barreiras",
+				"points": [
+					{
+						"cell": [
+							514,
+							-24
+						],
+						"label": "Barreira de barris",
+						"ambush": {
+							"mob": "bandit",
+							"count": 2
+						}
+					},
+					{
+						"cell": [
+							523,
+							-15
+						],
+						"label": "Barreira de carroça",
+						"ambush": {
+							"mob": "bandit",
+							"count": 3
+						}
+					},
+					{
+						"cell": [
+							531,
+							-6
+						],
+						"label": "Barreira nova"
+					}
+				],
+				"hold": 2
+			},
+			{
+				"type": "bounty",
+				"mob": "bandit",
+				"name": "Zeca Balanço",
+				"cell": [
+					539,
+					2
+				],
+				"power": 2.8,
+				"guards": {
+					"mob": "bandit",
+					"count": 2
+				},
+				"text": "Encontre o chefe do bando"
+			}
+		],
+		"reward": {
+			"gold": 670,
+			"xp": 1680,
+			"items": [
+				{
+					"item_id": "bronze_gauntlets",
+					"count": 1
+				}
+			]
+		}
+	},
+	"moinho_wind": {
+		"name": "Vento emprestado",
+		"description": "Conserte as três velas do moinho antes que o vento mude.",
+		"giver_npc_id": "moinho_mercador",
+		"return_to": "Moleiro Anselmo, Moinho do Enforcado",
+		"again": [
+			"Rasgou outra vez. Costurei remendos novos. Agora vai."
+		],
+		"offer": [
+			"Três velas rasgaram na mesma noite. Sem elas eu moo no braço, e meu braço já reclamou.",
+			"Os remendos estão prontos. Costure antes de o vento virar, senão ele leva você junto."
+		],
+		"done": [
+			"Está girando! Ouça! Parece um velho resmungando de felicidade."
+		],
+		"steps": [
+			{
+				"type": "use",
+				"kind": "banner",
+				"verb": "Remendar",
+				"text": "Remende as velas",
+				"points": [
+					{
+						"cell": [
+							483,
+							-51
+						],
+						"label": "Vela do norte"
+					},
+					{
+						"cell": [
+							478,
+							-36
+						],
+						"label": "Vela do oeste"
+					},
+					{
+						"cell": [
+							487,
+							-26
+						],
+						"label": "Vela do sul"
+					}
+				],
+				"hold": 2.5,
+				"limit": 200,
+				"late": "o vento virou e rasgou tudo de novo"
+			}
+		],
+		"reward": {
+			"gold": 480,
+			"xp": 1200,
+			"items": [
+				{
+					"item_id": "stamina_potion",
+					"count": 5
+				},
+				{
+					"item_id": "health_potion",
+					"count": 3
+				}
+			]
+		}
+	},
+	"ponte_last_stone": {
+		"name": "A última pedra",
+		"description": "Ajude Olga a terminar a ponte e segure o troll que sempre a derruba.",
+		"giver_npc_id": "ponte_pedreiro",
+		"return_to": "Pedreira Olga, Ponte Quebrada",
+		"offer": [
+			"Terminei a ponte onze vezes. Onze. Sei o nome do troll e do filho do troll.",
+			"Faltam três pedras. Se você ficar comigo até ele aparecer, talvez a décima segunda dure."
+		],
+		"done": [
+			"De pé. Está de pé, e eu também. Vou ficar olhando mais um pouco. Pode ir, eu tranco."
+		],
+		"steps": [
+			{
+				"type": "use",
+				"kind": "cairn",
+				"verb": "Assentar",
+				"text": "Assente as últimas pedras",
+				"points": [
+					{
+						"cell": [
+							242,
+							91
+						],
+						"label": "Pedra da base"
+					},
+					{
+						"cell": [
+							251,
+							84
+						],
+						"label": "Pedra do arco"
+					},
+					{
+						"cell": [
+							253,
+							92
+						],
+						"label": "Pedra-chave",
+						"lines": [
+							"Encaixa com um suspiro. Olga também suspira."
+						]
+					}
+				],
+				"hold": 2.5,
+				"keep": true
+			},
+			{
+				"type": "bounty",
+				"mob": "troll",
+				"name": "Derruba-Doze",
+				"cell": [
+					263,
+					88
+				],
+				"power": 3.6,
+				"text": "Detenha o troll antes que ele chegue à ponte"
+			}
+		],
+		"reward": {
+			"gold": 490,
+			"xp": 1190,
+			"items": [
+				{
+					"item_id": "war_maul",
+					"count": 1
+				},
+				{
+					"item_id": "ring_clay",
+					"count": 1
+				}
+			]
+		}
+	},
+	"ponte_smuggled_bell": {
+		"name": "Coisas do outro lado",
+		"description": "Leve a encomenda de Teodoro à Mercadora Amira, na Pedra do Sol.",
+		"giver_npc_id": "ponte_mercador",
+		"return_to": "Mercador Teodoro, Ponte Quebrada",
+		"offer": [
+			"Vendo para os dois lados do rio. Metade não atravessa mais, então atravesse você.",
+			"São óculos escuros para a Amira. Ela diz que não vende óculos. Vai vender."
+		],
+		"done": [
+			"Vendeu todos no mesmo dia? Eu falei! Ninguém escuta o Teodoro até ficar rico."
+		],
+		"steps": [
+			{
+				"type": "talk",
+				"target": "pedra_sol_mercador",
+				"target_name": "Mercadora Amira (Pedra do Sol)",
+				"lines": [
+					"Óculos? Eu não... Espere. Posso olhar a pedra com isto? POSSO OLHAR A PEDRA!",
+					"Diga ao Teodoro que quero mais trinta. E que ele tinha razão. Não, só os trinta."
+				],
+				"reply": "Trinta, então.",
+				"ask": "Entregar os óculos"
+			}
+		],
+		"reward": {
+			"gold": 320,
+			"xp": 770,
+			"items": [
+				{
+					"item_id": "sun_elixir",
+					"count": 2
+				}
+			]
+		}
+	},
+	"cruz_unsent_name": {
+		"name": "O botão de cobre",
+		"description": "Procure no Forte dos Bandidos o que restou do marido de Celeste.",
+		"giver_npc_id": "cruz_viuva",
+		"return_to": "Viúva Celeste, Cruz das Viúvas",
+		"requires": "raven_debt",
+		"offer": [
+			"Um corvo me trouxe o botão. Se o botão voltou, talvez o resto também queira voltar.",
+			"Ele se chamava Álvaro. Procure por ele no forte. Traga o que couber na mão."
+		],
+		"done": [
+			"A aliança, a pena e o caderno. “Celeste, a conta fechou, volto amanhã.” ...Então ele vinha. Ele vinha para casa."
+		],
+		"steps": [
+			{
+				"type": "use",
+				"kind": "satchel",
+				"verb": "Procurar",
+				"text": "Procure sinais de Álvaro no Forte dos Bandidos",
+				"points": [
+					{
+						"cell": [
+							18,
+							8
+						],
+						"label": "Casaco pendurado",
+						"lines": [
+							"Falta um botão de cobre."
+						]
+					},
+					{
+						"cell": [
+							32,
+							22
+						],
+						"label": "Mesa de contas",
+						"lines": [
+							"Um caderno de impostos. A última página é uma carta."
+						],
+						"ambush": {
+							"mob": "bandit",
+							"count": 3
+						}
+					},
+					{
+						"cell": [
+							47,
+							16
+						],
+						"label": "Parede riscada",
+						"lines": [
+							"Dias contados em grupos de cinco. Na fresta, uma aliança."
+						]
+					}
+				],
+				"hold": 2,
+				"map": "dg_forte"
+			}
+		],
+		"reward": {
+			"gold": 720,
+			"xp": 1800,
+			"items": [
+				{
+					"item_id": "raven_feather_mantle",
+					"count": 1
+				}
+			]
+		}
+	},
+	"cruz_night_road": {
+		"name": "A estrada de noite",
+		"description": "Acenda as lanternas da estrada do porto, à noite.",
+		"giver_npc_id": "cruz_guarda",
+		"return_to": "Guarda Paulo, Cruz das Viúvas",
+		"offer": [
+			"De dia a estrada é segura. De noite, nem tanto. Sempre digo isso, e ninguém pergunta por que não acendo as lanternas.",
+			"Porque tenho medo. Pronto. Você vai?"
+		],
+		"done": [
+			"Fui até a primeira lanterna. A pé. Sozinho. De noite! Amanhã tento a segunda."
+		],
+		"steps": [
+			{
+				"type": "use",
+				"kind": "brazier",
+				"verb": "Acender",
+				"text": "Acenda as lanternas da estrada",
+				"points": [
+					{
+						"cell": [
+							483,
+							64
+						],
+						"label": "Primeira lanterna"
+					},
+					{
+						"cell": [
+							497,
+							68
+						],
+						"label": "Segunda lanterna",
+						"ambush": {
+							"mob": "bandit",
+							"count": 3
+						}
+					},
+					{
+						"cell": [
+							511,
+							71
+						],
+						"label": "Terceira lanterna"
+					},
+					{
+						"cell": [
+							525,
+							74
+						],
+						"label": "Quarta lanterna",
+						"ambush": {
+							"mob": "plains_wolf",
+							"count": 4
+						}
+					}
+				],
+				"hold": 1.5,
+				"period": "noite",
+				"keep": true
+			}
+		],
+		"reward": {
+			"gold": 670,
+			"xp": 1680,
+			"items": [
+				{
+					"item_id": "bronze_boots",
+					"count": 1
+				}
+			]
+		}
+	},
+	"cruz_widows_fund": {
+		"name": "O cofre das viúvas",
+		"description": "Recupere 5 Bolsas Roubadas para o cofre das viúvas.",
+		"giver_npc_id": "cruz_mercador",
+		"return_to": "Mercadora Vânia, Cruz das Viúvas",
+		"offer": [
+			"Temos um cofre. Cada viúva põe o que pode e tira o que precisa. Mês passado alguém tirou tudo e não precisava.",
+			"Os bandoleiros dividiram em bolsas. Traga cinco e fecha a conta."
+		],
+		"done": [
+			"Fechou. A Celeste contou duas vezes. Ela contou sorrindo, faz anos que não via isso."
+		],
+		"steps": [
+			{
+				"type": "collect",
+				"target": "stolen_pouch",
+				"count": 5,
+				"text": "Recupere Bolsas Roubadas"
+			}
+		],
+		"reward": {
+			"gold": 580,
+			"xp": 1440,
+			"items": [
+				{
+					"item_id": "black_plume_hat",
+					"count": 1
+				}
+			]
+		}
+	},
+	"ossos_quiet_dead": {
+		"name": "Conversa com os mortos",
+		"description": "Deixe uma oferenda em cada vala do Campo dos Ossos e ouça os mortos.",
+		"giver_npc_id": "campo_ossos_coveiro",
+		"return_to": "Coveira Ágata, Campo dos Ossos",
+		"offer": [
+			"Os mortos daqui não ficaram satisfeitos com o resultado da batalha. Quarenta anos ouvindo reclamação.",
+			"Leve pão, vinho e sal às três valas. E escute. Eles só querem que alguém escute."
+		],
+		"done": [
+			"O sal era para o capitão! Ele detestava comida sem sal! Você é o primeiro que acerta."
+		],
+		"steps": [
+			{
+				"type": "use",
+				"kind": "grave",
+				"verb": "Oferecer",
+				"text": "Leve as oferendas às valas",
+				"points": [
+					{
+						"cell": [
+							534,
+							190
+						],
+						"label": "Vala do norte",
+						"lines": [
+							"Um murmúrio: “perdemos?” Você diz que empataram. O murmúrio para."
+						]
+					},
+					{
+						"cell": [
+							573,
+							186
+						],
+						"label": "Vala do leste",
+						"lines": [
+							"“A minha mãe soube?” Você diz que sim."
+						]
+					},
+					{
+						"cell": [
+							565,
+							220
+						],
+						"label": "Vala do capitão",
+						"lines": [
+							"“Sal”, diz a terra, com gosto. “Finalmente.”"
+						]
+					}
+				],
+				"hold": 2.5,
+				"ordered": false,
+				"keep": true
+			}
+		],
+		"reward": {
+			"gold": 670,
+			"xp": 1680,
+			"items": [
+				{
+					"item_id": "bone_staff",
+					"count": 1
+				}
+			]
+		}
+	},
+	"ossos_bone_meal": {
+		"name": "Adubo de primeira",
+		"description": "Reúna 8 Ossos Ressecados para o adubo de Osvaldo.",
+		"giver_npc_id": "campo_ossos_mercador",
+		"return_to": "Mercador Osvaldo, Campo dos Ossos",
+		"offer": [
+			"Osso do deserto dá um adubo que faz abóbora do tamanho de um bezerro. A Coveira não precisa saber.",
+			"Oito. Do deserto, hein? Os daqui têm dono."
+		],
+		"done": [
+			"Moídos, ninguém diz que já foram alguém. Leve uma abóbora. Leve duas. Leve, por favor, não cabem mais."
+		],
+		"steps": [
+			{
+				"type": "collect",
+				"target": "sand_bone",
+				"count": 8,
+				"text": "Reúna Ossos Ressecados"
+			}
+		],
+		"reward": {
+			"gold": 480,
+			"xp": 1200,
+			"items": [
+				{
+					"item_id": "furn_plant_porto_bruma",
+					"count": 1
+				},
+				{
+					"item_id": "health_potion",
+					"count": 4
+				}
+			]
+		}
+	},
+	"raul_stubborn_mare": {
+		"name": "A égua mais velha",
+		"description": "Encontre três fontes limpas para os cavalos de Raul e leve a tropa em segurança.",
+		"giver_npc_id": "estrada_raul",
+		"return_to": "Tropeiro Raul, estrada do porto",
+		"requires": "road_pack",
+		"offer": [
+			"A égua mais velha não bebe água ruim. Se ela não bebe, ninguém bebe. É uma democracia.",
+			"Preciso de três fontes. Marque as boas. Ela vai conferir."
+		],
+		"done": [
+			"Bebeu nas três. Nunca a vi aprovar três coisas no mesmo dia. Nem comigo."
+		],
+		"steps": [
+			{
+				"type": "use",
+				"kind": "totem",
+				"verb": "Marcar",
+				"text": "Marque as fontes boas",
+				"points": [
+					{
+						"cell": [
+							421,
+							13
+						],
+						"label": "Fonte do capim"
+					},
+					{
+						"cell": [
+							447,
+							46
+						],
+						"label": "Fonte da pedra",
+						"ambush": {
+							"mob": "plains_wolf",
+							"count": 4
+						}
+					},
+					{
+						"cell": [
+							461,
+							28
+						],
+						"label": "Fonte escondida",
+						"lines": [
+							"Clara, fria e sem nome. Se quiser, o nome é seu."
+						]
+					}
+				],
+				"hold": 1.5,
+				"keep": true
+			}
+		],
+		"reward": {
+			"gold": 620,
+			"xp": 1560,
+			"items": [
+				{
+					"item_id": "bronze_greaves",
+					"count": 1
+				}
+			]
+		}
+	},
+	"poco_sweet_water": {
+		"name": "Água sem gosto",
+		"description": "Leve um cantil do poço curado às três crianças do deserto.",
+		"giver_npc_id": "poco_aguadeira",
+		"return_to": "Aguadeira Samira, Poço Amargo",
+		"requires": "bitter_water",
+		"offer": [
+			"A água sarou. Só que tem gente longe que ainda bebe do charco. Deixei três cantis prontos.",
+			"Ponha nas pedras de encontro. Eles pegam quando ninguém está olhando. Povo orgulhoso."
+		],
+		"done": [
+			"Devolveram os cantis vazios. Dentro de um tinha uma flor. No deserto! Onde acharam uma flor?"
+		],
+		"steps": [
+			{
+				"type": "use",
+				"kind": "satchel",
+				"verb": "Deixar",
+				"text": "Deixe os cantis nas pedras de encontro",
+				"points": [
+					{
+						"cell": [
+							-52,
+							170
+						],
+						"label": "Pedra do norte"
+					},
+					{
+						"cell": [
+							-97,
+							173
+						],
+						"label": "Pedra do lagarto",
+						"ambush": {
+							"mob": "jackal",
+							"count": 4
+						}
+					},
+					{
+						"cell": [
+							-67,
+							188
+						],
+						"label": "Pedra do sul",
+						"lines": [
+							"Pegadas pequenas em volta. Alguém esperava, atrás da duna."
+						]
+					}
+				],
+				"hold": 1.5,
+				"keep": true
+			}
+		],
+		"reward": {
+			"gold": 940,
+			"xp": 2280,
+			"items": [
+				{
+					"item_id": "nomad_sash",
+					"count": 1
+				},
+				{
+					"item_id": "sun_elixir",
+					"count": 2
+				}
+			]
+		}
+	},
+	"poco_night_market": {
+		"name": "Feira da meia-noite",
+		"description": "Encontre à noite o mercador sem rosto e compre dele o que Hamid perdeu.",
+		"giver_npc_id": "poco_mercador",
+		"return_to": "Mercador Hamid, Poço Amargo",
+		"offer": [
+			"Vendi a coisa errada. Um anel sem valor, da minha mãe. Quem o comprou só negocia à noite, no meio das dunas.",
+			"Leve trezentas moedas. Não pergunte o nome dele. Ele também não sabe."
+		],
+		"done": [
+			"É este. Tem o dente dela marcado, ela mordia para ver se era ouro. Nunca foi."
+		],
+		"steps": [
+			{
+				"type": "visit",
+				"text": "Procure o mercador nas dunas, à noite",
+				"cell": [
+					-45,
+					190
+				],
+				"radius": 4,
+				"lines": [
+					"Uma tenda sem dono, uma vela sem fumaça.",
+					"“Trezentas”, diz a sombra. Você deixa as moedas. No lugar delas, um anel."
+				],
+				"period": "noite"
+			}
+		],
+		"reward": {
+			"gold": 860,
+			"xp": 2100,
+			"items": [
+				{
+					"item_id": "ring_oasis",
+					"count": 1
+				}
+			]
+		}
+	},
+	"oasis_widow_garden": {
+		"name": "O jardim da viúva",
+		"description": "Replante o jardim do oásis e afaste os chacais.",
+		"giver_npc_id": "oasis_viuvo",
+		"return_to": "Velho Karim, Oásis da Viúva",
+		"offer": [
+			"Ela plantava tâmaras em círculo. Dizia que linha reta é coisa de exército. Os chacais cavaram tudo.",
+			"Me ajuda a replantar? Em círculo. Ela confere."
+		],
+		"done": [
+			"Ela disse que o quarto está torto. Eu também achei. Deixe assim, ela gosta de ter do que reclamar."
+		],
+		"steps": [
+			{
+				"type": "use",
+				"kind": "sapling",
+				"verb": "Plantar",
+				"text": "Replante as tamareiras",
+				"points": [
+					{
+						"cell": [
+							40,
+							227
+						],
+						"label": "Primeira cova"
+					},
+					{
+						"cell": [
+							41,
+							241
+						],
+						"label": "Segunda cova"
+					},
+					{
+						"cell": [
+							27,
+							252
+						],
+						"label": "Terceira cova"
+					},
+					{
+						"cell": [
+							9,
+							244
+						],
+						"label": "Quarta cova"
+					}
+				],
+				"hold": 1.5,
+				"keep": true
+			},
+			{
+				"type": "defend",
+				"text": "Afaste os chacais",
+				"cell": [
+					37,
+					246
+				],
+				"radius": 9,
+				"waves": [
+					[
+						{
+							"mob": "jackal",
+							"count": 5
+						}
+					],
+					[
+						{
+							"mob": "jackal",
+							"count": 6
+						}
+					]
+				]
+			}
+		],
+		"reward": {
+			"gold": 940,
+			"xp": 2280,
+			"items": [
+				{
+					"item_id": "scarab_belt",
+					"count": 1
+				}
+			]
+		}
+	},
+	"oasis_price": {
+		"name": "Preço de oásis",
+		"description": "Reúna 5 Peles de Chacal para os toldos de Layla.",
+		"giver_npc_id": "oasis_mercador",
+		"return_to": "Mercadora Layla, Oásis da Viúva",
+		"offer": [
+			"Sabe por que cobro caro? Sombra. Sombra custa. Pele de chacal dá o melhor toldo que existe.",
+			"Traga cinco e eu lhe faço um preço de amigo. Uma vez."
+		],
+		"done": [
+			"Olhe que sombra. Fresca, funda, dá para guardar segredo nela. Preço de amigo, como prometi: de graça."
+		],
+		"steps": [
+			{
+				"type": "collect",
+				"target": "jackal_pelt",
+				"count": 5,
+				"text": "Reúna Peles de Chacal"
+			}
+		],
+		"reward": {
+			"gold": 720,
+			"xp": 1750,
+			"items": [
+				{
+					"item_id": "nomad_shawl",
+					"count": 1
+				},
+				{
+					"item_id": "sun_elixir",
+					"count": 1
+				}
+			]
+		}
+	},
+	"duna_split": {
+		"name": "Quem rachou a duna",
+		"description": "Examine a fenda de Duna Partida e conte a Faruk se foi raio ou deus.",
+		"giver_npc_id": "duna_mercador",
+		"return_to": "Mercador Faruk, Duna Partida",
+		"offer": [
+			"Raio ou deus? A aldeia está dividida, igual à duna. Já houve soco. Já houve casamento cancelado.",
+			"Desça na fenda, olhe as três marcas e me diga. Eu anuncio, você corre."
+		],
+		"done": [
+			"Está anunciado! Metade me abraçou, metade me deve um soco. Foi um dia excelente para os negócios."
+		],
+		"steps": [
+			{
+				"type": "use",
+				"kind": "clue",
+				"verb": "Examinar",
+				"text": "Examine a fenda da duna",
+				"points": [
+					{
+						"cell": [
+							300,
+							219
+						],
+						"label": "Areia vitrificada",
+						"lines": [
+							"Vidro. Só raio faz isso. Ou um deus com raio."
+						]
+					},
+					{
+						"cell": [
+							307,
+							229
+						],
+						"label": "Pegada na pedra",
+						"lines": [
+							"Cinco dedos, do tamanho de uma carroça. Pode ser só um buraco."
+						]
+					},
+					{
+						"cell": [
+							304,
+							245
+						],
+						"label": "Fundo da fenda",
+						"lines": [
+							"Um eco responde antes de você falar."
+						]
+					}
+				]
+			},
+			{
+				"type": "choice",
+				"target": "duna_mercador",
+				"target_name": "Mercador Faruk (Duna Partida)",
+				"lines": [
+					"Raio ou deus?"
+				],
+				"options": [
+					{
+						"id": "raio",
+						"label": "Raio. Tem vidro no chão.",
+						"reply": [
+							"RAIO! Eu sabia! Quer dizer, sou neutro."
+						]
+					},
+					{
+						"id": "deus",
+						"label": "Deus. O eco respondeu primeiro.",
+						"reply": [
+							"Um deus... Então é melhor eu baixar os preços. Um pouco."
+						]
+					},
+					{
+						"id": "eco",
+						"label": "Um deus que foi atingido por um raio.",
+						"reply": [
+							"...Isso explica tudo e acaba com a briga. Você é um gênio ou um perigo."
+						]
+					}
+				],
+				"ask": "Contar o que viu"
+			}
+		],
+		"reward": {
+			"gold": 940,
+			"xp": 2280,
+			"by_choice": {
+				"raio": {
+					"gold": 200
+				},
+				"deus": {
+					"gold": 200
+				},
+				"eco": {
+					"items": [
+						{
+							"item_id": "dune_bow",
+							"count": 1
+						}
+					]
+				}
+			}
+		}
+	},
+	"duna_third_goat": {
+		"name": "A terceira cabra",
+		"description": "Encontre a cabra Fumaça no pasto distante e traga-a de volta inteira.",
+		"giver_npc_id": "duna_pastora",
+		"return_to": "Pastora Yara, Duna Partida",
+		"requires": "goat_trail",
+		"offer": [
+			"A terceira cabra voltou, comeu a horta e agora só pasta longe. Chama-se Fumaça, porque some.",
+			"Leve-a de volta para casa. Ela segue quem finge que sabe o caminho."
+		],
+		"done": [
+			"Chegou! E comeu o seu chapéu? A alça da bolsa? Ah, gostou de você. Ela só come o que gosta."
+		],
+		"steps": [
+			{
+				"type": "escort",
+				"npc": "duna_pastora",
+				"name": "Menina com a cabra Fumaça",
+				"text": "Leve Fumaça para casa",
+				"cell": [
+					315,
+					250
+				],
+				"to": [
+					293,
+					239
+				],
+				"radius": 4,
+				"ambush": [
+					{
+						"at": 0.4,
+						"mob": "sand_spider",
+						"count": 4
+					}
+				],
+				"verb": "Fingir que sabe o caminho",
+				"start": "A cabra olha para você. Mastiga. Decide acreditar."
+			}
+		],
+		"reward": {
+			"gold": 1010,
+			"xp": 2450,
+			"items": [
+				{
+					"item_id": "chitin_greaves",
+					"count": 1
+				}
+			]
+		}
+	},
+	"duna_lining": {
+		"name": "O forro de Baltar",
+		"description": "Reúna 4 Sedas das Areias para o próximo forro de Baltar.",
+		"giver_npc_id": "market_couro_duna",
+		"return_to": "Coureiro Baltar, Duna Partida",
+		"offer": [
+			"Forro bom é como mentira boa: ninguém vê e segura tudo. Estou sem seda.",
+			"Quatro meadas das aranhas grandes. A pequena desfia."
+		],
+		"done": [
+			"Que fio! Costurei um cinto com a sobra. Não estica, não range e não pergunta nada."
+		],
+		"steps": [
+			{
+				"type": "collect",
+				"target": "sand_spider_silk",
+				"count": 4,
+				"text": "Reúna Sedas das Areias"
+			}
+		],
+		"reward": {
+			"gold": 860,
+			"xp": 2100,
+			"items": [
+				{
+					"item_id": "craft_desert_belt",
+					"count": 1
+				},
+				{
+					"item_id": "sun_elixir",
+					"count": 1
+				}
+			]
+		}
+	},
+	"escorpiao_white_skull": {
+		"name": "Paz com o Crânio Branco",
+		"description": "Leve um presente ao limite do Crânio Branco e enfrente quem não quer a paz.",
+		"giver_npc_id": "escorpiao_guarda",
+		"return_to": "Vigia Kadir, Vila Escorpião",
+		"offer": [
+			"Meu avô lutou contra o Crânio Branco. Meu pai também. Meu filho tem quatro anos e já tem uma lança. Chega.",
+			"Deixe este presente na pedra do limite. Se alguém atacar, não é o clã: é quem lucra com a guerra."
+		],
+		"done": [
+			"Deixaram um presente de volta. Uma lança de brinquedo. Meu filho não larga. Quebrei a outra."
+		],
+		"steps": [
+			{
+				"type": "use",
+				"kind": "satchel",
+				"verb": "Deixar o presente",
+				"text": "Deixe o presente na pedra do limite",
+				"points": [
+					{
+						"cell": [
+							406,
+							199
+						],
+						"label": "Pedra do limite",
+						"lines": [
+							"Do outro lado, uma velha observa. Ela acena, uma vez só."
+						]
+					}
+				],
+				"hold": 2
+			},
+			{
+				"type": "bounty",
+				"mob": "nomad_raider",
+				"name": "Lucro-de-Guerra",
+				"cell": [
+					416,
+					194
+				],
+				"power": 3.0,
+				"guards": {
+					"mob": "nomad_raider",
+					"count": 3
+				},
+				"text": "Enfrente quem vive da guerra"
+			}
+		],
+		"reward": {
+			"gold": 1220,
+			"xp": 2980,
+			"items": [
+				{
+					"item_id": "nomad_axe",
+					"count": 1
+				},
+				{
+					"item_id": "sun_elixir",
+					"count": 2
+				}
+			]
+		}
+	},
+	"escorpiao_first_hunt": {
+		"name": "A primeira caçada",
+		"description": "Cace o escorpião Mil-Agulhas com o método da Caçadora Dália.",
+		"giver_npc_id": "escorpiao_cacadora",
+		"return_to": "Caçadora Dália, Vila Escorpião",
+		"requires": "desert_antidote",
+		"offer": [
+			"Força não caça escorpião. Barulho caça. Bata no chão três vezes, em três lugares, e ele vem achando que é comida.",
+			"Mil-Agulhas é velho e surdo de um lado. Bata forte."
+		],
+		"done": [
+			"Você bateu o pé e esperou? E ESPEROU? Ninguém espera! Minha aprendiza mais nova é você, a partir de hoje."
+		],
+		"steps": [
+			{
+				"type": "use",
+				"kind": "snare",
+				"verb": "Bater no chão",
+				"text": "Atraia Mil-Agulhas",
+				"points": [
+					{
+						"cell": [
+							368,
+							174
+						],
+						"label": "Areia dura"
+					},
+					{
+						"cell": [
+							362,
+							185
+						],
+						"label": "Areia oca",
+						"lines": [
+							"O chão devolve a batida. Alguém respondeu."
+						]
+					},
+					{
+						"cell": [
+							370,
+							194
+						],
+						"label": "Areia que treme"
+					}
+				],
+				"hold": 1.5
+			},
+			{
+				"type": "bounty",
+				"mob": "giant_scorpion",
+				"name": "Mil-Agulhas",
+				"cell": [
+					366,
+					190
+				],
+				"power": 3.8,
+				"guards": {
+					"mob": "giant_scorpion",
+					"count": 1
+				},
+				"text": "Enfrente Mil-Agulhas"
+			}
+		],
+		"reward": {
+			"gold": 1080,
+			"xp": 2620,
+			"items": [
+				{
+					"item_id": "chitin_claws",
+					"count": 1
+				}
+			]
+		}
+	},
+	"escorpiao_pots": {
+		"name": "Não toque nos potes",
+		"description": "Recupere os três potes de veneno que um turista levou.",
+		"giver_npc_id": "escorpiao_mercador",
+		"return_to": "Mercador Selim, Vila Escorpião",
+		"offer": [
+			"Eu disse “não toque nos potes”. Um turista ouviu “leve três”.",
+			"Ele fugiu para o norte e deixou cair pelo caminho. Pegue pela alça. Pela ALÇA."
+		],
+		"done": [
+			"Três potes e você ainda tem as duas mãos. Está contratado. Não, volte, é brincadeira. É?"
+		],
+		"steps": [
+			{
+				"type": "use",
+				"kind": "crate",
+				"verb": "Pegar pela alça",
+				"text": "Recupere os potes de veneno",
+				"points": [
+					{
+						"cell": [
+							400,
+							142
+						],
+						"label": "Pote inteiro"
+					},
+					{
+						"cell": [
+							392,
+							130
+						],
+						"label": "Pote borbulhando",
+						"ambush": {
+							"mob": "sand_spider",
+							"count": 4
+						}
+					},
+					{
+						"cell": [
+							380,
+							122
+						],
+						"label": "Pote e uma luva",
+						"lines": [
+							"A luva está vazia. Melhor não pensar nisso."
+						]
+					}
+				],
+				"hold": 2
+			}
+		],
+		"reward": {
+			"gold": 720,
+			"xp": 1750,
+			"items": [
+				{
+					"item_id": "stinger_dagger",
+					"count": 1
+				}
+			]
+		}
+	},
+	"pedra_sol_dawn": {
+		"name": "Fazer o sol nascer",
+		"description": "Toque os três gongos do amanhecer antes do meio-dia.",
+		"giver_npc_id": "pedra_sol_sacerdote",
+		"return_to": "Sacerdote Omar, Pedra do Sol",
+		"offer": [
+			"Toda manhã tocamos três gongos e o sol nasce. Hoje estou rouco, manco e sem ajudante.",
+			"Nascente, alto e poente. De manhã, senão ele se confunde. Não quero testar o que acontece se faltar."
+		],
+		"done": [
+			"Nasceu! Viu? Funciona. Todas as vezes, há mil anos. Quem somos nós para parar agora?"
+		],
+		"steps": [
+			{
+				"type": "use",
+				"kind": "bell",
+				"verb": "Tocar",
+				"text": "Toque os gongos: nascente, alto e poente",
+				"points": [
+					{
+						"cell": [
+							80,
+							160
+						],
+						"label": "Gongo do nascente"
+					},
+					{
+						"cell": [
+							62,
+							140
+						],
+						"label": "Gongo do alto"
+					},
+					{
+						"cell": [
+							40,
+							162
+						],
+						"label": "Gongo do poente",
+						"lines": [
+							"O último som demora a morrer. A luz parece ouvir."
+						]
+					}
+				],
+				"period": "manha",
+				"ordered": true,
+				"wrong": "O sol pisca, confuso. Recomece pelo nascente."
+			}
+		],
+		"reward": {
+			"gold": 940,
+			"xp": 2280,
+			"items": [
+				{
+					"item_id": "ring_sun",
+					"count": 1
+				}
+			]
+		}
+	},
+	"pedra_sol_blind": {
+		"name": "A semana cega",
+		"description": "Colha babosa-do-sol para os olhos de Amira.",
+		"giver_npc_id": "pedra_sol_mercador",
+		"return_to": "Mercadora Amira, Pedra do Sol",
+		"offer": [
+			"Olhei para a pedra ao meio-dia. Sim. Eu. Que aviso todo mundo. Não ria, eu ouvi.",
+			"Babosa-do-sol cura em um dia. É aquela planta que... bem, a verde."
+		],
+		"done": [
+			"Enxergo! Você é mais baixo do que eu imaginava. E mais bonito. Um pouco dos dois."
+		],
+		"steps": [
+			{
+				"type": "use",
+				"kind": "herbs",
+				"verb": "Colher",
+				"text": "Colha babosa-do-sol",
+				"points": [
+					{
+						"cell": [
+							76,
+							174
+						],
+						"label": "Babosa-do-sol"
+					},
+					{
+						"cell": [
+							46,
+							176
+						],
+						"label": "Babosa-do-sol",
+						"ambush": {
+							"mob": "jackal",
+							"count": 3
+						}
+					},
+					{
+						"cell": [
+							84,
+							148
+						],
+						"label": "Babosa-do-sol"
+					}
+				],
+				"hold": 1.2
+			}
+		],
+		"reward": {
+			"gold": 720,
+			"xp": 1750,
+			"items": [
+				{
+					"item_id": "sun_elixir",
+					"count": 3
+				}
+			]
+		}
+	},
+	"zafir_tent": {
+		"name": "Tenda para cem",
+		"description": "Finque as estacas da grande tenda e defenda a inauguração.",
+		"giver_npc_id": "lua_zafir",
+		"return_to": "Alfaiate Zafir, Tendas da Lua Seca",
+		"requires": "stolen_silk",
+		"offer": [
+			"Costurei uma tenda para cem pessoas. Somos onze. Mas quem tem tenda recebe visita.",
+			"Finque as quatro estacas. E fique para a festa, os saqueadores sempre vêm às festas."
+		],
+		"done": [
+			"Vieram trinta! E os saqueadores, mas esses não contam. Ano que vem costuro para duzentos."
+		],
+		"steps": [
+			{
+				"type": "use",
+				"kind": "banner",
+				"verb": "Fincar",
+				"text": "Finque as estacas da tenda",
+				"points": [
+					{
+						"cell": [
+							246,
+							150
+						],
+						"label": "Estaca do oeste"
+					},
+					{
+						"cell": [
+							252,
+							163
+						],
+						"label": "Estaca do sul"
+					},
+					{
+						"cell": [
+							270,
+							166
+						],
+						"label": "Estaca do leste"
+					},
+					{
+						"cell": [
+							263,
+							148
+						],
+						"label": "Estaca do norte"
+					}
+				],
+				"hold": 1.5,
+				"keep": true
+			},
+			{
+				"type": "defend",
+				"text": "Defenda a festa",
+				"cell": [
+					250,
+					158
+				],
+				"radius": 9,
+				"waves": [
+					[
+						{
+							"mob": "nomad_raider",
+							"count": 4
+						}
+					],
+					[
+						{
+							"mob": "desert_orc",
+							"count": 3
+						},
+						{
+							"mob": "nomad_raider",
+							"count": 2
+						}
+					]
+				]
+			}
+		],
+		"reward": {
+			"gold": 1010,
+			"xp": 2450,
+			"items": [
+				{
+					"item_id": "scarab_silk_gloves",
+					"count": 1
+				}
+			]
+		}
+	},
+	"salim_shadow": {
+		"name": "A sombra de Salim",
+		"description": "Traga de volta a sombra que Salim esqueceu na Tumba do Rei Sem Nome.",
+		"giver_npc_id": "tumba_salim",
+		"return_to": "Vigia Salim, Tumba do Rei Sem Nome",
+		"offer": [
+			"Você tem duas sombras? Não? Então repare que eu não tenho nenhuma. Ficou lá dentro.",
+			"Leve esta vela. Acenda nas três paredes onde ela costuma se encostar. Fale com calma. Ela é tímida."
+		],
+		"done": [
+			"Olha ela ali! Esticada no chão, fingindo que nunca saiu. Ficou mais comprida. Andou se alimentando."
+		],
+		"steps": [
+			{
+				"type": "use",
+				"kind": "brazier",
+				"verb": "Acender a vela",
+				"text": "Procure a sombra na tumba",
+				"points": [
+					{
+						"cell": [
+							14,
+							19
+						],
+						"label": "Parede da entrada",
+						"lines": [
+							"Uma sombra a mais. Quando você olha, ela some."
+						]
+					},
+					{
+						"cell": [
+							29,
+							30
+						],
+						"label": "Parede do salão",
+						"lines": [
+							"Ela imita você, com meio segundo de atraso."
+						],
+						"ambush": {
+							"mob": "mummy",
+							"count": 3
+						}
+					},
+					{
+						"cell": [
+							47,
+							11
+						],
+						"label": "Parede do fundo",
+						"lines": [
+							"“Está escuro lá fora?”, pergunta a parede. Você diz que está de dia. Algo se prende ao seu calcanhar."
+						]
+					}
+				],
+				"hold": 2,
+				"map": "dg_tumba",
+				"ordered": false
+			}
+		],
+		"reward": {
+			"gold": 1150,
+			"xp": 2800,
+			"items": [
+				{
+					"item_id": "mirage_staff",
+					"count": 1
+				}
+			]
+		}
+	},
+	"pinhal_axe": {
+		"name": "Machado bonito",
+		"description": "Derrube três pinheiros-de-ferro para Gunnar.",
+		"giver_npc_id": "pinhal_lenhador",
+		"return_to": "Lenhador Gunnar, Pinhal Branco",
+		"requires": "silent_crypt",
+		"offer": [
+			"O vento parou, os ossos calaram, e agora ouço que meu machado está cego. Era o barulho que disfarçava.",
+			"Pinheiro-de-ferro afia machado enquanto a gente corta. Marque três com o entalhe e eu termino."
+		],
+		"done": [
+			"Corta até o silêncio. Tome este, é irmão do meu. Bonito também, mas não conte a ele que é menos."
+		],
+		"steps": [
+			{
+				"type": "use",
+				"kind": "sapling",
+				"verb": "Entalhar",
+				"text": "Entalhe os pinheiros-de-ferro",
+				"points": [
+					{
+						"cell": [
+							-55,
+							-261
+						],
+						"label": "Pinheiro torto"
+					},
+					{
+						"cell": [
+							-51,
+							-245
+						],
+						"label": "Pinheiro gêmeo",
+						"ambush": {
+							"mob": "snow_wolf",
+							"count": 4
+						}
+					},
+					{
+						"cell": [
+							-69,
+							-233
+						],
+						"label": "Pinheiro velho",
+						"lines": [
+							"Um coração entalhado: “G + H”. Você entalha do outro lado."
+						]
+					}
+				],
+				"hold": 2.5
+			}
+		],
+		"reward": {
+			"gold": 1260,
+			"xp": 3120,
+			"items": [
+				{
+					"item_id": "north_greataxe",
+					"count": 1
+				}
+			]
+		}
+	},
+	"pinhal_only_me": {
+		"name": "Só pinheiro, neve e eu",
+		"description": "Deixe os convites de Helga pelas trilhas do norte.",
+		"giver_npc_id": "pinhal_mercador",
+		"return_to": "Mercadora Helga, Pinhal Branco",
+		"offer": [
+			"Pinhal Branco: só pinheiro, neve e eu. E o Gunnar. O Gunnar não conta, o Gunnar não fala.",
+			"Vou dar um chá. Pregue estes convites nas trilhas. Alguém há de passar."
+		],
+		"done": [
+			"Veio um urso. Tomou chá. Comportou-se melhor que muita gente. E o Gunnar falou! Disse “passe o açúcar”."
+		],
+		"steps": [
+			{
+				"type": "use",
+				"kind": "banner",
+				"verb": "Pregar",
+				"text": "Pregue os convites",
+				"points": [
+					{
+						"cell": [
+							-49,
+							-267
+						],
+						"label": "Placa da trilha"
+					},
+					{
+						"cell": [
+							-41,
+							-248
+						],
+						"label": "Tronco partido",
+						"ambush": {
+							"mob": "ice_slime",
+							"count": 4
+						}
+					},
+					{
+						"cell": [
+							-61,
+							-227
+						],
+						"label": "Pedra redonda"
+					}
+				],
+				"hold": 1.5,
+				"keep": true
+			}
+		],
+		"reward": {
+			"gold": 1160,
+			"xp": 2860,
+			"items": [
+				{
+					"item_id": "furn_table_fortefrio",
+					"count": 1
+				},
+				{
+					"item_id": "rime_elixir",
+					"count": 2
+				}
+			]
+		}
+	},
+	"nevasca_dog": {
+		"name": "O cachorro da aldeia",
+		"description": "Siga as pegadas do cachorro da aldeia na nevasca.",
+		"giver_npc_id": "nevasca_moradora",
+		"return_to": "Moradora Freya, Aldeia da Nevasca",
+		"requires": "winter_pelts",
+		"offer": [
+			"O cachorro sumiu com a coberta. A última! Não ligo para a coberta. Ligo, mas ligo mais para o cachorro.",
+			"As pegadas vão para o norte e tem coisa com dente por lá."
+		],
+		"done": [
+			"Você achou filhotes? SEIS? Dentro da coberta? ...Muito bem. Fique com esta pele. A coberta já tem dono. Donos."
+		],
+		"steps": [
+			{
+				"type": "use",
+				"kind": "clue",
+				"verb": "Seguir",
+				"text": "Siga as pegadas do cachorro",
+				"points": [
+					{
+						"cell": [
+							-3,
+							-182
+						],
+						"label": "Pegadas leves"
+					},
+					{
+						"cell": [
+							8,
+							-188
+						],
+						"label": "Fio de lã",
+						"ambush": {
+							"mob": "snow_wolf",
+							"count": 4
+						}
+					},
+					{
+						"cell": [
+							15,
+							-182
+						],
+						"label": "Toca na neve",
+						"lines": [
+							"Um rabo abana. Depois outro. Depois mais cinco."
+						]
+					}
+				]
+			}
+		],
+		"reward": {
+			"gold": 1260,
+			"xp": 3120,
+			"items": [
+				{
+					"item_id": "yeti_mantle",
+					"count": 1
+				}
+			]
+		}
+	},
+	"nevasca_first_coat": {
+		"name": "Digo, armadura",
+		"description": "Reúna 3 Pelos de Yeti para o agasalho de Erik.",
+		"giver_npc_id": "nevasca_mercador",
+		"return_to": "Mercador Erik, Aldeia da Nevasca",
+		"offer": [
+			"Vendo agasalho. Digo, armadura. Digo, o agasalho É a armadura, se for de yeti.",
+			"Traga três pelos e eu paro de confundir os fregueses."
+		],
+		"done": [
+			"Quentinho e duro! Finalmente posso dizer as duas palavras sem mentir."
+		],
+		"steps": [
+			{
+				"type": "collect",
+				"target": "yeti_fur",
+				"count": 3,
+				"text": "Reúna Pelos de Yeti"
+			}
+		],
+		"reward": {
+			"gold": 1050,
+			"xp": 2600,
+			"items": [
+				{
+					"item_id": "yeti_fur_hood",
+					"count": 1
+				}
+			]
+		}
+	},
+	"lareira_ember": {
+		"name": "Brasa que não morre",
+		"description": "Leve uma brasa da Lareira Velha até três casas de Valgelo.",
+		"giver_npc_id": "lareira_velha",
+		"return_to": "Velha Ingrid, Lareira Velha",
+		"requires": "ruin_lanterns",
+		"offer": [
+			"Esta brasa veio de Valgelo, na noite da queda. Eu a trouxe numa panela, com oito anos.",
+			"Está na hora de ela visitar a rua dela. Três casas. A minha é a última."
+		],
+		"done": [
+			"A porta azul? Ainda está azul? Então fecharam direito. Minha mãe sempre mandava fechar."
+		],
+		"steps": [
+			{
+				"type": "use",
+				"kind": "campfire",
+				"verb": "Acender",
+				"text": "Leve a brasa às casas de Valgelo",
+				"points": [
+					{
+						"cell": [
+							378,
+							-232
+						],
+						"label": "Casa do padeiro"
+					},
+					{
+						"cell": [
+							398,
+							-238
+						],
+						"label": "Casa da parteira",
+						"ambush": {
+							"mob": "frost_skeleton",
+							"count": 4
+						}
+					},
+					{
+						"cell": [
+							390,
+							-227
+						],
+						"label": "Casa da porta azul",
+						"lines": [
+							"Uma cadeira pequena perto da lareira. O fogo pega na primeira tentativa."
+						]
+					}
+				],
+				"hold": 2.5,
+				"keep": true
+			}
+		],
+		"reward": {
+			"gold": 1470,
+			"xp": 3640,
+			"items": [
+				{
+					"item_id": "ring_ice",
+					"count": 1
+				}
+			]
+		}
+	},
+	"lareira_not_friendly": {
+		"name": "Nada amigável",
+		"description": "Defenda Lareira Velha contra o que sai das ruínas à noite.",
+		"giver_npc_id": "lareira_guarda",
+		"return_to": "Sentinela Rolf, Lareira Velha",
+		"offer": [
+			"Nada que sai de lá é amigável. Digo isso a todo mundo. Hoje queria estar errado, tem muita coisa saindo.",
+			"Fique comigo no lado leste até passar. Não peço por mim. Está bem, peço."
+		],
+		"done": [
+			"Passou. Sabe que o último acenou antes de cair? Vou fingir que não vi."
+		],
+		"steps": [
+			{
+				"type": "defend",
+				"text": "Segure o lado leste da aldeia",
+				"cell": [
+					303,
+					-174
+				],
+				"radius": 9,
+				"waves": [
+					[
+						{
+							"mob": "frost_skeleton",
+							"count": 4
+						}
+					],
+					[
+						{
+							"mob": "frost_wraith",
+							"count": 3
+						}
+					],
+					[
+						{
+							"mob": "frost_wraith",
+							"count": 2
+						},
+						{
+							"mob": "frost_skeleton",
+							"count": 4
+						}
+					]
+				],
+				"period": "noite"
+			}
+		],
+		"reward": {
+			"gold": 1470,
+			"xp": 3640,
+			"items": [
+				{
+					"item_id": "glacial_shield",
+					"count": 1
+				}
+			]
+		}
+	},
+	"lareira_stock": {
+		"name": "Depois daqui, só ruína",
+		"description": "Consiga lenha e gel para o estoque de inverno de Astrid.",
+		"giver_npc_id": "lareira_mercador",
+		"return_to": "Mercadora Astrid, Lareira Velha",
+		"offer": [
+			"Sou a última loja antes do fim do mundo. A responsabilidade é grande e o estoque é pequeno.",
+			"Quatro porções de gel congelado: conserva carne, remédio e, uma vez, o meu primo."
+		],
+		"done": [
+			"Estoque cheio! Se o mundo acabar, acaba de barriga cheia. O primo está ótimo, obrigada."
+		],
+		"steps": [
+			{
+				"type": "collect",
+				"target": "ice_gel",
+				"count": 4,
+				"text": "Reúna Gel Congelado"
+			}
+		],
+		"reward": {
+			"gold": 1050,
+			"xp": 2600,
+			"items": [
+				{
+					"item_id": "glacial_gauntlets",
+					"count": 1
+				}
+			]
+		}
+	},
+	"siv_highest": {
+		"name": "O ponto mais alto",
+		"description": "Suba com a equipe de Siv e deixe três bandeiras nos picos.",
+		"giver_npc_id": "pico_siv",
+		"return_to": "Alpinista Siv, picos do norte",
+		"requires": "fallen_ropes",
+		"offer": [
+			"Desci todos vivos. Agora quero subir com um motivo melhor do que resgate.",
+			"Três picos, três bandeiras. Do último dá para ver a cratera. Leve um lenço, por causa do vento. É por causa do vento."
+		],
+		"done": [
+			"Eu chorei também na primeira vez. É o vento. É sempre o vento."
+		],
+		"steps": [
+			{
+				"type": "use",
+				"kind": "banner",
+				"verb": "Fincar",
+				"text": "Finque as bandeiras nos picos",
+				"points": [
+					{
+						"cell": [
+							244,
+							-279
+						],
+						"label": "Pico da agulha"
+					},
+					{
+						"cell": [
+							275,
+							-283
+						],
+						"label": "Pico dos irmãos",
+						"ambush": {
+							"mob": "yeti",
+							"count": 2
+						}
+					},
+					{
+						"cell": [
+							295,
+							-275
+						],
+						"label": "Pico da vista",
+						"lines": [
+							"Longe, a cratera respira uma luz vermelha. Tudo entre você e ela parece pequeno."
+						]
+					}
+				],
+				"hold": 2,
+				"keep": true
+			}
+		],
+		"reward": {
+			"gold": 1580,
+			"xp": 3900,
+			"items": [
+				{
+					"item_id": "winter_longbow",
+					"count": 1
+				}
+			]
+		}
+	},
+	"oslo_brothers": {
+		"name": "Três batidas",
+		"description": "Entre na Mina dos Anões Perdidos e liberte os mineiros das três galerias.",
+		"giver_npc_id": "mina_oslo",
+		"return_to": "Mineiro Oslo, Mina dos Anões Perdidos",
+		"requires": "miners_knock",
+		"offer": [
+			"Meu irmão saiu, mas ficaram três galerias fechadas. Eles batem, eu bato de volta. Não sei dizer “aguentem” em batidas.",
+			"Abra as escoras. Eles acham a saída pelo som."
+		],
+		"done": [
+			"Todos fora! Contei vinte e dois capacetes e vinte e três homens. Um deles trouxe um anão. Um anão VIVO!"
+		],
+		"steps": [
+			{
+				"type": "use",
+				"kind": "cage",
+				"verb": "Abrir",
+				"text": "Liberte os mineiros da mina",
+				"points": [
+					{
+						"cell": [
+							18,
+							21
+						],
+						"label": "Galeria do carvão"
+					},
+					{
+						"cell": [
+							28,
+							8
+						],
+						"label": "Galeria inundada",
+						"lines": [
+							"“Três batidas! É o Oslo?” Você bate de volta."
+						],
+						"ambush": {
+							"mob": "goblin",
+							"count": 4
+						}
+					},
+					{
+						"cell": [
+							42,
+							18
+						],
+						"label": "Galeria funda",
+						"lines": [
+							"Alguém muito baixo sai por último e pergunta em que ano estamos."
+						]
+					}
+				],
+				"hold": 2.5,
+				"map": "dg_mina"
+			}
+		],
+		"reward": {
+			"gold": 200,
+			"xp": 430,
+			"items": [
+				{
+					"item_id": "mossiron_greaves",
+					"count": 1
+				}
+			]
+		}
+	},
+	"bia_quiver": {
+		"name": "Aljava vazia",
+		"description": "Recupere as flechas de Bia e explore o acampamento Presa-Rubra.",
+		"giver_npc_id": "trilha_bia",
+		"return_to": "Batedora Bia, trilha do Vau dos Corvos",
+		"requires": "lost_patrol",
+		"offer": [
+			"Tenho duas flechas e uma péssima ideia. Minhas outras flechas ficaram fincadas em árvores, em volta do acampamento.",
+			"Recolha as quatro. E repare quantos guerreiros sobraram."
+		],
+		"done": [
+			"Quatro flechas e um número. Com isso já dá para dormir. Um olho de cada vez."
+		],
+		"steps": [
+			{
+				"type": "use",
+				"kind": "satchel",
+				"verb": "Puxar",
+				"text": "Recolha as flechas de Bia",
+				"points": [
+					{
+						"cell": [
+							-35,
+							-117
+						],
+						"label": "Flecha na bétula"
+					},
+					{
+						"cell": [
+							-39,
+							-97
+						],
+						"label": "Flecha no totem",
+						"ambush": {
+							"mob": "tribal_warrior",
+							"count": 1
+						}
+					},
+					{
+						"cell": [
+							-27,
+							-107
+						],
+						"label": "Flecha no chão"
+					},
+					{
+						"cell": [
+							-45,
+							-95
+						],
+						"label": "Flecha na pedra",
+						"lines": [
+							"Partiu a pedra ao meio. Bia não mencionou isso."
+						]
+					}
+				],
+				"hold": 1.2
+			}
+		],
+		"reward": {
+			"gold": 140,
+			"xp": 310,
+			"items": [
+				{
+					"item_id": "antler_bow",
+					"count": 1
+				},
+				{
+					"item_id": "hunter_hat",
+					"count": 1
+				}
+			]
+		}
+	},
+	"mila_leaves": {
+		"name": "Verdes por cima",
+		"description": "Colha folhas doentes para a Botânica Mila e leve o estudo à Anciã Raiz.",
+		"giver_npc_id": "toca_mila",
+		"return_to": "Botânica Mila, Toca das Raízes",
+		"offer": [
+			"Verde por cima, preta por baixo. É bonita, se a gente esquecer que está morrendo.",
+			"Quatro folhas de lugares diferentes, e o meu caderno para a Anciã. Ela não lê, mas gosta dos desenhos."
+		],
+		"done": [
+			"Ela riscou minha teoria inteira e escreveu “quase”. QUASE! É o melhor dia da minha vida."
+		],
+		"steps": [
+			{
+				"type": "use",
+				"kind": "herbs",
+				"verb": "Colher",
+				"text": "Colha folhas doentes",
+				"points": [
+					{
+						"cell": [
+							-116,
+							-53
+						],
+						"label": "Folha de samambaia"
+					},
+					{
+						"cell": [
+							-138,
+							-58
+						],
+						"label": "Folha de carvalho"
+					},
+					{
+						"cell": [
+							-122,
+							-36
+						],
+						"label": "Folha de hera",
+						"ambush": {
+							"mob": "spider",
+							"count": 3
+						}
+					},
+					{
+						"cell": [
+							-110,
+							-45
+						],
+						"label": "Folha dourada",
+						"lines": [
+							"Esta está sarando."
+						]
+					}
+				],
+				"hold": 1
+			},
+			{
+				"type": "talk",
+				"target": "musgo_ancia",
+				"target_name": "Anciã Raiz (Aldeia do Musgo)",
+				"lines": [
+					"Desenha bem, a menina. Aqui errou, a doença não sobe, ela desce. Mas errou por pouco.",
+					"Devolva o caderno. Escrevi uma palavra só, que é para ela não se acostumar."
+				],
+				"reply": "Ela vai gostar.",
+				"ask": "Mostrar o caderno de Mila"
+			}
+		],
+		"reward": {
+			"gold": 140,
+			"xp": 310,
+			"items": [
+				{
+					"item_id": "moss_wand",
+					"count": 1
+				},
+				{
+					"item_id": "mana_potion",
+					"count": 2
+				}
+			]
+		}
+	},
+	"cora_message": {
+		"name": "O recado de Cora",
+		"description": "Leve o recado da Náufraga Cora ao Faroleiro Rui e volte com a resposta.",
+		"giver_npc_id": "farol_cora",
+		"return_to": "Náufraga Cora, Farol Afogado",
+		"offer": [
+			"Fiquei com raiva daquela luz por um ano. Agora ela voltou e aponta para o lugar certo.",
+			"Diga ao Rui que não foi culpa dele. Preciso que alguém diga em voz alta."
+		],
+		"done": [
+			"Ele acendeu duas vezes seguidas. Eu vi! Significa “obrigado”, na língua dos faróis. Ou “pedra”. Vou ficar com obrigado."
+		],
+		"steps": [
+			{
+				"type": "talk",
+				"target": "porto_rui",
+				"target_name": "Faroleiro Rui (Porto da Bruma)",
+				"lines": [
+					"Ela está viva? A moça do segundo barco está viva?",
+					"...Diga que hoje, quando escurecer, eu pisco o farol duas vezes. Só para ela."
+				],
+				"reply": "Ela vai olhar.",
+				"ask": "Um recado de Cora"
+			}
+		],
+		"reward": {
+			"gold": 580,
+			"xp": 1440,
+			"items": [
+				{
+					"item_id": "ring_sail",
+					"count": 1
+				},
+				{
+					"item_id": "tide_elixir",
+					"count": 2
+				}
+			]
+		}
+	},
+	"mara_lantern": {
+		"name": "Jantar às sete",
+		"description": "Ajude Mara a preparar o jantar para o Barqueiro Tobias.",
+		"giver_npc_id": "enseada_barqueira",
+		"return_to": "Barqueira Mara, Enseada do Sol Poente",
+		"requires": "ferry_song",
+		"offer": [
+			"Vinte anos esperando, e agora faltam três horas e eu não tenho lanterna, nem flor, nem vergonha.",
+			"Acenda as lanternas da enseada para ele achar o cais. O homem conhece o mar inteiro e se perde na areia."
+		],
+		"done": [
+			"Ele chegou às seis e ficou escondido no barco até as sete. Eu vi. Não contei. Que jantar!"
+		],
+		"steps": [
+			{
+				"type": "use",
+				"kind": "brazier",
+				"verb": "Acender",
+				"text": "Acenda as lanternas da enseada",
+				"points": [
+					{
+						"cell": [
+							318,
+							251
+						],
+						"label": "Lanterna da duna"
+					},
+					{
+						"cell": [
+							322,
+							262
+						],
+						"label": "Lanterna da trilha"
+					}
+				],
+				"hold": 1.5,
+				"keep": true
+			}
+		],
+		"reward": {
+			"gold": 790,
+			"xp": 1930,
+			"items": [
+				{
+					"item_id": "ring_ink",
+					"count": 1
+				}
+			]
+		}
+	},
+	"sven_ice_eater": {
+		"name": "O gelo que come barco",
+		"description": "Quebre o gelo em volta do Cabo Gelado para o Barqueiro Sven.",
+		"giver_npc_id": "cabo_barqueiro",
+		"return_to": "Barqueiro Sven, Cabo Gelado",
+		"offer": [
+			"O gelo daqui come barco. Não é modo de dizer: já vi mastigar.",
+			"Quebre as três placas grandes. Se ouvir um arroto, corra."
+		],
+		"done": [
+			"Água aberta! Olhe, dá até para ver o fundo. O fundo é feio. Mas dá para ver."
+		],
+		"steps": [
+			{
+				"type": "use",
+				"kind": "ore",
+				"verb": "Quebrar",
+				"text": "Quebre as placas de gelo",
+				"points": [
+					{
+						"cell": [
+							685,
+							-279
+						],
+						"label": "Placa rangente"
+					},
+					{
+						"cell": [
+							681,
+							-269
+						],
+						"label": "Placa escura",
+						"ambush": {
+							"mob": "frost_skeleton",
+							"count": 4
+						}
+					},
+					{
+						"cell": [
+							687,
+							-261
+						],
+						"label": "Placa que mastiga",
+						"lines": [
+							"Tem um remo mordido lá dentro."
+						]
+					}
+				],
+				"hold": 2.5
+			}
+		],
+		"reward": {
+			"gold": 1470,
+			"xp": 3640,
+			"items": [
+				{
+					"item_id": "eternal_ice_wand",
+					"count": 1
+				},
+				{
+					"item_id": "rime_elixir",
+					"count": 2
+				}
+			]
+		}
+	},
+	"otto_boots": {
+		"name": "Botas sem cheiro",
+		"description": "Queime as trilhas de cheiro que os cães infernais seguem.",
+		"giver_npc_id": "cinzas_otto",
+		"return_to": "Sentinela Otto, Passagem das Cinzas",
+		"requires": "ash_hounds",
+		"offer": [
+			"Os cães voltaram. Seguem o cheiro do couro. Tentei andar descalço. Uma vez.",
+			"Queime sálvia nos três pontos da passagem. Eles odeiam. Eu também, mas eu aguento."
+		],
+		"done": [
+			"Nem um latido a noite toda. Dormi sentado, de botas. Que luxo."
+		],
+		"steps": [
+			{
+				"type": "use",
+				"kind": "campfire",
+				"verb": "Queimar sálvia",
+				"text": "Queime sálvia na passagem",
+				"points": [
+					{
+						"cell": [
+							496,
+							-198
+						],
+						"label": "Entrada da passagem"
+					},
+					{
+						"cell": [
+							508,
+							-204
+						],
+						"label": "Curva da passagem",
+						"ambush": {
+							"mob": "hellhound",
+							"count": 2
+						}
+					},
+					{
+						"cell": [
+							518,
+							-198
+						],
+						"label": "Saída da passagem"
+					}
+				],
+				"hold": 2
+			}
+		],
+		"reward": {
+			"gold": 1700,
+			"xp": 4300,
+			"items": [
+				{
+					"item_id": "ash_horned_helm",
+					"count": 1
+				}
+			]
+		}
+	},
+	"runa_coffee": {
+		"name": "Café para a borda",
+		"description": "Traga 3 Núcleos de Magma para a cafeteira e a forja de Runa.",
+		"giver_npc_id": "borda_runa",
+		"return_to": "Artífice Runa, borda da cratera",
+		"requires": "living_coals",
+		"offer": [
+			"A forja está ótima. O café, péssimo. A água ferve, mas de má vontade.",
+			"Três núcleos. Um para o café, um para a forja e um para quando o Otto quebrar o primeiro."
+		],
+		"done": [
+			"Preto, forte, com um leve gosto de vulcão. Beba. Se enxergar sons, é porque está bom."
+		],
+		"steps": [
+			{
+				"type": "collect",
+				"target": "magma_core",
+				"count": 3,
+				"text": "Reúna Núcleos de Magma"
+			}
+		],
+		"reward": {
+			"gold": 1870,
+			"xp": 4730,
+			"items": [
+				{
+					"item_id": "obsidian_gauntlets",
+					"count": 1
+				}
+			]
+		}
+	},
+	"after_cut": {
+		"name": "Os troncos marcados",
+		"description": "Derrube, com a bênção da Anciã, as três árvores podres que ela marcou.",
+		"giver_npc_id": "lenhafria_mercador",
+		"return_to": "Lenhador Bruno, Lenhafria",
+		"requires": "court_bastiao_4",
+		"requires_choice": {
+			"quest": "court_bastiao_4",
+			"option": "cortar"
+		},
+		"offer": [
+			"O rei liberou o corte dos doentes. A Anciã marcou três com barro. Nunca vi alguém marcar árvore chorando.",
+			"Vá junto, porque árvore podre às vezes não quer ser cortada."
+		],
+		"done": [
+			"Fez clareira e entrou sol. No toco do meio já tem três brotos. A velha tinha razão, os dois tinham."
+		],
+		"steps": [
+			{
+				"type": "use",
+				"kind": "snare",
+				"verb": "Cortar",
+				"text": "Corte as árvores marcadas com barro",
+				"points": [
+					{
+						"cell": [
+							-125,
+							73
+						],
+						"label": "Primeiro tronco"
+					},
+					{
+						"cell": [
+							-131,
+							83
+						],
+						"label": "Segundo tronco",
+						"ambush": {
+							"mob": "blighted_treant",
+							"count": 1
+						}
+					},
+					{
+						"cell": [
+							-126,
+							98
+						],
+						"label": "Terceiro tronco"
+					}
+				],
+				"hold": 2.5
+			}
+		],
+		"reward": {
+			"gold": 130,
+			"xp": 290,
+			"items": [
+				{
+					"item_id": "lumber_greataxe",
+					"count": 1
+				}
+			]
+		}
+	},
+	"after_spare": {
+		"name": "Carvão para Lenhafria",
+		"description": "Leve o carvão da mina a Lenhafria, como o rei prometeu.",
+		"giver_npc_id": "musgo_ancia",
+		"return_to": "Anciã Raiz, Aldeia do Musgo",
+		"requires": "court_bastiao_4",
+		"requires_choice": {
+			"quest": "court_bastiao_4",
+			"option": "poupar"
+		},
+		"offer": [
+			"O rei poupou a mata por um ano. Agora alguém precisa impedir que Lenhafria congele por causa disso. Seria feio.",
+			"O carvão está na boca da mina de Oslo. Leve à Clara. Diga que fui eu que mandei. Ela vai estranhar."
+		],
+		"done": [
+			"Ela mandou um bolo? A Clara? Para mim? ...Está meio cru. Comi inteiro."
+		],
+		"steps": [
+			{
+				"type": "use",
+				"kind": "crate",
+				"verb": "Carregar",
+				"text": "Busque o carvão perto da mina",
+				"points": [
+					{
+						"cell": [
+							97,
+							55
+						],
+						"label": "Saco de carvão"
+					},
+					{
+						"cell": [
+							104,
+							71
+						],
+						"label": "Saco de carvão",
+						"ambush": {
+							"mob": "goblin",
+							"count": 3
+						}
+					}
+				],
+				"hold": 1.5
+			},
+			{
+				"type": "talk",
+				"target": "lenhafria_moradora",
+				"target_name": "Moradora Clara (Lenhafria)",
+				"lines": [
+					"Da Anciã? Aquela que me chamou de assassina de árvore na feira?",
+					"Espere aqui. Tenho um bolo no forno."
+				],
+				"reply": "Ela vai gostar.",
+				"ask": "Entregar o carvão"
+			}
+		],
+		"reward": {
+			"gold": 130,
+			"xp": 290,
+			"items": [
+				{
+					"item_id": "druid_mantle",
+					"count": 1
+				}
+			]
+		}
+	},
+	"after_water": {
+		"name": "A resposta do clã",
+		"description": "Encontre-se com a anciã do Crânio Branco na pedra do limite.",
+		"giver_npc_id": "escorpiao_guarda",
+		"return_to": "Vigia Kadir, Vila Escorpião",
+		"requires": "market_guilda_solmorto_6",
+		"requires_choice": {
+			"quest": "market_guilda_solmorto_6",
+			"option": "agua"
+		},
+		"offer": [
+			"Solmorto mandou água ao Crânio Branco. Ontem deixaram um recado na nossa cerca: querem falar com quem teve a ideia.",
+			"É você. Vá sem escudo na mão. Mas leve o escudo."
+		],
+		"done": [
+			"Trouxeram um tambor e tocaram até de manhã. Meu avô ia odiar. Eu dancei."
+		],
+		"steps": [
+			{
+				"type": "visit",
+				"text": "Vá à pedra do limite",
+				"cell": [
+					412,
+					206
+				],
+				"radius": 4,
+				"lines": [
+					"A velha que acenou está sentada, com um odre vazio no colo.",
+					"“Quem dá água”, ela diz, “bebe na minha tenda.” E lhe entrega um colar de contas."
+				]
+			},
+			{
+				"type": "talk",
+				"target": "market_guilda_solmorto",
+				"target_name": "Guilda (Solmorto)",
+				"lines": [
+					"Contas do Crânio Branco? Penduradas no nosso salão? Meu pai teria um ataque.",
+					"Pendure ali. Mais alto. Onde todo mundo veja."
+				],
+				"reply": "Ficou bom.",
+				"ask": "As contas do Crânio Branco"
+			}
+		],
+		"reward": {
+			"gold": 1010,
+			"xp": 2450,
+			"items": [
+				{
+					"item_id": "scarab_belt",
+					"count": 1
+				}
+			]
+		}
+	},
+	"after_wall": {
+		"name": "O preço do muro",
+		"description": "Reforce o muro do sul e responda ao último ataque do clã.",
+		"giver_npc_id": "solmorto_guarda_s",
+		"return_to": "Guarda do Sol, Solmorto",
+		"requires": "market_guilda_solmorto_6",
+		"requires_choice": {
+			"quest": "market_guilda_solmorto_6",
+			"option": "muro"
+		},
+		"offer": [
+			"O muro está de pé e o clã está do lado de fora, com mais sede do que antes. Foi a escolha.",
+			"Reforce os três pontos. Eles vêm hoje."
+		],
+		"done": [
+			"Seguramos. Encontrei um odre pequeno na areia, desses de criança. Não vou comentar com ninguém. Só com você."
+		],
+		"steps": [
+			{
+				"type": "use",
+				"kind": "cairn",
+				"verb": "Reforçar",
+				"text": "Reforce o muro do sul",
+				"points": [
+					{
+						"cell": [
+							152,
+							250
+						],
+						"label": "Muro oeste"
+					},
+					{
+						"cell": [
+							166,
+							255
+						],
+						"label": "Muro central"
+					},
+					{
+						"cell": [
+							178,
+							250
+						],
+						"label": "Muro leste"
+					}
+				],
+				"hold": 2,
+				"keep": true
+			},
+			{
+				"type": "defend",
+				"text": "Responda ao ataque",
+				"cell": [
+					167,
+					252
+				],
+				"radius": 9,
+				"waves": [
+					[
+						{
+							"mob": "nomad_raider",
+							"count": 4
+						}
+					],
+					[
+						{
+							"mob": "desert_orc",
+							"count": 4
+						}
+					]
+				]
+			}
+		],
+		"reward": {
+			"gold": 1010,
+			"xp": 2450,
+			"items": [
+				{
+					"item_id": "sandstone_wall",
+					"count": 1
+				}
+			]
+		}
+	},
+	"after_return": {
+		"name": "A primeira casa",
+		"description": "Ajude a reabrir a primeira casa de Valgelo.",
+		"giver_npc_id": "lareira_velha",
+		"return_to": "Velha Ingrid, Lareira Velha",
+		"requires": "court_fortefrio_4",
+		"requires_choice": {
+			"quest": "court_fortefrio_4",
+			"option": "voltar"
+		},
+		"offer": [
+			"A rainha disse que posso escolher a primeira casa. Escolhi a da porta azul. Tenho oitenta e poucos anos e estou mudando de casa.",
+			"Bata os pregos e espante o que estiver morando lá de graça."
+		],
+		"done": [
+			"Dormi lá. O teto range igualzinho. Igualzinho! Venha tomar chá, agora eu tenho endereço."
+		],
+		"steps": [
+			{
+				"type": "use",
+				"kind": "wreck",
+				"verb": "Pregar",
+				"text": "Conserte a casa da porta azul",
+				"points": [
+					{
+						"cell": [
+							389,
+							-230
+						],
+						"label": "A porta"
+					},
+					{
+						"cell": [
+							394,
+							-224
+						],
+						"label": "O telhado"
+					},
+					{
+						"cell": [
+							383,
+							-221
+						],
+						"label": "A cerca"
+					}
+				],
+				"hold": 2.5,
+				"keep": true
+			},
+			{
+				"type": "defend",
+				"text": "Defenda a primeira casa",
+				"cell": [
+					390,
+					-222
+				],
+				"radius": 9,
+				"waves": [
+					[
+						{
+							"mob": "frost_skeleton",
+							"count": 4
+						}
+					],
+					[
+						{
+							"mob": "frost_wraith",
+							"count": 3
+						}
+					]
+				]
+			}
+		],
+		"reward": {
+			"gold": 1680,
+			"xp": 4160,
+			"items": [
+				{
+					"item_id": "ring_ice",
+					"count": 1
+				}
+			]
+		}
+	},
+	"after_memorial": {
+		"name": "Todos os nomes",
+		"description": "Grave os nomes de Valgelo nas três pedras do memorial.",
+		"giver_npc_id": "lareira_velha",
+		"return_to": "Velha Ingrid, Lareira Velha",
+		"requires": "court_fortefrio_4",
+		"requires_choice": {
+			"quest": "court_fortefrio_4",
+			"option": "memorial"
+		},
+		"offer": [
+			"Ditei os nomes por quatro dias. Lembrei de todos. Do último só lembrei o apelido: Pipoquinha.",
+			"Grave nas três pedras. Comece pelas crianças, elas odiavam esperar."
+		],
+		"done": [
+			"Leu em voz alta? Todos? Obrigada. Agora posso começar a esquecer. Já estava na hora."
+		],
+		"steps": [
+			{
+				"type": "use",
+				"kind": "grave",
+				"verb": "Gravar",
+				"text": "Grave os nomes: crianças, mestres e guardas",
+				"points": [
+					{
+						"cell": [
+							386,
+							-224
+						],
+						"label": "Pedra das crianças",
+						"lines": [
+							"O último nome é “Pipoquinha”."
+						]
+					},
+					{
+						"cell": [
+							394,
+							-221
+						],
+						"label": "Pedra dos mestres"
+					},
+					{
+						"cell": [
+							402,
+							-228
+						],
+						"label": "Pedra dos guardas",
+						"lines": [
+							"Sobrou espaço no fim. Você entalha: “e Torvald”."
+						]
+					}
+				],
+				"hold": 3,
+				"ordered": true,
+				"wrong": "As crianças primeiro. Foi o que Ingrid pediu.",
+				"keep": true
+			}
+		],
+		"reward": {
+			"gold": 1680,
+			"xp": 4160,
+			"items": [
+				{
+					"item_id": "ring_ice",
+					"count": 1
+				}
+			]
+		}
+	}
+}

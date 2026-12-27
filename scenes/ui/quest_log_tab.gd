@@ -12,6 +12,9 @@ var _list: VBoxContainer
 var _title: Label
 var _body: RichTextLabel
 var _selected := ""
+## Só para contratos do dia; pede um segundo toque.
+var _abandon := Button.new()
+var _sure := false
 
 func _init() -> void:
 	name = "QuestsTab"
@@ -53,6 +56,9 @@ func _init() -> void:
 	_body.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	_body.focus_mode = Control.FOCUS_NONE
 	rv.add_child(_body)
+	_abandon.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+	_abandon.pressed.connect(_on_abandon)
+	rv.add_child(_abandon)
 
 func get_tab_content() -> Control:
 	return self
@@ -63,13 +69,26 @@ func on_tab_shown() -> void:
 	if first:
 		UIFocus.grab_deferred(first)
 
-## Em destaque, demais em andamento e concluídas.
+## Em destaque, demais em andamento e concluídas, estas agrupadas por lugar.
 func quest_ids() -> Array[String]:
 	var out: Array[String] = QuestLog.get_active_ids()
+	var by_place := {}
 	for id in QuestDB.all_ids():
 		if QuestLog.get_status_string(String(id)) == "completed":
-			out.append(String(id))
+			by_place.get_or_add(place_of(String(id)), []).append(String(id))
+	for place: String in by_place:
+		out.append_array(by_place[place])
 	return out
+
+## Lugar de quem pediu, para agrupar as concluídas.
+func place_of(id: String) -> String:
+	if id.begins_with("star_"):
+		return "A estrela caída"
+	var asked := String(QuestDB.get_quest(id).get("return_to", ""))
+	for city: String in Reputation.CITIES.values():
+		if asked.contains(city):
+			return city
+	return asked.get_slice(", ", asked.get_slice_count(", ") - 1) if asked.contains(", ") else "Bastião do Carvalho"
 
 func refresh() -> void:
 	for c in _list.get_children():
@@ -84,6 +103,7 @@ func refresh() -> void:
 		l.text = "Nenhuma missão ainda. Procure pessoas com um ! nas cidades e pelas estradas."
 		_list.add_child(l)
 	var header_done := false
+	var place := ""
 	for i in ids.size():
 		var id := ids[i]
 		var done := not active.has(id)
@@ -91,13 +111,19 @@ func refresh() -> void:
 			header_done = true
 			var h := Label.new()
 			h.theme_type_variation = &"HeaderLabel"
-			h.text = "Concluídas"
+			h.text = "Concluídas (%d)" % (ids.size() - active.size())
 			_list.add_child(h)
 		elif i == 0:
 			var h := Label.new()
 			h.theme_type_variation = &"HeaderLabel"
 			h.text = "Em andamento"
 			_list.add_child(h)
+		if done and place_of(id) != place:
+			place = place_of(id)
+			var l := Label.new()
+			l.theme_type_variation = &"MutedLabel"
+			l.text = place
+			_list.add_child(l)
 		var b := Button.new()
 		b.theme_type_variation = &"SlotButton"
 		b.alignment = HORIZONTAL_ALIGNMENT_LEFT
@@ -128,6 +154,9 @@ func _select_quest(id: String) -> void:
 
 func _show(quest_id: String) -> void:
 	_selected = quest_id
+	_sure = false
+	_abandon.text = "Abandonar contrato"
+	_abandon.visible = QuestDB.has_quest(quest_id) and QuestDB.get_quest(quest_id).get("dynamic", false)
 	if quest_id.is_empty():
 		_title.text = "Missões"
 		_body.text = "[color=%s]As missões aceitas aparecem aqui, com o objetivo, o progresso e a recompensa.[/color]" % INK_MUTED
@@ -144,13 +173,16 @@ func _show(quest_id: String) -> void:
 		"completable":
 			lines.append("[color=%s][b]Objetivo cumprido — volte para entregar![/b][/color]" % INK_GOLD)
 		_:
-			lines.append("[b]Progresso:[/b] " + QuestLog.describe_progress(quest_id))
+			if QuestDB.steps(quest_id).size() == 1:
+				lines.append("[b]Progresso:[/b] " + QuestLog.describe_progress(quest_id))
+	if QuestDB.steps(quest_id).size() > 1:
+		lines.append_array(_step_lines(quest_id, status == "active"))
 	var giver := String(q.get("return_to", ""))
 	if giver.is_empty():
 		giver = _npc_name(String(q.get("giver_npc_id", "")))
 	if not giver.is_empty():
 		lines.append("[b]Quem pediu:[/b] " + giver)
-	var reward := QuestDB.reward_text(quest_id)
+	var reward := QuestDB.reward_text(quest_id, QuestLog.choice_of(quest_id))
 	if not reward.is_empty():
 		lines.append("[b]Recompensa:[/b] " + reward)
 	if status != "completed":
@@ -160,6 +192,33 @@ func _show(quest_id: String) -> void:
 		else:
 			lines.append("Pressione A ou Enter ou clique na missão para destacá-la no minimapa.")
 	_body.text = "\n".join(lines)
+
+## Etapas cumpridas e a atual. As próximas só contam no total.
+func _step_lines(quest_id: String, active: bool) -> Array[String]:
+	var steps := QuestDB.steps(quest_id)
+	var at := QuestLog.step_index(quest_id) if active else steps.size()
+	var out: Array[String] = []
+	if active:
+		out.append("[b]Etapa %d de %d[/b]" % [at + 1, steps.size()])
+	for i in at:
+		if steps[i].has("if") and String(steps[i]["if"]) != QuestLog.choice_of(quest_id):
+			continue
+		out.append("[color=%s]✓ %s[/color]" % [INK_MUTED, QuestLog.step_name(steps[i])])
+	if active:
+		out.append("[b]• %s[/b]" % QuestLog.describe_progress(quest_id))
+	var choice := QuestLog.choice_text(quest_id)
+	if not choice.is_empty():
+		out.append("[b]Sua decisão:[/b] " + choice)
+	return out
+
+func _on_abandon() -> void:
+	if not _sure:
+		_sure = true
+		_abandon.text = "Abandonar mesmo?"
+		return
+	QuestLog.abandon(_selected)
+	_selected = ""
+	on_tab_shown()
 
 func _npc_name(npc_id: String) -> String:
 	if npc_id.is_empty() or not is_inside_tree():

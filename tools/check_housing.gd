@@ -81,7 +81,7 @@ func _npc(id: String) -> Node2D:
 	return null
 
 func _labels() -> Array:
-	return _panel.choices_box.get_children().map(func(b): return b.text)
+	return _panel.choices_box.get_children().map(func(b): return b.text).filter(func(s: String) -> bool: return not s.contains("Missão: "))
 
 func _text() -> String:
 	return _panel.lines_label.get_parsed_text()

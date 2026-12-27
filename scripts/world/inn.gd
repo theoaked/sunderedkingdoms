@@ -29,14 +29,17 @@ static func page(npc: NPC) -> Dictionary:
 		lines.append("Seu quarto está pago até o meio-dia de %s. Escolha uma cama livre e descanse." % _checkout_day(city))
 		return {"lines": lines, "choices": [leave]}
 	var price := Housing.rent_price(city)
-	lines.append("O quarto custa %d de ouro e vale até o meio-dia de amanhã. Quem dorme numa boa cama acorda disposto: +10%% de XP por 24 horas." % price)
+	if price == 0:
+		lines.append("Para quem defende a cidade, o quarto é por conta da casa até o meio-dia de amanhã. Dormir numa boa cama dá +10% de XP por 24 horas.")
+	else:
+		lines.append("O quarto custa %d de ouro e vale até o meio-dia de amanhã. Quem dorme numa boa cama acorda disposto: +10%% de XP por 24 horas." % price)
 	if not GameClock.can_sleep():
 		lines.append("Mas você acordou faz pouco. O sono só volta 12 horas depois da última cama.")
 	var gold := _gold(npc)
 	if gold < price:
 		lines.append("Faltam %d de ouro." % (price - gold))
 		return {"lines": lines, "choices": [leave]}
-	return {"lines": lines, "choices": [{"label": "Alugar um quarto · %d de ouro" % price, "action": "page", "arg": "rent"}, leave]}
+	return {"lines": lines, "choices": [{"label": "Alugar um quarto · %d de ouro" % price if price > 0 else "Pegar a chave do quarto", "action": "page", "arg": "rent"}, leave]}
 
 static func choose(npc: NPC, arg: Variant) -> bool:
 	return arg == "rent" and Housing.rent(npc.npc_id.trim_prefix("inn_keeper_"))

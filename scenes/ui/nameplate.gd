@@ -81,7 +81,7 @@ func setup(target: Node2D) -> void:
 	enemy = target
 	mob_id = String(target.get("enemy_id")) if target.get("enemy_id") != null else ""
 	var mob := MobDB.get_mob(mob_id)
-	mob_name = String(mob.get("name", mob_id.capitalize()))
+	mob_name = String(target.get_meta("title", mob.get("name", mob_id.capitalize())))
 	# v7: level real do mob (sorteado pela região); fallback = base do JSON.
 	var real_level: Variant = target.get("level")
 	level = int(real_level) if real_level != null and int(real_level) > 0 else int(mob.get("level", 1))

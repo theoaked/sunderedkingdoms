@@ -232,7 +232,7 @@ func _check_game() -> void:
 		for entry in wm.get_chest_items(id):
 			var item: Dictionary = _g("ItemDB").get_item(entry.item_id)
 			if item.get("rarity") == "legendary":
-				_check(wr.level_range(region).x >= 55 and item.biome == wr.biome(region), id + " lendário de área avançada")
+				_check(wr.level_range(region).x >= wr.LEGENDARY_MIN_LEVEL, id + " lendário só na reta final")
 			elif item.get("rarity") == "epic":
 				_check(wr.level_range(region).x >= 40, id + " épico de área avançada")
 	var targets := []

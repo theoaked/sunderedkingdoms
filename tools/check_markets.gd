@@ -180,9 +180,10 @@ func _check_guilds(npcs: Dictionary, dialog: Node) -> void:
 			continue
 		var npc: Node2D = npcs[key]
 		var page: Dictionary = _g("DialogueDB").get_dialogue(npc.dialogue_id)
-		_check(page.contracts.size() == 2 and not logbook.is_available(page.contracts[1]), "Sequência " + key)
+		_check(page.contracts.size() == 6 and not logbook.is_available(page.contracts[1]), "Sequência " + key)
 		npc.interact(_player())
-		for id: String in page.contracts:
+		# As quatro últimas têm etapas próprias: check_quest_content joga cada uma.
+		for id: String in page.contracts.slice(0, 2):
 			await _wait(2)
 			var q: Dictionary = _g("QuestDB").get_quest(id)
 			_check(dialog.visible and dialog.lines_label.text.contains(q.name), "Oferta " + id)
@@ -212,7 +213,11 @@ func _check_guilds(npcs: Dictionary, dialog: Node) -> void:
 			_check(_inv().gold == gold + int(q.reward.gold), "Ouro " + id)
 			for gift in q.reward.get("items", []):
 				_check(_inv().has_item(gift.item_id, int(gift.count)), "Recompensa regional " + id)
-		_check(dialog.lines_label.text == page.thanks, "Encerramento " + key)
+		for id: String in page.contracts.slice(2):
+			logbook._state[id] = {"status": 3, "progress": 0, "step": 0}
+		npc.interact(_player())
+		await _wait(2)
+		_check(dialog.lines_label.text.contains(page.thanks), "Encerramento " + key)
 		dialog._close()
 		var clerk: Node2D = npcs["rank_" + key]
 		clerk.interact(_player())

@@ -2535,3 +2535,39 @@ crédito do PixelLab foi usado.
 - **Viajante no Bastião só vende comuns**, pela regra das lojas iniciais.
 - **Clareira dos Ratos** foi de (0, 26) para (-10, 36): o bairro novo do Bastião
   ficou no lugar dela. Só 23 dos 1107 pontos de surgimento mudaram.
+
+## Expansão das missões
+
+Plano e diário em `docs/plano_expansao_missoes.md`. Feita em uma frente só, sem
+créditos do PixelLab.
+- **Etapas em vez de um objetivo**, com a missão antiga tratada como uma lista de
+  uma etapa: nenhum save ou missão existente precisou mudar.
+- **Diálogo nos dados da missão**, não em `dialogues.json`: uma missão nova cabe
+  em um bloco de um arquivo.
+- **Nada se perde**: prazo estourado, escolta caída e defesa abandonada sempre
+  permitem tentar de novo. Só contratos do dia podem ser abandonados.
+- **Decisões somam à recompensa**. A primeira versão substituía o valor base e
+  fazia algumas escolhas pagarem menos sem querer.
+- **O teste joga as 155 missões** pela conversa e pelos pontos reais. Foi ele que
+  achou as falas de nova tentativa gravadas como texto solto, que quebravam a
+  conversa.
+
+## Estradas, portões, chefes e lendários
+
+- **Mapa corrigido no fim do gerador**, sem mexer na semente: estradas, vilas e
+  quase todos os 1107 pontos de surgimento ficaram onde estavam. Mudaram os
+  arredores das muralhas e o leito do rio ao norte de Altarrubra.
+- **Anel em vez de emendas**: as ampliações da cidade tinham cortado as
+  estradas em pontos diferentes. Uma volta completa por fora do muro resolve
+  todos os casos e os próximos.
+- **Cripta**: a trilha antiga morria na muralha do mercado. O anel passa na
+  frente da escada e a corte ganhou um portão ali.
+- **Câmera, não planta, para as salas de chefe**: a sala no canto do mapa
+  prendia a câmera na borda e punha a luta sob o minimapa. Centralizar a sala na
+  tela conserta as treze masmorras sem redesenhar nenhuma.
+- **Lendários só de chefes 60+**: os da Floresta, das Planícies e do Deserto
+  entraram na lista dos chefes da reta final, senão nove dos quinze sumiriam do
+  jogo. Continuam melhores que os épicos da cratera.
+- **Encontros ao acaso**: 16 tipos entre estrada e cidade, com pagar, lutar ou
+  ignorar, ritmo diário e limpeza ao morrer, viajar, dormir ou carregar. Nenhuma
+  arte nova e nenhum crédito do PixelLab.

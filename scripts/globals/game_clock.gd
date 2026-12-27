@@ -76,6 +76,7 @@ func sleep() -> void:
 	last_sleep = minutes
 	rested_until = minutes + REST_HOURS * 60.0
 	rested_changed.emit()
+	EventBus.world_event.emit("sleep")
 
 func rested_left() -> float:
 	return maxf(0.0, rested_until - minutes)

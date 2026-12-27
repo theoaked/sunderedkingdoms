@@ -1,0 +1,1169 @@
+{
+	"court_altarrubra_3": {
+		"name": "O imposto do sino",
+		"description": "Leve o decreto da Rainha Dália a Trigal Cinzento e ao Moinho do Enforcado e volte com as respostas.",
+		"giver_npc_id": "court_altarrubra",
+		"return_to": "Rainha Dália, Altarrubra",
+		"requires": "court_altarrubra_2",
+		"offer": [
+			"O sino custa trigo, e trigo custa paciência. Preciso que as vilas mandem um décimo da colheita para o inverno da cidade.",
+			"Leia o decreto em voz alta em Trigal e no Moinho. Repare mais nas caras do que nas palavras."
+		],
+		"done": [
+			"Vaiaram o décimo e aplaudiram a isenção dos moinhos. Está bom. Governar é escolher a vaia."
+		],
+		"steps": [
+			{
+				"type": "talk",
+				"target": "trigal_camponesa",
+				"target_name": "Camponesa Rosa (Trigal Cinzento)",
+				"lines": [
+					"Um décimo? Ano passado os goblins levaram três. Pelo menos a rainha manda recado antes.",
+					"Diga que pagamos. Mas queremos ver esse trigo num celeiro, não numa festa."
+				],
+				"reply": "Vou dizer com essas palavras.",
+				"ask": "Ler o decreto da rainha"
+			},
+			{
+				"type": "talk",
+				"target": "moinho_moleira",
+				"target_name": "Moleira Dalva (Moinho do Enforcado)",
+				"lines": [
+					"Leia de novo a parte dos moinhos. Isentos? Isentos mesmo?",
+					"Então moo o trigo da cidade de graça até a primavera. Conte a ela antes que eu mude de ideia."
+				],
+				"reply": "Ela vai gostar.",
+				"ask": "Ler o decreto da rainha"
+			}
+		],
+		"reward": {
+			"gold": 580,
+			"xp": 1400,
+			"items": [
+				{
+					"item_id": "stamina_potion",
+					"count": 4
+				}
+			]
+		}
+	},
+	"court_altarrubra_4": {
+		"name": "Duas viúvas, um campo",
+		"description": "Examine os marcos de um campo disputado ao norte da cidade e diga à rainha de quem é a terra.",
+		"giver_npc_id": "court_altarrubra",
+		"return_to": "Rainha Dália, Altarrubra",
+		"requires": "court_altarrubra_3",
+		"offer": [
+			"Duas famílias juram que o mesmo campo é delas. Os Falcão dizem que o marco sempre esteve no carvalho; os Pardal, que ele estava na vala.",
+			"Pedra não mente, mas gente muda pedra de lugar. Vá ver."
+		],
+		"done": [
+			"Está julgado. Uma família vai me odiar por dez anos, a outra por vinte. Normal."
+		],
+		"steps": [
+			{
+				"type": "use",
+				"kind": "clue",
+				"verb": "Examinar",
+				"text": "Examine os marcos do campo ao norte",
+				"points": [
+					{
+						"cell": [
+							318,
+							-52
+						],
+						"label": "Marco do carvalho",
+						"lines": [
+							"A terra em volta está fofa. O marco foi enfiado aqui há poucas semanas."
+						]
+					},
+					{
+						"cell": [
+							334,
+							-60
+						],
+						"label": "Marca na vala",
+						"lines": [
+							"Um buraco quadrado, do tamanho exato do marco. O musgo em volta é velho."
+						]
+					},
+					{
+						"cell": [
+							346,
+							-50
+						],
+						"label": "Cerca partida",
+						"lines": [
+							"Um pedaço de pano com um falcão bordado ficou preso no arame."
+						]
+					}
+				]
+			},
+			{
+				"type": "choice",
+				"target": "court_altarrubra",
+				"target_name": "Rainha Dália (Altarrubra)",
+				"lines": [
+					"De quem é o campo?"
+				],
+				"options": [
+					{
+						"id": "pardal",
+						"label": "Dos Pardal. O marco foi mudado da vala.",
+						"reply": [
+							"Pano bordado e terra fofa. Os Falcão vão devolver o campo e pagar a cerca."
+						]
+					},
+					{
+						"id": "falcao",
+						"label": "Dos Falcão. O marco está no carvalho.",
+						"reply": [
+							"Está onde está, então. Espero que você tenha olhado bem o chão em volta dele."
+						]
+					},
+					{
+						"id": "dividir",
+						"label": "Divida ao meio e plante carvalhos na linha.",
+						"reply": [
+							"Carvalho ninguém muda de lugar à noite. Gostei."
+						]
+					}
+				],
+				"ask": "Dar o veredito"
+			}
+		],
+		"reward": {
+			"gold": 520,
+			"xp": 1260,
+			"by_choice": {
+				"pardal": {
+					"items": [
+						{
+							"item_id": "wheat_prayer_book",
+							"count": 1
+						}
+					]
+				},
+				"dividir": {
+					"items": [
+						{
+							"item_id": "bronze_crest_helm",
+							"count": 1
+						}
+					]
+				}
+			}
+		}
+	},
+	"court_altarrubra_5": {
+		"name": "Fogo no trigal",
+		"description": "Defenda o celeiro real a leste da cidade durante a noite e capture quem mandou queimá-lo.",
+		"giver_npc_id": "court_altarrubra",
+		"return_to": "Rainha Dália, Altarrubra",
+		"requires": "court_altarrubra_4",
+		"offer": [
+			"Um espião me vendeu uma data: esta noite. Vão pôr fogo no celeiro do leste com o décimo inteiro dentro.",
+			"Fique lá quando escurecer. E, se sobrar alguém que saiba falar, siga-o."
+		],
+		"done": [
+			"O trigo está inteiro e o inverno pode vir. Quanto ao tal Cinza-Fria, espalhei que ele fugiu. Os outros vão perder tempo procurando."
+		],
+		"steps": [
+			{
+				"type": "defend",
+				"text": "Defenda o celeiro do leste",
+				"cell": [
+					372,
+					-18
+				],
+				"radius": 9,
+				"waves": [
+					[
+						{
+							"mob": "plains_goblin",
+							"count": 4
+						}
+					],
+					[
+						{
+							"mob": "bandit",
+							"count": 3
+						},
+						{
+							"mob": "plains_goblin",
+							"count": 2
+						}
+					],
+					[
+						{
+							"mob": "bandit",
+							"count": 5
+						}
+					]
+				],
+				"period": "noite",
+				"verb": "Montar guarda"
+			},
+			{
+				"type": "bounty",
+				"mob": "bandit",
+				"name": "Cinza-Fria, o Incendiário",
+				"cell": [
+					392,
+					-38
+				],
+				"power": 3.0,
+				"guards": {
+					"mob": "bandit",
+					"count": 3
+				},
+				"text": "Siga o incendiário até o esconderijo"
+			}
+		],
+		"reward": {
+			"gold": 810,
+			"xp": 1960,
+			"items": [
+				{
+					"item_id": "bronze_cuirass",
+					"count": 1
+				}
+			]
+		}
+	},
+	"court_altarrubra_6": {
+		"name": "A missa sem nome",
+		"description": "Acenda os três altares das Catacumbas de Altarrubra e devolva o descanso aos reis antigos.",
+		"giver_npc_id": "court_altarrubra",
+		"return_to": "Rainha Dália, Altarrubra",
+		"requires": "court_altarrubra_5",
+		"offer": [
+			"O Bispo caiu, mas os túmulos dos primeiros reis continuam abertos. Sou descendente deles. Eles sabem disso e batem na tampa quando passo.",
+			"A Irmã Cora conhece a missa. Aprenda com ela, desça e acenda os altares. Eu vou esperar acordada."
+		],
+		"done": [
+			"Silêncio. Você ouve? Nem eu.",
+			"Quando eu for para lá, daqui a muitos anos, quero que riam ao fechar a tampa. Até lá, você tem um lugar nesta corte."
+		],
+		"steps": [
+			{
+				"type": "talk",
+				"target": "altarrubra_irma",
+				"target_name": "Irmã Cora (Altarrubra)",
+				"lines": [
+					"A missa é curta. O primeiro fogo é para quem semeou. O segundo, para quem guardou. O terceiro, para quem repartiu.",
+					"Fora dessa ordem eles se ofendem. Reis são assim até depois de mortos."
+				],
+				"reply": "Semear, guardar, repartir.",
+				"ask": "A rainha quer a missa dos reis"
+			},
+			{
+				"type": "use",
+				"kind": "altar",
+				"verb": "Acender",
+				"text": "Acenda os altares: semear, guardar, repartir",
+				"points": [
+					{
+						"cell": [
+							16,
+							7
+						],
+						"label": "Altar com uma foice",
+						"lines": [
+							"Uma foice de pedra e um punhado de sementes negras."
+						]
+					},
+					{
+						"cell": [
+							30,
+							20
+						],
+						"label": "Altar com uma chave",
+						"lines": [
+							"Uma chave do tamanho de um braço."
+						]
+					},
+					{
+						"cell": [
+							43,
+							30
+						],
+						"label": "Altar com um pão partido",
+						"lines": [
+							"Um pão de mármore, dividido em cinco."
+						]
+					}
+				],
+				"hold": 2,
+				"map": "dg_catacumbas",
+				"ordered": true,
+				"wrong": "O fogo se apaga com um sopro frio. Recomece por quem semeou."
+			},
+			{
+				"type": "talk",
+				"target": "altarrubra_irma",
+				"target_name": "Irmã Cora (Altarrubra)",
+				"lines": [
+					"Senti daqui. Um cheiro de trigo molhado, no meio da pedra.",
+					"Suba ao palácio. Ela está fingindo que não ficou preocupada."
+				],
+				"reply": "Vou até ela.",
+				"ask": "Os altares estão acesos"
+			}
+		],
+		"reward": {
+			"gold": 1220,
+			"xp": 2940,
+			"items": [
+				{
+					"item_id": "altar_kite_shield",
+					"count": 1
+				},
+				{
+					"item_id": "health_potion",
+					"count": 5
+				}
+			]
+		}
+	},
+	"market_guilda_altarrubra_3": {
+		"name": "Espantalhos de verdade",
+		"description": "Arme quatro espantalhos da guilda nos campos em volta de Altarrubra.",
+		"giver_npc_id": "market_guilda_altarrubra",
+		"return_to": "Guilda, Altarrubra",
+		"requires": "market_guilda_altarrubra_2",
+		"offer": [
+			"Os corvos aprenderam que palha não morde. Os goblins aprenderam antes.",
+			"Nossos espantalhos têm sino e tinta que cheira a troll. Finque quatro. Se vomitar, é normal."
+		],
+		"done": [
+			"Nenhum corvo desde ontem. Nenhum ceifeiro também, por causa do cheiro. Vamos ajustar a tinta."
+		],
+		"steps": [
+			{
+				"type": "use",
+				"kind": "banner",
+				"verb": "Fincar",
+				"text": "Arme os espantalhos nos campos",
+				"points": [
+					{
+						"cell": [
+							306,
+							-28
+						],
+						"label": "Campo do oeste"
+					},
+					{
+						"cell": [
+							354,
+							-32
+						],
+						"label": "Campo do norte",
+						"ambush": {
+							"mob": "plains_goblin",
+							"count": 3
+						}
+					},
+					{
+						"cell": [
+							363,
+							12
+						],
+						"label": "Campo do leste"
+					},
+					{
+						"cell": [
+							318,
+							30
+						],
+						"label": "Campo do sul"
+					}
+				],
+				"hold": 2,
+				"keep": true
+			}
+		],
+		"reward": {
+			"gold": 460,
+			"xp": 1120,
+			"items": [
+				{
+					"item_id": "militia_pauldrons",
+					"count": 1
+				}
+			]
+		}
+	},
+	"market_guilda_altarrubra_4": {
+		"name": "A carroça das sementes",
+		"description": "Escolte o carroceiro Anacleto e suas sementes pela estrada ao sul de Altarrubra.",
+		"giver_npc_id": "market_guilda_altarrubra",
+		"return_to": "Guilda, Altarrubra",
+		"requires": "market_guilda_altarrubra_3",
+		"offer": [
+			"Semente é a única carga que vale mais daqui a seis meses. Os bandoleiros não sabem disso, mas roubam assim mesmo.",
+			"O Anacleto anda devagar e fala depressa. Proteja os dois hábitos."
+		],
+		"done": [
+			"Chegou tudo, menos a voz do Anacleto. Dizem que foi um alívio."
+		],
+		"steps": [
+			{
+				"type": "escort",
+				"npc": "trigal_mercador",
+				"name": "Carroceiro Anacleto",
+				"text": "Escolte Anacleto até Altarrubra",
+				"cell": [
+					335,
+					66
+				],
+				"to": [
+					330,
+					26
+				],
+				"radius": 4,
+				"ambush": [
+					{
+						"at": 0.2,
+						"mob": "plains_wolf",
+						"count": 3
+					},
+					{
+						"at": 0.55,
+						"mob": "bandit",
+						"count": 3
+					}
+				],
+				"verb": "Partir com ele",
+				"start": "“Já contei do meu primo que virou sapo? Então, foi assim...”"
+			}
+		],
+		"reward": {
+			"gold": 580,
+			"xp": 1400,
+			"items": [
+				{
+					"item_id": "militia_kite_shield",
+					"count": 1
+				}
+			]
+		}
+	},
+	"market_guilda_altarrubra_5": {
+		"name": "Presa-Quebrada",
+		"description": "Cace Presa-Quebrada, o javali que destruiu três colheitas.",
+		"giver_npc_id": "market_guilda_altarrubra",
+		"return_to": "Guilda, Altarrubra",
+		"requires": "market_guilda_altarrubra_4",
+		"offer": [
+			"Um javali do tamanho de uma mesa de doze lugares. Quebrou uma presa na parede do celeiro e voltou para quebrar a outra.",
+			"Os rastros vão para o oeste. O javali vem de lá também, geralmente correndo."
+		],
+		"done": [
+			"Medimos a presa: dois palmos e meio. Vai para a parede do salão, do lado da que ele deixou no celeiro."
+		],
+		"steps": [
+			{
+				"type": "use",
+				"kind": "clue",
+				"verb": "Seguir",
+				"text": "Siga os rastros do javali a oeste",
+				"points": [
+					{
+						"cell": [
+							294,
+							-16
+						],
+						"label": "Cerca atravessada",
+						"lines": [
+							"A cerca não foi pulada. Foi atravessada."
+						]
+					},
+					{
+						"cell": [
+							284,
+							-26
+						],
+						"label": "Lama revirada",
+						"lines": [
+							"Um rolo de lama fresca. O corpo que deitou aqui não cabe numa carroça."
+						]
+					}
+				],
+				"hold": 1
+			},
+			{
+				"type": "bounty",
+				"mob": "wild_boar",
+				"name": "Presa-Quebrada",
+				"cell": [
+					269,
+					-34
+				],
+				"power": 4.0,
+				"guards": {
+					"mob": "wild_boar",
+					"count": 3
+				},
+				"text": "Encontre Presa-Quebrada"
+			}
+		],
+		"reward": {
+			"gold": 700,
+			"xp": 1680,
+			"items": [
+				{
+					"item_id": "bearded_axe",
+					"count": 1
+				}
+			]
+		}
+	},
+	"market_guilda_altarrubra_6": {
+		"name": "A última ceifa",
+		"description": "Colha à tarde o trigo-de-cinza, defenda a colheita e acenda a fogueira da festa.",
+		"giver_npc_id": "market_guilda_altarrubra",
+		"return_to": "Guilda, Altarrubra",
+		"requires": "market_guilda_altarrubra_5",
+		"offer": [
+			"Há um trigo que só amadurece quando a terra tem cinza suficiente. Um pão dele sustenta um homem por três dias.",
+			"Colhe-se à tarde, senão azeda. E todo bicho da planície sente o cheiro."
+		],
+		"done": [
+			"Prove. Não, prove devagar. Isso é o que plantamos quando ninguém acreditava que daria.",
+			"O mestre dos Ceifeiros sou eu, mas hoje quem corta a primeira fatia é você."
+		],
+		"steps": [
+			{
+				"type": "use",
+				"kind": "herbs",
+				"verb": "Colher",
+				"text": "Colha o trigo-de-cinza",
+				"points": [
+					{
+						"cell": [
+							366,
+							-44
+						],
+						"label": "Trigo-de-cinza"
+					},
+					{
+						"cell": [
+							378,
+							-52
+						],
+						"label": "Trigo-de-cinza"
+					},
+					{
+						"cell": [
+							386,
+							-44
+						],
+						"label": "Trigo-de-cinza"
+					},
+					{
+						"cell": [
+							376,
+							-31
+						],
+						"label": "Trigo-de-cinza"
+					}
+				],
+				"hold": 1.5,
+				"period": "tarde"
+			},
+			{
+				"type": "defend",
+				"text": "Proteja a colheita",
+				"cell": [
+					378,
+					-42
+				],
+				"radius": 9,
+				"waves": [
+					[
+						{
+							"mob": "wild_boar",
+							"count": 3
+						}
+					],
+					[
+						{
+							"mob": "plains_wolf",
+							"count": 5
+						}
+					],
+					[
+						{
+							"mob": "plains_goblin",
+							"count": 4
+						},
+						{
+							"mob": "bandit",
+							"count": 2
+						}
+					]
+				],
+				"kind": "banner"
+			},
+			{
+				"type": "use",
+				"kind": "campfire",
+				"verb": "Acender",
+				"text": "Acenda a fogueira da festa",
+				"points": [
+					{
+						"cell": [
+							346,
+							18
+						],
+						"label": "Fogueira da colheita",
+						"lines": [
+							"A cidade vê o fogo e alguém começa a tocar uma rabeca, muito mal."
+						]
+					}
+				],
+				"hold": 2,
+				"keep": true
+			}
+		],
+		"reward": {
+			"gold": 1040,
+			"xp": 2520,
+			"items": [
+				{
+					"item_id": "altar_elixir",
+					"count": 2
+				},
+				{
+					"item_id": "ring_clay",
+					"count": 1
+				}
+			]
+		}
+	},
+	"river_steel": {
+		"name": "Água do rio certo",
+		"description": "Encha três cantis no rio do Vau Sereno e volte antes que a água esquente.",
+		"giver_npc_id": "altarrubra_ferreira",
+		"return_to": "Ferreira Brasa, Altarrubra",
+		"again": [
+			"Morna. Dá para sopa. Vá outra vez, e venha direto."
+		],
+		"offer": [
+			"Dizem que tempero lâmina em sangue de touro. Bobagem. É a água do Vau Sereno, colhida perto da vila.",
+			"Mas tem de chegar fria. Água morna faz espada de cozinha."
+		],
+		"done": [
+			"Fria ainda. Escute o chiado... Isso é aço dizendo obrigado."
+		],
+		"steps": [
+			{
+				"type": "use",
+				"kind": "satchel",
+				"verb": "Encher",
+				"text": "Encha os cantis perto do Vau Sereno",
+				"points": [
+					{
+						"cell": [
+							372,
+							-94
+						],
+						"label": "Margem de pedras"
+					},
+					{
+						"cell": [
+							394,
+							-96
+						],
+						"label": "Margem funda"
+					},
+					{
+						"cell": [
+							396,
+							-118
+						],
+						"label": "Remanso"
+					}
+				],
+				"hold": 1.5
+			},
+			{
+				"type": "talk",
+				"target": "altarrubra_ferreira",
+				"target_name": "Ferreira Brasa (Altarrubra)",
+				"lines": [
+					"Passe para cá. Depressa, depressa!"
+				],
+				"reply": "Aqui está.",
+				"ask": "Entregar a água fria",
+				"limit": 220,
+				"late": "a água esquentou",
+				"text": "Leve a água fria a Brasa"
+			}
+		],
+		"reward": {
+			"gold": 290,
+			"xp": 700,
+			"items": [
+				{
+					"item_id": "militia_sword",
+					"count": 1
+				}
+			]
+		}
+	},
+	"sleepless_city": {
+		"name": "Remédio para insônia",
+		"description": "Colha à noite cinco flores-de-lua nas planícies para o Boticário Orlan.",
+		"giver_npc_id": "altarrubra_boticario",
+		"return_to": "Boticário Orlan, Altarrubra",
+		"offer": [
+			"Metade da cidade não dorme. A outra metade não dorme porque a primeira fica andando.",
+			"A flor-de-lua resolve, mas só abre à noite. De dia parece alface."
+		],
+		"done": [
+			"Cinco abertas, perfeitas. Hoje Altarrubra ronca. Eu inclusive."
+		],
+		"steps": [
+			{
+				"type": "use",
+				"kind": "herbs",
+				"verb": "Colher",
+				"text": "Colha flores-de-lua",
+				"points": [
+					{
+						"cell": [
+							308,
+							-35
+						],
+						"label": "Flor-de-lua"
+					},
+					{
+						"cell": [
+							292,
+							8
+						],
+						"label": "Flor-de-lua"
+					},
+					{
+						"cell": [
+							312,
+							41
+						],
+						"label": "Flor-de-lua",
+						"ambush": {
+							"mob": "plains_wolf",
+							"count": 3
+						}
+					},
+					{
+						"cell": [
+							350,
+							40
+						],
+						"label": "Flor-de-lua"
+					},
+					{
+						"cell": [
+							375,
+							2
+						],
+						"label": "Flor-de-lua"
+					}
+				],
+				"hold": 1,
+				"period": "noite"
+			}
+		],
+		"reward": {
+			"gold": 380,
+			"xp": 910,
+			"items": [
+				{
+					"item_id": "health_potion",
+					"count": 4
+				},
+				{
+					"item_id": "mana_potion",
+					"count": 4
+				}
+			]
+		}
+	},
+	"grey_bull_recipe": {
+		"name": "A receita do Touro",
+		"description": "Consiga ingredientes de três vilas para o ensopado de Mirta.",
+		"giver_npc_id": "altarrubra_taverneira",
+		"return_to": "Taverneira Mirta, Altarrubra",
+		"offer": [
+			"O ensopado do Touro Cinzento era famoso. Minha mãe morreu e levou a receita. Deixou três nomes: Rosa, Dalva e Nena.",
+			"Cada uma sabe um pedaço. Nenhuma sabe das outras. Típico da mamãe."
+		],
+		"done": [
+			"Cebola queimada, farinha tostada e a cabeça do peixe. A cabeça! Eu jogava fora a cabeça! Sente, a primeira tigela é sua."
+		],
+		"steps": [
+			{
+				"type": "talk",
+				"target": "trigal_camponesa",
+				"target_name": "Camponesa Rosa (Trigal Cinzento)",
+				"lines": [
+					"A mãe da Mirta vinha aqui comprar cebola. E queimava! Dizia que cebola dourada é para gente sem coragem."
+				],
+				"reply": "Cebola queimada. Certo.",
+				"ask": "Perguntar do ensopado"
+			},
+			{
+				"type": "talk",
+				"target": "moinho_moleira",
+				"target_name": "Moleira Dalva (Moinho do Enforcado)",
+				"lines": [
+					"Farinha tostada na panela seca, até cheirar a noz. Ela me pagou com uma canção para eu guardar segredo. Você não vai me fazer cantar."
+				],
+				"reply": "Não precisa cantar.",
+				"ask": "Perguntar do ensopado"
+			},
+			{
+				"type": "talk",
+				"target": "corvos_pescadora",
+				"target_name": "Pescadora Nena (Vau dos Corvos)",
+				"lines": [
+					"Do Touro Cinzento? Longe, hein? Ela levava as cabeças do peixe e largava o resto comigo.",
+					"Eu achava que era doida. Aí provei o ensopado."
+				],
+				"reply": "Faz sentido agora.",
+				"ask": "Perguntar do ensopado"
+			}
+		],
+		"reward": {
+			"gold": 410,
+			"xp": 980,
+			"items": [
+				{
+					"item_id": "altar_elixir",
+					"count": 1
+				},
+				{
+					"item_id": "furn_table_altarrubra",
+					"count": 1
+				}
+			]
+		}
+	},
+	"unread_letters": {
+		"name": "Cartas que ninguém leu",
+		"description": "Entregue as três cartas atrasadas do Mensageiro Joca.",
+		"giver_npc_id": "altarrubra_joca",
+		"return_to": "Mensageiro Joca, Altarrubra",
+		"offer": [
+			"Achei três cartas no fundo da bolsa. A mais velha tem... um ano. Se meu chefe souber, eu viro cocheiro.",
+			"Entrega para mim? Se perguntarem, foi o clima."
+		],
+		"done": [
+			"Ninguém gritou? O pedreiro chorou? Meu Deus. Nunca mais deixo nada no fundo da bolsa."
+		],
+		"steps": [
+			{
+				"type": "talk",
+				"target": "vau_sereno_barqueiro",
+				"target_name": "Barqueiro Ivo (Vau Sereno)",
+				"lines": [
+					"“Volto antes do inverno.” Ele voltou, moço. Voltou antes da carta. Está ali dentro, roncando."
+				],
+				"reply": "Melhor assim.",
+				"ask": "Entregar uma carta atrasada"
+			},
+			{
+				"type": "talk",
+				"target": "moinho_guarda",
+				"target_name": "Guarda Silas (Moinho do Enforcado)",
+				"lines": [
+					"Promoção? Aceita até... o verão passado. Bem. Eu gosto deste moinho mesmo."
+				],
+				"reply": "Sinto muito.",
+				"ask": "Entregar uma carta atrasada"
+			},
+			{
+				"type": "talk",
+				"target": "ponte_pedreiro",
+				"target_name": "Pedreira Olga (Ponte Quebrada)",
+				"lines": [
+					"É a letra do meu pai. “A ponte não precisa ficar pronta. Precisa ter alguém tentando.”",
+					"Um ano eu passei querendo ouvir isso. Obrigada por trazer."
+				],
+				"reply": "Era o mínimo.",
+				"ask": "Entregar uma carta atrasada"
+			}
+		],
+		"reward": {
+			"gold": 350,
+			"xp": 840,
+			"items": [
+				{
+					"item_id": "courier_boots",
+					"count": 1
+				}
+			]
+		}
+	},
+	"last_name_book": {
+		"name": "Três nomes riscados",
+		"description": "Conte às três pessoas do livro dos mortos que elas podem voltar a dormir.",
+		"giver_npc_id": "altarrubra_irma",
+		"return_to": "Irmã Cora, Altarrubra",
+		"requires": "last_mass",
+		"offer": [
+			"Risquei os três nomes do livro, mas os donos dos nomes não sabem. Passam as noites esperando o sino.",
+			"Dê a notícia por mim. Gente viva precisa ouvir que está viva."
+		],
+		"done": [
+			"Então hoje há três casas em festa e ninguém vai saber o motivo. São as melhores festas."
+		],
+		"steps": [
+			{
+				"type": "talk",
+				"target": "altarrubra_taverneira",
+				"target_name": "Taverneira Mirta (Altarrubra)",
+				"lines": [
+					"Meu nome? Naquele livro? E você me conta isso agora que passou?",
+					"...Uma rodada para todos. Não perguntem!"
+				],
+				"reply": "Parabéns por estar viva.",
+				"ask": "Seu nome estava no livro"
+			},
+			{
+				"type": "talk",
+				"target": "altarrubra_cocheiro",
+				"target_name": "Cocheiro Bento (Altarrubra)",
+				"lines": [
+					"Eu sabia. O cavalo andava me olhando com pena."
+				],
+				"reply": "O cavalo pode parar.",
+				"ask": "Seu nome estava no livro"
+			},
+			{
+				"type": "talk",
+				"target": "cruz_guarda",
+				"target_name": "Guarda Paulo (Cruz das Viúvas)",
+				"lines": [
+					"Bispo Ossudo? Chamou o Paulo da Cruz? Era por isso que as viúvas andavam me trazendo sopa!"
+				],
+				"reply": "Aproveite a sopa.",
+				"ask": "Seu nome estava no livro"
+			}
+		],
+		"reward": {
+			"gold": 320,
+			"xp": 770,
+			"items": [
+				{
+					"item_id": "crimson_tiara",
+					"count": 1
+				}
+			]
+		}
+	},
+	"lost_flock": {
+		"name": "O rebanho sem pastor",
+		"description": "Toque o apito de Ivo nos quatro pastos e proteja o rebanho reunido.",
+		"giver_npc_id": "altarrubra_ivo",
+		"return_to": "Entalhador Ivo, Altarrubra",
+		"requires": "shepherd_whistles",
+		"offer": [
+			"O pastor quebrou o pé e o rebanho se espalhou. Leve um apito. Um sopro longo em cada pasto e elas descem sozinhas.",
+			"Os lobos também ouvem. Isso eu devia ter dito primeiro."
+		],
+		"done": [
+			"Contei quarenta e uma. Eram quarenta. Ninguém reclame da ovelha a mais."
+		],
+		"steps": [
+			{
+				"type": "use",
+				"kind": "bell",
+				"verb": "Apitar",
+				"text": "Toque o apito nos pastos",
+				"points": [
+					{
+						"cell": [
+							300,
+							-43
+						],
+						"label": "Pasto alto"
+					},
+					{
+						"cell": [
+							288,
+							-10
+						],
+						"label": "Pasto das pedras"
+					},
+					{
+						"cell": [
+							296,
+							24
+						],
+						"label": "Pasto baixo"
+					},
+					{
+						"cell": [
+							320,
+							44
+						],
+						"label": "Pasto do riacho"
+					}
+				]
+			},
+			{
+				"type": "defend",
+				"text": "Proteja o rebanho",
+				"cell": [
+					314,
+					29
+				],
+				"radius": 9,
+				"waves": [
+					[
+						{
+							"mob": "plains_wolf",
+							"count": 4
+						}
+					],
+					[
+						{
+							"mob": "plains_wolf",
+							"count": 6
+						}
+					]
+				]
+			}
+		],
+		"reward": {
+			"gold": 440,
+			"xp": 1050,
+			"items": [
+				{
+					"item_id": "ash_bow",
+					"count": 1
+				}
+			]
+		}
+	},
+	"tasting_bill": {
+		"name": "A conta do hóspede",
+		"description": "Cobre a conta que o viajante Duarte deixou na estalagem de Dinis.",
+		"giver_npc_id": "inn_keeper_altarrubra",
+		"return_to": "Dinis, Altarrubra",
+		"offer": [
+			"Um viajante chamado Duarte dormiu onze noites, bebeu por vinte e saiu pela janela. Do térreo, mas saiu.",
+			"Está em Porto da Bruma. Não quero briga, quero o dinheiro. Ou, pelo menos, uma boa desculpa."
+		],
+		"done": [
+			"Uma garrafa e um pedido de desculpas em verso. Já recebi pagamentos piores."
+		],
+		"steps": [
+			{
+				"type": "choice",
+				"target": "inn_trader_porto_bruma",
+				"target_name": "Duarte (Porto da Bruma)",
+				"lines": [
+					"Dinis! Ele ainda lembra? A janela estava aberta, foi quase um convite.",
+					"Tenho o dinheiro, ou tenho uma garrafa de vinho de naufrágio que vale o triplo. O que você leva?"
+				],
+				"options": [
+					{
+						"id": "dinheiro",
+						"label": "O dinheiro, até a última moeda.",
+						"reply": [
+							"Justo. Doeu, mas justo."
+						]
+					},
+					{
+						"id": "garrafa",
+						"label": "A garrafa, com um pedido de desculpas.",
+						"reply": [
+							"Em verso! Deixe-me escrever. “Dinis, homem de fé, perdoe este que saiu de ré...”"
+						]
+					}
+				],
+				"ask": "Cobrar a conta de Dinis"
+			}
+		],
+		"reward": {
+			"gold": 350,
+			"xp": 840,
+			"by_choice": {
+				"dinheiro": {
+					"gold": 220
+				},
+				"garrafa": {
+					"items": [
+						{
+							"item_id": "tide_elixir",
+							"count": 3
+						}
+					]
+				}
+			}
+		}
+	},
+	"coffin_table": {
+		"name": "Mesa para doze",
+		"description": "Recupere as tábuas de carvalho que os bandoleiros roubaram de Rufo.",
+		"giver_npc_id": "market_carpintaria_altarrubra",
+		"return_to": "Rufo, Altarrubra",
+		"offer": [
+			"A rainha encomendou uma mesa para doze. Os bandoleiros levaram as tábuas. O que eles vão fazer com tábua de carvalho, um piquenique?",
+			"Estão largadas em algum lugar a sudeste. Quem rouba madeira descobre logo que ela pesa."
+		],
+		"done": [
+			"Nem empenou! Sobra o suficiente para mais uma, menor. Leve para a sua casa, se tiver. Se não tiver, é um bom motivo."
+		],
+		"steps": [
+			{
+				"type": "use",
+				"kind": "crate",
+				"verb": "Recolher",
+				"text": "Recupere as tábuas roubadas",
+				"points": [
+					{
+						"cell": [
+							356,
+							24
+						],
+						"label": "Pilha largada"
+					},
+					{
+						"cell": [
+							372,
+							35
+						],
+						"label": "Pilha escondida",
+						"ambush": {
+							"mob": "bandit",
+							"count": 3
+						}
+					},
+					{
+						"cell": [
+							383,
+							22
+						],
+						"label": "Tábuas na vala"
+					}
+				],
+				"hold": 1.5
+			}
+		],
+		"reward": {
+			"gold": 410,
+			"xp": 980,
+			"items": [
+				{
+					"item_id": "furn_table_long_altarrubra",
+					"count": 1
+				}
+			]
+		}
+	}
+}

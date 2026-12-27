@@ -1,0 +1,1149 @@
+{
+	"court_fortefrio_3": {
+		"name": "Chamar os distantes",
+		"description": "Leve o chamado da Rainha Astrid a Pinhal Branco, Aldeia da Nevasca e Lareira Velha.",
+		"giver_npc_id": "court_fortefrio",
+		"return_to": "Rainha Astrid, Fortefrio",
+		"requires": "court_fortefrio_2",
+		"offer": [
+			"Os passos estão abertos e ninguém passa. As aldeias aprenderam a viver sem rainha. Não as culpo.",
+			"Leve o chamado às três. Não ordene. Convide. Faz quarenta anos que ninguém convida."
+		],
+		"done": [
+			"Vêm os três! Preciso de cadeiras. Quantas cadeiras tem este castelo?"
+		],
+		"steps": [
+			{
+				"type": "talk",
+				"target": "nevasca_moradora",
+				"target_name": "Moradora Freya (Aldeia da Nevasca)",
+				"lines": [
+					"Um convite? Com selo e tudo? A última carta do castelo pedia lenha.",
+					"Eu vou. Vou levar o cachorro também. Ele que se comporte."
+				],
+				"reply": "O castelo aguenta.",
+				"ask": "Um convite da rainha"
+			},
+			{
+				"type": "talk",
+				"target": "pinhal_lenhador",
+				"target_name": "Lenhador Gunnar (Pinhal Branco)",
+				"lines": [
+					"Festa, é? Não tenho roupa. Tenho um machado bonito.",
+					"Diga que vou de machado bonito."
+				],
+				"reply": "Combina com o salão.",
+				"ask": "Um convite da rainha"
+			},
+			{
+				"type": "talk",
+				"target": "lareira_velha",
+				"target_name": "Velha Ingrid (Lareira Velha)",
+				"lines": [
+					"Dancei naquele salão com o avô dela. Pisou no meu pé a noite inteira.",
+					"Diga a Astrid que vou. E que espero que ela dance melhor."
+				],
+				"reply": "Vou avisar.",
+				"ask": "Um convite da rainha"
+			}
+		],
+		"reward": {
+			"gold": 2000,
+			"xp": 4940,
+			"items": [
+				{
+					"item_id": "rime_elixir",
+					"count": 3
+				}
+			]
+		}
+	},
+	"court_fortefrio_4": {
+		"name": "O trono e a lareira",
+		"description": "Acenda os fogos de Valgelo e aconselhe a rainha sobre o destino da cidade morta.",
+		"giver_npc_id": "court_fortefrio",
+		"return_to": "Rainha Astrid, Fortefrio",
+		"requires": "court_fortefrio_3",
+		"offer": [
+			"No jantar todos falaram de Valgelo. Uns querem voltar. Outros querem que a neve termine de cobrir.",
+			"Acenda três fogos nas ruínas. Olhe em volta enquanto queimam. Depois me diga o que viu."
+		],
+		"done": [
+			"Está decidido. Valgelo esperou quarenta anos por uma resposta. Qualquer uma já é um alívio."
+		],
+		"steps": [
+			{
+				"type": "use",
+				"kind": "brazier",
+				"verb": "Acender",
+				"text": "Acenda os fogos nas ruínas de Valgelo",
+				"points": [
+					{
+						"cell": [
+							384,
+							-236
+						],
+						"label": "Braseiro da praça",
+						"lines": [
+							"Uma boneca de pano, dura de gelo, sentada num banco."
+						]
+					},
+					{
+						"cell": [
+							396,
+							-246
+						],
+						"label": "Braseiro do templo",
+						"ambush": {
+							"mob": "frost_wraith",
+							"count": 3
+						}
+					},
+					{
+						"cell": [
+							402,
+							-232
+						],
+						"label": "Braseiro do portão",
+						"lines": [
+							"Do lado de dentro, marcas de unha. O portão estava trancado."
+						]
+					}
+				],
+				"hold": 2.5,
+				"keep": true
+			},
+			{
+				"type": "choice",
+				"target": "court_fortefrio",
+				"target_name": "Rainha Astrid (Fortefrio)",
+				"lines": [
+					"O que faço com Valgelo?"
+				],
+				"options": [
+					{
+						"id": "voltar",
+						"label": "Reconstrua. Aquilo ainda é uma cidade.",
+						"reply": [
+							"Então na primavera subimos com pregos e pão. Ingrid vai querer escolher a primeira casa."
+						]
+					},
+					{
+						"id": "memorial",
+						"label": "Deixe os mortos em paz. Faça um memorial.",
+						"reply": [
+							"Uma pedra com cada nome. Vou precisar que a Ingrid os dite. Vai levar dias. Que leve."
+						]
+					}
+				],
+				"ask": "Dizer o que viu"
+			}
+		],
+		"reward": {
+			"gold": 2100,
+			"xp": 5200,
+			"by_choice": {
+				"voltar": {
+					"items": [
+						{
+							"item_id": "rune_mantle",
+							"count": 1
+						}
+					]
+				},
+				"memorial": {
+					"items": [
+						{
+							"item_id": "frost_hourglass",
+							"count": 1
+						}
+					]
+				}
+			}
+		}
+	},
+	"court_fortefrio_5": {
+		"name": "A ninhada branca",
+		"description": "Encontre os ovos do Wyrm Branco e enfrente o que os guarda.",
+		"giver_npc_id": "court_fortefrio",
+		"return_to": "Rainha Astrid, Fortefrio",
+		"requires": "court_fortefrio_4",
+		"offer": [
+			"O Wyrm não acordou por raiva. Acordou porque era mãe. Einar encontrou cascas do lado de fora da caverna.",
+			"Destrua os ovos que ainda estiverem gelados. Se algum estiver quente... use o seu juízo, eu não estarei lá."
+		],
+		"done": [
+			"Todos frios. Fico aliviada e não sei bem do quê."
+		],
+		"steps": [
+			{
+				"type": "use",
+				"kind": "crystal",
+				"verb": "Examinar",
+				"text": "Procure os ovos na Caverna do Wyrm",
+				"points": [
+					{
+						"cell": [
+							21,
+							11
+						],
+						"label": "Ovo rachado",
+						"lines": [
+							"Vazio e frio. Uma geada azul cobre a casca por dentro."
+						]
+					},
+					{
+						"cell": [
+							28,
+							30
+						],
+						"label": "Ovo inteiro",
+						"lines": [
+							"Pesa como pedra. É pedra."
+						],
+						"ambush": {
+							"mob": "snow_wolf",
+							"count": 3
+						}
+					},
+					{
+						"cell": [
+							49,
+							12
+						],
+						"label": "Último ovo",
+						"lines": [
+							"Frio. Você fica com a mão nele um tempo, para ter certeza."
+						]
+					}
+				],
+				"hold": 2,
+				"map": "dg_wyrm"
+			},
+			{
+				"type": "bounty",
+				"mob": "ice_troll",
+				"name": "Hrungar, Ladrão de Ninhos",
+				"cell": [
+					213,
+					-252
+				],
+				"power": 3.4,
+				"guards": {
+					"mob": "ice_troll",
+					"count": 2
+				},
+				"text": "Cace o troll que saqueou o ninho"
+			}
+		],
+		"reward": {
+			"gold": 2940,
+			"xp": 7280,
+			"items": [
+				{
+					"item_id": "runic_greatsword",
+					"count": 1
+				}
+			]
+		}
+	},
+	"court_fortefrio_6": {
+		"name": "A longa noite",
+		"description": "Defenda Fortefrio na noite mais longa do ano.",
+		"giver_npc_id": "court_fortefrio",
+		"return_to": "Rainha Astrid, Fortefrio",
+		"requires": "court_fortefrio_5",
+		"offer": [
+			"Hoje é a noite mais longa. Foi numa noite destas que Valgelo caiu. Os mortos também têm calendário.",
+			"As aldeias mandaram gente, e o Pinhal mandou um machado bonito. Acenda os fogos e fique comigo até amanhecer."
+		],
+		"done": [
+			"Amanheceu. Amanheceu! Escute o pátio: estão cantando fora de tom, as quatro aldeias juntas.",
+			"Fortefrio nunca caiu. A partir de hoje a gente explica por quê: porque naquela noite você estava aqui."
+		],
+		"steps": [
+			{
+				"type": "use",
+				"kind": "brazier",
+				"verb": "Acender",
+				"text": "Acenda os fogos da muralha, à noite",
+				"points": [
+					{
+						"cell": [
+							186,
+							-232
+						],
+						"label": "Fogo do leste"
+					},
+					{
+						"cell": [
+							158,
+							-262
+						],
+						"label": "Fogo do norte"
+					},
+					{
+						"cell": [
+							129,
+							-229
+						],
+						"label": "Fogo do oeste"
+					}
+				],
+				"hold": 1.5,
+				"period": "noite"
+			},
+			{
+				"type": "defend",
+				"text": "Resista à longa noite",
+				"cell": [
+					161,
+					-262
+				],
+				"radius": 10,
+				"waves": [
+					[
+						{
+							"mob": "frost_skeleton",
+							"count": 5
+						}
+					],
+					[
+						{
+							"mob": "snow_wolf",
+							"count": 4
+						},
+						{
+							"mob": "frost_skeleton",
+							"count": 3
+						}
+					],
+					[
+						{
+							"mob": "frost_wraith",
+							"count": 4
+						}
+					],
+					[
+						{
+							"mob": "ice_troll",
+							"count": 2
+						},
+						{
+							"mob": "frost_wraith",
+							"count": 3
+						}
+					]
+				],
+				"period": "noite"
+			},
+			{
+				"type": "talk",
+				"target": "fortefrio_einar",
+				"target_name": "Capitão Einar (Fortefrio)",
+				"lines": [
+					"Contei as sentinelas três vezes. Estão todas. Todas!",
+					"Suba. Ela não vai admitir, mas está com os olhos vermelhos."
+				],
+				"reply": "E você, capitão?",
+				"ask": "A noite terminou"
+			}
+		],
+		"reward": {
+			"gold": 4410,
+			"xp": 10920,
+			"items": [
+				{
+					"item_id": "frostsilver_kite",
+					"count": 1
+				},
+				{
+					"item_id": "rime_elixir",
+					"count": 5
+				}
+			]
+		}
+	},
+	"market_guilda_fortefrio_3": {
+		"name": "Fogo nos postos",
+		"description": "Reacenda os quatro postos avançados antes que o frio os tome.",
+		"giver_npc_id": "market_guilda_fortefrio",
+		"return_to": "Guilda, Fortefrio",
+		"requires": "market_guilda_fortefrio_2",
+		"again": [
+			"Apagaram todas. Acontece até comigo. Pegue mais lenha."
+		],
+		"offer": [
+			"Quatro postos, quatro fogueiras. Quando a primeira acende, a contagem começa: o gelo apaga a mais velha se você demorar.",
+			"Leve lenha seca. E dedos, se possível os dez."
+		],
+		"done": [
+			"Quatro luzes na serra. Voltou com quantos dedos? Ótimo, é o recorde da casa."
+		],
+		"steps": [
+			{
+				"type": "use",
+				"kind": "campfire",
+				"verb": "Acender",
+				"text": "Acenda os quatro postos avançados",
+				"points": [
+					{
+						"cell": [
+							195,
+							-236
+						],
+						"label": "Posto do leste"
+					},
+					{
+						"cell": [
+							183,
+							-258
+						],
+						"label": "Posto da encosta"
+					},
+					{
+						"cell": [
+							143,
+							-266
+						],
+						"label": "Posto do norte"
+					},
+					{
+						"cell": [
+							117,
+							-241
+						],
+						"label": "Posto do oeste"
+					}
+				],
+				"hold": 2,
+				"limit": 360,
+				"late": "o gelo apagou as fogueiras"
+			}
+		],
+		"reward": {
+			"gold": 1680,
+			"xp": 4160,
+			"items": [
+				{
+					"item_id": "yeti_mittens",
+					"count": 1
+				},
+				{
+					"item_id": "rime_elixir",
+					"count": 2
+				}
+			]
+		}
+	},
+	"market_guilda_fortefrio_4": {
+		"name": "O sentinela que ficou",
+		"description": "Encontre o sentinela Leif na nevasca e traga-o de volta.",
+		"giver_npc_id": "market_guilda_fortefrio",
+		"return_to": "Guilda, Fortefrio",
+		"requires": "market_guilda_fortefrio_3",
+		"offer": [
+			"O Leif tocou a corneta uma vez, ontem. Uma vez quer dizer “estou bem”. Só que ele nunca toca quando está bem.",
+			"Vá até onde o som veio, ao sudeste. E traga-o a pé, no colo ou xingando."
+		],
+		"done": [
+			"Veio xingando! Então está inteiro. Leif, a corneta se toca DUAS vezes!"
+		],
+		"steps": [
+			{
+				"type": "visit",
+				"text": "Procure a corneta a sudeste de Fortefrio",
+				"cell": [
+					207,
+					-207
+				],
+				"radius": 4,
+				"lines": [
+					"A corneta está pendurada num galho. O vento passa por ela e faz um som que quase parece um nome."
+				]
+			},
+			{
+				"type": "escort",
+				"npc": "fortefrio_guarda_n",
+				"name": "Sentinela Leif",
+				"text": "Traga Leif até a muralha",
+				"cell": [
+					218,
+					-198
+				],
+				"to": [
+					180,
+					-220
+				],
+				"radius": 4,
+				"ambush": [
+					{
+						"at": 0.25,
+						"mob": "snow_wolf",
+						"count": 3
+					},
+					{
+						"at": 0.6,
+						"mob": "frost_skeleton",
+						"count": 4
+					}
+				],
+				"verb": "Levantar Leif",
+				"start": "“Eu ESTAVA bem”, ele diz, antes de cair no seu ombro."
+			}
+		],
+		"reward": {
+			"gold": 2100,
+			"xp": 5200,
+			"items": [
+				{
+					"item_id": "snowstrider_boots",
+					"count": 1
+				}
+			]
+		}
+	},
+	"market_guilda_fortefrio_5": {
+		"name": "A viúva do inverno",
+		"description": "Cace a espectra que canta nos ermos ao oeste, à noite.",
+		"giver_npc_id": "market_guilda_fortefrio",
+		"return_to": "Guilda, Fortefrio",
+		"requires": "market_guilda_fortefrio_4",
+		"offer": [
+			"Uma mulher canta nos ermos. Quem vai atrás da voz é encontrado de manhã, sorrindo, duro feito tábua.",
+			"Ponha cera nos ouvidos. Ou cante mais alto. O Einar canta mais alto, é pavoroso, funciona."
+		],
+		"done": [
+			"Silêncio nos ermos. O pessoal jura que sente falta da música. O pessoal é idiota."
+		],
+		"steps": [
+			{
+				"type": "bounty",
+				"mob": "frost_wraith",
+				"name": "A Viúva do Inverno",
+				"cell": [
+					109,
+					-236
+				],
+				"power": 4.0,
+				"guards": {
+					"mob": "frost_wraith",
+					"count": 3
+				},
+				"text": "Siga o canto a oeste",
+				"period": "noite"
+			}
+		],
+		"reward": {
+			"gold": 2620,
+			"xp": 6500,
+			"items": [
+				{
+					"item_id": "runic_leggings",
+					"count": 1
+				}
+			]
+		}
+	},
+	"market_guilda_fortefrio_6": {
+		"name": "Até o último posto",
+		"description": "Leve o fogo das Sentinelas até o último posto e segure-o.",
+		"giver_npc_id": "market_guilda_fortefrio",
+		"return_to": "Guilda, Fortefrio",
+		"requires": "market_guilda_fortefrio_5",
+		"offer": [
+			"Há um posto além de todos, a caminho da cratera. Está apagado desde que a estrela caiu.",
+			"Quem o acende vê os dois lados do mundo. Meu irmão foi o último a tentar. Leve a chama dele."
+		],
+		"done": [
+			"Eu vi daqui. No começo achei que fosse uma estrela.",
+			"Meu irmão teria gostado de você. Teria perdido para você nos dados, também. A mesa das Sentinelas é sua."
+		],
+		"steps": [
+			{
+				"type": "visit",
+				"text": "Suba a estrada do leste com a chama",
+				"cell": [
+					300,
+					-190
+				],
+				"radius": 4,
+				"lines": [
+					"O vento empurra a chama para trás. Ela se curva, mas não apaga."
+				]
+			},
+			{
+				"type": "use",
+				"kind": "brazier",
+				"verb": "Acender",
+				"text": "Acenda o último posto",
+				"points": [
+					{
+						"cell": [
+							436,
+							-206
+						],
+						"label": "O último posto",
+						"lines": [
+							"Um nome riscado na pedra: “Torvald esteve aqui”. A última letra ficou pela metade."
+						]
+					}
+				],
+				"hold": 3,
+				"keep": true
+			},
+			{
+				"type": "defend",
+				"text": "Segure o último posto",
+				"cell": [
+					436,
+					-203
+				],
+				"radius": 9,
+				"waves": [
+					[
+						{
+							"mob": "snow_wolf",
+							"count": 5
+						}
+					],
+					[
+						{
+							"mob": "frost_skeleton",
+							"count": 5
+						}
+					],
+					[
+						{
+							"mob": "ice_troll",
+							"count": 2
+						},
+						{
+							"mob": "frost_wraith",
+							"count": 2
+						}
+					]
+				]
+			}
+		],
+		"reward": {
+			"gold": 3780,
+			"xp": 9360,
+			"items": [
+				{
+					"item_id": "runic_bastion",
+					"count": 1
+				},
+				{
+					"item_id": "ring_snow",
+					"count": 1
+				}
+			]
+		}
+	},
+	"unbreakable": {
+		"name": "Aço que não quebra",
+		"description": "Extraia ferro-do-frio em três veios congelados para Hrolf.",
+		"giver_npc_id": "fortefrio_ferreiro",
+		"return_to": "Ferreiro Hrolf, Fortefrio",
+		"offer": [
+			"Bati a mesma espada nove vezes. Nove vezes partiu. O problema não sou eu, é o ferro com calor na alma.",
+			"Preciso de ferro que nunca viu sol. Os veios do norte servem."
+		],
+		"done": [
+			"Dez vezes bati e dez vezes ela me bateu de volta. ESTA não quebra."
+		],
+		"steps": [
+			{
+				"type": "use",
+				"kind": "ore",
+				"verb": "Minerar",
+				"text": "Extraia ferro-do-frio",
+				"points": [
+					{
+						"cell": [
+							170,
+							-267
+						],
+						"label": "Veio azul"
+					},
+					{
+						"cell": [
+							196,
+							-264
+						],
+						"label": "Veio sob a neve",
+						"ambush": {
+							"mob": "frost_skeleton",
+							"count": 4
+						}
+					},
+					{
+						"cell": [
+							138,
+							-257
+						],
+						"label": "Veio da parede"
+					}
+				],
+				"hold": 3
+			}
+		],
+		"reward": {
+			"gold": 1260,
+			"xp": 3120,
+			"items": [
+				{
+					"item_id": "runic_sword",
+					"count": 1
+				}
+			]
+		}
+	},
+	"warm_rune": {
+		"name": "A runa do calor",
+		"description": "Aqueça as três pedras rúnicas em volta de Fortefrio, na ordem do dia.",
+		"giver_npc_id": "fortefrio_runista",
+		"return_to": "Runista Sigrid, Fortefrio",
+		"offer": [
+			"Três pedras guardam o calor da cidade. Estão frias porque alguém as acordou fora de hora.",
+			"Siga o dia: primeiro a da manhã, onde o sol nasce; depois a do meio-dia, ao sul; por fim a da noite, a oeste."
+		],
+		"done": [
+			"Encoste a mão na parede. Morna, não é? Os gatos já descobriram. Estão todos do lado de fora, encostados."
+		],
+		"steps": [
+			{
+				"type": "use",
+				"kind": "rune",
+				"verb": "Aquecer",
+				"text": "Aqueça as pedras: manhã, meio-dia, noite",
+				"points": [
+					{
+						"cell": [
+							190,
+							-224
+						],
+						"label": "Pedra do leste"
+					},
+					{
+						"cell": [
+							165,
+							-192
+						],
+						"label": "Pedra do sul"
+					},
+					{
+						"cell": [
+							122,
+							-222
+						],
+						"label": "Pedra do oeste"
+					}
+				],
+				"hold": 2,
+				"ordered": true,
+				"wrong": "A pedra estala e esfria. Recomece pela da manhã."
+			}
+		],
+		"reward": {
+			"gold": 1470,
+			"xp": 3640,
+			"items": [
+				{
+					"item_id": "arcane_druse",
+					"count": 1
+				}
+			]
+		}
+	},
+	"root_soup": {
+		"name": "Sopa de raiz",
+		"description": "Desenterre raízes-de-gelo para a sopa de Bjorn.",
+		"giver_npc_id": "fortefrio_estalajadeiro",
+		"return_to": "Estalajadeiro Bjorn, Fortefrio",
+		"offer": [
+			"Minha sopa leva raiz-de-gelo. Sem ela é água quente com lembranças.",
+			"Crescem ao sul, debaixo da neve. Se morder a língua ao provar, está no ponto."
+		],
+		"done": [
+			"Mordi a língua! Perfeito! Sente, sente. Hoje ninguém paga a sopa. Só hoje, não espalhe."
+		],
+		"steps": [
+			{
+				"type": "use",
+				"kind": "herbs",
+				"verb": "Desenterrar",
+				"text": "Desenterre raízes-de-gelo",
+				"points": [
+					{
+						"cell": [
+							150,
+							-193
+						],
+						"label": "Raiz-de-gelo"
+					},
+					{
+						"cell": [
+							172,
+							-186
+						],
+						"label": "Raiz-de-gelo",
+						"ambush": {
+							"mob": "ice_slime",
+							"count": 4
+						}
+					},
+					{
+						"cell": [
+							186,
+							-200
+						],
+						"label": "Raiz-de-gelo"
+					},
+					{
+						"cell": [
+							134,
+							-199
+						],
+						"label": "Raiz-de-gelo"
+					}
+				],
+				"hold": 1.5
+			}
+		],
+		"reward": {
+			"gold": 1260,
+			"xp": 3120,
+			"items": [
+				{
+					"item_id": "rime_elixir",
+					"count": 4
+				}
+			]
+		}
+	},
+	"sled_dogs": {
+		"name": "Cães de trenó",
+		"description": "Encontre os três cães de Inga antes do frio da noite.",
+		"giver_npc_id": "fortefrio_trenzeira",
+		"return_to": "Trenzeira Inga, Fortefrio",
+		"again": [
+			"Esconderam-se do frio. A Senhora Müller não perdoa atraso. Tente outra vez."
+		],
+		"offer": [
+			"Três dos meus cães se soltaram: Pipoca, Trovão e Senhora Müller. A Senhora Müller é a chefe.",
+			"Assobie perto das pegadas. Se a Senhora Müller aceitar, os outros vêm atrás. Vá logo, a noite aqui não avisa."
+		],
+		"done": [
+			"PIPOCA! TROVÃO! ...Senhora Müller. Perdoe a bagunça, senhora. Sim, senhora."
+		],
+		"steps": [
+			{
+				"type": "use",
+				"kind": "bell",
+				"verb": "Assobiar",
+				"text": "Encontre os cães de Inga",
+				"points": [
+					{
+						"cell": [
+							180,
+							-209
+						],
+						"label": "Pegadas pequenas",
+						"lines": [
+							"Pipoca aparece com um graveto três vezes maior que ela."
+						]
+					},
+					{
+						"cell": [
+							195,
+							-222
+						],
+						"label": "Uivo grosso",
+						"lines": [
+							"Trovão tem medo do próprio uivo. Vem correndo."
+						],
+						"ambush": {
+							"mob": "snow_wolf",
+							"count": 3
+						}
+					},
+					{
+						"cell": [
+							202,
+							-196
+						],
+						"label": "Latido curto",
+						"lines": [
+							"A Senhora Müller olha você de cima a baixo. Aprova, com reservas."
+						]
+					}
+				],
+				"hold": 1,
+				"limit": 300,
+				"late": "anoiteceu e os cães se esconderam"
+			}
+		],
+		"reward": {
+			"gold": 1470,
+			"xp": 3640,
+			"items": [
+				{
+					"item_id": "wool_lined_hood",
+					"count": 1
+				},
+				{
+					"item_id": "yeti_fur_belt",
+					"count": 1
+				}
+			]
+		}
+	},
+	"claw_marks": {
+		"name": "Muralha marcada",
+		"description": "Reforce os três pontos fracos da muralha e detenha o ataque.",
+		"giver_npc_id": "fortefrio_einar",
+		"return_to": "Capitão Einar, Fortefrio",
+		"requires": "white_claw",
+		"offer": [
+			"As marcas do Wyrm ficaram na muralha como lembrança. Os trolls acham que são degraus.",
+			"Escore três pontos. Depois fique por perto: eles não leem avisos."
+		],
+		"done": [
+			"Um deles tentou subir e escorregou no próprio amigo. Os homens não param de rir. Fazia tempo."
+		],
+		"steps": [
+			{
+				"type": "use",
+				"kind": "cairn",
+				"verb": "Escorar",
+				"text": "Reforce a muralha",
+				"points": [
+					{
+						"cell": [
+							182,
+							-239
+						],
+						"label": "Brecha do leste"
+					},
+					{
+						"cell": [
+							150,
+							-258
+						],
+						"label": "Brecha do norte"
+					},
+					{
+						"cell": [
+							132,
+							-229
+						],
+						"label": "Brecha do oeste"
+					}
+				],
+				"hold": 2.5,
+				"keep": true
+			},
+			{
+				"type": "defend",
+				"text": "Detenha os trolls",
+				"cell": [
+					184,
+					-243
+				],
+				"radius": 9,
+				"waves": [
+					[
+						{
+							"mob": "snow_wolf",
+							"count": 4
+						}
+					],
+					[
+						{
+							"mob": "ice_troll",
+							"count": 3
+						}
+					]
+				]
+			}
+		],
+		"reward": {
+			"gold": 1580,
+			"xp": 3900,
+			"items": [
+				{
+					"item_id": "fortefrio_horned_helm",
+					"count": 1
+				}
+			]
+		}
+	},
+	"fever_night": {
+		"name": "Noite de febre",
+		"description": "Leve o remédio de Saga à Aldeia da Nevasca antes que a febre piore.",
+		"giver_npc_id": "fortefrio_saga",
+		"return_to": "Boticária Saga, Fortefrio",
+		"requires": "frozen_salve",
+		"again": [
+			"Estragou no caminho. Fiz outro, mais forte. Corra."
+		],
+		"offer": [
+			"O filho da vizinha da Freya está ardendo. O remédio está pronto e dura pouco fora do gelo.",
+			"Chegue à Aldeia da Nevasca em nove horas. De trenó, se já conhecer o caminho."
+		],
+		"done": [
+			"A febre baixou de madrugada. Mandaram uma meia de lã de presente. Só uma. A outra vem no inverno que vem."
+		],
+		"steps": [
+			{
+				"type": "talk",
+				"target": "nevasca_moradora",
+				"target_name": "Moradora Freya (Aldeia da Nevasca)",
+				"lines": [
+					"O remédio! Entre, entre. Já engoliu. Fez careta. Careta é bom, ontem nem careta fazia."
+				],
+				"reply": "Que bom.",
+				"ask": "Entregar o remédio de Saga",
+				"limit": 540,
+				"late": "o remédio estragou",
+				"text": "Leve o remédio a Freya, na Aldeia da Nevasca"
+			}
+		],
+		"reward": {
+			"gold": 1470,
+			"xp": 3640,
+			"items": [
+				{
+					"item_id": "rime_elixir",
+					"count": 3
+				},
+				{
+					"item_id": "health_potion",
+					"count": 5
+				}
+			]
+		}
+	},
+	"grandfathers_chest": {
+		"name": "O baú do avô",
+		"description": "Decifre o bilhete do avô de Brum e desenterre a herança em Valgelo.",
+		"giver_npc_id": "fortefrio_brum",
+		"return_to": "Fundidor Brum, Fortefrio",
+		"offer": [
+			"Achei o bilhete do meu avô: “da fonte ao templo, do templo ao forno”. Ele era padeiro. Tudo nele terminava no forno.",
+			"É nas ruínas de Valgelo. Vá na ordem dele, senão ele levanta e briga com você."
+		],
+		"done": [
+			"Uma forma de pão e quarenta moedas de cobre. E um papel: “a fortuna é a forma”. Hahaha! Ele tinha razão. O cobre é seu. E um pouco mais."
+		],
+		"steps": [
+			{
+				"type": "use",
+				"kind": "clue",
+				"verb": "Procurar",
+				"text": "Siga o bilhete em Valgelo: fonte, templo, forno",
+				"points": [
+					{
+						"cell": [
+							380,
+							-242
+						],
+						"label": "A fonte congelada",
+						"lines": [
+							"Um pão entalhado na borda, apontando para o templo."
+						]
+					},
+					{
+						"cell": [
+							392,
+							-252
+						],
+						"label": "O templo",
+						"lines": [
+							"Outro pão entalhado, com uma mordida."
+						]
+					},
+					{
+						"cell": [
+							404,
+							-240
+						],
+						"label": "O forno",
+						"lines": [
+							"Debaixo do tijolo solto, uma caixa."
+						],
+						"ambush": {
+							"mob": "frost_wraith",
+							"count": 3
+						}
+					}
+				],
+				"hold": 1.5,
+				"ordered": true,
+				"wrong": "Nada aqui. O avô mandou começar pela fonte."
+			}
+		],
+		"reward": {
+			"gold": 1780,
+			"xp": 4420,
+			"items": [
+				{
+					"item_id": "ring_snow",
+					"count": 1
+				},
+				{
+					"item_id": "furn_fireplace_fortefrio",
+					"count": 1
+				}
+			]
+		}
+	},
+	"empty_chair": {
+		"name": "A cadeira vazia",
+		"description": "Descubra de quem é a caneca que Gerda guarda há vinte anos.",
+		"giver_npc_id": "inn_keeper_fortefrio",
+		"return_to": "Gerda, Fortefrio",
+		"offer": [
+			"Uma caneca. Vinte anos no gancho. O dono disse “segura para mim” e saiu na neve. Só sei que se chamava Torvald.",
+			"Pergunte por ele. Se estiver morto, quero beber com a caneca dele. Se estiver vivo, quero bater com ela."
+		],
+		"done": [
+			"No último posto, com a luz acesa. Então foi por uma boa razão. Um brinde, Torvald, seu cabeçudo."
+		],
+		"steps": [
+			{
+				"type": "talk",
+				"target": "lareira_guarda",
+				"target_name": "Sentinela Rolf (Lareira Velha)",
+				"lines": [
+					"Torvald? Passou por aqui faz vinte anos com uma tocha. Eu era menino. Ele me deu a luva dele."
+				],
+				"reply": "E para onde ele foi?",
+				"ask": "Perguntar por Torvald"
+			},
+			{
+				"type": "talk",
+				"target": "cinzas_otto",
+				"target_name": "Sentinela Otto (Passagem das Cinzas)",
+				"lines": [
+					"O das Sentinelas. Encontrei a corneta dele neste posto, quando cheguei. Limpa, em cima de um pano.",
+					"Ele segurou a passagem sozinho para que Valgelo fugisse. Alguns fugiram. Meu pai fugiu."
+				],
+				"reply": "Vou contar a quem esperou.",
+				"ask": "Perguntar por Torvald"
+			}
+		],
+		"reward": {
+			"gold": 1360,
+			"xp": 3380,
+			"items": [
+				{
+					"item_id": "north_hunter_cloak",
+					"count": 1
+				}
+			]
+		}
+	}
+}

@@ -358,7 +358,7 @@ static func _take_one(slots: Array, item_id: String) -> void:
 # ------------------------------------------------------------------ quarto
 
 func rent_price(city: String) -> int:
-	return RENTS.get(city, 0)
+	return 0 if Reputation.free_room(city) else RENTS.get(city, 0)
 
 func rented_left(city: String) -> float:
 	return maxf(0.0, float(rents.get(city, 0.0)) - GameClock.minutes)

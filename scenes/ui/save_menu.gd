@@ -167,11 +167,15 @@ func _options() -> void:
 	cross.name = "Crosshair"
 	UIFocus.grab_deferred(cross)
 	var row := _row("Multiplicador de XP")
-	_option_button(row, "−", _change_xp.bind(-1), 50).name = "LessXP"
+	var less := _option_button(row, "−", _change_xp.bind(-1), 50)
+	less.name = "LessXP"
+	_repeat_while_held(less, _change_xp.bind(-1))
 	var rate := _label("", 32, GOLD, false, row)
 	rate.name = "Rate"
 	rate.custom_minimum_size.x = 94
-	_option_button(row, "+", _change_xp.bind(1), 50).name = "MoreXP"
+	var more := _option_button(row, "+", _change_xp.bind(1), 50)
+	more.name = "MoreXP"
+	_repeat_while_held(more, _change_xp.bind(1))
 	_label("", 22, MUTED).name = "Example"
 	_button("Áudio", _audio_options)
 	if DebugMode.enabled():
@@ -233,9 +237,21 @@ func _toggle_crosshair() -> void:
 	_save_options()
 
 func _change_xp(step: int) -> void:
-	var index := GameOptions.XP_RATES.find(GameOptions.xp_multiplier)
-	GameOptions.xp_multiplier = GameOptions.XP_RATES[clampi(index + step, 0, GameOptions.XP_RATES.size() - 1)]
+	GameOptions.change_xp(step)
 	_save_options()
+
+## Segurar o botão repete a ação: são 200 passos de 5% até o limite.
+func _repeat_while_held(button: Button, action: Callable) -> void:
+	button.action_mode = BaseButton.ACTION_MODE_BUTTON_PRESS
+	var timer := Timer.new()
+	timer.process_mode = Node.PROCESS_MODE_ALWAYS
+	timer.one_shot = true
+	button.add_child(timer)
+	button.button_down.connect(timer.start.bind(0.4))
+	button.button_up.connect(timer.stop)
+	timer.timeout.connect(func() -> void:
+		action.call()
+		timer.start(0.05))
 
 func _save_options() -> void:
 	_update_options()

@@ -32,6 +32,7 @@ func _enter_tree() -> void:
 	MapFog.reset()
 	GameClock.reset()
 	Housing.reset()
+	RoadEvents.reset()
 
 func _ready() -> void:
 	# Mapa inicial (World = world_overworld). O WorldManager troca este nó por

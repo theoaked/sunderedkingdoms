@@ -60,8 +60,9 @@ const MAP_ALIASES := {"town": "overworld"}
 const DEFAULT_MAP := "overworld"
 const DEFAULT_SPAWN := "PlayerSpawn"
 const CHESTS_PATH := "res://data/chests.json"
-const LEGENDARY_CHEST_LEVEL := 55
 const FADE_TIME := 0.25
+## Folga da câmera além da borda das masmorras (meia tela, com sobra).
+const CAMERA_MARGIN := 960.0
 ## Segundos de jogo (sem pausa) até um pickup de mapa coletado voltar.
 const PICKUP_RESPAWN := 600.0
 ## Camada de tiles com maior lado acima disto (células) é desenhada por
@@ -346,6 +347,10 @@ func _apply_camera_limits(player: Node, world: Node) -> void:
 	var r: Rect2 = world.get_world_rect()
 	if r.size == Vector2.ZERO:
 		return
+	# Nas masmorras o player fica sempre no meio da tela, mesmo na sala do
+	# canto: presa à borda, a câmera deixava a luta embaixo do minimapa.
+	if world.get("is_dungeon"):
+		r = r.grow(CAMERA_MARGIN)
 	cam.limit_left = int(r.position.x)
 	cam.limit_top = int(r.position.y)
 	cam.limit_right = int(r.end.x)
@@ -412,8 +417,8 @@ func get_chest_items(chest_id: String, class_id: String = "") -> Array:
 	var cell: Array = def.get("cell", [])
 	if def.get("legendary", false) and cell.size() == 2:
 		var region := WorldRegions.region_at("overworld", Vector2i(int(cell[0]), int(cell[1])))
-		if not WorldRegions.is_safe(region) and WorldRegions.level_range(region).x >= LEGENDARY_CHEST_LEVEL:
-			var pool := LegendaryRegistry.available(WorldRegions.loot_biome(region))
+		if not WorldRegions.is_safe(region) and WorldRegions.level_range(region).x >= WorldRegions.LEGENDARY_MIN_LEVEL:
+			var pool := WorldRegions.late_legendary_pool(WorldRegions.loot_biome(region))
 			if not pool.is_empty():
 				out.append({"item_id": pool[abs(chest_id.hash()) % pool.size()], "count": 1})
 	return out

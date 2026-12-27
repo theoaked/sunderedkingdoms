@@ -1,8 +1,8 @@
 extends SceneTree
 ## Checagem headless da integração v7 parte 1 (QA): regiões/level/loot (A) ↔
 ## lendários (L) no jogo real.
-##  - chefe da cripta e mobs comuns com chance de lendário forçada: lendário
-##    de floresta cai no corpo, `mark_found`, não cai de novo, esgota o bioma;
+##  - com a chance de lendário forçada, só chefe nível 60+ derruba: cai no
+##    corpo, `mark_found`, não cai de novo, esgota a lista da reta final;
 ##  - player nv baixo × nv alto (F11): chance de lendário maior matando acima
 ##    do seu level;
 ##  - corpo que some com lendário dentro devolve o lendário ao sorteio; save
@@ -188,24 +188,30 @@ func _check_drops() -> void:
 		var corpse := await _kill(boss)
 		_check(corpse != null, "chefe virou corpo")
 		var legs := _legendaries_in(corpse)
-		_check(legs.size() == 1 and forest.has(legs[0]), "lendário de floresta no corpo do chefe %s" % [legs])
-		if legs.size() == 1:
-			_check(reg.is_found(legs[0]), "mark_found chamado (%s)" % legs[0])
-			got.append(legs[0])
+		_check(legs.is_empty(), "chefe abaixo do nível 60 não derruba lendário nem com chance forçada %s" % [legs])
 	# Nem com a chance forçada o loot de um mob comum inclui lendários.
 	var mobs := _mobs("normal")
 	if not mobs.is_empty():
 		var corpse := await _kill(mobs[0])
 		_check(corpse != null and _legendaries_in(corpse).is_empty(), "mob comum não derruba lendários")
-	var region: Dictionary = wr.get_region("crypt_boss")
+	await _load_map("dg_cripta_gelo")
+	for e in _mobs("boss"):
+		var corpse := await _kill(e)
+		var legs := _legendaries_in(corpse)
+		_check(legs.size() == 1 and (forest + _g("ItemDB").legendaries("snow") + _g("ItemDB").legendaries("plains")
+			+ _g("ItemDB").legendaries("desert")).has(legs[0]), "chefe da reta final derruba lendário %s" % [legs])
+		if legs.size() == 1:
+			_check(reg.is_found(legs[0]), "mark_found chamado (%s)" % legs[0])
+			got.append(legs[0])
+	var region: Dictionary = wr.get_region("dg_cripta_gelo_boss")
 	for rank in ["normal", "elite"]:
 		_check(wr.roll_legendary(region, rank, 100, 1).is_empty(), "sem lendário para " + rank)
-	for i in 2:
-		var id: String = wr.roll_legendary(region, "boss", 13, 1)
-		_check(forest.has(id) and not got.has(id), "chefe não repete lendário")
+	for i in 12 - got.size():
+		var id: String = wr.roll_legendary(region, "boss", 78, 60)
+		_check(not id.is_empty() and not got.has(id), "chefe não repete lendário")
 		reg.mark_found(id)
 		got.append(id)
-	_check(reg.available("forest").is_empty() and wr.roll_legendary(region, "boss", 13, 1).is_empty(), "bioma esgotado")
+	_check(reg.available("forest").is_empty() and wr.roll_legendary(region, "boss", 78, 60).is_empty(), "bioma esgotado")
 	_force_legendary(false, saved)
 	_unpause()
 
@@ -214,10 +220,10 @@ func _check_drops() -> void:
 func _check_level_bonus() -> void:
 	print("=== chance por level do player")
 	var wr: Node = _g("WorldRegions")
-	var low: float = wr.legendary_chance(3, "boss", 13, 1)
-	var even: float = wr.legendary_chance(3, "boss", 13, 13)
-	var high: float = wr.legendary_chance(3, "boss", 13, 40)
-	_check(low > even and is_equal_approx(even, high), "chance nv1 %.4f > nv13 %.4f = nv40 %.4f" % [low, even, high])
+	var low: float = wr.legendary_chance(4, "boss", 78, 60)
+	var even: float = wr.legendary_chance(4, "boss", 78, 78)
+	var high: float = wr.legendary_chance(4, "boss", 78, 90)
+	_check(low > even and is_equal_approx(even, high), "chance nv60 %.4f > nv78 %.4f = nv90 %.4f" % [low, even, high])
 	# F11 no jogo real
 	var p := _player()
 	var st: Node = p.get_node("Stats")
@@ -273,10 +279,9 @@ func _check_pickup_save() -> void:
 	print("=== pegar do corpo + save/load")
 	var reg: Node = _g("LegendaryRegistry")
 	reg.reset()
-	await _load_map("cave")
-	await _load_map("crypt")
+	await _load_map("dg_wyrm")
 	var mobs := _mobs("boss")
-	_check(not mobs.is_empty(), "chefe reaparece na cripta")
+	_check(not mobs.is_empty(), "chefe na caverna do Wyrm")
 	if mobs.is_empty():
 		return
 	var saved := _force_legendary(true)

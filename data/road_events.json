@@ -1,0 +1,195 @@
+{
+	"_doc": "Encontros ao acaso nas estradas e cidades (scripts/world/road_events.gd). place: road | city. weight: chance por período. min_level: nível do jogador. hostile: não acontece com pouca vida nem em terras muito acima do jogador. bed: precisa de beira de estrada livre. text: falas; lista = sorteia uma. {gold}, {name}, {place}, {low} e {high} são trocados na hora.",
+	"patrol": {
+		"place": "road", "name": "Patrulha",
+		"weight": {"manha": 10, "tarde": 10, "noite": 8},
+		"text": {
+			"hail": ["Passo firme, ainda falta uma légua.", "Olhos na mata.", "Estrada livre. Por ora."],
+			"greet": ["Patrulha da corte. Pode seguir, a estrada é de todos.", "Alto! Ah, é gente de bem. Siga em paz."],
+			"road": "Por estas bandas os bichos têm entre o nível {low} e o {high}. Fique no caminho batido e não acenda fogo sozinho.",
+			"join": "Seu nome é conhecido na corte. Andamos com você por um trecho. Mostre o caminho.",
+			"refuse": "Só saímos da ronda por quem a corte conhece. Ajude quem governa e a conversa muda.",
+			"back": "Daqui voltamos para a ronda. Boa sorte na estrada."
+		}
+	},
+	"robbers": {
+		"place": "road", "name": "Assaltantes", "hostile": true, "min_level": 4,
+		"weight": {"manha": 4, "tarde": 6, "noite": 14},
+		"text": {
+			"hail": ["Ei, você aí! Devagar com esse passo.", "Olha só o que a estrada trouxe."],
+			"greet": ["Bela mochila. Deve pesar. A gente alivia o peso: {gold} de ouro e você segue inteiro.", "Esta estrada tem dono hoje. {gold} de ouro, ou resolvemos na faca."],
+			"warn": "[color=#c8a86a]Pagar encerra o assalto. Recusar, ou virar as costas para a conversa, vira luta.[/color]",
+			"paid": "Assim é que se faz. Nunca nos vimos.",
+			"poor": "Nem uma moeda? Que tristeza. Some daqui antes que eu tenha pena e te pague um pão.",
+			"scared": "Espera, eu conheço esse rosto... Recolhe, recolhe! Não vale a pena.",
+			"fight": ["Então vai ser na faca!", "Escolha ruim. Peguem!"],
+			"lost": "Os assaltantes desistiram de seguir você.",
+			"won": "Os assaltantes não vão incomodar mais ninguém hoje."
+		}
+	},
+	"wreck": {
+		"place": "road", "name": "Destroços de caravana", "hostile": true, "bed": true, "min_level": 3,
+		"weight": {"manha": 9, "tarde": 9, "noite": 7},
+		"text": {
+			"cue": "Há fumaça e madeira quebrada na estrada. Quem fez isso ainda está por perto.",
+			"busy": "Os atacantes ainda rondam os destroços.",
+			"clear": "Já foram? Eu me escondi no mato...",
+			"greet": "Levaram os cavalos, mas a carga ficou. São meses de trabalho, e você está em cima dela. O que vai ser?",
+			"give": "Ainda existe gente direita nesta estrada. Tome, é pouco perto do que me salvou.",
+			"half": "Metade... Melhor que nada. Pegue e não me procure.",
+			"thanks": "Vou juntar o que sobrou e seguir a pé."
+		}
+	},
+	"merchant": {
+		"place": "road", "name": "Mercador ambulante", "bed": true,
+		"weight": {"manha": 11, "tarde": 8, "noite": 0},
+		"text": {
+			"hail": ["Mercadoria de longe! Preço de perto!", "Panela, poção e pano, freguês!"],
+			"greet": ["Parei só para a mula descansar. Aproveite, que amanhã já estou noutro reino.", "O que falta na sua mochila sobra na minha carroça."],
+			"news": "Na estrada se ouve de tudo. Dizem que de noite uma luz azul chama os andarilhos para fora do caminho. Uns voltam ricos. Outros não voltam."
+		}
+	},
+	"wounded": {
+		"place": "road", "name": "Viajante ferido", "bed": true,
+		"weight": {"manha": 7, "tarde": 8, "noite": 9},
+		"text": {
+			"hail": ["Ajuda... alguém...", "Por favor, aqui!"],
+			"greet": "Um javali me pegou na perna. Não consigo levantar. Você tem alguma poção de vida?",
+			"trap": "Me pegaram na estrada. Chegue mais perto, a voz está fraca. Você tem alguma poção de vida?",
+			"clue": "[i]As botas dele estão limpas. Não há sangue no chão.[/i]",
+			"healed": "Já sinto a perna. Aceite isto, eu ia gastar com o curandeiro mesmo.",
+			"no_potion": "Não faz mal. Alguém ainda passa por aqui.",
+			"sprung": "Pato! Caiu feito um pato!",
+			"unmasked": "Droga de botas! Toma, fica com isso e esquece meu rosto!"
+		}
+	},
+	"pilgrims": {
+		"place": "road", "name": "Peregrinos",
+		"weight": {"manha": 9, "tarde": 6, "noite": 1},
+		"text": {
+			"hail": ["Que a estrela caia longe de você.", "Um passo, uma prece."],
+			"greet": "Vamos de santuário em santuário pedindo que nenhuma outra estrela caia. Uma esmola ajuda a encher a panela, e a prece é de graça.",
+			"alms": "Que suas feridas fechem e seu passo seja leve.",
+			"bye": "Rezaremos por você do mesmo jeito."
+		}
+	},
+	"skirmish": {
+		"place": "road", "name": "Guardas em apuros", "hostile": true, "min_level": 5,
+		"weight": {"manha": 6, "tarde": 7, "noite": 8},
+		"text": {
+			"cue": "Aço contra aço, logo adiante na estrada.",
+			"hail": ["Pela corte! Segurem a linha!", "Aqui, precisamos de mais um braço!"],
+			"greet_helped": "Sem você, hoje a corte perdia dois homens. A guarda paga o que deve.",
+			"greet": "Resolvido. Foi por pouco, mas foi. Siga com cuidado.",
+			"fallen": "Os guardas caíram. Os bandidos ainda estão na estrada."
+		}
+	},
+	"chase": {
+		"place": "road", "name": "Viajante em fuga", "hostile": true, "min_level": 2,
+		"weight": {"manha": 7, "tarde": 7, "noite": 9},
+		"text": {
+			"cue": "Alguém vem correndo pela estrada, e não vem só.",
+			"hail": ["Socorro! Eles não param!", "Corre! Corre!"],
+			"greet": "Saí do caminho para colher uma flor. Uma flor! Nunca mais. Fique com isto, por favor.",
+			"lost": "O viajante não conseguiu escapar."
+		}
+	},
+	"toll": {
+		"place": "road", "name": "Cobrador de pedágio", "hostile": true, "min_level": 4,
+		"weight": {"manha": 8, "tarde": 8, "noite": 2},
+		"text": {
+			"hail": ["Pedágio! Pedágio da coroa!", "Fila única, moeda na mão!"],
+			"greet": "Novo imposto da estrada: {gold} de ouro por par de botas. Ordem do trono de {place}. Não me olhe assim, eu só cumpro.",
+			"paid": "A coroa agradece. O recibo? O recibo é minha palavra.",
+			"seal": "O selo? Bem... o selo está sendo lavado.",
+			"unmasked": "Você é da corte?! Ninguém disse que viria alguém da corte! Fique com a caixa, eu nem gosto de dinheiro!",
+			"bluff": "Quem é você para pedir selo? Pague ou os rapazes explicam a lei.",
+			"fight": "Desacato à coroa! Rapazes, cobrem!",
+			"won": "O falso cobrador fugiu e deixou a caixa do pedágio."
+		}
+	},
+	"hunter": {
+		"place": "road", "name": "Caçador de recompensas", "hostile": true, "min_level": 8,
+		"weight": {"manha": 6, "tarde": 7, "noite": 7},
+		"names": ["Dente-de-Lata", "Mão Leve", "Nico Sem-Sono", "a Viúva Verde", "Zé das Sombras", "o Coveiro"],
+		"text": {
+			"hail": ["Pegadas frescas.", "Está perto. Sinto o cheiro."],
+			"greet": "Persigo {name} há nove dias. Está acampado aqui perto com um capanga. Dois contra dois é mais justo. Meio a meio na recompensa?",
+			"go": "Ótimo. Fique ao meu lado e não deixe ninguém fugir.",
+			"no": "Como quiser. Um a menos para dividir.",
+			"seen": "{name} está logo adiante!",
+			"won": "Nove dias, e acabou assim. Aqui está a sua metade, contada.",
+			"lost": "Perdemos o rastro. Fica para outra lua."
+		}
+	},
+	"wisp": {
+		"place": "road", "name": "Luz na mata",
+		"weight": {"manha": 0, "tarde": 0, "noite": 9},
+		"text": {
+			"cue": "Uma luz azul pisca fora da estrada, como se esperasse por você.",
+			"found": "A luz se apagou sobre a terra remexida. Há algo enterrado.",
+			"trap": "A luz se apaga. Alguma coisa se levanta da terra.",
+			"gone": "A luz se cansou de esperar."
+		}
+	},
+	"pickpocket": {
+		"place": "city", "name": "Batedor de carteira", "min_level": 3,
+		"weight": {"manha": 4, "tarde": 8, "noite": 12},
+		"text": {
+			"cue": "Um empurrão, um pedido de desculpas... e {gold} de ouro a menos. Pegue o ladrão!",
+			"hail": ["Perdão, perdão!", "Olha a frente!"],
+			"run": ["Não fui eu!", "Socorro, um doido!"],
+			"caught": "Tá, tá! Toma, está tudo aí. Eu ia devolver!",
+			"back": "Você recuperou {gold} de ouro e ainda ficou com a bolsa do ladrão.",
+			"lost": "O ladrão sumiu entre as casas com {gold} de ouro."
+		}
+	},
+	"herald": {
+		"place": "city", "name": "Arauto",
+		"weight": {"manha": 10, "tarde": 7, "noite": 0},
+		"text": {
+			"hail": ["Ouçam! Ouçam! Notícias do dia!", "Atenção, gente de {place}!"],
+			"greet": "Notícias fresquinhas, lidas em voz alta para quem não sabe ler e para quem tem preguiça.",
+			"contracts": "[b]Guilda.[/b] No quadro de hoje: {name}.",
+			"quest": "[b]Recado.[/b] {name} procura quem resolva um assunto: “{quest}”.",
+			"boss": "[b]Feito.[/b] {name} não assombra mais ninguém. Quem conta diz que foi obra de uma pessoa só.",
+			"star": "[b]Céu.[/b] Os sábios seguem de olho na cratera do nordeste. Ninguém deve chegar perto sem preparo."
+		}
+	},
+	"musician": {
+		"place": "city", "name": "Músico",
+		"weight": {"manha": 2, "tarde": 9, "noite": 10},
+		"text": {
+			"hail": ["♪ Lá na serra o lobo canta... ♪", "♪ Meu amor foi ver o mar... ♪"],
+			"greet": "Uma moeda, uma canção. Duas moedas, e a canção é sobre você.",
+			"ballad": "♪ {name} caiu no chão, e quem voltou foi outro nome. Encham o copo, abram a porta: vem aí quem mata a fome da masmorra! ♪",
+			"young": "♪ Saiu de casa sem espada, voltou com lama até o joelho. Guardem o nome dessa cara, que ainda vai dar conselho. ♪",
+			"after": "A praça bateu palmas. As pernas parecem mais leves.",
+			"bye": "Escutar também é pagar. Até!"
+		}
+	},
+	"dice": {
+		"place": "city", "name": "Banca de dados",
+		"weight": {"manha": 1, "tarde": 7, "noite": 10},
+		"text": {
+			"hail": ["Dois dados, uma chance!", "Quem não arrisca dorme cedo!"],
+			"greet": "Aposta de {gold} de ouro. Menos de sete ou mais de sete, dobro o seu. Sete cravado, pago cinco vezes.",
+			"win": "Deu {name}. A sorte gosta de você. Tome.",
+			"lose": "Deu {name}. A casa agradece.",
+			"enough": "Por hoje chega, senão a guarda me fecha. Volte outro dia."
+		}
+	},
+	"dispute": {
+		"place": "city", "name": "Discussão na rua",
+		"weight": {"manha": 9, "tarde": 6, "noite": 0},
+		"text": {
+			"hail": ["Ladrão de pão! Segurem!", "Eu só peguei um!"],
+			"greet": "Este moleque levou um pão do meu balcão, na minha frente! São {gold} de ouro. Ou alguém paga, ou chamo a guarda.",
+			"paid": "Pago, está pago. Leve também este, garoto, e da próxima vez peça.",
+			"mediate": "Se quem a corte conhece dá a palavra... Está bem. Amanhã ele varre a padaria e ficamos quites.",
+			"guard": "Guarda! ... Ué. Cadê o moleque? Lá se foi, com pão e tudo.",
+			"boy": "Eu ia pagar amanhã. Juro.",
+			"boy_free": "Obrigado! Não vou esquecer."
+		}
+	}
+}

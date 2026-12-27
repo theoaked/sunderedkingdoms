@@ -4936,7 +4936,7 @@ mob_id = "plains_wolf"
 metadata/mob_pool = "plains_wild"
 
 [node name="Spawn_plains_wild_610" parent="." instance=ExtResource("3_spawner")]
-position = Vector2(9872, -1424)
+position = Vector2(9936, -1584)
 enemy_scene = ExtResource("1_enemy")
 mob_id = "plains_wolf"
 metadata/mob_pool = "plains_wild"

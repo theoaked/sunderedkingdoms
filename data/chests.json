@@ -241,7 +241,6 @@
 	"ow_valgelo": {
 		"cell": [389, -248],
 		"gold": 940,
-		"legendary": true,
 		"items": [{"item_id": "runic_bastion", "count": 1}]
 	},
 	"ow_penhasco": {

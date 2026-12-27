@@ -261,9 +261,10 @@ func _rare_count(t: int, mob_lv: int, player_lv: int) -> int:
 
 func _check_legendaries() -> void:
 	var wr: Node = _g("WorldRegions")
-	var forest: Dictionary = wr.get_region("cave_boss")
-	_check(wr.legendary_chance(5, "boss", 20, 10) > wr.legendary_chance(1, "normal", 5, 5), "chance de lendário: tier 5 chefe ≫ tier 1 normal")
-	_check(wr.legendary_chance(3, "boss", 30, 10) > wr.legendary_chance(3, "boss", 10, 10), "chance de lendário sobe com o level do mob")
+	var late: Dictionary = wr.get_region("dg_cripta_gelo_boss")
+	_check(wr.legendary_chance(5, "boss", 100, 90) > wr.legendary_chance(1, "normal", 5, 5), "chance de lendário: tier 5 chefe ≫ tier 1 normal")
+	_check(wr.legendary_chance(4, "boss", 80, 60) > wr.legendary_chance(4, "boss", 80, 80), "chance de lendário sobe com o level do mob")
+	_check(wr.legendary_chance(5, "boss", 59, 1) == 0.0 and wr.legendary_chance(4, "boss", 60, 60) > 0.0, "lendário só de chefe nível 60 ou mais")
 	var real_l := _g("ItemDB").has_method("legendaries") or root.get_node_or_null("/root/LegendaryRegistry") != null
 	var mock: Node = null
 	if not real_l:
@@ -294,13 +295,13 @@ func mark_found(id: String) -> void:
 		rng.seed = 3
 		var got := ""
 		for i in 2000:
-			got = wr.roll_legendary(forest, "boss", 40, 10, rng)
+			got = wr.roll_legendary(late, "boss", 78, 60, rng)
 			if not got.is_empty():
 				break
-		_check(pool.has(got), "lendário sorteado da lista do bioma (%s)" % got)
+		_check(wr.late_legendary_pool("snow").has(got), "lendário sorteado da lista da reta final (%s)" % got)
 		if not got.is_empty():
 			wr.mark_legendary_found(got)
-			_check(not wr.legendary_pool("forest").has(got), "lendário obtido sai do sorteio (único por save)")
+			_check(not wr.late_legendary_pool("snow").has(got), "lendário obtido sai do sorteio (único por save)")
 	if mock:
 		mock.free()
 	_check(wr.legendary_pool("forest").is_empty() or real_l, "sem Agente L: nenhum lendário e nada quebra")

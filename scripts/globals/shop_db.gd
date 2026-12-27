@@ -44,7 +44,19 @@ func get_shop(shop_id: String) -> Dictionary:
 		_filtered[shop_id] = true
 		var shop: Dictionary = _shops[shop_id]
 		shop["stock"] = shop.get("stock", []).filter(func(e): return sells(String(e.get("item_id", "")), shop_id))
-	return _shops[shop_id]
+	return _discounted(shop_id)
+
+## Preço de quem tem posto na corte da cidade.
+func _discounted(shop_id: String) -> Dictionary:
+	var city := Reputation.city_of_shop(shop_id)
+	var off := Reputation.discount(city) if not city.is_empty() else 0.0
+	if off <= 0.0:
+		return _shops[shop_id]
+	var shop: Dictionary = _shops[shop_id].duplicate(true)
+	shop["discount"] = off
+	for entry: Dictionary in shop.stock:
+		entry["price"] = maxi(1, ceili(float(entry.price) * (1.0 - off)))
+	return shop
 
 func rank_catalog(faction: String) -> Array:
 	var shop_id := "rank_" + faction

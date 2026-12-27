@@ -42,6 +42,8 @@ func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	set_anchors_preset(Control.PRESET_FULL_RECT)
 	get_tree().node_added.connect(_on_node_added)
+	QuestLog.markers_changed.connect(func() -> void: _icons.clear())
+	EventBus.inventory_changed.connect(func() -> void: _icons.clear())
 	for e in get_tree().get_nodes_in_group("enemy"):
 		attach(e)
 
@@ -173,20 +175,35 @@ func layout_overlaps() -> int:
 # --- Ícones de quest sobre NPCs -------------------------------------------
 
 ## "!" / "?" / "" para um npc_id, conforme o estado das quests.
+## Guardado por meio segundo: há centenas de missões e dezenas de NPCs na tela.
+static var _icons: Dictionary = {}
+static var _icons_until := 0
+
 static func npc_quest_icon(npc_id: String) -> String:
+	if Time.get_ticks_msec() > _icons_until:
+		_icons.clear()
+		_icons_until = Time.get_ticks_msec() + 500
+	if not _icons.has(npc_id):
+		_icons[npc_id] = _find_icon(npc_id)
+	return _icons[npc_id]
+
+static func _find_icon(npc_id: String) -> String:
 	if npc_id.is_empty():
 		return ""
 	for qid in QuestLog.get_active_ids():
-		var q := QuestDB.get_quest(qid)
-		var obj: Dictionary = q.get("objective", {})
-		if QuestLog.get_status_string(qid) == "completable" and String(q.get("giver_npc_id", "")) == npc_id:
-			return "?"
-		if QuestLog.get_status_string(qid) == "active" and String(obj.get("type", "")) == "talk" \
-				and String(obj.get("target", "")) == npc_id:
-			return "?"
-	for qid in QuestDB.all_ids():
-		if String(QuestDB.get_quest(String(qid)).get("giver_npc_id", "")) == npc_id \
-				and QuestLog.is_available(String(qid)):
+		if QuestLog.get_status_string(qid) == "completable":
+			if QuestLog.ender(qid) == npc_id:
+				return "?"
+			continue
+		var step := QuestLog.objective(qid)
+		if not QuestLog.failure(qid).is_empty():
+			if String(QuestDB.get_quest(qid).get("giver_npc_id", "")) == npc_id:
+				return "?"
+		elif step.get("type") in ["talk", "choice", "deliver"] and step.get("target") == npc_id and QuestLog.period_ok(step):
+			if step.type != "deliver" or QuestLog.can_deliver(qid):
+				return "?"
+	for qid: String in QuestDB.given_by(npc_id):
+		if QuestLog.is_available(qid):
 			return "!"
 	return ""
 

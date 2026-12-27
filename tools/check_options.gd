@@ -40,12 +40,22 @@ func _run() -> void:
 	await _shot("opcoes")
 	await _click("Crosshair")
 	await _click("LessXP")
-	await _click("LessXP")
-	_check(options.xp_multiplier == 0.25, "limite inferior de XP")
+	_check(options.xp_multiplier == 0.2 and options.rate_label() == "20%", "desce 5%")
+	for i in 5:
+		await _click("LessXP")
+	_check(options.xp_multiplier == 0.05, "limite inferior de XP")
 	await _click("MoreXP")
-	await _click("MoreXP")
-	await _click("MoreXP")
+	_check(options.xp_multiplier == 0.1, "sobe 5%")
+	for i in 18:
+		await _click("MoreXP")
 	_check(options.xp_multiplier == 1.0, "ritmo original")
+	await _hold("MoreXP", 0.9)
+	_check(options.xp_multiplier >= 1.2, "segurar repete (%s)" % options.rate_label())
+	var held: float = options.xp_multiplier
+	await _wait_frames()
+	_check(options.xp_multiplier == held, "soltar para")
+	options.xp_multiplier = 1.0
+	options.save_preferences()
 	await _click("Godmode")
 	var hp: int = st.hp
 	st.take_damage(20)
@@ -75,9 +85,9 @@ func _run() -> void:
 	await _click("Opções")
 	await _click("Godmode")
 	await _click("Crosshair")
-	for i in 3:
-		await _click("MoreXP")
-	_check(options.xp_multiplier == 3.0, "XP aumentado")
+	for i in 40:
+		options.change_xp(1)
+	_check(options.xp_multiplier == 3.0, "XP aumentado sem erro de arredondamento")
 	await _click("Recursos de teste")
 	await _click("Níveis5")
 	_check(st.level == 7 and st.skill_points == 16 and perks.points == 62, "níveis exatos com multiplicador")
@@ -90,9 +100,10 @@ func _run() -> void:
 	_check(st.level == 7 and st.skill_points == 16 and perks.points == 62 and inv.gold == 10050, "recursos mantidos")
 	await _key(KEY_ESCAPE)
 	await _click("Opções")
-	for i in 3:
-		await _click("MoreXP")
+	options.change_xp(500)
+	await _click("MoreXP")
 	_check(options.xp_multiplier == 10.0, "limite superior de XP")
+	_check(options.clean_rate(0.75) == 0.75 and options.clean_rate(1.234) == 1.25, "preferência antiga preservada")
 	await _click("Recursos de teste")
 	await _click("Adicionar itens lendários")
 	var legendary_ids = root.get_node("ItemDB").legendaries()
@@ -102,6 +113,16 @@ func _run() -> void:
 	await _check_map_preview()
 	print("check_options: %d falha(s)" % failures)
 	quit(1 if failures else 0)
+
+func _hold(id: String, seconds: float) -> void:
+	var button := current_scene.get_node("SaveMenu").find_child(id, true, false) as Button
+	for down in [true, false]:
+		var mouse := InputEventMouseButton.new()
+		mouse.position = button.get_global_rect().get_center()
+		mouse.button_index = MOUSE_BUTTON_LEFT
+		mouse.pressed = down
+		root.push_input(mouse, true)
+		await create_timer(seconds if down else 0.05, true, false, true).timeout
 
 func _check_map_preview() -> void:
 	await _key(KEY_ESCAPE) # Recursos de teste → Opções

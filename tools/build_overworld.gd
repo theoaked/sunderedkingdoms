@@ -2322,9 +2322,11 @@ func _expand_south() -> void:
 		if _settle[sid].type in ["city", "port"]:
 			_lot_place = sid
 			_plan_south(sid)
-	_plan_town_ring()
 	_apply_plan()
-	_relink_south()
+	_move_river()
+	_compute_walk_and_reach()
+	_ring_roads()
+	_link_villages()
 	_furnish()
 	_open_clearings()
 	_compute_walk_and_reach()
@@ -2400,19 +2402,6 @@ func _plan_large(kind: String, a: Vector2i, size: Vector2i, door: Vector2i, st: 
 	_plan_obj(a + door, "door_open")
 	_add_building(kind, a, size, a + door)
 
-## O anel de terra do Bastião contorna o bairro e reencontra as trilhas do
-## sudoeste, do sudeste e a estrada do sul (x = 12).
-func _plan_town_ring() -> void:
-	var y := _south_wall("bastiao") + SOUTH_DEPTH + 2
-	for x in range(-23, 23):
-		for k in 2:
-			_plan_set(Vector2i(x, y + k), _pick(["dirt_0", "dirt_1"], [3, 1]), -1, true)
-	for x: int in [-23, -22, 21, 22]:
-		for yy in range(12, y):
-			_plan_set(Vector2i(x, yy), _pick(["dirt_0", "dirt_1"], [3, 1]), -1, true)
-	for x in range(-21, 21):
-		_plan_set(Vector2i(x, y - 1), _pick(["dirt_0", "dirt_1"], [3, 1]) if absi(x) <= 1 else _pick(["grass_0", "grass_1", "grass_2"], [5, 3, 2]), -1, true)
-
 ## Clareira de caça ao sul do anel novo, com trilha até o portão.
 func _plan_rat_clearing() -> void:
 	for y in range(-5, 5):
@@ -2426,54 +2415,254 @@ func _plan_rat_clearing() -> void:
 		for k in 3:
 			_plan_set(Vector2i(x + k, y), _pick(["dirt_0", "dirt_1"], [3, 1]), -1, true)
 
-## Estradas que chegavam ao portão antigo: cada trecho cortado pelo bairro
-## ganha um desvio, por fora da muralha, até o portão novo.
-func _relink_south() -> void:
-	_setup_astar(false)
-	var all_roads: Array[Vector2i] = []
-	for i in W * H:
-		if _road[i] == 1:
-			all_roads.append(_cell(i))
-	for sid: String in _settle:
-		var s: Dictionary = _settle[sid]
-		if not s.type in ["city", "port"] or sid == "bastiao":
+## Portões das cidades muradas, além dos centrais: [muro, posição desejada].
+## A posição é relativa ao centro da cidade (x) ou à linha indicada (y); a
+## busca anda até achar rua livre do lado de dentro.
+const GATES := [["n", 9], ["s", -8], ["e_market", 0], ["e_south", 0], ["w_market", 0], ["court_s", 0]]
+const GATE_SPAN := 3
+## Faixas a partir da muralha: 1 = grama, RING_NEAR..RING_FAR = estrada.
+const RING_NEAR := 2
+const RING_FAR := 3
+## O rio que raspava a muralha de Altarrubra corre RIVER_SHIFT células ao
+## norte, voltando ao leito em RIVER_RAMP células.
+const RIVER_SHIFT := 8
+const RIVER_FLAT := 26
+const RIVER_RAMP := 34
+
+func _city_rects(sid: String) -> Array[Rect2i]:
+	var core := _core_rect_of(sid)
+	return [core.merge(_south_rect(sid)), _court_rect(sid)]
+
+## Distância em quadros (Chebyshev) até o retângulo mais próximo (0 = dentro).
+func _rects_dist(g: Vector2i, rects: Array[Rect2i]) -> int:
+	var best := 1 << 20
+	for r in rects:
+		var dx := maxi(maxi(r.position.x - g.x, g.x - r.end.x + 1), 0)
+		var dy := maxi(maxi(r.position.y - g.y, g.y - r.end.y + 1), 0)
+		best = mini(best, maxi(dx, dy))
+	return best
+
+func _is_dock(i: int) -> bool:
+	return _ground[i] >= 0 and _names[_ground[i]].begins_with("dock_wood")
+
+func _natural(g: Vector2i) -> int:
+	if _in_town(g):
+		return _pick(["grass_0", "grass_1", "grass_2"], [5, 3, 2])
+	var i := _idx(g)
+	return _land_ground(int(_biome[i]), i % W, i / W, 0)
+
+func _pave(g: Vector2i) -> void:
+	var i := _idx(g)
+	_obj[i] = -1
+	_road[i] = 1
+	if _is_dock(i):
+		return
+	_ground[i] = _road_tile(int(_biome[i]), false, false, int(_terr[i]))
+	if int(_terr[i]) in [T.WATER, T.BANK]:
+		_terr[i] = T.LAND
+
+func _move_river() -> void:
+	var c := _v2(_settle["altarrubra"].cell)
+	for x in range(c.x - RIVER_FLAT - RIVER_RAMP, c.x + RIVER_FLAT + RIVER_RAMP + 1):
+		var off := maxf(0.0, absf(x - c.x) - RIVER_FLAT) / RIVER_RAMP
+		var shift := roundi(RIVER_SHIFT * (1.0 - smoothstep(0.0, 1.0, off)))
+		if shift == 0:
 			continue
-		var rect := _south_rect(sid)
-		var gate := Vector2i(_v2(s.cell).x, rect.end.y + 1)
-		var block := rect.grow(1)
-		for y in range(block.position.y, block.end.y):
-			for x in range(block.position.x, block.end.x):
-				_astar.set_point_solid(Vector2i(x, y) - ORIGIN, true)
-		# Um alvo por estrada que cruza o contorno do bairro.
-		var rim: Array[Vector2i] = []
-		var border := rect.grow(2)
-		for g: Vector2i in all_roads:
-			if border.has_point(g) and not block.has_point(g) and g.y > rect.position.y:
-				rim.append(g)
-		var targets: Array[Vector2i] = []
-		for g in rim:
-			var known := false
-			for t in targets:
-				known = known or maxi(absi(t.x - g.x), absi(t.y - g.y)) <= 3
-			if not known:
-				targets.append(g)
-		if targets.is_empty():
-			targets.append(_nearest(all_roads, gate))
-		for t in targets:
-			var path := _path(gate, t)
-			if path.is_empty():
-				push_error("bairro do sul: %s sem estrada até %s" % [sid, t])
+		var bed: Array = []   # [y, tile, terreno]
+		for y in range(c.y - 62, c.y - 15):
+			var i := _idx(Vector2i(x, y))
+			# O leito antigo passa por baixo da muralha: ali já é cidade.
+			if _rects_dist(Vector2i(x, y), _city_rects("altarrubra")) == 0:
 				continue
-			for g in path:
-				for off: Vector2i in [Vector2i.ZERO, Vector2i(1, 0), Vector2i(0, 1), Vector2i(1, 1)]:
-					var i := _idx(g + off)
-					if rect.has_point(g + off) or _road[i] == 1 or _foot[i] == 1:
-						continue
-					_road[i] = 1
-					_ground[i] = _road_tile(int(_biome[i]), false, false, int(_terr[i]))
-					_obj[i] = -1
-					_astar.set_point_weight_scale(g + off - ORIGIN, 0.3)
-		print("  %s: portão novo em %s, estradas %s" % [sid, gate, targets])
+			if int(_terr[i]) in [T.WATER, T.BANK]:
+				bed.append([y, _c("deep_water" if int(_terr[i]) == T.WATER else "shallow_water"), _terr[i]])
+			elif _is_dock(i):
+				bed.append([y, _c("deep_water"), T.WATER])
+		for e: Array in bed:
+			var g := Vector2i(x, e[0])
+			_terr[_idx(g)] = T.LAND
+			if _road[_idx(g)] == 0:
+				_ground[_idx(g)] = _natural(g)
+			else:
+				_pave_over(g)
+		for e: Array in bed:
+			var g := Vector2i(x, int(e[0]) - shift)
+			var i := _idx(g)
+			_obj[i] = -1
+			_terr[i] = e[2]
+			_ground[i] = e[1]
+			if _road[i] != 0:
+				_ground[i] = _road_tile(int(_biome[i]), false, false, int(e[2]))
+				_terr[i] = T.LAND
+
+func _pave_over(g: Vector2i) -> void:
+	_ground[_idx(g)] = -1
+	_pave(g)
+
+## Abre um portão de GATE_SPAN células no muro, no ponto mais próximo do
+## desejado com duas fileiras de rua livre e alcançável por dentro.
+func _open_gate(sid: String, spec: Array, st: Dictionary) -> void:
+	var c := _v2(_settle[sid].cell)
+	var main := _city_rects(sid)[0]
+	var court := _court_rect(sid)
+	var market := main.position.y + MARKET_DEPTH - 6
+	var south := _south_wall(sid) + 13
+	var wall: Array = {    # [ponto do muro, ao longo, para fora]
+		"n": [Vector2i(c.x + int(spec[1]), main.position.y), Vector2i.RIGHT, Vector2i.UP],
+		"s": [Vector2i(c.x + int(spec[1]), main.end.y - 1), Vector2i.RIGHT, Vector2i.DOWN],
+		"e_market": [Vector2i(main.end.x - 1, market), Vector2i.DOWN, Vector2i.RIGHT],
+		"e_south": [Vector2i(main.end.x - 1, south), Vector2i.DOWN, Vector2i.RIGHT],
+		"w_market": [Vector2i(main.position.x, market - 2), Vector2i.DOWN, Vector2i.LEFT],
+		"court_s": [Vector2i(court.position.x + 8, court.end.y - 1), Vector2i.RIGHT, Vector2i.DOWN],
+	}[spec[0]]
+	var busy := {}
+	for f: Dictionary in _furniture:
+		for g in _piece_cells(f.cell, f.kind, f.facing):
+			busy[g] = true
+	for off: int in [0, 1, -1, 2, -2, 3, -3, 4, -4]:
+		var ok := true
+		for span: int in [GATE_SPAN, 2]:
+			ok = true
+			for k in span:
+				var g: Vector2i = wall[0] + wall[1] * (off + k - 1)
+				# As pontas precisam continuar sendo muro, senão o vão cresce.
+				ok = ok and _walk[_idx(g)] == 0
+				for depth in [1, 2] if span == GATE_SPAN else [1]:
+					var inside: Vector2i = g - wall[2] * depth
+					ok = ok and _walk[_idx(inside)] == 1 and _reach[_idx(inside)] == 1 and not busy.has(inside)
+				# A saída dá no anel, não na grama do canto com a corte.
+				for depth in [1, 2]:
+					ok = ok and _rects_dist(g + wall[2] * depth, _city_rects(sid)) == depth
+			if ok:
+				var cells: Array[Vector2i] = []
+				for k in span:
+					var g: Vector2i = wall[0] + wall[1] * (off + k - 1)
+					cells.append(g)
+					_ground[_idx(g)] = _pick(st.street, [3, 1])
+					_obj[_idx(g)] = -1
+					_foot[_idx(g)] = 2
+				_gate_list[sid].append({"cells": cells, "out": wall[2], "side": spec[0]})
+				return
+	push_error("portão %s de %s sem lugar" % [spec[0], sid])
+
+var _gate_list: Dictionary = {}    # cidade -> [{cells, out, side}]
+
+## Portões que o desenho da cidade já tinha: vãos andáveis no contorno.
+func _old_gates(sid: String) -> Array:
+	var rects := _city_rects(sid)
+	var out: Array = []
+	for r in rects:
+		for side: Array in [[r.position, Vector2i.RIGHT, r.size.x, Vector2i.UP],
+				[Vector2i(r.position.x, r.end.y - 1), Vector2i.RIGHT, r.size.x, Vector2i.DOWN],
+				[r.position, Vector2i.DOWN, r.size.y, Vector2i.LEFT],
+				[Vector2i(r.end.x - 1, r.position.y), Vector2i.DOWN, r.size.y, Vector2i.RIGHT]]:
+			var run: Array[Vector2i] = []
+			for k in int(side[2]) + 1:
+				var g: Vector2i = side[0] + side[1] * k
+				if k < int(side[2]) and _walk[_idx(g)] == 1 and _rects_dist(g + side[3], rects) == 1:
+					run.append(g)
+				elif not run.is_empty():
+					out.append({"cells": run, "out": side[3], "side": "antigo"})
+					run = []
+	return out
+
+## Estrada em anel por fora de cada muralha. Toda estrada que chega à cidade
+## cruza o anel e todo portão sai nele, então nenhum trecho morre no muro.
+func _ring_roads() -> void:
+	for sid: String in _settle:
+		if not _settle[sid].type in ["city", "port"]:
+			continue
+		var st := _style(_settle[sid].biome, false)
+		_gate_list[sid] = _old_gates(sid)
+		for spec: Array in GATES:
+			_open_gate(sid, spec, st)
+		if sid == "bastiao":
+			_open_gate_north_court(st)
+		var rects := _city_rects(sid)
+		var area := rects[0].merge(rects[1]).grow(RING_FAR)
+		for y in range(area.position.y, area.end.y):
+			for x in range(area.position.x, area.end.x):
+				var g := Vector2i(x, y)
+				var d := _rects_dist(g, rects)
+				if d == 0 or d > RING_FAR or int(_terr[_idx(g)]) in [T.SEA_DEEP, T.SEA_SHALLOW]:
+					continue
+				if d >= RING_NEAR:
+					_pave(g)
+				elif not _is_dock(_idx(g)):
+					_road[_idx(g)] = 0
+					_obj[_idx(g)] = -1
+					_ground[_idx(g)] = _natural(g)
+		for gate: Dictionary in _gate_list[sid]:
+			for g: Vector2i in gate.cells:
+				_pave(g + gate.out)
+		var center := _v2(_settle[sid].cell)
+		print("  %s: %d portões %s" % [sid, _gate_list[sid].size(), _gate_list[sid].map(
+			func(e: Dictionary) -> String: return "%s%s" % [e.side, e.cells[0] - center])])
+	# Ramal da escada da cripta, que dá no anel ao norte da corte.
+	for y in range(-24, -22):
+		for x in range(-31, -28):
+			_pave(Vector2i(x, y))
+
+## A corte do Bastião também abre para o cemitério da cripta.
+func _open_gate_north_court(st: Dictionary) -> void:
+	var y := _court_rect("bastiao").position.y
+	var cells: Array[Vector2i] = [Vector2i(-31, y), Vector2i(-30, y), Vector2i(-29, y)]
+	for g in cells:
+		_ground[_idx(g)] = _pick(st.street, [3, 1])
+		_obj[_idx(g)] = -1
+		_foot[_idx(g)] = 2
+	_gate_list["bastiao"].append({"cells": cells, "out": Vector2i.UP, "side": "cripta"})
+
+## Estrada que encosta na cerca de uma vila fora das quatro aberturas ganha
+## um trecho por fora da cerca até a abertura mais próxima.
+func _link_villages() -> void:
+	for sid: String in _settle:
+		if _settle[sid].type != "village":
+			continue
+		var c := _v2(_settle[sid].cell)
+		var rect := _core_rect_of(sid)
+		var rects: Array[Rect2i] = [rect]
+		var exits: Array[Vector2i] = []
+		for k in [-1, 0, 1]:
+			exits.append_array([Vector2i(c.x + k, rect.position.y - 1), Vector2i(c.x + k, rect.end.y),
+				Vector2i(rect.position.x - 1, c.y + k), Vector2i(rect.end.x, c.y + k)])
+		var starts: Array[Vector2i] = []
+		var rim := rect.grow(1)
+		for y in range(rim.position.y, rim.end.y):
+			for x in range(rim.position.x, rim.end.x):
+				var g := Vector2i(x, y)
+				if not rect.has_point(g) and _road[_idx(g)] != 0:
+					starts.append(g)
+		var linked := {}
+		for start in starts:
+			if linked.has(start):
+				continue
+			# Caminho mais curto pela faixa de fora da cerca.
+			var from := {start: start}
+			var queue: Array[Vector2i] = [start]
+			var head := 0
+			var goal := Vector2i(1 << 20, 0)
+			while head < queue.size() and goal.x == 1 << 20:
+				var g := queue[head]
+				head += 1
+				linked[g] = linked.get(g, false) or (_road[_idx(g)] != 0 and rim.has_point(g))
+				if g in exits:
+					goal = g
+					break
+				for d in SIDES4:
+					var n := g + d
+					if not from.has(n) and _rects_dist(n, rects) in [1, 2]:
+						from[n] = g
+						queue.append(n)
+			if goal == start or goal.x == 1 << 20:
+				continue
+			var at := goal
+			while at != start:
+				for off: Vector2i in [Vector2i.ZERO, Vector2i(1, 0), Vector2i(0, 1), Vector2i(1, 1), Vector2i(-1, 0), Vector2i(0, -1)]:
+					if _rects_dist(at + off, rects) in [1, 2] and (off == Vector2i.ZERO or _rects_dist(at + off, rects) != _rects_dist(at, rects)):
+						_pave(at + off)
+				at = from[at]
+			print("  %s: estrada em %s ligada à abertura %s" % [sid, start, goal])
 
 ## Pontos de surgimento sorteados antes do bairro: os que ficaram perto dele
 ## vão para a célula válida mais próxima, sem mudar nome, espécie ou grupo.
@@ -3425,9 +3614,9 @@ func _write_previews(dir: String) -> void:
 	var f := FileAccess.open(dir.path_join("overworld_names.json"), FileAccess.WRITE)
 	f.store_string(JSON.stringify(names, "\t"))
 	f.close()
-	_crop_1to1(atl, _v2(_settle["altarrubra"]["cell"]), Vector2i(23, 18), dir.path_join("crop_city_altarrubra.png"))
+	for sid: String in CITY_ORDER:
+		_crop_1to1(atl, _v2(_settle[sid]["cell"]) + Vector2i(-8, -2), Vector2i(36, 40), dir.path_join("crop_city_%s.png" % sid))
 	_crop_1to1(atl, _v2(_settle["musgo"]["cell"]), Vector2i(15, 12), dir.path_join("crop_village_musgo.png"))
-	_crop_1to1(atl, Vector2i(0, 0), Vector2i(55, 45), dir.path_join("crop_town_block.png"))
 	print("prévias em %s" % dir)
 
 func _crop_1to1(atl: Dictionary, c: Vector2i, half: Vector2i, path: String) -> void:
