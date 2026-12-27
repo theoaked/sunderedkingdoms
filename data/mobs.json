@@ -102,6 +102,7 @@
 		]
 	},
 	"bat": {
+		"neutral": true,
 		"name": "Morcego",
 		"level": 2,
 		"rank": "normal",
@@ -122,6 +123,7 @@
 		]
 	},
 	"slime": {
+		"neutral": true,
 		"name": "Slime",
 		"level": 2,
 		"rank": "normal",
@@ -349,6 +351,7 @@
 		]
 	},
 	"jackal": {
+		"neutral": true,
 		"name": "Chacal",
 		"level": 37,
 		"rank": "normal",
@@ -591,6 +594,7 @@
 		]
 	},
 	"ice_slime": {
+		"neutral": true,
 		"name": "Slime de Gelo",
 		"level": 55,
 		"rank": "normal",
@@ -1087,6 +1091,7 @@
 		]
 	},
 	"wild_boar": {
+		"neutral": true,
 		"name": "Javali Selvagem",
 		"level": 14,
 		"rank": "normal",
@@ -1180,6 +1185,7 @@
 		},
 		"loot": [
 			{ "item_id": "rotten_bark", "count": 4 },
+			{"item_id": "relic_bastiao", "count": 1, "only_during_quest": "court_bastiao_2"},
 			{ "item_id": "gold_coin", "count": 160 },
 			{ "item_id": "crypt_blade", "count": 1, "chance": 0.2 },
 			{ "item_id": "bone_staff", "count": 1, "chance": 0.2 },
@@ -1233,6 +1239,7 @@
 		},
 		"loot": [
 			{ "item_id": "dark_essence", "count": 3 },
+			{"item_id": "relic_altarrubra", "count": 1, "only_during_quest": "court_altarrubra_2"},
 			{ "item_id": "bone", "count": 4 },
 			{ "item_id": "gold_coin", "count": 320 },
 			{ "item_id": "arcane_staff", "count": 1, "chance": 0.25 },
@@ -1259,6 +1266,7 @@
 		},
 		"loot": [
 			{ "item_id": "stolen_pouch", "count": 4 },
+			{"item_id": "folded_satchel", "count": 1, "only_during_quest": "crow_satchel"},
 			{ "item_id": "gold_coin", "count": 420 },
 			{ "item_id": "plate_armor", "count": 1, "chance": 0.25 },
 			{ "item_id": "battle_axe", "count": 1, "chance": 0.2 },
@@ -1285,6 +1293,7 @@
 		},
 		"loot": [
 			{ "item_id": "bone", "count": 5 },
+			{"item_id": "relic_porto_bruma", "count": 1, "only_during_quest": "court_porto_bruma_2"},
 			{ "item_id": "gold_coin", "count": 520 },
 			{ "item_id": "obsidian_greatsword", "count": 1, "chance": 0.2 },
 			{ "item_id": "necro_staff", "count": 1, "chance": 0.2 },
@@ -1310,6 +1319,7 @@
 		},
 		"loot": [
 			{ "item_id": "mummy_wrappings", "count": 5 },
+			{"item_id": "relic_solmorto", "count": 1, "only_during_quest": "court_solmorto_2"},
 			{ "item_id": "gold_coin", "count": 700 },
 			{ "item_id": "obsidian_plate", "count": 1, "chance": 0.2 },
 			{ "item_id": "shadow_robe", "count": 1, "chance": 0.2 },
@@ -1387,6 +1397,7 @@
 		},
 		"loot": [
 			{ "item_id": "yeti_fur", "count": 4 },
+			{"item_id": "relic_fortefrio", "count": 1, "only_during_quest": "court_fortefrio_2"},
 			{ "item_id": "frost_essence", "count": 2 },
 			{ "item_id": "gold_coin", "count": 1200 },
 			{ "item_id": "obsidian_greatsword", "count": 1, "chance": 0.25 },

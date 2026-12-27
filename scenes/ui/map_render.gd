@@ -3,7 +3,7 @@ class_name MapRender
 ## Pré-render de um mapa inteiro: 1 pixel por célula, com a COR MÉDIA do
 ## tile (média dos pixels do atlas, pesada pelo alfa). Usado pelo minimapa
 ## e pelo mapa-múndi (tecla M) — os dois compartilham o mesmo cache, então
-## o overworld (600 × 450 células) é renderizado uma vez só por sessão.
+## o overworld (900 × 600 células) é renderizado uma vez só por sessão.
 ##
 ## Camadas: o `TileMapLayer` de chão (grupo `minimap_ground`) pinta a base;
 ## as `TileMapLayer` irmãs (ex: "Objects": árvores, muros, casas) pintam por

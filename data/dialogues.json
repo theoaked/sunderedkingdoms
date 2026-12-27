@@ -1,4 +1,175 @@
 {
+	"market_couro_bastiao": {
+		"leatherworker": true,
+		"lines": [
+			"Baltar seguiu com as caravanas para Duna Partida. Fiquei com o balcão e com as agulhas dele."
+		],
+		"choices": []
+	},
+	"market_couro_duna": {
+		"leatherworker": true,
+		"lines": [
+			"O couro já deu tudo o que podia. Mas quem cruza o deserto com as caravanas aprende a levar mais. Meu aprendiz inventou um forro que se dobra por dentro, para guardar mantimentos de um mês. O Barão Corvo roubou a bolsa na última travessia. Se a trouxer, costuro o forro na sua mochila."
+		],
+		"choices": [],
+		"master_contract": "crow_satchel",
+		"thanks": "Virei o forro pelo avesso e prendi a dobra no fundo. Agora cabem mais 20 itens. São 100 espaços ao todo! Meu aprendiz vai contar essa história em cada poço do deserto."
+	},
+	"court_bastiao": {
+		"lines": [
+			"[b]Salão das Folhas[/b] · Plantei um carvalho para cada família do Bastião. Hoje suas raízes estão negras."
+		],
+		"contracts": [
+			"court_bastiao_1",
+			"court_bastiao_2"
+		],
+		"thanks": "A muda pegou. Seus netos ainda vão descansar sob esta copa.",
+		"choices": [
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"market_couro_altarrubra": {
+		"leatherworker": true,
+		"lines": [],
+		"choices": []
+	},
+	"court_altarrubra": {
+		"lines": [
+			"[b]Corte das Espigas[/b] · O sino das catacumbas voltou a tocar. Cada badalada convoca outro saqueador."
+		],
+		"contracts": [
+			"court_altarrubra_1",
+			"court_altarrubra_2"
+		],
+		"thanks": "Hoje a cidade vai dormir em silêncio. Guarde um pouco do bronze.",
+		"choices": [
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"market_couro_porto_bruma": {
+		"leatherworker": true,
+		"lines": [],
+		"choices": []
+	},
+	"court_porto_bruma": {
+		"lines": [
+			"[b]Paço das Marés[/b] · As luzes falsas do farol levam as barcaças aos arrecifes. Os saqueadores já esperam na margem."
+		],
+		"contracts": [
+			"court_porto_bruma_1",
+			"court_porto_bruma_2"
+		],
+		"thanks": "O primeiro barco já respondeu ao nosso sinal. Leve a estrela que o guiou.",
+		"choices": [
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"market_couro_solmorto": {
+		"leatherworker": true,
+		"lines": [],
+		"choices": []
+	},
+	"court_solmorto": {
+		"lines": [
+			"[b]Trono do Zênite[/b] · Os antigos canais secaram. Uma inscrição nas cisternas descreve uma chave em forma de sol."
+		],
+		"contracts": [
+			"court_solmorto_1",
+			"court_solmorto_2"
+		],
+		"thanks": "Ouça. É a água correndo sob o salão pela primeira vez em cem anos.",
+		"choices": [
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"market_couro_fortefrio": {
+		"leatherworker": true,
+		"lines": [],
+		"choices": []
+	},
+	"court_fortefrio": {
+		"lines": [
+			"[b]Salão Boreal[/b] · Os mortos marcham à sombra de uma asa branca. Mandei fechar os passos, mas a neve não detém os mortos."
+		],
+		"contracts": [
+			"court_fortefrio_1",
+			"court_fortefrio_2"
+		],
+		"thanks": "Os passos estão abertos. Com a escama fizemos este elo para você.",
+		"choices": [
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"folk_runner": {
+		"lines": [
+			"As encomendas de hoje já estão a caminho. O banco guarda as que não cabem na mochila."
+		],
+		"choices": [
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"folk_grower": {
+		"lines": [
+			"Cheguei cedo para escolher as sementes. A feira fica mais cheia depois do almoço."
+		],
+		"choices": [
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"folk_baker": {
+		"lines": [
+			"O primeiro pão é da guarda. Quem passa a noite na muralha merece pão quente."
+		],
+		"choices": [
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"folk_watch": {
+		"lines": [
+			"A corte fica no lado oeste. Deixe a passagem livre para a ronda."
+		],
+		"choices": [
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"folk_patrol": {
+		"lines": [
+			"Tudo tranquilo por aqui. Vou conferir o próximo portão."
+		],
+		"choices": [
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
 	"market_armas_bastiao": {
 		"lines": [
 			"Equilibre a lâmina na palma da mão. Se pender demais, experimente outra."

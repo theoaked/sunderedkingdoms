@@ -32,11 +32,13 @@ extends SceneTree
 ## Recusa rodar no save padrão. Sai com código 1 se algo falhar.
 
 ## Volta de dungeon -> overworld: troca síncrona + 3 frames (ms).
-const TETO_VOLTA := 700.0
+## 900 × 600: ~0,69 s (era ~0,50 s no 600 × 450), sempre sob o fade.
+const TETO_VOLTA := 900.0
 ## Boot: 1º frame depois de instanciar o main.tscn (ms). Com o cache em
 ## disco ~0,4 s; a frio (1ª vez depois de regerar o mapa: Grid + MapRender
-## recalculados e gravados) ~0,85 s. Antes: ~1,5 s sempre.
-const TETO_BOOT_FRAME := 1200.0
+## recalculados e gravados) ~1,5 s no mundo de 900 × 600 (era ~0,95 s com
+## metade das células). Este teste sempre mede a frio.
+const TETO_BOOT_FRAME := 1900.0
 ## Frame mais longo andando/teleportando depois de carregado (ms).
 const TETO_FRAME_STREAM := 60.0
 
@@ -213,7 +215,12 @@ func _fmt(r: Dictionary) -> String:
 func _check_load_times() -> void:
 	print("=== 1. carga do overworld")
 	var wm := _g("WorldManager")
-	# Novo (streaming + cache).
+	# Novo (streaming + cache). O overworld termina de carregar em segundo
+	# plano depois do boot; medir antes disso mede a espera, não a volta.
+	for i in 600:
+		if ResourceLoader.load_threaded_get_status(wm.MAPS["overworld"]) != ResourceLoader.THREAD_LOAD_IN_PROGRESS:
+			break
+		await process_frame
 	var vals: Array[float] = []
 	for dg in ["dg_raizes", "dg_mina"]:
 		await _measure_swap(dg, "PlayerSpawn")
@@ -598,7 +605,7 @@ func _hover_at(pos: Vector2) -> Control:
 
 # ---------------------------------------------------------------- transições
 
-## Pontos de partida (célula) para achar fronteiras: floresta|planície|neve,
+## Pontos de partida (célula da geografia 600 × 450) para achar fronteiras: floresta|planície|neve,
 ## planície|deserto, deserto (terra rachada), floresta (mata fechada).
 const BORDER_SEEDS := {
 	"floresta_planicie_neve": Vector2i(95, -106),
@@ -633,7 +640,7 @@ func _shots_transitions() -> void:
 		return
 	var grid := _g("Grid")
 	for k: String in BORDER_SEEDS.keys():
-		var c := _find_blend_cell(BORDER_SEEDS[k])
+		var c := _find_blend_cell(load("res://scripts/world/geography.gd").to_new(BORDER_SEEDS[k]))
 		_tp(grid.cell_to_world(grid.nearest_free(c, _player(), 8)))
 		await _wait(40)
 		var st := _streamer()

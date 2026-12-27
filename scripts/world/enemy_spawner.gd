@@ -7,10 +7,17 @@ class_name EnemySpawner
 ## dungeon), defina `mob_id` e, se quiser, `respawn_delay`.
 ##
 ## Respawn (`respawn_delay` < 0 = automático, pelo rank/level do mobs.json):
-##   normal → 90 s + 9 s por level acima do 1 (máx. 180 s)
-##   elite  → 300 s
+##   normal → 20 s no level 1, subindo até 40 s no level 60
+##   elite  → 60 s, e só com o combate por perto encerrado
 ##   boss   → 600 s (na prática renasce quando o jogador sai e volta à
 ##            dungeon: o WorldManager recria o mapa inteiro).
+##
+## O prazo conta da MORTE e fica no WorldManager (`schedule_respawn`): sair
+## do mapa, voltar ou carregar o save continua a mesma espera, em tempo de
+## jogo. Mob removido sem morrer (dormência, troca de mapa) não gera prazo.
+## Chefes ficam fora disso. O renascimento nunca acontece colado no jogador
+## (`RESPAWN_CLEARANCE`): escolhe outra célula do entorno ou espera.
+## `availability()` diz ao mapa se o ponto tem mob vivo, pronto ou esperando.
 ##
 ## Leash: se o mob se afastar mais que `leash_range` px do spawner (ou
 ## entrar numa `SafeZone`, ex: dentro dos muros), ele larga o alvo, volta
@@ -28,7 +35,7 @@ class_name EnemySpawner
 ## nasce no level base do mobs.json.
 ##
 ## Dormência (v7 parte 2 — mundo grande): em mapa grande (maior lado >
-## `DORMANT_MIN_MAP_CELLS` células, ex. o overworld 600×450) o spawner só
+## `DORMANT_MIN_MAP_CELLS` células, ex. o overworld 900×600) o spawner só
 ## mantém mob vivo quando o player está a até `active_radius` células
 ## (distância de Chebyshev). Longe disso ele fica DORMENTE: não instancia
 ## mob e, se o player se afastar mais que `active_radius + despawn_margin`,
@@ -44,10 +51,17 @@ class_name EnemySpawner
 const DEFAULT_ENEMY := preload("res://scenes/enemies/enemy.tscn")
 const BossBehavior := preload("res://scripts/world/boss_behavior.gd")
 
-const RESPAWN_NORMAL_MIN := 90.0
-const RESPAWN_NORMAL_MAX := 180.0
-const RESPAWN_PER_LEVEL := 9.0
-const RESPAWN_ELITE := 300.0
+const RESPAWN_NORMAL_MIN := 20.0
+const RESPAWN_NORMAL_MAX := 40.0
+const RESPAWN_PER_LEVEL := 20.0 / 59.0
+const RESPAWN_ELITE := 60.0
+## Distância mínima (células) entre o jogador e o mob que renasce.
+const RESPAWN_CLEARANCE := 6
+## Até onde (células) procurar outra posição quando o ponto está impedido.
+const RESPAWN_SEARCH := 5
+const RESPAWN_RETRY := 3.0
+## Elite espera não haver luta a até isto (células) do ponto.
+const ELITE_QUIET_RADIUS := 14
 const RESPAWN_BOSS := 600.0
 ## Volta pro spawn um pouco mais rápido do que anda.
 const RETURN_SPEED_MULT := 1.4
@@ -98,6 +112,11 @@ var _return_limit: float = RETURN_STUCK_TIME
 ## o player chegar perto.
 var _pending: bool = false
 var _check_timer: Timer
+## O próximo spawn repõe um mob morto (aplica as regras de distância).
+var _respawning := false
+var _killed := false
+var _killed_delay := 0.0
+var _key := ""
 ## -1 = ainda não sabe; 0/1 = mapa pequeno/grande (cache).
 var _big_map: int = -1
 
@@ -118,7 +137,11 @@ func _ready() -> void:
 	_check_timer.start(randf_range(0.05, ACTIVITY_CHECK))
 	EventBus.enemy_killed.connect(_on_enemy_killed)
 	set_physics_process(false)
-	if spawn_on_ready:
+	var left := WorldManager.respawn_left(respawn_key()) if get_rank() != "boss" else 0.0
+	if left > 0.0:
+		_respawning = true
+		_timer.start(left)
+	elif spawn_on_ready:
 		_pending = true
 		if not _dormancy_applies():
 			_spawn_now()
@@ -128,6 +151,31 @@ func _ready() -> void:
 			update_activity.call_deferred()
 	else:
 		dormant = false
+
+## Chave estável do ponto: mapa + espécie + célula de origem.
+func respawn_key() -> String:
+	if _key.is_empty():
+		var map_id := ""
+		var n := get_parent()
+		while n != null and map_id.is_empty():
+			if n is GameMap:
+				map_id = (n as GameMap).map_id
+			n = n.get_parent()
+		var c := Grid.world_to_cell(global_position)
+		_key = "%s:%s@%d,%d" % [map_id, mob_id, c.x, c.y]
+	return _key
+
+## Consulta leve para os mapas (não instancia nada):
+## {state: "alive" | "ready" (surge quando o jogador chegar) | "waiting", left}.
+func availability() -> Dictionary:
+	var mob := get_current()
+	if mob != null and not _killed:
+		return {"state": "alive", "left": 0.0}
+	if _killed:
+		return {"state": "waiting", "left": _killed_delay}
+	if not _timer.is_stopped():
+		return {"state": "waiting", "left": _timer.time_left}
+	return {"state": "ready", "left": 0.0}
 
 ## Rank do mob ("normal" | "elite" | "boss"), lido do mobs.json.
 func get_rank() -> String:
@@ -244,10 +292,54 @@ func _on_respawn_due() -> void:
 	update_activity()
 
 func _spawn_now() -> void:
+	var cell := Grid.world_to_cell(global_position)
+	if _respawning:
+		cell = _respawn_cell()
+		if cell == NO_CELL:
+			_pending = true
+			_timer.start(RESPAWN_RETRY)
+			return
 	_pending = false
-	_spawn()
+	_respawning = false
+	_spawn(cell)
 
-func _spawn() -> void:
+const NO_CELL := Vector2i(-99999, -99999)
+
+## Onde repor o mob morto: o próprio ponto se estiver livre e longe do
+## jogador; senão a célula válida mais próxima; NO_CELL = tentar depois.
+func _respawn_cell() -> Vector2i:
+	var home := Grid.world_to_cell(global_position)
+	var player := get_tree().get_first_node_in_group("player") as Node2D
+	if player == null or get_rank() == "boss" or not Grid.has_map():
+		return home
+	if get_rank() == "elite" and _fight_nearby(home):
+		return NO_CELL
+	var pc := Grid.cell_of(player)
+	for r in range(0, RESPAWN_SEARCH + 1):
+		for dy in range(-r, r + 1):
+			for dx in range(-r, r + 1):
+				var c := home + Vector2i(dx, dy)
+				if maxi(absi(dx), absi(dy)) != r or Grid.cell_distance(c, pc) < RESPAWN_CLEARANCE:
+					continue
+				if not Grid.can_enter(c) or (r > 0 and _in_safe_zone(Grid.cell_to_world(c))):
+					continue
+				# Do mesmo lado de rios e paredes que o ponto original.
+				if r > 0 and not _reaches_home(c, home):
+					continue
+				return c
+	return NO_CELL
+
+func _reaches_home(c: Vector2i, home: Vector2i) -> bool:
+	var path := Grid.find_path(c, home, null, true)
+	return not path.is_empty() and path[-1] == home and path.size() <= RESPAWN_SEARCH * 4
+
+func _fight_nearby(home: Vector2i) -> bool:
+	for e in get_tree().get_nodes_in_group("enemy"):
+		if bool(e.get("_engaged")) and Grid.cell_distance(Grid.cell_of(e), home) <= ELITE_QUIET_RADIUS:
+			return true
+	return false
+
+func _spawn(cell: Vector2i) -> void:
 	if enemy_scene == null:
 		push_error("EnemySpawner em %s sem enemy_scene." % str(get_path()))
 		return
@@ -272,25 +364,38 @@ func _spawn() -> void:
 	# (o GridMover dele pega o tile livre mais próximo, se este estiver
 	# ocupado). call_deferred porque durante o _ready inicial do mapa o
 	# parent ainda está montando seus filhos e bloqueia add_child imediato.
-	(_current as Node2D).position = position
+	(_current as Node2D).position = position + Vector2((cell - Grid.world_to_cell(global_position)) * Grid.TILE)
 	parent.add_child.call_deferred(_current)
 	_current.tree_exited.connect(_on_enemy_freed)
+	if _current.has_signal("gave_up"):
+		_current.connect("gave_up", _on_mob_gave_up)
 	set_physics_process(true)
 
 func _on_enemy_freed() -> void:
+	var killed := _killed
 	_current = null
 	_returning = false
+	_killed = false
 	# Spawner pode estar saindo da árvore junto (cena fechando) — checa.
 	if not is_inside_tree():
 		return
 	set_physics_process(false)
-	_timer.start(get_respawn_delay())
+	_respawning = killed
+	var delay := get_respawn_delay()
+	if killed and get_rank() != "boss":
+		# Desconta a animação de morte, já corrida desde o abate.
+		delay = WorldManager.respawn_left(respawn_key())
+	_timer.start(maxf(0.05, delay))
 
 func _on_enemy_killed(enemy: Node, _xp: int) -> void:
 	if enemy != _current or not is_inside_tree():
 		return
+	_killed = true
+	_killed_delay = get_respawn_delay()
 	if get_rank() == "boss":
 		WorldManager.register_boss_kill(mob_id)
+	else:
+		WorldManager.schedule_respawn(respawn_key(), _killed_delay)
 
 # ------------------------------------------------------------------ leash
 
@@ -313,6 +418,12 @@ func _physics_process(delta: float) -> void:
 		return
 	if mob.return_tick(delta, Grid.world_to_cell(global_position), RETURN_SPEED_MULT):
 		_finish_return(mob)
+
+## Criatura neutra provocada que perdeu o agressor volta para casa.
+func _on_mob_gave_up() -> void:
+	var mob := _current as CharacterBody2D
+	if mob != null and is_instance_valid(mob) and mob.is_in_group("enemy") and not _returning:
+		_start_return(mob)
 
 func _start_return(mob: CharacterBody2D) -> void:
 	_returning = true
@@ -341,6 +452,8 @@ func _finish_return(mob: CharacterBody2D) -> void:
 	var stats := mob.get_node_or_null("Stats") as Stats
 	if stats and not stats.is_dead:
 		stats.heal(stats.max_hp)
+	if mob.has_method("calm_down"):
+		mob.calm_down()
 	mob.set_physics_process(true)
 
 func _in_safe_zone(point: Vector2) -> bool:

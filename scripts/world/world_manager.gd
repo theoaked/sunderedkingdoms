@@ -11,6 +11,8 @@ extends Node
 ##   register_boss_kill(mob_id) / boss_kills(mob_id)
 ##   mark_pickup_collected(id) / pickup_respawn_left(id) — itens de mapa
 ##     (ex: ervas) coletados ficam fora até PICKUP_RESPAWN s de jogo
+##   schedule_respawn(key, delay) / respawn_left(key) — prazo de retorno de
+##     inimigo comum/elite morto; vale entre mapas e vai no save
 ##   serialize() / deserialize(data)   — chamados pelo SaveSystem
 ## Signals: `EventBus.map_changed(map_id)`, `EventBus.chest_opened`,
 ## `EventBus.boss_defeated`.
@@ -76,6 +78,8 @@ var bosses_defeated: Dictionary = {}
 var play_time: float = 0.0
 ## id persistente do ItemPickup ("<map_id>:<caminho>") -> play_time da coleta
 var collected_pickups: Dictionary = {}
+## chave do ponto (EnemySpawner.respawn_key) -> play_time em que renasce
+var pending_respawns: Dictionary = {}
 
 var _chests: Dictionary = {}
 var _changing: bool = false
@@ -401,6 +405,28 @@ func pickup_respawn_left(pickup_id: String) -> float:
 		return 0.0
 	return left
 
+# ------------------------------------------------------------------ renascimento
+
+func schedule_respawn(key: String, delay: float) -> void:
+	pending_respawns[key] = play_time + delay
+
+## Segundos de jogo até o ponto poder criar outro inimigo (0 = já pode).
+func respawn_left(key: String) -> float:
+	if not pending_respawns.has(key):
+		return 0.0
+	var left := float(pending_respawns[key]) - play_time
+	if left <= 0.0:
+		pending_respawns.erase(key)
+		return 0.0
+	return left
+
+func _live_respawns() -> Dictionary:
+	var out := {}
+	for k: String in pending_respawns.keys():
+		if respawn_left(k) > 0.0:
+			out[k] = pending_respawns[k]
+	return out
+
 # ------------------------------------------------------------------ chefes
 
 func register_boss_kill(mob_id: String) -> void:
@@ -421,6 +447,7 @@ func serialize() -> Dictionary:
 		"bosses_defeated": bosses_defeated.duplicate(),
 		"play_time": play_time,
 		"collected_pickups": collected_pickups.duplicate(),
+		"pending_respawns": _live_respawns(),
 	}
 
 ## Restaura o estado do mundo e carrega o mapa salvo (sem fade). Saves
@@ -436,6 +463,11 @@ func deserialize(data: Dictionary) -> void:
 	var cp: Dictionary = data.get("collected_pickups", {})
 	for k in cp.keys():
 		collected_pickups[String(k)] = float(cp[k])
+	# Antes de carregar o mapa: os pontos leem o prazo ao entrar na árvore.
+	pending_respawns = {}
+	var pr: Dictionary = data.get("pending_respawns", {})
+	for k in pr.keys():
+		pending_respawns[String(k)] = float(pr[k])
 	load_map_now(String(data.get("map_id", DEFAULT_MAP)), DEFAULT_SPAWN, true)
 
 ## Partida nova: zera o estado do mundo e volta pra cidade.
@@ -444,6 +476,7 @@ func clear_progress() -> void:
 	opened_chests.clear()
 	bosses_defeated.clear()
 	collected_pickups.clear()
+	pending_respawns.clear()
 
 func reset() -> void:
 	clear_progress()

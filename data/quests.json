@@ -1,4 +1,210 @@
 {
+	"crow_satchel": {
+		"name": "O bolso que engoliu a estrada",
+		"description": "Derrote o Barão Corvo no Forte dos Bandidos, a sudeste da Cruz das Viúvas. Saqueie a Bolsa das Mil Dobras e leve-a a Baltar, em Duna Partida.",
+		"giver_npc_id": "market_couro_duna",
+		"return_to": "Coureiro Baltar — oficina em Duna Partida, a leste de Solmorto",
+		"bag_capacity": 80,
+		"marker_map": "dg_forte",
+		"objective": {
+			"type": "collect",
+			"target": "folded_satchel",
+			"count": 1
+		},
+		"reward": {
+			"special_bag": true
+		}
+	},
+	"court_bastiao_1": {
+		"giver_npc_id": "court_bastiao",
+		"return_to": "Rei Aldren — Salão das Folhas, a oeste de Bastião do Carvalho",
+		"name": "Seiva escura",
+		"description": "Derrube 3 Árvores Apodrecidas nas matas profundas da Floresta Sombria.",
+		"objective": {
+			"type": "kill",
+			"target": "blighted_treant",
+			"count": 3
+		},
+		"reward": {
+			"gold": 150,
+			"xp": 310
+		}
+	},
+	"court_bastiao_2": {
+		"giver_npc_id": "court_bastiao",
+		"return_to": "Rei Aldren — Salão das Folhas, a oeste de Bastião do Carvalho",
+		"name": "A primeira semente",
+		"description": "Recupere a Semente do Carvalho no corpo da Raiz-Mãe Apodrecida, na Toca das Raízes, a oeste.",
+		"requires": "court_bastiao_1",
+		"marker_map": "dg_raizes",
+		"objective": {
+			"type": "collect",
+			"target": "relic_bastiao",
+			"count": 1
+		},
+		"reward": {
+			"gold": 300,
+			"xp": 620,
+			"items": [
+				{
+					"item_id": "regalia_bastiao",
+					"count": 1
+				}
+			]
+		}
+	},
+	"court_altarrubra_1": {
+		"giver_npc_id": "court_altarrubra",
+		"return_to": "Rainha Dália — Corte das Espigas, a oeste de Altarrubra",
+		"name": "O toque de recolher",
+		"description": "Derrote 5 Bandoleiros nos campos afastados das Planícies de Cinza.",
+		"objective": {
+			"type": "kill",
+			"target": "bandit",
+			"count": 5
+		},
+		"reward": {
+			"gold": 320,
+			"xp": 690
+		}
+	},
+	"court_altarrubra_2": {
+		"giver_npc_id": "court_altarrubra",
+		"return_to": "Rainha Dália — Corte das Espigas, a oeste de Altarrubra",
+		"name": "O sino mudo",
+		"description": "Retire o Badalo de Bronze dos restos do Bispo Ossudo nas Catacumbas de Altarrubra, a sudoeste.",
+		"requires": "court_altarrubra_1",
+		"marker_map": "dg_catacumbas",
+		"objective": {
+			"type": "collect",
+			"target": "relic_altarrubra",
+			"count": 1
+		},
+		"reward": {
+			"gold": 640,
+			"xp": 1380,
+			"items": [
+				{
+					"item_id": "regalia_altarrubra",
+					"count": 1
+				}
+			]
+		}
+	},
+	"court_porto_bruma_1": {
+		"giver_npc_id": "court_porto_bruma",
+		"return_to": "Rainha Ondina — Paço das Marés, a oeste de Porto da Bruma",
+		"name": "Os falsos práticos",
+		"description": "Derrote 6 Goblins Pardos nas planícies para impedir o saque das cargas.",
+		"objective": {
+			"type": "kill",
+			"target": "plains_goblin",
+			"count": 6
+		},
+		"reward": {
+			"gold": 400,
+			"xp": 810
+		}
+	},
+	"court_porto_bruma_2": {
+		"giver_npc_id": "court_porto_bruma",
+		"return_to": "Rainha Ondina — Paço das Marés, a oeste de Porto da Bruma",
+		"name": "A luz de regresso",
+		"description": "Traga a Lente de Maré que o Capitão Afogado carrega no Farol Afogado, ao norte do porto.",
+		"requires": "court_porto_bruma_1",
+		"marker_map": "dg_farol",
+		"objective": {
+			"type": "collect",
+			"target": "relic_porto_bruma",
+			"count": 1
+		},
+		"reward": {
+			"gold": 800,
+			"xp": 1620,
+			"items": [
+				{
+					"item_id": "regalia_porto_bruma",
+					"count": 1
+				}
+			]
+		}
+	},
+	"court_solmorto_1": {
+		"giver_npc_id": "court_solmorto",
+		"return_to": "Rei Nadir — Trono do Zênite, a oeste de Solmorto",
+		"name": "Canais de seda",
+		"description": "Elimine 6 Aranhas das Areias nas trilhas do deserto para desobstruir os canais.",
+		"objective": {
+			"type": "kill",
+			"target": "sand_spider",
+			"count": 6
+		},
+		"reward": {
+			"gold": 680,
+			"xp": 1350
+		}
+	},
+	"court_solmorto_2": {
+		"giver_npc_id": "court_solmorto",
+		"return_to": "Rei Nadir — Trono do Zênite, a oeste de Solmorto",
+		"name": "A chave solar",
+		"description": "Saqueie a Chave do Zênite do Rei Sem Nome na tumba a sudeste de Solmorto.",
+		"requires": "court_solmorto_1",
+		"marker_map": "dg_tumba",
+		"objective": {
+			"type": "collect",
+			"target": "relic_solmorto",
+			"count": 1
+		},
+		"reward": {
+			"gold": 1360,
+			"xp": 2700,
+			"items": [
+				{
+					"item_id": "regalia_solmorto",
+					"count": 1
+				}
+			]
+		}
+	},
+	"court_fortefrio_1": {
+		"giver_npc_id": "court_fortefrio",
+		"return_to": "Rainha Astrid — Salão Boreal, a oeste de Fortefrio",
+		"name": "Patrulha sem pulso",
+		"description": "Derrote 6 Esqueletos Gélidos nos ermos afastados das estradas de neve.",
+		"objective": {
+			"type": "kill",
+			"target": "frost_skeleton",
+			"count": 6
+		},
+		"reward": {
+			"gold": 1100,
+			"xp": 2300
+		}
+	},
+	"court_fortefrio_2": {
+		"giver_npc_id": "court_fortefrio",
+		"return_to": "Rainha Astrid — Salão Boreal, a oeste de Fortefrio",
+		"name": "O coração do inverno",
+		"description": "Recolha a Escama da Aurora do Wyrm Branco na caverna a nordeste de Fortefrio.",
+		"requires": "court_fortefrio_1",
+		"marker_map": "dg_wyrm",
+		"objective": {
+			"type": "collect",
+			"target": "relic_fortefrio",
+			"count": 1
+		},
+		"reward": {
+			"gold": 2200,
+			"xp": 4600,
+			"items": [
+				{
+					"item_id": "regalia_fortefrio",
+					"count": 1
+				}
+			]
+		}
+	},
 	"market_guilda_bastiao_1": {
 		"name": "Uivos no portão",
 		"description": "Derrube 3 lobos nas trilhas ao norte do Bastião para que a ronda possa sair.",

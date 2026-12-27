@@ -10,14 +10,15 @@ class_name Minimap
 ## imagem do atlas, cai nas cores por tipo (`classify_tile`: custom data
 ## "name" do tileset; sem custom data, tile com colisão = parede).
 ##
-## Desempenho (mapa grande, ex. overworld 600 × 450): o pré-render é feito
+## Desempenho (mapa grande, ex. overworld 900 × 600): o pré-render é feito
 ## uma vez; a cada frame só o pedaço visível da imagem é desenhado
 ## (`draw_texture_rect_region`) e só os mobs dentro da moldura viram ponto.
 ##
 ## Pontos: player (seta na direção do movimento), NPCs (grupo "npc"),
 ## inimigos (grupo "enemy", cor por rank), saídas (grupo "map_exit") e os
-## marcadores de quest (QuestTarget; losango, ou seta presa na borda quando o
-## alvo está fora da área visível). Quest focada = 1ª do tracker (maior).
+## marcadores de quest (QuestTarget; área translúcida nas caçadas, losango
+## nos demais, ou seta presa na borda quando o alvo está fora da área
+## visível). Quest focada = 1ª do tracker (maior).
 ##
 ## Modos (tecla N / L3, ação "toggle_minimap"): MINI (zoom fixo centrado no
 ## player) → BIG (mapa inteiro no centro da tela) → HIDDEN → MINI...
@@ -74,7 +75,7 @@ var _origin := Vector2i.ZERO        # célula do canto superior esquerdo da imag
 var _tile_size := Vector2(32, 32)
 var _player: Node2D
 var _facing := Vector2.DOWN
-## [{quest_id, pos: Vector2, color: Color, focused: bool, kind}]
+## QuestTarget.tracked_markers: [{quest_id, pos, color, focused, kind, …}]
 var markers: Array = []
 var _refresh_t: float = 0.0
 var _mini_offsets: Array = []
@@ -96,6 +97,9 @@ func _ready() -> void:
 	MapFog.revealed.connect(func(_m: String) -> void: _fog_dirty = true)
 	if EventBus.has_signal("game_loaded"):
 		EventBus.connect("game_loaded", func() -> void: _fog_dirty = true)
+	# Aceitar, abater, cumprir, entregar, carregar: atualiza no próximo quadro
+	# (os spawners ainda vão registrar o abate neste).
+	QuestLog.markers_changed.connect(func() -> void: _refresh_t = 0.0)
 
 func _on_map_changed(_map_id: Variant = null) -> void:
 	# O mapa novo entra na árvore no mesmo frame; espera ele montar.
@@ -103,6 +107,8 @@ func _on_map_changed(_map_id: Variant = null) -> void:
 
 ## (Re)carrega o fundo do mapa atual (usa o cache se já gerado).
 func reload() -> void:
+	_refresh_t = 0.0
+	QuestTarget.prepare_index(get_tree())
 	ground = QuestTarget.find_ground(get_tree())
 	if ground == null or ground.tile_set == null:
 		texture = null
@@ -218,23 +224,14 @@ func _process(delta: float) -> void:
 
 ## Recalcula os alvos das quests ativas (ordem do tracker).
 func refresh_markers() -> void:
-	markers.clear()
-	var from := _player.global_position if _player else Vector2.ZERO
-	var ids := QuestLog.get_active_ids()
-	for i in mini(ids.size(), QuestLog.TRACKER_LIMIT):
-		var t := QuestTarget.find_target(get_tree(), ids[i], from)
-		if t.is_empty():
-			continue
-		markers.append({
-			"quest_id": ids[i], "pos": t["pos"], "kind": t["kind"],
-			"color": QuestTarget.color_for_index(i), "focused": i == 0,
-		})
+	markers = QuestTarget.tracked_markers(get_tree(), _player.global_position if _player else Vector2.ZERO)
 
 ## Pixels de tela por tile no modo atual.
 func px_per_tile() -> float:
 	if mode == Mode.BIG and texture:
 		var ts := Vector2(texture.get_size())
-		return maxf(1.0, minf((size.x - 16.0) / ts.x, (size.y - 16.0) / ts.y))
+		# Mundo inteiro na moldura, mesmo com menos de 1 pixel por célula.
+		return maxf(0.05, minf((size.x - 16.0) / ts.x, (size.y - 16.0) / ts.y))
 	return MINI_PX_PER_TILE
 
 ## Mundo -> coordenada na imagem (em tiles, fracionado).
@@ -273,6 +270,10 @@ func _draw() -> void:
 			if _fog_tex:
 				var fog_tl := top_left + Vector2(_fog_origin - _origin) * s
 				draw_texture_rect(_fog_tex, Rect2(fog_tl, Vector2(_fog_size) * MapFog.CELL * s), false, C_FOG)
+	# Áreas de caça sob os pontos; a acompanhada por cima.
+	for i in range(markers.size() - 1, -1, -1):
+		if markers[i].has("radius"):
+			QuestTarget.draw_area(self, world_to_map(markers[i]["pos"]), area_px(markers[i]), markers[i])
 	var dot := 2.5 if mode == Mode.MINI else 3.5
 	var fog_map := QuestTarget.current_map_id(get_tree()) if show_fog else ""
 	for ex in get_tree().get_nodes_in_group("map_exit"):
@@ -283,6 +284,8 @@ func _draw() -> void:
 			draw_rect(Rect2(p - Vector2(dot + 1, dot + 1), Vector2(dot + 1, dot + 1) * 2.0), C_EXIT)
 	for npc in get_tree().get_nodes_in_group("npc"):
 		if npc is Node2D:
+			if not fog_map.is_empty() and not MapFog.is_revealed(fog_map, Vector2i((npc.global_position / _tile_size).floor())):
+				continue
 			draw_circle(world_to_map(npc.global_position), dot, C_NPC)
 	for e in get_tree().get_nodes_in_group("enemy"):
 		if not (e is Node2D):
@@ -306,6 +309,7 @@ func _draw() -> void:
 	for m in markers:
 		if m["focused"]:
 			_draw_marker(m)
+	_draw_texts()
 	# Moldura de madeira do tema do HUD (assets/ui/medieval_hud_theme.tres);
 	# sem tema, a borda simples de antes.
 	if has_theme_stylebox("frame", "Minimap"):
@@ -342,46 +346,52 @@ func _draw_player() -> void:
 	outline.append(pts[0])
 	draw_polyline(outline, Color(0, 0, 0, 0.9), 1.0)
 
+## Raio da área em pixels do minimapa (no mapa inteiro, nunca minúsculo).
+func area_px(m: Dictionary) -> float:
+	return maxf(9.0, float(m["radius"]) * px_per_tile())
+
+func _inner_rect() -> Rect2:
+	return Rect2(Vector2.ZERO, size).grow(-8.0)
+
+## O alvo está fora da vista? Áreas: quando nem a borda entra na moldura.
+func is_offscreen(m: Dictionary) -> bool:
+	var p := world_to_map(m["pos"])
+	if _inner_rect().has_point(p):
+		return false
+	var inside := p.clamp(_inner_rect().position, _inner_rect().end)
+	return not m.has("radius") or p.distance_to(inside) > area_px(m) - 12.0
+
 func _draw_marker(m: Dictionary) -> void:
 	var p := world_to_map(m["pos"])
-	var col: Color = m["color"]
+	if is_offscreen(m):
+		QuestTarget.draw_arrow(self, _inner_rect(), p, m)
+		return
+	if m.has("radius"):
+		return  # já desenhada como área
 	var focused: bool = m["focused"]
-	var inner := Rect2(Vector2.ZERO, size).grow(-8.0)
 	var k := 6.0 if focused else 4.5
-	if inner.has_point(p):
-		var pts := PackedVector2Array([p + Vector2(0, -k), p + Vector2(k, 0), p + Vector2(0, k), p + Vector2(-k, 0)])
-		draw_colored_polygon(pts, col)
-		var outline := pts.duplicate()
-		outline.append(pts[0])
-		draw_polyline(outline, Color.WHITE if focused else Color(0, 0, 0, 0.9), 1.5 if focused else 1.0)
-		return
-	# Fora da área: seta na borda apontando pro alvo.
-	var center := size / 2.0
-	var dir := (p - center)
-	if dir.length() < 0.001:
-		return
-	dir = dir.normalized()
-	var edge := _clamp_to_rect(center, dir, inner)
-	var side := Vector2(-dir.y, dir.x)
-	var a := k + 2.0
-	var tri := PackedVector2Array([edge + dir * a, edge - dir * a * 0.5 + side * a * 0.8, edge - dir * a * 0.5 - side * a * 0.8])
-	draw_colored_polygon(tri, col)
-	var tri_o := tri.duplicate()
-	tri_o.append(tri[0])
-	draw_polyline(tri_o, Color.WHITE if focused else Color(0, 0, 0, 0.9), 1.0)
+	var pts := PackedVector2Array([p + Vector2(0, -k), p + Vector2(k, 0), p + Vector2(0, k), p + Vector2(-k, 0)])
+	draw_colored_polygon(pts, m["color"])
+	pts.append(pts[0])
+	draw_polyline(pts, Color.WHITE if focused else Color(0, 0, 0, 0.9), 1.5 if focused else 1.0)
 
-## Ponto onde o raio center+dir*t sai do retângulo.
-static func _clamp_to_rect(center: Vector2, dir: Vector2, rect: Rect2) -> Vector2:
-	var t := INF
-	if dir.x > 0.0001:
-		t = minf(t, (rect.end.x - center.x) / dir.x)
-	elif dir.x < -0.0001:
-		t = minf(t, (rect.position.x - center.x) / dir.x)
-	if dir.y > 0.0001:
-		t = minf(t, (rect.end.y - center.y) / dir.y)
-	elif dir.y < -0.0001:
-		t = minf(t, (rect.position.y - center.y) / dir.y)
-	return center + dir * t
+## Pequeno: só o aviso de reposição da missão acompanhada, no rodapé.
+## Grande: nome do alvo e progresso junto de cada área.
+func _draw_texts() -> void:
+	var font := get_theme_default_font()
+	var used: Array[Rect2] = []
+	for m in markers:
+		if mode == Mode.BIG:
+			if not is_offscreen(m):
+				var r := area_px(m) + 5.0 * int(m["stack"]) if m.has("radius") else 7.0
+				var p := world_to_map(m["pos"])
+				QuestTarget.draw_label(self, font, _inner_rect(), Rect2(p - Vector2(r, r), Vector2(r, r) * 2.0), m, QuestTarget.LABEL_FONT, used)
+		elif m["focused"] and not String(m["notice"]).is_empty():
+			var txt := String(m["notice"])
+			var w := font.get_string_size(txt, HORIZONTAL_ALIGNMENT_LEFT, -1, QuestTarget.LABEL_FONT).x
+			var box := Rect2((size.x - w) / 2.0 - 6.0, size.y - 30.0, w + 12.0, 23.0)
+			draw_rect(box, Color(0.05, 0.04, 0.03, 0.82))
+			draw_string(font, box.position + Vector2(6.0, 17.0), txt, HORIZONTAL_ALIGNMENT_LEFT, -1, QuestTarget.LABEL_FONT, Color(m["color"]).lightened(0.35))
 
 ## Posição (local do minimapa) do marcador da quest, ou null. Para testes.
 func marker_for(quest_id: String) -> Variant:

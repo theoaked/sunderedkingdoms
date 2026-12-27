@@ -1,0 +1,157 @@
+{
+ "_doc": "Gerado por tools/build_vehicles.py. base em células; art = recorte opaco [x, y, w, h] em relação ao pivô.",
+ "frame": [
+  208,
+  176
+ ],
+ "pivot": [
+  112,
+  166
+ ],
+ "columns": 4,
+ "sprites": {
+  "cart_bastiao": {
+   "index": 0,
+   "base": [
+    3,
+    1
+   ],
+   "art": [
+    -49,
+    -83,
+    97,
+    82
+   ]
+  },
+  "cart_altarrubra": {
+   "index": 1,
+   "base": [
+    3,
+    1
+   ],
+   "art": [
+    -49,
+    -76,
+    93,
+    75
+   ]
+  },
+  "cart_porto_bruma": {
+   "index": 2,
+   "base": [
+    3,
+    1
+   ],
+   "art": [
+    -49,
+    -78,
+    105,
+    77
+   ]
+  },
+  "cart_solmorto": {
+   "index": 3,
+   "base": [
+    3,
+    1
+   ],
+   "art": [
+    -49,
+    -82,
+    93,
+    81
+   ]
+  },
+  "cart_fortefrio": {
+   "index": 4,
+   "base": [
+    3,
+    1
+   ],
+   "art": [
+    -58,
+    -105,
+    109,
+    101
+   ]
+  },
+  "boat_porto_bruma": {
+   "index": 5,
+   "base": [
+    4,
+    2
+   ],
+   "art": [
+    -66,
+    -137,
+    123,
+    123
+   ]
+  },
+  "boat_enseada": {
+   "index": 6,
+   "base": [
+    4,
+    2
+   ],
+   "art": [
+    -65,
+    -124,
+    114,
+    115
+   ]
+  },
+  "boat_cabo_gelado": {
+   "index": 7,
+   "base": [
+    4,
+    2
+   ],
+   "art": [
+    -70,
+    -135,
+    129,
+    122
+   ]
+  },
+  "sign_anchor": {
+   "index": 8,
+   "base": [
+    1,
+    1
+   ],
+   "art": [
+    -29,
+    -56,
+    33,
+    46
+   ]
+  },
+  "bollard": {
+   "index": 9,
+   "base": [
+    1,
+    1
+   ],
+   "art": [
+    -16,
+    -38,
+    18,
+    27
+   ]
+  },
+  "buoy": {
+   "index": 10,
+   "base": [
+    1,
+    1
+   ],
+   "art": [
+    -17,
+    -39,
+    33,
+    34
+   ]
+  }
+ }
+}

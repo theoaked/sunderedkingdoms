@@ -139,7 +139,7 @@ func _ready() -> void:
 			if eq and eq.has_signal("changed"):
 				eq.changed.connect(_on_equipment_node_changed.bind(eq))
 		"npc":
-			var npc_id := String(p.get("npc_id"))
+			var npc_id := String(p.get_meta("appearance_id", p.get("npc_id")))
 			var e := LpcAppearance.entry("npcs", npc_id)
 			if e.is_empty():
 				_setup_static(SpriteLookup.for_npc(npc_id), false, 0.9)
@@ -498,7 +498,7 @@ func _process(delta: float) -> void:
 	var p := get_parent()
 	if auto_motion and p is CharacterBody2D:
 		set_motion((p as CharacterBody2D).velocity)
-	elif kind == "npc":
+	elif kind == "npc" and not _moving:
 		_npc_look(delta)
 	if _has_lpc:
 		if kind == "player" and not _dead and p.is_in_group("player"):

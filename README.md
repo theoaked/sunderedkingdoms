@@ -1471,7 +1471,7 @@ O texto mostra, nesta ordem:
 ## O mapa
 
 Desde a v7 parte 2 o jogo tem **um mundo contínuo** ("Reinos Partidos",
-mapa `overworld`, 600 × 450 tiles) gerado por script a partir de
+mapa `overworld`, 900 × 600 tiles) gerado por script a partir de
 `data/world_layout.json`, mais a Cripta e a Caverna (mapas separados,
 entrando por escada). Visão geral (norte em cima):
 
@@ -1496,8 +1496,8 @@ entrando por escada). Visão geral (norte em cima):
 | **Cratera da Estrela Caída** (extremo nordeste) | passagens 70–76 → bordas 74–88 → coração 86–100 | — | — | — | Coração da Cratera, Abismo de Cinzas |
 
 - **Estradas** ligam cidades e vilarejos (calçada entre cidades, terra
-  entre vilarejos, pontes sobre o rio). Perto da estrada (até 14 tiles) o
-  level é o mais baixo do bioma; de 15 a 34 tiles ("ermos") sobe; além
+  entre vilarejos, pontes sobre o rio). Perto da estrada (até 20 tiles) o
+  level é o mais baixo do bioma; de 21 a 50 tiles ("ermos") sobe; além
   disso ("profundezas") é o mais alto. Sair da estrada é mais perigoso.
 - **Cidades** têm muralha, portões, casas, poço e barracas; o **porto**
   tem cais no mar; **vilarejos** têm cerca e casas. Dentro deles é **zona
@@ -1610,8 +1610,10 @@ mobs na entrada → nas partes fundas.
   rápido** para builds fortes no level da faixa (ver
   [`docs/resumo_manha.md`](docs/resumo_manha.md)).
 - **Respawn**:
-  - mobs normais: 90 s + 9 s por level acima do 1 (máximo 180 s);
-  - elites (Troll, Troll das Cavernas…): 300 s;
+  - mobs normais: de 20 s (level 1) a 40 s (level 60 em diante);
+  - elites (Troll, Troll das Cavernas…): 60 s, com a luta por perto encerrada;
+  - o prazo conta em tempo de jogo desde a morte e continua ao trocar de
+	mapa ou carregar a partida. Nada renasce colado em você;
   - chefes: só **ao sair e entrar de novo na dungeon** (o mapa é recriado) —
 	ou depois de ~10 min se você ficar lá dentro.
 - Morrer dentro de uma dungeon leva você de volta à cidade.
@@ -1790,7 +1792,7 @@ barra de magias, tracker, ouro, selo, toasts e barra de chefe (v8):
 
 **Mapa-múndi** (`M` / `R3`, v7 parte 2; desde a v8 é a aba **Mapa** do
 [menu](#menu-de-personagem-abas)): o mapa atual inteiro (no mundo,
-os 600 × 450 tiles) com névoa nas áreas não visitadas, nomes dos biomas,
+os 900 × 600 tiles) com névoa nas áreas não visitadas, nomes dos biomas,
 ícones e nomes dos lugares já visitados, escadas, marcadores de quest e a
 sua posição. Pausa o jogo. Controles na [tabela de
 controles](#teclado-e-mouse). A névoa é salva no save (campo `map_fog`).
@@ -1885,6 +1887,29 @@ Cripta (nv 12–14) é bem mais forte que o da entrada (nv 5–7).
 
 O tempo de respawn automático usa o **level real** do mob (o sorteado;
 corrigido na v7 parte 2).
+
+### Caçadas, viagens e a oficina de Duna Partida
+
+- **Áreas de caça**: a missão de abate mostra uma área aproximada no minimapa
+  e no mapa-múndi, na cor da missão, com alvo e progresso. A área fica
+  tracejada, com o tempo de reposição, quando o grupo se esgota e não há outro.
+  Fora do minimapa, uma seta indica a direção. A área não abre a névoa nem
+  libera viagens. Cada missão externa tem um grupo com inimigos suficientes.
+- **Veículos**: as oito paradas de viagem têm carroça, trenó ou barco próprio.
+- **Oficina de Duna Partida**: o Coureiro Baltar atende em Duna Partida, a
+  leste de Solmorto; Davi assumiu o balcão do Bastião. As seis ampliações de
+  dez espaços (até 80) valem em qualquer oficina. Com 80 espaços, Baltar
+  oferece *O bolso que engoliu a estrada*: a Bolsa das Mil Dobras, saque
+  garantido do Barão Corvo, rende +20 espaços permanentes uma única vez.
+
+### Criaturas neutras
+
+Morcego, Slime, Javali Selvagem, Slime de Gelo e Chacal ficam tranquilos no
+mundo aberto. A placa deles tem um **anel âmbar**. Passar perto ou travar a
+mira não inicia combate, e invocações os ignoram. Ao levar dano, só aquele
+animal reage. Ele se acalma depois de voltar ao ponto de origem. Dentro das
+masmorras essas espécies continuam agressivas. Para mudar a lista, edite
+`"neutral": true` em `data/mobs.json`.
 
 ### Mobs por bioma (v7 parte 3)
 
@@ -2165,7 +2190,7 @@ falhas**, save isolado):
 | `check_legendaries_v7.gd` | os 15 lendários: esquema, arte, efeitos, único por save | 445 ok |
 | `check_v7_integration.gd` | regiões × lendários no jogo real (drop, corpo, save, magia de área, loja) | 52 ok |
 | `check_overworld_v7.gd` | mundo grande: layout, atlas, tudo alcançável a pé, regiões, spawners, placas (inclusive desembarques), entradas abertas, migração | 227 ok |
-| `check_perf_v7.gd` | desempenho num mapa sintético 600 × 450. **Precisa de `--fixed-fps 60`** antes do `--script` | 55 ok |
+| `check_perf_v7.gd` | desempenho num mapa sintético 900 × 600. **Precisa de `--fixed-fps 60`** antes do `--script` | 55 ok |
 | `check_mobs_v7_n1.gd` / `_n2.gd` / `_v.gd` | (v7 parte 3) mobs novos e variantes: nasce, anima, placa, ataca, morre, cadáver, loot | 295 / 223 / 498 ok |
 | `sim_balance_v7.gd` | simulação dos pools de `biome_mobs` (só alerta) | 0 alertas |
 | `check_hud_v8.gd` | (v8) orbes, vigor, XP, faixa de nível, selo, nada se sobrepõe (com `--shots=` sem `--headless`: prints) | 142 ok |

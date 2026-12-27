@@ -73,7 +73,7 @@ static func pick_target(caster: Node2D, target_point: Vector2, max_range: float,
 			best_d = d
 	if best == null:
 		# Nada perto da mira: o mais perto do conjurador no alcance.
-		var near := enemies_near(caster.get_tree(), caster.global_position, max_range)
+		var near := enemies_near(caster.get_tree(), caster.global_position, max_range).filter(func(e): return not Enemy.node_is_calm(e))
 		if not near.is_empty():
 			best = near[0]
 	return best

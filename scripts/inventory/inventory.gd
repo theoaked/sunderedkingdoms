@@ -11,7 +11,9 @@ class_name Inventory
 
 const SLOTS_COUNT := 20
 const EXPANSION_SIZE := 10
-const EXPANSION_PRICES := [500, 1500, 3500, 7500]
+const EXPANSION_PRICES := [500, 1500, 3500, 7500, 12000, 18000]
+const PAID_CAPACITY := 80
+const SPECIAL_SLOTS := 20
 const MAX_STACK := 99
 
 signal changed
@@ -52,6 +54,11 @@ func _upgrades() -> int:
 func expansion_price() -> int:
 	var n := _upgrades()
 	return EXPANSION_PRICES[n] if n >= 0 and n < EXPANSION_PRICES.size() else 0
+
+func fit_special_bag() -> void:
+	if slots.size() == PAID_CAPACITY:
+		_resize_bag(PAID_CAPACITY + SPECIAL_SLOTS)
+		changed.emit()
 
 func expand_bag() -> bool:
 	var price := expansion_price()
@@ -278,7 +285,7 @@ func serialize() -> Dictionary:
 		var slot: Dictionary = slots[i]
 		if slot.has("item_id"):
 			packed.append({"index": i, "item_id": slot["item_id"], "count": slot["count"]})
-	return {"bag_upgrades": _upgrades(), "slots": packed, "bank": bank.duplicate(), "gold": gold, "quick": quick.duplicate()}
+	return {"bag_upgrades": mini(_upgrades(), EXPANSION_PRICES.size()), "special_bag": slots.size() > PAID_CAPACITY, "slots": packed, "bank": bank.duplicate(), "gold": gold, "quick": quick.duplicate()}
 
 func deserialize(data: Dictionary) -> void:
 	slots.clear()
@@ -289,7 +296,10 @@ func deserialize(data: Dictionary) -> void:
 			if ItemDB.has_item(id) and ItemDB.get_item(id).get("type") != "currency" and int(stored[id]) > 0:
 				bank[id] = int(stored[id])
 	var upgrades := clampi(int(data.get("bag_upgrades", 0)), 0, EXPANSION_PRICES.size())
-	_resize_bag(SLOTS_COUNT + EXPANSION_SIZE * upgrades)
+	var capacity := SLOTS_COUNT + EXPANSION_SIZE * upgrades
+	if capacity == PAID_CAPACITY and data.get("special_bag", false):
+		capacity += SPECIAL_SLOTS
+	_resize_bag(capacity)
 	for entry: Dictionary in data.get("slots", []):
 		var idx := int(entry.get("index", -1))
 		if idx < 0 or idx >= slots.size():

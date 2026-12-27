@@ -136,6 +136,27 @@ func tier(item_id: String) -> String:
 		return "rare"
 	return "epic"
 
+const TYPE_ORDER := ["weapon", "armor", "helmet", "shield", "shoulders", "gloves", "belt", "legs", "boots", "ring", "elemental", "passive", "potion", "misc", "quest"]
+const RARITY_ORDER := ["legendary", "epic", "rare", "uncommon", "common", "quest"]
+
+func _type_rank(id: String) -> int:
+	var t := String(get_equip(id).get("slot", get_item(id).get("type", "misc")))
+	var r := TYPE_ORDER.find(t)
+	return r if r >= 0 else TYPE_ORDER.size()
+
+## Ordem total por tipo de item, independente da pilha que acabou de esvaziar.
+func sort_before(a: String, b: String, mode: String) -> bool:
+	var ia := get_item(a)
+	var ib := get_item(b)
+	var diff := 0
+	match mode:
+		"type": diff = _type_rank(a) - _type_rank(b)
+		"rarity": diff = RARITY_ORDER.find(tier(a)) - RARITY_ORDER.find(tier(b))
+		"value": diff = int(ib.get("value", 0)) - int(ia.get("value", 0))
+	if diff == 0:
+		diff = String(ia.get("name", a)).naturalnocasecmp_to(String(ib.get("name", b)))
+	return a < b if diff == 0 else diff < 0
+
 func tier_color(item_id: String) -> String:
 	return String(TIERS.get(tier(item_id), TIERS["common"])[1])
 

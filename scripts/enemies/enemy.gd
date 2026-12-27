@@ -24,6 +24,12 @@ class_name Enemy
 ## play_attack(dir), play_shoot(dir), play_hurt(), play_death() →
 ## signal death_finished.
 ##
+## NEUTRALIDADE: espécie com `"neutral": true` no mobs.json fica tranquila
+## (`is_calm()`) e só passeia perto da origem. Dano de qualquer fonte provoca
+## apenas ESTE animal, que reage ao autor. Volta a ficar tranquilo ao
+## terminar o retorno à origem ou ao renascer. Dentro de masmorras todas as
+## espécies continuam agressivas.
+##
 ## LEVEL DO MOB (v7). Cada mob tem um `level` próprio. O EnemySpawner sorteia
 ## o level na faixa da região (`WorldRegions`, data/regions.json) ou usa o
 ## `fixed_level` dele; mob sem level pré-setado (lacaio de chefe, mob posto à
@@ -63,6 +69,8 @@ const MAX_COLLISION := 26.0
 
 ## Emitido ao terminar cada passo (célula nova). Contrato v4.
 signal stepped(cell: Vector2i)
+## Neutro provocado que desistiu da perseguição (o spawner o leva de volta).
+signal gave_up
 
 @export var enemy_id: String = "rat"
 @export var move_speed: float = 60.0
@@ -125,6 +133,15 @@ var _path_goal := Vector2i(-99999, -99999)
 var _steps_since_path := 0
 var _repath_wait := 0.0
 
+## Passeio da criatura tranquila: raio (células) e pausa entre passos (s).
+const WANDER_RADIUS := 3
+const WANDER_SPEED := 0.45
+var neutral := false
+var _provoked := false
+var _aggressor: Node2D
+var _home := Vector2i.ZERO
+var _wander_wait := 0.0
+
 func _ready() -> void:
 	add_to_group("enemy")
 	_mover = GridMover.new(self)
@@ -135,6 +152,9 @@ func _ready() -> void:
 	# Aplicar config DEPOIS de conectar signals: _apply_mob_config chama
 	# stats.refresh() pra a HPBar receber os valores corretos.
 	_apply_mob_config()
+	neutral = bool(MobDB.get_mob(enemy_id).get("neutral", false)) and not _in_dungeon()
+	_home = Grid.world_to_cell(global_position)
+	_wander_wait = randf_range(1.0, 5.0)
 	_voice = EnemyVoice.new(enemy_id, rank == "boss")
 	_base_color = body.color if body else Color.WHITE
 	hp_bar.max_value = stats.max_hp
@@ -251,6 +271,7 @@ func _physics_process(delta: float) -> void:
 		return
 	_attack_cd = maxf(0.0, _attack_cd - delta)
 	_repath_wait = maxf(0.0, _repath_wait - delta)
+	_wander_wait = maxf(0.0, _wander_wait - delta)
 	if _slow_time > 0.0:
 		_slow_time = maxf(0.0, _slow_time - delta)
 		if _slow_time == 0.0:
@@ -279,8 +300,55 @@ func get_cell() -> Vector2i:
 func is_moving() -> bool:
 	return _mover != null and _mover.moving
 
+func _in_dungeon() -> bool:
+	var n := get_parent()
+	while n != null:
+		if n is GameMap:
+			return (n as GameMap).is_dungeon
+		n = n.get_parent()
+	return false
+
+## Neutro que ninguém atacou: não é alvo de ataques automáticos.
+func is_calm() -> bool:
+	return neutral and not _provoked
+
+## Vale para qualquer nó (alvos de testes e aliados não têm `is_calm`).
+static func node_is_calm(n: Node) -> bool:
+	return n != null and n.has_method("is_calm") and bool(n.call("is_calm"))
+
+func provoke(source: Node) -> void:
+	if not neutral or _dying:
+		return
+	if source is Node2D and (source.is_in_group("player") or source.is_in_group("ally")):
+		_aggressor = source
+	if not _provoked:
+		_provoked = true
+		_voice.play(global_position, EnemyVoice.Cue.ALERT)
+	_engaged = true
+
+func calm_down() -> void:
+	_provoked = false
+	_aggressor = null
+	_engaged = false
+
+func _wander(left: float) -> void:
+	_path.clear()
+	if _wander_wait > 0.0:
+		return
+	_wander_wait = randf_range(1.5, 5.0)
+	var d: Vector2i = Grid.DIRS8[randi() % 4]
+	var c := _mover.cell + d
+	if Grid.cell_distance(c, _home) > WANDER_RADIUS or not Grid.has_map() \
+			or WorldRegions.is_safe(WorldRegions.region_at(WorldManager.current_map_id, c)):
+		return
+	if _mover.try_step(d, get_move_speed() * WANDER_SPEED) and left > 0.0:
+		_mover.tick(left)
+
 ## Decide o próximo passo/ataque (só parado no centro de um tile).
 func _think(left: float) -> void:
+	if is_calm():
+		_wander(left)
+		return
 	_target = _pick_target()
 	if _target == null:
 		_path.clear()
@@ -300,6 +368,11 @@ func _think(left: float) -> void:
 	elif not taunted and (not _engaged or distance > aggro_range * CHASE_MULT):
 		_engaged = false
 		_path.clear()
+		if neutral:
+			if gave_up.get_connections().is_empty():
+				calm_down()
+			else:
+				gave_up.emit()
 		return
 	var my := _mover.cell
 	var tc := Grid.cell_of(_target)
@@ -322,6 +395,11 @@ func _think(left: float) -> void:
 ## (grupo "ally", só dentro do aggro). Player com o modificador
 ## `untargetable` (forma de sombra) é ignorado.
 func _pick_target() -> Node2D:
+	if neutral and is_instance_valid(_aggressor) and _aggressor.is_inside_tree():
+		# Reage a quem atacou, enquanto essa fonte existir e puder ser alvo.
+		var ast := _aggressor.get_node_or_null("Stats") as Stats
+		if ast != null and not ast.is_dead and ast.get_mod("untargetable") <= 0.0:
+			return _aggressor
 	var best: Node2D = null
 	var best_d := INF
 	var p := get_tree().get_first_node_in_group("player") as Node2D
@@ -510,7 +588,8 @@ func apply_slow(factor: float, duration: float) -> void:
 
 ## O Visual já escuta Stats.damaged e chama play_hurt sozinho; aqui só o
 ## flash do placeholder (Body) quando não há Visual/arte.
-func _on_damaged(_amount: int, _source: Node) -> void:
+func _on_damaged(_amount: int, source: Node) -> void:
+	provoke(source)
 	GameAudio.at("hit", global_position, -3)
 	if body == null or not body.visible:
 		return

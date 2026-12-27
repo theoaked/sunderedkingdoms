@@ -57,11 +57,23 @@ func _check_maps() -> void:
 		"deserto":Vector2i(105,150), "tribo":Vector2i(180,115), "vila":Vector2i(-41,120),
 		"entrada":Vector2i(140,175), "comercio":Vector2i(-9,-15), "banco":Vector2i(111,-192),
 		"guilda":Vector2i(99,128)}
+	# Carregada aqui: usa autoloads, que não existem quando este script compila.
+	var geo: Script = load("res://scripts/world/geography.gd")
+	# Células da geografia 600 × 450; a tabela da migração dá as atuais.
+	for place in places:
+		places[place] = geo.to_new(places[place])
 	camera.zoom = Vector2.ONE
+	await capture("corte",Vector2(-28,-9)*32)
+	await capture("oficinas",Vector2(-7,-18)*32)
 	await capture("bairro", Vector2(0,-17*32))
-	await capture("mercado", Vector2(220,-18)*32)
-	await capture("aldeia", Vector2(-50,120)*32)
+	await capture("mercado", Vector2(geo.to_new(Vector2i(220,-18)))*32)
+	await capture("aldeia", Vector2(geo.to_new(Vector2i(-50,120)))*32)
 	camera.zoom = Vector2(2,2)
+	for s in JSON.parse_string(FileAccess.get_file_as_string("res://data/world_layout.json")).settlements:
+		if s.type in ["city","port"]:
+			var center := Vector2i(int(s.cell[0]),int(s.cell[1]))
+			var hall := center + Vector2i(-28 if s.id == "bastiao" else -26,-12)
+			await capture("palacio_"+s.id,Vector2(hall*32+Vector2i(16,0)))
 	for place in places:
 		await capture(place, Vector2(places[place]*32))
 	camera.zoom = Vector2(4,4)

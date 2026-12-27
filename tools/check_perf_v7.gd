@@ -4,7 +4,7 @@ extends SceneTree
 ## >>> RODE COM `--fixed-fps 60` (antes do --script). Sem ele a checagem
 ## >>> recusa rodar e sai com código 1 explicando o motivo.
 ##
-## Monta um mapa SINTÉTICO do tamanho do overworld (600 × 450 células, ~400
+## Monta um mapa SINTÉTICO do tamanho do overworld (900 × 600 células, ~800
 ## spawners, ~330 regiões injetadas no WorldRegions — nada disso é salvo em
 ## disco), troca o mapa do jogo por ele e anda com o player de ponta a ponta
 ## (diagonal + reta) medindo o tempo de cada frame. Também confere:
@@ -27,9 +27,9 @@ extends SceneTree
 ##
 ## Recusa rodar no save padrão. Sai com código 1 se algo falhar.
 
-const W := 600
-const H := 450
-const N_SPAWNERS := 400
+const W := 900
+const H := 600
+const N_SPAWNERS := 800
 const N_SUBREGIONS := 300
 const MAP_ID := "synthetic"
 ## Limite de mobs vivos ao mesmo tempo (o raio de 40 células cobre ~4% do mapa).
@@ -474,7 +474,7 @@ func _check_after_walk(p: Node2D, spawners: Array) -> void:
 		# Respawn usa o level real (sorteado), não o base do mobs.json.
 		if mob:
 			far.last_level = 12
-			var exp := clampf(90.0 + 11 * 9.0, 90.0, 180.0)
+			var exp := 20.0 + 11 * 20.0 / 59.0
 			if String(far.get_rank()) == "normal" and far.respawn_delay < 0.0:
 				_check(is_equal_approx(far.get_respawn_delay(), exp), "respawn pelo level real 12: %.0f s (esperado %.0f)" % [far.get_respawn_delay(), exp])
 		_tp(p, back)

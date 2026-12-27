@@ -1,0 +1,71 @@
+[
+  {
+    "entry_ms": 2967.252,
+    "frame_mean_ms": 10.026,
+    "frame_median_ms": 9.886,
+    "frame_p95_ms": 11.388,
+    "godot": "4.6.2-stable (official)",
+    "gpu": "NVIDIA GeForce RTX 5070 Ti",
+    "map_open_ms": [
+      18.392,
+      12.786,
+      13.357
+    ],
+    "physics_hz": 60,
+    "renderer": "gl_compatibility",
+    "resolution": [
+      1280,
+      720
+    ],
+    "static_bytes": 220395868,
+    "static_peak_bytes": 241784149,
+    "video_bytes": 144773411,
+    "vsync": 0
+  },
+  {
+    "entry_ms": 2934.12,
+    "frame_mean_ms": 9.965,
+    "frame_median_ms": 9.883,
+    "frame_p95_ms": 11.574,
+    "godot": "4.6.2-stable (official)",
+    "gpu": "NVIDIA GeForce RTX 5070 Ti",
+    "map_open_ms": [
+      17.976,
+      12.671,
+      12.76
+    ],
+    "physics_hz": 60,
+    "renderer": "gl_compatibility",
+    "resolution": [
+      1280,
+      720
+    ],
+    "static_bytes": 220393528,
+    "static_peak_bytes": 241781921,
+    "video_bytes": 144773411,
+    "vsync": 0
+  },
+  {
+    "entry_ms": 2920.819,
+    "frame_mean_ms": 9.984,
+    "frame_median_ms": 9.886,
+    "frame_p95_ms": 12.093,
+    "godot": "4.6.2-stable (official)",
+    "gpu": "NVIDIA GeForce RTX 5070 Ti",
+    "map_open_ms": [
+      17.783,
+      12.681,
+      13.02
+    ],
+    "physics_hz": 60,
+    "renderer": "gl_compatibility",
+    "resolution": [
+      1280,
+      720
+    ],
+    "static_bytes": 220395992,
+    "static_peak_bytes": 241784345,
+    "video_bytes": 144773411,
+    "vsync": 0
+  }
+]

@@ -1,0 +1,94 @@
+{
+  "before1": {
+    "entry_ms": 3446.789,
+    "frame_mean_ms": 9.492,
+    "frame_median_ms": 9.551,
+    "frame_p95_ms": 10.034,
+    "godot": "4.6.2-stable (official)",
+    "gpu": "NVIDIA GeForce RTX 5070 Ti",
+    "map_open_ms": [
+      25.699,
+      12.465,
+      12.873
+    ],
+    "physics_hz": 60,
+    "renderer": "gl_compatibility",
+    "resolution": [
+      1280,
+      720
+    ],
+    "static_bytes": 223151602,
+    "static_peak_bytes": 243603600,
+    "video_bytes": 144773411,
+    "vsync": 0
+  },
+  "before2": {
+    "entry_ms": 3281.537,
+    "frame_mean_ms": 9.571,
+    "frame_median_ms": 9.668,
+    "frame_p95_ms": 10.263,
+    "godot": "4.6.2-stable (official)",
+    "gpu": "NVIDIA GeForce RTX 5070 Ti",
+    "map_open_ms": [
+      17.57,
+      12.531,
+      12.692
+    ],
+    "physics_hz": 60,
+    "renderer": "gl_compatibility",
+    "resolution": [
+      1280,
+      720
+    ],
+    "static_bytes": 223153578,
+    "static_peak_bytes": 244542115,
+    "video_bytes": 138382835,
+    "vsync": 0
+  },
+  "fim1": {
+    "entry_ms": 4500.836,
+    "frame_mean_ms": 10.214,
+    "frame_median_ms": 10.184,
+    "frame_p95_ms": 11.509,
+    "godot": "4.6.2-stable (official)",
+    "gpu": "NVIDIA GeForce RTX 5070 Ti",
+    "map_open_ms": [
+      25.954,
+      17.604,
+      17.623
+    ],
+    "physics_hz": 60,
+    "renderer": "gl_compatibility",
+    "resolution": [
+      1280,
+      720
+    ],
+    "static_bytes": 332819687,
+    "static_peak_bytes": 381060788,
+    "video_bytes": 147863639,
+    "vsync": 0
+  },
+  "fim2": {
+    "entry_ms": 4537.324,
+    "frame_mean_ms": 10.327,
+    "frame_median_ms": 10.274,
+    "frame_p95_ms": 11.977,
+    "godot": "4.6.2-stable (official)",
+    "gpu": "NVIDIA GeForce RTX 5070 Ti",
+    "map_open_ms": [
+      22.988,
+      17.574,
+      17.534
+    ],
+    "physics_hz": 60,
+    "renderer": "gl_compatibility",
+    "resolution": [
+      1280,
+      720
+    ],
+    "static_bytes": 332823175,
+    "static_peak_bytes": 381062636,
+    "video_bytes": 149993831,
+    "vsync": 0
+  }
+}

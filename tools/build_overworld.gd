@@ -4,13 +4,15 @@ extends SceneTree
 ## exatamente o mesmo mapa.
 ##
 ## Gera / atualiza:
-##   - scenes/world/overworld_tiles.tscn   (Ground + Objects, ~600 x 450)
+##   - scenes/world/overworld_tiles.tscn   (Ground + Objects, 900 x 600)
 ##   - scenes/world/world_overworld.tscn   (mapa `overworld`: NPCs e nós da
 ##     cidade da v6, placas, zonas seguras, entradas de dungeon, spawners e,
 ##     desde a v7 parte 5, os NPCs das cidades/vilarejos novos e os
 ##     cocheiros/barqueiros da viagem rápida — `npcs` e `travel` do layout)
 ##   - data/regions.json                   (regiões do overworld; Cripta e
 ##     Caverna ficam como estão)
+##   - data/hunt_sites.json                (grupos de caça das missões de
+##     abate: `hunt_sites` do layout + espécie/quantidade de quests.json)
 ##   - assets/tiles/world_tileset.tres      (source 1 = biome_tiles.png, com
 ##     colisão lida de assets/tiles/biome_tiles.json; só se ainda não existir
 ##     ou com `--tileset`)
@@ -49,6 +51,8 @@ const TOWN_BUILDER := "res://tools/build_town_tiles.gd"
 const TILES_SCENE := "res://scenes/world/overworld_tiles.tscn"
 const WORLD_SCENE := "res://scenes/world/world_overworld.tscn"
 const REGIONS_PATH := "res://data/regions.json"
+const QUESTS_PATH := "res://data/quests.json"
+const HUNT_SITES_PATH := "res://data/hunt_sites.json"
 const TILE := 32
 const BIOME_SOURCE := 1
 
@@ -91,6 +95,21 @@ const SPAWN_CHANCE := {"road": 0.5, "wild": 0.75, "deep": 0.85, "pass": 1.0, "ri
 const SPAWN_MIN_DIST := 6
 ## Distância mínima (células) entre spawner e cidade/vilarejo/entrada.
 const SPAWN_KEEPOUT := 10
+## Portão norte do Bastião: nenhum ponto de surgimento de criatura agressiva
+## a menos disto. Um mob vai no máximo a 22,5 células do ponto dele
+## (EnemySpawner: leash_range 360 px × LEASH_MULT 2).
+const NORTH_GATE := Vector2i(0, -23)
+const GATE_CLEAR := 24
+## Folga em volta dos desembarques do barco.
+const LANDING_KEEPOUT := 12
+## Folga entre uma clareira do layout e os pontos de surgimento.
+const CLEARING_KEEPOUT := 4
+## Grupos de caça: distância mínima à estrada e espaçamentos tentados, do
+## mais folgado ao mínimo (comum / elite / acampamento e ruína).
+const HUNT_ROAD_GAP := 4
+const HUNT_GAPS := [9, 8, 7, 6]
+const HUNT_GAPS_ELITE := [20, 18, 16, 14]
+const HUNT_GAPS_INNER := [7, 6, 5, 4]
 
 const OBJ_NAMES := ["desert_rock", "cactus_0", "cactus_1", "palm_tree", "desert_skull", "snow_rock",
 	"ice_crystal", "pine_snow_0", "pine_snow_1", "crystal_glow", "meteor_rock", "tall_tree_0",
@@ -216,7 +235,7 @@ item_id = "healing_herb"
 count = 1
 
 [node name="HerbPickup3" parent="." instance=ExtResource("4_pickup")]
-position = Vector2(-1104, 144)
+position = Vector2(-1392, 80)
 item_id = "healing_herb"
 count = 1
 
@@ -226,14 +245,15 @@ item_id = "healing_herb"
 count = 1
 """
 
-## Spawners da cidade da v6: [nome, posição px, mob_id].
+## Spawners da cidade da v6: [nome, posição px, mob_id]. Os citados em
+## `nodes` de um grupo de caça trocam de posição (`_town_moved`).
 const TOWN_SPAWNERS := [
 	["RatSpawn1", Vector2(-48, 784), "rat"], ["RatSpawn2", Vector2(80, 784), "rat"],
 	["RatSpawn3", Vector2(16, 880), "rat"], ["SlimeSpawn1", Vector2(-944, 752), "slime"],
 	["SlimeSpawn2", Vector2(-816, 816), "slime"], ["BatSpawn1", Vector2(-880, 688), "bat"],
 	["WolfSpawn1", Vector2(-144, -1072), "wolf"], ["WolfSpawn2", Vector2(48, -1104), "wolf"],
-	["SpiderSpawn1", Vector2(-48, -1168), "spider"], ["SpiderSpawn2", Vector2(-1168, 48), "spider"],
-	["SpiderSpawn3", Vector2(-1040, 144), "spider"], ["SpiderSpawn4", Vector2(848, 752), "spider"],
+	["SpiderSpawn1", Vector2(592, -1712), "spider"], ["SpiderSpawn2", Vector2(-1488, -48), "spider"],
+	["SpiderSpawn3", Vector2(-1424, 144), "spider"], ["SpiderSpawn4", Vector2(848, 752), "spider"],
 	["SkeletonSpawn1", Vector2(-1040, -752), "skeleton"], ["SkeletonSpawn2", Vector2(-848, -816), "skeleton"],
 	["BatSpawn2", Vector2(-1008, -848), "bat"], ["GoblinSpawn1", Vector2(816, -1008), "goblin"],
 	["GoblinSpawn2", Vector2(880, -752), "goblin"], ["GoblinArcherSpawn", Vector2(912, -880), "goblin_archer"],
@@ -241,9 +261,14 @@ const TOWN_SPAWNERS := [
 	["OrcSpawn", Vector2(1072, -80), "orc"],
 ]
 
-var W := 600
-var H := 450
-var ORIGIN := Vector2i(-110, -230)
+## Os limites de bioma, costa e montanha foram desenhados numa grade de
+## REF_SIZE células; o terreno converte cada célula para ela, então o mapa
+## pode crescer sem redesenhar as fronteiras.
+const REF_SIZE := Vector2(600, 450)
+
+var W := 900
+var H := 600
+var ORIGIN := Vector2i(-165, -307)
 
 var _layout: Dictionary
 var _rng := RandomNumberGenerator.new()
@@ -280,6 +305,9 @@ var _safe_zones: Array = []         # {id, rect: Rect2i}
 var _exits: Array = []              # {id, name, cell, map_id}
 var _spawners: Array = []           # {name, cell, mob_id, pool}
 var _spawn_cells: Dictionary = {}
+var _chest_cells: Array[Vector2i] = []
+var _hunts: Array = []              # {site, mob_id, count, points}
+var _town_moved: Dictionary = {}    # nó da cidade -> {cell, site}
 var _camp_spawn: Array = []         # [cell, pool]
 var _ruin_spawn: Array = []
 var _passes: Array = []             # {id, name, a: Vector2i, b: Vector2i, rect: Rect2i}
@@ -347,17 +375,25 @@ func _run() -> int:
 	_paint_roads()
 	_apply_plan()
 	_decorate()
+	_reserve_points(3)
+	_place_landmarks()
+	_reserve_points(1)
 	_step("pintura")
-	_compute_walk_and_reach()
-	_place_spawners()
 	_expand_districts()
-	_compute_blend()
+	_open_clearings()
 	_compute_walk_and_reach()
-	_move_border_spawners()
+	_step("bairros e alcance")
+	# Os grupos de caça escolhem o lugar antes da fauna sorteada.
+	_place_hunts()
+	_place_spawners()
 	_step("spawners (%d)" % _spawners.size())
+	_compute_blend()
 	_place_npcs()
 	_step("npcs (%d)" % _npcs.size())
 	err = _write_regions()
+	if err != OK:
+		return 1
+	err = _write_hunt_sites()
 	if err != OK:
 		return 1
 	err = _write_tiles_scene()
@@ -513,29 +549,35 @@ func _compute_terrain() -> void:
 		pass_dirs.append(Vector2(float(p["dir"][0]), float(p["dir"][1])).normalized())
 	var rivers: Array = _layout.get("rivers", [])
 	var lakes: Array = _layout.get("lakes", [])
+	var sx := W / REF_SIZE.x
+	var sy := H / REF_SIZE.y
+	var river_mult := (sx + sy) / 2.0
 	for v in H:
 		for u in W:
 			var g := Vector2i(u, v) + ORIGIN
 			var i := v * W + u
-			var nw := _n_warp.get_noise_2d(u, v)
-			var nw2 := _n_warp.get_noise_2d(u + 1000, v + 500)
+			# Coordenadas na grade de referência (fronteiras proporcionais).
+			var ru := u / sx
+			var rv := v / sy
+			var nw := _n_warp.get_noise_2d(ru, rv)
+			var nw2 := _n_warp.get_noise_2d(ru + 1000, rv + 500)
 			# --- bioma (bordas orgânicas)
 			var b: int = B.PLAINS
 			var dcr := Vector2(g - cc).length() + _n_detail.get_noise_2d(u, v) * 2.0
 			if dcr < cr + ring:
 				b = B.CATACLYSM
-			elif v < 125 + nw * 26.0:
+			elif rv < 125 + nw * 26.0:
 				b = B.SNOW
-			elif v > 320 + nw2 * 24.0 and u < 430 + nw * 20.0:
+			elif rv > 320 + nw2 * 24.0 and ru < 430 + nw * 20.0:
 				b = B.DESERT
-			elif u < 205 + nw2 * 26.0:
+			elif ru < 205 + nw2 * 26.0:
 				b = B.FOREST
 			_biome[i] = b
 			# --- terreno
 			var t: int = T.LAND
-			var east := 572.0 + _n_warp.get_noise_1d(v * 1.7) * 12.0
-			var south := 427.0 + _n_warp.get_noise_1d(u * 1.7 + 3000.0) * 10.0
-			var dsea := minf(east - u, south - v)
+			var east := 572.0 + _n_warp.get_noise_1d(rv * 1.7) * 12.0
+			var south := 427.0 + _n_warp.get_noise_1d(ru * 1.7 + 3000.0) * 10.0
+			var dsea := minf((east - ru) * sx, (south - rv) * sy)
 			if dsea < -3.0:
 				t = T.SEA_DEEP
 			elif dsea < 0.0:
@@ -558,12 +600,16 @@ func _compute_terrain() -> void:
 					var rel := Vector2(g - cc)
 					var along := rel.dot(d)
 					var perp := absf(rel.x * d.y - rel.y * d.x)
-					if along > cr - 10.0 and along < cr + ring + 4.0 and perp <= 2.5:
+					if along > cr - 10.0 and along < cr + ring + 4.0 and perp <= 3.5:
 						t = T.PASS
 			if t == T.LAND or t == T.BEACH:
-				for river: Array in rivers:
+				for ri in rivers.size():
+					var river: Array = rivers[ri]
+					if not _near_polyline(Vector2(g), river, 8.0):
+						continue
 					var dr := _dist_polyline(Vector2(g), river)
 					var wdeep := 1.6 + _n_detail.get_noise_2d(u * 0.5, v * 0.5) * 0.8
+					wdeep *= river_mult
 					if dr < wdeep:
 						t = T.WATER
 					elif dr < wdeep + 1.5:
@@ -605,6 +651,14 @@ func _force_area(c: Vector2i, half: Vector2i, b: int, t: int) -> void:
 			var i := _idx(g)
 			_biome[i] = b
 			_terr[i] = t
+
+## Teste barato (caixa de cada trecho) antes de `_dist_polyline`.
+func _near_polyline(p: Vector2, pts: Array, margin: float) -> bool:
+	for k in pts.size() - 1:
+		if p.x >= minf(pts[k][0], pts[k + 1][0]) - margin and p.x <= maxf(pts[k][0], pts[k + 1][0]) + margin \
+				and p.y >= minf(pts[k][1], pts[k + 1][1]) - margin and p.y <= maxf(pts[k][1], pts[k + 1][1]) + margin:
+			return true
+	return false
 
 func _dist_polyline(p: Vector2, pts: Array) -> float:
 	var best := INF
@@ -656,6 +710,16 @@ func _plan_structures() -> void:
 	for d: Dictionary in _layout["dungeons"]:
 		_plan_dungeon(d)
 	_mark_keepout(Rect2i(TOWN_MIN, TOWN_MAX - TOWN_MIN + Vector2i.ONE).grow(2))
+	for y in range(-GATE_CLEAR, GATE_CLEAR + 1):
+		for x in range(-GATE_CLEAR, GATE_CLEAR + 1):
+			var g := NORTH_GATE + Vector2i(x, y)
+			if Vector2(x, y).length() < GATE_CLEAR and _in(g):
+				_keepout[_idx(g)] = 1
+	# Quem desembarca do barco não chega no meio de um encontro.
+	for l: Dictionary in _layout.get("travel", {}).get("landings", []):
+		_mark_keepout(Rect2i(_v2(l["near"]), Vector2i.ONE).grow(LANDING_KEEPOUT))
+	for cl: Dictionary in _layout.get("clearings", []):
+		_mark_keepout(_clearing_rect(cl).grow(CLEARING_KEEPOUT))
 
 func _mark_keepout(r: Rect2i) -> void:
 	for y in range(r.position.y, r.end.y):
@@ -663,6 +727,22 @@ func _mark_keepout(r: Rect2i) -> void:
 			var g := Vector2i(x, y)
 			if _in(g):
 				_keepout[_idx(g)] = 1
+
+func _clearing_rect(cl: Dictionary) -> Rect2i:
+	var half := _v2(cl["half"])
+	return Rect2i(_v2(cl["cell"]) - half, half * 2 + Vector2i.ONE)
+
+## Clareiras fixas do layout: tira árvores e troca chão bloqueado por grama.
+## Roda depois da decoração para não mudar o sorteio do resto do mapa.
+func _open_clearings() -> void:
+	for cl: Dictionary in _layout.get("clearings", []):
+		var r := _clearing_rect(cl)
+		for y in range(r.position.y, r.end.y):
+			for x in range(r.position.x, r.end.x):
+				var i := _idx(Vector2i(x, y))
+				_obj[i] = -1
+				if _blocked_code(_ground[i]):
+					_ground[i] = _c("grass_0")
 
 ## Copia a cidade da v6 (town_tiles.tscn) sem deslocamento, menos a borda.
 func _plan_town_block() -> void:
@@ -1420,9 +1500,58 @@ func _expand_districts() -> void:
 			_plan_obj(Vector2i(c.x + 2 * side, old_wall - 8), tree)
 			_plan_obj(Vector2i(c.x + 2 * side, old_wall - 10), "barrel")
 			_plan_obj(Vector2i(c.x + 2 * side, old_wall - 4), "well" if side < 0 else tree)
+		_plan_court(sid, st)
 	_plan_north_trail()
 	_rng.state = previous_state
 	_apply_plan()
+
+## Distrito da corte a oeste da cidade, com muralha própria e três
+## passagens para o centro antigo. A entrada externa do Bastião conduz
+## à estrada da cripta, que passa ao norte do bosque das aranhas.
+func _court_rect(sid: String) -> Rect2i:
+	var west := _safe_rect_of(sid).position.x - 16
+	return Rect2i(west, _v2(_settle[sid].cell).y - 19, 16, 28)
+
+func _plan_court(sid: String, st: Dictionary) -> void:
+	var bounds := _court_rect(sid)
+	_mark_keepout(bounds.grow(SPAWN_KEEPOUT))
+	var center := bounds.position + Vector2i(8, 19)
+	var tree: String = {"forest":"tree_1", "desert":"palm_tree", "plains":"tall_tree_1", "snow":"pine_snow_1"}[_settle[sid].biome]
+	for x in range(-8,9):
+		for y in range(-19,9):
+			var g := center + Vector2i(x,y)
+			var wall := y == -19 or y == 8
+			if x == -8:
+				wall = y not in [-8,-7] if sid == "bastiao" else absi(y) > 1
+			if x == 8:
+				wall = y not in [-15,-14,-7,-6,-1,0,1]
+			var hall := absi(x) <= 6 and y >= -16 and y <= -9
+			if hall:
+				wall = absi(x) == 6 or y == -16 or (y == -9 and absi(x) > 1)
+			_plan_set(g, _pick(st.wall if wall else st.street, [4,1]), -1, not wall)
+	for side in [-1,1]:
+		for y in [-13,-11]:
+			_plan_obj(center + Vector2i(side*4,y), "crate")
+		for y in [-5,-3]:
+			_plan_obj(center + Vector2i(side*5,y), tree)
+		_plan_obj(center + Vector2i(side*2,-4), "statue")
+		var a := center + Vector2i(-7 if side < 0 else 1, 3)
+		_plan_house(a, a + Vector2i(5,3), a + Vector2i(3,0), st, false)
+	_plan_obj(center + Vector2i(0,-15), "crate")
+	_plan_obj(center + Vector2i(0,-4), "fountain")
+	if sid == "bastiao":
+		# Afastar o bosque de caça da muralha, sem fechar a saída oeste.
+		for y in range(-6,8):
+			for x in range(-48,-37):
+				if x <= -44 or y in [1,2,3]:
+					_plan_set(Vector2i(x,y), _c("grass_0"), -1, true)
+		for x in range(-45,-36):
+			for y in range(1,4):
+				_plan_set(Vector2i(x,y), _c("grass_1"), -1, true)
+	else:
+		for x in range(-11,-8):
+			for y in range(-1,2):
+				_plan_set(center + Vector2i(x,y), _pick(st.path,[3,1]), -1, true)
 
 ## A muralha ampliada do Bastião corta a estrada antiga em x=10.
 ## Religa o portão à estrada e abre uma clareira para as caçadas no norte.
@@ -1436,31 +1565,6 @@ func _plan_north_trail() -> void:
 			if (y <= -36 and x < -3) or (y == -32 and x < -2):
 				continue
 			_plan_set(Vector2i(x, y), -1, -1, true)
-
-## O sorteio original ocorre antes das ampliações. Reposicionamos somente
-## os encontros atingidos pelo perímetro novo, na mesma faixa do bioma.
-func _move_border_spawners() -> void:
-	for sp: Dictionary in _spawners:
-		var old: Vector2i = sp.cell
-		if not _keepout[_idx(old)] or sp.pool.ends_with("_tribe") or sp.pool == "snow_ruin":
-			continue
-		_spawn_cells.erase(old)
-		for radius in range(1, 32):
-			for y in range(-radius, radius + 1):
-				for x in range(-radius, radius + 1):
-					if maxi(absi(x), absi(y)) != radius:
-						continue
-					var g := old + Vector2i(x,y)
-					if _spawn_ok(g, true) and _pool_at(g) == sp.pool:
-						sp.cell = g
-						break
-				if sp.cell != old:
-					break
-			if sp.cell != old:
-				break
-		if sp.cell == old:
-			push_error("Sem posição livre para %s" % sp.name)
-		_spawn_cells[sp.cell] = true
 
 func _near_road(u: int, v: int) -> bool:
 	for dy in range(-1, 2):
@@ -1545,6 +1649,108 @@ func _decorate() -> void:
 					_obj[i] = _c("snow_rock")
 				elif r < sd + 0.02:
 					_obj[i] = _c("ice_crystal")
+
+## Marcos do espaço selvagem: um candidato por bloco de LANDMARK_CHUNK, só
+## em terreno livre e longe de estruturas. Usa um RNG próprio (seed + 13),
+## assim mudar os marcos não altera a decoração nem os encontros. Nenhum
+## desenho fecha a passagem: os anéis e cercas são sempre interrompidos.
+const LANDMARK_CHUNK := 45
+var _landmarks: Array = []
+
+## NPCs de campo e baús têm célula fixa: o entorno fica sem árvores e sem
+## encontros para o acesso (o baú é aberto pela célula ao sul).
+func _reserve_points(radius: int) -> void:
+	var cells: Array[Vector2i] = []
+	for e: Dictionary in _layout.get("field_npcs", []):
+		cells.append(_v2(e["cell"]))
+	var chests: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/chests.json"))
+	for id: String in chests:
+		if chests[id] is Dictionary and (chests[id].get("cell", []) as Array).size() == 2:
+			var c := _v2(chests[id]["cell"])
+			cells.append(c)
+			if not c in _chest_cells:
+				_chest_cells.append(c)
+	for c in cells:
+		_mark_keepout(Rect2i(c - Vector2i(radius, radius), Vector2i.ONE * (radius * 2 + 1)))
+		for y in range(-1, 3):
+			for x in range(-1, 2):
+				var g := c + Vector2i(x, y)
+				if _in(g) and _foot[_idx(g)] == 0:
+					_obj[_idx(g)] = -1
+
+func _place_landmarks() -> void:
+	var rng := RandomNumberGenerator.new()
+	rng.seed = int(_layout.get("seed", 20261222)) + 13
+	for cy in range(0, H, LANDMARK_CHUNK):
+		for cx in range(0, W, LANDMARK_CHUNK):
+			for attempt in 14:
+				var c := Vector2i(cx + rng.randi_range(6, LANDMARK_CHUNK - 7), cy + rng.randi_range(6, LANDMARK_CHUNK - 7)) + ORIGIN
+				if not _landmark_fits(c):
+					continue
+				var b := int(_biome[_idx(c)])
+				_draw_landmark(c, b, rng)
+				_landmarks.append([c, BIOMES[b]])
+				break
+	print("  marcos: %d" % _landmarks.size())
+
+func _landmark_fits(c: Vector2i) -> bool:
+	if not _in(c - Vector2i(6, 6)) or not _in(c + Vector2i(6, 6)):
+		return false
+	var b := _biome[_idx(c)]
+	for y in range(c.y - 6, c.y + 7):
+		for x in range(c.x - 6, c.x + 7):
+			var g := Vector2i(x, y)
+			var i := _idx(g)
+			if _foot[i] != 0 or _road[i] != 0 or _keepout[i] != 0 or _biome[i] != b or _in_town(g) \
+					or not int(_terr[i]) in [T.LAND, T.CRATER]:
+				return false
+	return true
+
+func _draw_landmark(c: Vector2i, b: int, rng: RandomNumberGenerator) -> void:
+	for y in range(-6, 7):
+		for x in range(-6, 7):
+			var d := Vector2(x, y).length()
+			if d > 6.3:
+				continue
+			var i := _idx(c + Vector2i(x, y))
+			_obj[i] = -1
+			var ring := d > 5.2 and rng.randf() < 0.45
+			match b:
+				B.FOREST:  # clareira entre troncos apodrecidos
+					if ring:
+						_obj[i] = _c(["tall_tree_0", "dead_tree", "stump"][rng.randi_range(0, 2)])
+				B.PLAINS:  # lavoura abandonada, cerca interrompida
+					if absi(x) <= 4 and absi(y) <= 3:
+						if absi(y) % 2 == 1:
+							_ground[i] = _c("road_dirt_0")
+							if rng.randf() < 0.22:
+								_obj[i] = _c("bush_0")
+					elif absi(y) == 4 and absi(x) <= 4 and rng.randf() < 0.6:
+						_obj[i] = _c("fence_h")
+				B.DESERT:  # restos de caravana entre rochas
+					if ring:
+						_obj[i] = _c("desert_rock")
+					elif d < 3.0:
+						_ground[i] = _c("cracked_earth")
+				B.SNOW:  # lago congelado e raso num bosque de pinheiros
+					if d < 3.8:
+						_ground[i] = _c("ice_0")
+					elif ring:
+						_obj[i] = _c("pine_snow_0")
+				B.CATACLYSM:  # campo de impacto
+					if d < 3.0:
+						_ground[i] = _c("ash_0")
+					elif ring:
+						_obj[i] = _c("meteor_rock")
+	match b:
+		B.DESERT:
+			_obj[_idx(c)] = _c("well" if rng.randf() < 0.35 else "crate")
+			_obj[_idx(c + Vector2i(2, -1))] = _c("barrel")
+			_obj[_idx(c + Vector2i(-2, 1))] = _c("desert_skull")
+		B.SNOW:
+			_obj[_idx(c + Vector2i(4, 0))] = _c("ice_crystal")
+		B.CATACLYSM:
+			_obj[_idx(c)] = _c("crystal_glow")
 
 # ===================================================================== andável / spawners
 
@@ -1632,6 +1838,8 @@ func _place_spawners() -> void:
 		var c := _v2(s["cell"])
 		var half: Vector2i = s["half"]
 		var placed := 0
+		for sp: Dictionary in _spawners:
+			placed += 1 if sp["pool"] == "snow_ruin" else 0
 		var tries := 0
 		while placed < 12 and tries < 400:
 			tries += 1
@@ -1681,11 +1889,14 @@ func _reinforce_spawners() -> void:
 			cands[pool] = []
 	if cands.is_empty():
 		return
+	var wanted := {}
+	for pool: String in cands:
+		wanted[pool.get_slice("_", 0)] = true
 	for v in H:
 		for u in W:
 			var g := Vector2i(u, v) + ORIGIN
 			var i := _idx(g)
-			if _walk[i] == 0 or _reach[i] == 0:
+			if _walk[i] == 0 or _reach[i] == 0 or not wanted.has(BIOMES[_biome[i]]):
 				continue
 			var pool := _pool_at(g)
 			if cands.has(pool):
@@ -1714,11 +1925,221 @@ func _spawn_ok_relaxed(g: Vector2i) -> bool:
 	var gn := _names[_ground[i]]
 	if gn.begins_with("wood"):
 		return false
+	for c in _chest_cells:
+		if maxi(absi(c.x - g.x), absi(c.y - g.y)) < 3:
+			return false
 	for dy in range(-2, 3):
 		for dx in range(-2, 3):
 			if _spawn_cells.has(g + Vector2i(dx, dy)):
 				return false
 	return true
+
+# ===================================================================== grupos de caça
+
+func _town_cell(px: Vector2) -> Vector2i:
+	return Vector2i((px / TILE).floor())
+
+func _place_hunts() -> void:
+	var quests: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(QUESTS_PATH))
+	var mobs: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/mobs.json"))
+	var moved := {}
+	for site: Dictionary in _layout.get("hunt_sites", []):
+		for n: String in site.get("nodes", []):
+			moved[n] = true
+	# Os outros pontos da cidade continuam onde estavam e contam na distância.
+	for e: Array in TOWN_SPAWNERS:
+		if not moved.has(e[0]):
+			_spawn_cells[_town_cell(e[1])] = true
+	print("=== grupos de caça")
+	var covered := {}
+	for site: Dictionary in _layout.get("hunt_sites", []):
+		_place_hunt(site, quests, mobs, covered)
+	for qid: String in quests:
+		var q: Dictionary = quests[qid]
+		if String(q.get("objective", {}).get("type", "")) == "kill" and not q.has("marker_map") and not covered.has(qid):
+			push_warning("hunt_sites: missão %s (%s) sem grupo de caça" % [qid, q["objective"]["target"]])
+	for n: String in moved:
+		if not _town_moved.has(n):
+			push_error("hunt_sites: ponto da cidade %s ficou sem posição" % n)
+
+func _place_hunt(site: Dictionary, quests: Dictionary, mobs: Dictionary, covered: Dictionary) -> void:
+	var id := String(site["id"])
+	var center := _v2(site["cell"])
+	var mob := ""
+	var asked := 0
+	for qid: String in site["quests"]:
+		var o: Dictionary = quests.get(qid, {}).get("objective", {})
+		if String(o.get("type", "")) != "kill" or (not mob.is_empty() and String(o["target"]) != mob):
+			push_error("hunt_sites: %s não serve à missão %s (abate de uma única espécie)" % [id, qid])
+			return
+		mob = String(o["target"])
+		asked = maxi(asked, int(o["count"]))
+		covered[qid] = true
+	var elite := String(mobs[mob].get("rank", "normal")) == "elite"
+	var want := asked if elite else asked + 1
+	var inner := false
+	var pools: Array[String] = []
+	for band: String in site["bands"]:
+		pools.append("%s_%s" % [site["biome"], band])
+		inner = inner or band in ["tribe", "ruin"]
+		if band != "town" and not _pool_has(pools[-1], mob):
+			push_error("hunt_sites: %s não vive em %s (%s)" % [mob, pools[-1], id])
+			return
+	var gaps: Array = HUNT_GAPS_ELITE if elite else (HUNT_GAPS_INNER if inner else HUNT_GAPS)
+	var cands := _hunt_candidates(center, int(site["radius"]), pools, inner)
+	var rng := RandomNumberGenerator.new()
+	rng.seed = int(_layout.get("seed", 20261222)) + id.hash()
+	var points: Array[Vector2i] = []
+	var used_gap := 0
+	for gap: int in gaps:
+		for attempt in 24:
+			var pick := _hunt_pick(cands, want, gap, rng)
+			if pick.size() > points.size():
+				points = pick
+				used_gap = gap
+			if points.size() >= want:
+				break
+		if points.size() >= want:
+			break
+	var nodes: Array = site.get("nodes", [])
+	if not nodes.is_empty():
+		# Os nós antigos ficam com os pontos mais perto da cidade.
+		points.sort_custom(func(a: Vector2i, b: Vector2i) -> bool: return a.length_squared() < b.length_squared())
+	for k in points.size():
+		var g := points[k]
+		if k < nodes.size():
+			_town_moved[nodes[k]] = {"cell": g, "site": id}
+			_spawn_cells[g] = true
+			continue
+		_spawn_cells[g] = true
+		var town := _in_town(g)
+		_spawners.append({"name": ("Hunt_%s_%d" % [id, k + 1]) if town else "Spawn_%s_%03d" % [_pool_at(g), _spawners.size() + 1],
+			"cell": g, "mob_id": mob, "pool": "" if town else _pool_at(g), "hunt": id})
+	_hunts.append({"site": site, "mob_id": mob, "count": points.size(), "points": points})
+	print("  %-20s %-16s pedido %d, pontos %d/%d, espaço %d, centro %s, missões %s" % [
+		id, mob, asked, points.size(), want, used_gap, center, ", ".join(PackedStringArray(site["quests"]))])
+	if points.size() < want:
+		for qid: String in site["quests"]:
+			push_warning("hunt_sites: missão %s com %d de %d %s em %s %s (%d células candidatas)" % [
+				qid, points.size(), want, mob, id, center, cands.size()])
+
+func _pool_has(pool: String, mob: String) -> bool:
+	for m: Dictionary in _layout["biome_mobs"].get(pool, []):
+		if String(m["mob_id"]) == mob:
+			return true
+	return false
+
+## Células que servem ao grupo, todas do mesmo lado de rios e penhascos:
+## fica a parte ligada (por dentro da área) que tiver mais candidatas.
+func _hunt_candidates(center: Vector2i, radius: int, pools: Array[String], inner: bool) -> Array[Vector2i]:
+	var ok := {}
+	var box := radius + 4
+	for y in range(-radius, radius + 1):
+		for x in range(-radius, radius + 1):
+			var g := center + Vector2i(x, y)
+			if Vector2(x, y).length() <= radius and _hunt_ok(g, pools, inner):
+				ok[g] = true
+	var best: Array[Vector2i] = []
+	var seen := {}
+	for start: Vector2i in ok:
+		if seen.has(start):
+			continue
+		var part: Array[Vector2i] = []
+		var queue: Array[Vector2i] = [start]
+		seen[start] = true
+		var head := 0
+		while head < queue.size():
+			var g := queue[head]
+			head += 1
+			if ok.has(g):
+				part.append(g)
+			for d: Vector2i in [Vector2i.RIGHT, Vector2i.LEFT, Vector2i.DOWN, Vector2i.UP]:
+				var n := g + d
+				if seen.has(n) or not _in(n) or _walk[_idx(n)] == 0 or maxi(absi(n.x - center.x), absi(n.y - center.y)) > box:
+					continue
+				seen[n] = true
+				queue.append(n)
+		if part.size() > best.size():
+			best = part
+	return best
+
+func _hunt_ok(g: Vector2i, pools: Array[String], inner: bool) -> bool:
+	if not _in(g):
+		return false
+	# Espaço para lutar: a maior parte do 5 × 5 em volta é caminhável.
+	var free := 0
+	for y in range(-2, 3):
+		for x in range(-2, 3):
+			var n := g + Vector2i(x, y)
+			if _in(n) and _walk[_idx(n)] == 1:
+				free += 1
+	if free < (13 if inner else 18):
+		return false
+	if _in_town(g):
+		return "forest_town" in pools and _hunt_town_ok(g)
+	if not _pool_at(g) in pools:
+		return false
+	if inner:
+		return _spawn_ok_relaxed(g)
+	return _road_dist[_idx(g)] >= HUNT_ROAD_GAP and _spawn_ok(g, true)
+
+## Arredores do Bastião, dentro do bloco da cidade (que a fauna sorteada
+## não usa): longe da muralha, dos corredores e das escadas.
+func _hunt_town_ok(g: Vector2i) -> bool:
+	var i := _idx(g)
+	if _walk[i] == 0 or _reach[i] == 0 or _safe_rect_of("bastiao").grow(8).has_point(g) \
+			or _court_rect("bastiao").grow(8).has_point(g):
+		return false
+	for cl: Dictionary in _layout.get("clearings", []):
+		if _clearing_rect(cl).grow(CLEARING_KEEPOUT).has_point(g):
+			return false
+	for k: String in TOWN_CORRIDORS:
+		var a: Vector2i = TOWN_CORRIDORS[k][0]
+		if Rect2i(a, TOWN_CORRIDORS[k][1] - a + Vector2i.ONE).grow(3).has_point(g):
+			return false
+	for c: Vector2i in [Vector2i(-30, -23), Vector2i(40, -31)]:  # Cripta e Caverna
+		if maxi(absi(g.x - c.x), absi(g.y - c.y)) <= 5:
+			return false
+	for c: Vector2i in _spawn_cells:
+		if maxi(absi(g.x - c.x), absi(g.y - c.y)) < SPAWN_MIN_DIST:
+			return false
+	return true
+
+func _hunt_pick(cands: Array[Vector2i], want: int, gap: int, rng: RandomNumberGenerator) -> Array[Vector2i]:
+	var out: Array[Vector2i] = []
+	for tries in cands.size() * 2:
+		var g: Vector2i = cands[rng.randi_range(0, cands.size() - 1)]
+		var far := true
+		for p in out:
+			if maxi(absi(p.x - g.x), absi(p.y - g.y)) < gap:
+				far = false
+				break
+		if far:
+			out.append(g)
+			if out.size() >= want:
+				break
+	return out
+
+func _write_hunt_sites() -> int:
+	var sites := {}
+	for h: Dictionary in _hunts:
+		var site: Dictionary = h["site"]
+		var points := []
+		for p: Vector2i in h["points"]:
+			points.append([p.x, p.y])
+		var c := _v2(site["cell"])
+		sites[site["id"]] = {"name": site["name"], "map": "overworld", "biome": site["biome"], "mob_id": h["mob_id"],
+			"quests": site["quests"], "center": [c.x, c.y], "radius": int(site["radius"]), "count": h["count"], "points": points}
+	var f := FileAccess.open(HUNT_SITES_PATH, FileAccess.WRITE)
+	if f == null:
+		push_error("não abriu %s" % HUNT_SITES_PATH)
+		return FAILED
+	var L: PackedStringArray = []
+	for id: String in sites:
+		L.append("\t\t%s: %s" % [JSON.stringify(id), JSON.stringify(sites[id], "", false)])
+	f.store_string("{\n\t\"_doc\": \"Gerado por tools/build_overworld.gd (hunt_sites do layout). Células globais. Não editar à mão.\",\n\t\"sites\": {\n%s\n\t}\n}\n" % ",\n".join(L))
+	f.close()
+	return OK
 
 # ===================================================================== NPCs (v7 parte 5)
 
@@ -1788,7 +2209,8 @@ func _place_npcs() -> void:
 		var rect := _safe_rect_of(sid).grow(-1)
 		for e: Dictionary in npcs[sid]:
 			var want := c + _v2(e["at"])
-			var cell := _npc_spot(want, rect)
+			var lot := _court_rect(sid).grow(-1) if String(e.id).begins_with("court_") else rect
+			var cell := _npc_spot(want, lot)
 			if not _in(cell):
 				push_error("npcs: sem célula livre para %s em %s" % [e["id"], sid])
 				continue
@@ -1920,7 +2342,9 @@ func _write_regions() -> int:
 			if rid == "town_walls":
 				rr["name"] = String(_settle["bastiao"]["name"])
 				var walls := _safe_rect_of("bastiao")
-				rr["rects"] = [[walls.position.x, walls.position.y, walls.size.x, walls.size.y]]
+				var court := _court_rect("bastiao")
+				rr["rects"] = [[walls.position.x, walls.position.y, walls.size.x, walls.size.y],
+					[court.position.x, court.position.y, court.size.x, court.size.y]]
 			town.append(rr)
 		elif m != "overworld":
 			kept.append(r)
@@ -1934,6 +2358,9 @@ func _write_regions() -> int:
 		out.append({"id": "ow_safe_%s" % z["id"], "name": String(s["name"]), "map": "overworld", "biome": b,
 			"level": [int(lv[0]), int(lv[0])], "loot_tier": _region_tier(b, "road"), "priority": 100, "safe": true,
 			"rects": [[rc.position.x, rc.position.y, rc.size.x, rc.size.y]]})
+		if s.type in ["city", "port"]:
+			var court := _court_rect(s.id)
+			out.back().rects.append([court.position.x, court.position.y, court.size.x, court.size.y])
 	for sid: String in _settle:
 		var s: Dictionary = _settle[sid]
 		if String(s["type"]) != "ruin":
@@ -2121,12 +2548,18 @@ func _write_world_scene() -> int:
 	L.append(TOWN_NODES)
 	for e: Array in TOWN_SPAWNERS:
 		L.append("[node name=\"%s\" parent=\".\" instance=ExtResource(\"3_spawner\")]" % e[0])
-		L.append("position = %s" % _vec(e[1]))
+		var moved: Dictionary = _town_moved.get(e[0], {})
+		L.append("position = %s" % _vec(e[1] if moved.is_empty() else _px(moved["cell"])))
 		L.append("enemy_scene = ExtResource(\"1_enemy\")")
 		L.append("mob_id = \"%s\"" % e[2])
+		if not moved.is_empty():
+			L.append("metadata/hunt_site = \"%s\"" % moved["site"])
 		L.append("")
-	# Zonas seguras das cidades/vilarejos novos.
-	for z: Dictionary in _safe_zones:
+	var zones := _safe_zones.duplicate()
+	for sid: String in _settle:
+		if _settle[sid].type in ["city", "port"]:
+			zones.append({"id": "court_" + sid, "rect": _court_rect(sid)})
+	for z: Dictionary in zones:
 		var rc: Rect2i = z["rect"]
 		var center := Vector2(rc.position * TILE) + Vector2(rc.size * TILE) / 2.0
 		L.append("[node name=\"SafeZone_%s\" type=\"Node2D\" parent=\".\"]" % z["id"])
@@ -2175,7 +2608,10 @@ func _write_world_scene() -> int:
 		L.append("position = %s" % _vec(_px(sp["cell"])))
 		L.append("enemy_scene = ExtResource(\"1_enemy\")")
 		L.append("mob_id = \"%s\"" % sp["mob_id"])
-		L.append("metadata/mob_pool = \"%s\"" % sp["pool"])
+		if not String(sp["pool"]).is_empty():
+			L.append("metadata/mob_pool = \"%s\"" % sp["pool"])
+		if sp.has("hunt"):
+			L.append("metadata/hunt_site = \"%s\"" % sp["hunt"])
 		L.append("")
 	# NPCs das cidades/vilarejos novos e da viagem (v7 parte 5).
 	for n: Dictionary in _npcs:

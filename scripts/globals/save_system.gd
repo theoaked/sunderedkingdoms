@@ -32,7 +32,11 @@ var active_slot := 0
 ## rank 5): save ≤ 4 tem os talentos devolvidos (ver `_migrate_v5`).
 ## Save mais antigo carrega normalmente (sem `appearance` = aparência padrão;
 ## `town` vira `overworld`; classe vira skills — ver migrate()).
-const SAVE_VERSION := 5
+## 6 = mundo de 900 × 600: posição e névoa do overworld convertidas para a
+## geografia nova (ver `_migrate_v6` e scripts/world/geography.gd).
+const SAVE_VERSION := 6
+const WORKSHOP_MOVED_NOTICE := "O Coureiro Baltar mudou a oficina para Duna Partida, a leste de Solmorto."
+const WORLD_MOVED_NOTICE := "Os reinos cresceram: há mais território entre as cidades."
 ## v14: aviso mostrado ao carregar um save com as árvores antigas.
 const TALENTS_RESET_NOTICE := "As árvores de talentos foram refeitas: seus pontos foram devolvidos."
 ## Avisos do último load (migração), mostrados como toast; checagens leem.
@@ -189,7 +193,11 @@ func restore_game(parsed: Dictionary, slot: int) -> bool:
 			player.apply_class(GameState.player_class)
 	if data.has("player"):
 		player.deserialize(data["player"])
+	if bool(data.get("_world_moved", false)):
+		_place_moved_player(player)
 	QuestLog.deserialize(data.get("quests", {}))
+	if int(parsed.get("version", 1)) < 6 and QuestLog.get_status_string("crow_satchel") in ["active", "completable"]:
+		last_load_notices.append(WORKSHOP_MOVED_NOTICE)
 	GameState.quest_flags = data.get("flags", {}).duplicate(true)
 	# v7: save antigo sem `legendaries` = nenhum lendário encontrado.
 	LegendaryRegistry.deserialize(data.get("legendaries", []))
@@ -200,6 +208,15 @@ func restore_game(parsed: Dictionary, slot: int) -> bool:
 		EventBus.toast_requested.emit.call_deferred(msg)
 	active_slot = slot
 	return true
+
+## Depois da migração v6: garante chão livre com saída para as estradas.
+func _place_moved_player(player: Node2D) -> void:
+	var spot := Geography.safe_cell(Grid.world_to_cell(player.global_position), player)
+	player.global_position = Grid.cell_to_world(spot["cell"])
+	player.grid_sync()
+	last_load_notices.append(WORLD_MOVED_NOTICE)
+	if not String(spot["settlement"]).is_empty():
+		last_load_notices.append("O lugar onde você estava mudou. Você foi levado para %s." % spot["settlement"])
 
 ## Atualiza um save antigo para o formato atual (sem efeitos colaterais).
 ## v4 (personagem sem classe): ver `_migrate_v4`.
@@ -216,8 +233,25 @@ static func migrate(data: Dictionary) -> Dictionary:
 		_migrate_v4(out)
 	if version < 5:
 		_migrate_v5(out)
+	if version < 6:
+		_migrate_v6(out)
 		out["version"] = SAVE_VERSION
 	return out
+
+## v6: o overworld dobrou de área. Converte a posição (só quem salvou no
+## overworld; coordenadas de masmorra não mudam) e a névoa. `_world_moved`
+## pede ao load para conferir a célula com o mapa já carregado.
+static func _migrate_v6(out: Dictionary) -> void:
+	var world: Dictionary = out.get("world", {})
+	if String(world.get("map_id", "overworld")) in ["overworld", "town"]:
+		var player: Dictionary = out.get("player", {})
+		var pos: Array = player.get("position", [])
+		if pos.size() >= 2:
+			var cell := Geography.to_new(Vector2i(floori(float(pos[0]) / 32.0), floori(float(pos[1]) / 32.0)))
+			player["position"] = [cell.x * 32 + 16, cell.y * 32 + 16]
+			out["_world_moved"] = true
+	if out.get("map_fog") is Dictionary:
+		out["map_fog"] = Geography.migrate_fog(out["map_fog"])
 
 ## v5 (v14): árvores refeitas — os ids antigos continuam, mas custos, ranks e
 ## portões mudaram. Todos os pontos voltam (ranks zerados, pontos =

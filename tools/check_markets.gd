@@ -25,24 +25,36 @@ func _run() -> void:
 		if city.type not in ["city","port"]:
 			continue
 		var plaza := Vector2i(city.cell[0],city.cell[1])
-		for service in ["armas","armaduras","magia","pocoes","guilda","banco"]:
+		var throne := _cell(npcs["court_" + city.id]) + Vector2i.DOWN
+		var approach: Array = grid.find_path(plaza, throne, null, true)
+		_check(not approach.is_empty() and approach.back() == throne, "Chegar ao trono de " + city.id)
+		for service in ["armas","armaduras","magia","pocoes","guilda","banco","couro"]:
 			var npc: Node2D = npcs["market_" + service + "_" + city.id]
 			var counter := _cell(npc) + Vector2i.DOWN
 			var path: Array = grid.find_path(plaza, counter, null, true)
 			_check(not path.is_empty() and path.back() == counter, "Rota até " + npc.npc_id)
-			if service not in ["banco","guilda"]:
+			if service not in ["banco","guilda","couro"]:
 				npc.interact(_player())
 				await _wait(2)
 				dialog.choices_box.get_child(0).pressed.emit()
 				_check(panel.visible and panel.buy_list.get_child_count() >= 4 and not panel._bank_mode, npc.npc_id)
 				await _wait(2)
 				panel._close()
+	# Duna não é capital, mas a oficina de Baltar precisa de balcão acessível.
+	for city in layout.settlements:
+		if city.id == "duna":
+			var counter := _cell(npcs.market_couro_duna) + Vector2i.DOWN
+			var path: Array = grid.find_path(grid.nearest_free(Vector2i(city.cell[0],city.cell[1]), null, 6), counter, null, true)
+			_check(not path.is_empty() and path.back() == counter, "Rota até a oficina de Baltar")
 	if not _shots.is_empty():
 		await _teleport(_cell(npcs.market_guilda_solmorto) + Vector2i.DOWN)
 		await create_timer(2.2).timeout
 		npcs.market_guilda_solmorto.interact(_player())
 		await _shot("contrato.png")
 		dialog._close()
+	# O ponto inicial do jogador no centro da praça também é parada da ronda.
+	await _teleport(_cell(npcs.market_couro_bastiao) + Vector2i.DOWN)
+	_check_routes()
 	await _check_guilds(npcs, dialog)
 	_clear_inventory()
 	var inv := _inv()
@@ -95,12 +107,54 @@ func _run() -> void:
 	print("check_markets: %d ok, %d falhas" % [_oks,_fails.size()])
 	quit(1 if _fails.size() else 0)
 
+func _check_routes() -> void:
+	var grid := _g("Grid")
+	var wr := _g("WorldRegions")
+	var life := _main.get_node("World/TownLife")
+	var positions := {}
+	var moving := 0
+	var guards := 0
+	for w in life._people:
+		var id: String = w.actor.npc_id
+		_check(w.actor.collision_layer == 0, "sem bloquear " + id)
+		if w.actor.get_meta("resident") in ["watch","patrol"]:
+			guards += 1
+		for i in w.stops.size():
+			var path: Array = grid.find_path(w.stops[i-1],w.stops[i],null,true)
+			_check(not path.is_empty() and path.back() == w.stops[i], "rota %s %d até %s" % [id,i,w.stops[i]])
+			var safe := true
+			for cell in path:
+				if not wr.is_safe(wr.region_at("overworld",cell)):
+					safe = false
+			_check(safe, "ronda na cidade " + id)
+		if w.stops.size()>1:
+			positions[id] = w.actor.position
+	_check(guards == 35 and positions.size() == 101, "postos, rondas e moradores")
+	# Simula várias voltas, incluindo as pausas quando duas rotas se cruzam.
+	var visited := {}
+	for i in 3200:
+		for w in life._people:
+			if w.stops.size() > 1:
+				life._walk(w,0.1)
+				if w.actor.get_meta("resident") == "patrol" and w.actor.position == grid.cell_to_world(w.target):
+					visited[[w.actor.npc_id,w.target]] = true
+		if life._claimed.size() != life._people.size():
+			_check(false, "dois moradores reservaram a mesma posição")
+			break
+	for w in life._people:
+		if w.actor.get_meta("resident") == "patrol":
+			for stop in w.stops:
+				_check(visited.has([w.actor.npc_id,stop]), "ronda completa %s em %s" % [w.actor.npc_id,stop])
+		if positions.has(w.actor.npc_id) and w.actor.position != positions[w.actor.npc_id]:
+			moving += 1
+	_check(moving > 90, "movimento de moradores nas cidades e vilarejos")
+
 func _check_guilds(npcs: Dictionary, dialog: Node) -> void:
 	var logbook := _g("QuestLog")
 	var enemy = load("res://scripts/enemies/enemy.gd").new()
 	var locator = load("res://scenes/ui/quest_target.gd")
 	for key: String in npcs:
-		if not key.begins_with("market_guilda_"):
+		if not key.begins_with("market_guilda_") and not key.begins_with("court_"):
 			continue
 		var npc: Node2D = npcs[key]
 		var page: Dictionary = _g("DialogueDB").get_dialogue(npc.dialogue_id)
@@ -113,10 +167,21 @@ func _check_guilds(npcs: Dictionary, dialog: Node) -> void:
 			dialog.choices_box.get_child(0).pressed.emit()
 			_check(logbook.get_status_string(id) == "active", "Aceite " + id)
 			var target: Dictionary = locator.find_target(self, id, npc.position)
-			_check(target.get("kind") == "spawner", "Alvo " + id)
-			enemy.enemy_id = q.objective.target
-			for n in int(q.objective.count):
-				_g("EventBus").enemy_killed.emit(enemy, 0)
+			if q.objective.type == "collect":
+				_check(target.get("kind") == "exit" and target.node.target_map == q.marker_map, "rota real " + id)
+				var drops := false
+				for mob in ["raiz_mae","bispo_ossudo","capitao_afogado","rei_sem_nome","wyrm_branco"]:
+					enemy.enemy_id = mob
+					for entry in enemy.roll_loot():
+						if entry.item_id == q.objective.target:
+							drops = true
+							_inv().add_item(entry.item_id,1)
+				_check(drops, "relíquia do chefe " + id)
+			else:
+				_check(target.get("kind") == "spawner", "Alvo " + id)
+				enemy.enemy_id = q.objective.target
+				for n in int(q.objective.count):
+					_g("EventBus").enemy_killed.emit(enemy, 0)
 			var gold: int = _inv().gold
 			npc.interact(_player())
 			await _wait(2)
@@ -124,7 +189,7 @@ func _check_guilds(npcs: Dictionary, dialog: Node) -> void:
 			_check(logbook.get_status_string(id) == "completed" and not logbook.complete_quest(id), "Entrega única " + id)
 			_check(_inv().gold == gold + int(q.reward.gold), "Ouro " + id)
 			for gift in q.reward.get("items", []):
-				_check(_inv().has_item(gift.item_id, int(gift.count)), "Elixir regional " + id)
+				_check(_inv().has_item(gift.item_id, int(gift.count)), "Recompensa regional " + id)
 		_check(dialog.lines_label.text == page.thanks, "Encerramento " + key)
 		dialog._close()
 	enemy.free()

@@ -4,8 +4,10 @@ class_name QuestTarget
 ## campo novo de JSON — regra do contrato (docs/roadmap_v3.md):
 ##  - status `completable`     → NPC `giver_npc_id` (grupo "npc");
 ##  - objetivo `talk`          → NPC `objective.target`;
-##  - objetivo `kill`          → spawner mais próximo com `mob_id` alvo
-##                               (sem spawner: inimigo vivo mais próximo);
+##  - objetivo `kill` (chefe)  → spawner do chefe (sem spawner: inimigo vivo
+##                               mais próximo);
+##  - objetivo `kill` (comum e elite) → ÁREA aproximada de um grupo de caça
+##                               (ver "Grupos de caça" abaixo);
 ##  - objetivo `collect`       → item no chão com `item_id` alvo OU spawner
 ##                               de mob que dropa o item (o mais próximo);
 ##  - alvo em outro mapa       → `MapExit` (grupo "map_exit") cujo
@@ -14,9 +16,38 @@ class_name QuestTarget
 ##                               (NPC etc.) não existe no mapa atual e não há
 ##                               `marker_map`, aponta para a saída rumo à
 ##                               cidade (overworld; era "town").
-## Tudo estático pra poder ser chamado pelo minimapa e por testes.
+##
+## Grupos de caça: os spawners da espécie são agrupados por
+## `metadata/hunt_site` (nomes e missões em data/hunt_sites.json) ou, sem
+## metadados, por proximidade em chão ligado. O índice é montado uma vez por
+## mapa (`prepare_index`). O grupo escolhido fica guardado por missão: só
+## muda quando se esgota e há outro com alvos, ou quando o jogador se afasta
+## muito dele (`_should_move`), então andar não alterna o destino.
+## Minimapa e mapa-múndi usam a mesma lista (`tracked_markers`) e o mesmo
+## desenho (`draw_area`, `draw_arrow`, `draw_label`).
+## Tudo estático pra poder ser chamado pelos mapas e por testes.
 
 const HOME_MAP := "overworld"
+const HUNT_SITES_PATH := "res://data/hunt_sites.json"
+## Agrupamento sem metadados: alcance (células) a partir do ponto central.
+const GROUP_REACH := 24
+## Folga (células) entre o ponto mais externo e a borda da área.
+const AREA_MARGIN := 4.0
+const AREA_MIN := 7.0
+## Tamanho nativo da fonte pixel do HUD (outros ficam com letras falhadas).
+const LABEL_FONT := 20
+## Trocar um grupo que ainda tem alvos exige outro bem mais perto.
+const MOVE_RATIO := 2.0
+const MOVE_SLACK := 40.0
+
+## Índice do mapa atual: mob_id -> [spawners] e mob_id -> [grupos].
+static var _index_key := ""
+static var _by_mob: Dictionary = {}
+static var _groups: Dictionary = {}
+static var _grouping: Dictionary = {}
+## quest_id -> id do grupo indicado.
+static var _choice: Dictionary = {}
+static var _sites: Variant = null
 
 ## Cores por posição no tracker (a 1ª = quest focada).
 const COLORS := [
@@ -32,11 +63,16 @@ static func color_for_index(i: int) -> Color:
 
 ## Retorna {pos: Vector2, kind: String, node: Node} ou {} se nada encontrado.
 ## `kind`: "npc" | "spawner" | "enemy" | "item" | "exit".
+## Caçadas trazem também {radius (células; `pos` é o centro da área), group,
+## group_name, available (alvos vivos ou prontos), total, next_respawn
+## (segundos até a próxima reposição; 0 se há alvos)}.
 static func find_target(tree: SceneTree, quest_id: String, from: Vector2) -> Dictionary:
 	var q := QuestDB.get_quest(quest_id)
 	if q.is_empty():
 		return {}
 	var status := QuestLog.get_status_string(quest_id)
+	if status != "active":
+		_choice.erase(quest_id)
 	var obj: Dictionary = q.get("objective", {})
 	var otype := String(obj.get("type", ""))
 	var target := String(obj.get("target", ""))
@@ -50,6 +86,10 @@ static func find_target(tree: SceneTree, quest_id: String, from: Vector2) -> Dic
 		return found
 	if status != "active":
 		return {}
+	# Coleta já feita e guardada no banco: o destino é o cofre, não outra luta.
+	if otype == "collect" and _in_bank(tree, target, int(obj.get("count", 1))):
+		found = _nearest_bank(tree, from)
+		return found if not found.is_empty() else _exit_to(tree, HOME_MAP, from)
 	# Objetivo em outro mapa (dica explícita na quest).
 	if not marker_map.is_empty() and marker_map != cur_map:
 		var ex := _exit_to(tree, marker_map, from)
@@ -59,7 +99,10 @@ static func find_target(tree: SceneTree, quest_id: String, from: Vector2) -> Dic
 		"talk":
 			found = _npc(tree, target)
 		"kill":
-			found = _nearest(from, _spawners_for(tree, func(mob_id: String) -> bool: return mob_id == target), "spawner")
+			if String(MobDB.get_mob(target).get("rank", "normal")) == "boss":
+				found = _nearest(from, spawners_of(tree, target), "spawner")
+			else:
+				found = _hunt(tree, quest_id, target, from)
 			if found.is_empty():
 				found = _nearest(from, _enemies_of(tree, target), "enemy")
 		"collect":
@@ -114,6 +157,380 @@ static func map_root(tree: SceneTree) -> Node:
 		n = n.get_parent()
 	return n
 
+# --- Grupos de caça ----------------------------------------------------------
+
+## Monta o índice de spawners do mapa atual. Barato quando já está pronto (só
+## compara o chão e a quantidade de spawners).
+static func prepare_index(tree: SceneTree) -> void:
+	var g := find_ground(tree)
+	var key := "%d|%d" % [g.get_instance_id() if g else 0, tree.get_node_count_in_group("enemy_spawner")]
+	if key == _index_key:
+		return
+	_reset_index()
+	_index_key = key
+	for n in tree.get_nodes_in_group("enemy_spawner"):
+		if n is Node2D and not n.is_queued_for_deletion():
+			_by_mob.get_or_add(str(n.mob_id), []).append(n)
+
+## Refaz tudo na próxima consulta (metadados alterados à mão nos testes).
+static func clear_index() -> void:
+	_reset_index()
+	_sites = null
+
+static func _reset_index() -> void:
+	_index_key = ""
+	_by_mob.clear()
+	_groups.clear()
+	_grouping.clear()
+	_choice.clear()
+
+static func spawners_of(tree: SceneTree, mob_id: String) -> Array:
+	prepare_index(tree)
+	return _by_mob.get(mob_id, [])
+
+## Grupos da espécie no mapa atual:
+## [{id, name, quests, tagged, spawners, center: Vector2 (mundo), radius (células)}].
+static func groups_of(tree: SceneTree, mob_id: String) -> Array:
+	prepare_index(tree)
+	if _groups.has(mob_id):
+		return _groups[mob_id]
+	var st := _grouping_of(mob_id)
+	while not _group_step(st):
+		pass
+	_groups[mob_id] = st["tagged"] + st["loose"]
+	_grouping.erase(mob_id)
+	return _groups[mob_id]
+
+## Agrupamento em andamento da espécie: os grupos marcados ficam prontos na
+## hora; os soltos (busca a pé, mais cara) saem um por vez em `_group_step`.
+static func _grouping_of(mob_id: String) -> Dictionary:
+	if _grouping.has(mob_id):
+		return _grouping[mob_id]
+	var sites := {}
+	var points: Array = []
+	for sp: Node2D in _by_mob.get(mob_id, []):
+		var site := String(sp.get_meta("hunt_site", ""))
+		if site.is_empty():
+			points.append(sp)
+		else:
+			sites.get_or_add(site, []).append(sp)
+	var tagged: Array = []
+	for site: String in sites:
+		tagged.append(_make_group(site, sites[site], _site_info(site)))
+	_grouping[mob_id] = {"mob": mob_id, "tagged": tagged, "loose": [], "points": points, "near": {}, "order": [], "taken": {}}
+	return _grouping[mob_id]
+
+## Grupos a considerar para a missão. Enquanto o local dela tem alvos, os
+## grupos soltos não mudam a escolha: são montados aos poucos, um por
+## consulta, para aceitar a missão não travar o quadro.
+static func _groups_for(tree: SceneTree, quest_id: String, mob_id: String) -> Array:
+	prepare_index(tree)
+	if not _groups.has(mob_id):
+		var st := _grouping_of(mob_id)
+		for g: Dictionary in st["tagged"]:
+			if quest_id in g["quests"] and group_state(g)["available"] > 0:
+				if _group_step(st):
+					break
+				return st["tagged"]
+	return groups_of(tree, mob_id)
+
+static func _site_info(site: String) -> Dictionary:
+	if _sites == null:
+		_sites = {}
+		if FileAccess.file_exists(HUNT_SITES_PATH):
+			var data: Variant = JSON.parse_string(FileAccess.get_file_as_string(HUNT_SITES_PATH))
+			if data is Dictionary:
+				_sites = data.get("sites", {})
+	return _sites.get(site, {})
+
+## Centro e raio saem dos pontos de origem, que não mudam durante o combate.
+static func _make_group(id: String, members: Array, info: Dictionary) -> Dictionary:
+	var box := Rect2((members[0] as Node2D).global_position, Vector2.ZERO)
+	for sp: Node2D in members:
+		box = box.expand(sp.global_position)
+	var center := box.get_center()
+	var far := 0.0
+	for sp: Node2D in members:
+		far = maxf(far, center.distance_to(sp.global_position))
+	return {
+		"id": id, "name": String(info.get("name", "")), "quests": info.get("quests", []),
+		"tagged": not info.is_empty() or members[0].has_meta("hunt_site"),
+		"spawners": members, "center": center,
+		"radius": maxf(AREA_MIN, far / Grid.TILE + AREA_MARGIN),
+	}
+
+static func _cell(n: Node2D) -> Vector2i:
+	return Grid.world_to_cell(n.global_position)
+
+## Junta pontos próximos: o ponto com mais vizinhos puxa os que alcança a pé.
+## Cada chamada monta um grupo; true = acabou.
+static func _group_step(st: Dictionary) -> bool:
+	var points: Array = st["points"]
+	var near: Dictionary = st["near"]
+	var order: Array = st["order"]
+	var taken: Dictionary = st["taken"]
+	if near.is_empty() and not points.is_empty():
+		var cells := points.map(_cell)
+		for i in points.size():
+			var a: Vector2i = cells[i]
+			var close: Array = []
+			for j in points.size():
+				var d: Vector2i = (cells[j] as Vector2i) - a
+				if absi(d.x) <= GROUP_REACH and absi(d.y) <= GROUP_REACH:
+					close.append(points[j])
+			near[points[i]] = close
+		order.append_array(points)
+		order.sort_custom(func(a: Node2D, b: Node2D) -> bool: return near[a].size() > near[b].size())
+		return false
+	while not order.is_empty() and taken.has(order[0]):
+		order.pop_front()
+	if order.is_empty():
+		return true
+	var seed_point: Node2D = order.pop_front()
+	var wanted := {}
+	for b: Node2D in near[seed_point]:
+		if b != seed_point and not taken.has(b):
+			wanted[_cell(b)] = b
+	var members: Array = [seed_point]
+	members.append_array(_walk_to(_cell(seed_point), wanted))
+	for m in members:
+		taken[m] = true
+	st["loose"].append(_make_group("%s@%s" % [st["mob"], _cell(seed_point)], members, {}))
+	return false
+
+## Quais pontos de `wanted` (célula -> nó) se alcançam a pé sem sair da
+## vizinhança de `start` (rio ou parede no meio separa os grupos).
+static func _walk_to(start: Vector2i, wanted: Dictionary) -> Array:
+	# Janela em volta do começo, com índices inteiros: esta conta roda para
+	# dezenas de pontos quando a missão é aceita e não pode travar o quadro.
+	var out: Array = []
+	if wanted.is_empty():
+		return out
+	var reach := GROUP_REACH + 4
+	var side := reach * 2 + 1
+	var origin := start - Vector2i(reach, reach)
+	var targets := {}
+	for c: Vector2i in wanted:
+		targets[(c.y - origin.y) * side + c.x - origin.x] = wanted[c]
+	var seen := PackedByteArray()
+	seen.resize(side * side)
+	# Borda marcada como vista: a busca não sai da janela.
+	for k in side:
+		for e: int in [k, (side - 1) * side + k, k * side, k * side + side - 1]:
+			seen[e] = 1
+	var first := reach * side + reach
+	seen[first] = 1
+	var queue := PackedInt32Array([first])
+	var head := 0
+	while head < queue.size():
+		var i := queue[head]
+		head += 1
+		if targets.has(i):
+			out.append(targets[i])
+			targets.erase(i)
+			if targets.is_empty():
+				break
+		for n: int in [i - side, i + side, i - 1, i + 1]:
+			if seen[n] == 0:
+				seen[n] = 1
+				@warning_ignore("integer_division")
+				if targets.has(n) or Grid.is_walkable(origin + Vector2i(n % side, n / side)):
+					queue.append(n)
+	return out
+
+## {available, next}: alvos vivos ou prontos para surgir e o menor prazo dos
+## que esperam.
+static func group_state(group: Dictionary) -> Dictionary:
+	var available := 0
+	var next := INF
+	for sp in group["spawners"]:
+		if not is_instance_valid(sp):
+			continue
+		var a: Dictionary = sp.availability()
+		if a["state"] == "waiting":
+			next = minf(next, float(a["left"]))
+		else:
+			available += 1
+	return {"available": available, "next": 0.0 if available > 0 or next == INF else next}
+
+static func _hunt(tree: SceneTree, quest_id: String, mob_id: String, from: Vector2) -> Dictionary:
+	var groups := _groups_for(tree, quest_id, mob_id)
+	if groups.is_empty():
+		return {}
+	var need := maxi(1, QuestLog.get_total(quest_id) - QuestLog.get_progress(quest_id))
+	var current: Dictionary = {}
+	var best: Dictionary = {}
+	var best_rank: Array = []
+	for g: Dictionary in groups:
+		if g["id"] == _choice.get(quest_id, ""):
+			current = g
+		var st := group_state(g)
+		# Ordem: tem alvos, local da missão, grupo marcado, dá conta da
+		# meta; sem alvos em lugar nenhum, o mesmo critério de local.
+		var rank := [
+			0 if st["available"] > 0 else 1,
+			0 if quest_id in g["quests"] else (1 if g["tagged"] else 2),
+			0 if st["available"] >= need else 1,
+			from.distance_to(g["center"]),
+		]
+		if best.is_empty() or rank < best_rank:
+			best = g
+			best_rank = rank
+	if current.is_empty() or _should_move(quest_id, current, best, best_rank, from):
+		current = best
+		_choice[quest_id] = best["id"]
+	var state := group_state(current)
+	return {
+		"pos": current["center"], "kind": "spawner", "node": _pick_node(current),
+		"radius": current["radius"], "group": current["id"], "group_name": current["name"],
+		"available": state["available"], "total": current["spawners"].size(),
+		"next_respawn": state["next"],
+	}
+
+static func _should_move(quest_id: String, current: Dictionary, best: Dictionary, best_rank: Array, from: Vector2) -> bool:
+	if best["id"] == current["id"]:
+		return false
+	if group_state(current)["available"] == 0:
+		return best_rank[0] == 0
+	# O local da missão não perde a vez para outro só por estar mais longe.
+	if best_rank[0] == 1 or (quest_id in current["quests"] and best_rank[1] > 0):
+		return false
+	return from.distance_to(best["center"]) * MOVE_RATIO + MOVE_SLACK * Grid.TILE < from.distance_to(current["center"])
+
+## Spawner que representa o grupo: o primeiro com alvo, senão o primeiro.
+static func _pick_node(group: Dictionary) -> Node:
+	var first: Node = null
+	for sp in group["spawners"]:
+		if not is_instance_valid(sp):
+			continue
+		if first == null:
+			first = sp
+		if sp.availability()["state"] != "waiting":
+			return sp
+	return first
+
+# --- Marcadores (comuns aos dois mapas) --------------------------------------
+
+## Destinos das missões em destaque, na ordem do tracker (a 1ª é a
+## acompanhada). `stack`: quantas missões anteriores apontam para o mesmo
+## grupo; o desenho as separa em anéis e linhas.
+static func tracked_markers(tree: SceneTree, from: Vector2) -> Array:
+	var out: Array = []
+	var ids := QuestLog.get_active_ids()
+	var used := {}
+	for i in mini(ids.size(), QuestLog.TRACKER_LIMIT):
+		var m := find_target(tree, ids[i], from)
+		if m.is_empty():
+			continue
+		m["quest_id"] = ids[i]
+		m["color"] = color_for_index(i)
+		m["focused"] = i == 0
+		m["label"] = describe(ids[i], m)
+		m["notice"] = respawn_notice(m)
+		m["stack"] = 0
+		if m.has("group"):
+			m["stack"] = int(used.get(m["group"], 0))
+			used[m["group"]] = m["stack"] + 1
+		out.append(m)
+	return out
+
+## Texto do marcador: alvo e progresso, ou quem procurar.
+static func describe(quest_id: String, m: Dictionary) -> String:
+	var done := QuestLog.get_status_string(quest_id) == "completable"
+	match String(m["kind"]):
+		"npc":
+			var otype := String(QuestDB.get_quest(quest_id).get("objective", {}).get("type", ""))
+			var verb := "Entregar" if done else ("Retirar do cofre" if otype == "collect" else "Falar com")
+			return "%s: %s" % [verb, m["node"].get("npc_name")]
+		"exit":
+			return "Entregar: siga pela saída" if done else "Siga por aqui"
+	return QuestLog.describe_progress(quest_id)
+
+## "" enquanto houver alvos; senão a espera aproximada.
+static func respawn_notice(m: Dictionary) -> String:
+	if not m.has("group") or int(m["available"]) > 0:
+		return ""
+	var left := float(m["next_respawn"])
+	if left > 57.5:
+		return "Reposição em ~%d min" % ceili(left / 60.0)
+	return "Reposição em ~%d s" % maxi(5, ceili(left / 5.0) * 5)
+
+## Área translúcida com borda. Tracejada enquanto o grupo está esgotado.
+static func draw_area(ci: CanvasItem, center: Vector2, radius: float, m: Dictionary) -> void:
+	var col: Color = m["color"]
+	var waiting := not String(m["notice"]).is_empty()
+	var r := radius + 5.0 * int(m["stack"])
+	if m["stack"] == 0:
+		ci.draw_circle(center, r, Color(col, 0.1 if waiting else (0.24 if m["focused"] else 0.16)))
+	var w := 2.5 if m["focused"] else 1.5
+	if not waiting:
+		ci.draw_arc(center, r, 0, TAU, 64, Color(0, 0, 0, 0.7), w + 2.0, true)
+		ci.draw_arc(center, r, 0, TAU, 64, col, w, true)
+		return
+	var dashes := clampi(int(r * TAU / 14.0), 8, 48)
+	for i in dashes:
+		var a := TAU * i / dashes
+		var b := a + TAU / dashes * 0.6
+		ci.draw_arc(center, r, a, b, 6, Color(0, 0, 0, 0.7), w + 2.0, true)
+		ci.draw_arc(center, r, a, b, 6, col, w, true)
+
+## Seta na borda de `rect` apontando para um alvo fora dele.
+static func draw_arrow(ci: CanvasItem, rect: Rect2, target: Vector2, m: Dictionary) -> void:
+	var center := rect.get_center()
+	var dir := target - center
+	if dir.length() < 0.001:
+		return
+	dir = dir.normalized()
+	var side := Vector2(-dir.y, dir.x)
+	var edge := clamp_to_rect(center, dir, rect) + side * 16.0 * int(m["stack"])
+	edge = edge.clamp(rect.position, rect.end)
+	var a := 8.0 if m["focused"] else 6.5
+	var tri := PackedVector2Array([edge + dir * a, edge - dir * a * 0.5 + side * a * 0.8, edge - dir * a * 0.5 - side * a * 0.8])
+	ci.draw_colored_polygon(tri, m["color"])
+	tri.append(tri[0])
+	ci.draw_polyline(tri, Color.WHITE if m["focused"] else Color(0, 0, 0, 0.9), 1.0)
+
+## Etiqueta do marcador acima de `anchor` (abaixo se não couber), dentro de
+## `rect` e sem cobrir as já postas em `used`.
+static func draw_label(ci: CanvasItem, font: Font, rect: Rect2, anchor: Rect2, m: Dictionary, fsize: int, used: Array[Rect2]) -> void:
+	var lines: Array[String] = [String(m["label"])]
+	if not String(m["notice"]).is_empty():
+		lines.append(String(m["notice"]))
+	var line_h := font.get_height(fsize)
+	var box := Rect2(Vector2.ZERO, Vector2(0, line_h * lines.size() + 4.0))
+	for l in lines:
+		box.size.x = maxf(box.size.x, font.get_string_size(l, HORIZONTAL_ALIGNMENT_LEFT, -1, fsize).x + 12.0)
+	box.position = Vector2(anchor.get_center().x - box.size.x / 2.0, anchor.position.y - box.size.y - 4.0)
+	var step := -1.0
+	if box.position.y < rect.position.y:
+		box.position.y = anchor.end.y + 4.0
+		step = 1.0
+	box.position.x = clampf(box.position.x, rect.position.x, maxf(rect.position.x, rect.end.x - box.size.x))
+	box.position.y = clampf(box.position.y, rect.position.y, maxf(rect.position.y, rect.end.y - box.size.y))
+	for i in used.size():
+		for u in used:
+			if box.intersects(u):
+				box.position.y = u.position.y - box.size.y - 2.0 if step < 0.0 else u.end.y + 2.0
+	used.append(box)
+	ci.draw_rect(box, Color(0.05, 0.04, 0.03, 0.82))
+	ci.draw_rect(box, Color(m["color"], 0.9), false, 1.0)
+	for i in lines.size():
+		var p := box.position + Vector2(6.0, 2.0 + line_h * i + font.get_ascent(fsize))
+		ci.draw_string(font, p, lines[i], HORIZONTAL_ALIGNMENT_LEFT, -1, fsize, Color(m["color"]).lightened(0.35) if i == 0 else Color(0.95, 0.92, 0.85))
+
+## Ponto onde o raio center+dir*t sai do retângulo.
+static func clamp_to_rect(center: Vector2, dir: Vector2, rect: Rect2) -> Vector2:
+	var t := INF
+	if dir.x > 0.0001:
+		t = minf(t, (rect.end.x - center.x) / dir.x)
+	elif dir.x < -0.0001:
+		t = minf(t, (rect.position.x - center.x) / dir.x)
+	if dir.y > 0.0001:
+		t = minf(t, (rect.end.y - center.y) / dir.y)
+	elif dir.y < -0.0001:
+		t = minf(t, (rect.position.y - center.y) / dir.y)
+	return center + dir * t
+
 # --- Buscas ------------------------------------------------------------------
 
 static func _npc(tree: SceneTree, npc_id: String) -> Dictionary:
@@ -124,6 +541,17 @@ static func _npc(tree: SceneTree, npc_id: String) -> Dictionary:
 			return {"pos": (n as Node2D).global_position, "kind": "npc", "node": n}
 	return {}
 
+static func _in_bank(tree: SceneTree, item_id: String, need: int) -> bool:
+	var player := tree.get_first_node_in_group("player")
+	var inv := player.get_node_or_null("Inventory") as Inventory if player else null
+	if inv == null or int(inv.bank.get(item_id, 0)) <= 0:
+		return false
+	return int(inv.bank[item_id]) + inv.count_item(item_id) >= need
+
+static func _nearest_bank(tree: SceneTree, from: Vector2) -> Dictionary:
+	return _nearest(from, tree.get_nodes_in_group("npc").filter(
+		func(n: Node) -> bool: return str(n.get("npc_id")).begins_with("market_banco_")), "npc")
+
 static func _exit_to(tree: SceneTree, map_id: String, from: Vector2) -> Dictionary:
 	var exits: Array = []
 	for n in tree.get_nodes_in_group("map_exit"):
@@ -132,10 +560,11 @@ static func _exit_to(tree: SceneTree, map_id: String, from: Vector2) -> Dictiona
 	return _nearest(from, exits, "exit")
 
 static func _spawners_for(tree: SceneTree, pred: Callable) -> Array:
+	prepare_index(tree)
 	var out: Array = []
-	for n in tree.get_nodes_in_group("enemy_spawner"):
-		if pred.call(str(n.mob_id)):
-			out.append(n)
+	for mob_id: String in _by_mob:
+		if pred.call(mob_id):
+			out.append_array(_by_mob[mob_id])
 	return out
 
 static func _drops_item(mob_id: String, item_id: String) -> bool:

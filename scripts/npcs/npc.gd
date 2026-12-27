@@ -1,6 +1,6 @@
 extends StaticBody2D
 class_name NPC
-## NPC parado no mundo. Player chama `interact(player)` ao apertar E perto
+## NPC no mundo. Player chama `interact(player)` ao apertar E perto
 ## (grupo "interactable", ver Player._try_interact).
 ## Emite `EventBus.dialogue_requested(self)` — o DialoguePanel ouve e abre.
 ## - `npc_id`: identificador estável (ex: "villager"); usado por quests.
@@ -19,6 +19,11 @@ class_name NPC
 func _ready() -> void:
 	add_to_group("npc")
 	add_to_group("interactable")
+	if has_meta("resident"):
+		# Pessoas nas ruas conversam sem ocupar portas nem células do Grid.
+		collision_layer = 0
+		name_label.hide()
+		return
 	# Layer 1 (World) pra bloquear o player como qualquer obstáculo. A
 	# descoberta de NPC pra interagir é via grupo `"npc"`, não por física,
 	# então não precisamos do layer Interactable aqui.
@@ -41,6 +46,10 @@ func _draw() -> void:
 func get_interact_label() -> String:
 	if npc_id.begins_with("market_"):
 		match npc_id.get_slice("_", 1):
+			"couro":
+				var player := get_tree().get_first_node_in_group("player")
+				var inv := player.get_node_or_null("Inventory") as Inventory if player else null
+				return "Ampliar mochila" if inv and inv.expansion_price() else "Falar com %s" % npc_name
 			"banco": return "Acessar o banco"
 			"guilda": return "Consultar a guilda"
 		return "Ver %s" % npc_name.to_lower()

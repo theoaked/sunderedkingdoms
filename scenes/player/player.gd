@@ -787,7 +787,12 @@ func find_interactable_near(point: Vector2, radius: float) -> Node2D:
 		if max_d < 0.0:
 			max_d = float(n2d.get("interact_range")) if n2d.get("interact_range") != null else INTERACT_RANGE
 		var d := point.distance_to(n2d.global_position)
-		if d <= max_d and d < nearest_dist:
+		if d > max_d:
+			continue
+		# Ao usar a tecla de interação, dê prioridade ao balcão, baú ou saída.
+		if radius < 0 and node.has_meta("resident"):
+			d += INTERACT_RANGE * 2
+		if d < nearest_dist:
 			nearest = n2d
 			nearest_dist = d
 	return nearest

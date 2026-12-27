@@ -70,7 +70,7 @@ class Trap extends Node2D:
 			return
 		var victim: Node2D = null
 		for e in get_tree().get_nodes_in_group("enemy"):
-			if e is Node2D and e.has_node("Stats") and not (e.get_node("Stats") as Stats).is_dead \
+			if e is Node2D and e.has_node("Stats") and not (e.get_node("Stats") as Stats).is_dead and not Enemy.node_is_calm(e) \
 					and (e as Node2D).global_position.distance_to(global_position) <= TRIGGER_DIST:
 				victim = e
 				break

@@ -36,6 +36,8 @@ func all_ids() -> Array:
 func reward_text(quest_id: String) -> String:
 	var reward: Dictionary = get_quest(quest_id).get("reward", {})
 	var parts: Array[String] = []
+	if reward.get("special_bag", false):
+		parts.append("+%d espaços permanentes" % Inventory.SPECIAL_SLOTS)
 	if int(reward.get("gold", 0)) > 0:
 		parts.append("%d de ouro" % int(reward["gold"]))
 	if int(reward.get("xp", 0)) > 0:

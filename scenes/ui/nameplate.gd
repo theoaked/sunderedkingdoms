@@ -37,6 +37,8 @@ const CON_ORANGE := Color(1.0, 0.6, 0.2)
 const CON_RED := Color(1.0, 0.28, 0.25)
 const SILVER := Color(0.82, 0.86, 0.92)
 const GOLD := Color(1.0, 0.8, 0.25)
+## Animal tranquilo: anel âmbar ao lado do nome e moldura âmbar na barra.
+const CALM_COLOR := Color(1.0, 0.72, 0.25)
 const LOCK_COLOR := Color(1.0, 0.4, 0.2)
 
 var enemy: Node2D
@@ -106,6 +108,9 @@ func is_boss() -> bool:
 func is_locked() -> bool:
 	return is_instance_valid(enemy) and enemy.is_in_group("target_locked")
 
+func is_calm() -> bool:
+	return is_instance_valid(enemy) and Enemy.node_is_calm(enemy)
+
 func is_elite() -> bool:
 	return rank == "elite"
 
@@ -169,7 +174,7 @@ func local_rect() -> Rect2:
 	if _text_w < 0.0:
 		_text_w = ThemeDB.fallback_font.get_string_size(_plate_text(), HORIZONTAL_ALIGNMENT_LEFT, -1, fsize).x
 	var half := _text_w / 2.0 + 4.0
-	if is_elite() or is_boss():
+	if is_elite() or is_boss() or is_calm():
 		half += 14.0
 	if is_locked():
 		half += 10.0
@@ -225,6 +230,8 @@ func _draw() -> void:
 	elif is_boss():
 		draw_rect(bar.grow(1.5), GOLD, false, 1.0)
 		draw_rect(bar.grow(3.0), GOLD.darkened(0.35), false, 1.0)
+	if is_calm():
+		draw_rect(bar.grow(1.5), CALM_COLOR, false, 1.0)
 	if is_locked():
 		draw_rect(bar.grow(2.0 if not is_boss() else 4.5), LOCK_COLOR, false, 1.5)
 	# Texto: "Nome  Nv X", centralizado acima da barra.
@@ -240,10 +247,14 @@ func _draw() -> void:
 		var r := 6.0 if is_boss() else 4.5
 		var c := Vector2(-tw / 2.0 - r - 3.0, base_y - fsize * 0.35)
 		draw_star(self, c, r, GOLD if is_boss() else SILVER)
+	elif is_calm():
+		var ring := Vector2(-tw / 2.0 - 7.5, base_y - fsize * 0.35)
+		draw_circle(ring, 4.5, Color(0, 0, 0, 0.8))
+		draw_arc(ring, 3.0, 0, TAU, 16, CALM_COLOR, 1.5)
 	# v8: setas apontando pro nome do alvo travado.
 	if is_locked():
 		var cy := base_y - fsize * 0.35
-		var star_w := 14.0 if (is_elite() or is_boss()) else 0.0
+		var star_w := 14.0 if (is_elite() or is_boss() or is_calm()) else 0.0
 		_draw_lock_arrow(Vector2(-tw / 2.0 - 4.0 - star_w, cy), 1.0)
 		_draw_lock_arrow(Vector2(tw / 2.0 + 4.0, cy), -1.0)
 

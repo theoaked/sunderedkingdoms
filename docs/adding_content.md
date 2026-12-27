@@ -937,10 +937,14 @@ entrada em `data/mobs.json`.
      bloco (`max_hp`, `attack_damage`, `xp_reward`, `defense`) valem (v7).
      No jogo o mob nasce com o level da região e os stats escalam pela
      fórmula (ver [Level base de mob](#ajustar-o-level-base-de-um-mob)).
-     Também alonga o respawn (+9 s por level base). A placa mostra o level
+     Também alonga o respawn (de 20 a 40 s). A placa mostra o level
      real e a **cor** do nome compara com o level do player.
-   - `rank`: `normal`, `elite` (placa prateada, respawn 300 s) ou `boss`
+   - `rank`: `normal`, `elite` (placa prateada, respawn 60 s) ou `boss`
      (placa dourada, barra de chefe no topo, respawn só ao reentrar no mapa).
+   - `neutral` (bool, opcional): no mundo aberto o mob só reage depois de
+     sofrer dano. Em masmorras é ignorado.
+   - `neutral` (bool, opcional): no mundo aberto o mob só reage depois de
+     sofrer dano. Em masmorras é ignorado.
    - `max_hp`, `move_speed` (px/s; ÷ 32 = tiles por segundo — 64 = 2
      tiles/s; o player anda 140), `aggro_range` (px; distância em que
      começa a perseguir), `attack_range`, `attack_damage`,
@@ -1168,7 +1172,7 @@ defesa × raiz disso, velocidade quase igual — detalhes no topo de
   21) num level 10 teria ~59% da vida (820 em vez de 1400).
 - Previsão sem jogar: `Enemy.stats_at_level("orc", 15)` devolve `{hp,
   damage, xp, defense, speed}` (use num script de teste).
-- O respawn automático usa o level base (+9 s por level).
+- O respawn automático usa o level real do último mob (20 a 40 s).
 - Mudar a **fórmula** (constantes `LEVEL_LINEAR`, `LEVEL_QUAD`,
   `LEVEL_SPEED_*` no `enemy.gd`) muda todos os mobs: atualize a tabela
   `TABLE` do `tools/check_regions_v7.gd` e o README.
@@ -2147,10 +2151,26 @@ novo no PixelLab, veja a [receita (c)](#receita-c-ícone-novo-3232).)
 > toca nos ícones (`items/`, `spells/`) nem no atlas do mapa; rodá-lo de
 > novo só regrava esses sprites de reserva.
 
+## Grupos de caça, clareiras e paradas de viagem
+
+- **Grupos de caça**: defina em `hunt_sites` (`data/world_layout.json`) id,
+  nome, bioma, faixas, célula, raio e missões. A espécie e a quantidade vêm de
+  `quests.json`. Toda missão de abate nova sem `marker_map` precisa entrar em
+  um grupo. Rode `build_overworld.gd` e depois `check_hunt_sites.gd` e
+  `check_quest_areas.gd`.
+- **Clareiras**: `clearings` define áreas fixas, sem objetos nem encontros. A
+  de (12, 42) é usada por oito testes de combate; não remova.
+- **Nova parada de viagem**: basta o NPC com `travel_net`, `travel_stop` e
+  `arrive_cell`. Para arte própria, adicione um modelo `<rede>_<parada>` em
+  `MODELS` de `tools/build_vehicles.py` (numpy e Pillow); sem ele, vale a arte
+  do bioma. Depois rode `check_travel_vehicles.gd`.
+- Se um desembarque mudar de lugar ao regenerar, atualize `new` em
+  `data/geography_v5.json` (`check_expansion.gd` acusa).
+
 ## Mundo grande (overworld, v7 parte 2)
 
 O mundo (`scenes/world/world_overworld.tscn` + `overworld_tiles.tscn`,
-600 × 450 células) **não é editado à mão**: ele é **gerado** por
+900 × 600 células) **não é editado à mão**: ele é **gerado** por
 `tools/build_overworld.gd` a partir de `data/world_layout.json`. Para
 mudar o mundo, edite o JSON (ou o gerador) e rode o gerador de novo.
 
@@ -3056,7 +3076,7 @@ New-Item -ItemType Directory -Force $qa | Out-Null
 & $godot --headless --path . --script res://tools/check_overworld_v7.gd -- --save-path=$qa/
 "código de saída: $LASTEXITCODE"
 
-# 12) Desempenho (v7 parte 2): mapa sintético 600x450 com 400 spawners,
+# 12) Desempenho (v7 parte 2): mapa sintético 900x600 com 800 spawners,
 #     caminhada de ponta a ponta medindo o frame, dormência, índice de
 #     regiões, minimapa, mapa-múndi e névoa.
 #     OBRIGATÓRIO: --fixed-fps 60 ANTES do --script (sem ele a checagem

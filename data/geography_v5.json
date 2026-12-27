@@ -1,0 +1,230 @@
+{
+	"_doc": "Geografia antiga do overworld (600x450, saves ate a versao 5). Usada por scripts/world/geography.gd para migrar posicao e nevoa. old/rect em celulas antigas; o centro novo vem de world_layout.json pelo id. NAO regenerar.",
+	"origin": [-110, -230],
+	"size": [600, 450],
+	"scale": [1.5, 1.3333333333333333],
+	"anchors": [
+		{
+			"id": "bastiao",
+			"old": [0, 0],
+			"rect": [-50, -40, 100, 80]
+		},
+		{
+			"id": "musgo",
+			"old": [70, -80],
+			"rect": [55, -89, 31, 19]
+		},
+		{
+			"id": "corvos",
+			"old": [-75, -70],
+			"rect": [-90, -79, 31, 19]
+		},
+		{
+			"id": "lenhafria",
+			"old": [-70, 65],
+			"rect": [-85, 56, 31, 19]
+		},
+		{
+			"id": "altarrubra",
+			"old": [220, -5],
+			"rect": [186, -31, 53, 41]
+		},
+		{
+			"id": "porto_bruma",
+			"old": [415, 70],
+			"rect": [381, 44, 53, 41]
+		},
+		{
+			"id": "trigal",
+			"old": [140, -80],
+			"rect": [125, -89, 31, 19]
+		},
+		{
+			"id": "vau_sereno",
+			"old": [255, -80],
+			"rect": [240, -89, 31, 19]
+		},
+		{
+			"id": "moinho",
+			"old": [330, -30],
+			"rect": [315, -39, 31, 19]
+		},
+		{
+			"id": "ponte",
+			"old": [155, 60],
+			"rect": [140, 51, 31, 19]
+		},
+		{
+			"id": "cruz",
+			"old": [310, 45],
+			"rect": [295, 36, 31, 19]
+		},
+		{
+			"id": "campo_ossos",
+			"old": [370, 150],
+			"rect": [355, 141, 31, 19]
+		},
+		{
+			"id": "solmorto",
+			"old": [105, 150],
+			"rect": [71, 124, 53, 41]
+		},
+		{
+			"id": "poco",
+			"old": [-50, 120],
+			"rect": [-65, 111, 31, 19]
+		},
+		{
+			"id": "oasis",
+			"old": [15, 175],
+			"rect": [0, 166, 31, 19]
+		},
+		{
+			"id": "duna",
+			"old": [190, 175],
+			"rect": [175, 166, 31, 19]
+		},
+		{
+			"id": "escorpiao",
+			"old": [260, 120],
+			"rect": [245, 111, 31, 19]
+		},
+		{
+			"id": "pedra_sol",
+			"old": [40, 120],
+			"rect": [25, 111, 31, 19]
+		},
+		{
+			"id": "fortefrio",
+			"old": [105, -170],
+			"rect": [71, -196, 53, 41]
+		},
+		{
+			"id": "valgelo",
+			"old": [260, -180],
+			"rect": [243, -194, 35, 29]
+		},
+		{
+			"id": "pinhal",
+			"old": [-50, -190],
+			"rect": [-65, -199, 31, 19]
+		},
+		{
+			"id": "nevasca",
+			"old": [-10, -125],
+			"rect": [-25, -134, 31, 19]
+		},
+		{
+			"id": "lareira",
+			"old": [190, -125],
+			"rect": [175, -134, 31, 19]
+		},
+		{
+			"id": "camp_presa_rubra",
+			"old": [-35, -85],
+			"rect": [-45, -95, 21, 21]
+		},
+		{
+			"id": "camp_toco_podre",
+			"old": [60, 70],
+			"rect": [50, 60, 21, 21]
+		},
+		{
+			"id": "camp_uivos",
+			"old": [80, -35],
+			"rect": [70, -45, 21, 21]
+		},
+		{
+			"id": "camp_chacais",
+			"old": [-70, 175],
+			"rect": [-80, 165, 21, 21]
+		},
+		{
+			"id": "camp_lua_seca",
+			"old": [180, 115],
+			"rect": [170, 105, 21, 21]
+		},
+		{
+			"id": "camp_cranio",
+			"old": [285, 180],
+			"rect": [275, 170, 21, 21]
+		},
+		{
+			"id": "dg_raizes",
+			"old": [-90, -40],
+			"rect": [-97, -47, 15, 15]
+		},
+		{
+			"id": "dg_mina",
+			"old": [75, 40],
+			"rect": [68, 33, 15, 15]
+		},
+		{
+			"id": "dg_catacumbas",
+			"old": [190, 32],
+			"rect": [183, 25, 15, 15]
+		},
+		{
+			"id": "dg_forte",
+			"old": [360, 90],
+			"rect": [353, 83, 15, 15]
+		},
+		{
+			"id": "dg_farol",
+			"old": [432, 0],
+			"rect": [425, -7, 15, 15]
+		},
+		{
+			"id": "dg_tumba",
+			"old": [140, 175],
+			"rect": [133, 168, 15, 15]
+		},
+		{
+			"id": "dg_ninho",
+			"old": [-20, 148],
+			"rect": [-27, 141, 15, 15]
+		},
+		{
+			"id": "dg_cripta_gelo",
+			"old": [40, -205],
+			"rect": [33, -212, 15, 15]
+		},
+		{
+			"id": "dg_wyrm",
+			"old": [180, -200],
+			"rect": [173, -207, 15, 15]
+		},
+		{
+			"id": "dg_coracao",
+			"old": [390, -150],
+			"rect": [383, -157, 15, 15]
+		},
+		{
+			"id": "dg_abismo",
+			"old": [362, -180],
+			"rect": [355, -187, 15, 15]
+		},
+		{
+			"id": "land_enseada",
+			"old": [222, 193],
+			"rect": [218, 189, 9, 9],
+			"new": [332, 258]
+		},
+		{
+			"id": "land_cabo_gelado",
+			"old": [463, -207],
+			"rect": [459, -211, 9, 9],
+			"new": [695, -272]
+		}
+	],
+	"arrivals": [
+		[463, -207],
+		[222, 193],
+		[431, 69],
+		[205, -3],
+		[14, 2],
+		[90, -168],
+		[400, 72],
+		[90, 152]
+	]
+}

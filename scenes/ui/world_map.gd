@@ -12,7 +12,9 @@ class_name WorldMap
 ##  - cidades/vilarejos/acampamentos/entradas de dungeon de
 ##    `data/world_layout.json` (só os já visitados; arquivo ausente = sem
 ##    nomes, nada quebra) — formato em `_load_layout`;
-##  - saídas do mapa (escadas), marcadores das quests e a posição do player.
+##  - saídas do mapa (escadas), marcadores das quests e a posição do player;
+##  - área aproximada das caçadas, com o alvo e o progresso (QuestTarget, a
+##    mesma resolução do minimapa). A área aparece sobre a névoa, sem abri-la.
 ##
 ## Controles: setas/WASD/d-pad/analógico = mover a vista; + / - (ou roda do
 ## mouse, PageUp/PageDown, analógico direito para cima/baixo) = zoom;
@@ -71,6 +73,7 @@ var _places: Array = []
 ## [{name, cell: Vector2}]
 var _biomes: Array = []
 var _markers: Array = []
+var _markers_t := 0.0
 var _layout_cache: Variant = null
 var _drag := false
 
@@ -91,6 +94,7 @@ func _ready() -> void:
 	hide()
 	add_to_group("character_menu_tab")
 	_register_with_menu.call_deferred()
+	QuestLog.markers_changed.connect(func() -> void: _markers_t = 0.0)
 
 func is_open() -> bool:
 	if _menu:
@@ -250,6 +254,9 @@ func _process(delta: float) -> void:
 	var zy := Input.get_axis("aim_down", "aim_up")
 	if absf(zy) > 0.3:
 		zoom_by(pow(STICK_ZOOM_PER_SEC, zy * delta))
+	_markers_t -= delta
+	if _markers_t <= 0.0:
+		_refresh_markers()
 	_clamp_center()
 	_view.queue_redraw()
 
@@ -290,15 +297,9 @@ func _refresh_fog() -> void:
 	_fog_img_size = img.get_size()
 
 func _refresh_markers() -> void:
-	_markers.clear()
+	_markers_t = Minimap.TARGET_REFRESH
 	var player := _player()
-	var from := player.global_position if player else Vector2.ZERO
-	var ids: Array = QuestLog.get_active_ids()
-	for i in mini(ids.size(), QuestLog.TRACKER_LIMIT):
-		var t := QuestTarget.find_target(get_tree(), ids[i], from)
-		if t.is_empty():
-			continue
-		_markers.append({"pos": t["pos"], "color": QuestTarget.color_for_index(i), "focused": i == 0})
+	_markers = QuestTarget.tracked_markers(get_tree(), player.global_position if player else Vector2.ZERO)
 
 ## world_layout.json (formato do gerador do overworld, Agente G). Aceita:
 ##   {"map": "overworld",                      (opcional; padrão "overworld")
@@ -580,14 +581,7 @@ func _draw_overlay() -> void:
 		_place_icon(p, String(pl["kind"]), k, st["color"])
 		if not String(pl["name"]).is_empty():
 			_text(font, p + Vector2(0, -k - 6), pl["name"], int(st["font"]), C_TEXT, false)
-	# Quests.
-	for m in _markers:
-		var p := img_to_view(world_to_img(m["pos"]))
-		var k := 7.0 if m["focused"] else 5.0
-		var pts := PackedVector2Array([p + Vector2(0, -k), p + Vector2(k, 0), p + Vector2(0, k), p + Vector2(-k, 0)])
-		_overlay.draw_colored_polygon(pts, m["color"])
-		pts.append(pts[0])
-		_overlay.draw_polyline(pts, Color.WHITE if m["focused"] else Color(0, 0, 0, 0.9), 1.5)
+	_draw_quests(font)
 	# Player: seta branca pulsando.
 	var player := _player()
 	if player:
@@ -596,6 +590,36 @@ func _draw_overlay() -> void:
 		_overlay.draw_arc(c, 11.0 * pulse, 0, TAU, 24, Color(1, 1, 1, 0.6), 2.0)
 		_overlay.draw_circle(c, 5.0, C_PLAYER)
 		_overlay.draw_arc(c, 5.0, 0, TAU, 16, Color(0, 0, 0, 0.9), 1.5)
+
+## Raio da área em pixels (de longe, nunca menor que um ícone).
+func area_px(m: Dictionary) -> float:
+	return maxf(9.0, float(m["radius"]) * scale_px())
+
+func _draw_quests(font: Font) -> void:
+	var view := Rect2(Vector2.ZERO, _view.size).grow(-10.0)
+	if not view.has_area() or view.size.x < 0.0:
+		return  # a página ainda não ganhou tamanho
+	var used: Array[Rect2] = []
+	# A acompanhada (1ª) por cima das demais.
+	for i in range(_markers.size() - 1, -1, -1):
+		var m: Dictionary = _markers[i]
+		var p := img_to_view(world_to_img(m["pos"]))
+		if m.has("radius"):
+			QuestTarget.draw_area(_overlay, p, area_px(m), m)
+		elif view.has_point(p):
+			var k := 7.0 if m["focused"] else 5.0
+			var pts := PackedVector2Array([p + Vector2(0, -k), p + Vector2(k, 0), p + Vector2(0, k), p + Vector2(-k, 0)])
+			_overlay.draw_colored_polygon(pts, m["color"])
+			pts.append(pts[0])
+			_overlay.draw_polyline(pts, Color.WHITE if m["focused"] else Color(0, 0, 0, 0.9), 1.5)
+	for m: Dictionary in _markers:
+		var p := img_to_view(world_to_img(m["pos"]))
+		var r := area_px(m) + 5.0 * int(m["stack"]) if m.has("radius") else 8.0
+		var box := Rect2(p - Vector2(r, r), Vector2(r, r) * 2.0)
+		if box.intersects(view):
+			QuestTarget.draw_label(_overlay, font, view, box, m, QuestTarget.LABEL_FONT, used)
+		else:
+			QuestTarget.draw_arrow(_overlay, view, p, m)
 
 func _place_icon(p: Vector2, kind: String, k: float, col: Color) -> void:
 	var outline := Color(0, 0, 0, 0.9)

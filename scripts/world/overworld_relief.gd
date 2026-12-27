@@ -41,6 +41,12 @@ var _accents := {}
 var _stalls := {}
 var _displays := {}
 var _avenues: Array[Vector2i] = []
+const COURTS := preload("res://assets/tiles/courts.png")
+const SEATS := ["bastiao", "altarrubra", "porto_bruma", "solmorto", "fortefrio"]
+## Oficina fora das capitais: usa a bancada da capital do mesmo bioma.
+const WORKSHOP_SEAT := {"duna": "solmorto"}
+var _halls := {}
+var _court_props := {}
 var _floor := Node2D.new()
 var _door_fronts := Node2D.new()
 const SIDES := [Vector2i.UP, Vector2i.RIGHT, Vector2i.DOWN, Vector2i.LEFT]
@@ -63,6 +69,17 @@ func setup(tiles: Node) -> void:
 		if not npc is NPC:
 			continue
 		var counter := ground.local_to_map(npc.position) + Vector2i.DOWN
+		if npc.npc_id.begins_with("court_"):
+			var style := SEATS.find(npc.get_meta("place"))
+			_halls[counter + Vector2i(-5,-2)] = style
+			_displays[counter + Vector2i(0,-2)] = ""
+			for side in [-1,1]:
+				for y in [0,2]:
+					var pillar := counter + Vector2i(side*4,y)
+					_court_props[pillar] = Vector2(0, style*256+192)
+					_displays[pillar] = ""
+				for y in [-3,4]:
+					_court_props[counter + Vector2i(side*3,y)] = Vector2(64,style*256+192)
 		if npc.npc_id.begins_with("market_"):
 			var service := String(npc.npc_id).get_slice("_", 1)
 			if service == "banco":
@@ -71,7 +88,12 @@ func setup(tiles: Node) -> void:
 			for dx in [-2, -1, 1, 2]:
 				var cell := counter + Vector2i(dx, -1)
 				if _tile(objects, cell) in ["crate", "barrel"]:
-					_displays[cell] = "market_" + service if dx < 0 else ("chest" if service == "banco" else "crate")
+					if service == "couro" and dx < 0:
+						var place := String(npc.get_meta("place"))
+						_court_props[cell] = Vector2(128, SEATS.find(WORKSHOP_SEAT.get(place, place))*256+192)
+						_displays[cell] = ""
+					else:
+						_displays[cell] = "market_" + service if dx < 0 else ("chest" if service == "banco" else "crate")
 		if _tile(objects, counter) == "market_stall":
 			npc.name_label.position.y = -59
 			_stalls[counter] = 6 if npc.shop_id.get_slice("_", 1) in ["forja", "armas"] else 7
@@ -127,6 +149,10 @@ func _index_houses() -> void:
 				break
 		if not found:
 			push_warning("Planta de casa desconhecida na entrada %s" % door)
+
+## Células de passagem das portas (dentro, soleira e rua).
+func passage_cells() -> Array:
+	return _passages.keys()
 
 func doorway_offset(world_position: Vector2) -> Vector2:
 	# A escada recua para cima e para a esquerda. Acompanhar a projeção
@@ -206,7 +232,9 @@ func _refresh() -> void:
 			if prop in ["fence_h", "fence_v"]:
 				_fences[cell] = Art.style_for(cell)
 			elif not prop.is_empty():
-				_props[cell] = _displays.get(cell, prop)
+				var display: String = _displays.get(cell, prop)
+				if not display.is_empty():
+					_props[cell] = display
 			elif (hash(cell) & 7) == 0:
 				match key:
 					"grass", "grass_2", "forest_floor", "plains_grass", "plains_grass_2":
@@ -307,6 +335,10 @@ func _draw_floor() -> void:
 				Rect2(direction * 32, 128, 32, 32))
 	if _area.has_point(Vector2i.ZERO) and _tile(ground, Vector2i.ZERO).begins_with("paving"):
 		_floor.draw_texture_rect_region(ATLAS, Rect2(-64, -64, 128, 128), Rect2(384, 512, 128, 128))
+	for origin: Vector2i in _halls:
+		if _area.intersects(Rect2i(origin, Vector2i(11,6))):
+			_floor.draw_texture_rect_region(COURTS, Rect2(Vector2(origin*32), Vector2(352,192)),
+				Rect2(0,_halls[origin]*256,352,192))
 	for gate in _avenues:
 		_draw_avenue(gate)
 	# A variação de luz é ancorada no mundo. Não muda ao rolar a câmera.
@@ -372,6 +404,9 @@ func _draw_row(row: Node2D) -> void:
 			Art.draw_piece(row, cell, _fences[cell], Art.Piece.FENCE, Art.connections(_fences,cell))
 	for x in range(_area.position.x, _area.end.x):
 		var cell := Vector2i(x, y)
+		if _court_props.has(cell):
+			row.draw_texture_rect_region(COURTS, Rect2(Vector2(cell*32)-Vector2(16,26), Vector2(64,64)),
+				Rect2(_court_props[cell],Vector2(64,64)))
 		if not _props.has(cell):
 			continue
 		var p := Vector2(cell * 32)

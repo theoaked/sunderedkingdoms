@@ -223,6 +223,10 @@ func _reset_spot() -> void:
 	var p := _player()
 	p.release_target_lock()
 	U.clear_flag(p, "v9_backstab")
+	# Pontos de surgimento por perto reporiam mobs no meio das medições.
+	for sp in get_nodes_in_group("enemy_spawner"):
+		if sp.global_position.distance_to(_home) < 2000:
+			sp.queue_free()
 	for e in get_nodes_in_group("enemy"):
 		if e.global_position.distance_to(_home) < 900:
 			e.queue_free()

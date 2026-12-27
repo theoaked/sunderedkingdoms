@@ -16,7 +16,7 @@ personagem](#menu-de-personagem-v8) com abas e contrato de provedor.
 **v9** (base): `PerkSystem`/`SpellDB` também leem `data/perks/*.json`
 e `data/spells/*.json`, e magias `"type": "ability"` rodam um script
 próprio (ver [`docs/roadmap_v9.md`](roadmap_v9.md)). **v7 parte 2**:
-um overworld contínuo de 600 × 450 células gerado por script
+um overworld contínuo de 900 × 600 células gerado por script
 (`tools/build_overworld.gd` + `data/world_layout.json`), regiões em
 escala com índice espacial, spawners dormentes, pré-render de mapa
 (`MapRender`), mapa-múndi com névoa (`MapFog`) e save v3 — ver [Mundo
@@ -613,8 +613,12 @@ de quem emite e quem escuta, e acrescente aqui.
 - **`SafeZone`** (`scripts/world/safe_zone.gd`) — retângulo sem física
   (`size`, centro = posição), grupo `safe_zone`; `contains(point)`.
 - **`EnemySpawner`** (`scripts/world/enemy_spawner.gd`) — mantém 1 mob
-  vivo. `respawn_delay < 0` = automático pelo rank/level (normal 90 s +
-  9 s/level acima do 1, máx. 180 s; elite 300 s; boss 600 s). **Leash**: se
+  vivo. `respawn_delay < 0` = automático pelo rank/level (normal 20 a
+  40 s; elite 60 s; boss 600 s). O prazo de normal/elite conta da morte e
+  fica em `WorldManager.pending_respawns` (chave `mapa:mob@x,y`, relógio
+  `play_time`), por isso vale entre mapas e vai no save. Ao renascer, o mob
+  aparece a pelo menos `RESPAWN_CLEARANCE` células do player ou espera.
+  `availability()` informa `alive`/`ready`/`waiting` sem instanciar nada. **Leash**: se
   o mob passar de `leash_range` (360 px) do spawner ou entrar numa
   `SafeZone`, o spawner desliga a física dele e chama `Enemy.return_tick`
   todo frame, que anda **pela grade** até o tile do spawner (para ao lado
@@ -1177,7 +1181,7 @@ Input Map*). Números de botão = enum `JoyButton` do Godot (padrão Xbox).
 | Skill-up | **acabou na v9** (`register_skill_use` é no-op); skills só sobem por pontos (+1 por nível) | `Stats.spend_skill_point` |
 | XP para subir | `level × 100` | `Stats.xp_to_next_level` |
 | Máximos | base `adventurer` + crescimento por level + skills (`SKILL_GROWTH`) + `mod[max_*]` | `Stats._recompute_max_stats` |
-| Respawn automático | normal `clamp(90 + 9 × (level − 1), 90, 180)` (level **base** do `mobs.json`); elite 300; boss 600 | `EnemySpawner.get_respawn_delay` |
+| Respawn automático | normal `clamp(20 + (level − 1) × 20/59, 20, 40)` (level real do último mob); elite 60; boss 600 | `EnemySpawner.get_respawn_delay` |
 | Reset da árvore | `max(100, level × 40)` de ouro | `PerkSystem.reset_cost` |
 
 ## Fluxo de criação de personagem (v9; partida nova e load)
@@ -1651,9 +1655,11 @@ assets/tiles/biome_tiles.json ────┤
                                          ou com --tileset)
 ```
 
-- **Mapa**: id `overworld`, 600 × 450 células (32 px), origem na célula
-  `(-110, -230)` (`size`/`origin` do layout). ~2 min e 15 s de ponta a
-  ponta a 140 px/s. Cripta e Caverna continuam mapas à parte.
+- **Mapa**: id `overworld`, 900 × 600 células (32 px), origem na célula
+  `(-165, -307)` (`size`/`origin` do layout). Até a versão 5 do save eram
+  600 × 450; `scripts/world/geography.gd` + `data/geography_v5.json`
+  convertem posição e névoa (`SaveSystem._migrate_v6`). As fronteiras de
+  bioma e costa são calculadas na grade `REF_SIZE` e escaladas. Cripta e Caverna continuam mapas à parte.
 - **Determinístico**: o mesmo `world_layout.json` gera exatamente o mesmo
   mapa (`seed` do layout alimenta o `RandomNumberGenerator` e 4
   `FastNoiseLite`). Mudar a entrada pode mudar sorteios seguintes
@@ -1676,10 +1682,11 @@ assets/tiles/biome_tiles.json ────┤
   vilarejos com cerca, acampamentos com tendas/totem/fogueira, entradas
   de dungeon) → `_build_roads` (A* com custo por terreno; ponte sobre
   água) → `_compute_road_distance` (BFS) → pintura → `_decorate` →
-  andabilidade + alcance (BFS a partir do spawn) → `_place_spawners` →
+  `_reserve_points` (acesso a baús e NPCs de campo) → `_place_landmarks`
+  (clareiras, lavouras, caravanas, lagos rasos) → andabilidade + alcance (BFS a partir do spawn) → `_place_spawners` →
   regiões → cenas.
-- **Faixas por distância da estrada** (`band_distance`): ≤ 14 células =
-  `road`, ≤ 34 = `wild`, além = `deep`; cada bioma declara level e tier de
+- **Faixas por distância da estrada** (`band_distance`): ≤ 20 células =
+  `road`, ≤ 50 = `wild`, além = `deep`; cada bioma declara level e tier de
   cada faixa. Cratera: `pass`/`rim`/`core`.
 - **Atlas**: `biome_tiles.png` é a **source 1** do TileSet
   `world_tileset.tres` (a source 0 continua `world_tiles.png` da v6); a
@@ -2429,3 +2436,19 @@ Merge `2fe700f` (`d38b9bb`, `d74edc8`, `abbf9c3`, `6126285`, `71a4821`).
   Tiro Triplo, Bênção, Grande Cura, Nova de Gelo, Escudo Arcano, Flecha
   Sagrada, Grito de Guerra, Pele de Ferro, Chuva de Flechas antiga): nenhum
   nó as ensina desde que `data/perks.json` virou `{}`.
+
+## Expansão do mundo (dezembro de 2026)
+
+- **Grupos de caça**: o gerador marca os spawners com `metadata/hunt_site` e
+  grava `data/hunt_sites.json`. `QuestTarget` (`scenes/ui/quest_target.gd`)
+  indexa os spawners por espécie uma vez por mapa e resolve o destino para os
+  dois mapas (`find_target`, `tracked_markers`). Centro e raio saem dos pontos
+  de origem. Pontos sem marca são agrupados por proximidade, um grupo por
+  consulta, para aceitar a missão não travar o quadro.
+- **Veículos de viagem**: `scripts/world/travel_vehicles.gd` cria, ao carregar
+  o overworld, uma carroça ou um barco para cada NPC com `travel_net`,
+  `travel_stop` e `arrive_cell`. A vaga é calculada, não vem da cena.
+- **Neutralidade**: `Enemy.node_is_calm(n)` é a consulta para qualquer mira
+  automática nova. `provoke()` acorda o indivíduo; o spawner chama
+  `calm_down()` quando ele volta para casa. Só vale no overworld.
+- **Save v6**: `Geography` converte posição e névoa uma vez. Masmorras não mudam.

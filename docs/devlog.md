@@ -2503,3 +2503,19 @@ Pedido do usuário: "vendedores só vendem items comuns".
   - Isso vale principalmente para a Forja de Fortefrio, que ficava sem nada. Ela e a Forja de Solmorto foram de 0–2 para 10 equipáveis.
 - **Onde achar o resto:** incomuns, raros e épicos agora só vêm de loot de região, de baús e de chefes.
 - **Checagens:** `check_weapons_v11` e `check_v12_slots` passaram a exigir o contrário do que exigiam: o incomum **não** é vendido. A `check_weapons_v11` também confere o filtro em tempo de execução.
+
+## Expansão do mundo e das caçadas (coordenador + 4 agentes)
+
+Plano em `docs/plano_expansao_mundo_e_cacadas.md`. O passo 2 foi feito em série;
+os passos 3 e 4 foram divididos em geração, mapas, transporte e oficina, com
+uma única frente autorizada a mexer no gerador.
+- **Mundo 900 × 600** por escala (x × 1,5; y × 4/3), com as plantas das cidades
+  intactas. Entradas de Mina, Catacumbas e Tumba foram aproximadas da estrada:
+  a escala pura as deixava uma faixa de nível acima da masmorra.
+- **Espécies neutras continuam agressivas em masmorras**, para não esvaziar os
+  encontros fechados.
+- **Clareira de testes**: a nova geração pôs árvores na célula que oito testes
+  de combate usavam. Virou uma clareira fixa do layout.
+- **Tarifas**: a fórmula ficou igual; a soma das 13 rotas subiu 36%.
+- **Carga**: com o dobro de células, voltar de masmorra foi de ~0,50 s para
+  ~0,74 s, sob o fade. Os tetos de `check_pending_v9` acompanharam.

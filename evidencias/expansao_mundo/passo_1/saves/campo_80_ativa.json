@@ -1,0 +1,137 @@
+{
+	"appearance": {
+		"hair": "castanho",
+		"outfit": "linho",
+		"skin": "clara"
+	},
+	"class": "knight",
+	"flags": {
+
+	},
+	"legendaries": [],
+	"map_fog": {
+		"cell": 4,
+		"maps": {
+			"overworld": {
+				"data": "eJztmklyxTAIRM39L51kkSrXt9BnaAa56LXVPEuA5OG6RiOo6FfVDE8RdeSiw7BqWTms6jlcY9WvLT9ZOCyUGRYLZyZ1kl6E5BIFE4TLzFQiMVdm/ZyP9XdxPNB/JDlVpnpSVW+boxdIn0IZSaevtoz61HeBlL4xWBo1xWqa8qPRaFVru+rLqsxnZ9q2Kkwf+27BYa3HYdqrwKMAS2JSsIiie3tc0gNrkX/bIZCEb7nRSjIrCUWjnrOZc8hT691Y8DvL2koslgALp0tEJvmxQjLcjRVUeKVYm3GQNdQ7EAXN86e/5YE/sO+auGw3YwV7D1YYlSlGU6yk17pN/+IYjQ5Qz+KJbmc2hXdZm9KxZOHsWI5hUq44+/Uw1285u63XOsvOpKG7kPYuLDoUy/F+wFH337FKXvcJsCrUk+rK/JdqNDpHTKF6NgA/FLcDuXbxaCx1AFiXPBHL6Oan4pK0HIs7RuQfeYzxAB9aICQ3P8DqoE8ymPMR/IQ1WAZDSG65PkoxXMtQOi4H1HM454curo0Ucw1PF0yowbItYjydZgLuVP0eSjMXU6HBUqknVdf/4kb5+gENjATE",
+				"len": 17063,
+				"origin": [
+					-28,
+					-58
+				],
+				"size": [
+					151,
+					113
+				]
+			}
+		},
+		"v": 1
+	},
+	"map_name": "Reinos Partidos",
+	"player": {
+		"equipment": {
+			"slots": {
+				"armor": "leather_armor",
+				"belt": "",
+				"boots": "",
+				"gloves": "",
+				"helmet": "",
+				"legs": "",
+				"ring": "",
+				"ring2": "",
+				"shield": "wooden_shield",
+				"shoulders": "",
+				"weapon": "rusty_sword"
+			}
+		},
+		"inventory": {
+			"bag_upgrades": 6,
+			"bank": {
+
+			},
+			"gold": 2000,
+			"quick": [
+				"",
+				""
+			],
+			"slots": [
+				{
+					"count": 3,
+					"index": 0,
+					"item_id": "small_health_potion"
+				},
+				{
+					"count": 1,
+					"index": 1,
+					"item_id": "stamina_potion"
+				}
+			],
+			"special_bag": false
+		},
+		"perks": {
+			"points": 0,
+			"ranks": {
+
+			}
+		},
+		"position": [
+			1744.0,
+			-1456.0
+		],
+		"spells": {
+			"loadout": [
+				"heal_self",
+				"",
+				"",
+				"",
+				""
+			],
+			"primary": "melee_strike"
+		},
+		"stats": {
+			"hp": 137,
+			"level": 1,
+			"mana": 33.0,
+			"skill_points": 0,
+			"skills": {
+				"archery": 0,
+				"blades": 3,
+				"defense": 5,
+				"elemental": 0,
+				"heavy": 2,
+				"holy": 0,
+				"nature": 0,
+				"shadow": 0,
+				"stealth": 0,
+				"unarmed": 0
+			},
+			"stamina": 109.0,
+			"xp": 0,
+			"xp_fraction": 0.0
+		}
+	},
+	"quests": {
+		"quests": {
+			"crow_satchel": {
+				"progress": 0,
+				"status": 1
+			}
+		},
+		"tracked": ""
+	},
+	"saved_at": "2026-12-26 21:58:36",
+	"version": 5,
+	"world": {
+		"bosses_defeated": {
+
+		},
+		"collected_pickups": {
+
+		},
+		"map_id": "overworld",
+		"opened_chests": {
+
+		},
+		"play_time": 6.15391022222222
+	}
+}

@@ -221,14 +221,15 @@ func _choose_target() -> Node2D:
 	var limit := AGGRO_TILES * Grid.TILE
 	if owner_player.has_method("get_locked_target"):
 		var lk: Variant = owner_player.call("get_locked_target")
-		if _valid_enemy(lk) and (lk as Node2D).global_position.distance_to(owner_player.global_position) <= limit * 1.5:
+		if _valid_enemy(lk) and not Enemy.node_is_calm(lk) and (lk as Node2D).global_position.distance_to(owner_player.global_position) <= limit * 1.5:
 			return lk as Node2D
-	if _valid_enemy(_target) and _target.global_position.distance_to(owner_player.global_position) <= limit * 1.5:
+	if _valid_enemy(_target) and not Enemy.node_is_calm(_target) and _target.global_position.distance_to(owner_player.global_position) <= limit * 1.5:
 		return _target
 	var best: Node2D = null
 	var best_d := INF
 	for e in get_tree().get_nodes_in_group("enemy"):
-		if not _valid_enemy(e):
+		# Animal tranquilo só vira alvo depois que o jogador o ataca.
+		if not _valid_enemy(e) or Enemy.node_is_calm(e):
 			continue
 		var n := e as Node2D
 		var d := minf(n.global_position.distance_to(global_position), n.global_position.distance_to(owner_player.global_position))
@@ -316,7 +317,7 @@ func _tick_pulse(delta: float) -> void:
 	var radius := float(pulse.get("radius", 160.0))
 	match String(pulse.get("kind", "strike")):
 		"strike":
-			var near := U.enemies_near(get_tree(), global_position, radius)
+			var near := U.enemies_near(get_tree(), global_position, radius).filter(func(e): return not Enemy.node_is_calm(e))
 			for i in mini(int(pulse.get("targets", 1)), near.size()):
 				var e: Node2D = near[i]
 				_flash = 1.0

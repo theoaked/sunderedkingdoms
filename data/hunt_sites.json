@@ -1,0 +1,28 @@
+{
+	"_doc": "Gerado por tools/build_overworld.gd (hunt_sites do layout). Células globais. Não editar à mão.",
+	"sites": {
+		"clareira_ratos": {"name":"Clareira dos Ratos","map":"overworld","biome":"forest","mob_id":"rat","quests":["rat_problem"],"center":[0,26],"radius":10,"count":4,"points":[[-3,19],[4,20],[-4,26],[3,27]]},
+		"clareira_norte": {"name":"Clareira do Norte","map":"overworld","biome":"forest","mob_id":"bat","quests":["bell_bats"],"center":[-4,-36],"radius":16,"count":5,"points":[[-2,-33],[4,-33],[0,-39],[6,-39],[-10,-40]]},
+		"bosque_lobos": {"name":"Bosque dos Lobos","map":"overworld","biome":"forest","mob_id":"wolf","quests":["market_guilda_bastiao_1","wolf_hunt"],"center":[-12,-62],"radius":15,"count":5,"points":[[-15,-48],[-5,-57],[-14,-57],[-4,-68],[-13,-72]]},
+		"corte_lenhadores": {"name":"Corte dos Lenhadores","map":"overworld","biome":"forest","mob_id":"goblin","quests":["market_guilda_bastiao_2"],"center":[55,-20],"radius":15,"count":5,"points":[[60,-26],[60,-17],[62,-8],[69,-19],[52,-8]]},
+		"mata_profunda": {"name":"Mata Profunda","map":"overworld","biome":"forest","mob_id":"blighted_treant","quests":["court_bastiao_1"],"center":[-130,-28],"radius":16,"count":4,"points":[[-124,-30],[-141,-18],[-130,-15],[-136,-38]]},
+		"presa_rubra": {"name":"Acampamento Presa-Rubra","map":"overworld","biome":"forest","mob_id":"tribal_warrior","quests":["lost_patrol"],"center":[-52,-113],"radius":9,"count":5,"points":[[-47,-111],[-60,-112],[-56,-105],[-51,-119],[-58,-119]]},
+		"terras_trigal": {"name":"Terras de Trigal","map":"overworld","biome":"plains","mob_id":"plains_goblin","quests":["grain_thieves"],"center":[222,-87],"radius":16,"count":6,"points":[[215,-76],[235,-86],[234,-77],[225,-87],[209,-85],[224,-78]]},
+		"campos_revirados": {"name":"Campos Revirados","map":"overworld","biome":"plains","mob_id":"wild_boar","quests":["market_guilda_altarrubra_1"],"center":[355,15],"radius":15,"count":5,"points":[[349,27],[346,18],[358,23],[369,11],[359,13]]},
+		"rota_trigo": {"name":"Rota do Trigo","map":"overworld","biome":"plains","mob_id":"plains_wolf","quests":["market_guilda_altarrubra_2"],"center":[365,-60],"radius":16,"count":6,"points":[[364,-56],[373,-60],[350,-57],[362,-46],[360,-67],[371,-70]]},
+		"campos_recolher": {"name":"Campos do Recolher","map":"overworld","biome":"plains","mob_id":"bandit","quests":["court_altarrubra_1"],"center":[302,20],"radius":17,"count":6,"points":[[307,34],[296,29],[290,18],[300,14],[310,23],[287,27]]},
+		"capinzal_raul": {"name":"Capinzal de Raul","map":"overworld","biome":"plains","mob_id":"plains_wolf","quests":["road_pack"],"center":[452,30],"radius":16,"count":6,"points":[[453,32],[443,31],[462,36],[444,20],[467,26],[456,17]]},
+		"margem_redes": {"name":"Margem das Redes","map":"overworld","biome":"plains","mob_id":"plains_goblin","quests":["court_porto_bruma_1","market_guilda_porto_bruma_1"],"center":[670,120],"radius":18,"count":7,"points":[[658,109],[655,120],[661,132],[668,117],[677,110],[670,128],[683,119]]},
+		"ermo_bandoleiros": {"name":"Ermo dos Bandoleiros","map":"overworld","biome":"plains","mob_id":"bandit","quests":["market_guilda_porto_bruma_2"],"center":[605,48],"radius":17,"count":5,"points":[[605,44],[617,47],[593,36],[593,52],[605,33]]},
+		"canais_seda": {"name":"Canais de Seda","map":"overworld","biome":"desert","mob_id":"sand_spider","quests":["court_solmorto_1"],"center":[128,218],"radius":17,"count":7,"points":[[141,227],[132,225],[123,229],[114,227],[113,213],[132,234],[123,220]]},
+		"trilha_odres": {"name":"Trilha dos Odres","map":"overworld","biome":"desert","mob_id":"jackal","quests":["market_guilda_solmorto_1"],"center":[186,186],"radius":16,"count":5,"points":[[187,200],[191,180],[199,189],[200,180],[187,190]]},
+		"guarda_enterrada": {"name":"Guarda Enterrada","map":"overworld","biome":"desert","mob_id":"sand_skeleton","quests":["market_guilda_solmorto_2"],"center":[155,240],"radius":17,"count":6,"points":[[151,244],[140,246],[162,234],[151,234],[154,253],[142,237]]},
+		"pasto_yara": {"name":"Pasto de Yara","map":"overworld","biome":"desert","mob_id":"sand_spider","quests":["goat_trail"],"center":[285,256],"radius":16,"count":6,"points":[[292,263],[301,256],[282,255],[270,253],[291,253],[280,263]]},
+		"marcha_gelida": {"name":"Marcha Gélida","map":"overworld","biome":"snow","mob_id":"frost_skeleton","quests":["court_fortefrio_1"],"center":[185,-260],"radius":17,"count":7,"points":[[183,-275],[188,-250],[180,-265],[190,-262],[200,-253],[195,-271],[170,-265]]},
+		"rastros_neve": {"name":"Rastros na Neve","map":"overworld","biome":"snow","mob_id":"snow_wolf","quests":["market_guilda_fortefrio_1"],"center":[182,-206],"radius":16,"count":6,"points":[[183,-191],[189,-203],[172,-194],[187,-212],[196,-213],[187,-221]]},
+		"fogueira_soterrada": {"name":"Fogueira Soterrada","map":"overworld","biome":"snow","mob_id":"ice_troll","quests":["market_guilda_fortefrio_2"],"center":[128,-264],"radius":18,"count":2,"points":[[112,-257],[136,-268]]},
+		"ruinas_valgelo": {"name":"Ruínas de Valgelo","map":"overworld","biome":"snow","mob_id":"frost_wraith","quests":["ruin_lanterns"],"center":[390,-240],"radius":18,"count":6,"points":[[376,-242],[383,-235],[379,-227],[406,-237],[387,-228],[397,-225]]},
+		"cordas_partidas": {"name":"Montanhas da Corda Partida","map":"overworld","biome":"snow","mob_id":"yeti","quests":["fallen_ropes"],"center":[240,-288],"radius":18,"count":2,"points":[[226,-285],[257,-286]]},
+		"rastro_cinzas": {"name":"Rastro nas Cinzas","map":"overworld","biome":"cataclysm","mob_id":"hellhound","quests":["ash_hounds"],"center":[512,-196],"radius":17,"count":6,"points":[[508,-201],[513,-183],[522,-193],[516,-211],[525,-203],[508,-192]]}
+	}
+}

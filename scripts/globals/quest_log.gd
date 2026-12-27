@@ -30,6 +30,9 @@ enum Status { NOT_STARTED, ACTIVE, COMPLETABLE, COMPLETED }
 
 signal restored
 signal tracking_changed
+## Algo que muda os destinos nos mapas: aceite, progresso, meta cumprida,
+## entrega, missão em destaque ou save carregado. Emitido com o estado pronto.
+signal markers_changed
 
 const TRACKER_LIMIT := 3
 var _tracked := ""
@@ -77,6 +80,7 @@ func track(quest_id: String) -> void:
 	if quest_id != _tracked and get_status(quest_id) in [Status.ACTIVE, Status.COMPLETABLE]:
 		_tracked = quest_id
 		tracking_changed.emit()
+		markers_changed.emit()
 
 ## Compat: primeira quest em andamento ("" se nenhuma).
 func get_active_id() -> String:
@@ -85,7 +89,12 @@ func get_active_id() -> String:
 
 ## Pré-requisitos (`requires`) cumpridos? Aceita string ou array.
 func requirements_met(quest_id: String) -> bool:
-	var req = QuestDB.get_quest(quest_id).get("requires", null)
+	var quest := QuestDB.get_quest(quest_id)
+	if quest.has("bag_capacity"):
+		var inv := _player_inventory()
+		if not inv or inv.slots.size() < int(quest.bag_capacity):
+			return false
+	var req = quest.get("requires", null)
 	if req == null:
 		return true
 	var reqs: Array = req if req is Array else [req]
@@ -113,6 +122,7 @@ func start_quest(quest_id: String) -> bool:
 	if _objective_type(quest_id) == "collect":
 		_refresh_collect_quest(quest_id)
 	EventBus.toast_requested.emit("Nova quest: %s" % quest.get("name", quest_id))
+	markers_changed.emit()
 	return true
 
 ## Entrega a quest e aplica reward no player. Retorna true se entregou.
@@ -132,13 +142,17 @@ func complete_quest(quest_id: String) -> bool:
 		# Marca COMPLETED antes de remover: remove_item emite
 		# inventory_changed e o refresh de collect ignora quests completed.
 		_state[quest_id]["status"] = Status.COMPLETED
-		inv.remove_item(item_id, inv.count_item(item_id) if is_retired_item(item_id) else total)
+		if is_retired_item(item_id):
+			inv.bank.erase(item_id)
+			total = inv.count_item(item_id)
+		inv.remove_item(item_id, total)
 	_state[quest_id]["status"] = Status.COMPLETED
 	if _tracked == quest_id:
 		_tracked = ""
 	_apply_reward(quest_id)
 	EventBus.quest_completed.emit(quest_id)
 	EventBus.toast_requested.emit("Quest concluída: %s" % QuestDB.get_quest(quest_id).get("name", quest_id))
+	markers_changed.emit()
 	return true
 
 ## Objetivo `talk`: player falou com o NPC `npc_id`. Se `quest_id` vier
@@ -167,6 +181,8 @@ func talk_to(npc_id: String, quest_id: String = "") -> bool:
 		EventBus.quest_progress.emit(id, total, total)
 		EventBus.quest_completable.emit(id)
 		advanced = true
+	if advanced:
+		markers_changed.emit()
 	return advanced
 
 ## Texto curto do progresso pro tracker da HUD, conforme o tipo.
@@ -195,6 +211,8 @@ func _apply_reward(quest_id: String) -> void:
 	var player := get_tree().get_first_node_in_group("player")
 	if player == null:
 		return
+	if reward.get("special_bag", false):
+		_player_inventory().fit_special_bag()
 	if reward.has("gold"):
 		_give_item("gold_coin", int(reward["gold"]))
 	for entry in reward.get("items", []):
@@ -254,6 +272,7 @@ func _refresh_collect_quest(quest_id: String) -> void:
 	EventBus.quest_progress.emit(quest_id, have, total)
 	if new_status == Status.COMPLETABLE and status != Status.COMPLETABLE:
 		EventBus.quest_completable.emit(quest_id)
+	markers_changed.emit()
 
 func serialize() -> Dictionary:
 	# JSON não suporta int como chave de dict — _state já é {String: Dict},
@@ -278,6 +297,9 @@ func deserialize(data: Dictionary) -> void:
 	# Saves antigos podem ter sobras de itens exclusivos de uma missão.
 	var inv := _player_inventory()
 	if inv:
+		for item_id: String in inv.bank.keys():
+			if is_retired_item(item_id):
+				inv.bank.erase(item_id)
 		for slot: Dictionary in inv.slots:
 			var id := String(slot.get("item_id", ""))
 			if ItemDB.has_item(id) and is_retired_item(id):
@@ -294,6 +316,7 @@ func deserialize(data: Dictionary) -> void:
 				EventBus.quest_completable.emit(quest_id)
 	# Collect depende do inventário (já restaurado pelo player antes).
 	_refresh_collect_quests()
+	markers_changed.emit()
 
 func _on_enemy_killed(enemy: Node, _xp_reward: int) -> void:
 	if not is_instance_valid(enemy):
@@ -317,3 +340,4 @@ func _on_enemy_killed(enemy: Node, _xp_reward: int) -> void:
 		if int(entry["progress"]) >= total:
 			entry["status"] = Status.COMPLETABLE
 			EventBus.quest_completable.emit(quest_id)
+		markers_changed.emit()

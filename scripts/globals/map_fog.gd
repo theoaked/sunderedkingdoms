@@ -5,7 +5,7 @@ extends Node
 ## Como funciona: o mapa é dividido em quadradinhos de `CELL` × `CELL`
 ## células. A cada `POLL` s, os quadradinhos num raio de `REVEAL_RADIUS`
 ## células em volta do player ficam "visitados" (1 byte por quadradinho; o
-## overworld 600 × 450 dá 150 × 113 ≈ 17 mil bytes, que comprimidos viram
+## overworld 900 × 600 dá 226 × 151 ≈ 34 mil bytes, que comprimidos viram
 ## poucas centenas no save).
 ##
 ## Save: `serialize()` / `deserialize(data)` — o SaveSystem guarda em

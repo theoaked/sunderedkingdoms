@@ -35,6 +35,9 @@ extends CanvasLayer
 @onready var lines_label: RichTextLabel = $Root/Margin/VBox/Lines
 @onready var choices_box: VBoxContainer = $Root/Margin/VBox/Choices
 
+## Costura final do coureiro Baltar (Duna Partida), de 80 para 100 espaços.
+const MASTER_CONTRACT := "crow_satchel"
+
 var _current_npc: NPC = null
 
 func _ready() -> void:
@@ -48,12 +51,14 @@ func _on_dialogue_requested(npc: NPC) -> void:
 	_current_npc = npc
 	_show_dialogue(npc.dialogue_id)
 
-func _show_dialogue(dialogue_id: String) -> void:
+func _show_dialogue(dialogue_id: String, confirm_bag := false) -> void:
 	var data := DialogueDB.get_dialogue(dialogue_id)
 	if data.is_empty():
 		_close()
 		return
 	name_label.text = _current_npc.npc_name if _current_npc else ""
+	if data.get("leatherworker", false):
+		data = _leather_page(data, confirm_bag)
 	if data.has("contracts"):
 		# A sede oferece o primeiro contrato pendente da facção.
 		data = data.duplicate()
@@ -82,6 +87,41 @@ func _show_dialogue(dialogue_id: String) -> void:
 	UIPause.acquire(self)
 	UIFocus.focus_first(choices_box)
 
+func _leather_page(data: Dictionary, confirm := false) -> Dictionary:
+	var inv := _player_inventory()
+	var price := inv.expansion_price()
+	var leave := {"label": "Até logo.", "action": "close"}
+	var capacity := inv.slots.size()
+	if price == 0:
+		if data.has("master_contract"):
+			return {"quest": data.master_contract, "lines": data.lines, "choices": [leave], "thanks": data.thanks}
+		return {"lines": ["Mochila com %d espaços. %s" % [capacity, _master_hint(inv)]], "choices": [leave]}
+	var line := "Posso reforçar o fundo e acrescentar bolsos laterais. Sua mochila passa de %d para %d espaços.\nVocê tem %d de ouro." % [capacity, capacity + Inventory.EXPANSION_SIZE, inv.gold]
+	if not data.has("master_contract"):
+		line += "\nA oficina de Baltar, em Duna Partida, reconhece os reforços feitos aqui."
+		if not confirm and not data.lines.is_empty():
+			line = "%s\n\n%s" % ["\n".join(data.lines), line]
+	if inv.gold < price:
+		return {"lines": [line, "O reforço custa %d de ouro. Faltam %d." % [price, price - inv.gold]], "choices": [leave]}
+	var label := "Confirmar compra por %d de ouro" if confirm else "Ampliar mochila · %d de ouro"
+	return {"lines": [line], "choices": [{"label": label % price, "action": "buy_bag" if confirm else "offer_bag", "price": price}, leave]}
+
+## Com a mochila no limite, os outros coureiros mandam o jogador a Baltar.
+## Quem aceitou o contrato no Bastião (saves antigos) também recebe aqui o
+## novo destino, sem precisar repetir a luta.
+func _master_hint(inv: Inventory) -> String:
+	if inv.slots.size() > Inventory.PAID_CAPACITY:
+		return "A dobra do Corvo está perfeita."
+	match QuestLog.get_status_string(MASTER_CONTRACT):
+		"completable":
+			return "Essa é a Bolsa das Mil Dobras! Leve-a a Baltar, em Duna Partida, a leste de Solmorto. Só ele sabe costurar esse forro."
+		"active":
+			var item := String(QuestDB.get_quest(MASTER_CONTRACT).objective.target)
+			if inv.bank.has(item):
+				return "A Bolsa das Mil Dobras está no seu banco. Retire-a e leve-a a Baltar, em Duna Partida, a leste de Solmorto."
+			return "Baltar espera a bolsa roubada pelo Barão Corvo. A oficina dele fica em Duna Partida, a leste de Solmorto."
+	return "Procure Baltar em Duna Partida, a leste de Solmorto. Ele conhece uma última costura."
+
 ## Pedido simples de um morador. Mantém as falas e opções originais
 ## intactas no banco de diálogos para a próxima conversa.
 func _request_page(dialogue_id: String, data: Dictionary) -> Dictionary:
@@ -96,10 +136,13 @@ func _request_page(dialogue_id: String, data: Dictionary) -> Dictionary:
 	var reward := QuestDB.reward_text(id)
 	if status == "completable":
 		lines = [task, "Recompensa de " + reward]
-		var label := "Entregar os materiais" if q.objective.type == "collect" else "Informar a vitória"
+		var label := "Entregar o pedido" if q.objective.type == "collect" else "Informar a vitória"
 		choices.push_front({"label": label, "action": "turn_in_quest", "quest_id": id, "next": dialogue_id})
 	elif status == "active":
 		lines = [task, QuestLog.describe_progress(id)]
+		var inv := _player_inventory()
+		if q.objective.type == "collect" and inv and inv.bank.has(q.objective.target):
+			lines.append("Há %s no seu banco. Retire para entregar." % ItemDB.get_item(q.objective.target).get("name", q.objective.target))
 	elif QuestLog.is_available(id):
 		lines.append(task)
 		choices.push_front({"label": "Aceitar missão · " + reward, "action": "start_quest", "quest_id": id})
@@ -168,6 +211,15 @@ func _on_choice_pressed(choice: Dictionary) -> void:
 				_close()
 			else:
 				_show_dialogue(next_id)
+		"offer_bag", "buy_bag":
+			var id := _current_npc.dialogue_id
+			if not DialogueDB.get_dialogue(id).get("leatherworker", false):
+				_close()
+				return
+			var inv := _player_inventory()
+			if action == "buy_bag" and inv.expansion_price() == int(choice.price) and inv.expand_bag():
+				EventBus.toast_requested.emit("Mochila ampliada para %d espaços." % inv.slots.size())
+			_show_dialogue(id, action == "offer_bag")
 		"open_bank":
 			_close()
 			EventBus.bank_requested.emit()

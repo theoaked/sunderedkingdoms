@@ -1,4 +1,152 @@
 {
+	"folded_satchel": {
+		"name": "Bolsa das Mil Dobras",
+		"description": "A costura segue para dentro do tecido. Leve a bolsa a Baltar, em Duna Partida, a leste de Solmorto.",
+		"type": "quest",
+		"value": 0,
+		"stack": false,
+		"quest_until": "crow_satchel"
+	},
+	"relic_bastiao": {
+		"name": "Semente do Carvalho",
+		"description": "Entregue ao rei Aldren no palácio do Bastião do Carvalho.",
+		"type": "quest",
+		"value": 0,
+		"stack": false,
+		"quest_until": "court_bastiao_2"
+	},
+	"regalia_bastiao": {
+		"name": "Sinete da Copa Viva",
+		"description": "Uma folha brota entre os veios de madeira a cada primavera.",
+		"type": "ring",
+		"stack": false,
+		"value": 150,
+		"rarity": "rare",
+		"equip": {
+			"slot": "ring"
+		},
+		"effects": [
+			{
+				"type": "passive",
+				"mods": {
+					"max_hp": 22,
+					"stamina_regen": 0.55
+				}
+			}
+		]
+	},
+	"relic_altarrubra": {
+		"name": "Badalo de Bronze",
+		"description": "Entregue à rainha Dália no palácio de Altarrubra.",
+		"type": "quest",
+		"value": 0,
+		"stack": false,
+		"quest_until": "court_altarrubra_2"
+	},
+	"regalia_altarrubra": {
+		"name": "Anel do Campanário",
+		"description": "O bronze vibra um instante antes de cada golpe.",
+		"type": "ring",
+		"stack": false,
+		"value": 320,
+		"rarity": "rare",
+		"equip": {
+			"slot": "ring"
+		},
+		"effects": [
+			{
+				"type": "passive",
+				"mods": {
+					"damage_reduction_pct": 0.035,
+					"max_hp": 32
+				}
+			}
+		]
+	},
+	"relic_porto_bruma": {
+		"name": "Lente de Maré",
+		"description": "Entregue à rainha Ondina no palácio de Porto da Bruma.",
+		"type": "quest",
+		"value": 0,
+		"stack": false,
+		"quest_until": "court_porto_bruma_2"
+	},
+	"regalia_porto_bruma": {
+		"name": "Aro da Estrela Guia",
+		"description": "Uma lasca da lente guarda o brilho do farol.",
+		"type": "ring",
+		"stack": false,
+		"value": 400,
+		"rarity": "rare",
+		"equip": {
+			"slot": "ring"
+		},
+		"effects": [
+			{
+				"type": "passive",
+				"mods": {
+					"ranged_damage_pct": 0.065,
+					"max_stamina": 14
+				}
+			}
+		]
+	},
+	"relic_solmorto": {
+		"name": "Chave do Zênite",
+		"description": "Entregue ao rei Nadir no palácio de Solmorto.",
+		"type": "quest",
+		"value": 0,
+		"stack": false,
+		"quest_until": "court_solmorto_2"
+	},
+	"regalia_solmorto": {
+		"name": "Sinete do Oásis",
+		"description": "Água da primeira nascente repousa sob a pedra âmbar.",
+		"type": "ring",
+		"stack": false,
+		"value": 680,
+		"rarity": "epic",
+		"equip": {
+			"slot": "ring"
+		},
+		"effects": [
+			{
+				"type": "passive",
+				"mods": {
+					"cost_reduction_pct": 0.06,
+					"max_hp": 43
+				}
+			}
+		]
+	},
+	"relic_fortefrio": {
+		"name": "Escama da Aurora",
+		"description": "Entregue à rainha Astrid no palácio de Fortefrio.",
+		"type": "quest",
+		"value": 0,
+		"stack": false,
+		"quest_until": "court_fortefrio_2"
+	},
+	"regalia_fortefrio": {
+		"name": "Elo do Sol da Meia-Noite",
+		"description": "A escama polida reflete o dia mesmo na noite polar.",
+		"type": "ring",
+		"stack": false,
+		"value": 1100,
+		"rarity": "epic",
+		"equip": {
+			"slot": "ring"
+		},
+		"effects": [
+			{
+				"type": "passive",
+				"mods": {
+					"max_hp": 62,
+					"damage_reduction_pct": 0.045
+				}
+			}
+		]
+	},
 	"pine_elixir": {
 		"name": "Tônico de Pinho",
 		"description": "A resina adocicada alivia as feridas e devolve o fôlego.",

@@ -237,7 +237,7 @@ static func _chain(src: Node, from: Node, element: String, damage: int, pct: flo
 	var origin := (from as Node2D).global_position
 	var cands: Array = []
 	for n in from.get_tree().get_nodes_in_group("enemy"):
-		if n == from or not (n is Node2D) or not n.has_node("Stats"):
+		if n == from or not (n is Node2D) or not n.has_node("Stats") or Enemy.node_is_calm(n):
 			continue
 		if (n.get_node("Stats") as Stats).is_dead:
 			continue

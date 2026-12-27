@@ -60,9 +60,6 @@ const DOLL_SLOTS := {
 const DOLL_CAPTION_W := 84.0
 ## Altura (no quadro do boneco) onde fica o meio da arte do personagem.
 const DOLL_FIGURE_Y := 166.0
-## Ordem dos tipos na ordenação "Tipo".
-const TYPE_ORDER := ["weapon", "armor", "helmet", "shield", "shoulders", "gloves", "belt", "legs", "boots", "ring", "elemental", "passive", "potion", "misc", "quest"]
-const RARITY_ORDER := ["legendary", "epic", "rare", "uncommon", "common", "quest"]
 const SORT_MODES := ["type", "name", "rarity", "value"]
 const SORT_NAMES := {"type": "Tipo", "name": "Nome", "rarity": "Raridade", "value": "Valor"}
 const FILTERS := ["all", "equip", "use", "misc", "quest"]
@@ -88,8 +85,6 @@ var _content: HBoxContainer
 var _list: VBoxContainer
 var _scroll: ScrollContainer
 var _bag_label: Label
-var _expand_btn: Button
-var _expand_left := 0.0
 var _sort_btn: Button
 var _filter_btns: Dictionary = {}
 var _equip_buttons: Dictionary = {}  # slot -> ItemButton
@@ -157,7 +152,6 @@ func on_tab_shown() -> void:
 		UIFocus.grab_deferred(target)
 
 func on_tab_hidden() -> void:
-	_cancel_expansion()
 	_disarm_drop()
 
 func tab_input(event: InputEvent) -> bool:
@@ -226,10 +220,6 @@ func _unhandled_input(event: InputEvent) -> void:
 		get_viewport().set_input_as_handled()
 
 func _process(delta: float) -> void:
-	if _expand_left > 0.0:
-		_expand_left -= delta
-		if _expand_left <= 0.0:
-			_cancel_expansion()
 	if _drop_armed_left > 0.0:
 		_drop_armed_left -= delta
 		if _drop_armed_left <= 0.0:
@@ -289,11 +279,6 @@ func _build() -> void:
 	_bag_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_bag_label.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	top.add_child(_bag_label)
-	_expand_btn = Button.new()
-	_expand_btn.name = "ExpandBag"
-	_expand_btn.pressed.connect(_expand_bag)
-	_expand_btn.focus_exited.connect(_cancel_expansion)
-	top.add_child(_expand_btn)
 	_sort_btn = Button.new()
 	_sort_btn.name = "Sort"
 	_sort_btn.tooltip_text = "Trocar a ordem da lista (Y no controle)"
@@ -509,44 +494,9 @@ func _passes_filter(item_id: String) -> bool:
 	return true
 
 func _sort_less(a: Dictionary, b: Dictionary) -> bool:
-	var ia := ItemDB.get_item(a["item_id"])
-	var ib := ItemDB.get_item(b["item_id"])
-	var na := String(ia.get("name", a["item_id"]))
-	var nb := String(ib.get("name", b["item_id"]))
-	var ka: Variant
-	var kb: Variant
-	match sort_mode:
-		"name":
-			ka = na.naturalnocasecmp_to(nb)
-			if ka != 0:
-				return ka < 0
-		"rarity":
-			ka = RARITY_ORDER.find(ItemDB.tier(a["item_id"]))
-			kb = RARITY_ORDER.find(ItemDB.tier(b["item_id"]))
-			if ka != kb:
-				return ka < kb
-		"value":
-			ka = int(ia.get("value", 0))
-			kb = int(ib.get("value", 0))
-			if ka != kb:
-				return ka > kb
-		_:
-			ka = _type_rank(a["item_id"])
-			kb = _type_rank(b["item_id"])
-			if ka != kb:
-				return ka < kb
-	var c := na.naturalnocasecmp_to(nb)
-	if c != 0:
-		return c < 0
-	return int(a["index"]) < int(b["index"])
-
-func _type_rank(item_id: String) -> int:
-	var item := ItemDB.get_item(item_id)
-	var t := String(item.get("type", "misc"))
-	if ItemDB.is_equipable(item_id):
-		t = String(ItemDB.get_equip(item_id).get("slot", t))
-	var r := TYPE_ORDER.find(t)
-	return r if r >= 0 else TYPE_ORDER.size()
+	if a.item_id == b.item_id:
+		return int(a.index) < int(b.index)
+	return ItemDB.sort_before(a.item_id, b.item_id, sort_mode)
 
 func cycle_sort() -> void:
 	sort_mode = SORT_MODES[(SORT_MODES.find(sort_mode) + 1) % SORT_MODES.size()]
@@ -565,27 +515,6 @@ func set_filter(f: String) -> void:
 		(_filter_btns[k] as Button).set_pressed_no_signal(k == f)
 	_refresh()
 
-func _cancel_expansion() -> void:
-	_expand_left = 0.0
-	if not inventory or not _expand_btn:
-		return
-	var price := inventory.expansion_price()
-	if price == 0 and _expand_btn.has_focus():
-		_sort_btn.grab_focus()
-	_expand_btn.disabled = price == 0
-	_expand_btn.text = "+%d espaços · %d g" % [Inventory.EXPANSION_SIZE, price] if price else "Capacidade máxima"
-
-func _expand_bag() -> void:
-	var price := inventory.expansion_price()
-	if inventory.gold < price:
-		EventBus.toast_requested.emit("Faltam %d de ouro para ampliar a mochila." % (price - inventory.gold))
-	elif _expand_left <= 0.0:
-		_expand_left = DROP_CONFIRM_TIME
-		_expand_btn.text = "Confirmar %d g?" % price
-	elif inventory.expand_bag():
-		_cancel_expansion()
-		EventBus.toast_requested.emit("Mochila ampliada para %d espaços." % inventory.slots.size())
-
 func _refresh() -> void:
 	if inventory == null or _list == null:
 		return
@@ -597,7 +526,6 @@ func _refresh() -> void:
 	for s: Dictionary in inventory.slots:
 		if not s.is_empty():
 			used += 1
-	_cancel_expansion()
 	_bag_label.text = "Mochila  %d / %d" % [used, inventory.slots.size()]
 	_sort_btn.text = "Ordenar: %s" % SORT_NAMES[sort_mode]
 	_gold_label.text = "Ouro: %d" % inventory.gold

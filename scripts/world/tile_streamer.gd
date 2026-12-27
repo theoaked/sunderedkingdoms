@@ -1,6 +1,6 @@
 extends Node2D
 ## Streaming de tiles por chunks (v9, Agente P) — mapa grande (overworld
-## 600 × 450). Criado pelo WorldManager; não vai em cena nenhuma.
+## 900 × 600). Criado pelo WorldManager; não vai em cena nenhuma.
 ##
 ## Por que: um `TileMapLayer` de 270 mil células custa ~0,7 s no 1º frame
 ## (quadrantes de desenho + corpos de colisão) toda vez que entra na árvore.

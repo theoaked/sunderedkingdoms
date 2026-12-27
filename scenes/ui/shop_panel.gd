@@ -28,6 +28,8 @@ const ICON_SIZE := Vector2(32, 32)
 
 var _shop_data: Dictionary = {}
 var _bank_mode := false
+var _sort_sell := OptionButton.new()
+const SELL_ORDER := ["type", "name", "rarity", "value"]
 var _all_units := CheckButton.new()
 var _player_inventory: Inventory = null
 var _refresh_queued := false
@@ -45,6 +47,12 @@ func _ready() -> void:
 	hide()
 	EventBus.shop_requested.connect(_on_shop_requested)
 	EventBus.bank_requested.connect(_open.bind(true))
+	_sort_sell.name = "SellOrder"
+	for label in ["Tipo", "Nome", "Raridade", "Valor"]:
+		_sort_sell.add_item("Ordenar por " + label.to_lower())
+	_sort_sell.item_selected.connect(func(_index: int): _queue_refresh())
+	_cols.get_node("SellCol").add_child(_sort_sell)
+	_cols.get_node("SellCol").move_child(_sort_sell, 1)
 	_all_units.text = "Todas as unidades"
 	$Root/Margin/VBox/CloseRow.add_child(_all_units)
 	$Root/Margin/VBox/CloseRow.move_child(_all_units, 1)
@@ -63,6 +71,7 @@ func _on_shop_requested(shop_id: String) -> void:
 
 func _open(bank_mode: bool) -> void:
 	_bank_mode = bank_mode
+	_sort_sell.visible = not bank_mode
 	if bank_mode:
 		details.set_hint("Guarde itens da mochila e retire em qualquer cidade. Marque Todas as unidades para transferir a quantidade inteira do item escolhido.")
 	else:
@@ -177,7 +186,10 @@ func _rebuild_sell_list() -> void:
 	_clear(sell_list)
 	var ratio := _sell_ratio()
 	var totals := _bag_totals()
-	for item_id: String in totals.keys():
+	var ids := totals.keys()
+	var mode: String = SELL_ORDER[_sort_sell.selected]
+	ids.sort_custom(func(a: String, b: String): return ItemDB.sort_before(a, b, mode))
+	for item_id: String in ids:
 		var item := ItemDB.get_item(item_id)
 		# Ouro e itens de quest não são vendáveis.
 		if item.get("type") == "currency" or item.get("type") == "quest":
@@ -331,6 +343,10 @@ func confirm_legendary_sale(yes: bool) -> void:
 	if yes and not item_id.is_empty():
 		_sell(item_id, price)
 	if visible:
+		for btn in sell_list.find_children("*", "Button", true, false):
+			if btn.get_meta("focus_key", "") == "sell:" + item_id:
+				btn.grab_focus()
+				return
 		UIFocus.focus_first($Root)
 
 func _close() -> void:

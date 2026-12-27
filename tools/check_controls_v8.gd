@@ -119,6 +119,10 @@ func _go_clear_spot() -> void:
 	var p := _player()
 	_tp(p, Vector2(12 * 32 + 16, 32 * 42 + 16))
 	await _wait(2)
+	# Pontos de surgimento por perto reporiam mobs no meio das medições.
+	for sp in get_nodes_in_group("enemy_spawner"):
+		if sp.global_position.distance_to(p.global_position) < 2000:
+			sp.queue_free()
 	for e in get_nodes_in_group("enemy"):
 		if e.global_position.distance_to(p.global_position) < 700:
 			e.queue_free()

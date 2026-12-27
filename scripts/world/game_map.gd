@@ -32,6 +32,13 @@ func _ready() -> void:
 		move_child(relief, tiles.get_index() + 1)
 		if map_id == "overworld":
 			WorldManager.place_exploration_chests(self)
+			var life := preload("res://scripts/world/town_life.gd").new()
+			life.name = "TownLife"
+			add_child(life)
+			var vehicles := preload("res://scripts/world/travel_vehicles.gd").new()
+			vehicles.name = "TravelVehicles"
+			add_child(vehicles)
+			vehicles.setup(self, relief, life)
 
 	elif is_dungeon:
 		var architecture := preload("res://scripts/world/architecture.gd")

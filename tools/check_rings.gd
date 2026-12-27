@@ -54,7 +54,13 @@ func _run() -> void:
 		total += 1
 		var icon := load("res://assets/sprites/items/%s.png" % id) as Texture2D
 		_check(icon and icon.get_size() == Vector2(32,32), "ícone: " + id)
-		_check(sources.has(id) and pools.has(id), "origem garantida e drop: " + id)
+		if id.begins_with("regalia_"):
+			var quest := "court_" + String(id).trim_prefix("regalia_") + "_2"
+			var gifts: Array = _g("QuestDB").get_quest(quest).reward.items
+			_check(gifts.size() == 1 and gifts[0].item_id == id and gifts[0].count == 1, "recompensa da corte " + id)
+			_check(not sources.has(id) and not pools.has(id), "exclusivo da corte " + id)
+		else:
+			_check(sources.has(id) and pools.has(id), "origem garantida e drop: " + id)
 		_check(eq.can_equip(id) and not db.get_item(id).stack, "anel equipável: " + id)
 		_check(not db.get_effects(id).is_empty() and db.get_effects(id)[0].type == "passive", "bônus: " + id)
 		for spell in db.get_equip(id).get("grants_spells", []):

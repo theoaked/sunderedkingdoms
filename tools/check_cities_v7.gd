@@ -197,7 +197,10 @@ func _check_npcs() -> void:
 			var cell := _cell(n)
 			_check(n.global_position == Vector2(cell * 32) + Vector2(16, 16), "%s: %s no centro do tile" % [sid, id])
 			_check(_tile_free(cell), "%s: %s em tile andável (%s)" % [sid, id, cell])
-			_check(rect.has_point(cell), "%s: %s dentro do lugar (%s)" % [sid, id, cell])
+			var district := rect
+			if id.begins_with("court_"):
+				district = Rect2i(rect.position.x-16, int(s.cell[1])-19, 16, 28)
+			_check(district.has_point(cell), "%s: %s dentro do lugar (%s)" % [sid, id, cell])
 			_check(wr.is_safe(wr.region_at("overworld", cell)), "%s: %s na zona segura (%s)" % [sid, id, cell])
 			var free_n := 0
 			for d: Vector2i in [Vector2i(1, 0), Vector2i(-1, 0), Vector2i(0, 1), Vector2i(0, -1)]:
