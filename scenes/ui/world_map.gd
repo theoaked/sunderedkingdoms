@@ -51,6 +51,10 @@ const KIND_STYLE := {
 	"camp": {"color": Color(1.0, 0.35, 0.25), "size": 4.0, "font": 13},
 	"dungeon": {"color": Color(0.75, 0.5, 1.0), "size": 4.0, "font": 12},
 }
+## Haras (house_furniture.json): ferradura, com nome só de perto.
+const STABLES_PATH := "res://data/house_furniture.json"
+const C_STABLE := Color(0.93, 0.68, 0.36)
+const STABLE_LABEL_SCALE := 3.0
 const BIOME_NAMES := {
 	"forest": "Floresta", "plains": "Planícies", "desert": "Deserto",
 	"snow": "Neve", "cataclysm": "Cataclismo",
@@ -70,6 +74,8 @@ var _fog_origin := Vector2i.ZERO
 var _fog_img_size := Vector2i.ONE
 ## [{name, kind, cell: Vector2}] do world_layout.json (mapa atual)
 var _places: Array = []
+## [{name, cell}] dos haras do mapa.
+var _stables: Array = []
 ## [{name, cell: Vector2}]
 var _biomes: Array = []
 var _markers: Array = []
@@ -345,6 +351,12 @@ func _load_places() -> void:
 				_biomes.append({"name": bname, "cell": c})
 	if _biomes.is_empty():
 		_biomes = biomes_from_regions(_map_id)
+	_stables.clear()
+	if _map_id == "overworld" and FileAccess.file_exists(STABLES_PATH):
+		var data: Variant = JSON.parse_string(FileAccess.get_file_as_string(STABLES_PATH))
+		var lots: Dictionary = data.get("stables", {}) if data is Dictionary else {}
+		for sid: String in lots:
+			_stables.append({"name": lots[sid].name, "cell": Vector2(lots[sid].keeper[0] + 0.5, lots[sid].keeper[1] + 0.5)})
 
 func _add_place(s: Variant, kind: String) -> void:
 	if not (s is Dictionary):
@@ -570,6 +582,14 @@ func _draw_overlay() -> void:
 		if ex is Node2D and (DebugMode.reveal_map or MapFog.is_revealed(_map_id, Grid.world_to_cell(ex.global_position))):
 			var p := img_to_view(world_to_img(ex.global_position))
 			_overlay.draw_rect(Rect2(p - Vector2(4, 4), Vector2(8, 8)), C_EXIT)
+	for st in _stables:
+		if DebugMode.reveal_map or MapFog.is_revealed(_map_id, Vector2i(st["cell"])):
+			var p := img_to_view(cell_to_img(st["cell"]))
+			var k := 4.0 * clampf(s / 2.0, 1.0, 2.0)
+			for w: Array in [[5.0, Color(0, 0, 0, 0.9)], [2.5, C_STABLE]]:
+				_overlay.draw_arc(p, k, PI * 0.72, PI * 2.28, 14, w[1], w[0])
+			if s >= STABLE_LABEL_SCALE:
+				_text(font, p + Vector2(0, -k - 6), st["name"], 13, C_TEXT, false)
 	# Assentamentos/entradas já visitados.
 	for pl in _places:
 		var cell: Vector2 = pl["cell"]

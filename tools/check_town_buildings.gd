@@ -103,7 +103,7 @@ func _check_lots() -> void:
 	var regions := _g("WorldRegions")
 	var layout: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/world_layout.json"))
 	var relief: Node = get_first_node_in_group("overworld_relief")
-	_check(relief._lots.size() == 15 and relief._large_tex != null, "quinze plantas grandes com arte")
+	_check(relief._lots.filter(func(b: Dictionary) -> bool: return b.kind != "stable").size() == 15 and relief._large_tex != null, "quinze plantas grandes com arte")
 	for s: Dictionary in layout.settlements:
 		if not s.type in ["city", "port"]:
 			continue
@@ -221,7 +221,8 @@ func _check_interiors() -> void:
 				queue.append(g + d)
 		_check(closed.is_empty(), "casa da porta %s com chão fechado em %s" % [door, closed])
 		furnished += 1 if pieces > 0 else 0
-	_check(furnished == relief._doors.size() - 5, "toda construção mobiliada, menos as cinco à venda (%d de %d)" % [furnished, relief._doors.size()])
+	# Os 13 haras têm chão de terra e a mobília é do StableYard (check_stables).
+	_check(furnished == relief._doors.size() - 5 - 13, "toda construção mobiliada, menos as cinco à venda e os haras (%d de %d)" % [furnished, relief._doors.size()])
 
 func _check_lights() -> void:
 	var relief: Node = get_first_node_in_group("overworld_relief")

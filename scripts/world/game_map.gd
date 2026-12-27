@@ -45,6 +45,9 @@ func _ready() -> void:
 			var homes := preload("res://scripts/world/house_world.gd").new()
 			homes.name = "Homes"
 			add_child(homes)
+			var yards := StableYard.new()
+			yards.name = "StableYard"
+			add_child(yards)
 			var events := RoadEvents.new()
 			events.name = "RoadEvents"
 			add_child(events)

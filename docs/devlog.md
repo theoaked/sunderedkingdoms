@@ -2571,3 +2571,30 @@ créditos do PixelLab.
 - **Encontros ao acaso**: 16 tipos entre estrada e cidade, com pagar, lutar ou
   ignorar, ritmo diário e limpeza ao morrer, viajar, dormir ou carregar. Nenhuma
   arte nova e nenhum crédito do PixelLab.
+
+## Montarias e haras
+
+Regras, arte e cavaleiro em uma frente; construções e tratadores em um agente.
+- **Seis artes, 25 montarias**: o PixelLab fez só as espécies (cerca de 90
+  créditos). As pelagens são troca de paleta em código.
+- **Cavaleiro por recorte**, em vez de gerar folhas novas: a roupa do personagem
+  tem dezenas de camadas, e cada uma precisaria de uma versão montada.
+- **Espera de 3 s depois do golpe**, senão bastaria apertar `F` de novo no meio
+  da luta para fugir.
+- **Dano anulado não desmonta** (esquiva, invencibilidade): só conta o golpe que
+  tira vida.
+- **Montarias de missão são as mais rápidas da espécie**, mas nenhuma é
+  obrigatória: a melhor comprada chega a 85%.
+
+## Testes em dia, nomes dos NPCs e volta de masmorra
+
+- **Nomes na altura da arte**: a posição era fixa e invadia chapéus altos. O NPC
+  mede a própria arte ao entrar na tela (`NPC.fit_name`).
+- **Cinco testes acusavam falha à toa**: Estrepes (dois mobs disputavam o mesmo
+  tile), roupas (anéis não aparecem no corpo; arcos e escudos seguem o punho),
+  tiles (comerciantes trabalham dentro das lojas), caminhada (limite de quadros
+  curto) e jornada (as palmas da mão contavam como sprites velhos).
+- **Volta de masmorra de ~0,90 s para ~0,75 s**, sem mexer no limite de 0,9 s do
+  teste: vagas dos veículos guardadas e arte dos NPCs sob demanda. O restante é
+  quase todo o motor recriando o mapa; baixar mais exigiria manter o mundo vivo
+  durante a masmorra.

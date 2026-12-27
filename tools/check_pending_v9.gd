@@ -91,6 +91,7 @@ func _run() -> void:
 			DirAccess.make_dir_recursive_absolute(_shots)
 	await _boot()
 	await _check_load_times()
+	await _check_people()
 	await _check_streaming()
 	await _check_nameplates()
 	await _check_warning()
@@ -158,6 +159,40 @@ func _streamer() -> Node:
 		return null
 	var list := m.find_children("TileStreamer", "", true, false)
 	return list[0] if not list.is_empty() else null
+
+## Só quem chega perto da tela tem a arte montada, e com o nome acima dela.
+func _check_people() -> void:
+	print("=== 1b. arte das pessoas")
+	var asleep := 0
+	for n in get_nodes_in_group("npc"):
+		asleep += int(not n.get_node("Visual")._asleep.is_empty())
+	_check(asleep > 200, "pessoas longe ficam sem arte montada (%d)" % asleep)
+	var keeper: Node2D
+	for n in get_nodes_in_group("npc"):
+		if String(n.npc_id).begins_with("stable_") and not n.get_node("Visual")._asleep.is_empty():
+			keeper = n
+	_check(keeper != null, "há um tratador longe")
+	if keeper == null:
+		return
+	_tp(keeper.global_position + Vector2(0, 64))
+	if DisplayServer.get_name() == "headless":
+		# Sem janela nada "entra na tela": faz o aviso no lugar do motor.
+		for n in get_nodes_in_group("npc"):
+			if n.global_position.distance_to(_player().global_position) <= 280.0:
+				for seen in n.find_children("*", "VisibleOnScreenNotifier2D", false, false):
+					seen.screen_entered.emit()
+	await _seconds(0.5)
+	var near := 0
+	for n in get_nodes_in_group("npc"):
+		if n.global_position.distance_to(_player().global_position) > 280.0:
+			continue
+		near += 1
+		var v: Node = n.get_node("Visual")
+		_check(v._has_lpc, "%s montado perto do jogador" % n.npc_id)
+		if n.name_label.visible:
+			_check(n.name_label.position.y + n.name_label.size.y <= v.visual_top() + 1.0, "%s: nome acima da cabeça" % n.npc_id)
+	_note("pessoas: %d sem arte no mapa; %d perto do tratador" % [asleep, near])
+	await _shot("pessoas.png")
 
 # ---------------------------------------------------------------- 1. carga
 

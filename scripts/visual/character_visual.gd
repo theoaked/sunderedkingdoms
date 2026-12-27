@@ -88,6 +88,7 @@ var _base_layers: Array = []      # nomes de parte da aparência base
 var _equipped: Dictionary = {}    # slot -> item_id (player)
 var _layers: Array = []           # [{sprite, anims}]
 var _has_lpc := false
+var _asleep := {}                 # aparência de NPC ainda não montada (ver wake)
 var _content_top := NAN           # cache de visual_top() (px do centro do quadro ao topo da arte)
 
 var _rig: Node2D                  # recebe offsets procedurais
@@ -143,8 +144,14 @@ func _ready() -> void:
 			var e := LpcAppearance.entry("npcs", npc_id)
 			if e.is_empty():
 				_setup_static(SpriteLookup.for_npc(npc_id), false, 0.9)
+			elif p.get_meta("resident", "") == "event" or not p is NPC:
+				_set_base(e)  # nasce à vista do jogador
 			else:
-				_set_base(e)
+				# São centenas pelo mundo: a arte só é montada quando a pessoa
+				# chega perto da tela (`wake`).
+				_asleep = e
+				if _fallback_body:
+					_fallback_body.visible = false
 		"enemy":
 			# Adiado: o Enemy só ajusta a colisão (body_size do mobs.json)
 			# no próprio _ready, que roda depois do _ready dos filhos.
@@ -156,6 +163,13 @@ func _ready() -> void:
 # ---------------------------------------------------------------------------
 # API pública (contrato)
 # ---------------------------------------------------------------------------
+
+## Monta a arte de um NPC, se ainda não montou. Roda sozinha no 1º quadro com
+## o processamento ligado e em toda chamada que depende da arte.
+func wake() -> void:
+	if _asleep.is_empty():
+		return
+	_set_base(_asleep)
 
 ## Atualiza idle/walk e direção a partir da velocidade.
 func set_motion(velocity: Vector2) -> void:
@@ -171,6 +185,7 @@ func set_motion(velocity: Vector2) -> void:
 ## `duration` (s, recarga do golpe) acelera o golpe do dual wield para caber
 ## na recarga, sincronizado com o dano. Ver "Dual wield" mais abaixo.
 func play_attack(dir: Vector2, hand: String = "", duration: float = 0.0) -> void:
+	wake()
 	_start_action(_attack_anim(), dir)
 	if hand == "main" or hand == "off":
 		_setup_dual_strike(hand, duration)
@@ -181,6 +196,7 @@ func play_attack(dir: Vector2, hand: String = "", duration: float = 0.0) -> void
 
 ## Conjuração (spellcast).
 func play_cast(dir: Vector2) -> void:
+	wake()
 	_start_action("spellcast", dir)
 	if not _has_lpc:
 		_pulse()
@@ -188,6 +204,7 @@ func play_cast(dir: Vector2) -> void:
 ## Disparo. Sem arco equipado (ex: necromante, magia ranged sem arco),
 ## cai pra spellcast.
 func play_shoot(dir: Vector2) -> void:
+	wake()
 	_start_action("shoot" if _has_weapon_anim("shoot") else "spellcast", dir)
 	if _hands and _action == "shoot":
 		# O projétil nasce no quadro de soltura, sem atrasar o comando.
@@ -199,6 +216,7 @@ func play_shoot(dir: Vector2) -> void:
 ## Feedback de dano: flash + tremidinha. (A animação "hurt" do LPC é a de
 ## morte, usada em play_death.)
 func play_hurt() -> void:
+	wake()
 	if _dead:
 		return
 	if _flash_tween:
@@ -212,6 +230,7 @@ func play_hurt() -> void:
 
 ## Morte. Emite `death_finished` ao terminar (sempre — mesmo sem arte).
 func play_death() -> void:
+	wake()
 	if _dead:
 		return
 	_dead = true
@@ -266,13 +285,14 @@ func set_equipment(equipped: Dictionary) -> void:
 ## isto: o quadro das sheets PixelLab é bem maior que o personagem. NAN se
 ## não houver sheet (sprite estático / ColorRect).
 func visual_top() -> float:
+	wake()
 	if not _has_lpc or _layers.is_empty():
 		return NAN
 	if is_nan(_content_top):
 		_content_top = 0.0
 		for l: Dictionary in _layers:
 			_content_top = maxf(_content_top, LpcAppearance.content_top(l, "walk"))
-	return position.y + _rig.position.y - _content_top * _rig.scale.y
+	return position.y + _rig.position.y - _content_top * _rig.scale.y + (_ride.lift() if _ride else 0.0)
 
 ## Vira para a direção sem andar.
 func face(dir: Vector2) -> void:
@@ -295,6 +315,7 @@ func _apply_class_entry(class_id: String) -> void:
 	_set_base(e)
 
 func _set_base(e: Dictionary) -> void:
+	_asleep = {}
 	body_type = String(e.get("body", "male"))
 	native = bool(e.get("native", false))
 	_slot_defaults = e.get("slot_defaults", {})
@@ -380,6 +401,8 @@ func _rebuild() -> void:
 		_fallback_body.visible = false
 	_apply_morph_tint()
 	_apply_frame()
+	if _ride:
+		_ride.dress(_layers)
 
 func _clear_rig() -> void:
 	_hands = null
@@ -494,6 +517,7 @@ func _row_for(v: Vector2) -> int:
 	return ROW_DOWN if v.y > 0.0 else ROW_UP
 
 func _process(delta: float) -> void:
+	wake()
 	_time += delta
 	var p := get_parent()
 	if auto_motion and p is CharacterBody2D:
@@ -506,7 +530,11 @@ func _process(delta: float) -> void:
 			var offset: Vector2 = relief.doorway_offset(p.global_position) if relief else Vector2.ZERO
 			# O rolamento gira o Visual, mas o desvio da escada segue o mapa.
 			_rig.position = _rig_origin + offset.rotated(-rotation)
+			if _ride:
+				_ride.position = offset
 		_tick_lpc(delta)
+		if _ride and p is CharacterBody2D:
+			_ride.advance(delta, _row, p.velocity)
 	elif _static != null and not _dead:
 		_tick_static()
 
@@ -524,7 +552,7 @@ func _tick_lpc(delta: float) -> void:
 				_frame += 1
 				if _frame >= _frame_count("walk"):
 					_frame = 1  # quadro 0 é a pose parada
-			if _moving and kind == "player" and _frame != previous:
+			if _moving and kind == "player" and _frame != previous and _ride == null:
 				gait_frame.emit(_frame, _frame_count("walk"))
 		else:
 			_anim = "walk"
@@ -757,6 +785,36 @@ func _pair_alt(out: Dictionary, normal: Array, alt: Array) -> void:
 	for i in a.size():
 		if int(a[i]["z"]) == int(b[i]["z"]) and a[i]["anims"] == b[i]["anims"]:
 			out[String(a[i]["texture"])] = String(b[i]["texture"])
+
+# ---------------------------------------------------------------------------
+# Montaria (scripts/mounts/riding.gd)
+# ---------------------------------------------------------------------------
+
+var _ride: RiderRig
+
+## Troca o rig a pé pelo cavaleiro na montaria `mount_id`. O equipamento
+## continua vindo do mesmo lugar.
+func mount(mount_id: String) -> void:
+	unmount()
+	_action = ""
+	_anim = "walk"
+	_ride = RiderRig.new()
+	_ride.name = "Ride"
+	add_child(_ride)
+	_ride.setup(mount_id)
+	_ride.dress(_layers)
+	_ride.gait_frame.connect(gait_frame.emit)
+	_ride.advance(0.0, _row, Vector2.ZERO)
+	_rig.visible = false
+
+func unmount() -> void:
+	if _ride == null:
+		return
+	remove_child(_ride)
+	_ride.queue_free()
+	_ride = null
+	_rig.visible = true
+	_apply_frame()
 
 # ---------------------------------------------------------------------------
 # Transmutação (v9, Agente T2 — scripts/abilities/transmutation.gd)

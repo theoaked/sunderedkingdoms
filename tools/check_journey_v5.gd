@@ -252,10 +252,14 @@ func _check_map(cls: String, map_id: String, kill: bool) -> void:
 		_check_plate(nameplates, e, "%s/%s" % [cls, map_id])
 	for n in get_nodes_in_group("npc"):
 		var nv: Node = n.get_node_or_null("Visual")
+		if nv:
+			nv.wake()  # longe da tela a arte ainda não foi montada
 		_check(nv != null and nv.native and nv._has_lpc, "%s/%s: NPC %s native" % [cls, map_id, n.get("npc_id")])
-		# NameLabel acima da cabeça.
+		# NameLabel acima da cabeça (o NPC ajusta quando entra na tela;
+		# moradores não mostram o nome).
 		var lbl := n.get_node_or_null("NameLabel") as Control
-		if nv and lbl and nv.native:
+		if nv and lbl and lbl.visible and nv.native:
+			n.fit_name()
 			_check(lbl.offset_bottom <= nv.visual_top() + 1.0, "%s: nome do NPC %s acima da cabeça (%.0f vs topo %.0f)" % [cls, n.get("npc_id"), lbl.offset_bottom, nv.visual_top()])
 	if not kill:
 		return
@@ -523,7 +527,9 @@ func _check_perf() -> void:
 	eq.equip_direct("iron_sword")
 	eq.equip_direct("iron_shield")
 	var sprites: Array = v._rig.get_children()
-	_check(sprites.size() == v._layers.size(), "rig sem sprites velhos (%d filhos, %d camadas)" % [sprites.size(), v._layers.size()])
+	# Além das camadas, só as palmas que cobrem os cabos (held_pose.gd).
+	var palms: int = v._hands._palms.size() if v._hands else 0
+	_check(sprites.size() == v._layers.size() + palms, "rig sem sprites velhos (%d filhos, %d camadas, %d palmas)" % [sprites.size(), v._layers.size(), palms])
 	var tex_ids := []
 	for s: Sprite2D in sprites:
 		tex_ids.append(s.texture.get_instance_id())

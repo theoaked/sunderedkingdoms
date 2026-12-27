@@ -353,6 +353,22 @@
 			{"id": "lareira_guarda", "name": "Sentinela Rolf", "at": [2, 5], "dialogue": "lareira_guarda_greet"}
 		]
 	},
+	"stables": {
+		"_doc": "Haras (rodada das montarias): um por lugar listado, posto pelo gerador no lote livre mais perto de um portão ou da abertura da vila. name = placa; npc = tratador, cujo diálogo fica em data/dialogues/haras.json. As células finais saem em data/house_furniture.json (stables).",
+		"bastiao": {"name": "Haras do Carvalho", "npc": {"id": "stable_bastiao", "name": "Haras · Joca", "dialogue": "stable_bastiao"}},
+		"altarrubra": {"name": "Coudelaria Real", "npc": {"id": "stable_altarrubra", "name": "Coudelaria · Dona Isaura", "dialogue": "stable_altarrubra"}},
+		"porto_bruma": {"name": "Estrebaria do Cais", "npc": {"id": "stable_porto_bruma", "name": "Estrebaria · Tadeu", "dialogue": "stable_porto_bruma"}},
+		"solmorto": {"name": "Caravançará das Dunas", "npc": {"id": "stable_solmorto", "name": "Caravançará · Zahra", "dialogue": "stable_solmorto"}},
+		"fortefrio": {"name": "Canil dos Lobos Brancos", "npc": {"id": "stable_fortefrio", "name": "Canil · Sigrid", "dialogue": "stable_fortefrio"}},
+		"musgo": {"name": "Haras da Raiz Torta", "npc": {"id": "stable_musgo", "name": "Haras · Benta", "dialogue": "stable_musgo"}},
+		"lenhafria": {"name": "Estábulo do Toco", "npc": {"id": "stable_lenhafria", "name": "Estábulo · Nico", "dialogue": "stable_lenhafria"}},
+		"moinho": {"name": "Haras do Vento Parado", "npc": {"id": "stable_moinho", "name": "Haras · Zeferino", "dialogue": "stable_moinho"}},
+		"vau_sereno": {"name": "Coudelaria da Outra Margem", "npc": {"id": "stable_vau_sereno", "name": "Coudelaria · Mirela", "dialogue": "stable_vau_sereno"}},
+		"oasis": {"name": "Pouso dos Camelos", "npc": {"id": "stable_oasis", "name": "Pouso · Nadir", "dialogue": "stable_oasis"}},
+		"escorpiao": {"name": "Curral do Ferrão", "npc": {"id": "stable_escorpiao", "name": "Curral · Rashid", "dialogue": "stable_escorpiao"}},
+		"pinhal": {"name": "Toca das Patas Brancas", "npc": {"id": "stable_pinhal", "name": "Canil · Yrsa", "dialogue": "stable_pinhal"}},
+		"lareira": {"name": "Canil da Lareira", "npc": {"id": "stable_lareira", "name": "Canil · Olaf", "dialogue": "stable_lareira"}}
+	},
 	"field_npcs": [
 		{"id": "mina_oslo", "name": "Mineiro Oslo", "cell": [107, 56], "dialogue": "mina_oslo_greet"},
 		{"id": "trilha_bia", "name": "Batedora Bia", "cell": [-41, -106], "dialogue": "trilha_bia_greet"},

@@ -44,6 +44,8 @@ var _slot_panels: Array = []
 ## v13: slots das poções rápidas (depois dos de magia).
 var _potion_panels: Array = []
 var _primary_panel: PanelContainer
+## Slot da montaria: só existe depois da primeira.
+var _mount_panel: PanelContainer
 ## slot (PanelContainer) -> {"sweep", "cd_label", "icon", "spell", "max", "flash"}
 var _parts: Dictionary = {}
 
@@ -58,6 +60,7 @@ func _ready() -> void:
 	# Magia ganha por perk, barra reorganizada (PerkTree), ataque padrão
 	# trocado ou save carregado.
 	EventBus.loadout_changed.connect(_rebuild_slots)
+	Mounts.changed.connect(_rebuild_slots)
 	# v14 U: rank novo de uma ativa muda o tooltip (poder/recarga).
 	EventBus.perk_purchased.connect(func(_id, _r): _rebuild_slots())
 	EventBus.spell_cast.connect(_on_spell_cast)
@@ -84,6 +87,7 @@ func _rebuild_slots() -> void:
 		remove_child(c)
 		c.queue_free()
 	_primary_panel = null
+	_mount_panel = null
 	_slot_panels.clear()
 	_potion_panels.clear()
 	_parts.clear()
@@ -149,6 +153,36 @@ func _build_potion_slots() -> void:
 		d["shown"] = "?"
 		add_child(panel)
 		_potion_panels.append(panel)
+	_build_mount_slot()
+
+func _build_mount_slot() -> void:
+	if Mounts.active.is_empty():
+		return
+	var gap := Control.new()
+	gap.name = "MountGap"
+	gap.custom_minimum_size = Vector2(PRIMARY_GAP, 0)
+	gap.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(gap)
+	_mount_panel = _make_slot("", InputHints.key("mount"), InputHints.pad("mount"))
+	_mount_panel.name = "MountSlot"
+	_mount_panel.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	_mount_panel.tooltip_text = "%s · %s\nChamar ou dispensar: %s\nQualquer golpe desmonta. Troque de montaria em um haras." % [
+		Mounts.mount_name(Mounts.active), Mounts.speed_text(Mounts.active), InputHints.hint("mount")]
+	(_parts[_mount_panel]["icon"] as TextureRect).texture = Mounts.icon(Mounts.active)
+	_mount_panel.gui_input.connect(func(event: InputEvent) -> void:
+		var click := event as InputEventMouseButton
+		if click and click.pressed and click.button_index == MOUSE_BUTTON_LEFT:
+			Riding.of(_caster.get_parent()).toggle()
+			accept_event())
+	add_child(_mount_panel)
+
+## Brilha enquanto montado; varre a recarga enquanto o animal se acalma.
+func _update_mount() -> void:
+	var riding := Riding.of(_caster.get_parent())
+	if riding == null:
+		return
+	_mount_panel.self_modulate = Color(1.5, 1.3, 0.8) if riding.is_mounted() else Color.WHITE
+	_update_cooldown(_parts[_mount_panel], riding.calm_left())
 
 func _on_potion_gui_input(event: InputEvent, i: int) -> void:
 	if event is InputEventMouseButton:
@@ -366,6 +400,8 @@ func _process(delta: float) -> void:
 	if _inventory != null:
 		for p in _potion_panels:
 			_update_potion(p, delta)
+		if _mount_panel:
+			_update_mount()
 
 func _update_slot(panel: PanelContainer, cd: float, stats: Stats, delta: float) -> void:
 	if not _parts.has(panel):

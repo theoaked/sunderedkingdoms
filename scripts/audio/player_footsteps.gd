@@ -44,8 +44,20 @@ static func gait(form_id: String, mob: String) -> String:
 		"frost_wraith", "void_horror", "coracao_estrela", "arauto_cinzas": return "silent"
 		_: return "boots"
 
+## Galope: as patas batem em dois tempos por ciclo.
+static func _on_mount_frame(frame: int, gait_id: String, pos: Vector2) -> void:
+	if frame != 1 and frame != 5:
+		return
+	var pitch := .96 if frame == 1 else 1.05
+	GameAudio.play_fx("gait_" + gait_id, -11, pitch)
+	GameAudio.play_fx("step_" + surface_at(pos), -20, pitch)
+
 static func on_frame(frame: int, frames: int, player: Node2D) -> void:
 	if not GameAudio.playback_enabled or player.is_dashing() or not player.is_in_group("player"):
+		return
+	var riding := Riding.of(player)
+	if riding and riding.is_mounted():
+		_on_mount_frame(frame, Mounts.species(riding.mount_id).gait, player.global_position)
 		return
 	var morph := player.get_node_or_null("Transmutation")
 	var form: Dictionary = morph.form if morph else {}

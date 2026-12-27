@@ -14,6 +14,21 @@
 		"solmorto": {"rect":[141,216,14,10],"beds":[[142,217],[148,217],[152,217]]},
 		"fortefrio": {"rect":[141,-211,14,10],"beds":[[144,-210],[146,-210],[152,-210]]}
 	},
+	"stables": {
+		"bastiao": {"name":"Haras do Carvalho","rect":[-57,-39,18,7],"yard":[-47,-39,8,6],"door":[-54,-34],"keeper":[-48,-35]},
+		"altarrubra": {"name":"Coudelaria Real","rect":[274,-19,18,7],"yard":[284,-19,8,6],"door":[277,-14],"keeper":[283,-15]},
+		"porto_bruma": {"name":"Estrebaria do Cais","rect":[567,87,18,7],"yard":[577,87,8,6],"door":[570,92],"keeper":[576,91]},
+		"solmorto": {"name":"Caravançará das Dunas","rect":[148,163,18,7],"yard":[158,163,8,6],"door":[151,168],"keeper":[157,167]},
+		"fortefrio": {"name":"Canil dos Lobos Brancos","rect":[118,-214,18,7],"yard":[128,-214,8,6],"door":[121,-209],"keeper":[127,-210]},
+		"musgo": {"name":"Haras da Raiz Torta","rect":[123,-115,18,7],"yard":[133,-115,8,6],"door":[126,-110],"keeper":[132,-111]},
+		"lenhafria": {"name":"Estábulo do Toco","rect":[-115,68,18,7],"yard":[-105,68,8,6],"door":[-112,73],"keeper":[-106,72]},
+		"moinho": {"name":"Haras do Vento Parado","rect":[485,-61,18,7],"yard":[495,-61,8,6],"door":[488,-56],"keeper":[494,-57]},
+		"vau_sereno": {"name":"Coudelaria da Outra Margem","rect":[372,-125,18,7],"yard":[382,-125,8,6],"door":[375,-120],"keeper":[381,-121]},
+		"oasis": {"name":"Pouso dos Camelos","rect":[4,215,18,7],"yard":[14,215,8,6],"door":[7,220],"keeper":[13,219]},
+		"escorpiao": {"name":"Curral do Ferrão","rect":[355,152,18,7],"yard":[365,152,8,6],"door":[358,157],"keeper":[364,156]},
+		"pinhal": {"name":"Toca das Patas Brancas","rect":[-94,-241,18,7],"yard":[-84,-241,8,6],"door":[-91,-236],"keeper":[-85,-237]},
+		"lareira": {"name":"Canil da Lareira","rect":[275,-186,18,7],"yard":[285,-186,8,6],"door":[278,-181],"keeper":[284,-182]}
+	},
 	"buildings": [
 		{"kind":"inn","place":"bastiao","origin":[-17,12],"size":[14,10],"door":[-11,21],"finish":0},
 		{"kind":"home","place":"bastiao","origin":[3,15],"size":[8,7],"door":[6,21],"finish":4},
@@ -29,7 +44,20 @@
 		{"kind":"workshop","place":"solmorto","origin":[169,216],"size":[7,5],"door":[172,220],"finish":1},
 		{"kind":"inn","place":"fortefrio","origin":[141,-211],"size":[14,10],"door":[147,-202],"finish":2},
 		{"kind":"home","place":"fortefrio","origin":[161,-208],"size":[8,7],"door":[164,-202],"finish":6},
-		{"kind":"workshop","place":"fortefrio","origin":[169,-211],"size":[7,5],"door":[172,-207],"finish":2}
+		{"kind":"workshop","place":"fortefrio","origin":[169,-211],"size":[7,5],"door":[172,-207],"finish":2},
+		{"kind":"stable","place":"bastiao","origin":[-57,-39],"size":[8,6],"door":[-54,-34],"finish":0},
+		{"kind":"stable","place":"altarrubra","origin":[274,-19],"size":[8,6],"door":[277,-14],"finish":3},
+		{"kind":"stable","place":"porto_bruma","origin":[567,87],"size":[8,6],"door":[570,92],"finish":3},
+		{"kind":"stable","place":"solmorto","origin":[148,163],"size":[8,6],"door":[151,168],"finish":1},
+		{"kind":"stable","place":"fortefrio","origin":[118,-214],"size":[8,6],"door":[121,-209],"finish":2},
+		{"kind":"stable","place":"musgo","origin":[123,-115],"size":[8,6],"door":[126,-110],"finish":4},
+		{"kind":"stable","place":"lenhafria","origin":[-115,68],"size":[8,6],"door":[-112,73],"finish":4},
+		{"kind":"stable","place":"moinho","origin":[485,-61],"size":[8,6],"door":[488,-56],"finish":7},
+		{"kind":"stable","place":"vau_sereno","origin":[372,-125],"size":[8,6],"door":[375,-120],"finish":7},
+		{"kind":"stable","place":"oasis","origin":[4,215],"size":[8,6],"door":[7,220],"finish":5},
+		{"kind":"stable","place":"escorpiao","origin":[355,152],"size":[8,6],"door":[358,157],"finish":5},
+		{"kind":"stable","place":"pinhal","origin":[-94,-241],"size":[8,6],"door":[-91,-236],"finish":6},
+		{"kind":"stable","place":"lareira","origin":[275,-186],"size":[8,6],"door":[278,-181],"finish":6}
 	],
 	"furniture": [
 		{"cell":[-8,22],"kind":"bench","style":"bastiao","facing":"s"},

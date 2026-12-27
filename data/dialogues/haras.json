@@ -1,0 +1,106 @@
+{
+	"stable_bastiao": {
+		"page": "res://scripts/npcs/stable_keeper.gd",
+		"stable_name": "Haras do Carvalho",
+		"greet": [
+			"Bem-vindo ao Haras do Carvalho! Pode chegar por trás do balcão. Por trás dos cavalos, não.",
+			"Montaria boa tem quatro patas e pelo menos duas opiniões."
+		]
+	},
+	"stable_altarrubra": {
+		"page": "res://scripts/npcs/stable_keeper.gd",
+		"stable_name": "Coudelaria Real",
+		"greet": [
+			"Coudelaria Real de Altarrubra. O \"Real\" é porque a rainha comprou uma sela aqui. Fiado.",
+			"Escolha com calma. Eles também estão escolhendo você."
+		]
+	},
+	"stable_porto_bruma": {
+		"page": "res://scripts/npcs/stable_keeper.gd",
+		"stable_name": "Estrebaria do Cais",
+		"greet": [
+			"Aqui no cais tudo balança, menos os meus cavalos. Esses só balançam a cabeça, quando ouvem o preço.",
+			"Quer andar rápido sem enjoar? Então desista do barco."
+		]
+	},
+	"stable_solmorto": {
+		"page": "res://scripts/npcs/stable_keeper.gd",
+		"stable_name": "Caravançará das Dunas",
+		"greet": [
+			"Sombra, água e camelos. Os dois primeiros são cortesia da casa.",
+			"Camelo não corre: ele muda de ideia muito depressa. Você vai gostar."
+		]
+	},
+	"stable_fortefrio": {
+		"page": "res://scripts/npcs/stable_keeper.gd",
+		"stable_name": "Canil dos Lobos Brancos",
+		"greet": [
+			"Estenda a mão devagar. Se ele cheirar, é amizade. Se lamber, você está com gosto de jantar.",
+			"Cavalo afunda na neve. Lobo, não. Explico isso todo inverno."
+		]
+	},
+	"stable_musgo": {
+		"page": "res://scripts/npcs/stable_keeper.gd",
+		"stable_name": "Haras da Raiz Torta",
+		"greet": [
+			"Os cervos vieram sozinhos, do mato. Eu só pus uma placa e finjo que mando neles.",
+			"Fale baixo perto dos ruivos. Eles guardam mágoa."
+		]
+	},
+	"stable_lenhafria": {
+		"page": "res://scripts/npcs/stable_keeper.gd",
+		"stable_name": "Estábulo do Toco",
+		"greet": [
+			"Antes daqui era só um toco. Agora é um toco com cavalos em volta. Progresso.",
+			"Se ele empacar, conte uma piada. Se empacar mais, a piada era ruim."
+		]
+	},
+	"stable_moinho": {
+		"page": "res://scripts/npcs/stable_keeper.gd",
+		"stable_name": "Haras do Vento Parado",
+		"greet": [
+			"O moinho parou, então os cavalos ficaram com todo o serviço de correr.",
+			"Este aqui já ganhou três corridas. Eram contra o mesmo ganso, mas ganhou."
+		]
+	},
+	"stable_vau_sereno": {
+		"page": "res://scripts/npcs/stable_keeper.gd",
+		"stable_name": "Coudelaria da Outra Margem",
+		"greet": [
+			"Todo mundo procura a outra margem. É esta. Pode descer do barco e subir num cavalo.",
+			"Todos eles nadam. Só não garanto a alegria."
+		]
+	},
+	"stable_oasis": {
+		"page": "res://scripts/npcs/stable_keeper.gd",
+		"stable_name": "Pouso dos Camelos",
+		"greet": [
+			"Um camelo bebe por três dias e reclama por quatro. Faça as contas e leve água.",
+			"O do canto cospe. É o jeito dele de negociar."
+		]
+	},
+	"stable_escorpiao": {
+		"page": "res://scripts/npcs/stable_keeper.gd",
+		"stable_name": "Curral do Ferrão",
+		"greet": [
+			"Os lagartos são mansos. A cerca é para a gente se sentir melhor.",
+			"Regra da casa: contou os dedos na chegada, conte na saída."
+		]
+	},
+	"stable_pinhal": {
+		"page": "res://scripts/npcs/stable_keeper.gd",
+		"stable_name": "Toca das Patas Brancas",
+		"greet": [
+			"Dormem amontoados e acordam com fome. Os lobos também.",
+			"Quem monta lobo não perde a trilha. Perde o lanche."
+		]
+	},
+	"stable_lareira": {
+		"page": "res://scripts/npcs/stable_keeper.gd",
+		"stable_name": "Canil da Lareira",
+		"greet": [
+			"O urso só parece bravo. Ele acordou assim em outubro e desistiu de mudar.",
+			"Aqui ninguém passa frio. Tem lobo que chegue para dormir em cima do pé."
+		]
+	}
+}

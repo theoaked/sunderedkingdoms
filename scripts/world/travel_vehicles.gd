@@ -48,6 +48,10 @@ var _reserved := {}
 var _visible := {}
 ## Memória das consultas ao terreno, só durante a montagem.
 var _solids := {}
+## Vagas já escolhidas nesta sessão. A busca só depende do mapa e das células
+## reservadas; refazê-la a cada volta de dungeon custava uns 0,2 s.
+static var _found := {}
+static var _found_for := 0
 var _arrows: Array[Dictionary] = []
 var _ropes: Array[PackedVector2Array] = []
 var _marks := Node2D.new()
@@ -86,6 +90,10 @@ func setup(map: Node2D, relief: Node, life: Node) -> void:
 	for walker in life._people:
 		for cell: Vector2i in walker.stops:
 			_keep(cell, 0)
+	var terrain := hash([hash(_ground.tile_map_data), hash(_objects.tile_map_data), hash(_reserved), hash(_visible)])
+	if terrain != _found_for:
+		_found_for = terrain
+		_found.clear()
 	for npc in stops:
 		_place(npc)
 	_solids.clear()
@@ -103,6 +111,12 @@ func _process(delta: float) -> void:
 			and (v["art"] as Rect2).grow(-6).intersects(body)
 		var art: Sprite2D = v["node"].get_node("Art")
 		art.self_modulate.a = move_toward(art.self_modulate.a, HIDDEN_ALPHA if behind else 1.0, delta * 4.0)
+
+## Resultado de uma busca, guardado enquanto o terreno for o mesmo.
+func _once(key: String, search: Callable) -> Variant:
+	if not _found.has(key):
+		_found[key] = search.call()
+	return _found[key]
 
 func _cell(pos: Vector2) -> Vector2i:
 	return Vector2i(floori(pos.x / TILE), floori(pos.y / TILE))
@@ -154,7 +168,8 @@ func _place(npc: Node2D) -> void:
 	var at := _cell(npc.position)
 	var arrive: Vector2i = npc.get_meta("arrive_cell", at)
 	var entry := {"sprite": sprite, "npc": npc, "path": [] as Array[Vector2i]}
-	var found: Dictionary = _find_berth(arrive, at, size, info) if net == "boat" else _find_bay(at, arrive, size, info)
+	var search := _find_berth.bind(arrive, at, size, info) if net == "boat" else _find_bay.bind(at, arrive, size, info)
+	var found: Dictionary = _once("%s/%s" % [net, stop], search)
 	if found.is_empty():
 		push_warning("Parada %s/%s sem vaga para o veículo" % [net, stop])
 		return
@@ -390,7 +405,8 @@ func _moor(entry: Dictionary, at: Vector2i, arrive: Vector2i) -> void:
 	var path: Array = entry["path"]
 	var shore: Vector2i = entry["shore"]
 	var post := "buoy" if entry["sprite"] == "boat_enseada" else "bollard"
-	var spot := _free_near(shore, 3, path, shore.clamp(base.position, base.end - Vector2i.ONE), post)
+	var toward := shore.clamp(base.position, base.end - Vector2i.ONE)
+	var spot: Vector2i = _once("post %s" % base, _free_near.bind(shore, 3, path, toward, post))
 	if spot != shore:
 		_spawn(post, Rect2i(spot, Vector2i.ONE))
 		_reserved[spot] = true
@@ -405,7 +421,7 @@ func _moor(entry: Dictionary, at: Vector2i, arrive: Vector2i) -> void:
 	entry["far"] = path.size() > FAR_BOAT
 	if not entry["far"]:
 		return
-	var sign_cell := _free_near(arrive, 3, path, arrive, "sign_anchor")
+	var sign_cell: Vector2i = _once("sign %s" % base, _free_near.bind(arrive, 3, path, arrive, "sign_anchor"))
 	if sign_cell != arrive:
 		entry["sign"] = _spawn("sign_anchor", Rect2i(sign_cell, Vector2i.ONE))
 		_reserved[sign_cell] = true

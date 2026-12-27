@@ -40,9 +40,19 @@ func _ready() -> void:
 		var seen := VisibleOnScreenNotifier2D.new()
 		seen.rect = Rect2(-64, -96, 128, 128)
 		seen.screen_entered.connect(visual.set_process.bind(true))
+		# Só ao aparecer: medir a arte de todos pesaria na carga do mapa.
+		seen.screen_entered.connect(fit_name, CONNECT_ONE_SHOT)
 		seen.screen_exited.connect(visual.set_process.bind(false))
 		add_child(seen)
 		visual.set_process(false)
+
+## Sobe o nome até o topo da arte (chapéus e elmos altos). Quem já tem o nome
+## mais acima, como atrás das bancas, fica como está.
+func fit_name() -> void:
+	var visual := get_node_or_null("Visual") as CharacterVisual
+	var top := visual.visual_top() if visual else NAN
+	if name_label and not is_nan(top):
+		name_label.position.y = minf(name_label.position.y, floorf(top) - name_label.size.y)
 
 func _draw() -> void:
 	# A luz vem do alto à esquerda, como nas fachadas.
@@ -62,6 +72,8 @@ func get_interact_label() -> String:
 			"banco": return "Acessar o banco"
 			"guilda": return "Consultar a guilda"
 		return "Ver %s" % npc_name.to_lower()
+	if npc_id.begins_with("stable_"):
+		return "Ver montarias · %s" % npc_name.get_slice(" · ", 1)
 	return "Falar com %s" % npc_name
 
 func interact(_player: Node = null) -> void:

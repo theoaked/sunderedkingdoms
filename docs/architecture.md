@@ -2429,7 +2429,15 @@ Merge `2fe700f` (`d38b9bb`, `d74edc8`, `abbf9c3`, `6126285`, `71a4821`).
   walkability (`user://cache/grid`, um arquivo por mapa com assinatura) e
   o `MapRender` a imagem do mapa grande. Assinatura diferente = refaz.
 - **Números** (headless): 1º frame do boot 1,5 s → 0,4 s (0,85 s a frio);
-  volta de dungeon 1,6 s → 0,3 s.
+  volta de dungeon 1,6 s → 0,3 s. Com o mundo atual (1107 spawners, 340
+  NPCs) a volta leva **~0,75 s**: ~0,15 s para o motor instanciar o mapa de
+  tiles, ~0,2 s no 1º frame dele e o resto entre spawners e NPCs.
+- **O que não se refaz na volta**: as vagas das carroças e dos barcos ficam em
+  `TravelVehicles._found` enquanto o terreno e as células reservadas forem os
+  mesmos; a arte de cada NPC do mapa só é montada quando ele chega perto da
+  tela (`CharacterVisual.wake()`). Código que lê `_layers` ou `_has_lpc` de um
+  NPC distante chama `wake()` antes. Gente dos eventos de estrada nasce
+  montada.
 - **Placas** (`scenes/ui/nameplate_layer.gd`): empilha para cima as que
   colidem (prioridade alvo travado > hover > chefe > mais perto), esconde
   além de 3 andares.
@@ -2533,3 +2541,30 @@ Merge `2fe700f` (`d38b9bb`, `d74edc8`, `abbf9c3`, `6126285`, `71a4821`).
   some ao carregar, viajar, dormir ou morrer.
 - **Testes**: com `--script` o sorteio fica desligado (`RoadEvents.enabled`);
   eles chamam `start(id)`.
+
+## Montarias (dezembro de 2026)
+
+- **`Mounts`** (autoload, `scripts/globals/mounts.gd`): catálogo
+  (`data/mounts.json`), montarias compradas, a equipada, compra e recompensa de
+  missão. Sinal `changed`. Não sabe se o jogador está montado.
+- **`Riding`** (`scripts/mounts/riding.gd`, filho do player): montar, desmontar
+  e todas as recusas. `Riding.blocks(quem)` é a trava de combate, consultada em
+  `player._primary_attack`, `SpellCaster.cast` e `cast_primary`; `start_dash`
+  também recusa. `Stats.damaged` desmonta.
+- **Cavaleiro sem arte própria** (`scripts/visual/rider_rig.gd`): o
+  `CharacterVisual.mount(id)` esconde o rig a pé e o `RiderRig` redesenha as
+  mesmas camadas em tiras. Tronco do quadro de conjuração (braços na rédea) e
+  pernas da pose parada, dobradas ou abertas. Qualquer equipamento já serve;
+  armas e escudo ficam de fora.
+- **`MountSprite`** (`scripts/visual/mount_sprite.gd`): animal solto ou montado.
+  `seat()` dá a posição da sela no quadro, vinda de `assets/mounts/mounts.json`.
+- **Ordem de desenho**: visto de frente, cavalo e cervo cobrem o tronco
+  (`behind`); nos outros casos o tronco fica na frente do animal.
+- **Haras**: lote `stable` em `data/house_furniture.json`, animais e cercado em
+  `scripts/world/stable_yard.gd`, tratador com a página
+  `scripts/npcs/stable_keeper.gd` e painel `scenes/ui/stable_panel.gd`
+  (`EventBus.stable_requested`). O bioma do assentamento decide o estoque.
+- **Save**: `mounts: {owned, active}`. Sem a chave, começa vazio; as montarias de
+  missões já concluídas são entregues em `sync_rewards()`. Carregar sempre
+  deixa o jogador a pé.
+- **Testes**: `tools/check_mounts.gd` e `tools/check_stables.gd`.

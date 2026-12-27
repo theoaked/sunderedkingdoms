@@ -326,25 +326,90 @@ position = Vector2(-896, -160)
 script = ExtResource("6_safe")
 size = Vector2(512, 896)
 
+[node name="SafeZone_stable_bastiao" type="Node2D" parent="."]
+position = Vector2(-1536, -1136)
+script = ExtResource("6_safe")
+size = Vector2(640, 288)
+
+[node name="SafeZone_stable_musgo" type="Node2D" parent="."]
+position = Vector2(4224, -3568)
+script = ExtResource("6_safe")
+size = Vector2(640, 288)
+
+[node name="SafeZone_stable_lenhafria" type="Node2D" parent="."]
+position = Vector2(-3392, 2288)
+script = ExtResource("6_safe")
+size = Vector2(640, 288)
+
 [node name="SafeZone_court_altarrubra" type="Node2D" parent="."]
 position = Vector2(9728, -384)
 script = ExtResource("6_safe")
 size = Vector2(512, 896)
+
+[node name="SafeZone_stable_altarrubra" type="Node2D" parent="."]
+position = Vector2(9056, -496)
+script = ExtResource("6_safe")
+size = Vector2(640, 288)
 
 [node name="SafeZone_court_porto_bruma" type="Node2D" parent="."]
 position = Vector2(19104, 2816)
 script = ExtResource("6_safe")
 size = Vector2(512, 896)
 
+[node name="SafeZone_stable_porto_bruma" type="Node2D" parent="."]
+position = Vector2(18432, 2896)
+script = ExtResource("6_safe")
+size = Vector2(640, 288)
+
+[node name="SafeZone_stable_vau_sereno" type="Node2D" parent="."]
+position = Vector2(12192, -3888)
+script = ExtResource("6_safe")
+size = Vector2(640, 288)
+
+[node name="SafeZone_stable_moinho" type="Node2D" parent="."]
+position = Vector2(15808, -1840)
+script = ExtResource("6_safe")
+size = Vector2(640, 288)
+
 [node name="SafeZone_court_solmorto" type="Node2D" parent="."]
 position = Vector2(4224, 6240)
 script = ExtResource("6_safe")
 size = Vector2(512, 896)
 
+[node name="SafeZone_stable_solmorto" type="Node2D" parent="."]
+position = Vector2(5024, 5328)
+script = ExtResource("6_safe")
+size = Vector2(640, 288)
+
+[node name="SafeZone_stable_oasis" type="Node2D" parent="."]
+position = Vector2(416, 6992)
+script = ExtResource("6_safe")
+size = Vector2(640, 288)
+
+[node name="SafeZone_stable_escorpiao" type="Node2D" parent="."]
+position = Vector2(11648, 4976)
+script = ExtResource("6_safe")
+size = Vector2(640, 288)
+
 [node name="SafeZone_court_fortefrio" type="Node2D" parent="."]
 position = Vector2(4224, -7424)
 script = ExtResource("6_safe")
 size = Vector2(512, 896)
+
+[node name="SafeZone_stable_fortefrio" type="Node2D" parent="."]
+position = Vector2(4064, -6736)
+script = ExtResource("6_safe")
+size = Vector2(640, 288)
+
+[node name="SafeZone_stable_pinhal" type="Node2D" parent="."]
+position = Vector2(-2720, -7600)
+script = ExtResource("6_safe")
+size = Vector2(640, 288)
+
+[node name="SafeZone_stable_lareira" type="Node2D" parent="."]
+position = Vector2(9088, -5840)
+script = ExtResource("6_safe")
+size = Vector2(640, 288)
 
 [node name="Dungeon_raizes" type="Area2D" parent="."]
 position = Vector2(-4304, -1680)
@@ -1135,6 +1200,227 @@ horizontal_alignment = 1
 vertical_alignment = 1
 metadata/place_id = "dg_abismo"
 metadata/place_kind = "dungeon"
+
+[node name="Placa_stable_bastiao" type="Label" parent="." groups=["place_sign"]]
+z_index = 20
+offset_left = -1618
+offset_top = -1052
+offset_right = -1358
+offset_bottom = -1024
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.9529412, 0.9019608, 0.76862746, 1)
+theme_override_colors/font_outline_color = Color(0.08, 0.05, 0.02, 1)
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 14
+text = "Haras do Carvalho"
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/place_id = "stable_bastiao"
+metadata/place_kind = "stable"
+
+[node name="Placa_stable_altarrubra" type="Label" parent="." groups=["place_sign"]]
+z_index = 20
+offset_left = 8974
+offset_top = -412
+offset_right = 9234
+offset_bottom = -384
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.9529412, 0.9019608, 0.76862746, 1)
+theme_override_colors/font_outline_color = Color(0.08, 0.05, 0.02, 1)
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 14
+text = "Coudelaria Real"
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/place_id = "stable_altarrubra"
+metadata/place_kind = "stable"
+
+[node name="Placa_stable_porto_bruma" type="Label" parent="." groups=["place_sign"]]
+z_index = 20
+offset_left = 18350
+offset_top = 2980
+offset_right = 18610
+offset_bottom = 3008
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.9529412, 0.9019608, 0.76862746, 1)
+theme_override_colors/font_outline_color = Color(0.08, 0.05, 0.02, 1)
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 14
+text = "Estrebaria do Cais"
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/place_id = "stable_porto_bruma"
+metadata/place_kind = "stable"
+
+[node name="Placa_stable_solmorto" type="Label" parent="." groups=["place_sign"]]
+z_index = 20
+offset_left = 4942
+offset_top = 5412
+offset_right = 5202
+offset_bottom = 5440
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.9529412, 0.9019608, 0.76862746, 1)
+theme_override_colors/font_outline_color = Color(0.08, 0.05, 0.02, 1)
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 14
+text = "Caravançará das Dunas"
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/place_id = "stable_solmorto"
+metadata/place_kind = "stable"
+
+[node name="Placa_stable_fortefrio" type="Label" parent="." groups=["place_sign"]]
+z_index = 20
+offset_left = 3982
+offset_top = -6652
+offset_right = 4242
+offset_bottom = -6624
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.9529412, 0.9019608, 0.76862746, 1)
+theme_override_colors/font_outline_color = Color(0.08, 0.05, 0.02, 1)
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 14
+text = "Canil dos Lobos Brancos"
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/place_id = "stable_fortefrio"
+metadata/place_kind = "stable"
+
+[node name="Placa_stable_musgo" type="Label" parent="." groups=["place_sign"]]
+z_index = 20
+offset_left = 4142
+offset_top = -3484
+offset_right = 4402
+offset_bottom = -3456
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.9529412, 0.9019608, 0.76862746, 1)
+theme_override_colors/font_outline_color = Color(0.08, 0.05, 0.02, 1)
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 14
+text = "Haras da Raiz Torta"
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/place_id = "stable_musgo"
+metadata/place_kind = "stable"
+
+[node name="Placa_stable_lenhafria" type="Label" parent="." groups=["place_sign"]]
+z_index = 20
+offset_left = -3474
+offset_top = 2372
+offset_right = -3214
+offset_bottom = 2400
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.9529412, 0.9019608, 0.76862746, 1)
+theme_override_colors/font_outline_color = Color(0.08, 0.05, 0.02, 1)
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 14
+text = "Estábulo do Toco"
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/place_id = "stable_lenhafria"
+metadata/place_kind = "stable"
+
+[node name="Placa_stable_moinho" type="Label" parent="." groups=["place_sign"]]
+z_index = 20
+offset_left = 15726
+offset_top = -1756
+offset_right = 15986
+offset_bottom = -1728
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.9529412, 0.9019608, 0.76862746, 1)
+theme_override_colors/font_outline_color = Color(0.08, 0.05, 0.02, 1)
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 14
+text = "Haras do Vento Parado"
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/place_id = "stable_moinho"
+metadata/place_kind = "stable"
+
+[node name="Placa_stable_vau_sereno" type="Label" parent="." groups=["place_sign"]]
+z_index = 20
+offset_left = 12110
+offset_top = -3804
+offset_right = 12370
+offset_bottom = -3776
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.9529412, 0.9019608, 0.76862746, 1)
+theme_override_colors/font_outline_color = Color(0.08, 0.05, 0.02, 1)
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 14
+text = "Coudelaria da Outra Margem"
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/place_id = "stable_vau_sereno"
+metadata/place_kind = "stable"
+
+[node name="Placa_stable_oasis" type="Label" parent="." groups=["place_sign"]]
+z_index = 20
+offset_left = 334
+offset_top = 7076
+offset_right = 594
+offset_bottom = 7104
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.9529412, 0.9019608, 0.76862746, 1)
+theme_override_colors/font_outline_color = Color(0.08, 0.05, 0.02, 1)
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 14
+text = "Pouso dos Camelos"
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/place_id = "stable_oasis"
+metadata/place_kind = "stable"
+
+[node name="Placa_stable_escorpiao" type="Label" parent="." groups=["place_sign"]]
+z_index = 20
+offset_left = 11566
+offset_top = 5060
+offset_right = 11826
+offset_bottom = 5088
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.9529412, 0.9019608, 0.76862746, 1)
+theme_override_colors/font_outline_color = Color(0.08, 0.05, 0.02, 1)
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 14
+text = "Curral do Ferrão"
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/place_id = "stable_escorpiao"
+metadata/place_kind = "stable"
+
+[node name="Placa_stable_pinhal" type="Label" parent="." groups=["place_sign"]]
+z_index = 20
+offset_left = -2802
+offset_top = -7516
+offset_right = -2542
+offset_bottom = -7488
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.9529412, 0.9019608, 0.76862746, 1)
+theme_override_colors/font_outline_color = Color(0.08, 0.05, 0.02, 1)
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 14
+text = "Toca das Patas Brancas"
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/place_id = "stable_pinhal"
+metadata/place_kind = "stable"
+
+[node name="Placa_stable_lareira" type="Label" parent="." groups=["place_sign"]]
+z_index = 20
+offset_left = 9006
+offset_top = -5756
+offset_right = 9266
+offset_bottom = -5728
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.9529412, 0.9019608, 0.76862746, 1)
+theme_override_colors/font_outline_color = Color(0.08, 0.05, 0.02, 1)
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 14
+text = "Canil da Lareira"
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/place_id = "stable_lareira"
+metadata/place_kind = "stable"
 
 [node name="Placa_land_enseada" type="Label" parent="." groups=["place_sign"]]
 z_index = 20
@@ -3514,7 +3800,7 @@ mob_id = "ice_slime"
 metadata/mob_pool = "snow_road"
 
 [node name="Spawn_snow_road_373" parent="." instance=ExtResource("3_spawner")]
-position = Vector2(4144, -6384)
+position = Vector2(4144, -6288)
 enemy_scene = ExtResource("1_enemy")
 mob_id = "snow_wolf"
 metadata/mob_pool = "snow_road"
@@ -6538,7 +6824,7 @@ mob_id = "sand_spider"
 metadata/mob_pool = "desert_road"
 
 [node name="Spawn_desert_road_877" parent="." instance=ExtResource("3_spawner")]
-position = Vector2(11600, 4880)
+position = Vector2(12016, 4464)
 enemy_scene = ExtResource("1_enemy")
 mob_id = "sand_spider"
 metadata/mob_pool = "desert_road"
@@ -6640,7 +6926,7 @@ mob_id = "mummy"
 metadata/mob_pool = "desert_wild"
 
 [node name="Spawn_desert_wild_894" parent="." instance=ExtResource("3_spawner")]
-position = Vector2(4848, 5104)
+position = Vector2(4624, 4880)
 enemy_scene = ExtResource("1_enemy")
 mob_id = "desert_orc"
 metadata/mob_pool = "desert_wild"
@@ -8815,6 +9101,97 @@ position = Vector2(9200, -5168)
 npc_id = "lareira_guarda"
 npc_name = "Sentinela Rolf"
 dialogue_id = "lareira_guarda_greet"
+metadata/place = "lareira"
+
+[node name="NPC_stable_bastiao" parent="." instance=ExtResource("2_npc")]
+position = Vector2(-1520, -1104)
+npc_id = "stable_bastiao"
+npc_name = "Haras · Joca"
+dialogue_id = "stable_bastiao"
+metadata/place = "bastiao"
+
+[node name="NPC_stable_altarrubra" parent="." instance=ExtResource("2_npc")]
+position = Vector2(9072, -464)
+npc_id = "stable_altarrubra"
+npc_name = "Coudelaria · Dona Isaura"
+dialogue_id = "stable_altarrubra"
+metadata/place = "altarrubra"
+
+[node name="NPC_stable_porto_bruma" parent="." instance=ExtResource("2_npc")]
+position = Vector2(18448, 2928)
+npc_id = "stable_porto_bruma"
+npc_name = "Estrebaria · Tadeu"
+dialogue_id = "stable_porto_bruma"
+metadata/place = "porto_bruma"
+
+[node name="NPC_stable_solmorto" parent="." instance=ExtResource("2_npc")]
+position = Vector2(5040, 5360)
+npc_id = "stable_solmorto"
+npc_name = "Caravançará · Zahra"
+dialogue_id = "stable_solmorto"
+metadata/place = "solmorto"
+
+[node name="NPC_stable_fortefrio" parent="." instance=ExtResource("2_npc")]
+position = Vector2(4080, -6704)
+npc_id = "stable_fortefrio"
+npc_name = "Canil · Sigrid"
+dialogue_id = "stable_fortefrio"
+metadata/place = "fortefrio"
+
+[node name="NPC_stable_musgo" parent="." instance=ExtResource("2_npc")]
+position = Vector2(4240, -3536)
+npc_id = "stable_musgo"
+npc_name = "Haras · Benta"
+dialogue_id = "stable_musgo"
+metadata/place = "musgo"
+
+[node name="NPC_stable_lenhafria" parent="." instance=ExtResource("2_npc")]
+position = Vector2(-3376, 2320)
+npc_id = "stable_lenhafria"
+npc_name = "Estábulo · Nico"
+dialogue_id = "stable_lenhafria"
+metadata/place = "lenhafria"
+
+[node name="NPC_stable_moinho" parent="." instance=ExtResource("2_npc")]
+position = Vector2(15824, -1808)
+npc_id = "stable_moinho"
+npc_name = "Haras · Zeferino"
+dialogue_id = "stable_moinho"
+metadata/place = "moinho"
+
+[node name="NPC_stable_vau_sereno" parent="." instance=ExtResource("2_npc")]
+position = Vector2(12208, -3856)
+npc_id = "stable_vau_sereno"
+npc_name = "Coudelaria · Mirela"
+dialogue_id = "stable_vau_sereno"
+metadata/place = "vau_sereno"
+
+[node name="NPC_stable_oasis" parent="." instance=ExtResource("2_npc")]
+position = Vector2(432, 7024)
+npc_id = "stable_oasis"
+npc_name = "Pouso · Nadir"
+dialogue_id = "stable_oasis"
+metadata/place = "oasis"
+
+[node name="NPC_stable_escorpiao" parent="." instance=ExtResource("2_npc")]
+position = Vector2(11664, 5008)
+npc_id = "stable_escorpiao"
+npc_name = "Curral · Rashid"
+dialogue_id = "stable_escorpiao"
+metadata/place = "escorpiao"
+
+[node name="NPC_stable_pinhal" parent="." instance=ExtResource("2_npc")]
+position = Vector2(-2704, -7568)
+npc_id = "stable_pinhal"
+npc_name = "Canil · Yrsa"
+dialogue_id = "stable_pinhal"
+metadata/place = "pinhal"
+
+[node name="NPC_stable_lareira" parent="." instance=ExtResource("2_npc")]
+position = Vector2(9104, -5808)
+npc_id = "stable_lareira"
+npc_name = "Canil · Olaf"
+dialogue_id = "stable_lareira"
 metadata/place = "lareira"
 
 [node name="NPC_mina_oslo" parent="." instance=ExtResource("2_npc")]

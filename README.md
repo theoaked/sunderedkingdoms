@@ -555,6 +555,7 @@ chefes](#dungeons-e-chefes) e use **F11** até perto da faixa (ou **F12**).
 | `Mouse esquerdo` no 1º slot da barra (moldura dourada) | Escolher o ataque padrão |
 | `1` `2` `3` `4` `5` | Lançar a magia/habilidade do slot correspondente da barra inferior |
 | `Q` / `R` | **Poção rápida** 1 / 2 (v13). Padrão: melhor poção de vida / de mana da mochila; para escolher, selecione a poção no inventário e aperte "Atalho 1" ou "Atalho 2". Recarga de 1 s compartilhada; também dá para clicar no slot da barra |
+| `F` | **Montaria**: chama a que está equipada ou desce dela. Ver [Montarias](#montarias) |
 | `Tab` | **Travar mira** no inimigo mais perto da mira; de novo = próximo alvo; sem mais alvos = solta (v8). Habilidades "no ponto mirado" (Mimetismo, maldições, armadilhas…) miram o alvo travado |
 | `E` | Interagir com o que estiver mais perto, num dos 8 tiles em volta: NPC (inclusive cocheiro/barqueiro → viagem), corpo, baú ou escada (entrar/sair de dungeon) |
 | `I` | Abrir/fechar o [menu de personagem](#menu-de-personagem-abas) na aba **Inventário** (o jogo **pausa** enquanto o menu está aberto) |
@@ -610,6 +611,7 @@ Back = Share/Create, Start = Options).
 | `RT` (gatilho direito, segurar) | **Ataque padrão** (o mesmo do clique esquerdo) |
 | `X` / `Y` / `LT` / `LB` / `RB` | Magias dos slots 1 / 2 / 3 / 4 / 5 (`B` fica só para fechar/cancelar) |
 | D-pad `←` / `→` | **Poção rápida** 1 / 2 (v13; nos selos da barra aparecem como `D<` / `D>`) |
+| D-pad `↑` | **Montaria**: chamar ou descer (`D^` na barra) |
 | `L3` (apertar o analógico esquerdo) | **Travar mira** (v8): trava no inimigo mais perto do ponto à frente da mira; de novo = próximo; sem mais = solta |
 | `A` | Interagir (NPC, corpo, baú, escada) |
 | `Back` (Select/View) | Menu na aba **Inventário** |
@@ -1701,6 +1703,47 @@ giram; `E`, `A` ou o clique colocam. A porta fica sempre livre. Baú e armário
 guardam itens, mostrador, suporte e manequim expõem, cama dorme, lareira e
 luminária iluminam à noite. Tudo vai no save.
 
+## Montarias
+
+Cada cidade e cada vila tem um haras, com cercado, baias e um tratador. Fale com
+ele e escolha **Ver as montarias**: o painel mostra as suas, as que estão à
+venda e o seu personagem montado na que estiver em foco.
+
+- Cada haras vende as montarias do bioma dele. **As que você já tem aparecem em
+  todos**, e em qualquer um dá para trocar a equipada.
+- **`F`** (ou direcional para cima) chama a montaria e também desce dela. O
+  ícone dela fica no fim da barra de magias.
+- **Montado não se luta**: ataque padrão, magias e rolamento são recusados.
+  Poções e conversas funcionam.
+- **Qualquer golpe que tire vida desmonta na hora**, e o animal só volta depois
+  de 3 segundos.
+- Montar desfaz uma transformação em curso.
+- Montaria não entra em construções nem em masmorras.
+
+| Bioma | Montarias (velocidade a mais, preço em ouro) |
+|---|---|
+| Planícies | Cavalo castanho (40%, 1.200), Cavalo tordilho (50%, 3.200), Cavalo baio (60%, 7.000), Corcel negro (75%, 18.000) |
+| Floresta | Cavalo castanho, Cavalo tordilho, Cervo ruivo (55%, 5.000), Urso pardo (50%, 6.000), Cervo prateado (70%, 14.000) |
+| Deserto | Camelo da areia (45%, 2.200), Camelo das caravanas (60%, 7.500), Lagarto das dunas (70%, 14.000), Camelo branco (75%, 18.000), Lagarto esmeralda (85%, 28.000) |
+| Neve | Urso pardo, Lobo da neve (60%, 7.500), Lobo cinzento (70%, 14.000), Urso branco (70%, 15.000), Lobo da meia-noite (85%, 28.000) |
+
+Nove montarias só vêm de missão:
+
+| Missão | Montaria |
+|---|---|
+| A égua mais velha | Teimosa (55%) |
+| Um camelo chamado Rei | Rei (70%) |
+| Cães de trenó | Trovão, um lobo (70%) |
+| A noite das raízes (corte do Bastião) | Cervo das raízes (80%) |
+| A missa sem nome (corte de Altarrubra) | Corcel real (85%) |
+| A coroa afogada (corte de Porto da Bruma) | Corcel da maré (85%) |
+| O nome do rei (corte de Solmorto) | Lagarto de obsidiana (90%) |
+| A longa noite (corte de Forte Frio) | Urso da longa noite (90%) |
+| IX · O coração que caiu | Corcel da estrela (100%) |
+
+Quem já tinha concluído uma dessas missões recebe a montaria ao carregar a
+partida.
+
 ## NPCs, lojas e viagem
 
 Chegue perto e aperte `E` / `A` (ou clique). O jogo pausa enquanto o
@@ -2297,9 +2340,9 @@ falhas**, save isolado):
 
 | Checagem (`tools/…`) | O que confere | Resultado |
 |---|---|---|
-| `check_tile_collisions.gd` (sem `--save-path`) | NPCs, spawners, baús, escadas e spawn points no centro de tile livre, fora das zonas seguras — mundo, Cripta, Caverna e as 11 dungeons novas | 0 problemas em 14 mapas |
+| `check_tile_collisions.gd` (sem `--save-path`) | NPCs, spawners, baús, escadas e spawn points no centro de tile livre; spawners fora das zonas seguras; só comerciantes e gente da estalagem dentro de casas — mundo, Cripta, Caverna e as 11 dungeons novas | 0 problemas em 14 mapas |
 | `check_paperdoll.gd` | camadas do paper doll de todo item (inclusive lendários) | ok |
-| `check_journey_v5.gd` | personagens jogam cidade → Cripta → Caverna, save/load, chefes | 1474 ok |
+| `check_journey_v5.gd` | personagens jogam cidade → Cripta → Caverna, save/load, chefes, nomes dos NPCs acima da cabeça | 2894 ok |
 | `check_appearance_v6.gd` | criador de personagem e save antigo v1 | 171 ok |
 | `check_regions_v7.gd` | regiões, level/escala dos mobs, loot por tier, aviso, F11 | 784 ok |
 | `check_legendaries_v7.gd` | os 15 lendários: esquema, arte, efeitos, único por save | 445 ok |
@@ -2312,6 +2355,8 @@ falhas**, save isolado):
 | `check_controls_v8.gd` | (v8) ataque padrão, seletor, travar mira, input map sem teclas repetidas | 81 ok |
 | `check_menu_v8.gd` | (v8) menu com abas, inventário, Skills, Missões, loja e saque (com `--shots=`: prints) | 115 ok |
 | `check_road_events.gd` | os 16 encontros do começo ao fim, com cada escolha, ritmo, save no meio e limpeza (com `--shots=`: prints) | 756 ok |
+| `check_mounts.gd` | catálogo e arte das 25 montarias, compra, painel, atalhos, velocidade, golpe que desmonta, transformação, casas e masmorras, missões, save e partida antiga (com `--shots=`: prints) | 2283 ok |
+| `check_stables.gd` | os 13 haras: lote, cercado, tratador, placa, animais à mostra e acesso a pé (com `--shots=`: prints) | 190 ok |
 | `check_city_roads.gd` | portões das cidades, rede de estradas até cidades, vilas, Cripta, Caverna e masmorras, e enquadramento das salas de chefe (com `--shots=`: prints) | 351 ok |
 | `check_quest_steps.gd` | casos difíceis das etapas: ordem, período, prazo, escolta, defesa, caça, decisão, contratos, save no meio, diário e HUD (com `--shots=`: prints) | 67 ok |
 | `check_quest_content_<arquivo>.gd` | joga cada missão de `data/quests/<arquivo>.json` do aceite à recompensa e valida os dados. `check_quest_content.gd` joga todas (`--only=<parte do id>` filtra) | 0 falhas |
@@ -2320,14 +2365,14 @@ falhas**, save isolado):
 | `check_cities_v7.gd` | (v7 parte 5) NPCs nas cidades/vilarejos, lojas, carroça e barco (preço, só visitados), confirmação de lendário, F8 (com `--shots=`: prints) | 886 ok |
 | `check_skills_v9.gd` | (v9 S) skills, fórmulas, pontos, criação, arquétipo, kit, sem trava de classe, migração v3 → v4 | 258 ok |
 | `check_ui_v9.gd` | (v9 U) árvore livre (16 ramos, busca, filtro, compra), aba Skills, selo (com `--shots=`: prints) | 100 ok |
-| `check_abilities_v9_t1.gd` | (v9 T1) os 8 ramos físicos: cada habilidade lança e faz efeito | 181 ok |
+| `check_abilities_v9_t1.gd` | (v9 T1) os 8 ramos físicos: cada habilidade lança e faz efeito | 214 ok |
 | `check_abilities_v9_t2.gd` | (v9 T2) os 8 ramos mágicos: invocações, transmutação, portal, maldições, curas, ressurreição | 118 ok |
 | `check_v9_integration.gd` | (QA v9) 5 personagens criados por pontos jogando com IA de verdade no mundo e em dungeon, portal, mira em alvo liberado, save v3 → v4; falha com qualquer erro de script | 119 ok |
 | `sim_balance_v9.gd` | (QA v9) 9 builds (perfil + árvore + rotação) contra todos os pools e chefes; alerta se uma build for inútil ou trivial | 0 alertas |
 | `check_weapons_v11.gd` | (v11 W) tipos de arma, itens novos e reclassificados, ordem dano/velocidade, simulação de DPS por família (0 alertas), 2 mãos, dual wield, lança, martelo, crítico, focos, peso, save, UI da mão oposta, loja, kit | 453 ok |
 | `check_v12_slots.gd` | Magias de arco, equipamento, somatórios, passivos, comparação, compatibilidade com saves antigos, 11 espaços de equipamento e 15 itens base | 534 ok |
 | `check_rings.gd` | Ícones e obtenção dos anéis, atalhos do controle, bônus, lançamento das magias concedidas e persistência | 95 ok |
-| `check_pending_v9.gd` | (pendências) tempo de carga com/sem streaming, pedaços de tiles, cache do Grid, placas sem sobreposição, aviso some na cidade, caminhos após as transições, cor do xamã, clique no HUD | 40 ok |
+| `check_pending_v9.gd` | (pendências) tempo de carga com/sem streaming, pedaços de tiles, cache do Grid, placas sem sobreposição, aviso some na cidade, caminhos após as transições, cor do xamã, clique no HUD, arte dos NPCs montada ao chegar perto | 46 ok |
 
 O `check_perf_v7.gd` só roda com `--fixed-fps 60` **antes** do `--script`
 (sem ela ele recusa e sai com código 1); no `check_pending_v9.gd` ela é

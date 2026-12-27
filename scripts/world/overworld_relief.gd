@@ -47,7 +47,7 @@ const SEATS := ["bastiao", "altarrubra", "porto_bruma", "solmorto", "fortefrio"]
 const WORKSHOP_SEAT := {"duna": "solmorto"}
 ## Plantas grandes: x em houses_large.png, tamanho e linha da frente da porta.
 const LARGE_PATH := "res://assets/tiles/houses_large.png"
-const LARGE_PLANS := {"inn": [0, 0], "home": [448, 32], "workshop": [704, 64]}
+const LARGE_PLANS := {"inn": [0, 0], "home": [448, 32], "workshop": [704, 64], "stable": [960, 96]}
 const LARGE_ROW := 320
 const FURNITURE_PATH := "res://data/house_furniture.json"
 const FLAME_STEP := 0.16
@@ -161,6 +161,14 @@ func _index_large() -> void:
 		_doors[door] = Vector2i.DOWN
 		for y in [-1, 0, 1]:
 			_passages[door + Vector2i(0, y)] = door
+		if b.kind == "stable":
+			# Baias, cercado e fardos: a arte é do StableYard.
+			var stable: Dictionary = data.stables[b.place]
+			for r in [Rect2i(origin + Vector2i.ONE, size - Vector2i(2, 2)), Rect2i(origin + Vector2i(size.x, 0), Vector2i(2, size.y)),
+					Rect2i(stable.yard[0] + 1, stable.yard[1] + 1, stable.yard[2] - 2, stable.yard[3] - 2)]:
+				for y in range(r.position.y, r.end.y):
+					for x in range(r.position.x, r.end.x):
+						_displays[Vector2i(x, y)] = ""
 		if b.kind == "inn":
 			# A estalagem fica sempre no mesmo lote a oeste da avenida.
 			_south_gates.append(origin + Vector2i(17, -2))

@@ -1,0 +1,38 @@
+{
+	"_doc": "Montarias (scripts/globals/mounts.gd). mounts: id -> name, speed (bônus sobre a velocidade a pé), price e biomes (haras que vendem), ou quest (missão que entrega; não é vendida). A arte de cada id vem de tools/build_mounts.py. species: nome e som do passo.",
+	"species": {
+		"horse": {"name": "Cavalo", "gait": "hooves"},
+		"stag": {"name": "Cervo", "gait": "hooves"},
+		"camel": {"name": "Camelo", "gait": "pads"},
+		"lizard": {"name": "Lagarto", "gait": "claws"},
+		"wolf": {"name": "Lobo", "gait": "paws"},
+		"bear": {"name": "Urso", "gait": "bear"}
+	},
+	"mounts": {
+		"cavalo_castanho": {"name": "Cavalo castanho", "species": "horse", "speed": 0.40, "price": 1200, "biomes": ["forest", "plains"], "desc": "Manso, honesto e sempre com fome. Um bom primeiro cavalo."},
+		"cavalo_tordilho": {"name": "Cavalo tordilho", "species": "horse", "speed": 0.50, "price": 3200, "biomes": ["forest", "plains"], "desc": "Criado nas trilhas do norte do Bastião. Não se assusta com galho quebrado."},
+		"cavalo_baio": {"name": "Cavalo baio", "species": "horse", "speed": 0.60, "price": 7000, "biomes": ["plains"], "desc": "Pelo da cor do trigo maduro. Corre melhor com vento contra."},
+		"cavalo_negro": {"name": "Corcel negro", "species": "horse", "speed": 0.75, "price": 18000, "biomes": ["plains"], "desc": "Já derrubou três barões. Escolhe quem carrega."},
+		"cervo_ruivo": {"name": "Cervo ruivo", "species": "stag", "speed": 0.55, "price": 5000, "biomes": ["forest"], "desc": "Aceita sela, mas nunca cabresto. Passa entre as árvores como se elas abrissem caminho."},
+		"cervo_prateado": {"name": "Cervo prateado", "species": "stag", "speed": 0.70, "price": 14000, "biomes": ["forest"], "desc": "Só aparece em manhã de neblina. O tratador jura que foi ele quem se ofereceu."},
+		"camelo_areia": {"name": "Camelo da areia", "species": "camel", "speed": 0.45, "price": 2200, "biomes": ["desert"], "desc": "Três dias sem água e nenhuma reclamação. Cospe, mas só em quem merece."},
+		"camelo_escuro": {"name": "Camelo das caravanas", "species": "camel", "speed": 0.60, "price": 7500, "biomes": ["desert"], "desc": "Conhece todos os poços do deserto e o humor de cada um."},
+		"camelo_branco": {"name": "Camelo branco", "species": "camel", "speed": 0.75, "price": 18000, "biomes": ["desert"], "desc": "Raça de corrida de Solmorto. Metade da cidade já perdeu dinheiro com ele."},
+		"lagarto_ocre": {"name": "Lagarto das dunas", "species": "lizard", "speed": 0.70, "price": 14000, "biomes": ["desert"], "desc": "De manhã precisa de sol. Depois disso, ninguém alcança."},
+		"lagarto_esmeralda": {"name": "Lagarto esmeralda", "species": "lizard", "speed": 0.85, "price": 28000, "biomes": ["desert"], "desc": "Veio de um oásis que não está em mapa nenhum."},
+		"lobo_neve": {"name": "Lobo da neve", "species": "wolf", "speed": 0.60, "price": 7500, "biomes": ["snow"], "desc": "Cresceu dormindo aos pés da lareira do canil. Uiva quando está feliz."},
+		"lobo_cinza": {"name": "Lobo cinzento", "species": "wolf", "speed": 0.70, "price": 14000, "biomes": ["snow"], "desc": "Foi o chefe da matilha até perder uma aposta com a tratadora."},
+		"lobo_negro": {"name": "Lobo da meia-noite", "species": "wolf", "speed": 0.85, "price": 28000, "biomes": ["snow"], "desc": "Não deixa rastro na neve. Ninguém no canil gosta de falar sobre isso."},
+		"urso_pardo": {"name": "Urso pardo", "species": "bear", "speed": 0.50, "price": 6000, "biomes": ["snow", "forest"], "desc": "Não é o mais rápido, mas todo mundo sai da frente."},
+		"urso_branco": {"name": "Urso branco", "species": "bear", "speed": 0.70, "price": 15000, "biomes": ["snow"], "desc": "Quebra o gelo com o nariz só para ver o que tem embaixo."},
+		"egua_teimosa": {"name": "Teimosa", "species": "horse", "speed": 0.55, "quest": "raul_stubborn_mare", "gift": "Ela resolveu que vai com você. Eu nem discuto mais: chame a Teimosa e finja que a ideia foi sua.", "desc": "A égua mais velha do Raul. Não obedece ninguém, mas gostou de você."},
+		"camelo_rei": {"name": "Rei", "species": "camel", "speed": 0.70, "quest": "camel_named_king", "gift": "Rei anunciou que precisa conhecer o próprio reino. Leve-o. E não o chame de camelo na frente dos outros camelos.", "desc": "Atende só por Majestade. Fora isso, é um camelo excelente."},
+		"lobo_treno": {"name": "Trovão", "species": "wolf", "speed": 0.70, "quest": "sled_dogs", "gift": "O Trovão não saiu do seu lado, reparou? Ele já escolheu. Monte com respeito, e coçar a orelha esquerda resolve quase tudo.", "desc": "O mais forte da parelha. Continua achando que você é um trenó."},
+		"cervo_raizes": {"name": "Cervo das raízes", "species": "stag", "speed": 0.80, "quest": "court_bastiao_6", "gift": "E há um cervo no pátio desde o amanhecer, com musgo nos chifres. Não é meu. Acho que está esperando você.", "desc": "Saiu da floresta na manhã seguinte à noite das raízes e ficou."},
+		"corcel_real": {"name": "Corcel real", "species": "horse", "speed": 0.85, "quest": "court_altarrubra_6", "gift": "Mandei selar um cavalo das cocheiras da coroa. É seu. Ele marcha sozinho, basta não atrapalhar.", "desc": "Das cocheiras da coroa de Altarrubra. Marcha até para beber água."},
+		"corcel_mare": {"name": "Corcel da maré", "species": "horse", "speed": 0.85, "quest": "court_porto_bruma_6", "gift": "Ah, e a maré trouxe um cavalo. Sem sela, sem dono e com cara de quem sabe o caminho. O mar também paga dívidas.", "desc": "Chegou a nado, sem sela e sem dono, na maré da manhã."},
+		"lagarto_obsidiana": {"name": "Lagarto de obsidiana", "species": "lizard", "speed": 0.90, "quest": "court_solmorto_6", "gift": "Meu avô guardou um ovo no forno do palácio. Ele chocou ontem à noite. Leve o lagarto antes que ele coma a cozinha.", "desc": "Chocou no forno do palácio. As escamas ainda guardam brasa."},
+		"urso_noite": {"name": "Urso da longa noite", "species": "bear", "speed": 0.90, "quest": "court_fortefrio_6", "gift": "Tem um urso sentado no portão desde a terceira onda. Os guardas perguntaram de quem é. Eu disse que é seu.", "desc": "Fez a guarda do portão com você. Resolveu continuar o serviço."},
+		"corcel_estrela": {"name": "Corcel da estrela", "species": "horse", "speed": 1.00, "quest": "star_9", "gift": "E no capim novo, onde ela caiu, apareceu um cavalo. Medi três vezes: ele não projeta sombra. Parece gostar de você.", "desc": "Onde a estrela caiu nasceu capim, e no capim estava ele."}
+	}
+}

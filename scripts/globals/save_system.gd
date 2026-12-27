@@ -149,6 +149,7 @@ func save_game(slot := 1) -> bool:
 		"clock": GameClock.serialize(),
 		"housing": Housing.serialize(),
 		"road_events": RoadEvents.serialize(),
+		"mounts": Mounts.serialize(),
 	}
 	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(path).get_base_dir())
 	# Só substitui a partida anterior depois de escrever o arquivo inteiro.
@@ -186,6 +187,7 @@ func restore_game(parsed: Dictionary, slot: int) -> bool:
 	GameClock.deserialize(data.get("clock", {}))
 	Housing.deserialize(data.get("housing", {}))
 	RoadEvents.deserialize(data.get("road_events", {}))
+	Mounts.deserialize(data.get("mounts", {}))
 	# Mapa primeiro (troca o World sem fade): o player.deserialize abaixo
 	# restaura a posição DENTRO desse mapa. Save antigo sem `world` = town.
 	WorldManager.deserialize(data.get("world", {}))
@@ -207,6 +209,8 @@ func restore_game(parsed: Dictionary, slot: int) -> bool:
 	elif int(parsed.get("version", 1)) < SAVE_VERSION:
 		_unstick(player)
 	QuestLog.deserialize(data.get("quests", {}))
+	for id in Mounts.sync_rewards():
+		last_load_notices.append("%s agora é sua montaria, pela missão que você já tinha concluído." % Mounts.mount_name(id))
 	if int(parsed.get("version", 1)) < 6 and QuestLog.get_status_string("crow_satchel") in ["active", "completable"]:
 		last_load_notices.append(WORKSHOP_MOVED_NOTICE)
 	GameState.quest_flags = data.get("flags", {}).duplicate(true)

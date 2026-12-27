@@ -3353,3 +3353,24 @@ Observações:
   layout.
 - **Teste que mata o jogador**: chame
   `get_first_node_in_group("death_screen").revive()`.
+
+## Montarias e haras
+
+- **Nova pelagem de uma espécie que já existe**: acrescente uma linha em `LOOKS`
+  (`tools/build_mounts.py`) com as cores do pelo e da manta, rode
+  `python tools/build_mounts.py` e `--import`. Depois crie a ficha com o mesmo id
+  em `data/mounts.json`: `price` e `biomes` para vender, ou `quest` e `gift`
+  (fala de quem entrega) para ser recompensa. Nada mais precisa mudar.
+- **Espécie nova**: arte em `assets/mounts/src/<especie>.png` (células de 80 px;
+  linhas passo sul/leste/norte e galope sul/leste/norte; coluna 0 parada e oito
+  quadros), entrada em `SPECIES` com a sela da pose parada, o flanco e `behind`,
+  e em `species` de `data/mounts.json` com o som (`gait_<nome>`).
+- **Ajustar o cavaleiro**: `seat` em `SPECIES` move o quadril; as dobras da perna
+  são as tabelas `LEG_SIDE` e `LEG_FRONT` de `scripts/visual/rider_rig.gd`.
+- **Haras novo**: entrada em `stables` (`data/world_layout.json`), fala em
+  `data/dialogues/haras.json` e aparência em `data/appearance.json`; depois rode
+  `tools/build_overworld.gd`, que escolhe o lote sozinho (constantes
+  `STABLE_*`). O que ele vende sai do bioma do lugar.
+- **Animais à mostra** em cada bioma: `HERD` em `scripts/world/stable_yard.gd`.
+- Confira com `check_mounts.gd --shots=<pasta>`, que mostra o cavaleiro em todas
+  as direções e espécies.

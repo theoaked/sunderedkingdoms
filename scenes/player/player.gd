@@ -130,6 +130,8 @@ var _dash_speed := 0.0
 var _dash_roll := false
 var _dash_time := 0.0
 var _dash_dur := 0.0
+## Montaria (chamar, desmontar e as travas de combate).
+var riding: Riding
 
 func _ready() -> void:
 	add_to_group("player")
@@ -146,6 +148,9 @@ func _ready() -> void:
 	# Relay pro EventBus: QuestLog (quests collect) ouve sem conhecer o player.
 	inventory.changed.connect(EventBus.inventory_changed.emit)
 	EventBus.enemy_killed.connect(_on_enemy_killed)
+	riding = Riding.new()
+	riding.name = "Riding"
+	add_child(riding)
 	call_deferred("_spawn_ui")
 	# v9 (T2): passivos mágicos (escudo de mana, esquiva, ressurreição...).
 	load("res://scripts/abilities/arcane_hooks.gd").attach(self)
@@ -173,6 +178,10 @@ func _spawn_ui() -> void:
 		var picker: Node = AttackPickerScript.new()
 		picker.name = "AttackPicker"
 		parent.add_child(picker)
+	if not parent.has_node("StablePanel"):
+		var stable: Node = load("res://scenes/ui/stable_panel.gd").new()
+		stable.name = "StablePanel"
+		parent.add_child(stable)
 	if not parent.has_node("DeathScreen"):
 		var death: Node = load("res://scenes/ui/death_screen.gd").new()
 		death.name = "DeathScreen"
@@ -198,7 +207,7 @@ func _physics_process(delta: float) -> void:
 ## Velocidade atual em px/s (buffs/perks de `move_speed_pct`). Em tiles/s =
 ## `/ Grid.TILE`.
 func get_move_speed() -> float:
-	return speed * maxf(0.1, 1.0 + stats.get_mod("move_speed_pct"))
+	return speed * maxf(0.1, 1.0 + stats.get_mod("move_speed_pct") + riding.bonus())
 
 ## Direção de movimento pedida ou ZERO.
 func get_input_dir() -> Vector2i:
@@ -238,7 +247,7 @@ func _grid_move(delta: float) -> void:
 ## `tiles_per_s`, na direção em que o jogador está andando (parado: para
 ## onde está virado). Para antes de parede/criatura. false = nem 1 tile livre.
 func start_dash(tiles: int, tiles_per_s: float, roll: bool) -> bool:
-	if is_dashing() or tiles <= 0:
+	if is_dashing() or tiles <= 0 or riding.is_mounted():
 		return false
 	var d := get_input_dir()
 	if d == Vector2i.ZERO:
@@ -381,6 +390,10 @@ func _unhandled_input(event: InputEvent) -> void:
 		return
 	if event.is_action_pressed("target_lock"):
 		cycle_target_lock()
+		get_viewport().set_input_as_handled()
+		return
+	if event.is_action_pressed("mount") and not event.is_echo():
+		riding.toggle()
 		get_viewport().set_input_as_handled()
 		return
 	# v13: poções rápidas (Q/R, D-pad ←/→) — ver Inventory.use_quick.
@@ -560,6 +573,8 @@ func _on_screen(n: Node2D) -> bool:
 ## Dispara o ataque padrão (clique esquerdo / RT): Golpe corpo a corpo ou a
 ## magia/ataque escolhido no SpellCaster.
 func _primary_attack() -> void:
+	if Riding.blocks(self):
+		return
 	if spell_caster.primary_is_melee():
 		if _attack_cd <= 0.0:
 			if Punch.is_punch(spell_caster.get_primary()):

@@ -31,6 +31,10 @@ func _prepare(id: String) -> void:
 	if not q.has("steps"):
 		q["steps"] = [q.get("objective", {})]
 	q["objective"] = q["steps"][0]
+	# Quem entrega uma montaria tem uma fala sobre ela (data/mounts.json).
+	var animal := Mounts.quest_mount(id)
+	if not animal.is_empty():
+		q["done"] = q.get("done", ["Obrigado pela ajuda."]) + [Mounts.info(animal).gift]
 	var giver := String(q.get("giver_npc_id", ""))
 	if not id in _by_giver.get_or_add(giver, []):
 		_by_giver[giver].append(id)
@@ -79,6 +83,9 @@ func reward(quest_id: String, option := "") -> Dictionary:
 			base[key] = int(base.get(key, 0)) + int(extra[key])
 	if extra.has("items"):
 		base["items"] = base.get("items", []) + extra.items
+	var animal := Mounts.quest_mount(quest_id)
+	if not animal.is_empty():
+		base["mount"] = animal
 	return base
 
 func reward_text(quest_id: String, option := "") -> String:
@@ -95,6 +102,8 @@ func reward_text(quest_id: String, option := "") -> String:
 	for it in reward.get("items", []):
 		var iid := String((it as Dictionary).get("item_id", ""))
 		parts.append("%s x%d" % [ItemDB.get_item(iid).get("name", iid), int((it as Dictionary).get("count", 1))])
+	if reward.has("mount"):
+		parts.append("montaria %s" % Mounts.mount_name(reward.mount))
 	if option.is_empty() and get_quest(quest_id).get("reward", {}).has("by_choice"):
 		parts.append("um extra conforme a sua decisão")
 	var faction := Reputation.faction_for_quest(quest_id)

@@ -2240,6 +2240,12 @@ func _place_npcs() -> void:
 			if cell != want:
 				print("  npc %s: %s ocupada -> %s" % [e["id"], want, cell])
 			_add_npc(e, cell, sid, sid if e.has("travel") else "")
+	for sid: String in _stables:
+		var post: Vector2i = _stables[sid]["rect"].position + STABLE_KEEPER
+		if not _npc_ok(post):
+			push_error("haras de %s: tratador sem lugar em %s" % [sid, post])
+			continue
+		_add_npc(_stables[sid]["npc"], post, sid, "")
 	# Fora dos assentamentos, as posições são células globais do mapa.
 	for e: Dictionary in _layout.get("field_npcs", []):
 		var cell := _v2(e["cell"])
@@ -2327,6 +2333,8 @@ func _expand_south() -> void:
 	_compute_walk_and_reach()
 	_ring_roads()
 	_link_villages()
+	_compute_walk_and_reach()
+	_plan_stables()
 	_furnish()
 	_open_clearings()
 	_compute_walk_and_reach()
@@ -2664,6 +2672,246 @@ func _link_villages() -> void:
 				at = from[at]
 			print("  %s: estrada em %s ligada à abertura %s" % [sid, start, goal])
 
+# ===================================================================== haras
+
+## Lote do haras, a partir do canto noroeste: cocheira a oeste, tratador no
+## vão, cercado a leste e o caminho na última fileira.
+const STABLE_LOT := Vector2i(18, 7)
+const STABLE_HOUSE := Vector2i(8, 6)
+const STABLE_DOOR := Vector2i(3, 5)
+const STABLE_YARD := Rect2i(10, 0, 8, 6)
+const STABLE_KEEPER := Vector2i(9, 4)
+## Na beira de fora do caminho, para não fechar a passagem.
+const STABLE_SIGN := Vector2i(10, 7)
+## Células fechadas fora das paredes e da cerca: baias, fardos e selas.
+const STABLE_SOLID := [Rect2i(1, 1, 6, 2), Rect2i(8, 0, 2, 1), Rect2i(8, 2, 2, 1)]
+const STABLE_SEARCH := 26
+const STABLE_PATH := 14
+## Fauna sorteada mais perto que isto se muda; grupo de caça não se mexe, e
+## o lote é que fica longe dele.
+const STABLE_SPAWN_GAP := 9
+const STABLE_HUNT_GAP := 8
+var _stables: Dictionary = {}      # assentamento -> {rect, name, npc}
+
+## Um haras por lugar listado em `stables` no layout: o lote livre com o
+## caminho mais curto até a estrada e perto de um portão. O sorteio dos
+## tiles é próprio e o resto do mundo não muda.
+func _plan_stables() -> void:
+	var busy := _stable_keepouts()
+	var state := _rng.state
+	_plan.clear()
+	for sid: String in _layout.get("stables", {}):
+		if sid.begins_with("_"):
+			continue
+		var spec: Dictionary = _layout["stables"][sid]
+		var gates: Array[Vector2i] = []
+		var rects: Array[Rect2i] = []
+		if _settle[sid].type == "village":
+			var c := _v2(_settle[sid].cell)
+			var core := _core_rect_of(sid)
+			rects = [core]
+			gates = [Vector2i(c.x, core.position.y - 1), Vector2i(c.x, core.end.y),
+				Vector2i(core.position.x - 1, c.y), Vector2i(core.end.x, c.y)]
+		else:
+			rects = _city_rects(sid)
+			# Só os portões das ruas principais: é por onde se chega e sai.
+			for gate: Dictionary in _gate_list[sid]:
+				if gate.side == "antigo":
+					gates.append(gate.cells[gate.cells.size() / 2] + gate.out)
+		var area := rects[0]
+		for r in rects:
+			area = area.merge(r)
+		area = area.grow(STABLE_SEARCH)
+		var best := Vector2i(1 << 20, 0)
+		var best_score := INF
+		var best_path: Array[Vector2i] = []
+		for y in range(area.position.y, area.end.y - STABLE_LOT.y):
+			for x in range(area.position.x, area.end.x - STABLE_LOT.x):
+				var at := Vector2i(x, y)
+				var lot := Rect2i(at, STABLE_LOT)
+				var near := INF
+				for g in gates:
+					near = minf(near, Vector2(g - at - STABLE_SIGN).length())
+				var score := near * 1.5
+				if score >= best_score or not _stable_fits(lot, sid, rects, busy):
+					continue
+				var path := _stable_path(lot)
+				if path.is_empty():
+					continue
+				score += path.size()
+				for g: Vector2i in _spawn_cells:
+					score += 2.0 if lot.grow(STABLE_SPAWN_GAP).has_point(g) else 0.0
+				if score < best_score:
+					best = at
+					best_score = score
+					best_path = path
+		if best.x == 1 << 20:
+			push_error("haras de %s sem lugar" % sid)
+			continue
+		_build_stable(sid, spec, best, best_path)
+	_rng.state = state
+	print("  haras: %d" % _stables.size())
+
+## Lugares que nenhum haras pode ocupar: [centro, folga].
+func _stable_keepouts() -> Array:
+	var out: Array = []
+	for c: Array in _landmarks:
+		out.append([c[0], 5])
+	for e: Dictionary in _exits:
+		out.append([e["cell"], 9])
+	for cp: Dictionary in _layout["camps"]:
+		out.append([_v2(cp["cell"]), 16])
+	for c in _chest_cells:
+		out.append([c, 3])
+	for h: Dictionary in _hunts:
+		for p: Vector2i in h["points"]:
+			out.append([p, STABLE_HUNT_GAP])
+	for cl: Dictionary in _layout.get("clearings", []):
+		out.append([_v2(cl["cell"]), 14])
+	for e: Dictionary in _layout.get("field_npcs", []):
+		out.append([_v2(e["cell"]), 5])
+	for l: Dictionary in _layout.get("travel", {}).get("landings", []):
+		out.append([_v2(l["near"]), 12])
+	# Escadas, chegadas e ervas da cidade da v6.
+	var found := RegEx.create_from_string("Vector2\\((-?\\d+), (-?\\d+)\\)")
+	for m in found.search_all(TOWN_NODES):
+		out.append([Vector2i(floori(m.get_string(1).to_int() / 32.0), floori(m.get_string(2).to_int() / 32.0)), 4])
+	for e: Array in TOWN_SPAWNERS:
+		if not _town_moved.has(e[0]):
+			out.append([_town_cell(e[1]), STABLE_HUNT_GAP])
+	# Pontos das missões e dos contratos.
+	var files: Array[String] = [QUESTS_PATH, "res://data/contracts.json", "res://data/chests.json"]
+	for f in DirAccess.get_files_at("res://data/quests"):
+		if f.ends_with(".json"):
+			files.append("res://data/quests/" + f)
+	for path in files:
+		_collect_cells(JSON.parse_string(FileAccess.get_file_as_string(path)), out)
+	return out
+
+func _collect_cells(node: Variant, out: Array) -> void:
+	if node is Dictionary:
+		for key: String in node:
+			_collect_cells(node[key], out)
+	elif node is Array:
+		if node.size() == 2 and node.all(func(v): return v is float):
+			out.append([_v2(node), 2])
+		else:
+			for v in node:
+				_collect_cells(v, out)
+
+## Terreno sem estrada nem construção. O bloco do Bastião é todo estrutura
+## no plano, então ali vale o tipo do chão.
+func _open_land(g: Vector2i) -> bool:
+	if not _in(g):
+		return false
+	var i := _idx(g)
+	if int(_terr[i]) != T.LAND or _road[i] != 0 or _ground[i] < 0 or _blocked_code(_ground[i]):
+		return false
+	if _in_town(g):
+		var n := _names[_ground[i]]
+		return n.begins_with("grass") or n.begins_with("forest_floor")
+	return _foot[i] == 0
+
+func _stable_fits(lot: Rect2i, sid: String, rects: Array[Rect2i], busy: Array) -> bool:
+	var margin := RING_FAR + 1 if _settle[sid].type != "village" else 2
+	for r in rects:
+		if lot.grow(margin).intersects(r):
+			return false
+	var biome := BIOMES.find(String(_settle[sid].biome))
+	var around := lot.grow(1)
+	# Cantos primeiro: descartam a maioria das posições.
+	for step: int in [6, 1]:
+		for y in range(around.position.y, around.end.y, step):
+			for x in range(around.position.x, around.end.x, step):
+				var g := Vector2i(x, y)
+				if not _open_land(g) or int(_biome[_idx(g)]) != biome:
+					return false
+	for e: Array in busy:
+		if lot.grow(e[1]).has_point(e[0]):
+			return false
+	return true
+
+## Caminho mais curto da frente do lote até uma estrada.
+func _stable_path(lot: Rect2i) -> Array[Vector2i]:
+	var front := lot.end.y - 1
+	var from := {}
+	var queue: Array[Vector2i] = []
+	for x in range(lot.position.x + 6, lot.end.x):
+		from[Vector2i(x, front)] = Vector2i(x, front)
+		queue.append(Vector2i(x, front))
+	var head := 0
+	while head < queue.size():
+		var g := queue[head]
+		head += 1
+		for d in SIDES4:
+			var n := g + d
+			if from.has(n) or lot.has_point(n) or n == lot.position + STABLE_SIGN or not lot.grow(STABLE_PATH).has_point(n) or not _in(n):
+				continue
+			from[n] = g
+			var i := _idx(n)
+			if _road[i] == 1 and _reach[i] == 1:
+				var out: Array[Vector2i] = []
+				while from[n] != n:
+					out.append(n)
+					n = from[n]
+				return out
+			# As manchas de terra da cidade antiga não são estrada, mas dá para passar.
+			if _open_land(n) or (_in_town(n) and _walk[i] == 1 and _names[_ground[i]].begins_with("dirt")):
+				queue.append(n)
+	return []
+
+func _build_stable(sid: String, spec: Dictionary, at: Vector2i, path: Array[Vector2i]) -> void:
+	var lot := Rect2i(at, STABLE_LOT)
+	var st := _style(_settle[sid].biome, false)
+	_rng.seed = int(_layout.get("seed", 20261222)) + hash("haras_" + sid)
+	# Terreno batido: sem árvore, gelo, duna nem terra rachada.
+	var soil: String = {"forest": "grass_0", "plains": "plains_grass_0", "desert": "desert_sand_0", "snow": "snow_0"}[_settle[sid].biome]
+	for y in range(lot.position.y - 1, lot.end.y + 1):
+		for x in range(lot.position.x - 1, lot.end.x + 1):
+			var i := _idx(Vector2i(x, y))
+			_obj[i] = -1
+			_foot[i] = 2
+			if not _names[_ground[i]].begins_with(soil.trim_suffix("_0")):
+				_ground[i] = _c(soil)
+	_lot_place = sid
+	_plan_large("stable", at, STABLE_HOUSE, STABLE_DOOR, st)
+	for y in range(1, STABLE_HOUSE.y - 1):
+		for x in range(1, STABLE_HOUSE.x - 1):
+			_plan_set(at + Vector2i(x, y), _pick(st.path, [3, 1]), -1, true)
+	_apply_plan()
+	_plan.clear()
+	for r: Rect2i in STABLE_SOLID:
+		for y in range(r.position.y, r.end.y):
+			for x in range(r.position.x, r.end.x):
+				_obj[_idx(at + Vector2i(x, y))] = _c("crate")
+	# Cercado: o miolo é fechado para ninguém ficar preso lá dentro.
+	var yard := Rect2i(at + STABLE_YARD.position, STABLE_YARD.size)
+	for y in range(yard.position.y, yard.end.y):
+		for x in range(yard.position.x, yard.end.x):
+			var g := Vector2i(x, y)
+			var row := y == yard.position.y or y == yard.end.y - 1
+			var rim := row or x == yard.position.x or x == yard.end.x - 1
+			_obj[_idx(g)] = _c("crate" if not rim else "fence_h" if row else "fence_v")
+			_foot[_idx(g)] = 1
+			if not rim and _rng.randf() < 0.4:
+				_ground[_idx(g)] = _pick(st.path, [3, 1])
+	for x in range(1, STABLE_LOT.x):
+		_pave(at + Vector2i(x, STABLE_LOT.y - 1))
+	for y in range(3, STABLE_LOT.y - 1):
+		for x in [8, 9]:
+			_pave(at + Vector2i(x, y))
+	for g in path:
+		_pave(g)
+		for d: Vector2i in [Vector2i.RIGHT, Vector2i.DOWN]:
+			if _open_land(g + d) and not lot.has_point(g + d) and g + d != at + STABLE_SIGN:
+				_pave(g + d)
+	var post := at + STABLE_SIGN
+	_obj[_idx(post)] = _c("signpost")
+	_signs.append({"id": "stable_" + sid, "name": String(spec["name"]), "cell": post, "kind": "stable", "post": true})
+	_mark_keepout(lot.grow(SPAWN_KEEPOUT))
+	_stables[sid] = {"rect": lot, "name": String(spec["name"]), "npc": spec["npc"]}
+	print("  haras %s em %s, %d passos até a estrada" % [sid, at, path.size()])
+
 ## Pontos de surgimento sorteados antes do bairro: os que ficaram perto dele
 ## vão para a célula válida mais próxima, sem mudar nome, espécie ou grupo.
 func _settle_spawners() -> void:
@@ -2673,6 +2921,8 @@ func _settle_spawners() -> void:
 		var near := false
 		for sid: String in _settle:
 			near = near or (_settle[sid].type in ["city", "port"] and _south_rect(sid).grow(SPAWN_KEEPOUT).has_point(g))
+		for sid: String in _stables:
+			near = near or (not sp.has("hunt") and (_stables[sid]["rect"] as Rect2i).grow(STABLE_SPAWN_GAP).has_point(g))
 		# `moved_to` no layout: grupo cuja área antiga ficou sob o bairro.
 		if sp.has("hunt") and not near:
 			var site := _hunt_site(sp["hunt"])
@@ -3040,7 +3290,7 @@ func _write_furniture() -> int:
 		var size: Vector2i = b["size"]
 		var biome: int = ["forest", "desert", "snow", "plains"].find(String(_settle[place].biome))
 		plans.append({"kind": kind, "place": place, "origin": arr.call(origin), "size": arr.call(size),
-			"door": arr.call(b["door"]), "finish": biome + (4 if kind == "home" else 0)})
+			"door": arr.call(b["door"]), "finish": biome + (4 if kind == "home" or _settle[place].type == "village" else 0)})
 		if kind == "home":
 			houses[place] = {"interior": [origin.x + 1, origin.y + 1, size.x - 2, size.y - 2], "door": arr.call(b["door"]),
 				"sign": arr.call(Vector2i(b["door"]) + Vector2i(2, 1))}
@@ -3060,6 +3310,13 @@ func _write_furniture() -> int:
 		for k: String in d:
 			lines.append("\t\t%s: %s" % [JSON.stringify(k), JSON.stringify(d[k], "", false)])
 		return ",\n".join(lines)
+	var stables := {}
+	for sid: String in _stables:
+		var lot: Rect2i = _stables[sid]["rect"]
+		var yard := Rect2i(lot.position + STABLE_YARD.position, STABLE_YARD.size)
+		stables[sid] = {"name": _stables[sid]["name"], "rect": [lot.position.x, lot.position.y, lot.size.x, lot.size.y],
+			"yard": [yard.position.x, yard.position.y, yard.size.x, yard.size.y],
+			"door": arr.call(lot.position + STABLE_DOOR), "keeper": arr.call(lot.position + STABLE_KEEPER)}
 	var pieces: Array = []
 	for e: Dictionary in _furniture:
 		pieces.append({"cell": arr.call(e["cell"]), "kind": e["kind"], "style": e["style"], "facing": e["facing"]})
@@ -3067,9 +3324,9 @@ func _write_furniture() -> int:
 	if f == null:
 		push_error("não abriu %s" % FURNITURE_PATH)
 		return FAILED
-	f.store_string("{\n\t\"_doc\": %s,\n\t\"houses\": {\n%s\n\t},\n\t\"inns\": {\n%s\n\t},\n\t\"buildings\": [\n%s\n\t],\n\t\"furniture\": [\n%s\n\t]\n}\n" % [
+	f.store_string("{\n\t\"_doc\": %s,\n\t\"houses\": {\n%s\n\t},\n\t\"inns\": {\n%s\n\t},\n\t\"stables\": {\n%s\n\t},\n\t\"buildings\": [\n%s\n\t],\n\t\"furniture\": [\n%s\n\t]\n}\n" % [
 		JSON.stringify("Gerado por tools/build_overworld.gd. Células globais; a célula de um móvel é o canto noroeste. finish = linha de houses_large.png. Não editar à mão."),
-		table.call(houses), table.call(inns), rows.call(plans), rows.call(pieces)])
+		table.call(houses), table.call(inns), table.call(stables), rows.call(plans), rows.call(pieces)])
 	f.close()
 	print("house_furniture.json: %d móveis, %d casas à venda, %d estalagens" % [pieces.size(), houses.size(), inns.size()])
 	return OK
@@ -3167,6 +3424,7 @@ func _write_regions() -> int:
 				var court := _court_rect("bastiao")
 				rr["rects"] = [[walls.position.x, walls.position.y, walls.size.x, walls.size.y],
 					[court.position.x, court.position.y, court.size.x, court.size.y]]
+				rr["rects"].append_array(_stable_rects("bastiao"))
 			town.append(rr)
 		elif m != "overworld":
 			kept.append(r)
@@ -3183,6 +3441,7 @@ func _write_regions() -> int:
 		if s.type in ["city", "port"]:
 			var court := _court_rect(s.id)
 			out.back().rects.append([court.position.x, court.position.y, court.size.x, court.size.y])
+		out.back().rects.append_array(_stable_rects(s.id))
 	for sid: String in _settle:
 		var s: Dictionary = _settle[sid]
 		if String(s["type"]) != "ruin":
@@ -3239,6 +3498,13 @@ func _write_regions() -> int:
 	f.close()
 	print("regions.json: %d regiões (%d do overworld)" % [out.size(), out.size() - kept.size()])
 	return OK
+
+## O haras faz parte da zona segura do lugar.
+func _stable_rects(sid: String) -> Array:
+	if not _stables.has(sid):
+		return []
+	var r := (_stables[sid]["rect"] as Rect2i).grow(1)
+	return [[r.position.x, r.position.y, r.size.x, r.size.y]]
 
 ## Retângulos (em células) cobrindo os chunks de chave `k`: corridas
 ## horizontais fundidas verticalmente quando iguais.
@@ -3381,6 +3647,8 @@ func _write_world_scene() -> int:
 	for sid: String in _settle:
 		if _settle[sid].type in ["city", "port"]:
 			zones.append({"id": "court_" + sid, "rect": _court_rect(sid)})
+		if _stables.has(sid):
+			zones.append({"id": "stable_" + sid, "rect": (_stables[sid]["rect"] as Rect2i).grow(1)})
 	for z: Dictionary in zones:
 		var rc: Rect2i = z["rect"]
 		var center := Vector2(rc.position * TILE) + Vector2(rc.size * TILE) / 2.0

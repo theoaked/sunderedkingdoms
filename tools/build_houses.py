@@ -22,8 +22,18 @@ LARGE = {
     "inn": (14, 10, (6, 9), 0, [("y", 4, 1, 3, ()), ("y", 8, 1, 3, ()), ("x", 4, 1, 12, (2, 6, 10))]),
     "home": (8, 7, (3, 6), 448, []),
     "workshop": (7, 5, (3, 4), 704, []),
+    "stable": (8, 6, (3, 5), 960, []),
 }
 LARGE_ROW, LARGE_FRONTS = 320, 928
+LARGE_WIDTH = 1216
+# Peças soltas do haras, sob a planta dele: [x, y, largura, altura] a partir
+# da coluna 960. A meia-porta das baias passa na frente dos animais.
+STABLE_X = 960
+STABLE_ROWS = {"gate": (0, 192, 256, 32), "hay": (0, 224, 64, 48), "trough": (64, 224, 64, 48),
+               "rack": (128, 224, 64, 48), "bale": (192, 224, 64, 48)}
+# Terra batida e palha das baias, na ordem de COLORS.
+EARTH = ("#8b6541", "#c99c62", "#7c5f50", "#a4754d")
+STRAW = ("#e9cb78", "#f6df97", "#dcc58a", "#f0cd74")
 # Linhas de HOUSE_BIOMES em overworld_relief.gd. Duas séries de quatro
 # regiões, com as mesmas plantas e recortes de porta em ambas.
 FOREST, DESERT, SNOW, PLAINS = range(4)
@@ -313,6 +323,8 @@ def room(w, h, material, rng, plan=""):
         rug(d,w//2,64,material)
     elif plan == "inn":
         carpet(im,208,224,material)
+    elif plan == "stable":
+        stalls(im,material,rng)
     elif plan == "workshop":
         # Serragem e aparas pelo chão da oficina.
         for _ in range(90):
@@ -327,6 +339,142 @@ def room(w, h, material, rng, plan=""):
         d.rectangle((31+i,31+i,w-1-i,h-1-i),outline=(30,10,24,90-8*i))
     im.alpha_composite(shade)
     return im
+
+
+def straw(d, box, material, rng, amount):
+    base = STRAW[material % 4]
+    for _ in range(amount):
+        x, y = rng.randint(box[0],box[2]), rng.randint(box[1],box[3])
+        dx, dy = rng.choice(((3,1),(4,0),(2,2),(-3,1),(1,3),(-2,2)))
+        d.line((x,y,x+dx,y+dy),tint(base,rng.choice((-58,-34,-12,0,16))))
+
+
+def rail(d, a, b, wood, height, boards, step=16):
+    """Cerca de tábuas na projeção das paredes, do ponto `a` ao ponto `b`."""
+    if not isinstance(wood, str):
+        wood = "#%02x%02x%02x" % wood
+    side = a[0] == b[0]
+    first, last = (a[1],b[1]) if side else (a[0],b[0])
+
+    def pos(u, z):
+        return (a[0]-z,u-z) if side else (u-z,a[1]-z)
+    for z in boards:
+        for k,delta in enumerate((-44,-10,12,30)):
+            d.line((pos(first,z+k),pos(last,z+k)),tint(wood,delta))
+    for u in list(range(first,last,step))+[last]:
+        for j in range(4):
+            c = (INK,tint(wood,34),wood,INK)[j]
+            d.line((pos(u-j,0),pos(u-j,height)),c)
+        x,y = pos(u,height)
+        d.rectangle((x-3,y-1,x,y+1),tint(wood,48),INK)
+
+
+def stalls(im, material, rng):
+    """Terra batida, três baias forradas de palha e o corredor varrido."""
+    w,h = im.size
+    d = ImageDraw.Draw(im)
+    earth = EARTH[material % 4]
+    d.rectangle((26,26,w-1,h-1),earth)
+    for _ in range(900):
+        x, y = rng.randint(26,w-4), rng.randint(26,h-3)
+        d.line((x,y,x+rng.randint(0,4),y),tint(earth,rng.randint(-20,16)))
+    for x in (64,128,192):
+        d.ellipse((x-27,40,x+27,92),tint(STRAW[material % 4],-46))
+        straw(d,(x-28,38,x+25,92),material,rng,230)
+    straw(d,(34,98,w-40,h-38),material,rng,60)
+    # Marcas de casco no corredor.
+    for _ in range(16):
+        x, y = rng.randint(40,w-46), rng.randint(104,h-42)
+        d.arc((x,y,x+4,y+5),160,20,tint(earth,-42))
+    wood = COLORS[material][2]
+    for x in (64,128,192):
+        # Manjedoura encostada na parede do fundo.
+        d.rectangle((x-17,34,x+13,43),INK)
+        d.rectangle((x-16,35,x+12,42),tint(wood,8))
+        d.line((x-16,35,x+12,35),tint(wood,52))
+        for _ in range(26):
+            u = rng.randint(x-15,x+9)
+            d.line((u,rng.randint(33,37),u+2,rng.randint(33,38)),tint(STRAW[material % 4],rng.choice((-40,-10,14))))
+    for x in (99,163):
+        rail(d,(x,40),(x,96),tint(wood,14),15,(4,10),28)
+
+
+def stable_pieces(material):
+    """Meia-porta das baias, monte de feno, cocho, cavalete de selas, fardo."""
+    rng = Random(911+material)
+    wood = COLORS[material][2]
+    hay = STRAW[material % 4]
+    out = {}
+    gate = Image.new("RGBA",(256,32))
+    d = ImageDraw.Draw(gate)
+    for a in (35,99,163):
+        rail(d,(a,31),(a+60,31),tint(wood,26),13,(2,8),20)
+    out["gate"] = gate
+    pile = Image.new("RGBA",(64,48))
+    d = ImageDraw.Draw(pile)
+    d.ellipse((8,34,60,47),(30,18,30,84))
+    d.polygon([(6,42),(11,28),(20,18),(31,12),(42,17),(51,28),(57,42),(48,45),(16,45)],INK)
+    d.polygon([(8,41),(13,28),(21,19),(31,14),(41,19),(49,29),(55,41),(47,44),(17,44)],tint(hay,-26))
+    for _ in range(230):
+        x, y = rng.randint(9,53), rng.randint(15,43)
+        if pile.getpixel((x,y))[3] and pile.getpixel((x,y))[:3] != ImageColor.getrgb(INK):
+            light = 26 if x+y < 50 else (-8 if x+y < 76 else -44)
+            d.line((x,y,min(x+rng.randint(-2,3),55),min(y+rng.randint(1,3),44)),tint(hay,light+rng.randint(-16,14)))
+    d.line((41,4,33,26),INK,3)
+    d.line((41,4,33,26),tint(wood,30))
+    for k in (-3,0,3):
+        d.line((33+k,26,31+k,33),"#6f7480")
+    out["hay"] = pile
+    trough = Image.new("RGBA",(64,48))
+    d = ImageDraw.Draw(trough)
+    d.ellipse((6,36,62,47),(30,18,30,84))
+    d.rectangle((4,24,59,43),INK)
+    d.rectangle((5,25,58,33),tint(wood,34))
+    d.rectangle((8,27,55,32),"#1f4a66")
+    d.rectangle((9,28,54,31),"#3f8fb4" if material % 4 != SNOW else "#8fc6e0")
+    for x in (14,30,43):
+        d.line((x,29,x+7,29),"#bfe9f4")
+    d.rectangle((5,34,58,42),wood)
+    d.line((5,34,58,34),tint(wood,48))
+    for x in (17,31,45):
+        d.line((x,35,x,42),tint(wood,-34))
+    for x in (6,54):
+        d.rectangle((x,33,x+3,42),"#565c68")
+        d.point((x+1,35),"#c4cbd4")
+    out["trough"] = trough
+    rack = Image.new("RGBA",(64,48))
+    d = ImageDraw.Draw(rack)
+    d.ellipse((8,37,60,47),(30,18,30,84))
+    for x in (13,49):
+        d.line((x,20,x-4,43),INK,4)
+        d.line((x,20,x+4,43),INK,4)
+        d.line((x,20,x-4,42),tint(wood,18),2)
+        d.line((x,20,x+4,42),tint(wood,-8),2)
+    d.rectangle((9,17,54,22),INK)
+    d.rectangle((10,18,53,21),tint(wood,20))
+    d.line((10,18,53,18),tint(wood,58))
+    textile = COLORS[material][5]
+    for x in (15,34):
+        d.polygon([(x-1,12),(x+3,9),(x+11,10),(x+16,7),(x+17,14),(x+14,29),(x+2,29)],INK)
+        d.polygon([(x+2,16),(x+14,16),(x+13,28),(x+3,28)],textile)
+        d.line((x+3,26,x+13,26),"#ecc067")
+        d.polygon([(x,13),(x+4,10),(x+11,11),(x+15,9),(x+15,15),(x+10,20),(x+4,19)],"#7b4527")
+        d.line((x+2,12,x+11,12),"#c5814b")
+    out["rack"] = rack
+    bale = Image.new("RGBA",(64,48))
+    d = ImageDraw.Draw(bale)
+    d.ellipse((12,37,60,47),(30,18,30,84))
+    for x,y in ((12,26),(33,27),(22,12)):
+        d.rectangle((x,y,x+21,y+17),INK)
+        d.rectangle((x+1,y+1,x+20,y+6),tint(hay,14))
+        d.rectangle((x+1,y+7,x+20,y+16),tint(hay,-34))
+        for _ in range(34):
+            u,v = rng.randint(x+1,x+17),rng.randint(y+1,y+16)
+            d.line((u,v,u+3,v),tint(hay,(20 if v < y+7 else -28)+rng.randint(-14,14)))
+        for u in (x+6,x+15):
+            d.line((u,y+1,u,y+16),"#7a4c2a")
+    out["bale"] = bale
+    return out
 
 
 def coping(d, x, y, side, material, rng):
@@ -365,7 +513,7 @@ def house(width, height, door, material, plan="", inner=()):
     w,h = width*32,height*32
     im = room(w,h,material,rng,plan)
     d = ImageDraw.Draw(im)
-    wing = height == 6
+    wing = height == 6 and not plan
     if wing:
         d.rectangle((0,128,89,h-1),(0,0,0,0))
         # Sombra interna da parede do anexo.
@@ -522,13 +670,16 @@ def solid_rows(sprite, name):
 
 
 def build_large():
-    atlas = Image.new("RGBA",(960,LARGE_ROW*len(COLORS)))
+    atlas = Image.new("RGBA",(LARGE_WIDTH,LARGE_ROW*len(COLORS)))
     for j in range(len(COLORS)):
         for i,(plan,(width,height,door,x,inner)) in enumerate(LARGE.items()):
             sprite,jamb = house(width,height,door,j,plan,inner)
             solid_rows(sprite,f"{plan}, material {j}")
             atlas.paste(sprite,(x,LARGE_ROW*j))
             atlas.paste(jamb,(LARGE_FRONTS,LARGE_ROW*j+32*i))
+        for name,piece in stable_pieces(j).items():
+            x,y,_,_ = STABLE_ROWS[name]
+            atlas.paste(piece,(STABLE_X+x,LARGE_ROW*j+y))
     atlas.save(LARGE_OUT)
 
 

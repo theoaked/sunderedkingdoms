@@ -556,7 +556,11 @@ func _check_volley_and_traps() -> void:
 	await _wait_s(0.4)
 	var v3 := await _mob(Vector2(3 * 32, 32))
 	var v2 := await _mob(Vector2(3 * 32, 128))
+	# O v3 pode ter parado no meio do passo, com o tile da armadilha reservado.
+	v3.grid_teleport(cal.global_position + Vector2(32, 0))
+	await _wait(2)
 	v2.grid_teleport(cal.global_position)
+	_check(v2.global_position == cal.global_position, "Estrepes: mob em cima da armadilha")
 	await _wait(4)
 	var pb: Node = v2.get_node_or_null("ItemBurn")
 	_check(_hp(v2) < 100000 and _hp(v3) < 100000 and pb != null and String(pb.get("element")) == "poison", "Estrepes: dano em área + veneno")

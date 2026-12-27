@@ -10,7 +10,7 @@
 			"loot_tier": 1,
 			"priority": 100,
 			"safe": true,
-			"rects": [[90,-116,31,19]]
+			"rects": [[90,-116,31,19],[122,-116,20,9]]
 		},
 		{
 			"id": "ow_safe_corvos",
@@ -32,7 +32,7 @@
 			"loot_tier": 1,
 			"priority": 100,
 			"safe": true,
-			"rects": [[-120,78,31,19]]
+			"rects": [[-120,78,31,19],[-116,67,20,9]]
 		},
 		{
 			"id": "ow_safe_altarrubra",
@@ -43,7 +43,7 @@
 			"loot_tier": 2,
 			"priority": 100,
 			"safe": true,
-			"rects": [[312,-33,37,56],[296,-26,16,28]]
+			"rects": [[312,-33,37,56],[296,-26,16,28],[273,-20,20,9]]
 		},
 		{
 			"id": "ow_safe_porto_bruma",
@@ -54,7 +54,7 @@
 			"loot_tier": 2,
 			"priority": 100,
 			"safe": true,
-			"rects": [[605,67,37,56],[589,74,16,28]]
+			"rects": [[605,67,37,56],[589,74,16,28],[566,86,20,9]]
 		},
 		{
 			"id": "ow_safe_trigal",
@@ -76,7 +76,7 @@
 			"loot_tier": 2,
 			"priority": 100,
 			"safe": true,
-			"rects": [[368,-116,31,19]]
+			"rects": [[368,-116,31,19],[371,-126,20,9]]
 		},
 		{
 			"id": "ow_safe_moinho",
@@ -87,7 +87,7 @@
 			"loot_tier": 2,
 			"priority": 100,
 			"safe": true,
-			"rects": [[480,-49,31,19]]
+			"rects": [[480,-49,31,19],[484,-62,20,9]]
 		},
 		{
 			"id": "ow_safe_ponte",
@@ -131,7 +131,7 @@
 			"loot_tier": 3,
 			"priority": 100,
 			"safe": true,
-			"rects": [[140,174,37,56],[124,181,16,28]]
+			"rects": [[140,174,37,56],[124,181,16,28],[147,162,20,9]]
 		},
 		{
 			"id": "ow_safe_poco",
@@ -153,7 +153,7 @@
 			"loot_tier": 3,
 			"priority": 100,
 			"safe": true,
-			"rects": [[8,224,31,19]]
+			"rects": [[8,224,31,19],[3,214,20,9]]
 		},
 		{
 			"id": "ow_safe_duna",
@@ -175,7 +175,7 @@
 			"loot_tier": 3,
 			"priority": 100,
 			"safe": true,
-			"rects": [[375,151,31,19]]
+			"rects": [[375,151,31,19],[354,151,20,9]]
 		},
 		{
 			"id": "ow_safe_pedra_sol",
@@ -197,7 +197,7 @@
 			"loot_tier": 4,
 			"priority": 100,
 			"safe": true,
-			"rects": [[140,-253,37,56],[124,-246,16,28]]
+			"rects": [[140,-253,37,56],[124,-246,16,28],[117,-215,20,9]]
 		},
 		{
 			"id": "ow_safe_pinhal",
@@ -208,7 +208,7 @@
 			"loot_tier": 4,
 			"priority": 100,
 			"safe": true,
-			"rects": [[-90,-262,31,19]]
+			"rects": [[-90,-262,31,19],[-95,-242,20,9]]
 		},
 		{
 			"id": "ow_safe_nevasca",
@@ -230,7 +230,7 @@
 			"loot_tier": 4,
 			"priority": 100,
 			"safe": true,
-			"rects": [[270,-176,31,19]]
+			"rects": [[270,-176,31,19],[274,-187,20,9]]
 		},
 		{
 			"id": "ow_ruin_valgelo",
@@ -331,7 +331,7 @@
 			"loot_tier": 1.0,
 			"priority": 100.0,
 			"safe": true,
-			"rects": [[-20,-23,40,49],[-36,-19,16,28]]
+			"rects": [[-20,-23,40,49],[-36,-19,16,28],[-58,-40,20,9]]
 		},
 		{
 			"id": "town_rat_clearing",

@@ -19,7 +19,7 @@ extends SceneTree
 ##   APPDATA=<tmp> godot --headless --fixed-fps 60 --path . --script res://tools/check_perf_v7.gd -- --save-path=<tmp>/
 ##
 ## `--fixed-fps 60` faz cada frame valer 1/60 s de jogo (o player anda o
-## mapa inteiro em ~8000 frames sem esperar 2 min de relógio). Sem ele a
+## mapa inteiro em ~14500 frames sem esperar 4 min de relógio). Sem ele a
 ## caminhada não chega ao fim no limite de frames (headless roda sem vsync e
 ## os frames ficam curtos demais), por isso a checagem exige a opção.
 ## Opcional (sem --headless): `--shots=<pasta>` salva screenshots do
@@ -34,7 +34,8 @@ const N_SUBREGIONS := 300
 const MAP_ID := "synthetic"
 ## Limite de mobs vivos ao mesmo tempo (o raio de 40 células cobre ~4% do mapa).
 const MAX_ALIVE := 90
-const WALK_FRAME_LIMIT := 14000
+## Uns 13000 frames andando e até 90 por mob ou árvore no caminho (~17).
+const WALK_FRAME_LIMIT := 16000
 const REGION_QUERIES := 100000
 
 var _fails: Array[String] = []

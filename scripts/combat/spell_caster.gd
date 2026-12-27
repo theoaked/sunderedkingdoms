@@ -195,6 +195,8 @@ func get_primary_cooldown() -> float:
 ## Lança o ataque padrão (não-melee). Retorna false em cooldown, sem
 ## recurso ou se o ataque é `melee` (o player faz o golpe).
 func cast_primary() -> bool:
+	if Riding.blocks(get_parent()):
+		return false
 	var id := get_primary()
 	if primary_is_melee():
 		return false
@@ -317,7 +319,7 @@ func cast(slot: int) -> bool:
 	if slot < 0 or slot >= loadout.size():
 		return false
 	var spell_id := loadout[slot]
-	if spell_id.is_empty():
+	if spell_id.is_empty() or Riding.blocks(get_parent()):
 		return false
 	# v12: magia de arco sem arco: o slot parece vazio na barra; avisa.
 	if not weapon_ok(spell_id):

@@ -17,6 +17,8 @@ signal dialogue_requested(npc: Node)
 signal dialogue_closed()
 signal shop_requested(shop_id: String)
 signal bank_requested
+## Tratador do haras: abre o painel de montarias (`stable_id` = assentamento).
+signal stable_requested(stable_id: String)
 signal shop_closed()
 
 # Quests. QuestLog emite quando o estado muda; HUD/UI escutam.

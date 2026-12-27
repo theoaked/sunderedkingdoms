@@ -2,7 +2,8 @@ extends SceneTree
 ## Confere, em TODOS os mapas (`scenes/world/world_*.tscn`), se algum NPC /
 ## spawner / item no chão / baú / escada (MapExit) / spawn point ficou em
 ## cima (ou colado) de um tile com colisão (parede, água funda, árvore...)
-## ou dentro de uma casa (piso de madeira). Também confere se algum spawner
+## ou dentro de uma casa (piso de madeira; comerciantes e gente da estalagem
+## trabalham lá dentro e podem). Também confere se algum spawner
 ## de mob ficou dentro de uma SafeZone (ex: dentro dos muros da cidade).
 ## v4 (grade): todos esses pontos precisam estar no CENTRO de um tile
 ## (`célula * 32 + 16`, ver `Grid`) e dois deles não podem dividir o mesmo
@@ -36,6 +37,7 @@ const WORLDS := [
 ]
 const MARGIN := 14.0  # px de folga em volta do ponto (≈ meio corpo)
 const TILE := 32
+const INDOOR := ["NPC_market_", "NPC_inn_"]
 const INTERESTING_PROPS := [&"npc_id", &"mob_id", &"item_id", &"chest_id", &"target_map"]
 
 var _done := false
@@ -118,7 +120,7 @@ func _check_world(world_path: String) -> int:
 				problems += 1
 				break
 		var floor_name := _floor_at(layers, pos - tiles_offset)
-		if floor_name.begins_with("wood"):
+		if floor_name.begins_with("wood") and not INDOOR.any(func(p: String) -> bool: return node_name.begins_with(p)):
 			print("[%s] PROBLEMA: %s em %s está dentro de uma casa (piso '%s')" % [world_path, node_name, pos, floor_name])
 			problems += 1
 		elif floor_name == "":
