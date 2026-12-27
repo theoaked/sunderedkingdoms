@@ -14,7 +14,11 @@ extends Node
 ##  - "talk", "deliver", "choice": conversa (scripts/npcs/quest_talk.gd e as
 ##               páginas antigas com `talk_quest_target`).
 ##  - "visit", "use", "defend", "escort", "bounty": scripts/world/quest_world.gd.
-##  - "event":   `EventBus.world_event` (dormir, viajar, abrir baú…).
+##  - "event":   algo que o jogador fez (`EVENT_TEXT`): dormir, viajar, abrir
+##               baú ou mapa, travar a mira, equipar, usar poção ou habilidade,
+##               gastar talento, comprar, vender, revistar um corpo. `detail`
+##               exige um slot, habilidade ou talento certo. O que já está
+##               feito (`_already`) vale na hora, em vez de prender a missão.
 ## `period` limita a etapa a um período do dia, `limit` dá um prazo em
 ## minutos do jogo e `if` faz a etapa existir só para uma decisão.
 ##
@@ -56,6 +60,14 @@ func _ready() -> void:
 	EventBus.inventory_changed.connect(_refresh_collect_quests)
 	EventBus.world_event.connect(_on_world_event)
 	EventBus.chest_opened.connect(func(_id: String, _items: Array) -> void: _on_world_event("chest"))
+	EventBus.loot_requested.connect(func(_corpse: Node) -> void: _on_world_event("loot"))
+	EventBus.perk_purchased.connect(func(id: String, _rank: int) -> void: _on_world_event("learn", id))
+	EventBus.equipment_changed.connect(func(slot: String, item_id: String) -> void:
+		if not item_id.is_empty():
+			_on_world_event("equip", slot))
+	EventBus.spell_cast.connect(func(id: String, caster: Node) -> void:
+		if caster and caster.is_in_group("player"):
+			_on_world_event("cast", id))
 	var timer := Timer.new()
 	timer.timeout.connect(_check_deadlines)
 	add_child(timer)
@@ -205,11 +217,44 @@ func _enter_step(quest_id: String, index: int) -> void:
 	entry.erase("deadline")
 	if step.has("limit"):
 		entry["deadline"] = GameClock.minutes + float(step.limit)
+	_reveal(step)
 	EventBus.quest_progress.emit(quest_id, 0, total_of(step))
 	# O jogador pode já ter os itens na mochila.
 	if step.get("type") == "collect":
 		_refresh_collect_quest(quest_id)
 	step_changed.emit(quest_id)
+	if step.get("type") == "event" and _already(step):
+		_add_progress(quest_id, total_of(step))
+
+## `reveal` da etapa: caminho (células) que alguém riscou no mapa do jogador.
+func _reveal(step: Dictionary) -> void:
+	var path: Array = step.get("reveal", [])
+	for i in range(1, path.size()):
+		var a := Vector2(path[i - 1][0], path[i - 1][1])
+		var b := Vector2(path[i][0], path[i][1])
+		for k in range(0, ceili(a.distance_to(b)) + 1, 4):
+			MapFog.reveal(String(step.get("map", "overworld")), Vector2i(a.move_toward(b, k)), 6)
+
+## O que a etapa `event` pede já é verdade (item vestido, talento comprado) ou
+## não tem como acontecer (barra vazia, sem habilidade para usar).
+func _already(step: Dictionary) -> bool:
+	var player := get_tree().get_first_node_in_group("player")
+	if player == null:
+		return false
+	var detail := String(step.get("detail", ""))
+	match String(step.event):
+		"equip":
+			var worn := player.get_node_or_null("Equipment") as Equipment
+			if worn == null:
+				return false
+			return Equipment.SLOTS.any(func(s: String) -> bool: return not worn.get_item(s).is_empty()) if detail.is_empty() \
+				else not worn.get_item(detail).is_empty()
+		"learn":
+			return PerkSystem.spent_points() > 0 if detail.is_empty() else PerkSystem.get_rank(detail) > 0
+		"cast":
+			var caster := player.get_node_or_null("SpellCaster") as SpellCaster
+			return caster != null and detail.is_empty() and range(SpellCaster.MAX_SLOTS).all(func(i: int) -> bool: return caster.get_spell_id(i).is_empty())
+	return false
 
 func _add_progress(quest_id: String, amount := 1) -> void:
 	var entry: Dictionary = _state[quest_id]
@@ -324,10 +369,11 @@ func _check_deadlines() -> void:
 		if time_left(id) == 0.0:
 			fail(id, String(objective(id).get("late", "o prazo acabou")))
 
-func _on_world_event(event: String) -> void:
+func _on_world_event(event: String, detail := "") -> void:
 	for id in get_active_ids():
 		var step := objective(id)
-		if is_live(id) and step.get("type") == "event" and step.event == event and period_ok(step):
+		if is_live(id) and step.get("type") == "event" and step.event == event and period_ok(step) \
+				and String(step.get("detail", detail)) == detail:
 			_add_progress(id)
 
 ## Entrega a quest e aplica reward no player. Retorna true se entregou.
@@ -396,7 +442,13 @@ func talk_to(npc_id: String, quest_id: String = "") -> bool:
 	return advanced
 
 const PERIOD_WHEN := {"manha": "de manhã", "tarde": "à tarde", "noite": "à noite"}
-const EVENT_TEXT := {"sleep": "Durma numa cama", "travel": "Viaje de carroça ou barco", "chest": "Abra um baú"}
+const EVENT_TEXT := {
+	"sleep": "Durma numa cama", "travel": "Viaje de carroça ou barco", "chest": "Abra um baú",
+	"map": "Abra o mapa ({key:world_map})", "lock": "Trave a mira num inimigo ({key:target_lock})",
+	"loot": "Reviste um inimigo caído ({key:interact})", "equip": "Vista um equipamento ({key:toggle_inventory})",
+	"potion": "Beba uma poção ({key:potion_1})", "cast": "Use uma habilidade da barra ({key:cast_1})",
+	"learn": "Gaste um ponto de talento ({key:toggle_perks})", "buy": "Compre algo numa loja", "sell": "Venda algo numa loja",
+}
 
 ## Texto curto do progresso para o rastreador e o diário.
 func describe_progress(quest_id: String) -> String:
@@ -426,9 +478,9 @@ func describe_progress(quest_id: String) -> String:
 		text += " · resta %s" % duration_text(left)
 	return text
 
-## O que a etapa pede, sem o progresso.
+## O que a etapa pede, sem o progresso. `{key:ação}` vira o botão da ação.
 func step_name(step: Dictionary) -> String:
-	return String(step.get("text", _default_text(step)))
+	return InputHints.fill(String(step.get("text", _default_text(step))))
 
 ## Rótulo da decisão tomada ("" se não houve).
 func choice_text(quest_id: String) -> String:

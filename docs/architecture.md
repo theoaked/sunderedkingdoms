@@ -1363,6 +1363,18 @@ Campo novo opcional **`marker_map`** (`"crypt"`, `"cave"`): o objetivo está
 naquele mapa — fora dele o marcador do minimapa aponta para a escada que
 leva até lá. Não altera a lógica do QuestLog.
 
+`event` também ouve `loot_requested`, `perk_purchased`, `equipment_changed` e
+`spell_cast`. Mira, poção, mapa, compra e venda chegam por `world_event`.
+`QuestLog._already` fecha a etapa que já está cumprida; `_reveal` abre a névoa.
+
+**Partida nova:** com `start_slot == 0`, `main.gd` lê `start` do layout, chama
+`Player.begin_at` antes da primeira leitura da névoa e, criado o personagem,
+inicia a missão e mostra o bilhete 0,6 s depois. A cena aberta direto (`-1`) usa
+o `PlayerSpawn` do Bastião; saves usam a própria posição.
+
+**Renascer:** `Respawn` só considera lugares revelados em `MapFog`. Sem nenhum,
+usa o Bastião.
+
 ## Save / Load
 
 Padrão **componentes serializáveis**: cada parte expõe
@@ -2316,6 +2328,13 @@ Merges `e295679` (U, `909ee0d`), `2854470` (T1, `79d31db`), `b11060d`
 `static func cast(caster, spell, stats, dir, target)` (target = ponto
 mirado, já com a mira travada). Flag `keeps_stealth: true` = lançar não
 quebra a invisibilidade.
+
+- **Áreas**: `area_burst.gd` (formas instantâneas) e `ground_zone.gd` (nó no
+  mapa atual, grupo `ground_zone`; some na morte do dono e na troca de mapa).
+  `area_art.gd` desenha as duas. `area_mods.gd` aplica as passivas de raio,
+  duração, força e ritmo na cópia da magia devolvida por
+  `PerkSystem.ranked_spell`; por isso valem para qualquer script que leia
+  `radius`, `pulses`, `lifetime` ou `duration` de uma zona.
 
 - **T1** (`ability_util.gd`: `power`, `mod`, `damage`, `enemies_in_*`,
   `front_cells`, `stun`/`slow`/`bleed`, `set_flag`, `move_to_cell`…):

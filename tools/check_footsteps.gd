@@ -57,6 +57,7 @@ func _run() -> void:
 	_check(_steps.gait("mimic", "skeleton") == "bones", "imitação de esqueleto")
 	for id in ["gait_scuttle", "gait_ooze", "gait_bones"]:
 		_check(_fx._clip(id) is AudioStreamWAV, "clipe de " + id)
+	_check_mounts(player)
 	_fx.stop_all()
 	# O driver mistura em tempo real mesmo com --fixed-fps.
 	for i in 30:
@@ -88,3 +89,30 @@ func _cycle(visual: Node, direction: Vector2, cue: String) -> void:
 		"gait_wings": _check(contacts == [2, 6], "batidas de asas")
 		"gait_silent": _check(contacts.is_empty(), "silêncio em forma de sombra")
 		_: _check(contacts == [1, 5], cue + " sincronizado com os apoios")
+
+func _check_mounts(player: Node2D) -> void:
+	var mounts := _g("Mounts")
+	var tested := []
+	for id in mounts.catalog():
+		var species: String = mounts.info(id).species
+		if species in tested:
+			continue
+		tested.append(species)
+		for direction in [Vector2.UP, Vector2.LEFT, Vector2.DOWN, Vector2.RIGHT]:
+			player.velocity = direction * 180
+			var contacts := []
+			for frame in range(1, 9):
+				_fx._last.clear()
+				for voice in _fx._voices:
+					voice.stop()
+				_steps._on_mount_frame(frame, id, player)
+				for cue in _fx._last:
+					if cue.begins_with("gait_"):
+						_check(_fx._clip(cue) is AudioStreamWAV, cue)
+						contacts.append(frame)
+			if species == "horse":
+				var expected := [2, 7, 8] if direction == Vector2.DOWN else ([1, 2, 7] if direction == Vector2.UP else [1, 3, 7])
+				_check(contacts == expected, "apoios do cavalo %s" % direction)
+			else:
+				_check(contacts.size() == 2, "apoios de " + species)
+	player.velocity = Vector2.ZERO

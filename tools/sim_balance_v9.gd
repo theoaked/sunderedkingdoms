@@ -168,6 +168,7 @@ func _run() -> void:
 			var r := _duel(b, blv, boss, blv)
 			row.append("%.2f (%.0fs)" % [r["margin"], r["t_kill"]])
 		print("| %s | %d | %s |" % [boss, blv, " | ".join(row)])
+	_area_report()
 	# 4) Resumo + limites.
 	print("\n| build | margem média 1x1 (fora do cataclismo) | pior | melhor | média vs bando de 3 | pior vs 3 |")
 	for b: String in by_build:
@@ -190,6 +191,71 @@ func _run() -> void:
 		printerr("FALHOU: ", f)
 	print("sim_balance_v9: %d alerta(s)" % _fails.size())
 	quit(1 if not _fails.is_empty() else 0)
+
+# --- Áreas -----------------------------------------------------------------------
+
+## Dano por inimigo em um uso de uma magia em área, sem crítico.
+func _area_damage(st: Node, sp: Dictionary, atk: int, mp: int) -> float:
+	var pw: float = st.skill_mult(String(sp.get("skill", "")))
+	var gear := mp if String(sp.get("skill_track", "melee")) == "magic" else atk
+	var base := int(sp.get("damage", 0)) + int(round(st.get_total_defense() * float(sp.get("defense_scale", 0.0))))
+	var one: float = _phys(st, sp, gear, float(sp.get("mult", 1.0)), -1 if sp.get("punch_base", false) else base)
+	var extra := 0.0
+	for key in ["bleed", "dot", "poison"]:
+		if sp.has(key):
+			extra += float(sp[key].dps) * float(sp[key].duration) * pw
+	if sp.get("zone", false):
+		var n := int(ceil(float(sp.duration) / float(sp.every) - 0.001))
+		var hits := float(n) + float(sp.get("ramp", 0.0)) * n * (n - 1) / 2.0
+		# Queimadura renovada a cada pulso: vale o tempo da zona + a sobra.
+		if sp.has("dot"):
+			extra = float(sp.dot.dps) * (float(sp.duration) + float(sp.dot.duration)) * pw
+		return one * hits * minf(1.0, float(sp.get("targets", 3)) / 3.0) + extra
+	if sp.has("pulses"):
+		return one * int(sp.pulses)
+	if String(sp.get("shape", "")) == "scatter":
+		# Metade dos impactos procura alguém; os outros caem ao acaso.
+		var luck := pow(float(sp.hit_radius) / (float(sp.radius) + float(sp.hit_radius)), 2.0)
+		return (one + extra) * (ceil(int(sp.count) / 2.0) * maxf(1.0 / 3.0, luck * 2.0) + floor(int(sp.count) / 2.0) * luck)
+	return one * int(sp.get("ticks", sp.get("waves", 1))) + extra
+
+const AREA_LEVELS := [15, 50]
+## Uma área nova rende por alvo entre esta fração e este múltiplo da melhor antiga da skill.
+const AREA_RANGE := [0.45, 1.5]
+
+func _area_report() -> void:
+	print("\n| área nova | nv | dano por alvo | por segundo | por custo | melhor antiga da skill (por segundo) |")
+	var fresh: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/spells/area_skills.json"))
+	for lv: int in AREA_LEVELS:
+		var rate := {}
+		var best := {}
+		for tree: String in _perks.all_tree_ids():
+			for pid: String in _perks.get_nodes(tree):
+				var sid := String(_perks.get_perk(pid).get("spell", ""))
+				if sid.is_empty() or rate.has(sid):
+					continue
+				var sp: Dictionary = _spells.get_spell(sid)
+				var script := String(sp.get("script", "")).get_file()
+				var wide := script in ["area_burst.gd", "ground_zone.gd", "sigil.gd", "volley.gd"] or String(sp.get("type", "")) == "area" \
+					or String(sp.get("mode", "")) in ["spin", "aim_area", "leap"]
+				if not wide or (int(sp.get("damage", 0)) <= 0 and not sp.get("punch_base", false)):
+					continue
+				var st: Node = _S.new()
+				st.level = lv
+				st.set_skills({String(sp.skill): mini(int(_S.SKILL_CAP), 10 + lv)}, 0)
+				var g := _gear("caster" if String(sp.get("skill_track", "")) == "magic" else "heavy" if String(sp.skill) in ["blades", "defense", "heavy"] else "light", lv)
+				st.defense = int(g[3])
+				var dmg := _area_damage(st, sp, int(g[1]), int(g[2]))
+				st.free()
+				rate[sid] = [dmg, dmg / (float(sp.cooldown) + CAST_TIME), dmg / float(sp.cost)]
+				if not fresh.has(sid) and rate[sid][1] > float(best.get(sp.skill, [0.0])[0]):
+					best[sp.skill] = [rate[sid][1], sid]
+		for sid in fresh:
+			var r: Array = rate[sid]
+			var top: Array = best.get(fresh[sid].skill, [0.0, "-"])
+			print("| %s | %d | %.0f | %.1f | %.1f | %s %.1f (%.2f×) |" % [sid, lv, r[0], r[1], r[2], top[1], top[0], r[1] / maxf(.1, top[0])])
+			if top[0] > 0.0 and (r[1] < top[0] * AREA_RANGE[0] or r[1] > top[0] * AREA_RANGE[1]):
+				_fails.append("%s nv%d rende %.2f× a melhor área antiga (%s)" % [sid, lv, r[1] / top[0], top[1]])
 
 # --- Build -----------------------------------------------------------------------
 

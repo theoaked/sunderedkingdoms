@@ -8083,6 +8083,41 @@ enemy_scene = ExtResource("1_enemy")
 mob_id = "hellhound"
 metadata/mob_pool = "cataclysm_pass"
 
+[node name="Spawn_forest_road_1087" parent="." instance=ExtResource("3_spawner")]
+position = Vector2(-3760, 3504)
+enemy_scene = ExtResource("1_enemy")
+mob_id = "rat"
+metadata/mob_pool = "forest_road"
+metadata/hunt_site = "toca_lenhafria"
+
+[node name="Spawn_forest_road_1088" parent="." instance=ExtResource("3_spawner")]
+position = Vector2(-3536, 3440)
+enemy_scene = ExtResource("1_enemy")
+mob_id = "rat"
+metadata/mob_pool = "forest_road"
+metadata/hunt_site = "toca_lenhafria"
+
+[node name="Spawn_forest_road_1089" parent="." instance=ExtResource("3_spawner")]
+position = Vector2(-3472, 3696)
+enemy_scene = ExtResource("1_enemy")
+mob_id = "rat"
+metadata/mob_pool = "forest_road"
+metadata/hunt_site = "toca_lenhafria"
+
+[node name="Spawn_forest_road_1090" parent="." instance=ExtResource("3_spawner")]
+position = Vector2(-3248, 3664)
+enemy_scene = ExtResource("1_enemy")
+mob_id = "rat"
+metadata/mob_pool = "forest_road"
+metadata/hunt_site = "toca_lenhafria"
+
+[node name="Spawn_forest_road_1091" parent="." instance=ExtResource("3_spawner")]
+position = Vector2(-3984, 3440)
+enemy_scene = ExtResource("1_enemy")
+mob_id = "rat"
+metadata/mob_pool = "forest_road"
+metadata/hunt_site = "toca_lenhafria"
+
 [node name="NPC_market_carpintaria_bastiao" parent="." instance=ExtResource("2_npc")]
 position = Vector2(464, 432)
 npc_id = "market_carpintaria_bastiao"
@@ -8849,6 +8884,13 @@ npc_id = "lenhafria_mercador"
 npc_name = "Lenhador Bruno"
 dialogue_id = "lenhafria_mercador_greet"
 shop_id = "vila_floresta"
+metadata/place = "lenhafria"
+
+[node name="NPC_lenhafria_carreteira" parent="." instance=ExtResource("2_npc")]
+position = Vector2(-3280, 2992)
+npc_id = "lenhafria_carreteira"
+npc_name = "Carreteira Zulmira"
+dialogue_id = "lenhafria_carreteira_greet"
 metadata/place = "lenhafria"
 
 [node name="NPC_lenhafria_moradora" parent="." instance=ExtResource("2_npc")]

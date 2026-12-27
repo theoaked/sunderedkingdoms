@@ -2,7 +2,7 @@ class_name Respawn
 extends RefCounted
 ## Onde o jogador renasce: o assentamento conhecido mais próximo de onde caiu.
 ## Cidades, portos e vilas contam depois de descobertos no mapa-múndi; ruínas,
-## nunca. O Bastião está sempre disponível.
+## nunca. Quem ainda não descobriu nenhum volta ao Bastião.
 
 const LAYOUT := "res://data/world_layout.json"
 const WORLD := "overworld"
@@ -32,7 +32,7 @@ static func world_cell(map_id: String, cell: Vector2i) -> Vector2i:
 	return cell if map_id == WORLD else _entrances.get(map_id, Vector2i.ZERO)
 
 static func is_known(place: Dictionary) -> bool:
-	return place.id == HOME or MapFog.is_revealed(WORLD, place.cell)
+	return MapFog.is_revealed(WORLD, place.cell)
 
 ## {id, name, cell} do destino para quem caiu em `cell` do mapa `map_id`.
 static func nearest(map_id: String, cell: Vector2i) -> Dictionary:
@@ -41,7 +41,7 @@ static func nearest(map_id: String, cell: Vector2i) -> Dictionary:
 	for place: Dictionary in _places:
 		if is_known(place) and (best.is_empty() or from.distance_squared_to(place.cell) < from.distance_squared_to(best.cell)):
 			best = place
-	return best
+	return best if not best.is_empty() else _places.filter(func(p: Dictionary) -> bool: return p.id == HOME)[0]
 
 ## Leva o jogador ao assentamento, já recuperado. Troca de mapa se preciso.
 static func go(player: Node2D, place: Dictionary) -> void:

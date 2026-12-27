@@ -79,7 +79,7 @@ func advance(delta: float, row: int, velocity: Vector2) -> void:
 	_row = row
 	if turned or before != _frame:
 		_refresh(turned)
-		if _frame > 0:
+		if _frame > 0 and before != _frame:
 			gait_frame.emit(_frame, MountSprite.FRAMES + 1)
 
 ## Subida do quadril em relação ao personagem a pé (px, negativo = mais alto).

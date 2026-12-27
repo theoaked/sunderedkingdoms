@@ -81,6 +81,10 @@ FLAG_KEYS = {"self_resurrect", "portal_return", "untargetable"}
 
 # Rótulos (iguais a PerkSystem.EFFECT_LABELS) para gerar as descrições.
 LABELS = {
+	"area_radius_pct": "raio das habilidades em área",
+	"zone_duration_pct": "duração dos efeitos no chão",
+	"zone_power_pct": "força dos efeitos no chão",
+	"zone_rate_pct": "ritmo dos efeitos no chão",
 	"melee_damage_pct": "dano corpo a corpo", "ranged_damage_pct": "dano à distância",
 	"magic_damage_pct": "dano mágico", "crit_chance": "chance de crítico",
 	"cost_reduction_pct": "custo de magias/golpes", "move_speed_pct": "velocidade", "defense": "defesa",

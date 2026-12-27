@@ -8,6 +8,8 @@ const INTERVAL := 0.85
 var source: Node2D
 var stats: Stats
 var spell: Dictionary
+## Passivas de ritmo encurtam o intervalo (area_mods.gd).
+var interval := INTERVAL
 var remaining: int
 var clock := 0.0
 var radius: float
@@ -22,6 +24,7 @@ static func cast(caster: Node2D, definition: Dictionary, attributes: Stats, _dir
 	seal.serial = VFX.map_serial()
 	seal.radius = float(definition.radius)
 	seal.remaining = int(definition.pulses)
+	seal.interval = float(definition.get("interval", INTERVAL))
 	seal.tint = U.color_of(definition.color)
 	seal.z_index = -1
 	U.world_parent(caster.get_tree()).add_child(seal)
@@ -35,11 +38,11 @@ func _process(delta: float) -> void:
 		queue_free()
 		return
 	clock += delta
-	if clock >= INTERVAL:
+	if clock >= interval:
 		if remaining <= 0:
 			queue_free()
 			return
-		clock -= INTERVAL
+		clock -= interval
 		_pulse()
 	queue_redraw()
 
@@ -63,12 +66,12 @@ func _pulse() -> void:
 		VFX.mark_hit_crit(enemy, stats.last_hit_crit)
 		drained += U.hit(source, enemy, dmg)
 		if spell.has("slow") and is_instance_valid(enemy) and enemy.has_method("apply_slow"):
-			enemy.apply_slow(float(spell.slow), INTERVAL + .3)
+			enemy.apply_slow(float(spell.slow), interval + .3)
 	if drained > 0 and spell.has("drain"):
 		stats.heal(maxi(1, roundi(drained * float(spell.drain) * (1.0 + stats.get_mod("drain_power")))))
 
 func _draw() -> void:
-	var t := clock / INTERVAL
+	var t := clock / interval
 	var fade := 1.0 - t if remaining == 0 else 1.0
 	var edge := Color(tint, (.52 + .4 * (1.0 - t)) * fade)
 	draw_circle(Vector2.ZERO, radius, Color(tint, (.07 + .12 * (1.0 - t)) * fade))

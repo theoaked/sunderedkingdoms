@@ -344,3 +344,4 @@ func use_item(index: int) -> void:
 	if slot["count"] <= 0:
 		slots[index] = {}
 	changed.emit()
+	EventBus.world_event.emit("potion")

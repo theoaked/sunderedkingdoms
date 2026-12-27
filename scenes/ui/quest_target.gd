@@ -10,6 +10,8 @@ class_name QuestTarget
 ##                               (ver "Grupos de caça" abaixo);
 ##  - objetivo `collect`       → item no chão com `item_id` alvo OU spawner
 ##                               de mob que dropa o item (o mais próximo);
+##  - etapa `event`            → o NPC `target`, a caça de `mob` ou a célula
+##                               `cell` da etapa, se houver um deles;
 ##  - alvo em outro mapa       → `MapExit` (grupo "map_exit") cujo
 ##                               `target_map` leva até lá. Usa o campo
 ##                               opcional `marker_map` da quest; se o alvo
@@ -107,6 +109,11 @@ static func find_target(tree: SceneTree, quest_id: String, from: Vector2) -> Dic
 			return found if not found.is_empty() else _exit_to(tree, HOME_MAP, from)
 		otype = "collect"
 		target = String(obj.item)
+	if otype == "event":
+		if obj.has("cell"):
+			return {"pos": Grid.cell_to_world(QuestWorld.cell_of(obj)), "kind": "place", "node": null}
+		otype = "kill" if obj.has("mob") else "talk"
+		target = String(obj.get("mob", target))
 	match otype:
 		"talk", "choice", "deliver":
 			found = _npc(tree, target)
@@ -484,6 +491,8 @@ static func describe(quest_id: String, m: Dictionary) -> String:
 	match String(m["kind"]):
 		"npc":
 			var otype := String(QuestLog.objective(quest_id).get("type", ""))
+			if otype == "event" and not done:
+				return QuestLog.describe_progress(quest_id)
 			var verb := "Entregar" if done else ("Retirar do cofre" if otype == "collect" else ("Levar a" if otype == "deliver" else "Falar com"))
 			return "%s: %s" % [verb, m["node"].get("npc_name")]
 		"exit":

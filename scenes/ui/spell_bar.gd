@@ -263,6 +263,10 @@ Tecla: %s" % keys
 		panel.tooltip_text += "
 Rank %d: poder %d%%, recarga %s s" % [srank, int(round(float(rm["power"]) * 100.0)),
 			("%.1f" % (float(spell.get("cooldown", 0.0)) * float(rm["cooldown"]))).replace(".", ",")]
+	if not is_empty:
+		var area := PerkSystem.AreaMods.describe(PerkSystem.ranked_spell(spell_id, spell))
+		if not area.is_empty():
+			panel.tooltip_text += "\n" + area.capitalize().left(1) + area.substr(1)
 	var face := Control.new()
 	face.name = "Face"
 	face.mouse_filter = Control.MOUSE_FILTER_IGNORE

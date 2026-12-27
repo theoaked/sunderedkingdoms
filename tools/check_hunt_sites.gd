@@ -104,6 +104,10 @@ func _check_places() -> void:
 		var ok_regions := []
 		for band: String in def["bands"]:
 			ok_regions.append({"tribe": "ow_camp_", "ruin": "ow_ruin_", "pass": "ow_pass_", "town": "town_"}.get(band, "ow_%s_%s" % [def["biome"], band]))
+		# Trechos mansos (`calm`) trocam a região da faixa por uma própria.
+		for calm: Dictionary in _layout.get("calm", []):
+			if calm["biome"] == def["biome"]:
+				ok_regions.append(String(calm["id"]))
 		var cells: Array[Vector2i] = []
 		for p: Array in s["points"]:
 			cells.append(_v(p))
@@ -179,13 +183,19 @@ func _check_visits() -> void:
 		_check(alive.size() == int(_sites[id]["count"]), "%s: %d vivos de %d" % [id, alive.size(), _sites[id]["count"]])
 		var quests := {}
 		for q: String in _sites[id]["quests"]:
-			quests[q] = {"status": 1, "progress": 0}
+			# Missão por etapas: vai direto para a etapa da caça.
+			var steps: Array = _g("QuestDB").steps(q)
+			var at := maxi(0, steps.find_custom(func(st: Dictionary) -> bool: return st.get("type") == "kill"))
+			quests[q] = {"status": 1, "progress": 0, "step": at}
 		log.deserialize({"quests": quests})
+		var before := {}
+		for q: String in quests:
+			before[q] = log.step_index(q)
 		for mob: Node in alive:
 			mob.get_node("Stats").take_damage(9999999, _player())
 		await _wait(2)
 		for q: String in _sites[id]["quests"]:
-			_check(log.get_progress(q) >= log.get_total(q) and log.get_total(q) > 0, "%s fecha em %s (%d/%d)" % [q, id, log.get_progress(q), log.get_total(q)])
+			_check((log.get_progress(q) >= log.get_total(q) and log.get_total(q) > 0) or log.step_index(q) > before[q], "%s fecha em %s (%d/%d)" % [q, id, log.get_progress(q), log.get_total(q)])
 		_unpause()
 	log.deserialize({})
 

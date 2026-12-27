@@ -277,6 +277,7 @@
 	"lenhafria_dry_wood": {
 		"name": "Lenha que pega fogo",
 		"description": "Marque as árvores secas para o corte do Lenhador Bruno.",
+		"min_level": 2,
 		"giver_npc_id": "lenhafria_mercador",
 		"return_to": "Lenhador Bruno, Lenhafria",
 		"offer": [
@@ -344,6 +345,7 @@
 	"lenhafria_lullaby": {
 		"name": "A canção de Clara",
 		"description": "Encontre a filha de Clara, perdida na mata, e traga-a de volta.",
+		"min_level": 3,
 		"giver_npc_id": "lenhafria_moradora",
 		"return_to": "Moradora Clara, Lenhafria",
 		"offer": [

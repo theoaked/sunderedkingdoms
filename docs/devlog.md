@@ -2598,3 +2598,37 @@ Regras, arte e cavaleiro em uma frente; construções e tratadores em um agente.
   teste: vagas dos veículos guardadas e arte dos NPCs sob demanda. O restante é
   quase todo o motor recriando o mapa; baixar mais exigiria manter o mundo vivo
   durante a masmorra.
+
+## Áreas para todos os ramos
+
+- **Duas ativas por ramo, nenhuma substituída**: uma área instantânea e um efeito
+  que fica no chão. As linhas da árvore desceram; os ids não mudaram, então os
+  talentos comprados continuam valendo.
+- **Passivas num ponto só** (`area_mods.gd`, chamado por
+  `PerkSystem.ranked_spell`): as áreas antigas ganham raio e duração sem que
+  cada script precise conhecer as chaves novas.
+- **Dois scripts, 32 habilidades**: formas e comportamentos vêm dos dados.
+- **Elementos em escala 1**: aumentar o raio põe mais chamas ou espinhos na
+  área, em vez de esticar o desenho. Arte por código, sem créditos do PixelLab.
+- **Sem efeitos "ao acertar" nos pulsos do chão**: doze pulsos em vários inimigos
+  multiplicariam o bônus fixo de uma arma lendária.
+- **Lentidão que espera o atordoamento**: o inimigo guarda o fator mais forte até
+  o tempo acabar. Uma zona que renovasse esse tempo o deixaria parado até o fim.
+- **O simulador compara as áreas**: na primeira medição, cinco passavam de 1,5× a
+  melhor antiga e quatro ficavam abaixo de 0,45×. Os números finais ficam entre
+  0,45× e 1,5×.
+
+## Começo em Lenhafria
+
+- **Lenhafria, e não Musgo ou Corvos**: os outros dois têm lobos, goblins ou
+  trolls no caminho até o Bastião.
+- **Ensinar por missões comuns**: a etapa `event` ganhou ações novas, sem um
+  sistema de tutorial à parte. Quem já fez a ação não repete.
+- **Só a partida nova do menu muda de lugar**: ferramentas e saves continuam
+  como antes.
+- **O Bastião deixou de ser sempre conhecido**: quem caía na estrada iria para
+  uma cidade que nunca viu.
+- **Grupo de ratos posto depois do sorteio** (`late`): antes dele, mudaria a
+  fauna do mapa inteiro.
+- **Bilhete 0,6 s depois da criação**: ele pausa o jogo, e o minimapa ainda
+  mostrava a posição antiga.

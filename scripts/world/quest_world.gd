@@ -18,6 +18,7 @@ var map_id := ""
 var _live: Dictionary = {}
 ## Marcas que ficam no mundo depois da missão (`keep`).
 var _kept: Dictionary = {}
+var _scenery: Dictionary = {}
 var _dirty := true
 
 func _ready() -> void:
@@ -86,6 +87,7 @@ func _sync() -> void:
 		for n: Node in _live[id].nodes:
 			n.refresh()
 	_sync_kept()
+	_sync_scenery()
 
 func _build(id: String, live: Dictionary) -> void:
 	var step: Dictionary = live.step
@@ -139,6 +141,23 @@ func _on_point_used(index: int, id: String) -> void:
 				_next_wave(id, live)
 		"escort":
 			_start_escort(id, live)
+
+## `scenery` da missão: peças que ficam no mundo até ela ser entregue.
+func _sync_scenery() -> void:
+	for id in QuestDB.all_ids():
+		var pieces: Array = QuestDB.get_quest(id).get("scenery", [])
+		if pieces.is_empty():
+			continue
+		var wanted: bool = QuestLog.get_status(id) != QuestLog.Status.COMPLETED and here(pieces[0])
+		if wanted and not _scenery.has(id):
+			_scenery[id] = pieces.map(func(info: Dictionary) -> QuestPoint:
+				var p := _point(id, -1, cell_of(info), {"kind": info.kind, "label": "", "verb": ""})
+				p.settle()
+				return p)
+		elif not wanted and _scenery.has(id):
+			for n: Node in _scenery[id]:
+				n.queue_free()
+			_scenery.erase(id)
 
 func _sync_kept() -> void:
 	for id in QuestDB.all_ids():

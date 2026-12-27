@@ -2,6 +2,8 @@
 from pathlib import Path
 import json
 
+import build_area_skills
+
 ROOT = Path(__file__).resolve().parents[1]
 SCHOOLS = dict(zip(
     "warrior knight paladin barbarian monk archer thief assassin mage battlemage sorcerer necromancer warlock druid shaman healer".split(),
@@ -238,6 +240,7 @@ def specialize(tree_id, tree, forms, passive_description):
             leaves.extend(late)
         tiers[layer].append((pid, hub, leaves))
     tiers[4].insert(0, (*crown[0], crown[1:]))
+    build_area_skills.attach(tree_id, tiers, skill, passive_description, quicken)
 
     # As camadas usam pontos investidos. Uma ativa pode ser aprendida sem
     # comprar as outras. Seus satélites, por sua vez, exigem aquela ativa.
@@ -273,4 +276,5 @@ def expand(trees, description_fn, check_only):
     if not check_only:
         path = ROOT/"data/spells/specializations.json"
         path.write_text(json.dumps(TECH,ensure_ascii=False,indent="\t")+"\n",encoding="utf8")
+        build_area_skills.write()
 

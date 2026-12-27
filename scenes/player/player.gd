@@ -546,6 +546,7 @@ func _set_lock_target(target: Node2D) -> void:
 	_lock_marker = TargetMarkerScript.new()
 	_lock_marker.name = "TargetLockMarker"
 	target.add_child(_lock_marker)
+	EventBus.world_event.emit("lock")
 
 ## Solta sozinha quando o alvo morre, some, fica longe ou sai da tela.
 func _update_target_lock() -> void:
@@ -854,6 +855,15 @@ func _on_died() -> void:
 		screen.open()
 	else:
 		revive_at(_spawn_position)
+
+## Partida nova fora do PlayerSpawn da cena (main.gd): já nasce em `cell`.
+func begin_at(cell: Vector2i) -> void:
+	Grid.release_all(self)
+	_mover.teleport(Grid.cell_to_world(Grid.nearest_free(cell, self)))
+	_spawn_position = global_position
+	var cam := get_node_or_null("Camera2D") as Camera2D
+	if cam:
+		cam.reset_smoothing()
 
 ## Volta à vida em `pos`: barras cheias, de pé, sem alvo nem efeitos ruins.
 func revive_at(pos: Vector2) -> void:

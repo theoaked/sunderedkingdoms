@@ -87,6 +87,9 @@ const NO_SCALE_KEYS := ["untargetable"]
 ## Tetos (frações) dos modificadores de buff escalados.
 const BUFF_CAPS := {"damage_reduction_pct": 0.75, "dodge_chance": 0.75, "mana_shield_pct": 0.9, "crit_chance": 0.6}
 
+## Passivas que aumentam raio, duração, força e ritmo das magias em área.
+const AreaMods := preload("res://scripts/abilities/area_mods.gd")
+
 var _trees: Dictionary = {}
 ## perk_id -> rank (só os comprados)
 var ranks: Dictionary = {}
@@ -335,10 +338,16 @@ func rank_power(spell_id: String) -> float:
 ## Magia com o rank aplicado (cópia; a original do SpellDB não muda).
 func ranked_spell(spell_id: String, spell: Dictionary) -> Dictionary:
 	var m := rank_mods(spell_id)
+	var area := area_factors()
 	if is_equal_approx(float(m["power"]), 1.0) and is_equal_approx(float(m["duration"]), 1.0) \
 			and is_equal_approx(float(m["cooldown"]), 1.0):
-		return spell
-	return scale_spell(spell, m)
+		return AreaMods.apply(spell, area)
+	return AreaMods.apply(scale_spell(spell, m), area)
+
+## Bônus de raio, duração, força e ritmo das áreas do player.
+func area_factors() -> Dictionary:
+	var player := _player()
+	return AreaMods.factors(player.get_node_or_null("Stats") if player else null)
 
 ## Aplica {power, duration, cooldown} num dicionário de magia (puro; serve ao
 ## SpellCaster e ao sim_balance). Poder: POWER_KEYS (+ frações com teto 1.0)
@@ -604,6 +613,11 @@ func describe_effects(effects: Dictionary, rank_mult: int = 1) -> String:
 	return ", ".join(parts)
 
 const EFFECT_LABELS := {
+	# Área e efeitos que ficam no chão (scripts/abilities/area_mods.gd)
+	"area_radius_pct": "raio das habilidades em área",
+	"zone_duration_pct": "duração dos efeitos no chão",
+	"zone_power_pct": "força dos efeitos no chão",
+	"zone_rate_pct": "ritmo dos efeitos no chão",
 	"technique_cooldown_pct": "recarga da técnica vinculada",
 	"cooldown_reduction_pct": "recarga das habilidades",
 	"melee_damage_pct": "dano corpo a corpo",

@@ -323,6 +323,26 @@
 			"rects": [[516,-151,20,20]]
 		},
 		{
+			"id": "ow_lenhafria_arredores",
+			"name": "Arredores de Lenhafria",
+			"map": "overworld",
+			"biome": "forest",
+			"level": [1.0,2.0],
+			"loot_tier": 1,
+			"priority": 8,
+			"rects": [[-128.0,58.0,44.0,62.0]]
+		},
+		{
+			"id": "ow_lenhafria_estrada",
+			"name": "Estrada de Lenhafria",
+			"map": "overworld",
+			"biome": "forest",
+			"level": [1.0,2.0],
+			"loot_tier": 1,
+			"priority": 8,
+			"rects": [[-100.0,48.0,16.0,10.0],[-84.0,42.0,46.0,22.0]]
+		},
+		{
 			"id": "town_walls",
 			"name": "Bastião do Carvalho",
 			"map": "overworld",

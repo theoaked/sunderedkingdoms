@@ -761,6 +761,35 @@ em volta.
    `check_abilities_v9_t1.gd` / `_t2.gd` e `check_v9_integration.gd` (o
    último falha com qualquer erro de script).
 
+### Área ou efeito no chão (sem script novo)
+
+As 32 áreas da árvore saem de `tools/build_area_skills.py`. Para mudar um
+número, um texto ou uma passiva, edite esse arquivo e rode
+`python tools/build_perks_v14.py`. Ele reescreve
+`data/spells/area_skills.json` e os nós em `data/perks/`. Não edite esses
+arquivos à mão: a próxima geração desfaz a mudança.
+
+- `burst(...)` usa `scripts/abilities/area_burst.gd`. O campo `shape` define a
+  forma: `circle` (com `waves`), `cone` (`angle`), `line` (`width`) ou
+  `scatter` (`count`, `hit_radius`). `at_aim: true` leva o centro à mira.
+- `zone(...)` usa `scripts/abilities/ground_zone.gd`: `duration`, `every`
+  (segundos entre pulsos) e, se quiser, `follow`, `seek`, `targets`, `slow`,
+  `dot`, `heal`, `drain`, `guard`, `restore` e `ramp`. O topo de cada script
+  explica os campos.
+- `theme` escolhe o desenho. Os 16 temas são funções de
+  `tools/build_area_art.py`, que gera o atlas `assets/vfx/area_props.png` e os
+  ícones. Tema novo: acrescente a função, o nome em `THEMES` **no fim** e o
+  mesmo nome em `scripts/abilities/area_art.gd`.
+- Ponha o id em `GameAudio.SPELLS` para escolher o som.
+
+Magias suas em outro JSON também podem usar esses scripts. Uma magia com
+`radius` já recebe as passivas de raio; `scripts/abilities/area_mods.gd`
+aplica todas elas logo depois do rank, antes de chamar o script.
+
+Rode `check_area_skills.gd` (com `--shots=<pasta>` e janela, uma captura de
+cada habilidade) e `sim_balance_v9.gd`, que compara o dano por segundo com o
+das áreas antigas da mesma skill.
+
 ### Ramo novo na árvore
 
 1. Escolha um id (de preferência o de um arquétipo; ramo sem arquétipo
@@ -889,6 +918,10 @@ Campos:
 | `hp_regen` / `mana_regen` / `stamina_regen` | `1.0` | +1 por segundo |
 | `cost_reduction_pct` | `0.1` | −10% no custo de magias e do golpe (teto: −60% somando tudo) |
 | `move_speed_pct` | `0.05` | +5% de velocidade de movimento |
+| `area_radius_pct` | `0.05` | +5% de raio em toda habilidade em área (teto +60%) |
+| `zone_duration_pct` | `0.1` | +10% de tempo dos efeitos no chão, selos e estrepes (teto +75%) |
+| `zone_power_pct` | `0.06` | +6% de dano e cura dos efeitos no chão e selos (teto +60%) |
+| `zone_rate_pct` | `0.05` | pulsos 5% mais rápidos, no mesmo tempo total (teto +40%) |
 
 Os ramos da v9 usam também chaves próprias (`stealth_duration`,
 `summon_limit`, `curse_power`, `self_resurrect`…; lista com o texto de
@@ -1953,7 +1986,7 @@ de nada em `dialogues.json`. As antigas, de um objetivo só, ficam em
 | `defend` | `cell`, `radius`, `waves: [[{mob, count}]]` |
 | `escort` | `npc` (aparência), `name`, `cell`, `to`, `ambush: [{at: 0 a 1, mob, count}]` |
 | `bounty` | `mob`, `name`, `cell`, `power` (vida), `guards` |
-| `event` | `event`: `sleep`, `travel` ou `chest` |
+| `event` | `event`: `sleep`, `travel`, `chest`, `map`, `lock`, `loot`, `equip`, `potion`, `cast`, `learn`, `buy` ou `sell`. Opcionais: `count`; `detail` (slot em `equip`, talento em `learn`, habilidade em `cast`); e o marcador, com `target` (NPC), `mob` (caça) ou `cell` |
 
 - Qualquer etapa aceita `text` (objetivo no HUD), `map` (padrão `overworld`),
   `period` (`manha`, `tarde`, `noite`), `limit` (prazo em minutos do jogo) com
@@ -1963,6 +1996,19 @@ de nada em `dialogues.json`. As antigas, de um objetivo só, ficam em
 - `offer`, `done`, `again`, `lines`, `missing` e `reply` são sempre **listas**.
 - Missão de corte ou guilda também entra na lista `contracts` da sede em
   `data/dialogues.json`; cada uma vale um rank.
+- `equip` e `learn` valem na hora se o jogador já cumpriu; `cast` também, se a
+  barra estiver vazia.
+- `{key:ação}` em `text`, falas e bilhetes vira o botão da ação
+  (`{key:interact}` → `E · A`); `{key:move}` reúne as direções. Não use em
+  `description`.
+- `reveal: [[x, y], …]` abre a névoa do mapa ao longo desse caminho quando a
+  etapa começa.
+- `scenery: [{kind, cell}]` na missão põe peças no mundo até ela ser entregue.
+- **Começo do jogo:** bloco `start` de `data/world_layout.json` (`cell`,
+  `quest`, `title`, `lines`).
+- **Trecho manso:** bloco `calm` do mesmo arquivo (regiões com nível próprio).
+  Em `hunt_sites`, `late: true` com `mob` e `count` cria um grupo sem mudar o
+  resto do mapa. Rode `tools/build_overworld.gd` depois.
 - Artes de `kind`: ver `assets/tiles/quest_props.json`.
 - Contratos do dia: fichas por cidade em `data/contracts.json`.
 

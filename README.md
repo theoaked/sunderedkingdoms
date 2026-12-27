@@ -17,8 +17,8 @@ mago de batalha, feiticeiro, necromante, bruxo, druida, xamã, curandeiro),
 491 nós (109 ativas e 382 passivas) com invisibilidade, armadilhas, investida,
 encantamentos de arma, invocações, transmutação (lobo, urso, corvo, até
 virar o inimigo), portais, maldições, ressurreição… Qualquer item serve
-para qualquer personagem. O mundo tem **100 NPCs** com falas próprias e
-**213 missões** (ver [Missões por etapas](#missões-por-etapas)), além de contratos novos todo dia.
+para qualquer personagem. O mundo tem **101 NPCs** com falas próprias e
+**218 missões** (ver [Missões por etapas](#missões-por-etapas)), além de contratos novos todo dia.
 Os biomas ganharam **11 dungeons** com chefes e baús, **12 lojas**
 novas e **viagem rápida** de carroça e barco. Ver [Testar a
 v9](#testar-a-v9-personagem-sem-classe-e-árvore-livre), [Testar a v7 parte
@@ -139,13 +139,17 @@ Funciona com **teclado + mouse** ou **controle (gamepad)**.
    `−`/`+`, ou escolha uma **Sugestão** (um dos 16 arquétipos) para
    preencher sozinho. O botão **"Começar aventura"** só libera com os 10
    pontos gastos (antes ele mostra "Faltam N pontos").
-2. O personagem aparece na praça do **Bastião do Carvalho** (a cidade
-   inicial, na Floresta). Desde as pendências da v9 a carga do mundo leva
-   **menos de 1 s** (antes ~3 s). O boneco vem com o **kit inicial** das 2
+2. A partida nova começa em **Lenhafria**, um vilarejo a sudoeste do
+   **Bastião do Carvalho**: a carroça em que você viajava quebrou o eixo.
+   O boneco vem com o **kit inicial** das 2
    skills mais altas (ex.: Lâminas → espada enferrujada e armadura de
    couro; Arquearia → arco curto e o Disparo; magia → cajado de carvalho,
    gorro de couro e a Faísca do Vento no clique).
-3. Os NPCs da cidade (Vendedor, Aldeã, Ferreiro, Curandeira, Guarda,
+3. Fale com a **Carreteira Zulmira**, ao lado da estrada. As
+   [missões do vilarejo](#primeiras-missões-lenhafria) apresentam o jogo e
+   terminam com uma carta para o Guarda do Bastião. Nenhuma é obrigatória:
+   a estrada sai pelo norte e segue para leste. No Bastião ficam os NPCs da
+   cidade (Vendedor, Aldeã, Ferreiro, Curandeira, Guarda,
    Mestre Arcano e, desde a v7 parte 5, o **Cocheiro Tomé**, da carroça).
 4. Saindo pelos portões (nas clareiras em volta do Bastião e, mais
    longe, pelo mundo todo): ratos, aranhas, lobos, morcegos, slimes, goblins,
@@ -752,8 +756,8 @@ até você gastar os pontos (ver [HUD](#hud)).
 **livre**: os **16 ramos** (um por arquétipo) estão disponíveis para
 qualquer personagem, e um ponto vale em qualquer ramo. Dados em
 `data/perks/physical.json` (8 ramos físicos) e `data/perks/arcane.json`
-(8 ramos mágicos). A maioria tem 29 talentos. O Necromante tem 32 e o
-Druida tem 53. O [catálogo](docs/catalogo.html) lista as técnicas,
+(8 ramos mágicos). A maioria tem 37 talentos. O Necromante tem 40 e o
+Druida tem 61. O [catálogo](docs/catalogo.html) lista as técnicas,
 passivas, requisitos e os itens que concedem magias.
 
 **Como montar uma especialização**
@@ -770,8 +774,9 @@ passivas, requisitos e os itens que concedem magias.
   O limite total é de 70% de redução.
 - Os identificadores e ranks comprados na v14 continuam válidos.
 - Para regenerar, rode `python tools/build_druid_forms.py`, depois
-  `python tools/build_perks_v14.py` (inclui `build_specializations.py`)
-  e `python tools/build_specialization_icons.py`. Rode
+  `python tools/build_perks_v14.py` (inclui `build_specializations.py` e
+  `build_area_skills.py`), `python tools/build_specialization_icons.py` e
+  `python tools/build_area_art.py`. Rode
   `python tools/build_catalog.py` após mudanças nos dados ou ícones.
 
 Os cinco biomas oferecem 108 novos equipamentos de 22 famílias, com
@@ -854,7 +859,53 @@ que restauram múltiplos recursos. Use os mesmos atalhos das poções simples.
 | Xamã | Natural | Totem da Tempestade, Chamado do Trovão, Forma de Corvo, Revoada de Corvos |
 | Curandeiro | Sagrada | Círculo de Cura, Renovar, Portal (+ Portal de Volta e Ressurreição nos passivos) |
 
-Mecânicas novas (scripts em `scripts/abilities/`):
+### Áreas e efeitos no chão
+
+Cada ramo tem duas habilidades de área além das antigas. A primeira atinge
+tudo de uma vez e abre no **Núcleo** (nível 5). A segunda deixa um efeito
+no chão por alguns segundos e abre no **Avançado** (nível 9).
+
+| Ramo | Área instantânea | Efeito que permanece |
+|---|---|---|
+| Guerreiro | **Vendaval de Aço**: uma cutilada larga varre um leque à frente e faz sangrar por 4 s. | **Ciranda de Lâminas**: espadas giram ao seu redor por 6 s e acompanham seus passos, cortando quem chegar perto. |
+| Cavaleiro | **Marcha de Ferro**: uma onda de choque avança em linha reta. Soma 70% da defesa ao dano e atordoa por 1 s. | **Campo de Escudos**: finca escudos ao redor por 8 s. Inimigos dentro ficam 40% mais lentos; você sofre 12% menos dano enquanto pisar no campo. |
+| Paladino | **Martelos da Alvorada**: cinco martelos de luz caem na área mirada. Cada impacto causa 50% mais dano a mortos-vivos. | **Pilar Solar**: um pilar de luz queima a área mirada por 7 s e cura aliados dentro dele. |
+| Bárbaro | **Fenda da Fúria**: o machado racha o chão em uma linha à frente. Os atingidos ficam 50% mais lentos por 3 s. | **Chão em Fúria**: o solo ao redor treme por 6 s, fere e reduz a velocidade dos inimigos em 35%. |
+| Monge | **Onda de Ki**: duas ondas partem do monge em todas as direções. Cada uma causa 75% do dano do Soco. | **Mandala dos Punhos**: desenha uma mandala por 7 s. Punhos de ki golpeiam os inimigos dentro dela e você recupera 2 de stamina por pulso. |
+| Arqueiro | **Flecha Estilhaçante**: a flecha explode no ponto mirado e espalha farpas que sangram por 4 s. | **Campo Incendiado**: flechas em chamas cobrem a área mirada. O fogo permanece por 6 s e queima quem entrar. |
+| Ladrão | **Bomba de Estilhaços**: arremessa uma bomba que explode na mira e atordoa por 0,8 s. | **Nuvem Tóxica**: quebra um frasco na mira. A nuvem dura 7 s, envenena e reduz a velocidade em 30%. |
+| Assassino | **Leque de Adagas**: lança adagas em todas as direções. Causa 60% a mais em emboscadas ou contra vítimas lentas. | **Véu da Meia-Noite**: cobre a área mirada de sombras por 6 s. Fere, reduz a velocidade em 40% e abre a guarda para golpes pelas costas. |
+| Mago | **Onda Flamejante**: um leque de fogo avança à frente e deixa os inimigos queimando por 3 s. | **Mar de Chamas**: incendeia a área mirada por 7 s. Quem pisa nas chamas continua queimando por 2 s. |
+| Mago de Batalha | **Detonação Arcana**: energia explode ao redor do conjurador. Soma 40% da defesa ao dano. | **Órbita Rúnica**: runas giram ao seu redor por 7 s, seguem seus passos e ferem inimigos próximos. |
+| Feiticeiro | **Chuva de Estrelas**: sete fragmentos caem na área mirada. Cada um explode em um pequeno raio. | **Tempestade Estática**: uma tempestade permanece na mira por 8 s. A cada pulso, raios atingem até três inimigos. |
+| Necromante | **Maré de Ossos**: ossos irrompem em duas ondas ao redor. Os atingidos ficam 40% mais lentos por 2 s. | **Covas Famintas**: mãos mortas brotam na mira por 8 s, seguram os inimigos (60% mais lentos) e drenam 10% do dano. |
+| Bruxo | **Chuva de Enxofre**: cinco brasas profanas caem na área mirada e queimam por 3 s. | **Poça de Corrupção**: uma poça se espalha na mira por 8 s. O dano cresce 10% a cada pulso. |
+| Druida | **Erupção de Espinhos**: espinhos rompem o solo ao redor do druida e fazem sangrar por 4 s. | **Bosque de Espinheiros**: um espinheiro cresce na mira por 9 s. Fere, reduz a velocidade em 45% e cura aliados dentro dele. |
+| Xamã | **Pisada do Trovão**: o chão ressoa ao redor do xamã. Fere e atordoa por 0,9 s. | **Tornado Ancestral**: um tornado nasce na mira e persegue inimigos por 7 s, ferindo tudo o que tocar. |
+| Curandeiro | **Onda Radiante**: uma onda de luz fere inimigos e cura todos os aliados ao redor. | **Jardim de Luz**: flores de luz cobrem a área mirada por 9 s. Ferem inimigos e curam aliados a cada pulso. |
+
+As passivas ligadas a elas valem para **todas** as habilidades em área do
+personagem, inclusive as antigas (Meteoro, Turbilhão, Selo de Brasas,
+Círculo de Cura, maldições, estrepes…):
+
+| Passiva | Por rank | Teto somando os ramos |
+|---|---|---|
+| Raio das habilidades em área | +5% na área instantânea, +4% no efeito do chão | +60% |
+| Duração dos efeitos no chão | +10% | +75% |
+| Força dos efeitos no chão (dano e cura) | +5% ou +6% | +60% |
+| Ritmo dos efeitos no chão (mais pulsos no mesmo tempo) | +5% ou +6% | +40% |
+
+- O painel do talento e o tooltip da barra mostram o raio, em quadrados, e o
+  tempo no chão já com as passivas.
+- Cada personagem mantém até **dois** efeitos da mesma habilidade; o mais
+  antigo sai. Eles somem quando você morre ou troca de mapa.
+- O dano do chão não dispara os efeitos "ao acertar" dos lendários e não
+  provoca criaturas calmas.
+- A lentidão do chão não prolonga um atordoamento.
+
+### Mecânicas das habilidades
+
+Os scripts ficam em `scripts/abilities/`:
 
 - **Invisibilidade** (Sumir): os mobs perdem o aggro por alguns segundos;
   atacar ou usar outra habilidade revela, e o 1º golpe sai mais forte.
@@ -993,8 +1044,8 @@ dourada e a legenda `[Clique · RT]`.
 As magias que disparam flechas têm `"requires_weapon": ["bow"]` no
 spells.json e **só ficam disponíveis com um arco na mão principal**:
 Flecha Simples, Disparo, Flecha Sagrada, Tiro Triplo, Chuva de Flechas
-(básica), Disparo Múltiplo, Chuva de Flechas (habilidade) e Flechas
-Congelantes.
+(básica), Disparo Múltiplo, Chuva de Flechas (habilidade), Flechas
+Congelantes, Leque Polar, Flecha Estilhaçante e Campo Incendiado.
 
 - Sem arco elas **somem da barra**: o slot aparece vazio, mas a magia
   continua guardada nele (o tooltip diz qual) e **volta para o mesmo
@@ -1521,7 +1572,14 @@ entrando por escada). Visão geral (norte em cima):
   porto azul, ruína cinza, vilarejo claro, acampamento vermelho, dungeon
   roxa.
 
-### Bastião do Carvalho (a cidade inicial)
+### Lenhafria (onde o jogo começa)
+
+Vilarejo da Floresta com a barraca do Lenhador Bruno, a Moradora Clara e o
+Estábulo do Toco. Os arredores e a estrada até o Bastião têm criaturas de
+nível 1–2, e o **Mato dos Ratos** fica a sudoeste. Quem cai antes de conhecer
+o Bastião renasce aqui. Partidas salvas continuam onde estavam.
+
+### Bastião do Carvalho (a primeira cidade)
 
 É a cidade das versões anteriores, colada no mundo **sem mudar nada de
 lugar**:
@@ -1797,12 +1855,25 @@ As Ruínas de Valgelo não têm NPCs.
 
 ## Quests
 
-São **213 missões**: 58 pedidos simples em `data/quests.json` e 155 missões por
+São **218 missões**: 58 pedidos simples em `data/quests.json` e 160 missões por
 etapas em `data/quests/`. Você pode aceitar várias de
 uma vez. O painel abaixo do minimapa e os mapas mostram até três objetivos
 por vez. Abra a aba **Missões** do [menu de personagem](#menu-de-personagem-abas)
 e pressione **A**, **Enter** ou clique em uma missão para colocá-la em
 primeiro lugar. O destaque dourado fica salvo com a partida.
+
+### Primeiras missões (Lenhafria)
+
+| Missão | Com quem | O que apresenta |
+|---|---|---|
+| O eixo partido | Carreteira Zulmira | Andar, conversar e interagir |
+| Dentes na carga | Carreteira Zulmira | Equipar, travar a mira, atacar e saquear |
+| Fôlego e juízo | Moradora Clara | Poção, habilidade e talento |
+| Cauda também é moeda | Lenhador Bruno | Vender e comprar |
+| A carta de Lenhafria | Carreteira Zulmira | Haras, mapa e a viagem até o Guarda do Bastião |
+
+O objetivo mostra o botão do teclado e o do controle. O que você já fez conta
+na hora.
 
 ### Missões por etapas
 
@@ -2355,6 +2426,7 @@ falhas**, save isolado):
 | `check_controls_v8.gd` | (v8) ataque padrão, seletor, travar mira, input map sem teclas repetidas | 81 ok |
 | `check_menu_v8.gd` | (v8) menu com abas, inventário, Skills, Missões, loja e saque (com `--shots=`: prints) | 115 ok |
 | `check_road_events.gd` | os 16 encontros do começo ao fim, com cada escolha, ritmo, save no meio e limpeza (com `--shots=`: prints) | 756 ok |
+| `check_opening.gd` (e `_mage`, `_monk`, `_archer`, `_direto`) | joga o começo desde o menu: vilarejo, cinco missões, morte antes da cidade, salvar/carregar e a caminhada até o Bastião; `_direto` vai à cidade no nível 1 sem fazer missões | 0 falhas |
 | `check_mounts.gd` | catálogo e arte das 25 montarias, compra, painel, atalhos, velocidade, golpe que desmonta, transformação, casas e masmorras, missões, save e partida antiga (com `--shots=`: prints) | 2283 ok |
 | `check_stables.gd` | os 13 haras: lote, cercado, tratador, placa, animais à mostra e acesso a pé (com `--shots=`: prints) | 190 ok |
 | `check_city_roads.gd` | portões das cidades, rede de estradas até cidades, vilas, Cripta, Caverna e masmorras, e enquadramento das salas de chefe (com `--shots=`: prints) | 351 ok |
@@ -2368,7 +2440,8 @@ falhas**, save isolado):
 | `check_abilities_v9_t1.gd` | (v9 T1) os 8 ramos físicos: cada habilidade lança e faz efeito | 214 ok |
 | `check_abilities_v9_t2.gd` | (v9 T2) os 8 ramos mágicos: invocações, transmutação, portal, maldições, curas, ressurreição | 118 ok |
 | `check_v9_integration.gd` | (QA v9) 5 personagens criados por pontos jogando com IA de verdade no mundo e em dungeon, portal, mira em alvo liberado, save v3 → v4; falha com qualquer erro de script | 119 ok |
-| `sim_balance_v9.gd` | (QA v9) 9 builds (perfil + árvore + rotação) contra todos os pools e chefes; alerta se uma build for inútil ou trivial | 0 alertas |
+| `check_area_skills.gd` | as 32 habilidades de área: quem está dentro e fora da forma, duração, passivas, limites, cura, proteção e perseguição (com `--shots=`: uma captura de cada) | 91 ok |
+| `sim_balance_v9.gd` | (QA v9) 9 builds (perfil + árvore + rotação) contra todos os pools e chefes; alerta se uma build for inútil ou trivial, ou se uma área nova render menos de 0,45× ou mais de 1,5× a melhor antiga da skill | 0 alertas |
 | `check_weapons_v11.gd` | (v11 W) tipos de arma, itens novos e reclassificados, ordem dano/velocidade, simulação de DPS por família (0 alertas), 2 mãos, dual wield, lança, martelo, crítico, focos, peso, save, UI da mão oposta, loja, kit | 453 ok |
 | `check_v12_slots.gd` | Magias de arco, equipamento, somatórios, passivos, comparação, compatibilidade com saves antigos, 11 espaços de equipamento e 15 itens base | 534 ok |
 | `check_rings.gd` | Ícones e obtenção dos anéis, atalhos do controle, bônus, lançamento das magias concedidas e persistência | 95 ok |
@@ -2414,6 +2487,7 @@ scripts/
 				 ItemEffects, TargetMarker (marcador da mira travada)
   abilities/     (v9) scripts das habilidades "ability" da árvore livre: ability_util e
 				 arcane_util (utilitários), invisibility, weapon_enchant, traps, movement,
+				 area_burst, ground_zone, area_mods, area_art,
 				 strike, volley, shout, counter, summon, transmutation, portal,
 				 portal_gate, curse, heal_area, chain, drain, arcane_strike, arcane_hooks
   allies/        (v9) Ally: invocações com IA (segue o dono, ataca o alvo dele)

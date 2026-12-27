@@ -71,6 +71,12 @@ func _run() -> void:
 	_check(paused and current_scene.has_node("ClassSelect"), "criação de personagem")
 	current_scene.get_node("ClassSelect")._on_chosen("knight")
 	await _wait_frames()
+	for i in 200:
+		if current_scene.get_node("DialoguePanel").visible:
+			break
+		await process_frame
+	_check(current_scene.get_node("DialoguePanel").visible, "bilhete de abertura")
+	await _key(KEY_ENTER)
 	_check(not paused and saves.active_slot == 0, "nova partida sem espaço ativo")
 	state.set_flag("teste", "primeiro")
 	await _key(KEY_F5)

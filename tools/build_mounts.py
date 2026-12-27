@@ -184,6 +184,9 @@ def assemble(species):
             line = []
             for c in range(9):
                 f = cell(src, g * 3 + r, c)
+                # No galope frontal o peito do cavalo vem 2 px à direita da sela.
+                if species == "horse" and view == "south" and g and c:
+                    f = f.transform(f.size, Image.Transform.AFFINE, (1, 0, 2, 0, 1, 0))
                 mx, my = track(idle, f, seat) if c else (0, 0)
                 if view != "east":
                     mx = 0

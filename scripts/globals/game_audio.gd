@@ -8,25 +8,25 @@ const DUNGEONS := {
 	"dg_wyrm":"glacier", "dg_abismo":"abyss", "dg_coracao":"abyss"
 }
 const SPELLS := {
-	"swing": "melee_strike warrior_riposte warrior_execution assassin_backstab assassin_hemorrhage split_edge axe_storm pilfer_blade gloom_fangs blood_moon",
-	"fist": "punch monk_flurry monk_counter_palm still_palm lotus_kick",
+	"swing": "melee_strike warrior_riposte warrior_execution assassin_backstab assassin_hemorrhage split_edge axe_storm pilfer_blade gloom_fangs blood_moon steel_gale blade_circle dagger_fan",
+	"fist": "punch monk_flurry monk_counter_palm still_palm lotus_kick ki_wave fist_mandala",
 	"bow": "arrow_basic arrow_shot",
-	"volley": "triple_shot arrow_rain archer_multishot archer_arrow_rain winter_fan",
-	"arcane": "magic_bolt arcane_strike spectral_blades spellblade mimic runic_forge astral_well",
-	"fire": "fire_bolt fire_form warrior_flame_blade hellhound_form ember_seal cinder_split forge_guard",
-	"wind": "wind_spark whirlwind warrior_charge barbarian_whirl monk_wind_step warrior_roll archer_roll assassin_roll knight_dash barbarian_dash thief_dash meteor",
-	"heal": "heal_self great_heal healing_circle renew blessing paladin_consecrate oasis life_tree sanctum",
+	"volley": "triple_shot arrow_rain archer_multishot archer_arrow_rain winter_fan burning_field",
+	"arcane": "magic_bolt arcane_strike spectral_blades spellblade mimic runic_forge astral_well arcane_burst rune_orbit star_shards",
+	"fire": "fire_bolt fire_form warrior_flame_blade hellhound_form ember_seal cinder_split forge_guard flame_wave sea_of_flames",
+	"wind": "wind_spark whirlwind warrior_charge barbarian_whirl monk_wind_step warrior_roll archer_roll assassin_roll knight_dash barbarian_dash thief_dash meteor ancestral_tornado",
+	"heal": "heal_self great_heal healing_circle renew blessing paladin_consecrate oasis life_tree sanctum radiant_wave garden_of_light solar_pillar",
 	"ward": "holy_arrow arcane_shield mana_shield guardian_aura paladin_divine_shield paladin_devotion_aura dawn_edge star_light",
-	"earth": "ground_slam barbarian_leap paladin_hammer treant_form elder_root_form rupture_ground root_circle shield_quake",
+	"earth": "ground_slam barbarian_leap paladin_hammer treant_form elder_root_form rupture_ground root_circle shield_quake iron_march earth_rift raging_ground thorn_eruption bramble_grove",
 	"ice": "ice_lance frost_nova archer_frost_arrows frost_slime_form prism_shards",
-	"lightning": "chain_lightning monk_thunder_fists lightning_call storm_totem",
+	"lightning": "chain_lightning monk_thunder_fists lightning_call storm_totem static_storm thunder_stomp",
 	"roar": "battle_cry barbarian_war_cry barbarian_blood_rage knight_taunt wyrm_form",
-	"metal": "iron_skin knight_shield_wall knight_shield_bash archer_snare_trap thief_caltrops steel_orbit iron_verdict",
+	"metal": "iron_skin knight_shield_wall knight_shield_bash archer_snare_trap thief_caltrops steel_orbit iron_verdict bulwark_field",
 	"beast": "wolf_form bear_form summon_bear summon_wolf gargoyle_form boar_form jackal_form snow_hunter pact_hound",
-	"shadow": "thief_vanish assassin_shadow_step assassin_shadow_blade shadow_form summon_spectre raven_form spirit_crows wraith_form grave_archon",
-	"curse": "weakness_curse slowing_hex life_drain mana_theft raise_skeleton ossuary bone_guard red_tithe",
-	"poison": "thief_poison_blade spider_form scorpion_form venom_fan", "portal": "town_portal", "coin": "thief_pickpocket",
-	"meteor": "cataclysm"
+	"shadow": "thief_vanish assassin_shadow_step assassin_shadow_blade shadow_form summon_spectre raven_form spirit_crows wraith_form grave_archon midnight_veil",
+	"curse": "weakness_curse slowing_hex life_drain mana_theft raise_skeleton ossuary bone_guard red_tithe bone_wave grasping_graves corruption_pool",
+	"poison": "thief_poison_blade spider_form scorpion_form venom_fan toxic_cloud", "portal": "town_portal", "coin": "thief_pickpocket",
+	"meteor": "cataclysm splinter_arrow shrapnel_bomb brimstone_rain dawn_hammers"
 }
 
 var _rng := RandomNumberGenerator.new()

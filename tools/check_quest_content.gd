@@ -146,6 +146,11 @@ func _check_data(ids: Array) -> void:
 			for w: Array in s.get("waves", []):
 				for m: Dictionary in w:
 					_expect(not mobs.get_mob(m.mob).is_empty(), at + ": criatura da onda")
+			if s.type == "event":
+				_expect(log_.EVENT_TEXT.has(s.event), at + ": acontecimento %s" % s.event)
+				_expect(not s.has("target") or npcs.has(s.target), at + ": NPC do marcador")
+				_expect(not s.has("mob") or not mobs.get_mob(s.mob).is_empty(), at + ": criatura do marcador")
+			_expect(not log_.step_name(s).contains("{"), at + ": tecla desconhecida")
 			for m: Dictionary in s.get("ambush", []):
 				_expect(not mobs.get_mob(m.mob).is_empty(), at + ": emboscada")
 
@@ -277,7 +282,7 @@ func _step(id: String, step: Dictionary, at: String) -> void:
 				world.load_map_now(map)
 				await _wait_frames(4)
 	var mark: Dictionary = target.find_target(self, id, player.global_position)
-	if step.type != "event":
+	if step.type != "event" or step.has("target") or step.has("mob") or step.has("cell"):
 		_expect(not mark.is_empty(), at + ": marcador no mapa")
 	match String(step.type):
 		"talk", "deliver", "choice":
@@ -366,7 +371,7 @@ func _step(id: String, step: Dictionary, at: String) -> void:
 			await _wait_until(func() -> bool: return log_.objective(id) != step or log_.get_status(id) != 1)
 		"event":
 			await _close()
-			bus.world_event.emit(step.event)
+			log_._on_world_event(step.event, String(step.get("detail", "")))
 		"kill":
 			await _close()
 			var enemy: Node = load("res://scripts/enemies/enemy.gd").new()

@@ -145,7 +145,7 @@ func _check_data() -> void:
 		for pid in nodes:
 			var n: Dictionary = nodes[pid]
 			var c := Vector2i(int(n.get("col", -1)), int(n.get("row", -1)))
-			if c.x < 0 or c.x > 4 or c.y < 0 or c.y > 20:
+			if c.x < 0 or c.x > 4 or c.y < 0 or c.y > 24:
 				bad.append("%s fora da grade %s" % [pid, c])
 			if cells.has(c):
 				bad.append("%s na mesma célula de %s" % [pid, cells[c]])

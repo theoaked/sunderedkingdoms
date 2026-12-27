@@ -1,0 +1,14 @@
+{
+	"lenhafria_carreteira_greet": {
+		"lines": [
+			"Trinta anos de estrada e só confio em duas coisas: roda de freixo e gente que chega na hora.",
+			"A estrada para o Bastião sai pelo norte e vira para leste. Quem não larga as pedras não se perde."
+		],
+		"choices": [
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	}
+}

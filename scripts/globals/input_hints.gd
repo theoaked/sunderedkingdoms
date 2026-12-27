@@ -46,6 +46,22 @@ static func pad(action: String) -> String:
 					return "RT"
 	return ""
 
+## Troca `{key:ação}` pelos botões da ação; `{key:move}` reúne as quatro
+## direções. Vale nas etapas das missões, nas falas e nos bilhetes.
+static func fill(text: String) -> String:
+	var at := text.find("{key:")
+	while at >= 0:
+		var end := text.find("}", at)
+		if end < 0:
+			break
+		var action := text.substr(at + 5, end - at - 5)
+		var shown := hint(action)
+		if action == "move":
+			shown = "%s · analógico esquerdo" % "".join(["move_up", "move_left", "move_down", "move_right"].map(key))
+		text = text.substr(0, at) + shown + text.substr(end + 1)
+		at = text.find("{key:", at + shown.length())
+	return text
+
 ## "tecla · controle" (o que existir).
 static func hint(action: String) -> String:
 	var parts: Array[String] = []

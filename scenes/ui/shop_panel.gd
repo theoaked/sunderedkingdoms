@@ -323,6 +323,8 @@ func _on_buy_pressed(item_id: String, price: int) -> void:
 		_player_inventory.add_item("gold_coin", price)
 		push_warning("Inventário cheio: compra cancelada.")
 		EventBus.toast_requested.emit("Inventário cheio — compra cancelada.")
+		return
+	EventBus.world_event.emit("buy")
 
 func _on_sell_pressed(item_id: String, unit_price: int) -> void:
 	if ItemDB.is_legendary(item_id):
@@ -334,6 +336,7 @@ func _sell(item_id: String, unit_price: int) -> void:
 	if _player_inventory == null or not _player_inventory.remove_item(item_id, 1):
 		return
 	_player_inventory.add_item("gold_coin", unit_price)
+	EventBus.world_event.emit("sell")
 
 # --- confirmação de venda de lendário -----------------------------------------
 

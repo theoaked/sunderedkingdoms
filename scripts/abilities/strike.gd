@@ -68,9 +68,16 @@ static func _spin_tick(caster: Node, spell: Dictionary, stats: Stats, serial: in
 	if not _alive(caster, serial):
 		return
 	var body := caster as Node2D
-	VFX.spawn("whirlwind", body.global_position, {"radius": 44.0})
+	# Passivas de raio (area_mods.gd) levam o giro além dos 8 quadrados em volta.
+	var reach := 44.0 * float(spell.get("area_mult", 1.0))
+	VFX.spawn("whirlwind", body.global_position, {"radius": reach})
 	U.play(caster, "play_attack", Vector2.RIGHT.rotated(randf() * TAU))
-	for e in U.enemies_in_cells(caster.get_tree(), U.ring_cells(body)):
+	var around := U.enemies_in_cells(caster.get_tree(), U.ring_cells(body))
+	if reach > 44.0:
+		for e in U.enemies_in_radius(caster.get_tree(), body.global_position, reach):
+			if not around.has(e):
+				around.append(e)
+	for e in around:
 		_apply(caster, spell, stats, e, 1.0)
 
 static func _flurry_tick(caster: Node, spell: Dictionary, stats: Stats, dir: Vector2, serial: int = -1) -> void:

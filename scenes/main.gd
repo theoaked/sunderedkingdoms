@@ -35,7 +35,18 @@ func _enter_tree() -> void:
 	RoadEvents.reset()
 	Mounts.reset()
 
+## Partida nova do menu: começa em `start` de data/world_layout.json (célula,
+## bilhete de abertura e missão), não no PlayerSpawn. A cena aberta direto,
+## as ferramentas e os saves não passam por aqui.
+func _opening() -> Dictionary:
+	if start_slot != 0:
+		return {}
+	return JSON.parse_string(FileAccess.get_file_as_string(Respawn.LAYOUT)).get("start", {})
+
 func _ready() -> void:
+	var opening := _opening()
+	if not opening.is_empty():
+		$Player.begin_at(Vector2i(int(opening.cell[0]), int(opening.cell[1])))
 	# Mapa inicial (World = world_overworld). O WorldManager troca este nó por
 	# outro mapa (crypt/cave) via MapExit ou no load do save.
 	EventBus.map_changed.connect(_sync_depth_order)
@@ -78,6 +89,15 @@ func _on_character_created(skills: Dictionary) -> void:
 	if player and player.has_method("start_new_character"):
 		player.start_new_character(skills)
 	get_tree().paused = false
+	var opening := _opening()
+	if not opening.is_empty():
+		QuestLog.start_quest(opening.quest)
+		# O bilhete pausa o jogo: antes, o vilarejo e o minimapa se montam.
+		await get_tree().create_timer(0.6, false).timeout
+		while is_inside_tree() and get_tree().paused:
+			await get_tree().process_frame
+		if is_inside_tree():
+			EventBus.note_requested.emit(opening.title, opening.lines)
 
 func _unhandled_input(event: InputEvent) -> void:
 	if WorldManager.is_changing():

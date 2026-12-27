@@ -115,6 +115,8 @@ const NAME_COLORS := {
 
 ## Ícone da passiva pelo 1º efeito com ícone ("item:id" / "spell:id").
 const EFFECT_ICONS := {
+	"area_radius_pct": "spell:area_reach", "zone_duration_pct": "spell:zone_linger",
+	"zone_power_pct": "spell:zone_force", "zone_rate_pct": "spell:zone_pace",
 	"technique_cooldown_pct": "spell:quick_recovery",
 	"max_hp": "item:health_potion", "hp_regen": "item:healing_herb", "kill_heal": "spell:heal_self",
 	"max_mana": "item:mana_potion", "mana_regen": "item:small_mana_potion", "kill_mana": "spell:mana_theft",
@@ -1753,6 +1755,10 @@ func _active_rank_text(perk_id: String, sp: Dictionary, rank: int) -> String:
 		parts.append("recarga %s s" % _num(float(sp.get("cooldown", 0)) * float(rm["cooldown"])))
 	if absf(float(sc.get("duration_pct", 0.0))) > 0.0001:
 		parts.append("duração %d%%" % int(round(float(rm["duration"]) * 100.0)))
+	# Raio e tempo no chão já com as passivas compradas.
+	var area := PerkSystem.AreaMods.describe(PerkSystem.AreaMods.apply(sp, PerkSystem.area_factors()))
+	if not area.is_empty():
+		parts.append(area)
 	return ", ".join(parts)
 
 ## Texto do nó (tooltip / painel de detalhes).

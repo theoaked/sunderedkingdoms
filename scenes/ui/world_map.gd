@@ -141,6 +141,7 @@ func on_tab_shown() -> void:
 	_center_pending = _view.size.x <= 1.0
 	center_on_player()
 	_view.queue_redraw()
+	EventBus.world_event.emit("map")
 
 func on_tab_hidden() -> void:
 	_drag = false

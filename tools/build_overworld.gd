@@ -391,6 +391,7 @@ func _run() -> int:
 	# Os grupos de caça escolhem o lugar antes da fauna sorteada.
 	_place_hunts()
 	_place_spawners()
+	_place_hunts(true)
 	_step("spawners (%d)" % _spawners.size())
 	# Vêm depois dos sorteios: o resto do mundo não sai do lugar.
 	_expand_south()
@@ -1957,9 +1958,16 @@ func _spawn_ok_relaxed(g: Vector2i) -> bool:
 func _town_cell(px: Vector2) -> Vector2i:
 	return Vector2i((px / TILE).floor())
 
-func _place_hunts() -> void:
+## `late` no layout: grupo posto depois da fauna sorteada, para um grupo novo
+## não mudar o mapa inteiro. Ele diz `mob` e `count` em vez de ler a missão.
+func _place_hunts(late := false) -> void:
 	var quests: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(QUESTS_PATH))
 	var mobs: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/mobs.json"))
+	if late:
+		for site: Dictionary in _layout.get("hunt_sites", []):
+			if site.get("late", false):
+				_place_hunt(site, quests, mobs, {})
+		return
 	var moved := {}
 	for site: Dictionary in _layout.get("hunt_sites", []):
 		for n: String in site.get("nodes", []):
@@ -1971,7 +1979,8 @@ func _place_hunts() -> void:
 	print("=== grupos de caça")
 	var covered := {}
 	for site: Dictionary in _layout.get("hunt_sites", []):
-		_place_hunt(site, quests, mobs, covered)
+		if not site.get("late", false):
+			_place_hunt(site, quests, mobs, covered)
 	for qid: String in quests:
 		var q: Dictionary = quests[qid]
 		if String(q.get("objective", {}).get("type", "")) == "kill" and not q.has("marker_map") and not covered.has(qid):
@@ -1983,9 +1992,9 @@ func _place_hunts() -> void:
 func _place_hunt(site: Dictionary, quests: Dictionary, mobs: Dictionary, covered: Dictionary) -> void:
 	var id := String(site["id"])
 	var center := _v2(site["cell"])
-	var mob := ""
-	var asked := 0
-	for qid: String in site["quests"]:
+	var mob := String(site.get("mob", ""))
+	var asked := int(site.get("count", 0))
+	for qid: String in site["quests"] if mob.is_empty() else []:
 		var o: Dictionary = quests.get(qid, {}).get("objective", {})
 		if String(o.get("type", "")) != "kill" or (not mob.is_empty() and String(o["target"]) != mob):
 			push_error("hunt_sites: %s não serve à missão %s (abate de uma única espécie)" % [id, qid])
@@ -3460,6 +3469,10 @@ func _write_regions() -> int:
 		out.append({"id": "ow_pass_%s" % p["id"], "name": String(p["name"]), "map": "overworld", "biome": "cataclysm",
 			"level": _region_level("cataclysm", "pass"), "loot_tier": _region_tier("cataclysm", "pass"), "priority": 15,
 			"rects": [[rc.position.x, rc.position.y, rc.size.x, rc.size.y]]})
+	# Trechos mais mansos que o bioma em volta (começo do jogo).
+	for c: Dictionary in _layout.get("calm", []):
+		out.append({"id": c.id, "name": c.name, "map": "overworld", "biome": c.biome, "level": c.level,
+			"loot_tier": int(c.loot_tier), "priority": int(c.priority), "rects": c.rects})
 	out.append_array(town)
 	# Fundo: bioma x faixa por chunk, retângulos fundidos.
 	var cw := (W + REGION_CHUNK - 1) / REGION_CHUNK

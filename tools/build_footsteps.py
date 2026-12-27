@@ -117,23 +117,6 @@ def build():
         put(a, rand(0, .13), bubble * env(x, .004, .027), rand(.24, .37))
     save("gait_ooze", a)
 
-    # Montarias. Casco: estalo oco e curto. Camelo: almofada larga na areia.
-    # Lagarto: patas com unhas raspando.
-    a = np.zeros_like(x)
-    for onset, level in [(0, 1), (.062, .72), (.121, .86)]:
-        put(a, onset, tap(x, 150) * .7 + mode(x, 390, .026, (1, 1.83, 3.1)) * .8, level)
-    save("gait_hooves", a, .17)
-
-    a = tap(x, 92)
-    put(a, .094, tap(x, 108), .7)
-    a += .4 * noise(x, 300, 1100) * env(x, .012, .06)
-    save("gait_pads", a)
-
-    a = tap(x, 128)
-    put(a, .07, tap(x, 150), .7)
-    grains(a, 26, .13, 1500, 5200, .3)
-    save("gait_claws", a)
-
     # Assobio de chamar a montaria: duas notas que sobem.
     y = t(.52)
     a = np.zeros_like(y)

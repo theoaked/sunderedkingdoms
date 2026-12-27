@@ -95,7 +95,8 @@ func _run() -> void:
 		for nid in _g("PerkSystem").get_nodes(t):
 			var n: Dictionary = _g("PerkSystem").get_nodes(t)[nid]
 			# v10: dash/rolamento (evade.gd) são conferidos em check_v10.gd.
-			if String(n.get("type", "")) == "active" and not String(_g("SpellDB").get_spell(String(n["spell"])).get("script", "")).ends_with("evade.gd"):
+			# Áreas e zonas (area_burst.gd, ground_zone.gd): check_area_skills.gd.
+			if String(n.get("type", "")) == "active" and not String(_g("SpellDB").get_spell(String(n["spell"])).get("script", "")).get_file() in ["evade.gd", "area_burst.gd", "ground_zone.gd"]:
 				all_ids.append(String(n["spell"]))
 	var missing: Array = all_ids.filter(func(s): return not _tested.has(s))
 	_check(missing.is_empty(), "todas as %d habilidades testadas (faltando: %s)" % [all_ids.size(), missing])

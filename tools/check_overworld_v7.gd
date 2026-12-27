@@ -342,8 +342,9 @@ func _check_game() -> void:
 			if not ids.has(String(sp.mob_id)) or mobs.get_mob(String(sp.mob_id)).is_empty():
 				bad_pool += 1
 			var rid := String(r.get("id", ""))
-			var expect_ok := rid == "ow_" + pool or (pool.ends_with("_tribe") and rid.begins_with("ow_camp_")) \
-				or (pool == "snow_ruin" and rid.begins_with("ow_ruin_")) or (pool == "cataclysm_pass" and rid.begins_with("ow_pass_"))
+			var expect_ok: bool = rid == "ow_" + pool or (pool.ends_with("_tribe") and rid.begins_with("ow_camp_")) \
+				or (pool == "snow_ruin" and rid.begins_with("ow_ruin_")) or (pool == "cataclysm_pass" and rid.begins_with("ow_pass_")) \
+				or _layout.get("calm", []).any(func(c: Dictionary) -> bool: return c.id == rid and pool.begins_with(c.biome))
 			if not expect_ok:
 				bad_region += 1
 				printerr("pool %s em região %s (%s)" % [pool, rid, sp.name])

@@ -1,0 +1,160 @@
+extends Node2D
+## Efeito que permanece no chão (data/spells/area_skills.json, `zone: true`).
+## Dura `duration` s e, a cada `every` s, atinge quem estiver no `radius`.
+##
+##  - fica no ponto mirado (`at_aim`), sob o dono, acompanha o dono (`follow`)
+##    ou persegue o inimigo mais próximo a `seek` px/s;
+##  - `targets`: no máximo esse número de inimigos por pulso, com um raio em cada;
+##  - `slow`: fator de velocidade; `dot` {element, dps, duration};
+##  - `heal`: cura o dono e os aliados dentro; `drain`: devolve parte do dano;
+##  - `guard`: modificadores do dono enquanto ele estiver dentro;
+##  - `restore` {stamina, mana}: recurso por pulso em que atingiu alguém;
+##  - `ramp`: cada pulso soma essa fração ao dano.
+## O dano não passa pelos efeitos "ao acertar" dos itens: um pulso repetido em
+## muitos inimigos multiplicaria o bônus fixo de uma arma lendária.
+## Mobs calmos não são provocados por uma zona que passa por eles.
+
+const U := preload("res://scripts/abilities/ability_util.gd")
+const Arcane := preload("res://scripts/abilities/arcane_util.gd")
+const Burst := preload("res://scripts/abilities/area_burst.gd")
+const Art := preload("res://scripts/abilities/area_art.gd")
+const DayLight := preload("res://scripts/world/day_light.gd")
+## Zonas simultâneas da mesma magia por dono; a mais antiga sai.
+const MAX_SAME := 2
+const FADE := 0.45
+const HUNT := 220.0
+
+var source: Node2D
+var stats: Stats
+var spell: Dictionary
+var radius := 64.0
+var left := 0.0
+var age := 0.0
+var pulses := 0
+var _next := 0.0
+var _serial := 0
+var _props: Array = []
+
+static func cast(caster: Node, definition: Dictionary, attributes: Stats, dir: Vector2, target: Vector2) -> void:
+	var body := caster as Node2D
+	var world := Arcane.world_parent(caster.get_tree())
+	var same := world.get_children().filter(func(n): return n.get_script() == load("res://scripts/abilities/ground_zone.gd") \
+		and not n.is_queued_for_deletion() and n.source == caster and n.spell.name == definition.name)
+	while same.size() >= MAX_SAME:
+		same.pop_front().queue_free()
+	var zone := new()
+	zone.source = body
+	zone.stats = attributes
+	zone.spell = definition
+	zone.radius = float(definition.radius)
+	zone.left = float(definition.duration)
+	zone._serial = VFX.map_serial()
+	zone.z_index = -1
+	world.add_child(zone)
+	zone.global_position = body.global_position
+	if definition.get("at_aim", false):
+		zone.global_position += (target - body.global_position).limit_length(float(definition.get("range", 200.0)))
+	if definition.get("light", false):
+		var c := Arcane.color_of(definition.color)
+		DayLight.add_light(zone, Vector2.ZERO, zone.radius * 1.5, c)
+	var track := String(definition.get("skill_track", "magic"))
+	if track != "magic":
+		U.play(caster, "play_shoot" if track == "ranged" else "play_attack", dir)
+
+func _ready() -> void:
+	add_to_group("ground_zone")
+	texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	_props = Art.scatter(radius, String(spell.theme))
+
+func _process(delta: float) -> void:
+	if not is_instance_valid(source) or not is_instance_valid(stats) or stats.is_dead or _serial != VFX.map_serial():
+		queue_free()
+		return
+	age += delta
+	left -= delta
+	if spell.get("follow", false):
+		global_position = source.global_position
+	elif spell.has("seek"):
+		_hunt(delta)
+	# Um tique que cai junto com o fim ainda conta.
+	while _next <= age and _next < float(spell.duration) - 0.001:
+		_next += float(spell.every)
+		pulse()
+	if left <= 0.0:
+		queue_free()
+		return
+	queue_redraw()
+
+func _hunt(delta: float) -> void:
+	var best: Node2D = null
+	var best_d := HUNT
+	for enemy in _enemies(HUNT):
+		var d := enemy.global_position.distance_to(global_position)
+		if d < best_d:
+			best = enemy
+			best_d = d
+	if best:
+		global_position = global_position.move_toward(best.global_position, float(spell.seek) * delta)
+
+func _enemies(reach: float) -> Array[Node2D]:
+	return U.enemies_in_radius(get_tree(), global_position, reach).filter(func(e): return not Enemy.node_is_calm(e))
+
+func pulse() -> void:
+	var grow := 1.0 + float(spell.get("ramp", 0.0)) * pulses
+	pulses += 1
+	var inside := global_position.distance_to(source.global_position) <= radius
+	if inside and spell.has("guard"):
+		stats.add_timed_modifier(spell.guard, float(spell.every))
+	if spell.has("heal"):
+		var amount := Arcane.scaled_amount(source, stats, spell, float(spell.heal), .1)
+		Burst.heal_allies(source, global_position, radius, roundi(amount * (1.0 + stats.get_mod("heal_power"))))
+	var found := _enemies(radius)
+	if spell.has("targets"):
+		found.shuffle()
+		found = found.slice(0, int(spell.targets))
+	var drained := 0
+	for enemy in found:
+		drained += _strike(enemy, grow)
+	if drained > 0 and spell.has("drain"):
+		stats.heal(maxi(1, roundi(drained * (float(spell.drain) + stats.get_mod("drain_power") * .3))))
+	if inside and not found.is_empty() and spell.has("restore"):
+		stats.gain_stamina(float(spell.restore.get("stamina", 0)))
+		stats.gain_mana(float(spell.restore.get("mana", 0)))
+
+func _strike(enemy: Node2D, grow: float) -> int:
+	var life := enemy.get_node("Stats") as Stats
+	var base := -1
+	if spell.has("defense_scale"):
+		base = roundi(float(spell.damage) + stats.get_total_defense() * float(spell.defense_scale))
+	var amount := U.damage(source, spell, stats, float(spell.get("mult", 1.0)) * grow, base)
+	VFX.mark_hit_crit(enemy, stats.last_hit_crit)
+	VFX.mark_hit_element(enemy, String(spell.get("element", "")))
+	if spell.has("targets"):
+		Arcane.bolt(enemy.global_position + Vector2(randf_range(-14, 14), -120), enemy.global_position, Arcane.color_of(spell.color))
+	else:
+		VFX.mark_hit_dot(enemy)
+	var before := life.hp
+	life.take_damage(amount, source)
+	if life.is_dead:
+		return before
+	if spell.has("slow"):
+		_slow(enemy)
+	if spell.has("dot"):
+		ItemEffects.apply_burn(enemy, String(spell.dot.element), float(spell.dot.dps) * U.power(stats, spell), float(spell.dot.duration))
+	return before - life.hp
+
+## O inimigo guarda o fator mais forte até o tempo acabar. Renovar por cima
+## de um atordoamento o prolongaria enquanto a zona durasse.
+func _slow(enemy: Node2D) -> void:
+	var factor := float(spell.slow)
+	if not enemy.has_method("apply_slow"):
+		return
+	if "_slow_factor" in enemy and "_slow_time" in enemy and float(enemy.get("_slow_time")) > 0.0 \
+			and float(enemy.get("_slow_factor")) < factor - 0.01:
+		return
+	enemy.apply_slow(factor, float(spell.every) + 0.25)
+
+func _draw() -> void:
+	var fade := minf(clampf(age / 0.25, 0.0, 1.0), clampf(left / FADE, 0.0, 1.0))
+	var beat := 1.0 - clampf((age - (_next - float(spell.every))) / float(spell.every), 0.0, 1.0)
+	Art.zone(self, spell, radius, age, fade, beat, _props)

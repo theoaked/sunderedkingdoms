@@ -289,6 +289,7 @@
 		],
 		"lenhafria": [
 			{"id": "lenhafria_mercador", "name": "Lenhador Bruno", "at": [-2, 2], "dialogue": "lenhafria_mercador_greet", "shop": "vila_floresta"},
+			{"id": "lenhafria_carreteira", "name": "Carreteira Zulmira", "at": [2, 6], "dialogue": "lenhafria_carreteira_greet"},
 			{"id": "lenhafria_moradora", "name": "Moradora Clara", "at": [-2, -5], "dialogue": "lenhafria_moradora_greet"}
 		],
 		"trigal": [
@@ -396,8 +397,23 @@
 	"clearings": [
 		{ "_doc": "Clareira ao sul do Bastião usada pelos testes de combate: caminhável, sem objetos, marcos nem encontros.", "cell": [12, 42], "half": [9, 6] }
 	],
+	"calm": [
+		{"id": "ow_lenhafria_arredores", "name": "Arredores de Lenhafria", "biome": "forest", "level": [1, 2], "loot_tier": 1, "priority": 8, "rects": [[-128, 58, 44, 62]]},
+		{"id": "ow_lenhafria_estrada", "name": "Estrada de Lenhafria", "biome": "forest", "level": [1, 2], "loot_tier": 1, "priority": 8, "rects": [[-100, 48, 16, 10], [-84, 42, 46, 22]]}
+	],
+	"start_doc": "Partida nova do menu (scenes/main.gd): célula, bilhete de abertura e missão que já começa ativa.",
+	"start": {
+		"cell": [-105, 95],
+		"quest": "inicio_eixo",
+		"title": "A estrada para o Bastião",
+		"lines": [
+			"Três dias de carroça desde o sul, com a promessa de trabalho no Bastião do Carvalho. No terceiro, à vista dos telhados de Lenhafria, o eixo partiu.",
+			"Ninguém se machucou. A carga rolou para o mato e a Carreteira Zulmira já está xingando a estrada em voz alta. ({key:move})"
+		]
+	},
 	"hunt_sites_doc": "Grupos de caça das missões de abate no mundo aberto. A espécie e a quantidade vêm de data/quests.json (campo quests): comum = maior quantidade pedida + 1, elite = quantidade pedida, com os pontos bem separados. cell/radius: referência e raio em células; bands: faixas do bioma em que os pontos podem cair (road, wild, deep, pass, rim, core; ruin e tribe = dentro da ruína ou do acampamento; town = arredores do Bastião, entre a muralha e a borda do bloco da cidade). nodes: pontos antigos da cidade que passam a fazer parte do grupo (mantêm o nome do nó). Reservados antes da fauna sorteada. Saída: metadata/hunt_site nos pontos e data/hunt_sites.json; cobertura no console do gerador e em tools/check_hunt_sites.gd.",
 	"hunt_sites": [
+		{"id": "toca_lenhafria", "name": "Mato dos Ratos", "biome": "forest", "bands": ["road"], "cell": [-112, 107], "radius": 13, "quests": ["inicio_ratos"], "mob": "rat", "count": 4, "late": true},
 		{ "id": "clareira_ratos", "name": "Clareira dos Ratos", "biome": "forest", "bands": ["town"], "cell": [-10, 36], "radius": 13, "quests": ["rat_problem"], "nodes": ["RatSpawn1", "RatSpawn2", "RatSpawn3"] },
 		{ "id": "clareira_norte", "name": "Clareira do Norte", "biome": "forest", "bands": ["town"], "cell": [-4, -36], "radius": 16, "quests": ["bell_bats"], "nodes": ["BatSpawn1", "BatSpawn2"] },
 		{ "id": "bosque_lobos", "name": "Bosque dos Lobos", "biome": "forest", "bands": ["road"], "cell": [-12, -62], "radius": 15, "quests": ["market_guilda_bastiao_1", "wolf_hunt"], "nodes": ["WolfSpawn1", "WolfSpawn2"] },

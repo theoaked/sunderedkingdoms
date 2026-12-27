@@ -619,6 +619,7 @@
 		"corvos_mercador": {"native": true, "layers": ["pl_npc_merchant_bastiao"]},
 		"corvos_pescadora": {"native": true, "layers": ["pl_npc_villager_bastiao"]},
 		"corvos_guarda": {"native": true, "layers": ["pl_npc_guard_bastiao"]},
+		"lenhafria_carreteira": {"native": true, "layers": ["pl_npc_villager_altarrubra"]},
 		"lenhafria_mercador": {"native": true, "layers": ["pl_npc_merchant_bastiao"]},
 		"lenhafria_moradora": {"native": true, "layers": ["pl_npc_villager_bastiao"]},
 		"trigal_mercador": {"native": true, "layers": ["pl_npc_merchant_altarrubra"]},

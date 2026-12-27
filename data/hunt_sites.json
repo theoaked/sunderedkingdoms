@@ -23,6 +23,7 @@
 		"fogueira_soterrada": {"name":"Fogueira Soterrada","map":"overworld","biome":"snow","mob_id":"ice_troll","quests":["market_guilda_fortefrio_2"],"center":[128,-264],"radius":18,"count":2,"points":[[112,-257],[136,-268]]},
 		"ruinas_valgelo": {"name":"Ruínas de Valgelo","map":"overworld","biome":"snow","mob_id":"frost_wraith","quests":["ruin_lanterns"],"center":[390,-240],"radius":18,"count":6,"points":[[376,-242],[383,-235],[379,-227],[406,-237],[387,-228],[397,-225]]},
 		"cordas_partidas": {"name":"Montanhas da Corda Partida","map":"overworld","biome":"snow","mob_id":"yeti","quests":["fallen_ropes"],"center":[240,-288],"radius":18,"count":2,"points":[[226,-285],[257,-286]]},
-		"rastro_cinzas": {"name":"Rastro nas Cinzas","map":"overworld","biome":"cataclysm","mob_id":"hellhound","quests":["ash_hounds"],"center":[512,-196],"radius":17,"count":6,"points":[[508,-201],[513,-183],[522,-193],[516,-211],[525,-203],[508,-192]]}
+		"rastro_cinzas": {"name":"Rastro nas Cinzas","map":"overworld","biome":"cataclysm","mob_id":"hellhound","quests":["ash_hounds"],"center":[512,-196],"radius":17,"count":6,"points":[[508,-201],[513,-183],[522,-193],[516,-211],[525,-203],[508,-192]]},
+		"toca_lenhafria": {"name":"Mato dos Ratos","map":"overworld","biome":"forest","mob_id":"rat","quests":["inicio_ratos"],"center":[-112,107],"radius":13,"count":5,"points":[[-118,109],[-111,107],[-109,115],[-102,114],[-125,107]]}
 	}
 }
