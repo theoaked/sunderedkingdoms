@@ -170,3 +170,7 @@ func _check_map_preview() -> void:
 	_check(not debug.reveal_map and map._fog_tex != null and not map._info.text.contains("Mapa revelado"), "volta da névoa")
 	_check(fog.serialize().maps.overworld == seen.maps.overworld, "descobertas do mundo preservadas")
 	await _shot("mapa_normal")
+	map.close()
+	current_scene.queue_free()
+	root.get_node("GameAudio").stop_all()
+	await create_timer(0.2, true, false, true).timeout
