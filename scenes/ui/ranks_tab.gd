@@ -1,0 +1,159 @@
+extends HBoxContainer
+## Reputação em cada corte e guilda. As missões e o estoque usam as mesmas
+## regras dos intendentes, inclusive quando se abre uma partida antiga.
+
+const TAB_ID := "ranks"
+const GREEN := Color("296123")
+const GOLD := Color("ffd75a")
+var _list := VBoxContainer.new()
+var _details := VBoxContainer.new()
+var _buttons := {}
+var _selected := ""
+
+func _init() -> void:
+	name = "RanksTab"
+	add_theme_constant_override("separation", 16)
+	var scroll := ScrollContainer.new()
+	scroll.custom_minimum_size.x = 390
+	scroll.follow_focus = true
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	add_child(scroll)
+	_list.size_flags_horizontal = SIZE_EXPAND_FILL
+	scroll.add_child(_list)
+	_details.size_flags_horizontal = SIZE_EXPAND_FILL
+	_details.add_theme_constant_override("separation", 8)
+	add_child(_details)
+
+func get_tab_content() -> Control:
+	return self
+
+func on_tab_shown() -> void:
+	if _buttons.is_empty():
+		for guild in [false, true]:
+			_label(_list, "Guildas" if guild else "Cidades", &"TitleLabel")
+			for id in Reputation.factions():
+				if id.begins_with("market_guilda_") == guild:
+					_add_faction(id)
+	for id: String in _buttons:
+		var button: Button = _buttons[id]
+		button.text = Reputation.title(id).trim_prefix("Guilda · ")
+		button.get_node("Rank").text = "%d / %d" % [Reputation.rank(id), Reputation.quest_ids(id).size()]
+	if _selected.is_empty():
+		_selected = _buttons.keys()[0]
+	_show_faction(_selected)
+	UIFocus.grab_deferred(_buttons[_selected])
+
+func _add_faction(id: String) -> void:
+	var button := Button.new()
+	button.custom_minimum_size.y = 40
+	button.alignment = HORIZONTAL_ALIGNMENT_LEFT
+	button.toggle_mode = true
+	button.focus_entered.connect(_show_faction.bind(id))
+	button.pressed.connect(_show_faction.bind(id))
+	_list.add_child(button)
+	var rank := _label(button, "", &"LightLabel")
+	rank.name = "Rank"
+	rank.set_anchors_and_offsets_preset(PRESET_FULL_RECT)
+	rank.offset_right = -14
+	rank.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	rank.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	rank.mouse_filter = MOUSE_FILTER_IGNORE
+	_buttons[id] = button
+
+func _show_faction(id: String) -> void:
+	_selected = id
+	for key in _buttons:
+		var button: Button = _buttons[key]
+		button.set_pressed_no_signal(key == id)
+		button.get_node("Rank").modulate = GOLD if key == id else Color.WHITE
+	for child in _details.get_children():
+		_details.remove_child(child)
+		child.queue_free()
+	var level := Reputation.rank(id)
+	var quests := Reputation.quest_ids(id)
+	var guild := id.begins_with("market_guilda_")
+	var header := HBoxContainer.new()
+	_details.add_child(header)
+	# Retrato frontal da sentinela local, extraído do atlas de caminhada.
+	var city := id.trim_prefix("market_guilda_").trim_prefix("court_")
+	var portrait := AtlasTexture.new()
+	portrait.atlas = load("res://assets/chars/pl_npc_%s_%s.png" % ["patrol" if guild else "watch", city])
+	var side := portrait.atlas.get_height() / 4.0
+	portrait.region = Rect2(0, 2 * side, side, side)
+	_icon(header, portrait, 88)
+	var title := VBoxContainer.new()
+	title.size_flags_vertical = SIZE_SHRINK_CENTER
+	header.add_child(title)
+	_label(title, Reputation.title(id), &"TitleLabel")
+	_label(title, "Rank %d  ·  %s" % [level, Reputation.rank_name(id, level)], &"HeaderLabel")
+	var giver := String(QuestDB.get_quest(quests[0]).get("return_to", ""))
+	_label(_details, giver, &"MutedLabel")
+	_details.add_child(HSeparator.new())
+	var items := Reputation.stock(id)
+	for i in quests.size():
+		var card := PanelContainer.new()
+		card.theme_type_variation = &"InsetPanel"
+		card.size_flags_vertical = SIZE_EXPAND_FILL
+		_details.add_child(card)
+		var body := VBoxContainer.new()
+		body.size_flags_vertical = SIZE_SHRINK_CENTER
+		card.add_child(body)
+		var row := HBoxContainer.new()
+		body.add_child(row)
+		var rank := _label(row, "Rank %d  ·  %s" % [i + 1, Reputation.rank_name(id, i + 1)], &"HeaderLabel")
+		rank.size_flags_horizontal = SIZE_EXPAND_FILL
+		var unlocked := level >= i + 1
+		var status := _label(row, "Compra liberada" if unlocked else "Bloqueado", &"MutedLabel")
+		if unlocked:
+			status.add_theme_color_override("font_color", GREEN)
+		var quest := quests[i]
+		var progress := "A iniciar"
+		match QuestLog.get_status(quest):
+			QuestLog.Status.ACTIVE: progress = QuestLog.describe_progress(quest)
+			QuestLog.Status.COMPLETABLE: progress = "Volte para entregar"
+			QuestLog.Status.COMPLETED: progress = "Concluída"
+		_label(body, "%s  ·  %s" % [QuestDB.get_quest(quest).name, progress])
+		for entry: Dictionary in items:
+			if int(entry.rank) == i + 1:
+				_reward(body, entry)
+	var vendor := "Intendente da guilda" if guild else "Intendente da corte"
+	var room := "na sala da guilda" if guild else "no palácio"
+	_label(_details, "Cada entrega libera um item. Procure o %s %s." % [vendor, room], &"MutedLabel")
+
+func _reward(parent: Control, entry: Dictionary) -> void:
+	var item := String(entry.item_id)
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", 12)
+	parent.add_child(row)
+	_icon(row, SpriteLookup.for_item(item), 52)
+	var description := VBoxContainer.new()
+	description.size_flags_horizontal = SIZE_EXPAND_FILL
+	row.add_child(description)
+	var title := _label(description, ItemDB.get_item(item).name)
+	title.add_theme_color_override("font_color", Color(ItemDB.tier_color(item)))
+	var stats := ItemDB.equip_summary(item)
+	if not stats.is_empty():
+		_label(description, stats, &"MutedLabel")
+	var effects := RichTextLabel.new()
+	effects.bbcode_enabled = true
+	effects.fit_content = true
+	effects.scroll_active = false
+	effects.text = "   ".join(ItemEffects.describe_lines(ItemDB.get_effects(item)))
+	description.add_child(effects)
+	_label(row, "%d ouro" % int(entry.price), &"HeaderLabel")
+
+func _label(parent: Control, caption: String, style := &"") -> Label:
+	var label := Label.new()
+	label.theme_type_variation = style
+	label.text = caption
+	parent.add_child(label)
+	return label
+
+func _icon(parent: Control, texture: Texture2D, side: int) -> void:
+	var icon := TextureRect.new()
+	icon.texture = texture
+	icon.texture_filter = TEXTURE_FILTER_NEAREST
+	icon.custom_minimum_size = Vector2(side, side)
+	icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	parent.add_child(icon)

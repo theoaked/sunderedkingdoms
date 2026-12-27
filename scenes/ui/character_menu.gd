@@ -1,7 +1,7 @@
 extends CanvasLayer
 class_name CharacterMenu
 ## Menu de personagem (v8): UMA janela com abas — Inventário, Talentos,
-## Skills, Mapa e Missões. Instanciado no `hud.tscn` (nó `CharacterMenu`).
+## Skills, Mapa, Missões e Ranks. Instanciado no `hud.tscn` (nó `CharacterMenu`).
 ##
 ## Atalhos (todos abrem o menu já na aba certa; apertar de novo fecha):
 ##   toggle_inventory (I / Back) → "inventory"
@@ -14,7 +14,7 @@ class_name CharacterMenu
 ##   CharacterMenu.open_at("talents")      # estático: acha a instância
 ##   menu.open_tab("skills") / close() / is_open() / current_tab()
 ##   get_tree().get_first_node_in_group("character_menu")
-## Ids de aba: TAB_IDS ("inventory", "talents", "skills", "map", "quests").
+## Ids de aba: TAB_IDS.
 ##
 ## Como as abas funcionam ("provedores"): cada aba tem um objeto que entrega
 ## o conteúdo (`get_tab_content() -> Control`) e é avisado quando a aba
@@ -23,7 +23,7 @@ class_name CharacterMenu
 ## WorldMap no HUD): eles entram no grupo `character_menu_tab` e se
 ## registram aqui (`register_tab`); o menu MUDA o conteúdo deles de lugar
 ## para dentro da página da aba. A lógica continua toda no painel original.
-## Skills e Missões são Controls criados pelo próprio menu.
+## Skills, Missões e Ranks são Controls criados pelo próprio menu.
 ##
 ## Métodos que um provedor pode ter (todos opcionais, menos o 1º):
 ##   get_tab_content() -> Control   conteúdo da aba
@@ -42,13 +42,14 @@ signal tab_changed(tab_id: String)
 signal opened
 signal closed
 
-const TAB_IDS: Array[String] = ["inventory", "talents", "skills", "map", "quests"]
+const TAB_IDS: Array[String] = ["inventory", "talents", "skills", "map", "quests", "ranks"]
 const TAB_NAMES := {
 	"inventory": "Inventário",
 	"talents": "Talentos",
 	"skills": "Skills",
 	"map": "Mapa",
 	"quests": "Missões",
+	"ranks": "Ranks",
 }
 ## Ação de input -> aba que ela abre.
 const SHORTCUTS := {
@@ -58,7 +59,7 @@ const SHORTCUTS := {
 }
 const ACTION_PREV := "menu_tab_prev"
 const ACTION_NEXT := "menu_tab_next"
-const TAB_BUTTON_SIZE := Vector2(150, 40)
+const TAB_BUTTON_SIZE := Vector2(122, 40)
 const TAB_ACTIVE_TEXT := Color("ffd75a")
 const TAB_ACTIVE_BAR := Color("f2c14e")
 const STATUS_TIME := 2.5
@@ -104,6 +105,7 @@ func _ready() -> void:
 	# Abas próprias do menu.
 	register_tab("skills", (load("res://scenes/ui/skills_tab.gd") as GDScript).new())
 	register_tab("quests", (load("res://scenes/ui/quest_log_tab.gd") as GDScript).new())
+	register_tab("ranks", (load("res://scenes/ui/ranks_tab.gd") as GDScript).new())
 	# Painéis que já existem (os outros se registram ao nascer).
 	_adopt_existing.call_deferred()
 	EventBus.toast_requested.connect(_on_toast)

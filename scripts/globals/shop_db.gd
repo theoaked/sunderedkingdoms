@@ -32,13 +32,31 @@ func get_shop(shop_id: String) -> Dictionary:
 	if not _shops.has(shop_id):
 		push_warning("ShopDB: shop_id desconhecido: %s" % shop_id)
 		return {}
+	if shop_id.begins_with("rank_"):
+		# Só o catálogo é permanente. O estoque depende da partida atual.
+		var faction := shop_id.trim_prefix("rank_")
+		var level := Reputation.rank(faction)
+		var offer: Dictionary = _shops[shop_id].duplicate()
+		offer["faction"] = faction
+		offer["stock"] = rank_catalog(faction).filter(func(e): return int(e.rank) <= level)
+		return offer
 	if not _filtered.has(shop_id):
 		_filtered[shop_id] = true
 		var shop: Dictionary = _shops[shop_id]
 		shop["stock"] = shop.get("stock", []).filter(func(e): return sells(String(e.get("item_id", "")), shop_id))
 	return _shops[shop_id]
 
+func rank_catalog(faction: String) -> Array:
+	var shop_id := "rank_" + faction
+	var catalog: Array = _shops.get(shop_id, {}).get("stock", [])
+	return catalog.filter(func(e): return sells(e.item_id, shop_id))
+
 static func sells(item_id: String, shop_id := "") -> bool:
+	var faction := String(ItemDB.get_item(item_id).get("faction", ""))
+	if not faction.is_empty():
+		return shop_id == "rank_" + faction
+	if shop_id.begins_with("rank_"):
+		return false
 	if not ItemDB.is_equipable(item_id):
 		return true
 	var tier := ItemDB.tier(item_id)

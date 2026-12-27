@@ -47,4 +47,7 @@ func reward_text(quest_id: String) -> String:
 	for it in reward.get("items", []):
 		var iid := String((it as Dictionary).get("item_id", ""))
 		parts.append("%s x%d" % [ItemDB.get_item(iid).get("name", iid), int((it as Dictionary).get("count", 1))])
+	var faction := Reputation.faction_for_quest(quest_id)
+	if not faction.is_empty():
+		parts.append("+1 de reputação em " + Reputation.title(faction))
 	return ", ".join(parts)

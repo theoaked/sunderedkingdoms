@@ -144,7 +144,7 @@ func _check_shortcuts() -> void:
 		return
 	_check(m.get_parent() == _main.get_node("HUD"), "menu instanciado no HUD")
 	await _wait(2)
-	for id in ["inventory", "talents", "skills", "map", "quests"]:
+	for id in ["inventory", "talents", "skills", "map", "quests", "ranks"]:
 		_check(m.has_tab(id), "aba %s registrada" % id)
 	_check(InputMap.has_action("menu_tab_prev") and InputMap.has_action("menu_tab_next"), "ações menu_tab_prev/next existem")
 	_check(not paused and not m.is_open(), "jogo rodando, menu fechado")
@@ -180,18 +180,35 @@ func _check_tab_switch() -> void:
 	var m := _menu()
 	m.open_tab("inventory")
 	await _wait(2)
-	var order := ["inventory", "talents", "skills", "map", "quests"]
+	var order := ["inventory", "talents", "skills", "map", "quests", "ranks"]
 	for i in range(1, order.size()):
 		await _key(KEY_E)
 		_check(m.current_tab() == order[i], "E → %s (está em %s)" % [order[i], m.current_tab()])
 	await _key(KEY_E)
 	_check(m.current_tab() == "inventory", "E na última aba volta para a primeira")
 	await _key(KEY_Q)
-	_check(m.current_tab() == "quests", "Q na primeira vai para a última")
+	_check(m.current_tab() == "ranks", "Q na primeira vai para a última")
 	await _pad(JOY_BUTTON_RIGHT_SHOULDER)
 	_check(m.current_tab() == "inventory", "RB → próxima aba")
 	await _pad(JOY_BUTTON_LEFT_SHOULDER)
-	_check(m.current_tab() == "quests", "LB → aba anterior")
+	_check(m.current_tab() == "ranks", "LB → Ranks")
+	var ranks: Control = m.get_provider("ranks")
+	var viewport := root.get_visible_rect()
+	_check(ranks._buttons.size() == 10, "cinco cortes e cinco guildas")
+	_check(viewport.encloses(m._close_btn.get_global_rect()), "cabeçalho cabe na tela")
+	var first: String = ranks._selected
+	await _key(KEY_DOWN)
+	_check(first != ranks._selected, "seta para baixo alterna cidade")
+	await _pad(JOY_BUTTON_DPAD_UP)
+	_check(first == ranks._selected, "direcional para cima volta à cidade")
+	for id: String in ranks._buttons:
+		ranks._buttons[id].grab_focus()
+		await _wait(3)
+		_check(ranks._selected == id, "detalhes da reputação de " + id)
+		_check(viewport.encloses(ranks._details.get_global_rect()), "dimensões da aba em " + id)
+		_check(ranks._details.find_children("*", "TextureRect", true, false).size() == 3, "retrato e dois itens em " + id)
+	await _pad(JOY_BUTTON_LEFT_SHOULDER)
+	_check(m.current_tab() == "quests", "LB → Missões")
 	await _pad(JOY_BUTTON_LEFT_SHOULDER)
 	_check(m.current_tab() == "map", "LB de novo → Mapa")
 	# Clique na aba.
@@ -617,7 +634,7 @@ func _screenshots() -> void:
 	_unpause()
 	var m := _menu()
 	var ip := _inv_panel()
-	for tab in ["inventory", "talents", "skills", "map", "quests"]:
+	for tab in ["inventory", "talents", "skills", "map", "quests", "ranks"]:
 		m.open_tab(tab)
 		if tab == "inventory":
 			await _wait(3)

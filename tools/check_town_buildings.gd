@@ -187,6 +187,10 @@ func _check_furniture() -> void:
 				# Soleira por dentro e por fora.
 				_check(not solid or _name(_objects, g + d) != "door_open" or not _reached(g + d) or _door_side(g, g + d), "%s na frente da porta" % f)
 		_check(near, "%s alcançável" % f)
+	for id: String in _npcs:
+		if id.begins_with("rank_"):
+			var counter: Vector2i = _npcs[id] + Vector2i.DOWN
+			_check(not owner.has(counter) and _reached(counter), "Atendimento livre em " + id)
 	print("  móveis conferidos: %d" % _data.furniture.size())
 
 ## Verdadeiro se `cell` é a parede ao lado da porta, e não a passagem.

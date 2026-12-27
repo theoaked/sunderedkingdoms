@@ -40,6 +40,25 @@ func _ready() -> void:
 		for person: Dictionary in layout.npcs.get(place.id, []):
 			if person.id == "court_" + place.id:
 				_honor_guard(place, person.at)
+				_quartermaster(place, person, false)
+			elif person.id == "market_guilda_" + place.id:
+				_quartermaster(place, person, true)
+
+func _quartermaster(place: Dictionary, host: Dictionary, guild: bool) -> void:
+	# Balcão ao lado do mestre da guilda ou na ala direita do salão do trono.
+	var cell := Vector2i(place.cell[0], place.cell[1]) + Vector2i(host.at[0], host.at[1])
+	cell += Vector2i.RIGHT if guild else Vector2i(3, 2)
+	var npc := PERSON.instantiate() as NPC
+	npc.npc_id = "rank_" + host.id
+	npc.npc_name = "Intendente da guilda" if guild else "Intendente da corte"
+	npc.shop_id = npc.npc_id
+	npc.dialogue_id = npc.npc_id
+	npc.position = Grid.cell_to_world(cell)
+	add_child(npc)
+	if guild:
+		# Na guilda os dois balcões dividem a mesma parede de três células.
+		npc.name_label.text = "Intendente"
+		npc.name_label.position.x += 25
 
 func _honor_guard(place: Dictionary, throne: Array) -> void:
 	# Um passo à frente do trono, com três casas livres no centro.

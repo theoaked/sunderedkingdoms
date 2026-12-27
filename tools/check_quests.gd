@@ -41,7 +41,10 @@ func _run() -> void:
 		npc.interact(_player())
 		_check(panel.lines_label.text.contains(journal.describe_progress(id)), "progresso: " + id)
 		panel._close()
-	_check(seen.size() == 141 + 5 * (14 + 9) + 17 * 3 and journal.get_active_ids().size() == 30 and bosses.size() == 11, "totais")
+	# Cada capital inclui também dois guardas do trono e dois intendentes.
+	var expected := 141 + 5 * (14 + 9 + 2 + 2) + 17 * 3
+	_check(seen.size() == expected, "NPCs únicos: %d de %d" % [seen.size(), expected])
+	_check(journal.get_active_ids().size() == 30 and bosses.size() == 11, "totais de missões e chefes")
 	await _wait(3)
 	_menu().open_tab("quests")
 	await _wait(4)

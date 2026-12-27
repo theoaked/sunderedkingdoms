@@ -105,6 +105,10 @@ func _open(bank_mode: bool) -> void:
 	if not _player_inventory.changed.is_connected(_queue_refresh):
 		_player_inventory.changed.connect(_queue_refresh)
 	shop_name_label.text = "Banco · Cofre compartilhado" if bank_mode else _shop_data.get("name", "Loja")
+	if not bank_mode and _shop_data.has("faction"):
+		var faction: String = _shop_data.faction
+		shop_name_label.text += "  ·  " + Reputation.rank_name(faction, Reputation.rank(faction))
+		details.set_hint("Entregue missões para subir de rank. Veja as missões e os itens na aba Ranks do personagem.")
 	show()
 	UIPause.acquire(self)
 	_refresh()
@@ -161,7 +165,11 @@ func _clear(list: Container) -> void:
 
 func _rebuild_buy_list() -> void:
 	_clear(buy_list)
-	for entry in _shop_data.get("stock", []):
+	var faction := String(_shop_data.get("faction", ""))
+	var catalog: Array = _shop_data.get("stock", [])
+	if not faction.is_empty():
+		catalog = Reputation.stock(faction)
+	for entry in catalog:
 		var item_id := String(entry["item_id"])
 		var price := int(entry["price"])
 		var sub := "%d g" % price
@@ -170,7 +178,12 @@ func _rebuild_buy_list() -> void:
 		var sub_color := ""
 		var btn := _make_button("Comprar", item_id)
 		btn.disabled = _player_inventory.gold < price
-		if btn.disabled:
+		if not faction.is_empty() and Reputation.rank(faction) < int(entry.rank):
+			btn.disabled = true
+			btn.text = "Rank %d" % int(entry.rank)
+			sub += "  ·  " + Reputation.rank_name(faction, int(entry.rank))
+			sub_color = ItemDB.COLOR_BAD
+		elif btn.disabled:
 			sub += "  ·  faltam %d g" % (price - _player_inventory.gold)
 			sub_color = ItemDB.COLOR_BAD
 		UIFocus.set_key(btn, "buy:" + item_id)
@@ -293,6 +306,13 @@ func _on_item_hovered(item_id: String) -> void:
 	details.show_item(item_id, _sell_ratio())
 
 func _on_buy_pressed(item_id: String, price: int) -> void:
+	if not visible or _bank_mode or _player_inventory == null:
+		return
+	var stock: Array = _shop_data.get("stock", [])
+	if _shop_data.has("faction"):
+		stock = ShopDB.get_shop("rank_" + String(_shop_data.faction)).stock
+	if not stock.any(func(e): return e.item_id == item_id and int(e.price) == price):
+		return
 	if not _player_inventory.spend_gold(price):
 		return
 	var leftover := _player_inventory.add_item(item_id, 1)

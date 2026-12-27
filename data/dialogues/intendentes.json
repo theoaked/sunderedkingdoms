@@ -1,0 +1,72 @@
+{
+	"rank_court_bastiao": {
+		"lines": ["Cada missão entregue ao rei deixa uma folha no meu livro. A cada folha, uma peça do Salão das Folhas fica à venda."],
+		"choices": [
+			{"label": "Ver equipamentos", "action": "open_shop", "shop_id": "rank_court_bastiao"},
+			{"label": "Até logo.", "action": "close"}
+		]
+	},
+	"rank_market_guilda_bastiao": {
+		"lines": ["Os Vigias do Carvalho marcam cada contrato entregue com um entalhe. Cada entalhe libera uma peça da guilda."],
+		"choices": [
+			{"label": "Ver equipamentos", "action": "open_shop", "shop_id": "rank_market_guilda_bastiao"},
+			{"label": "Até logo.", "action": "close"}
+		]
+	},
+	"rank_court_altarrubra": {
+		"lines": ["A rainha sela com cera vermelha cada missão que você entrega. Com cada selo, posso vender mais uma peça da corte."],
+		"choices": [
+			{"label": "Ver equipamentos", "action": "open_shop", "shop_id": "rank_court_altarrubra"},
+			{"label": "Até logo.", "action": "close"}
+		]
+	},
+	"rank_market_guilda_altarrubra": {
+		"lines": ["Os Ceifeiros de Cinza guardam o melhor equipamento para quem protege as lavouras. Cada contrato entregue libera uma peça."],
+		"choices": [
+			{"label": "Ver equipamentos", "action": "open_shop", "shop_id": "rank_market_guilda_altarrubra"},
+			{"label": "Até logo.", "action": "close"}
+		]
+	},
+	"rank_court_porto_bruma": {
+		"lines": ["Aqui no Paço das Marés, registro seu nome no livro de bordo. Cada missão entregue à corte libera uma nova peça."],
+		"choices": [
+			{"label": "Ver equipamentos", "action": "open_shop", "shop_id": "rank_court_porto_bruma"},
+			{"label": "Até logo.", "action": "close"}
+		]
+	},
+	"rank_market_guilda_porto_bruma": {
+		"lines": ["Na Irmandade da Bruma, cada contrato entregue vale um nó na corda do cais. Para cada nó, uma peça nova à venda."],
+		"choices": [
+			{"label": "Ver equipamentos", "action": "open_shop", "shop_id": "rank_market_guilda_porto_bruma"},
+			{"label": "Até logo.", "action": "close"}
+		]
+	},
+	"rank_court_solmorto": {
+		"lines": ["A luz do Zênite revela as marcas no seu selo. Cada missão entregue ao trono abre uma nova parte do meu estoque."],
+		"choices": [
+			{"label": "Ver equipamentos", "action": "open_shop", "shop_id": "rank_court_solmorto"},
+			{"label": "Até logo.", "action": "close"}
+		]
+	},
+	"rank_market_guilda_solmorto": {
+		"lines": ["A cada contrato entregue aos Guardiões da Cisterna, abro um cofre. Venha ver o que guardamos longe da areia."],
+		"choices": [
+			{"label": "Ver equipamentos", "action": "open_shop", "shop_id": "rank_market_guilda_solmorto"},
+			{"label": "Até logo.", "action": "close"}
+		]
+	},
+	"rank_court_fortefrio": {
+		"lines": ["Anoto seus feitos nas tábuas do Salão Boreal. A cada missão entregue à corte, mais uma peça fica à venda."],
+		"choices": [
+			{"label": "Ver equipamentos", "action": "open_shop", "shop_id": "rank_court_fortefrio"},
+			{"label": "Até logo.", "action": "close"}
+		]
+	},
+	"rank_market_guilda_fortefrio": {
+		"lines": ["Os Sentinelas da Geada levam nossa marca até os passos mais frios. Cada contrato entregue libera um equipamento da guilda."],
+		"choices": [
+			{"label": "Ver equipamentos", "action": "open_shop", "shop_id": "rank_market_guilda_fortefrio"},
+			{"label": "Até logo.", "action": "close"}
+		]
+	}
+}

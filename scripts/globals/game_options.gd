@@ -4,7 +4,7 @@ extends Node
 
 signal changed
 const XP_RATES := [0.25, 0.5, 0.75, 1.0, 1.5, 2.0, 3.0, 5.0, 10.0]
-const DEFAULT_XP := 0.5
+const DEFAULT_XP := 0.25
 const DEFAULT_VOLUMES := {"master": 80, "effects": 85, "interface": 65, "ambience": 60}
 var volumes := DEFAULT_VOLUMES.duplicate()
 var xp_multiplier := DEFAULT_XP

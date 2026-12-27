@@ -151,7 +151,12 @@ func complete_quest(quest_id: String) -> bool:
 		_tracked = ""
 	_apply_reward(quest_id)
 	EventBus.quest_completed.emit(quest_id)
-	EventBus.toast_requested.emit("Quest concluída: %s" % QuestDB.get_quest(quest_id).get("name", quest_id))
+	var message := "Quest concluída: %s" % QuestDB.get_quest(quest_id).get("name", quest_id)
+	var faction := Reputation.faction_for_quest(quest_id)
+	if not faction.is_empty():
+		message += "\n%s · %s   —   Novo item no intendente" % [
+			Reputation.title(faction), Reputation.rank_name(faction, Reputation.rank(faction))]
+	EventBus.toast_requested.emit(message)
 	markers_changed.emit()
 	return true
 

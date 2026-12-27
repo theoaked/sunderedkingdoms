@@ -2705,6 +2705,12 @@ func _furnish_house(b: Dictionary, clerks: Dictionary, style: String, index: int
 			taken[g] = true
 			_groups.append([g])
 			keep[g + Vector2i.DOWN] = true
+			if clerk.begins_with("market_guilda_"):
+				# TownLife cria o intendente à direita do mestre após gerar o mapa.
+				var post := g + Vector2i.RIGHT
+				taken[post] = true
+				_groups.append([post])
+				keep[post + Vector2i.DOWN] = true
 	var place := String(b["place"])
 	var rng := RandomNumberGenerator.new()
 	rng.seed = int(_layout.get("seed", 20261222)) + hash(Vector2i(b["origin"]))
@@ -2712,7 +2718,7 @@ func _furnish_house(b: Dictionary, clerks: Dictionary, style: String, index: int
 	if clerk.begins_with("market_"):
 		# Vitrine do serviço, desenhada pelo relevo.
 		var stand := Vector2i(b["origin"]) + Vector2i.ONE
-		if taken.has(stand + Vector2i(2, 0)):
+		if clerks.has(stand + Vector2i(2, 0)):
 			# Vendedor na terceira célula: a parede do fundo fica para o móvel.
 			stand.x += 1
 		_obj[_idx(stand)] = _c("crate")

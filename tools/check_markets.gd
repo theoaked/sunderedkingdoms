@@ -28,6 +28,21 @@ func _run() -> void:
 		var throne := _cell(npcs["court_" + city.id]) + Vector2i.DOWN
 		var approach: Array = grid.find_path(plaza, throne, null, true)
 		_check(not approach.is_empty() and approach.back() == throne, "Chegar ao trono de " + city.id)
+		for prefix in ["court_", "market_guilda_"]:
+			var host: Node2D = npcs[prefix + city.id]
+			var clerk: Node2D = npcs["rank_" + host.npc_id]
+			var post := _cell(clerk)
+			var counter := post + Vector2i.DOWN
+			var path: Array = grid.find_path(plaza, counter, null, true)
+			_check(_tile_free(post) and not path.is_empty() and path.back() == counter,
+				"Intendente acessível em " + host.npc_id)
+			_check(_player().find_interactable_near(grid.cell_to_world(counter), -1) == clerk,
+				"Interação com o intendente em " + host.npc_id)
+			_check(_player().find_interactable_near(grid.cell_to_world(_cell(host) + Vector2i.DOWN), -1) == host,
+				"Interação com o líder em " + host.npc_id)
+			var page: Dictionary = _g("DialogueDB").get_dialogue(clerk.dialogue_id)
+			_check(clerk.shop_id == clerk.npc_id and page.choices[0].action == "open_shop"
+				and page.choices[0].shop_id == clerk.shop_id, "Oferta de " + clerk.npc_id)
 		for side in [-1, 1]:
 			var post := throne + Vector2i(2 * side, 0)
 			var guard = _main.get_node("World/TownLife")._claimed.get(post)
@@ -199,4 +214,12 @@ func _check_guilds(npcs: Dictionary, dialog: Node) -> void:
 				_check(_inv().has_item(gift.item_id, int(gift.count)), "Recompensa regional " + id)
 		_check(dialog.lines_label.text == page.thanks, "Encerramento " + key)
 		dialog._close()
+		var clerk: Node2D = npcs["rank_" + key]
+		clerk.interact(_player())
+		await _wait(2)
+		dialog.choices_box.get_child(0).pressed.emit()
+		var panel := _shop_panel()
+		_check(panel.visible and panel._shop_data.get("faction") == key
+			and panel._shop_data.stock.size() == 2, "Loja do intendente após entregas em " + key)
+		panel._close()
 	enemy.free()

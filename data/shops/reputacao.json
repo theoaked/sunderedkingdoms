@@ -1,0 +1,162 @@
+{
+	"rank_court_bastiao": {
+		"name": "Tesouro da corte · Bastião do Carvalho",
+		"sell_price_ratio": 0.5,
+		"stock": [
+			{
+				"item_id": "mantle_bastiao",
+				"price": 110,
+				"rank": 1
+			},
+			{
+				"item_id": "bulwark_bastiao",
+				"price": 230,
+				"rank": 2
+			}
+		]
+	},
+	"rank_market_guilda_bastiao": {
+		"name": "Arsenal da guilda · Bastião do Carvalho",
+		"sell_price_ratio": 0.5,
+		"stock": [
+			{
+				"item_id": "handwraps_bastiao",
+				"price": 60,
+				"rank": 1
+			},
+			{
+				"item_id": "trailboots_bastiao",
+				"price": 110,
+				"rank": 2
+			}
+		]
+	},
+	"rank_court_altarrubra": {
+		"name": "Tesouro da corte · Altarrubra",
+		"sell_price_ratio": 0.5,
+		"stock": [
+			{
+				"item_id": "mantle_altarrubra",
+				"price": 260,
+				"rank": 1
+			},
+			{
+				"item_id": "bulwark_altarrubra",
+				"price": 520,
+				"rank": 2
+			}
+		]
+	},
+	"rank_market_guilda_altarrubra": {
+		"name": "Arsenal da guilda · Altarrubra",
+		"sell_price_ratio": 0.5,
+		"stock": [
+			{
+				"item_id": "handwraps_altarrubra",
+				"price": 190,
+				"rank": 1
+			},
+			{
+				"item_id": "trailboots_altarrubra",
+				"price": 320,
+				"rank": 2
+			}
+		]
+	},
+	"rank_court_porto_bruma": {
+		"name": "Tesouro da corte · Porto da Bruma",
+		"sell_price_ratio": 0.5,
+		"stock": [
+			{
+				"item_id": "mantle_porto_bruma",
+				"price": 340,
+				"rank": 1
+			},
+			{
+				"item_id": "bulwark_porto_bruma",
+				"price": 660,
+				"rank": 2
+			}
+		]
+	},
+	"rank_market_guilda_porto_bruma": {
+		"name": "Arsenal da guilda · Porto da Bruma",
+		"sell_price_ratio": 0.5,
+		"stock": [
+			{
+				"item_id": "handwraps_porto_bruma",
+				"price": 240,
+				"rank": 1
+			},
+			{
+				"item_id": "trailboots_porto_bruma",
+				"price": 410,
+				"rank": 2
+			}
+		]
+	},
+	"rank_court_solmorto": {
+		"name": "Tesouro da corte · Solmorto",
+		"sell_price_ratio": 0.5,
+		"stock": [
+			{
+				"item_id": "mantle_solmorto",
+				"price": 570,
+				"rank": 1
+			},
+			{
+				"item_id": "bulwark_solmorto",
+				"price": 1120,
+				"rank": 2
+			}
+		]
+	},
+	"rank_market_guilda_solmorto": {
+		"name": "Arsenal da guilda · Solmorto",
+		"sell_price_ratio": 0.5,
+		"stock": [
+			{
+				"item_id": "handwraps_solmorto",
+				"price": 460,
+				"rank": 1
+			},
+			{
+				"item_id": "trailboots_solmorto",
+				"price": 730,
+				"rank": 2
+			}
+		]
+	},
+	"rank_court_fortefrio": {
+		"name": "Tesouro da corte · Fortefrio",
+		"sell_price_ratio": 0.5,
+		"stock": [
+			{
+				"item_id": "mantle_fortefrio",
+				"price": 990,
+				"rank": 1
+			},
+			{
+				"item_id": "bulwark_fortefrio",
+				"price": 2100,
+				"rank": 2
+			}
+		]
+	},
+	"rank_market_guilda_fortefrio": {
+		"name": "Arsenal da guilda · Fortefrio",
+		"sell_price_ratio": 0.5,
+		"stock": [
+			{
+				"item_id": "handwraps_fortefrio",
+				"price": 760,
+				"rank": 1
+			},
+			{
+				"item_id": "trailboots_fortefrio",
+				"price": 1230,
+				"rank": 2
+			}
+		]
+	}
+}

@@ -249,8 +249,8 @@ de fundo fica mais baixo. O jogo usa apenas efeitos e ambientes, sem música.
 
 Em **Esc → Opções**, você pode ocultar a mira e ajustar o multiplicador
 de XP de **0,25× a 10×**. Sem a mira, o cursor normal continua disponível.
-O padrão de **0,5×** reduz pela metade o XP de combate e missões. Selecione
-**1×** para voltar ao ritmo anterior. Essas preferências são compartilhadas
+O padrão de **0,25×** dá 25 XP a cada 100 de combate e missões. Selecione
+**0,5×** para voltar ao ritmo anterior. Essas preferências são compartilhadas
 entre partidas e ficam em `user://options.cfg`.
 
 Quando o modo de teste está ativo, o mesmo menu permite ligar o **Godmode**
@@ -737,7 +737,7 @@ arquétipo (ver [Baús](#baús)). Os 16:
 | Curandeiro | Sagrada 5, Natural 3, Defesa 2 |
 
 XP para o próximo level = `level × 100`. Os valores de XP de inimigos e
-missões nas tabelas são os valores base. Com o padrão de 0,5×, dois inimigos
+missões nas tabelas são os valores base. Com o padrão de 0,25×, quatro inimigos
 de 25 XP rendem 25 XP no total. O jogo guarda as frações de XP no save.
 Ao subir de level, vida/mana/vigor
 máximos crescem, as barras **enchem** e você ganha **2 pontos de talento e
@@ -1873,6 +1873,7 @@ aberta o jogo **pausa**.
 | **Skills** | trocando de aba / clique no selo (só pontos de skill) | (v9) As **10 skills**: pontos/teto (100), o que cada uma afeta, multiplicador atual (dano; na Defesa o da armadura, na Sagrada o das curas) e o botão **`+`** para gastar ponto. No topo: pontos livres e o **arquétipo** atual (nome, descrição, por quê e parecidos) |
 | **Mapa** | `M` / `R3` | O mapa-múndi (ver [O mapa](#o-mapa)) |
 | **Missões** | trocando de aba | Diário de quests: em andamento (na cor do marcador) e concluídas, com descrição, progresso, quem deu e recompensa |
+| **Ranks** | trocando de aba | Reputação nas cinco cidades e nas cinco guildas, com missões e equipamentos dos intendentes |
 
 - **Trocar de aba**: clique na aba, `Q` / `E` (teclado) ou `LB` / `RB`
   (controle). O cabeçalho lembra: "◀ Q / LB" e "E / RB ▶".
@@ -1885,6 +1886,22 @@ aberta o jogo **pausa**.
 - O menu não abre por cima da loja, do diálogo ou do saque.
 - Avisos que aparecem com o menu aberto (ex.: "Você não tem ouro") vão
   para o rodapé do menu, já que os do HUD ficam por trás.
+
+### Reputação nas cidades e guildas
+
+Em cada uma das cinco cidades, o líder e o mestre da guilda oferecem
+duas missões cada. Entregue a missão para subir um rank com quem fez o
+pedido. A reputação da cidade e a da guilda são independentes. O diário
+também reconhece entregas feitas em partidas antigas.
+
+| Onde comprar | Rank 0 | Rank 1 | Rank 2 |
+|---|---|---|---|
+| Intendente da corte, no palácio | Visitante | Aliado · manto | Campeão · escudo |
+| Intendente da guilda, na sala da guilda | Aspirante | Membro · luvas | Veterano · botas |
+
+As peças são exclusivas de cada sede. As anteriores continuam à venda
+quando você sobe de rank. Consulte preços, atributos e a próxima missão
+na aba **Ranks**.
 
 ## Mobs
 

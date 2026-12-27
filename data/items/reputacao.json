@@ -1,0 +1,472 @@
+{
+	"mantle_bastiao": {
+		"name": "Manto de Seiva Clara",
+		"description": "Fios de linho e seiva guardam o frescor da mata.",
+		"type": "shoulders",
+		"stack": false,
+		"value": 55,
+		"faction": "court_bastiao",
+		"biome": "forest",
+		"rarity": "uncommon",
+		"equip": {
+			"slot": "shoulders",
+			"defense": 1,
+			"magic_power": 2
+		},
+		"effects": [
+			{
+				"type": "passive",
+				"mods": {
+					"hp_regen": 0.25,
+					"max_mana": 8
+				}
+			}
+		]
+	},
+	"bulwark_bastiao": {
+		"name": "Escudo da Primeira Semente",
+		"description": "A folha no centro nasceu do carvalho do salão real.",
+		"type": "shield",
+		"stack": false,
+		"value": 115,
+		"faction": "court_bastiao",
+		"biome": "forest",
+		"rarity": "rare",
+		"equip": {
+			"slot": "shield",
+			"defense": 3,
+			"weapon_type": "shield"
+		},
+		"effects": [
+			{
+				"type": "passive",
+				"mods": {
+					"max_hp": 16,
+					"hp_regen": 0.32
+				}
+			}
+		]
+	},
+	"handwraps_bastiao": {
+		"name": "Luvas da Alcateia",
+		"description": "O couro macio abafa o ranger da corda do arco.",
+		"type": "gloves",
+		"stack": false,
+		"value": 30,
+		"faction": "market_guilda_bastiao",
+		"biome": "forest",
+		"rarity": "uncommon",
+		"equip": {
+			"slot": "gloves",
+			"defense": 1
+		},
+		"effects": [
+			{
+				"type": "passive",
+				"mods": {
+					"ranged_damage_pct": 0.025,
+					"max_stamina": 5
+				}
+			}
+		]
+	},
+	"trailboots_bastiao": {
+		"name": "Botas dos Lenhadores",
+		"description": "Pregos curtos dão firmeza nas raízes molhadas.",
+		"type": "boots",
+		"stack": false,
+		"value": 55,
+		"faction": "market_guilda_bastiao",
+		"biome": "forest",
+		"rarity": "rare",
+		"equip": {
+			"slot": "boots",
+			"defense": 1
+		},
+		"effects": [
+			{
+				"type": "passive",
+				"mods": {
+					"move_speed_pct": 0.045,
+					"stamina_regen": 0.35
+				}
+			}
+		]
+	},
+	"mantle_altarrubra": {
+		"name": "Manto do Recolher",
+		"description": "As dobras vermelhas escondem pequenos sinos de bronze.",
+		"type": "shoulders",
+		"stack": false,
+		"value": 130,
+		"faction": "court_altarrubra",
+		"biome": "plains",
+		"rarity": "uncommon",
+		"equip": {
+			"slot": "shoulders",
+			"defense": 1,
+			"magic_power": 3
+		},
+		"effects": [
+			{
+				"type": "passive",
+				"mods": {
+					"damage_reduction_pct": 0.02,
+					"max_mana": 12
+				}
+			}
+		]
+	},
+	"bulwark_altarrubra": {
+		"name": "Escudo do Sino Mudo",
+		"description": "A torre em relevo foi fundida com o bronze do campanário.",
+		"type": "shield",
+		"stack": false,
+		"value": 260,
+		"faction": "court_altarrubra",
+		"biome": "plains",
+		"rarity": "rare",
+		"equip": {
+			"slot": "shield",
+			"defense": 4,
+			"weapon_type": "shield"
+		},
+		"effects": [
+			{
+				"type": "passive",
+				"mods": {
+					"damage_reduction_pct": 0.03,
+					"max_hp": 18
+				}
+			}
+		]
+	},
+	"handwraps_altarrubra": {
+		"name": "Luvas do Arado",
+		"description": "Tiras de couro protegem os punhos de quem lavra a cinza.",
+		"type": "gloves",
+		"stack": false,
+		"value": 95,
+		"faction": "market_guilda_altarrubra",
+		"biome": "plains",
+		"rarity": "uncommon",
+		"equip": {
+			"slot": "gloves",
+			"defense": 1
+		},
+		"effects": [
+			{
+				"type": "passive",
+				"mods": {
+					"melee_damage_pct": 0.035,
+					"max_hp": 12
+				}
+			}
+		]
+	},
+	"trailboots_altarrubra": {
+		"name": "Botas da Escolta",
+		"description": "Os batedores da rota do trigo usam solas de ferro leve.",
+		"type": "boots",
+		"stack": false,
+		"value": 160,
+		"faction": "market_guilda_altarrubra",
+		"biome": "plains",
+		"rarity": "rare",
+		"equip": {
+			"slot": "boots",
+			"defense": 2
+		},
+		"effects": [
+			{
+				"type": "passive",
+				"mods": {
+					"move_speed_pct": 0.04,
+					"crit_chance": 0.025
+				}
+			}
+		]
+	},
+	"mantle_porto_bruma": {
+		"name": "Manto do Prático",
+		"description": "O tecido das velas guarda gotas de bruma mesmo em terra firme.",
+		"type": "shoulders",
+		"stack": false,
+		"value": 170,
+		"faction": "court_porto_bruma",
+		"biome": "plains",
+		"rarity": "uncommon",
+		"equip": {
+			"slot": "shoulders",
+			"defense": 1,
+			"magic_power": 3
+		},
+		"effects": [
+			{
+				"type": "passive",
+				"mods": {
+					"mana_regen": 0.42,
+					"max_stamina": 8
+				}
+			}
+		]
+	},
+	"bulwark_porto_bruma": {
+		"name": "Escudo da Lente de Maré",
+		"description": "A âncora de prata reflete o facho do farol.",
+		"type": "shield",
+		"stack": false,
+		"value": 330,
+		"faction": "court_porto_bruma",
+		"biome": "plains",
+		"rarity": "rare",
+		"equip": {
+			"slot": "shield",
+			"defense": 4,
+			"weapon_type": "shield"
+		},
+		"effects": [
+			{
+				"type": "passive",
+				"mods": {
+					"max_mana": 14,
+					"cost_reduction_pct": 0.035
+				}
+			}
+		]
+	},
+	"handwraps_porto_bruma": {
+		"name": "Luvas de Atar Redes",
+		"description": "Nós de marinheiro reforçam os dedos de quem puxa o fio.",
+		"type": "gloves",
+		"stack": false,
+		"value": 120,
+		"faction": "market_guilda_porto_bruma",
+		"biome": "plains",
+		"rarity": "uncommon",
+		"equip": {
+			"slot": "gloves",
+			"defense": 1
+		},
+		"effects": [
+			{
+				"type": "passive",
+				"mods": {
+					"crit_chance": 0.025,
+					"ranged_damage_pct": 0.03
+				}
+			}
+		]
+	},
+	"trailboots_porto_bruma": {
+		"name": "Botas da Travessia",
+		"description": "As solas sulcadas agarram as tábuas úmidas do cais.",
+		"type": "boots",
+		"stack": false,
+		"value": 205,
+		"faction": "market_guilda_porto_bruma",
+		"biome": "plains",
+		"rarity": "rare",
+		"equip": {
+			"slot": "boots",
+			"defense": 2
+		},
+		"effects": [
+			{
+				"type": "passive",
+				"mods": {
+					"move_speed_pct": 0.05,
+					"max_stamina": 14
+				}
+			}
+		]
+	},
+	"mantle_solmorto": {
+		"name": "Manto dos Canais",
+		"description": "Seda das dunas tingida nas águas do oásis.",
+		"type": "shoulders",
+		"stack": false,
+		"value": 285,
+		"faction": "court_solmorto",
+		"biome": "desert",
+		"rarity": "uncommon",
+		"equip": {
+			"slot": "shoulders",
+			"defense": 2,
+			"magic_power": 4
+		},
+		"effects": [
+			{
+				"type": "passive",
+				"mods": {
+					"cost_reduction_pct": 0.035,
+					"mana_regen": 0.48
+				}
+			}
+		]
+	},
+	"bulwark_solmorto": {
+		"name": "Escudo da Chave Solar",
+		"description": "A pedra no centro do sol retém o calor do meio-dia.",
+		"type": "shield",
+		"stack": false,
+		"value": 560,
+		"faction": "court_solmorto",
+		"biome": "desert",
+		"rarity": "rare",
+		"equip": {
+			"slot": "shield",
+			"defense": 5,
+			"weapon_type": "shield"
+		},
+		"effects": [
+			{
+				"type": "passive",
+				"mods": {
+					"magic_damage_pct": 0.05,
+					"max_hp": 26
+				}
+			}
+		]
+	},
+	"handwraps_solmorto": {
+		"name": "Luvas dos Aguadeiros",
+		"description": "Palmas de fibra de tamareira seguram os odres sem esforço.",
+		"type": "gloves",
+		"stack": false,
+		"value": 230,
+		"faction": "market_guilda_solmorto",
+		"biome": "desert",
+		"rarity": "uncommon",
+		"equip": {
+			"slot": "gloves",
+			"defense": 2
+		},
+		"effects": [
+			{
+				"type": "passive",
+				"mods": {
+					"stamina_regen": 0.78,
+					"max_mana": 14
+				}
+			}
+		]
+	},
+	"trailboots_solmorto": {
+		"name": "Botas da Guarda Sepulta",
+		"description": "As fivelas douradas trazem os selos dos antigos pedágios.",
+		"type": "boots",
+		"stack": false,
+		"value": 365,
+		"faction": "market_guilda_solmorto",
+		"biome": "desert",
+		"rarity": "rare",
+		"equip": {
+			"slot": "boots",
+			"defense": 3
+		},
+		"effects": [
+			{
+				"type": "passive",
+				"mods": {
+					"move_speed_pct": 0.055,
+					"damage_reduction_pct": 0.03
+				}
+			}
+		]
+	},
+	"mantle_fortefrio": {
+		"name": "Manto da Patrulha Pálida",
+		"description": "Forrado com lã de inverno, cintila sob a aurora.",
+		"type": "shoulders",
+		"stack": false,
+		"value": 495,
+		"faction": "court_fortefrio",
+		"biome": "snow",
+		"rarity": "uncommon",
+		"equip": {
+			"slot": "shoulders",
+			"defense": 2,
+			"magic_power": 6
+		},
+		"effects": [
+			{
+				"type": "passive",
+				"mods": {
+					"max_mana": 20,
+					"damage_reduction_pct": 0.035
+				}
+			}
+		]
+	},
+	"bulwark_fortefrio": {
+		"name": "Escudo da Escama Boreal",
+		"description": "Um floco de prata cobre as escamas do Wyrm Branco.",
+		"type": "shield",
+		"stack": false,
+		"value": 1050,
+		"faction": "court_fortefrio",
+		"biome": "snow",
+		"rarity": "rare",
+		"equip": {
+			"slot": "shield",
+			"defense": 6,
+			"weapon_type": "shield"
+		},
+		"effects": [
+			{
+				"type": "passive",
+				"mods": {
+					"max_hp": 42,
+					"damage_reduction_pct": 0.04
+				}
+			}
+		]
+	},
+	"handwraps_fortefrio": {
+		"name": "Luvas dos Trenós",
+		"description": "Uma trama de pelo de lobo mantém a mão firme nas rédeas.",
+		"type": "gloves",
+		"stack": false,
+		"value": 380,
+		"faction": "market_guilda_fortefrio",
+		"biome": "snow",
+		"rarity": "uncommon",
+		"equip": {
+			"slot": "gloves",
+			"defense": 3
+		},
+		"effects": [
+			{
+				"type": "passive",
+				"mods": {
+					"crit_chance": 0.035,
+					"max_stamina": 16
+				}
+			}
+		]
+	},
+	"trailboots_fortefrio": {
+		"name": "Botas da Última Fogueira",
+		"description": "Carvão ainda morno repousa entre as duas solas.",
+		"type": "boots",
+		"stack": false,
+		"value": 615,
+		"faction": "market_guilda_fortefrio",
+		"biome": "snow",
+		"rarity": "rare",
+		"equip": {
+			"slot": "boots",
+			"defense": 4
+		},
+		"effects": [
+			{
+				"type": "passive",
+				"mods": {
+					"move_speed_pct": 0.06,
+					"hp_regen": 0.82
+				}
+			}
+		]
+	}
+}
