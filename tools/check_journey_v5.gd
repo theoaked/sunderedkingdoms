@@ -201,6 +201,7 @@ func _journey(cls: String) -> void:
 
 	# --- morte do player
 	stats.take_damage(999999, null)
+	get_first_node_in_group("death_screen").revive()
 	await _wait(3)
 	_check(stats.hp == stats.max_hp, "%s: respawna com HP cheio" % cls)
 	_check(not v._dead and v._has_lpc and _same_set(_parts(v), saved_parts), "%s: aparência intacta após morrer" % cls)

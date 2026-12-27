@@ -1,0 +1,117 @@
+{
+	"deed_bastiao": {
+		"page": "res://scripts/world/house_deed.gd",
+		"offer": "Há uma casa boa vazia na cidade, erguida com a madeira da primeira clareira. Ela pede alguém que já tenha defendido esta mata.",
+		"refusal": "Uma escritura do Bastião não se vende a estranhos. Primeiro quero ver seu nome ligado a esta terra.",
+		"owned": "A chave é sua e a sombra do carvalho também. Plante algo no quintal, nem que seja hortelã."
+	},
+	"deed_altarrubra": {
+		"page": "res://scripts/world/house_deed.gd",
+		"offer": "Guardei uma casa para quem devolvesse a paz aos campos. O telhado é novo e o celeiro do vizinho nunca falta.",
+		"refusal": "Em Altarrubra, terra se ganha com serviço antes de se pagar com ouro. Ajude a corte e voltamos a conversar.",
+		"owned": "A casa é sua. Na próxima colheita, ponha um feixe na porta: é o costume daqui."
+	},
+	"deed_porto_bruma": {
+		"page": "res://scripts/world/house_deed.gd",
+		"offer": "Tenho uma casa seca, coisa rara no Porto. Das janelas se ouve o sino do cais, e o sal não chega aos móveis.",
+		"refusal": "Muita gente chega de barco e promete ficar. Vendo casa só a quem já provou que não some com a maré.",
+		"owned": "O registro do cais já tem o seu nome. Deixe uma luz acesa nas noites de bruma."
+	},
+	"deed_solmorto": {
+		"page": "res://scripts/world/house_deed.gd",
+		"offer": "Paredes grossas, pátio à sombra e a água voltando aos canais. Não há casa melhor entre as dunas.",
+		"refusal": "O deserto cobra antes de oferecer, e eu também. Sirva ao Trono do Zênite e a escritura poderá ser sua.",
+		"owned": "A casa guarda o frescor até o fim da tarde. Agora ela guarda também o que é seu."
+	},
+	"deed_fortefrio": {
+		"page": "res://scripts/world/house_deed.gd",
+		"offer": "Pedra dupla, porta pesada e chaminé que puxa bem. Quem mora ali dorme quente até na pior nevasca.",
+		"refusal": "Aqui uma porta fechada é questão de vida. Só entrego as chaves a quem lutou ao nosso lado.",
+		"owned": "Você é de casa em Fortefrio. Mantenha a lareira acesa e a porta trancada."
+	},
+	"market_carpintaria_bastiao": {
+		"lines": [
+			"Carvalho não se apressa. Esta mesa secou três invernos antes de eu tocar nela com a plaina.",
+			"Passe a mão e veja se acha uma farpa. Eu espero."
+		],
+		"choices": [
+			{
+				"label": "Ver a mobília",
+				"action": "open_shop",
+				"shop_id": "market_carpintaria_bastiao"
+			},
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"market_carpintaria_altarrubra": {
+		"lines": [
+			"Minha avó dizia que móvel bom aguenta uma família inteira e duas festas da colheita. Faço por essa medida.",
+			"Se ranger em menos de dez anos, pode trazer de volta."
+		],
+		"choices": [
+			{
+				"label": "Ver a mobília",
+				"action": "open_shop",
+				"shop_id": "market_carpintaria_altarrubra"
+			},
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"market_carpintaria_porto_bruma": {
+		"lines": [
+			"Aprendi fazendo cascos. Se a junta segura o mar, segura sua louça.",
+			"Metade da madeira veio de navio aposentado. As marcas são de graça."
+		],
+		"choices": [
+			{
+				"label": "Ver a mobília",
+				"action": "open_shop",
+				"shop_id": "market_carpintaria_porto_bruma"
+			},
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"market_carpintaria_solmorto": {
+		"lines": [
+			"Madeira aqui vale mais que prata, então nada se perde. Cada treliça foi cortada para o vento passar.",
+			"Olhe com calma. No calor, só apressado compra mal."
+		],
+		"choices": [
+			{
+				"label": "Ver a mobília",
+				"action": "open_shop",
+				"shop_id": "market_carpintaria_solmorto"
+			},
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"market_carpintaria_fortefrio": {
+		"lines": [
+			"Pinho, pele e prego grosso. Bonito é o que esquenta.",
+			"Leve logo a cama. Ninguém se arrepende da cama."
+		],
+		"choices": [
+			{
+				"label": "Ver a mobília",
+				"action": "open_shop",
+				"shop_id": "market_carpintaria_fortefrio"
+			},
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	}
+}

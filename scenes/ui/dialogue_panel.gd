@@ -23,6 +23,12 @@ extends CanvasLayer
 ##    devolve todos os pontos da árvore; sucesso segue pra `next`, falha
 ##    (sem ouro/sem talentos) fecha com toast.
 ##  - Placeholders no `label` e nas `lines`: {reset_cost}, {perk_points}.
+##  - Página por código: a entrada `{"page": "res://…gd"}` pede o conteúdo ao
+##    script com `page(npc) -> {lines, choices}` (estático). A escolha
+##    `{"action": "page", "arg": …}` chama `choose(npc, arg) -> bool`; true
+##    redesenha a página, false fecha o diálogo.
+##  - `"house": "<cidade>"` (líderes das cortes) soma às opções a escritura
+##    da casa à venda, ver scripts/world/house_deed.gd.
 ##  - `travel_menu` (v7 parte 5, cocheiros/barqueiros): troca a página por
 ##    uma lista de destinos montada por `Travel.options()` com a rede e a
 ##    parada do NPC (metadados `travel_net`/`travel_stop`). Destino não
@@ -39,6 +45,8 @@ extends CanvasLayer
 const MASTER_CONTRACT := "crow_satchel"
 
 var _current_npc: NPC = null
+## Entrada mostrada agora (pode não ser a inicial do NPC, depois de `goto`).
+var _shown_id := ""
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
@@ -56,7 +64,10 @@ func _show_dialogue(dialogue_id: String, confirm_bag := false) -> void:
 	if data.is_empty():
 		_close()
 		return
+	_shown_id = dialogue_id
 	name_label.text = _current_npc.npc_name if _current_npc else ""
+	if data.has("page"):
+		data = load(data.page).page(_current_npc)
 	if data.get("leatherworker", false):
 		data = _leather_page(data, confirm_bag)
 	if data.has("contracts"):
@@ -66,8 +77,11 @@ func _show_dialogue(dialogue_id: String, confirm_bag := false) -> void:
 			data.quest = contract
 			if QuestLog.get_status_string(contract) != "completed":
 				break
+	var home_city := String(data.get("house", ""))
 	if data.has("quest"):
 		data = _request_page(dialogue_id, data)
+	if not home_city.is_empty():
+		data = HouseDeed.add_offer(home_city, data)
 	var lines: Array = data.get("lines", [])
 	lines_label.text = _format("\n\n".join(lines))
 	_clear_choices()
@@ -256,6 +270,13 @@ func _on_choice_pressed(choice: Dictionary) -> void:
 			_advance_or_close(choice)
 		"travel_menu":
 			_show_travel_menu()
+		"page":
+			var npc := _current_npc
+			var id := _shown_id
+			if load(DialogueDB.get_dialogue(id).page).choose(npc, choice.get("arg")):
+				_show_dialogue(id)
+			else:
+				_close()
 		_:
 			push_warning("DialoguePanel: action desconhecida: %s" % action)
 			_close()
@@ -278,7 +299,7 @@ func _show_travel_menu() -> void:
 			btn.disabled = true
 		else:
 			var cost := int(opt["price"])
-			btn = _make_choice("%s — %d de ouro" % [opt["name"], cost])
+			btn = _make_choice("%s — %d de ouro · %s" % [opt["name"], cost, Travel.hours_text(opt["hours"])])
 			btn.disabled = gold < cost
 			btn.pressed.connect(_on_travel_pressed.bind(net_id, from_id, String(opt["id"])))
 		btn.set_meta("travel_to", String(opt["id"]))

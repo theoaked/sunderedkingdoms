@@ -16,6 +16,7 @@
 		"thanks": "Virei o forro pelo avesso e prendi a dobra no fundo. Agora cabem mais 20 itens. São 100 espaços ao todo! Meu aprendiz vai contar essa história em cada poço do deserto."
 	},
 	"court_bastiao": {
+		"house": "bastiao",
 		"lines": [
 			"[b]Salão das Folhas[/b] · Plantei um carvalho para cada família do Bastião. Hoje suas raízes estão negras."
 		],
@@ -37,6 +38,7 @@
 		"choices": []
 	},
 	"court_altarrubra": {
+		"house": "altarrubra",
 		"lines": [
 			"[b]Corte das Espigas[/b] · O sino das catacumbas voltou a tocar. Cada badalada convoca outro saqueador."
 		],
@@ -58,6 +60,7 @@
 		"choices": []
 	},
 	"court_porto_bruma": {
+		"house": "porto_bruma",
 		"lines": [
 			"[b]Paço das Marés[/b] · As luzes falsas do farol levam as barcaças aos arrecifes. Os saqueadores já esperam na margem."
 		],
@@ -79,6 +82,7 @@
 		"choices": []
 	},
 	"court_solmorto": {
+		"house": "solmorto",
 		"lines": [
 			"[b]Trono do Zênite[/b] · Os antigos canais secaram. Uma inscrição nas cisternas descreve uma chave em forma de sol."
 		],
@@ -100,6 +104,7 @@
 		"choices": []
 	},
 	"court_fortefrio": {
+		"house": "fortefrio",
 		"lines": [
 			"[b]Salão Boreal[/b] · Os mortos marcham à sombra de uma asa branca. Mandei fechar os passos, mas a neve não detém os mortos."
 		],

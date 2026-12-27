@@ -1,0 +1,412 @@
+{
+	"market_carpintaria_bastiao": {
+		"name": "Carpintaria do Carvalho",
+		"sell_price_ratio": 0.5,
+		"stock": [
+			{
+				"item_id": "furn_bed_bastiao",
+				"price": 900
+			},
+			{
+				"item_id": "furn_bed_double_bastiao",
+				"price": 2200
+			},
+			{
+				"item_id": "furn_wardrobe_bastiao",
+				"price": 1600
+			},
+			{
+				"item_id": "furn_chest_bastiao",
+				"price": 800
+			},
+			{
+				"item_id": "furn_bookshelf_bastiao",
+				"price": 700
+			},
+			{
+				"item_id": "furn_table_bastiao",
+				"price": 250
+			},
+			{
+				"item_id": "furn_table_long_bastiao",
+				"price": 450
+			},
+			{
+				"item_id": "furn_chair_bastiao",
+				"price": 120
+			},
+			{
+				"item_id": "furn_stool_bastiao",
+				"price": 80
+			},
+			{
+				"item_id": "furn_bench_bastiao",
+				"price": 180
+			},
+			{
+				"item_id": "furn_weapon_rack_bastiao",
+				"price": 1400
+			},
+			{
+				"item_id": "furn_armor_stand_bastiao",
+				"price": 1800
+			},
+			{
+				"item_id": "furn_showcase_bastiao",
+				"price": 1000
+			},
+			{
+				"item_id": "furn_fireplace_bastiao",
+				"price": 1500
+			},
+			{
+				"item_id": "furn_lamp_bastiao",
+				"price": 300
+			},
+			{
+				"item_id": "furn_plant_bastiao",
+				"price": 150
+			},
+			{
+				"item_id": "furn_rug_bastiao",
+				"price": 350
+			},
+			{
+				"item_id": "furn_barrel_bastiao",
+				"price": 60
+			},
+			{
+				"item_id": "furn_crate_bastiao",
+				"price": 60
+			}
+		]
+	},
+	"market_carpintaria_altarrubra": {
+		"name": "Carpintaria da Colheita",
+		"sell_price_ratio": 0.5,
+		"stock": [
+			{
+				"item_id": "furn_bed_altarrubra",
+				"price": 1150
+			},
+			{
+				"item_id": "furn_bed_double_altarrubra",
+				"price": 2850
+			},
+			{
+				"item_id": "furn_wardrobe_altarrubra",
+				"price": 2100
+			},
+			{
+				"item_id": "furn_chest_altarrubra",
+				"price": 1050
+			},
+			{
+				"item_id": "furn_bookshelf_altarrubra",
+				"price": 910
+			},
+			{
+				"item_id": "furn_table_altarrubra",
+				"price": 330
+			},
+			{
+				"item_id": "furn_table_long_altarrubra",
+				"price": 590
+			},
+			{
+				"item_id": "furn_chair_altarrubra",
+				"price": 155
+			},
+			{
+				"item_id": "furn_stool_altarrubra",
+				"price": 105
+			},
+			{
+				"item_id": "furn_bench_altarrubra",
+				"price": 230
+			},
+			{
+				"item_id": "furn_weapon_rack_altarrubra",
+				"price": 1800
+			},
+			{
+				"item_id": "furn_armor_stand_altarrubra",
+				"price": 2350
+			},
+			{
+				"item_id": "furn_showcase_altarrubra",
+				"price": 1300
+			},
+			{
+				"item_id": "furn_fireplace_altarrubra",
+				"price": 1950
+			},
+			{
+				"item_id": "furn_lamp_altarrubra",
+				"price": 390
+			},
+			{
+				"item_id": "furn_plant_altarrubra",
+				"price": 195
+			},
+			{
+				"item_id": "furn_rug_altarrubra",
+				"price": 460
+			},
+			{
+				"item_id": "furn_barrel_altarrubra",
+				"price": 80
+			},
+			{
+				"item_id": "furn_crate_altarrubra",
+				"price": 80
+			}
+		]
+	},
+	"market_carpintaria_porto_bruma": {
+		"name": "Carpintaria do Estaleiro",
+		"sell_price_ratio": 0.5,
+		"stock": [
+			{
+				"item_id": "furn_bed_porto_bruma",
+				"price": 1350
+			},
+			{
+				"item_id": "furn_bed_double_porto_bruma",
+				"price": 3300
+			},
+			{
+				"item_id": "furn_wardrobe_porto_bruma",
+				"price": 2400
+			},
+			{
+				"item_id": "furn_chest_porto_bruma",
+				"price": 1200
+			},
+			{
+				"item_id": "furn_bookshelf_porto_bruma",
+				"price": 1050
+			},
+			{
+				"item_id": "furn_table_porto_bruma",
+				"price": 380
+			},
+			{
+				"item_id": "furn_table_long_porto_bruma",
+				"price": 680
+			},
+			{
+				"item_id": "furn_chair_porto_bruma",
+				"price": 180
+			},
+			{
+				"item_id": "furn_stool_porto_bruma",
+				"price": 120
+			},
+			{
+				"item_id": "furn_bench_porto_bruma",
+				"price": 270
+			},
+			{
+				"item_id": "furn_weapon_rack_porto_bruma",
+				"price": 2100
+			},
+			{
+				"item_id": "furn_armor_stand_porto_bruma",
+				"price": 2700
+			},
+			{
+				"item_id": "furn_showcase_porto_bruma",
+				"price": 1500
+			},
+			{
+				"item_id": "furn_fireplace_porto_bruma",
+				"price": 2250
+			},
+			{
+				"item_id": "furn_lamp_porto_bruma",
+				"price": 450
+			},
+			{
+				"item_id": "furn_plant_porto_bruma",
+				"price": 230
+			},
+			{
+				"item_id": "furn_rug_porto_bruma",
+				"price": 530
+			},
+			{
+				"item_id": "furn_barrel_porto_bruma",
+				"price": 90
+			},
+			{
+				"item_id": "furn_crate_porto_bruma",
+				"price": 90
+			}
+		]
+	},
+	"market_carpintaria_solmorto": {
+		"name": "Marcenaria das Treliças",
+		"sell_price_ratio": 0.5,
+		"stock": [
+			{
+				"item_id": "furn_bed_solmorto",
+				"price": 1800
+			},
+			{
+				"item_id": "furn_bed_double_solmorto",
+				"price": 4400
+			},
+			{
+				"item_id": "furn_wardrobe_solmorto",
+				"price": 3200
+			},
+			{
+				"item_id": "furn_chest_solmorto",
+				"price": 1600
+			},
+			{
+				"item_id": "furn_bookshelf_solmorto",
+				"price": 1400
+			},
+			{
+				"item_id": "furn_table_solmorto",
+				"price": 500
+			},
+			{
+				"item_id": "furn_table_long_solmorto",
+				"price": 900
+			},
+			{
+				"item_id": "furn_chair_solmorto",
+				"price": 240
+			},
+			{
+				"item_id": "furn_stool_solmorto",
+				"price": 160
+			},
+			{
+				"item_id": "furn_bench_solmorto",
+				"price": 360
+			},
+			{
+				"item_id": "furn_weapon_rack_solmorto",
+				"price": 2800
+			},
+			{
+				"item_id": "furn_armor_stand_solmorto",
+				"price": 3600
+			},
+			{
+				"item_id": "furn_showcase_solmorto",
+				"price": 2000
+			},
+			{
+				"item_id": "furn_fireplace_solmorto",
+				"price": 3000
+			},
+			{
+				"item_id": "furn_lamp_solmorto",
+				"price": 600
+			},
+			{
+				"item_id": "furn_plant_solmorto",
+				"price": 300
+			},
+			{
+				"item_id": "furn_rug_solmorto",
+				"price": 700
+			},
+			{
+				"item_id": "furn_barrel_solmorto",
+				"price": 120
+			},
+			{
+				"item_id": "furn_crate_solmorto",
+				"price": 120
+			}
+		]
+	},
+	"market_carpintaria_fortefrio": {
+		"name": "Carpintaria do Pinho",
+		"sell_price_ratio": 0.5,
+		"stock": [
+			{
+				"item_id": "furn_bed_fortefrio",
+				"price": 2250
+			},
+			{
+				"item_id": "furn_bed_double_fortefrio",
+				"price": 5500
+			},
+			{
+				"item_id": "furn_wardrobe_fortefrio",
+				"price": 4000
+			},
+			{
+				"item_id": "furn_chest_fortefrio",
+				"price": 2000
+			},
+			{
+				"item_id": "furn_bookshelf_fortefrio",
+				"price": 1750
+			},
+			{
+				"item_id": "furn_table_fortefrio",
+				"price": 630
+			},
+			{
+				"item_id": "furn_table_long_fortefrio",
+				"price": 1150
+			},
+			{
+				"item_id": "furn_chair_fortefrio",
+				"price": 300
+			},
+			{
+				"item_id": "furn_stool_fortefrio",
+				"price": 200
+			},
+			{
+				"item_id": "furn_bench_fortefrio",
+				"price": 450
+			},
+			{
+				"item_id": "furn_weapon_rack_fortefrio",
+				"price": 3500
+			},
+			{
+				"item_id": "furn_armor_stand_fortefrio",
+				"price": 4500
+			},
+			{
+				"item_id": "furn_showcase_fortefrio",
+				"price": 2500
+			},
+			{
+				"item_id": "furn_fireplace_fortefrio",
+				"price": 3750
+			},
+			{
+				"item_id": "furn_lamp_fortefrio",
+				"price": 750
+			},
+			{
+				"item_id": "furn_plant_fortefrio",
+				"price": 380
+			},
+			{
+				"item_id": "furn_rug_fortefrio",
+				"price": 880
+			},
+			{
+				"item_id": "furn_barrel_fortefrio",
+				"price": 150
+			},
+			{
+				"item_id": "furn_crate_fortefrio",
+				"price": 150
+			}
+		]
+	}
+}

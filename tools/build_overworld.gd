@@ -13,6 +13,8 @@ extends SceneTree
 ##     Caverna ficam como estão)
 ##   - data/hunt_sites.json                (grupos de caça das missões de
 ##     abate: `hunt_sites` do layout + espécie/quantidade de quests.json)
+##   - data/house_furniture.json           (mobília fixa, plantas grandes e lotes
+##     das casas à venda e estalagens; ver `_furnish`)
 ##   - assets/tiles/world_tileset.tres      (source 1 = biome_tiles.png, com
 ##     colisão lida de assets/tiles/biome_tiles.json; só se ainda não existir
 ##     ou com `--tileset`)
@@ -53,6 +55,7 @@ const WORLD_SCENE := "res://scenes/world/world_overworld.tscn"
 const REGIONS_PATH := "res://data/regions.json"
 const QUESTS_PATH := "res://data/quests.json"
 const HUNT_SITES_PATH := "res://data/hunt_sites.json"
+const FURNITURE_PATH := "res://data/house_furniture.json"
 const TILE := 32
 const BIOME_SOURCE := 1
 
@@ -79,6 +82,8 @@ const CITY_HALF := Vector2i(18, 14)
 const RUIN_HALF := Vector2i(17, 14)
 const VILLAGE_HALF := Vector2i(11, 9)
 const MARKET_DEPTH := 12
+## Bairro ao sul: linhas da antiga muralha (0) até a nova (SOUTH_DEPTH).
+const SOUTH_DEPTH := 15
 const VILLAGE_WING := 4
 const CAMP_R := 7
 const DUNGEON_R := 3
@@ -158,8 +163,8 @@ const PH_COLORS := {
 const TOWN_NODES := """
 [node name="SafeZone" type="Node2D" parent="."]
 script = ExtResource("6_safe")
-position = Vector2(0, -192)
-size = Vector2(1280, 1088)
+position = Vector2(0, 48)
+size = Vector2(1280, 1568)
 
 [node name="PlayerSpawn" type="Marker2D" parent="." groups=["spawn_point"]]
 position = Vector2(-16, -16)
@@ -387,10 +392,16 @@ func _run() -> int:
 	_place_hunts()
 	_place_spawners()
 	_step("spawners (%d)" % _spawners.size())
+	# Vêm depois dos sorteios: o resto do mundo não sai do lugar.
+	_expand_south()
+	_step("bairro do sul e mobília")
 	_compute_blend()
 	_place_npcs()
 	_step("npcs (%d)" % _npcs.size())
 	err = _write_regions()
+	if err != OK:
+		return 1
+	err = _write_furniture()
 	if err != OK:
 		return 1
 	err = _write_hunt_sites()
@@ -686,8 +697,12 @@ func _plan_structures() -> void:
 		var entry := s.duplicate()
 		entry["half"] = half
 		_settle[sid] = entry
+		_lot_place = sid
 		if bool(s.get("town_block", false)):
 			_plan_town_block()
+			var houses: Array = (load(TOWN_BUILDER) as Script).get_script_constant_map()["HOUSES"]
+			for h: Array in houses:
+				_add_building("house", h[0], h[1] - h[0] + Vector2i.ONE, h[2])
 			# Poste na praça (canto noroeste, longe da fonte e dos NPCs); a
 			# placa fica logo acima dele, como nas outras cidades.
 			_plan_obj(TOWN_SIGN_CELL, "signpost")
@@ -865,6 +880,7 @@ func _plan_house(a: Vector2i, b: Vector2i, door: Vector2i, st: Dictionary, ruin:
 				_plan_set(g, _pick(st["floor"], [1, 1]), -1, false)
 	if ruin:
 		return
+	_add_building("house", a, b - a + Vector2i.ONE, door)
 	_plan_obj(door, "door_open")
 	var inside_y := a.y + 1 if door.y >= b.y - 1 else b.y - 1
 	_plan_obj(Vector2i(a.x + 1, inside_y), "crate" if crate_left else "barrel")
@@ -1453,7 +1469,8 @@ func _expand_districts() -> void:
 		var st := _style(s.biome, false)
 		if s.type == "ruin":
 			continue
-		var bounds := _safe_rect_of(sid)
+		_lot_place = sid
+		var bounds := _core_rect_of(sid)
 		_mark_keepout(bounds.grow(SPAWN_KEEPOUT))
 		if s.type == "village":
 			# Um beco entre as duas fileiras de casas de cada lado da praça.
@@ -1502,6 +1519,7 @@ func _expand_districts() -> void:
 			_plan_obj(Vector2i(c.x + 2 * side, old_wall - 4), "well" if side < 0 else tree)
 		_plan_court(sid, st)
 	_plan_north_trail()
+	_plan_rat_clearing()
 	_rng.state = previous_state
 	_apply_plan()
 
@@ -1509,7 +1527,7 @@ func _expand_districts() -> void:
 ## passagens para o centro antigo. A entrada externa do Bastião conduz
 ## à estrada da cripta, que passa ao norte do bosque das aranhas.
 func _court_rect(sid: String) -> Rect2i:
-	var west := _safe_rect_of(sid).position.x - 16
+	var west := _core_rect_of(sid).position.x - 16
 	return Rect2i(west, _v2(_settle[sid].cell).y - 19, 16, 28)
 
 func _plan_court(sid: String, st: Dictionary) -> void:
@@ -2127,7 +2145,7 @@ func _write_hunt_sites() -> int:
 		var points := []
 		for p: Vector2i in h["points"]:
 			points.append([p.x, p.y])
-		var c := _v2(site["cell"])
+		var c := _site_center(site)
 		sites[site["id"]] = {"name": site["name"], "map": "overworld", "biome": site["biome"], "mob_id": h["mob_id"],
 			"quests": site["quests"], "center": [c.x, c.y], "radius": int(site["radius"]), "count": h["count"], "points": points}
 	var f := FileAccess.open(HUNT_SITES_PATH, FileAccess.WRITE)
@@ -2143,8 +2161,13 @@ func _write_hunt_sites() -> int:
 
 # ===================================================================== NPCs (v7 parte 5)
 
-## Zona segura (células) de um assentamento; a do Bastião é a da v6.
+## Zona segura (células) de um assentamento, com o bairro do sul.
 func _safe_rect_of(sid: String) -> Rect2i:
+	var rect := _core_rect_of(sid)
+	return rect.grow_side(SIDE_BOTTOM, SOUTH_DEPTH) if _settle[sid].type in ["city", "port"] else rect
+
+## Muralha antiga com o mercado do norte; a do Bastião é a da v6.
+func _core_rect_of(sid: String) -> Rect2i:
 	var s: Dictionary = _settle[sid]
 	if bool(s.get("town_block", false)):
 		return Rect2i(Vector2i(-20, -11), Vector2i(40, 22)).grow_side(SIDE_TOP, MARKET_DEPTH)
@@ -2255,6 +2278,608 @@ func _place_npcs() -> void:
 		_signs.append({"id": "land_" + String(l["id"]), "name": String(l["name"]), "cell": best + Vector2i(0, -2), "kind": "landing", "post": false})
 		print("  desembarque %s: %s" % [l["id"], best])
 
+# ===================================================================== bairro do sul
+
+## Clareira dos Ratos: saiu de (0, 24), hoje dentro da muralha.
+const RAT_CLEARING := Vector2i(-10, 36)
+## Plantas do bairro: canto noroeste a partir do centro da cidade (x) e da
+## antiga muralha sul (y), tamanho e porta.
+const SOUTH_LOTS := {
+	"inn": [Vector2i(-17, 2), Vector2i(14, 10), Vector2i(6, 9)],
+	"home": [Vector2i(3, 5), Vector2i(8, 7), Vector2i(3, 6)],
+	"workshop": [Vector2i(11, 2), Vector2i(7, 5), Vector2i(3, 4)],
+}
+const INN_BEDS := ["bed", "bed_double"]
+const GARDEN := {
+	"forest": [["grass_0", "grass_1", "grass_2", "grass_flowers_red", "grass_flowers_yellow"], [50, 25, 15, 6, 6]],
+	"plains": [["plains_grass_0", "plains_grass_1", "plains_grass_2", "plains_flowers"], [50, 30, 20, 14]],
+	"desert": [["desert_sand_0", "desert_sand_1", "desert_sand_2"], [5, 3, 2]],
+	"snow": [["snow_0", "snow_1", "snow_2"], [5, 3, 2]],
+}
+const GARDEN_TREES := {"forest": ["tree_0", "tree_1"], "desert": ["palm_tree", "cactus_0"],
+	"plains": ["tall_tree_0", "tree_1"], "snow": ["pine_snow_0", "pine_snow_1"]}
+const GARDEN_BUSH := {"forest": "bush_0", "desert": "cactus_1", "plains": "bush_1", "snow": "ice_crystal"}
+
+var _lot_place := ""
+var _buildings: Array = []      # {kind, place, origin, size, door}
+var _furniture: Array = []      # {cell, kind, style, facing}
+
+func _add_building(kind: String, origin: Vector2i, size: Vector2i, door: Vector2i) -> void:
+	_buildings.append({"kind": kind, "place": _lot_place, "origin": origin, "size": size, "door": door})
+
+## Linha da antiga muralha sul.
+func _south_wall(sid: String) -> int:
+	return _core_rect_of(sid).end.y - 1
+
+func _south_rect(sid: String) -> Rect2i:
+	var core := _core_rect_of(sid)
+	return Rect2i(core.position.x, core.end.y - 1, core.size.x, SOUTH_DEPTH + 1)
+
+func _expand_south() -> void:
+	var previous_state := _rng.state
+	_plan.clear()
+	for sid: String in _settle:
+		if _settle[sid].type in ["city", "port"]:
+			_lot_place = sid
+			_plan_south(sid)
+	_plan_town_ring()
+	_apply_plan()
+	_relink_south()
+	_furnish()
+	_open_clearings()
+	_compute_walk_and_reach()
+	_settle_spawners()
+	_rng.state = previous_state
+
+## Estalagem a oeste da avenida, casa à venda e carpintaria a leste. As
+## portas dão para uma rua larga junto à muralha nova.
+func _plan_south(sid: String) -> void:
+	var s: Dictionary = _settle[sid]
+	var c := Vector2i(_v2(s.cell).x, _south_wall(sid))
+	var st := _style(s.biome, false)
+	var biome := String(s.biome)
+	var rect := _south_rect(sid)
+	_mark_keepout(rect.grow(SPAWN_KEEPOUT))
+	for y in range(0, SOUTH_DEPTH + 1):
+		for x in range(rect.position.x, rect.end.x):
+			var dx := x - c.x
+			var side := x == rect.position.x or x == rect.end.x - 1
+			var wall := side or (y == SOUTH_DEPTH and absi(dx) > 1)
+			if y == 0:
+				# A antiga muralha divide os bairros, com três passagens.
+				wall = side or not absi(dx) in [0, 1, 9, 10]
+			var tile := -1
+			if wall:
+				tile = _pick(st.wall, [3, 1])
+			elif y > 0 and y < 12 and (absi(dx) == 2 or dx == -3 or (dx >= 3 and dx <= 10 and y < 5)):
+				tile = _pick(GARDEN[biome][0], GARDEN[biome][1])
+			elif y > 6 and y < 12 and dx >= 11 and dx <= 17:
+				tile = _pick(st.path, [3, 1])
+			else:
+				tile = _pick(st.street, [3, 1])
+			_plan_set(Vector2i(x, c.y + y), tile, -1, not wall)
+	# Chegada livre às passagens laterais e ao portão novo.
+	for x: int in [-10, -9, 9, 10]:
+		for y in [-2, -1]:
+			_clear_step(c + Vector2i(x, y))
+	for x in range(-1, 2):
+		for y in range(1, 3):
+			_plan_set(c + Vector2i(x, SOUTH_DEPTH + y), _pick(st.path, [3, 1]), -1, true)
+	for kind: String in SOUTH_LOTS:
+		var lot: Array = SOUTH_LOTS[kind]
+		_plan_large(kind, c + lot[0], lot[1], lot[2], st)
+	var trees: Array = GARDEN_TREES[biome]
+	for e: Array in [[-3, 2, trees[0]], [-3, 6, trees[1]], [-3, 10, trees[0]], [2, 2, trees[1]], [2, 7, trees[0]],
+			[4, 1, trees[0]], [7, 1, trees[1]], [10, 4, trees[0]], [3, 4, GARDEN_BUSH[biome]], [8, 2, GARDEN_BUSH[biome]],
+			[6, 3, "well"], [8, 12, "signpost"],
+			[11, 8, "stump"], [11, 9, "stump"], [17, 8, "crate"], [17, 9, "crate"], [16, 9, "barrel"],
+			[-14, 12, "barrel"], [-15, 12, "crate"], [-16, 1, "barrel"], [-5, 1, "crate"],
+			[-16, 14, trees[1]], [-4, 14, trees[0]], [4, 14, trees[1]], [16, 14, trees[0]]]:
+		_plan_obj(c + Vector2i(e[0], e[1]), e[2])
+	var style := _furniture_style(sid)
+	for e: Array in [[-8, 12, "bench", "s"], [-12, 14, "bench", "n"], [9, 14, "bench", "n"], [-2, 4, "bench", "e"],
+			[-9, 12, "plant", "s"], [10, 12, "plant", "s"], [12, 8, "workbench", "s"],
+			[-3, 12, "lamp", "s"], [3, 12, "lamp", "s"]]:
+		# O castiçal de Altarrubra é de mesa posta: na rua, o archote do Porto.
+		_add_furniture(c + Vector2i(e[0], e[1]), e[2], "porto_bruma" if e[2] == "lamp" and style == "altarrubra" else style, e[3])
+
+func _clear_step(g: Vector2i) -> void:
+	var i := _idx(g)
+	_plan_set(g, _ground[i] if not _blocked_code(_ground[i]) else _c("dirt_0"), -1, true)
+
+func _plan_large(kind: String, a: Vector2i, size: Vector2i, door: Vector2i, st: Dictionary) -> void:
+	for y in size.y:
+		for x in size.x:
+			var g := Vector2i(x, y)
+			var wall := x == 0 or y == 0 or x == size.x - 1 or y == size.y - 1
+			if kind == "inn" and not wall:
+				# Três quartos ao norte e o salão ao sul.
+				wall = (y == 4 and not x in [2, 6, 10]) or (y < 4 and x in [4, 8])
+			wall = wall and g != door
+			_plan_set(a + g, _pick(st.house if wall else st.floor, [2, 1]), -1, false)
+	_plan_obj(a + door, "door_open")
+	_add_building(kind, a, size, a + door)
+
+## O anel de terra do Bastião contorna o bairro e reencontra as trilhas do
+## sudoeste, do sudeste e a estrada do sul (x = 12).
+func _plan_town_ring() -> void:
+	var y := _south_wall("bastiao") + SOUTH_DEPTH + 2
+	for x in range(-23, 23):
+		for k in 2:
+			_plan_set(Vector2i(x, y + k), _pick(["dirt_0", "dirt_1"], [3, 1]), -1, true)
+	for x: int in [-23, -22, 21, 22]:
+		for yy in range(12, y):
+			_plan_set(Vector2i(x, yy), _pick(["dirt_0", "dirt_1"], [3, 1]), -1, true)
+	for x in range(-21, 21):
+		_plan_set(Vector2i(x, y - 1), _pick(["dirt_0", "dirt_1"], [3, 1]) if absi(x) <= 1 else _pick(["grass_0", "grass_1", "grass_2"], [5, 3, 2]), -1, true)
+
+## Clareira de caça ao sul do anel novo, com trilha até o portão.
+func _plan_rat_clearing() -> void:
+	for y in range(-5, 5):
+		for x in range(-12, 13):
+			var edge := Vector2(x / 12.0, y / 4.6).length()
+			if edge < 0.92 + 0.08 * _n_detail.get_noise_2d(x * 9, y * 9):
+				_plan_set(RAT_CLEARING + Vector2i(x, y), _pick(GARDEN.forest[0], [40, 25, 15, 3, 3]), -1, true)
+	var gate := _south_wall("bastiao") + SOUTH_DEPTH + 4
+	for y in range(gate, RAT_CLEARING.y - 2):
+		var x := -1 - (y - gate)
+		for k in 3:
+			_plan_set(Vector2i(x + k, y), _pick(["dirt_0", "dirt_1"], [3, 1]), -1, true)
+
+## Estradas que chegavam ao portão antigo: cada trecho cortado pelo bairro
+## ganha um desvio, por fora da muralha, até o portão novo.
+func _relink_south() -> void:
+	_setup_astar(false)
+	var all_roads: Array[Vector2i] = []
+	for i in W * H:
+		if _road[i] == 1:
+			all_roads.append(_cell(i))
+	for sid: String in _settle:
+		var s: Dictionary = _settle[sid]
+		if not s.type in ["city", "port"] or sid == "bastiao":
+			continue
+		var rect := _south_rect(sid)
+		var gate := Vector2i(_v2(s.cell).x, rect.end.y + 1)
+		var block := rect.grow(1)
+		for y in range(block.position.y, block.end.y):
+			for x in range(block.position.x, block.end.x):
+				_astar.set_point_solid(Vector2i(x, y) - ORIGIN, true)
+		# Um alvo por estrada que cruza o contorno do bairro.
+		var rim: Array[Vector2i] = []
+		var border := rect.grow(2)
+		for g: Vector2i in all_roads:
+			if border.has_point(g) and not block.has_point(g) and g.y > rect.position.y:
+				rim.append(g)
+		var targets: Array[Vector2i] = []
+		for g in rim:
+			var known := false
+			for t in targets:
+				known = known or maxi(absi(t.x - g.x), absi(t.y - g.y)) <= 3
+			if not known:
+				targets.append(g)
+		if targets.is_empty():
+			targets.append(_nearest(all_roads, gate))
+		for t in targets:
+			var path := _path(gate, t)
+			if path.is_empty():
+				push_error("bairro do sul: %s sem estrada até %s" % [sid, t])
+				continue
+			for g in path:
+				for off: Vector2i in [Vector2i.ZERO, Vector2i(1, 0), Vector2i(0, 1), Vector2i(1, 1)]:
+					var i := _idx(g + off)
+					if rect.has_point(g + off) or _road[i] == 1 or _foot[i] == 1:
+						continue
+					_road[i] = 1
+					_ground[i] = _road_tile(int(_biome[i]), false, false, int(_terr[i]))
+					_obj[i] = -1
+					_astar.set_point_weight_scale(g + off - ORIGIN, 0.3)
+		print("  %s: portão novo em %s, estradas %s" % [sid, gate, targets])
+
+## Pontos de surgimento sorteados antes do bairro: os que ficaram perto dele
+## vão para a célula válida mais próxima, sem mudar nome, espécie ou grupo.
+func _settle_spawners() -> void:
+	var moved := 0
+	for sp: Dictionary in _spawners:
+		var g: Vector2i = sp["cell"]
+		var near := false
+		for sid: String in _settle:
+			near = near or (_settle[sid].type in ["city", "port"] and _south_rect(sid).grow(SPAWN_KEEPOUT).has_point(g))
+		# `moved_to` no layout: grupo cuja área antiga ficou sob o bairro.
+		if sp.has("hunt") and not near:
+			var site := _hunt_site(sp["hunt"])
+			near = site.has("moved_to") and Vector2(g - _site_center(site)).length() > float(site["radius"])
+		# A estrada nova pode mudar a faixa da região em volta do ponto.
+		elif not sp.has("hunt") and _pool_at(g) != String(sp["pool"]):
+			near = true
+		if not near and _walk[_idx(g)] == 1 and _reach[_idx(g)] == 1:
+			continue
+		_spawn_cells.erase(g)
+		var to := _hunt_spot(sp) if sp.has("hunt") else _wild_spot(g, sp["pool"])
+		if to == g:
+			push_error("bairro do sul: sem lugar para %s em %s" % [sp["name"], g])
+		sp["cell"] = to
+		_spawn_cells[to] = true
+		moved += 1
+		print("  %s: %s -> %s" % [sp["name"], g, to])
+	print("  pontos de surgimento afastados do bairro: %d" % moved)
+
+func _hunt_site(id: String) -> Dictionary:
+	for h: Dictionary in _hunts:
+		if h["site"]["id"] == id:
+			return h["site"]
+	return {}
+
+func _site_center(site: Dictionary) -> Vector2i:
+	return _v2(site.get("moved_to", site["cell"]))
+
+func _wild_spot(from: Vector2i, pool: String) -> Vector2i:
+	for r in range(1, 70):
+		for y in range(-r, r + 1):
+			for x in range(-r, r + 1):
+				var g := from + Vector2i(x, y)
+				if maxi(absi(x), absi(y)) == r and _pool_at(g) == pool and _spawn_ok(g, true):
+					return g
+	return from
+
+func _hunt_spot(sp: Dictionary) -> Vector2i:
+	for h: Dictionary in _hunts:
+		var site: Dictionary = h["site"]
+		if site["id"] != sp["hunt"]:
+			continue
+		# Primeiro a faixa do próprio ponto; depois as outras do grupo em que a
+		# espécie também vive.
+		var pools: Array = [String(sp["pool"])]
+		for band: String in site["bands"]:
+			var other := "%s_%s" % [site["biome"], band]
+			if not pools.has(other) and _layout["biome_mobs"].get(other, []).any(func(e): return e["mob_id"] == sp["mob_id"]):
+				pools.append(other)
+		# Clareira da vila: sem faixa própria, vale qualquer uma do grupo.
+		var town := String(sp["pool"]).is_empty()
+		if town:
+			pools.erase("")
+		var points: Array[Vector2i] = h["points"]
+		var from: Vector2i = sp["cell"]
+		var best := from
+		var best_score := -INF
+		for pool: String in pools:
+			var band_pool: Array[String] = [pool]
+			for g in _hunt_candidates(_site_center(site), int(site["radius"]), band_pool, false):
+				var gap := 99
+				for p in points:
+					if p != from:
+						gap = mini(gap, maxi(absi(p.x - g.x), absi(p.y - g.y)))
+				# Primeiro o espaço entre os pontos, depois a distância ao original.
+				var score := mini(gap, HUNT_GAPS[0]) * 100.0 - Vector2(g - from).length()
+				if gap >= HUNT_GAPS[-1] and score > best_score:
+					best = g
+					best_score = score
+			if best != from:
+				sp["pool"] = "" if town else pool
+				break
+		points[points.find(from)] = best
+		return best
+	return sp["cell"]
+
+# ===================================================================== mobília
+
+## Tamanho de cada móvel olhando para o sul (contrato do catálogo) e se fecha
+## a passagem. Para leste e oeste, largura e altura trocam.
+const FURNITURE := {
+	"bed": [1, 2, true], "bed_double": [2, 2, true], "wardrobe": [2, 1, true], "chest": [1, 1, true],
+	"bookshelf": [2, 1, true], "table": [1, 1, true], "table_long": [2, 1, true], "chair": [1, 1, false],
+	"stool": [1, 1, false], "bench": [2, 1, false], "weapon_rack": [2, 1, true], "armor_stand": [1, 1, true],
+	"showcase": [1, 1, true], "fireplace": [2, 1, true], "lamp": [1, 1, true], "plant": [1, 1, true],
+	"rug": [2, 2, false], "counter": [2, 1, true], "workbench": [2, 1, true], "anvil": [1, 1, true],
+	"alchemy_table": [2, 1, true], "barrel": [1, 1, true], "crate": [1, 1, true],
+}
+const FRONT := {"s": Vector2i.DOWN, "n": Vector2i.UP, "e": Vector2i.RIGHT, "w": Vector2i.LEFT}
+## O que cada serviço põe na loja, em ordem de prioridade. A vitrine
+## `market_*` ao lado do vendedor continua onde está.
+const SHOP_WISH := {
+	"armas": ["weapon_rack", "barrel", "crate"],
+	"armaduras": ["armor_stand", "armor_stand", "chest"],
+	"pocoes": ["alchemy_table", "bookshelf", "plant"],
+	"magia": ["bookshelf", "showcase", "lamp"],
+	"guilda": ["table_long", "bench", "chest"],
+	"banco": ["chest", "counter", "chest", "lamp"],
+	"couro": ["wardrobe", "crate", "stool"],
+}
+## Jeitos de morar. Cada casa de um lugar recebe um diferente da vizinha.
+const HOME_WISH := [
+	["bed", "table", "chair", "wardrobe", "plant"],
+	["bed", "bookshelf", "table", "stool", "lamp"],
+	["fireplace", "bed", "table", "chair", "barrel"],
+	["bed_double", "wardrobe", "plant", "lamp"],
+	["bed", "workbench", "crate", "stool", "barrel"],
+	["bed", "chest", "armor_stand", "barrel", "stool"],
+	["fireplace", "table_long", "chair", "chair", "bed"],
+	["bed", "bed", "chest", "stool", "plant"],
+]
+## Peças altas: só com as costas inteiras na parede.
+const TALL := ["wardrobe", "bookshelf", "weapon_rack", "fireplace", "alchemy_table", "counter"]
+const STORE_WISH := ["crate", "barrel", "crate", "barrel", "bench"]
+const BARRACKS_WISH := [["bed", "weapon_rack", "armor_stand", "stool"], ["bookshelf", "table", "chair", "chest"]]
+## Mobília fixa das plantas grandes, em células da própria planta.
+const INN_SETS := [
+	[[3, 1, "bed", "s"], [1, 1, "chest", "s"], [1, 2, "table", "s"], [1, 3, "lamp", "s"], [3, 3, "stool", "s"],
+	[5, 1, "bed", "s"], [7, 1, "table", "s"], [7, 2, "chair", "n"], [7, 3, "lamp", "s"], [5, 3, "chest", "s"],
+	[11, 1, "bed_double", "s"], [9, 1, "armor_stand", "s"], [9, 2, "table", "s"], [9, 3, "lamp", "s"], [12, 3, "stool", "s"]],
+	[[1, 1, "bed", "s"], [3, 1, "table", "s"], [3, 2, "chair", "n"], [3, 3, "lamp", "s"], [1, 3, "chest", "s"],
+	[7, 1, "bed", "s"], [5, 1, "armor_stand", "s"], [5, 2, "table", "s"], [5, 3, "lamp", "s"], [7, 3, "chest", "s"],
+	[11, 1, "bed_double", "s"], [9, 1, "table", "s"], [9, 2, "stool", "n"], [9, 3, "lamp", "s"], [12, 3, "chest", "s"]],
+]
+const INN_HALL := [[7, 5, "fireplace", "s"], [11, 5, "bookshelf", "s"], [10, 7, "counter", "s"],
+	[2, 6, "chair", "s"], [3, 6, "chair", "s"], [2, 7, "table_long", "s"], [2, 8, "bench", "n"],
+	[1, 5, "plant", "s"], [1, 8, "barrel", "s"], [5, 8, "crate", "s"],
+	[8, 8, "table", "s"], [9, 8, "stool", "w"], [4, 5, "lamp", "s"]]
+const WORKSHOP_SETS := [
+	[[1, 1, "workbench", "s"], [4, 1, "wardrobe", "s"], [1, 3, "table", "s"], [2, 3, "chair", "w"], [5, 3, "crate", "s"]],
+	[[1, 1, "workbench", "s"], [4, 1, "bookshelf", "s"], [5, 3, "table", "s"], [4, 3, "stool", "e"], [1, 3, "barrel", "s"]],
+	[[1, 1, "workbench", "s"], [4, 1, "wardrobe", "s"], [1, 3, "showcase", "s"], [5, 3, "crate", "s"], [2, 3, "stool", "s"]],
+]
+const CITY_ORDER := ["bastiao", "altarrubra", "porto_bruma", "solmorto", "fortefrio"]
+
+## Estilo dos móveis: o da corte do mesmo bioma; nas planícies, a mais perto.
+func _furniture_style(sid: String) -> String:
+	var s: Dictionary = _settle[sid]
+	if s.type in ["city", "port"]:
+		return sid
+	if s.biome == "plains":
+		var c := Vector2(_v2(s.cell))
+		var near_port: bool = c.distance_to(_v2(_settle.porto_bruma.cell)) < c.distance_to(_v2(_settle.altarrubra.cell))
+		return "porto_bruma" if near_port else "altarrubra"
+	return {"forest": "bastiao", "desert": "solmorto", "snow": "fortefrio"}[s.biome]
+
+func _piece_cells(cell: Vector2i, kind: String, facing: String) -> Array[Vector2i]:
+	var size := Vector2i(FURNITURE[kind][0], FURNITURE[kind][1])
+	if facing in ["e", "w"]:
+		size = Vector2i(size.y, size.x)
+	var out: Array[Vector2i] = []
+	for y in size.y:
+		for x in size.x:
+			out.append(cell + Vector2i(x, y))
+	return out
+
+## Registra o móvel e, se fechar a passagem, pinta um objeto sólido em cada
+## célula. O relevo desenha o móvel no lugar dele.
+func _add_furniture(cell: Vector2i, kind: String, style: String, facing: String) -> void:
+	_furniture.append({"cell": cell, "kind": kind, "style": style, "facing": facing})
+
+func _furnish() -> void:
+	var clerks := {}
+	for sid: String in _layout["npcs"]:
+		if not _settle.has(sid):
+			continue
+		for e: Dictionary in _layout["npcs"][sid]:
+			clerks[_v2(_settle[sid].cell) + _v2(e["at"])] = String(e["id"])
+	var counters := {}
+	for b: Dictionary in _buildings:
+		var place := String(b["place"])
+		var style := _furniture_style(place)
+		var n: int = counters.get([place, b["kind"]], 0)
+		counters[[place, b["kind"]]] = n + 1
+		var city := CITY_ORDER.find(place)
+		match String(b["kind"]):
+			"inn":
+				for e: Array in INN_SETS[city % INN_SETS.size()] + INN_HALL:
+					_add_furniture(b["origin"] + Vector2i(e[0], e[1]), e[2], style, e[3])
+			"workshop":
+				for e: Array in WORKSHOP_SETS[city % WORKSHOP_SETS.size()]:
+					_add_furniture(b["origin"] + Vector2i(e[0], e[1]), e[2], style, e[3])
+			"house":
+				_furnish_house(b, clerks, style, n)
+	for sid in CITY_ORDER:
+		_furnish_court(sid)
+	for f: Dictionary in _furniture:
+		if FURNITURE[f["kind"]][2]:
+			for g in _piece_cells(f["cell"], f["kind"], f["facing"]):
+				_obj[_idx(g)] = _c("crate")
+
+## Salão da corte: bancos junto às paredes, armas e registros ao lado do trono.
+func _furnish_court(sid: String) -> void:
+	var c := _court_rect(sid).position + Vector2i(8, 19)
+	for e: Array in [[-5, -15, "armor_stand", "s"], [5, -15, "armor_stand", "s"], [-4, -15, "weapon_rack", "s"],
+			[3, -15, "bookshelf", "s"], [-5, -12, "bench", "e"], [5, -12, "bench", "w"]]:
+		_add_furniture(c + Vector2i(e[0], e[1]), e[2], sid, e[3])
+
+## Casa comum: o interior é o piso de madeira ligado à porta (serve também à
+## planta em L). O vendedor, a célula de atendimento e a entrada ficam livres.
+func _furnish_house(b: Dictionary, clerks: Dictionary, style: String, index: int) -> void:
+	var inside := _interior(b["door"])
+	var taken := {}
+	var keep := {}
+	var clerk := ""
+	var entry: Vector2i = b["door"]
+	for d: Vector2i in SIDES4:
+		if inside.has(entry + d):
+			keep[entry + d] = true
+	_groups.clear()
+	# Planta em L: o meio do anexo fica livre.
+	var annex := Vector2i(b["origin"]) + Vector2i(3, Vector2i(b["size"]).y - 1)
+	if inside.has(annex):
+		keep[annex] = true
+	for g: Vector2i in inside:
+		_obj[_idx(g)] = -1
+		if clerks.has(g):
+			clerk = clerks[g]
+			taken[g] = true
+			_groups.append([g])
+			keep[g + Vector2i.DOWN] = true
+	var place := String(b["place"])
+	var rng := RandomNumberGenerator.new()
+	rng.seed = int(_layout.get("seed", 20261222)) + hash(Vector2i(b["origin"]))
+	var wish: Array = []
+	if clerk.begins_with("market_"):
+		# Vitrine do serviço, desenhada pelo relevo.
+		var stand := Vector2i(b["origin"]) + Vector2i.ONE
+		if taken.has(stand + Vector2i(2, 0)):
+			# Vendedor na terceira célula: a parede do fundo fica para o móvel.
+			stand.x += 1
+		_obj[_idx(stand)] = _c("crate")
+		taken[stand] = true
+		_groups.append([stand])
+		wish = SHOP_WISH[clerk.get_slice("_", 1)]
+	elif _court_rect(place).has_point(b["origin"]) and _settle[place].type != "village":
+		wish = BARRACKS_WISH[index % 2]
+	elif _settle[place].type != "village" and Vector2i(b["origin"]).y < _core_rect_of(place).position.y + MARKET_DEPTH:
+		wish = STORE_WISH
+	else:
+		# Uma volta completa pelos jeitos de morar, começando em outro ponto a
+		# cada lugar. O passo 3 separa casas vizinhas.
+		var first := absi(hash(place)) % HOME_WISH.size()
+		wish = HOME_WISH[(first + index * 3) % HOME_WISH.size()]
+	var fronts := {}
+	for kind: String in wish:
+		_try_piece(kind, inside, taken, keep, fronts, entry, style, rng)
+	# Casa pequena em que quase nada coube: completa com peças miúdas.
+	var small := ["table", "chest", "barrel", "stool"]
+	small.push_back(small.pop_at(rng.randi() % 3))
+	for kind: String in small:
+		if fronts.size() + keep.size() < 4 and clerk.is_empty():
+			_try_piece(kind, inside, taken, keep, fronts, entry, style, rng)
+
+## Células de cada peça sólida da casa em montagem.
+var _groups: Array = []
+const SIDES4: Array[Vector2i] = [Vector2i.UP, Vector2i.RIGHT, Vector2i.DOWN, Vector2i.LEFT]
+
+func _interior(door: Vector2i) -> Dictionary:
+	var out := {}
+	var queue: Array[Vector2i] = [door]
+	while not queue.is_empty():
+		var g: Vector2i = queue.pop_back()
+		for d in SIDES4:
+			var n := g + d
+			if n != door and not out.has(n) and _names[_ground[_idx(n)]].begins_with("wood_"):
+				out[n] = true
+				queue.append(n)
+	return out
+
+## Melhor lugar para o móvel: costas na parede, cadeira virada para a mesa.
+## Devolve sem pôr nada quando ele fecharia o caminho ou ficaria amontoado.
+func _try_piece(kind: String, inside: Dictionary, taken: Dictionary, keep: Dictionary, fronts: Dictionary, door: Vector2i, style: String, rng: RandomNumberGenerator) -> void:
+	var solid: bool = FURNITURE[kind][2]
+	var seat := kind in ["chair", "stool"]
+	var best: Array = []
+	var best_score := -INF
+	for cell: Vector2i in inside:
+		for facing: String in FRONT:
+			if facing == "n" and not kind in ["chair", "stool", "bench"]:
+				continue
+			var cells := _piece_cells(cell, kind, facing)
+			var ok := true
+			for g in cells:
+				ok = ok and inside.has(g) and not taken.has(g) and not keep.has(g)
+			if not ok:
+				continue
+			var front: Vector2i = FRONT[facing]
+			# A face oeste mostra as costas dos móveis na projeção do jogo.
+			var score := rng.randf() * 0.9 + {"s": 1.0, "e": 0.4, "w": -1.5, "n": 0.0}[facing] as float
+			if seat:
+				var at_table := str(taken.get(cell + front, "")) in ["table", "table_long", "workbench"]
+				score += 4.0 if at_table else 0.0
+			else:
+				for g in cells:
+					if not inside.has(g - front) and not cells.has(g - front):
+						score += 3.0 / cells.size()
+					var ahead: Vector2i = g + front
+					if inside.has(ahead) and not taken.has(ahead):
+						score += 1.5 / cells.size()
+			for g in cells:
+				# Não tapar a frente de outro móvel.
+				if solid and fronts.has(g):
+					score -= 2.5
+				for d in SIDES4:
+					score += 0.0 if inside.has(g + d) else 0.2
+			if score <= best_score or (kind in TALL and (facing == "w" or inside.has(cell + Vector2i.UP) or not cells.all(func(g): return not inside.has(g - front)))):
+				continue
+			if solid and not _still_open(inside, taken, cells, door):
+				continue
+			best_score = score
+			best = [cell, facing, cells]
+	if best.is_empty() or best_score < 1.2:
+		return
+	if solid:
+		_groups.append(best[2])
+	for g: Vector2i in best[2]:
+		taken[g] = kind if solid else kind + "_free"
+		if not seat:
+			fronts[g + Vector2i(FRONT[best[1]])] = true
+	_add_furniture(best[0], kind, style, best[1])
+
+## Com `extra` ocupado, todo o chão livre segue ligado à porta e cada peça
+## (e o vendedor) mantém ao menos um lado acessível.
+func _still_open(inside: Dictionary, taken: Dictionary, extra: Array[Vector2i], door: Vector2i) -> bool:
+	var solid := {}
+	for g: Vector2i in taken:
+		if not str(taken[g]).ends_with("_free"):
+			solid[g] = true
+	for g in extra:
+		solid[g] = true
+	var seen := {door: true}
+	var queue: Array[Vector2i] = [door]
+	while not queue.is_empty():
+		var g: Vector2i = queue.pop_back()
+		for d in SIDES4:
+			var n := g + d
+			if inside.has(n) and not solid.has(n) and not seen.has(n):
+				seen[n] = true
+				queue.append(n)
+	if seen.size() - 1 + solid.size() < inside.size():
+		return false
+	for group: Array in _groups + [extra]:
+		if not group.any(func(g): return SIDES4.any(func(d): return g + d != door and seen.has(g + d))):
+			return false
+	return true
+
+func _write_furniture() -> int:
+	var arr := func(v: Vector2i) -> Array: return [v.x, v.y]
+	var houses := {}
+	var inns := {}
+	var plans: Array = []
+	for b: Dictionary in _buildings:
+		var kind := String(b["kind"])
+		if kind == "house":
+			continue
+		var place := String(b["place"])
+		var origin: Vector2i = b["origin"]
+		var size: Vector2i = b["size"]
+		var biome: int = ["forest", "desert", "snow", "plains"].find(String(_settle[place].biome))
+		plans.append({"kind": kind, "place": place, "origin": arr.call(origin), "size": arr.call(size),
+			"door": arr.call(b["door"]), "finish": biome + (4 if kind == "home" else 0)})
+		if kind == "home":
+			houses[place] = {"interior": [origin.x + 1, origin.y + 1, size.x - 2, size.y - 2], "door": arr.call(b["door"]),
+				"sign": arr.call(Vector2i(b["door"]) + Vector2i(2, 1))}
+		elif kind == "inn":
+			var beds: Array = []
+			for f: Dictionary in _furniture:
+				if f["kind"] in INN_BEDS and Rect2i(origin, size).has_point(f["cell"]):
+					beds.append(arr.call(f["cell"]))
+			inns[place] = {"rect": [origin.x, origin.y, size.x, size.y], "beds": beds}
+	var rows := func(list: Array) -> String:
+		var lines: PackedStringArray = []
+		for e: Dictionary in list:
+			lines.append("\t\t" + JSON.stringify(e, "", false))
+		return ",\n".join(lines)
+	var table := func(d: Dictionary) -> String:
+		var lines: PackedStringArray = []
+		for k: String in d:
+			lines.append("\t\t%s: %s" % [JSON.stringify(k), JSON.stringify(d[k], "", false)])
+		return ",\n".join(lines)
+	var pieces: Array = []
+	for e: Dictionary in _furniture:
+		pieces.append({"cell": arr.call(e["cell"]), "kind": e["kind"], "style": e["style"], "facing": e["facing"]})
+	var f := FileAccess.open(FURNITURE_PATH, FileAccess.WRITE)
+	if f == null:
+		push_error("não abriu %s" % FURNITURE_PATH)
+		return FAILED
+	f.store_string("{\n\t\"_doc\": %s,\n\t\"houses\": {\n%s\n\t},\n\t\"inns\": {\n%s\n\t},\n\t\"buildings\": [\n%s\n\t],\n\t\"furniture\": [\n%s\n\t]\n}\n" % [
+		JSON.stringify("Gerado por tools/build_overworld.gd. Células globais; a célula de um móvel é o canto noroeste. finish = linha de houses_large.png. Não editar à mão."),
+		table.call(houses), table.call(inns), rows.call(plans), rows.call(pieces)])
+	f.close()
+	print("house_furniture.json: %d móveis, %d casas à venda, %d estalagens" % [pieces.size(), houses.size(), inns.size()])
+	return OK
+
+
 # ===================================================================== regiões
 
 ## Chave de região/pool (sem as zonas seguras): acampamento, ruína,
@@ -2339,6 +2964,8 @@ func _write_regions() -> int:
 			if rid == "town_outskirts":
 				rr["rects"] = [[TOWN_MIN.x, TOWN_MIN.y, TOWN_MAX.x - TOWN_MIN.x + 1, TOWN_MAX.y - TOWN_MIN.y + 1]]
 				rr["priority"] = 5
+			if rid == "town_rat_clearing":
+				rr["rects"] = [[RAT_CLEARING.x - 12, RAT_CLEARING.y - 5, 25, 10]]
 			if rid == "town_walls":
 				rr["name"] = String(_settle["bastiao"]["name"])
 				var walls := _safe_rect_of("bastiao")

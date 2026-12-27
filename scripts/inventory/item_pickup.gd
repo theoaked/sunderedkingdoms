@@ -13,6 +13,9 @@ extends Area2D
 @export var item_id: String = "gold_coin"
 @export var count: int = 1
 
+## Espera em curso até voltar ao mapa.
+var _wait: SceneTreeTimer
+
 @onready var sprite: Sprite2D = $Sprite2D
 @onready var label: Label = $Label
 
@@ -36,6 +39,7 @@ func _ready() -> void:
 	if item_data.has("quest_until"):
 		EventBus.quest_completed.connect(_check_quest)
 		QuestLog.restored.connect(_check_quest)
+	GameClock.time_skipped.connect(_on_time_skipped)
 	_respawn()
 
 func _check_quest(_quest: String = "") -> void:
@@ -53,7 +57,13 @@ func _set_active(active: bool) -> void:
 	set_deferred("monitoring", active)
 
 func _schedule_respawn(seconds: float) -> void:
-	get_tree().create_timer(seconds, false).timeout.connect(_respawn)
+	_wait = get_tree().create_timer(seconds, false)
+	_wait.timeout.connect(_respawn)
+
+## Viagem ou sono: a espera em curso anda junto com o relógio.
+func _on_time_skipped(hours: float) -> void:
+	if _wait and _wait.time_left > 0.0:
+		_wait.time_left = maxf(0.05, _wait.time_left - hours * 60.0)
 
 func _respawn() -> void:
 	if WorldManager.pickup_respawn_left(get_persist_id()) > 0.0:

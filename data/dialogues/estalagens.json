@@ -1,0 +1,102 @@
+{
+	"inn_keeper_bastiao": {
+		"page": "res://scripts/world/inn.gd"
+	},
+	"inn_trader_bastiao": {
+		"lines": [
+			"Venho de onde a mata acaba. Lá fora há areia, trigo e neve, e trouxe um pouco de cada.",
+			"Amanhã abro outro fardo, com mercadoria diferente."
+		],
+		"choices": [
+			{
+				"label": "Ver mercadorias",
+				"action": "open_shop",
+				"shop_id": "inn_trader_bastiao"
+			},
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"inn_keeper_altarrubra": {
+		"page": "res://scripts/world/inn.gd"
+	},
+	"inn_trader_altarrubra": {
+		"lines": [
+			"Atravessei a passagem com a mula carregada. Escolha antes que eu siga para o norte.",
+			"Amanhã abro outro fardo, com mercadoria diferente."
+		],
+		"choices": [
+			{
+				"label": "Ver mercadorias",
+				"action": "open_shop",
+				"shop_id": "inn_trader_altarrubra"
+			},
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"inn_keeper_porto_bruma": {
+		"page": "res://scripts/world/inn.gd"
+	},
+	"inn_trader_porto_bruma": {
+		"lines": [
+			"Não confio em barco, então tudo aqui chegou por terra. Olhe à vontade.",
+			"Amanhã abro outro fardo, com mercadoria diferente."
+		],
+		"choices": [
+			{
+				"label": "Ver mercadorias",
+				"action": "open_shop",
+				"shop_id": "inn_trader_porto_bruma"
+			},
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"inn_keeper_solmorto": {
+		"page": "res://scripts/world/inn.gd"
+	},
+	"inn_trader_solmorto": {
+		"lines": [
+			"Três dias de duna para chegar aqui. O preço paga a água que bebi no caminho.",
+			"Amanhã abro outro fardo, com mercadoria diferente."
+		],
+		"choices": [
+			{
+				"label": "Ver mercadorias",
+				"action": "open_shop",
+				"shop_id": "inn_trader_solmorto"
+			},
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"inn_keeper_fortefrio": {
+		"page": "res://scripts/world/inn.gd"
+	},
+	"inn_trader_fortefrio": {
+		"lines": [
+			"Subi a serra com isto nas costas. Aproveite: não volto antes do degelo.",
+			"Amanhã abro outro fardo, com mercadoria diferente."
+		],
+		"choices": [
+			{
+				"label": "Ver mercadorias",
+				"action": "open_shop",
+				"shop_id": "inn_trader_fortefrio"
+			},
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	}
+}

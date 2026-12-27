@@ -3,6 +3,7 @@ from pathlib import Path
 import json
 from PIL import Image, ImageDraw
 from build_houses import tint
+from build_regional_npcs import regional
 
 ASSETS = Path(__file__).resolve().parents[1] / 'assets'
 CHARS = ASSETS / 'chars'
@@ -36,7 +37,7 @@ def costume(role, place, colors):
             tile = im.crop((frame*size,row*size,(frame+1)*size,(row+1)*size))
             y = tile.getbbox()[1]
             a,_,b,_ = tile.crop((0,y,size,y+5)).getbbox()
-            x = (a+b)//2
+            x = size//2 if base=='guard' else (a+b)//2
             for j in range(y+6, size-6):
                 for i in range(size):
                     r,g,b,alpha = tile.getpixel((i,j))
@@ -61,11 +62,6 @@ def costume(role, place, colors):
                     d.line((x+9,y+6,x+9,y+28),INK,3)
                     d.line((x+9,y+7,x+9,y+27),GOLD)
                     gem(d,x+9,y+5,3,jewel)
-            elif role=='grower':
-                d.pieslice((x-7,y-2,x+7,y+9),180,360,'#c99242',INK)
-                d.rectangle((x-10,y+3,x+10,y+5),'#f0c266',INK)
-                d.line((x-6,y+2,x+6,y+2),cloth,2)
-                gem(d,x+5,y+2,2,jewel)
             elif role=='baker':
                 for dx in [-3,3,0]:
                     dy=y-2 if dx==0 else y
@@ -74,24 +70,8 @@ def costume(role, place, colors):
                 if row==2:
                     d.rectangle((x-4,y+12,x+3,y+22),'#f7dfbc','#765547')
                     d.line((x-3,y+17,x+2,y+17),hide,2)
-            elif role in ('watch','patrol'):
-                h = -1 if row==1 else 1
-                d.polygon([(x,y+2),(x-2*h,y-4),(x+2*h,y-6),(x+8*h,y-3),(x+9*h,y+4),(x+4*h,y)],cloth,INK)
-                d.line((x,y-4,x+3*h,y-5,x+6*h,y-3),jewel)
-                d.line((x-4,y+4,x+4,y+4),GOLD if role=='watch' else jewel)
-                if row==2:
-                    gem(d,x+8,y+18,4,cloth,GOLD)
-                    gem(d,x+8,y+18,2,jewel)
-                if role=='patrol' and row in [0,2]:
-                    d.line((x-6,y+10,x+4,y+19),cloth,3)
-                    d.line((x-6,y+9,x+4,y+18),jewel)
-            else:
-                if role=='runner':
-                    d.pieslice((x-6,y-3,x+6,y+8),180,360,cloth,INK)
-                    d.line((x-6,y+2,x+6,y+2),jewel,2)
-                    d.line((x-4,y,x-8,y-5),LIGHT,2)
-                else:
-                    d.line((x-4,y+3,x+4,y+3),hide,2)
+            elif role in ('runner','leather'):
+                if role=='leather':
                     if row==2:
                         d.rectangle((x-4,y+10,x+4,y+21),hide,INK)
                         d.rectangle((x-3,y+16,x+3,y+19),tint(hide,-16),INK)
@@ -102,6 +82,8 @@ def costume(role, place, colors):
                     d.rectangle((x+1,y+17,x+8,y+23),'#97522e',INK)
                     d.line((x+2,y+18,x+7,y+18),GOLD)
                     d.point((x+5,y+20),LIGHT)
+            if role!='crown':
+                regional(d,role,place,colors,row,x,y)
             im.paste(tile,(frame*size,row*size))
     dst = CHARS / f'pl_npc_{role}_{place}'
     im.save(dst.with_suffix('.png'))

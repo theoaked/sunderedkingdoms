@@ -1,0 +1,952 @@
+{
+	"furn_bed_bastiao": {
+		"name": "Cama da Copa",
+		"description": "Cabeceira de carvalho com folhas entalhadas. Dá para dormir nela, na sua casa.",
+		"type": "furniture",
+		"kind": "bed",
+		"style": "bastiao",
+		"stack": true,
+		"rarity": "common",
+		"value": 900
+	},
+	"furn_bed_altarrubra": {
+		"name": "Cama do Trigal",
+		"description": "Pinho claro e uma colcha de retalhos que levou um inverno. Dá para dormir nela, na sua casa.",
+		"type": "furniture",
+		"kind": "bed",
+		"style": "altarrubra",
+		"stack": true,
+		"rarity": "common",
+		"value": 1150
+	},
+	"furn_bed_porto_bruma": {
+		"name": "Beliche do Capitão",
+		"description": "Feita como um casco, com cabo na amurada. Só falta balançar. Dá para dormir nela, na sua casa.",
+		"type": "furniture",
+		"kind": "bed",
+		"style": "porto_bruma",
+		"stack": true,
+		"rarity": "common",
+		"value": 1350
+	},
+	"furn_bed_solmorto": {
+		"name": "Leito das Areias",
+		"description": "Cedro baixo, três almofadas e uma manta bordada a ouro. Dá para dormir nele, na sua casa.",
+		"type": "furniture",
+		"kind": "bed",
+		"style": "solmorto",
+		"stack": true,
+		"rarity": "common",
+		"value": 1800
+	},
+	"furn_bed_fortefrio": {
+		"name": "Cama do Caçador",
+		"description": "Troncos inteiros e uma pele que ninguém quer largar de manhã. Dá para dormir nela, na sua casa.",
+		"type": "furniture",
+		"kind": "bed",
+		"style": "fortefrio",
+		"stack": true,
+		"rarity": "common",
+		"value": 2250
+	},
+	"furn_bed_double_bastiao": {
+		"name": "Cama de Casal da Copa",
+		"description": "Larga o bastante para dois e para o cachorro. Dá para dormir nela, na sua casa.",
+		"type": "furniture",
+		"kind": "bed_double",
+		"style": "bastiao",
+		"stack": true,
+		"rarity": "common",
+		"value": 2200
+	},
+	"furn_bed_double_altarrubra": {
+		"name": "Cama de Casal do Trigal",
+		"description": "Presente de casamento comum em Altarrubra. Dá para dormir nela, na sua casa.",
+		"type": "furniture",
+		"kind": "bed_double",
+		"style": "altarrubra",
+		"stack": true,
+		"rarity": "common",
+		"value": 2850
+	},
+	"furn_bed_double_porto_bruma": {
+		"name": "Cama do Almirante",
+		"description": "Popa alta, proa baixa e uma âncora no meio da manta. Dá para dormir nela, na sua casa.",
+		"type": "furniture",
+		"kind": "bed_double",
+		"style": "porto_bruma",
+		"stack": true,
+		"rarity": "common",
+		"value": 3300
+	},
+	"furn_bed_double_solmorto": {
+		"name": "Leito do Oásis",
+		"description": "Seis almofadas. Ninguém soube dizer para que servem as outras quatro. Dá para dormir nele, na sua casa.",
+		"type": "furniture",
+		"kind": "bed_double",
+		"style": "solmorto",
+		"stack": true,
+		"rarity": "common",
+		"value": 4400
+	},
+	"furn_bed_double_fortefrio": {
+		"name": "Cama do Jarl",
+		"description": "Precisa de quatro pessoas para montar e de um urso a menos na serra. Dá para dormir nela, na sua casa.",
+		"type": "furniture",
+		"kind": "bed_double",
+		"style": "fortefrio",
+		"stack": true,
+		"rarity": "common",
+		"value": 5500
+	},
+	"furn_wardrobe_bastiao": {
+		"name": "Armário de Carvalho",
+		"description": "Portas com folhas da Copa Viva. Guarda 20 tipos de item.",
+		"type": "furniture",
+		"kind": "wardrobe",
+		"style": "bastiao",
+		"stack": true,
+		"rarity": "common",
+		"value": 1600
+	},
+	"furn_wardrobe_altarrubra": {
+		"name": "Armário de Fazenda",
+		"description": "Portas pintadas à mão e um cesto em cima. Guarda 20 tipos de item.",
+		"type": "furniture",
+		"kind": "wardrobe",
+		"style": "altarrubra",
+		"stack": true,
+		"rarity": "common",
+		"value": 2100
+	},
+	"furn_wardrobe_porto_bruma": {
+		"name": "Armário de Bordo",
+		"description": "Escotilhas de vidro grosso, para ver sem abrir. Guarda 20 tipos de item.",
+		"type": "furniture",
+		"kind": "wardrobe",
+		"style": "porto_bruma",
+		"stack": true,
+		"rarity": "common",
+		"value": 2400
+	},
+	"furn_wardrobe_solmorto": {
+		"name": "Armário de Treliça",
+		"description": "A treliça de cedro deixa o ar passar e a poeira também. Guarda 20 tipos de item.",
+		"type": "furniture",
+		"kind": "wardrobe",
+		"style": "solmorto",
+		"stack": true,
+		"rarity": "common",
+		"value": 3200
+	},
+	"furn_wardrobe_fortefrio": {
+		"name": "Armário de Tronco",
+		"description": "Dobradiças de ferro que rangem no frio. Guarda 20 tipos de item.",
+		"type": "furniture",
+		"kind": "wardrobe",
+		"style": "fortefrio",
+		"stack": true,
+		"rarity": "common",
+		"value": 4000
+	},
+	"furn_chest_bastiao": {
+		"name": "Baú Entalhado",
+		"description": "Cantoneiras de latão e fecho firme. Guarda 12 tipos de item.",
+		"type": "furniture",
+		"kind": "chest",
+		"style": "bastiao",
+		"stack": true,
+		"rarity": "common",
+		"value": 800
+	},
+	"furn_chest_altarrubra": {
+		"name": "Baú de Enxoval",
+		"description": "Pintado de vermelho, com tulipas na frente. Guarda 12 tipos de item.",
+		"type": "furniture",
+		"kind": "chest",
+		"style": "altarrubra",
+		"stack": true,
+		"rarity": "common",
+		"value": 1050
+	},
+	"furn_chest_porto_bruma": {
+		"name": "Arca de Marujo",
+		"description": "Alças de corda e madeira que já viu sal. Guarda 12 tipos de item.",
+		"type": "furniture",
+		"kind": "chest",
+		"style": "porto_bruma",
+		"stack": true,
+		"rarity": "common",
+		"value": 1200
+	},
+	"furn_chest_solmorto": {
+		"name": "Cofre de Cedro",
+		"description": "O perfume do cedro afasta as traças e atrai curiosos. Guarda 12 tipos de item.",
+		"type": "furniture",
+		"kind": "chest",
+		"style": "solmorto",
+		"stack": true,
+		"rarity": "common",
+		"value": 1600
+	},
+	"furn_chest_fortefrio": {
+		"name": "Arca Ferrada",
+		"description": "Cintas de ferro e uma pele para sentar em cima. Guarda 12 tipos de item.",
+		"type": "furniture",
+		"kind": "chest",
+		"style": "fortefrio",
+		"stack": true,
+		"rarity": "common",
+		"value": 2000
+	},
+	"furn_bookshelf_bastiao": {
+		"name": "Estante da Copa",
+		"description": "Livros de botânica e um vasinho que insiste em crescer.",
+		"type": "furniture",
+		"kind": "bookshelf",
+		"style": "bastiao",
+		"stack": true,
+		"rarity": "common",
+		"value": 700
+	},
+	"furn_bookshelf_altarrubra": {
+		"name": "Estante da Cozinha",
+		"description": "Receitas, potes de geleia e as contas da colheita.",
+		"type": "furniture",
+		"kind": "bookshelf",
+		"style": "altarrubra",
+		"stack": true,
+		"rarity": "common",
+		"value": 910
+	},
+	"furn_bookshelf_porto_bruma": {
+		"name": "Estante de Cartas Náuticas",
+		"description": "Diários de bordo e um navio dentro de uma garrafa.",
+		"type": "furniture",
+		"kind": "bookshelf",
+		"style": "porto_bruma",
+		"stack": true,
+		"rarity": "common",
+		"value": 1050
+	},
+	"furn_bookshelf_solmorto": {
+		"name": "Estante do Escriba",
+		"description": "Tratados de astronomia entre ânforas douradas.",
+		"type": "furniture",
+		"kind": "bookshelf",
+		"style": "solmorto",
+		"stack": true,
+		"rarity": "common",
+		"value": 1400
+	},
+	"furn_bookshelf_fortefrio": {
+		"name": "Estante das Sagas",
+		"description": "Sagas encadernadas em couro, um crânio e cristais de gelo.",
+		"type": "furniture",
+		"kind": "bookshelf",
+		"style": "fortefrio",
+		"stack": true,
+		"rarity": "common",
+		"value": 1750
+	},
+	"furn_table_bastiao": {
+		"name": "Mesa de Carvalho",
+		"description": "Uma passadeira verde, flores do dia e uma caneca.",
+		"type": "furniture",
+		"kind": "table",
+		"style": "bastiao",
+		"stack": true,
+		"rarity": "common",
+		"value": 250
+	},
+	"furn_table_altarrubra": {
+		"name": "Mesa Xadrez",
+		"description": "Toalha limpa e pão quente. O resto é conversa.",
+		"type": "furniture",
+		"kind": "table",
+		"style": "altarrubra",
+		"stack": true,
+		"rarity": "common",
+		"value": 330
+	},
+	"furn_table_porto_bruma": {
+		"name": "Mesa de Cartas",
+		"description": "O mapa vem junto. O tesouro, não.",
+		"type": "furniture",
+		"kind": "table",
+		"style": "porto_bruma",
+		"stack": true,
+		"rarity": "common",
+		"value": 380
+	},
+	"furn_table_solmorto": {
+		"name": "Mesa de Chá",
+		"description": "Bandeja redonda de latão com bule e dois copos.",
+		"type": "furniture",
+		"kind": "table",
+		"style": "solmorto",
+		"stack": true,
+		"rarity": "common",
+		"value": 500
+	},
+	"furn_table_fortefrio": {
+		"name": "Mesa de Ferro e Tronco",
+		"description": "Aguenta canecas, cotovelos e discussões.",
+		"type": "furniture",
+		"kind": "table",
+		"style": "fortefrio",
+		"stack": true,
+		"rarity": "common",
+		"value": 630
+	},
+	"furn_table_long_bastiao": {
+		"name": "Mesa de Banquete",
+		"description": "Para receber gente. Ou espalhar a pilhagem da semana.",
+		"type": "furniture",
+		"kind": "table_long",
+		"style": "bastiao",
+		"stack": true,
+		"rarity": "common",
+		"value": 450
+	},
+	"furn_table_long_altarrubra": {
+		"name": "Mesa da Colheita",
+		"description": "Nela cabem a família, os vizinhos e quem estiver passando.",
+		"type": "furniture",
+		"kind": "table_long",
+		"style": "altarrubra",
+		"stack": true,
+		"rarity": "common",
+		"value": 590
+	},
+	"furn_table_long_porto_bruma": {
+		"name": "Mesa da Cabine",
+		"description": "Carta náutica, luneta e um prato que não escorrega.",
+		"type": "furniture",
+		"kind": "table_long",
+		"style": "porto_bruma",
+		"stack": true,
+		"rarity": "common",
+		"value": 680
+	},
+	"furn_table_long_solmorto": {
+		"name": "Mesa dos Mercadores",
+		"description": "Tâmaras, chá e cedro com friso de turquesa.",
+		"type": "furniture",
+		"kind": "table_long",
+		"style": "solmorto",
+		"stack": true,
+		"rarity": "common",
+		"value": 900
+	},
+	"furn_table_long_fortefrio": {
+		"name": "Mesa do Salão",
+		"description": "Tábuas de um pinheiro só. O assado é decorativo.",
+		"type": "furniture",
+		"kind": "table_long",
+		"style": "fortefrio",
+		"stack": true,
+		"rarity": "common",
+		"value": 1150
+	},
+	"furn_chair_bastiao": {
+		"name": "Cadeira Entalhada",
+		"description": "Encosto alto com uma folha no topo.",
+		"type": "furniture",
+		"kind": "chair",
+		"style": "bastiao",
+		"stack": true,
+		"rarity": "common",
+		"value": 120
+	},
+	"furn_chair_altarrubra": {
+		"name": "Cadeira de Palhinha",
+		"description": "Leve e trançada com palha do último trigo.",
+		"type": "furniture",
+		"kind": "chair",
+		"style": "altarrubra",
+		"stack": true,
+		"rarity": "common",
+		"value": 155
+	},
+	"furn_chair_porto_bruma": {
+		"name": "Cadeira do Convés",
+		"description": "Encosto de rede e assento listrado.",
+		"type": "furniture",
+		"kind": "chair",
+		"style": "porto_bruma",
+		"stack": true,
+		"rarity": "common",
+		"value": 180
+	},
+	"furn_chair_solmorto": {
+		"name": "Poltrona de Almofadas",
+		"description": "Quem senta costuma perder o compromisso seguinte.",
+		"type": "furniture",
+		"kind": "chair",
+		"style": "solmorto",
+		"stack": true,
+		"rarity": "common",
+		"value": 240
+	},
+	"furn_chair_fortefrio": {
+		"name": "Cadeira de Pele",
+		"description": "Quente até nas noites de nevasca.",
+		"type": "furniture",
+		"kind": "chair",
+		"style": "fortefrio",
+		"stack": true,
+		"rarity": "common",
+		"value": 300
+	},
+	"furn_stool_bastiao": {
+		"name": "Banqueta Verde",
+		"description": "Almofada costurada com a folha da cidade.",
+		"type": "furniture",
+		"kind": "stool",
+		"style": "bastiao",
+		"stack": true,
+		"rarity": "common",
+		"value": 80
+	},
+	"furn_stool_altarrubra": {
+		"name": "Banqueta de Palha",
+		"description": "Boa para ordenhar e para amarrar as botas.",
+		"type": "furniture",
+		"kind": "stool",
+		"style": "altarrubra",
+		"stack": true,
+		"rarity": "common",
+		"value": 105
+	},
+	"furn_stool_porto_bruma": {
+		"name": "Banqueta de Corda",
+		"description": "Uma barrica pequena com cabo enrolado em cima.",
+		"type": "furniture",
+		"kind": "stool",
+		"style": "porto_bruma",
+		"stack": true,
+		"rarity": "common",
+		"value": 120
+	},
+	"furn_stool_solmorto": {
+		"name": "Pufe Dourado",
+		"description": "Gomos de couro turquesa com costura dourada.",
+		"type": "furniture",
+		"kind": "stool",
+		"style": "solmorto",
+		"stack": true,
+		"rarity": "common",
+		"value": 160
+	},
+	"furn_stool_fortefrio": {
+		"name": "Cepo com Pele",
+		"description": "Um pedaço de tronco que subiu na vida.",
+		"type": "furniture",
+		"kind": "stool",
+		"style": "fortefrio",
+		"stack": true,
+		"rarity": "common",
+		"value": 200
+	},
+	"furn_bench_bastiao": {
+		"name": "Banco da Praça",
+		"description": "Carvalho com uma passadeira de folhas.",
+		"type": "furniture",
+		"kind": "bench",
+		"style": "bastiao",
+		"stack": true,
+		"rarity": "common",
+		"value": 180
+	},
+	"furn_bench_altarrubra": {
+		"name": "Banco da Varanda",
+		"description": "Duas almofadas xadrez e lugar para três.",
+		"type": "furniture",
+		"kind": "bench",
+		"style": "altarrubra",
+		"stack": true,
+		"rarity": "common",
+		"value": 230
+	},
+	"furn_bench_porto_bruma": {
+		"name": "Banco do Cais",
+		"description": "Tábuas alvejadas, presas com cabo de navio.",
+		"type": "furniture",
+		"kind": "bench",
+		"style": "porto_bruma",
+		"stack": true,
+		"rarity": "common",
+		"value": 270
+	},
+	"furn_bench_solmorto": {
+		"name": "Divã Listrado",
+		"description": "Baixo, macio e com almofada nas duas pontas.",
+		"type": "furniture",
+		"kind": "bench",
+		"style": "solmorto",
+		"stack": true,
+		"rarity": "common",
+		"value": 360
+	},
+	"furn_bench_fortefrio": {
+		"name": "Banco de Peles",
+		"description": "Tronco partido ao meio sob uma pele de alce.",
+		"type": "furniture",
+		"kind": "bench",
+		"style": "fortefrio",
+		"stack": true,
+		"rarity": "common",
+		"value": 450
+	},
+	"furn_weapon_rack_bastiao": {
+		"name": "Suporte de Armas da Guarda",
+		"description": "Dois ganchos sobre veludo verde. Expõe 2 armas.",
+		"type": "furniture",
+		"kind": "weapon_rack",
+		"style": "bastiao",
+		"stack": true,
+		"rarity": "common",
+		"value": 1400
+	},
+	"furn_weapon_rack_altarrubra": {
+		"name": "Suporte de Armas da Milícia",
+		"description": "O pano vermelho disfarça as manchas. Expõe 2 armas.",
+		"type": "furniture",
+		"kind": "weapon_rack",
+		"style": "altarrubra",
+		"stack": true,
+		"rarity": "common",
+		"value": 1800
+	},
+	"furn_weapon_rack_porto_bruma": {
+		"name": "Suporte de Arpões",
+		"description": "Rede, cabos e lugar para algo afiado. Expõe 2 armas.",
+		"type": "furniture",
+		"kind": "weapon_rack",
+		"style": "porto_bruma",
+		"stack": true,
+		"rarity": "common",
+		"value": 2100
+	},
+	"furn_weapon_rack_solmorto": {
+		"name": "Suporte de Cimitarras",
+		"description": "Arcos de cedro com friso dourado. Expõe 2 armas.",
+		"type": "furniture",
+		"kind": "weapon_rack",
+		"style": "solmorto",
+		"stack": true,
+		"rarity": "common",
+		"value": 2800
+	},
+	"furn_weapon_rack_fortefrio": {
+		"name": "Suporte de Machados",
+		"description": "Galhada de alce em cima, aço embaixo. Expõe 2 armas.",
+		"type": "furniture",
+		"kind": "weapon_rack",
+		"style": "fortefrio",
+		"stack": true,
+		"rarity": "common",
+		"value": 3500
+	},
+	"furn_armor_stand_bastiao": {
+		"name": "Manequim do Escudeiro",
+		"description": "Fica parado melhor que qualquer recruta. Expõe elmo, armadura e escudo.",
+		"type": "furniture",
+		"kind": "armor_stand",
+		"style": "bastiao",
+		"stack": true,
+		"rarity": "common",
+		"value": 1800
+	},
+	"furn_armor_stand_altarrubra": {
+		"name": "Manequim da Milícia",
+		"description": "Recheado de palha, como manda o costume. Expõe elmo, armadura e escudo.",
+		"type": "furniture",
+		"kind": "armor_stand",
+		"style": "altarrubra",
+		"stack": true,
+		"rarity": "common",
+		"value": 2350
+	},
+	"furn_armor_stand_porto_bruma": {
+		"name": "Manequim de Corda",
+		"description": "Cabo enrolado num mastro curto. Expõe elmo, armadura e escudo.",
+		"type": "furniture",
+		"kind": "armor_stand",
+		"style": "porto_bruma",
+		"stack": true,
+		"rarity": "common",
+		"value": 2700
+	},
+	"furn_armor_stand_solmorto": {
+		"name": "Manequim do Emir",
+		"description": "Forro turquesa e base de latão. Expõe elmo, armadura e escudo.",
+		"type": "furniture",
+		"kind": "armor_stand",
+		"style": "solmorto",
+		"stack": true,
+		"rarity": "common",
+		"value": 3600
+	},
+	"furn_armor_stand_fortefrio": {
+		"name": "Manequim de Chifres",
+		"description": "Assusta visitas mesmo sem armadura. Expõe elmo, armadura e escudo.",
+		"type": "furniture",
+		"kind": "armor_stand",
+		"style": "fortefrio",
+		"stack": true,
+		"rarity": "common",
+		"value": 4500
+	},
+	"furn_showcase_bastiao": {
+		"name": "Pedestal da Copa",
+		"description": "Almofada verde sobre carvalho. Expõe 1 item.",
+		"type": "furniture",
+		"kind": "showcase",
+		"style": "bastiao",
+		"stack": true,
+		"rarity": "common",
+		"value": 1000
+	},
+	"furn_showcase_altarrubra": {
+		"name": "Pedestal da Feira",
+		"description": "Onde ficava o maior pão do ano. Expõe 1 item.",
+		"type": "furniture",
+		"kind": "showcase",
+		"style": "altarrubra",
+		"stack": true,
+		"rarity": "common",
+		"value": 1300
+	},
+	"furn_showcase_porto_bruma": {
+		"name": "Cabrestante de Exposição",
+		"description": "Já içou âncoras. Hoje sustenta orgulho. Expõe 1 item.",
+		"type": "furniture",
+		"kind": "showcase",
+		"style": "porto_bruma",
+		"stack": true,
+		"rarity": "common",
+		"value": 1500
+	},
+	"furn_showcase_solmorto": {
+		"name": "Pedestal de Azulejos",
+		"description": "Azulejos turquesa e veludo carmim. Expõe 1 item.",
+		"type": "furniture",
+		"kind": "showcase",
+		"style": "solmorto",
+		"stack": true,
+		"rarity": "common",
+		"value": 2000
+	},
+	"furn_showcase_fortefrio": {
+		"name": "Pedestal de Gelo",
+		"description": "Os cristais dos cantos não derretem. Expõe 1 item.",
+		"type": "furniture",
+		"kind": "showcase",
+		"style": "fortefrio",
+		"stack": true,
+		"rarity": "common",
+		"value": 2500
+	},
+	"furn_fireplace_bastiao": {
+		"name": "Lareira de Pedra e Hera",
+		"description": "A hera nunca queima. Ninguém pergunta por quê. Ilumina a casa.",
+		"type": "furniture",
+		"kind": "fireplace",
+		"style": "bastiao",
+		"stack": true,
+		"rarity": "common",
+		"value": 1500
+	},
+	"furn_fireplace_altarrubra": {
+		"name": "Lareira de Tijolos",
+		"description": "Cheira a lenha seca e a torta. Ilumina a casa.",
+		"type": "furniture",
+		"kind": "fireplace",
+		"style": "altarrubra",
+		"stack": true,
+		"rarity": "common",
+		"value": 1950
+	},
+	"furn_fireplace_porto_bruma": {
+		"name": "Lareira do Farol",
+		"description": "Pedra do cais, garrafa no consolo e fogo firme. Ilumina a casa.",
+		"type": "furniture",
+		"kind": "fireplace",
+		"style": "porto_bruma",
+		"stack": true,
+		"rarity": "common",
+		"value": 2250
+	},
+	"furn_fireplace_solmorto": {
+		"name": "Lareira de Azulejos",
+		"description": "Adobe claro para as noites frias do deserto. Ilumina a casa.",
+		"type": "furniture",
+		"kind": "fireplace",
+		"style": "solmorto",
+		"stack": true,
+		"rarity": "common",
+		"value": 3000
+	},
+	"furn_fireplace_fortefrio": {
+		"name": "Lareira da Nevasca",
+		"description": "Grade de ferro e galhada. A neve do consolo é teimosa. Ilumina a casa.",
+		"type": "furniture",
+		"kind": "fireplace",
+		"style": "fortefrio",
+		"stack": true,
+		"rarity": "common",
+		"value": 3750
+	},
+	"furn_lamp_bastiao": {
+		"name": "Luminária de Galho",
+		"description": "A trepadeira segura a lanterna por conta própria. Ilumina a casa.",
+		"type": "furniture",
+		"kind": "lamp",
+		"style": "bastiao",
+		"stack": true,
+		"rarity": "common",
+		"value": 300
+	},
+	"furn_lamp_altarrubra": {
+		"name": "Candelabro de Três Velas",
+		"description": "Três velas, um laço vermelho e pouca cera no chão. Ilumina a casa.",
+		"type": "furniture",
+		"kind": "lamp",
+		"style": "altarrubra",
+		"stack": true,
+		"rarity": "common",
+		"value": 390
+	},
+	"furn_lamp_porto_bruma": {
+		"name": "Lanterna de Navio",
+		"description": "Latão polido e vidro à prova de vento. Ilumina a casa.",
+		"type": "furniture",
+		"kind": "lamp",
+		"style": "porto_bruma",
+		"stack": true,
+		"rarity": "common",
+		"value": 450
+	},
+	"furn_lamp_solmorto": {
+		"name": "Lanterna Vazada",
+		"description": "O metal furado desenha estrelas na parede. Ilumina a casa.",
+		"type": "furniture",
+		"kind": "lamp",
+		"style": "solmorto",
+		"stack": true,
+		"rarity": "common",
+		"value": 600
+	},
+	"furn_lamp_fortefrio": {
+		"name": "Braseiro de Gelo",
+		"description": "Uma chama azul que aquece quase nada. Ilumina a casa.",
+		"type": "furniture",
+		"kind": "lamp",
+		"style": "fortefrio",
+		"stack": true,
+		"rarity": "common",
+		"value": 750
+	},
+	"furn_plant_bastiao": {
+		"name": "Samambaia",
+		"description": "Precisa de água, sombra e elogios.",
+		"type": "furniture",
+		"kind": "plant",
+		"style": "bastiao",
+		"stack": true,
+		"rarity": "common",
+		"value": 150
+	},
+	"furn_plant_altarrubra": {
+		"name": "Vaso de Girassóis",
+		"description": "Viram para a janela durante a manhã.",
+		"type": "furniture",
+		"kind": "plant",
+		"style": "altarrubra",
+		"stack": true,
+		"rarity": "common",
+		"value": 195
+	},
+	"furn_plant_porto_bruma": {
+		"name": "Hortênsias Azuis",
+		"description": "O ar salgado fez bem a elas.",
+		"type": "furniture",
+		"kind": "plant",
+		"style": "porto_bruma",
+		"stack": true,
+		"rarity": "common",
+		"value": 230
+	},
+	"furn_plant_solmorto": {
+		"name": "Palmeira de Vaso",
+		"description": "Dá sombra para um gato pequeno.",
+		"type": "furniture",
+		"kind": "plant",
+		"style": "solmorto",
+		"stack": true,
+		"rarity": "common",
+		"value": 300
+	},
+	"furn_plant_fortefrio": {
+		"name": "Pinheiro Anão",
+		"description": "A neve dele cai quando alguém bate a porta.",
+		"type": "furniture",
+		"kind": "plant",
+		"style": "fortefrio",
+		"stack": true,
+		"rarity": "common",
+		"value": 380
+	},
+	"furn_rug_bastiao": {
+		"name": "Tapete da Copa Viva",
+		"description": "A árvore da corte, bordada em lã verde.",
+		"type": "furniture",
+		"kind": "rug",
+		"style": "bastiao",
+		"stack": true,
+		"rarity": "common",
+		"value": 350
+	},
+	"furn_rug_altarrubra": {
+		"name": "Tapete do Sol",
+		"description": "Um sol de oito pontas entre espigas.",
+		"type": "furniture",
+		"kind": "rug",
+		"style": "altarrubra",
+		"stack": true,
+		"rarity": "common",
+		"value": 460
+	},
+	"furn_rug_porto_bruma": {
+		"name": "Tapete da Rosa dos Ventos",
+		"description": "Lã azul e borda de cabo trançado. Aponta para o norte.",
+		"type": "furniture",
+		"kind": "rug",
+		"style": "porto_bruma",
+		"stack": true,
+		"rarity": "common",
+		"value": 530
+	},
+	"furn_rug_solmorto": {
+		"name": "Tapete de Losangos",
+		"description": "Mil e um nós por palmo, segundo quem vendeu.",
+		"type": "furniture",
+		"kind": "rug",
+		"style": "solmorto",
+		"stack": true,
+		"rarity": "common",
+		"value": 700
+	},
+	"furn_rug_fortefrio": {
+		"name": "Pele de Urso Branco",
+		"description": "O urso era maior nas histórias.",
+		"type": "furniture",
+		"kind": "rug",
+		"style": "fortefrio",
+		"stack": true,
+		"rarity": "common",
+		"value": 880
+	},
+	"furn_barrel_bastiao": {
+		"name": "Barril de Cerveja",
+		"description": "Marcado com a folha. Está vazio, infelizmente.",
+		"type": "furniture",
+		"kind": "barrel",
+		"style": "bastiao",
+		"stack": true,
+		"rarity": "common",
+		"value": 60
+	},
+	"furn_barrel_altarrubra": {
+		"name": "Barril de Trigo",
+		"description": "Grãos dourados até a borda.",
+		"type": "furniture",
+		"kind": "barrel",
+		"style": "altarrubra",
+		"stack": true,
+		"rarity": "common",
+		"value": 80
+	},
+	"furn_barrel_porto_bruma": {
+		"name": "Barril de Peixe",
+		"description": "Sardinhas em sal. O cheiro é de brinde.",
+		"type": "furniture",
+		"kind": "barrel",
+		"style": "porto_bruma",
+		"stack": true,
+		"rarity": "common",
+		"value": 90
+	},
+	"furn_barrel_solmorto": {
+		"name": "Barril de Açafrão",
+		"description": "Vale mais pelo que tem dentro.",
+		"type": "furniture",
+		"kind": "barrel",
+		"style": "solmorto",
+		"stack": true,
+		"rarity": "common",
+		"value": 120
+	},
+	"furn_barrel_fortefrio": {
+		"name": "Barril de Neve",
+		"description": "Serve para conservar carne e fazer bola de neve.",
+		"type": "furniture",
+		"kind": "barrel",
+		"style": "fortefrio",
+		"stack": true,
+		"rarity": "common",
+		"value": 150
+	},
+	"furn_crate_bastiao": {
+		"name": "Caixote de Ervas",
+		"description": "Folhas e frutinhas da floresta.",
+		"type": "furniture",
+		"kind": "crate",
+		"style": "bastiao",
+		"stack": true,
+		"rarity": "common",
+		"value": 60
+	},
+	"furn_crate_altarrubra": {
+		"name": "Caixote de Frutas",
+		"description": "Maçãs e peras da última colheita.",
+		"type": "furniture",
+		"kind": "crate",
+		"style": "altarrubra",
+		"stack": true,
+		"rarity": "common",
+		"value": 80
+	},
+	"furn_crate_porto_bruma": {
+		"name": "Caixote de Cordame",
+		"description": "Cabo enrolado do jeito certo.",
+		"type": "furniture",
+		"kind": "crate",
+		"style": "porto_bruma",
+		"stack": true,
+		"rarity": "common",
+		"value": 90
+	},
+	"furn_crate_solmorto": {
+		"name": "Caixote de Tecidos",
+		"description": "Três rolos de seda, nenhum da mesma cor.",
+		"type": "furniture",
+		"kind": "crate",
+		"style": "solmorto",
+		"stack": true,
+		"rarity": "common",
+		"value": 120
+	},
+	"furn_crate_fortefrio": {
+		"name": "Caixote de Peles",
+		"description": "Peles curtidas, prontas para virar cobertor.",
+		"type": "furniture",
+		"kind": "crate",
+		"style": "fortefrio",
+		"stack": true,
+		"rarity": "common",
+		"value": 150
+	}
+}

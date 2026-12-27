@@ -506,7 +506,8 @@ chefes](#dungeons-e-chefes) e use **F11** até perto da faixa (ou **F12**).
    (ver [Baús](#baús)).
 5. **Escada de saída** na sala do chefe (ou a da entrada) volta para a
    frente da entrada no mundo.
-6. Morrer dentro manda de volta para a cidade, como na Cripta.
+6. Morrer dentro abre a tela de morte; você revive no lugar conhecido mais
+   próximo da entrada.
 
 ### Testar a v7 parte 5 (cidades, lojas e viagem)
 
@@ -1093,9 +1094,10 @@ grande com tremor).
 - **Mobs não entram na cidade**: se um mob perseguir você até dentro dos
   muros (ou se afastar demais do lugar onde nasceu), ele desiste, volta
   andando e recupera a vida.
-- **Morte**: o player volta ao ponto inicial da cidade com HP cheio (sem
-  perda de itens/XP por enquanto). Se morrer numa dungeon, volta para a
-  cidade. Com o passivo **Ressurreição** (Curandeiro), a 1ª morte em 5 min
+- **Morte**: o jogo para e mostra quem derrubou você, os últimos golpes, o
+  lugar, a hora e o que você ganhou desde o último renascimento. O botão
+  revive na cidade ou vila **conhecida** mais próxima (numa dungeon, conta a
+  entrada), com as barras cheias e sem perder itens, ouro ou XP. Com o passivo **Ressurreição** (Curandeiro), a 1ª morte em 5 min
   revive você no lugar com parte da vida.
 
 ## Efeitos visuais
@@ -1616,7 +1618,8 @@ mobs na entrada → nas partes fundas.
 	mapa ou carregar a partida. Nada renasce colado em você;
   - chefes: só **ao sair e entrar de novo na dungeon** (o mapa é recriado) —
 	ou depois de ~10 min se você ficar lá dentro.
-- Morrer dentro de uma dungeon leva você de volta à cidade.
+- Morrer dentro de uma dungeon leva você ao lugar conhecido mais próximo da
+  entrada.
 
 ## Baús
 
@@ -1645,6 +1648,43 @@ Chegue perto e aperte `E` / `A`. Cada baú abre **uma única vez por save**.
 |---|---|---|---|---|
 | Baú da Cripta | 250 ouro, 3 Poção de Cura, 2 Poção de Mana | Lâmina da Cripta, Elmo de Ferro | Cajado de Osso, Chapéu de Mago | Arco de Osso, Elmo de Ferro |
 | Tesouro da Caverna | 800 ouro, 5 Poção de Cura, 5 Poção de Mana, 2 Essência Sombria | Montante e Couraça de Obsidiana | Cajado do Necromante, Manto Sombrio | Arco Longo do Caçador, Cota do Patrulheiro |
+
+## Dia, descanso, estalagens e casa própria
+
+**Hora do dia.** Um minuto real é uma hora do jogo, e o dia dura 24 minutos.
+Manhã das 5 às 12, tarde das 12 às 18, noite das 18 às 5. O relógio fica sob o
+minimapa e para quando o jogo está pausado. O mundo aberto escurece das 17:00
+às 19:30 e clareia das 5:00 às 7:00; dungeons não mudam. Carroça e barco levam
+1 h mais o tempo da distância, e cada travessia de portal leva 1 h.
+
+**Bairro do sul.** Bastião, Altarrubra, Porto da Bruma, Solmorto e Fortefrio têm
+um bairro ao sul da muralha com três construções:
+
+| Construção | Para que serve |
+|---|---|
+| Estalagem | O estalajadeiro aluga um quarto até o meio-dia seguinte (40 a 160 de ouro). O **comerciante viajante** vende itens de outras cidades, 25% mais caros, com estoque novo a cada dia |
+| Casa à venda | Dá para visitar antes. A placa mostra preço e exigências |
+| Carpintaria | 19 móveis no estilo da cidade; a revenda paga metade |
+
+**Dormir** (`E` perto da cama) só funciona no quarto alugado ou em casa própria.
+Você acorda às 6 (de dia, dorme 8 h) com vida, mana e vigor cheios e **+10% de
+XP por 24 horas do jogo**. O sono volta 12 h depois de acordar.
+
+**Comprar a casa.** Conclua as duas missões da corte e fale com o rei ou líder:
+
+| Cidade | Preço |
+|---|---|
+| Bastião do Carvalho | 12.000 |
+| Altarrubra | 20.000 |
+| Porto da Bruma | 25.000 |
+| Solmorto | 35.000 |
+| Fortefrio | 50.000 |
+
+**Decorar.** Dentro da casa, `E`/`A` longe dos móveis, ou o botão na tela, abre a
+lista. Setas, direcional ou mouse movem a prévia; `R`, `X` ou o botão direito
+giram; `E`, `A` ou o clique colocam. A porta fica sempre livre. Baú e armário
+guardam itens, mostrador, suporte e manequim expõem, cama dorme, lareira e
+luminária iluminam à noite. Tudo vai no save.
 
 ## NPCs, lojas e viagem
 

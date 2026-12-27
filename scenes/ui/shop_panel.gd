@@ -17,6 +17,10 @@ extends CanvasLayer
 ## painel). Esc / B cancelam só a confirmação. Testes: `pending_legendary()`,
 ## `confirm_legendary_sale(true|false)`.
 
+##
+## O modo banco também serve aos baús e armários da casa do jogador
+## (`Housing.storage_requested`): mesmo painel, com o conteúdo do móvel.
+
 const ICON_SIZE := Vector2(32, 32)
 
 @onready var shop_name_label: Label = $Root/Margin/VBox/Header/ShopName
@@ -28,6 +32,9 @@ const ICON_SIZE := Vector2(32, 32)
 
 var _shop_data: Dictionary = {}
 var _bank_mode := false
+## Móvel aberto no modo banco ({} = o cofre do banco) e a casa em que está.
+var _piece := {}
+var _piece_city := ""
 var _sort_sell := OptionButton.new()
 const SELL_ORDER := ["type", "name", "rarity", "value"]
 var _all_units := CheckButton.new()
@@ -47,6 +54,7 @@ func _ready() -> void:
 	hide()
 	EventBus.shop_requested.connect(_on_shop_requested)
 	EventBus.bank_requested.connect(_open.bind(true))
+	Housing.storage_requested.connect(_open_storage)
 	_sort_sell.name = "SellOrder"
 	for label in ["Tipo", "Nome", "Raridade", "Valor"]:
 		_sort_sell.add_item("Ordenar por " + label.to_lower())
@@ -69,16 +77,25 @@ func _on_shop_requested(shop_id: String) -> void:
 		return
 	_open(false)
 
+func _open_storage(city: String, piece: Dictionary) -> void:
+	if visible or UIPause.is_blocked(self):
+		return
+	_piece_city = city
+	_piece = piece
+	_open(true)
+
 func _open(bank_mode: bool) -> void:
 	_bank_mode = bank_mode
 	_sort_sell.visible = not bank_mode
-	if bank_mode:
+	if not _piece.is_empty():
+		details.set_hint("O que fica aqui espera por você nesta casa. Uma pilha ocupa um espaço. Itens de missão não podem ser guardados.")
+	elif bank_mode:
 		details.set_hint("Guarde itens da mochila e retire em qualquer cidade. Marque Todas as unidades para transferir a quantidade inteira do item escolhido.")
 	else:
 		details.set_hint("Navegue pelos itens para ver detalhes, preço de venda e a comparação com o que você tem equipado.")
 	_all_units.visible = bank_mode
 	_all_units.button_pressed = false
-	_cols.get_node("BuyCol/BuyTitle").text = "Cofre" if bank_mode else "Comprar"
+	_cols.get_node("BuyCol/BuyTitle").text = "Guardado" if not _piece.is_empty() else ("Cofre" if bank_mode else "Comprar")
 	_cols.get_node("SellCol/SellTitle").text = "Mochila" if bank_mode else "Vender"
 	$Root/Margin/VBox/CloseRow/Hint.text = "A / clique para transferir · B / Esc para fechar" if bank_mode else "A / clique: comprar ou vender 1 · B / Esc: fechar"
 	_player_inventory = _find_player_inventory()
@@ -118,7 +135,17 @@ func _deferred_refresh() -> void:
 func _refresh() -> void:
 	var memo := UIFocus.remember($Root)
 	gold_label.text = "Ouro: %d" % _player_inventory.gold
-	if _bank_mode:
+	if not _piece.is_empty():
+		var limit: int = Housing.storage_of(_piece.kind)
+		shop_name_label.text = Housing.name_of(_piece)
+		gold_label.text = "%d / %d espaços" % [Housing.used_slots(_piece), limit]
+		_bank_list(buy_list, _piece.items, true)
+		var bag := _bag_totals()
+		for id: String in bag.keys():
+			if not Housing.can_leave(id):
+				bag.erase(id)
+		_bank_list(sell_list, bag, false)
+	elif _bank_mode:
 		_bank_list(buy_list, _player_inventory.bank, true)
 		_bank_list(sell_list, _bag_totals(), false)
 	else:
@@ -138,6 +165,8 @@ func _rebuild_buy_list() -> void:
 		var item_id := String(entry["item_id"])
 		var price := int(entry["price"])
 		var sub := "%d g" % price
+		if ItemDB.get_item(item_id).get("type") == "furniture":
+			sub += "  ·  " + HousePiece.describe(ItemDB.get_item(item_id).kind)
 		var sub_color := ""
 		var btn := _make_button("Comprar", item_id)
 		btn.disabled = _player_inventory.gold < price
@@ -153,7 +182,7 @@ func _bank_list(list: VBoxContainer, items: Dictionary, stored: bool) -> void:
 	if items.is_empty():
 		var empty := Label.new()
 		empty.theme_type_variation = &"MutedLabel"
-		empty.text = "Cofre vazio." if stored else "Mochila vazia."
+		empty.text = "Mochila vazia." if not stored else ("Cofre vazio." if _piece.is_empty() else "Nada guardado.")
 		list.add_child(empty)
 	for id: String in items:
 		var btn := _make_button("Retirar" if stored else "Guardar", id)
@@ -165,6 +194,13 @@ func _bank_list(list: VBoxContainer, items: Dictionary, stored: bool) -> void:
 func _transfer(id: String, stored: bool) -> void:
 	var inv := _player_inventory
 	if not _bank_mode or inv == null:
+		return
+	if not _piece.is_empty():
+		var have := int(_piece.items.get(id, 0)) if stored else inv.count_item(id)
+		var count := have if _all_units.button_pressed else 1
+		var problem := Housing.take(_piece_city, _piece, id, count) if stored else Housing.store(_piece_city, _piece, id, count)
+		if not problem.is_empty():
+			EventBus.toast_requested.emit(problem)
 		return
 	if stored:
 		var amount := int(inv.bank.get(id, 0)) if _all_units.button_pressed else 1
@@ -354,6 +390,7 @@ func _close() -> void:
 		_player_inventory.changed.disconnect(_queue_refresh)
 	_player_inventory = null
 	_shop_data = {}
+	_piece = {}
 	_pending_item = ""
 	if _confirm:
 		_confirm.hide()

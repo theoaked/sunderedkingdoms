@@ -39,6 +39,9 @@ func _ready() -> void:
 			vehicles.name = "TravelVehicles"
 			add_child(vehicles)
 			vehicles.setup(self, relief, life)
+			var homes := preload("res://scripts/world/house_world.gd").new()
+			homes.name = "Homes"
+			add_child(homes)
 
 	elif is_dungeon:
 		var architecture := preload("res://scripts/world/architecture.gd")

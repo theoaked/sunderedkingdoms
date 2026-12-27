@@ -1,0 +1,42 @@
+{
+	"honor_guard_bastiao_w": {
+		"lines": ["Vê aquela folha entalhada no trono? O rei Aldren fez a primeira. Cada guarda que toma posse acrescenta outra."],
+		"choices": [{"label": "Até logo.", "action": "close"}]
+	},
+	"honor_guard_bastiao_e": {
+		"lines": ["O piso range quando venta no bosque. Às vezes parece que os carvalhos estão andando pelo salão."],
+		"choices": [{"label": "Até logo.", "action": "close"}]
+	},
+	"honor_guard_altarrubra_w": {
+		"lines": ["Antes da audiência, tire a palha das botas. Ontem brotou trigo entre duas pedras do salão."],
+		"choices": [{"label": "Até logo.", "action": "close"}]
+	},
+	"honor_guard_altarrubra_e": {
+		"lines": ["O sino da troca de guarda dá dois toques curtos. Se ouvir um só, comprido, vem debaixo da terra."],
+		"choices": [{"label": "Até logo.", "action": "close"}]
+	},
+	"honor_guard_porto_bruma_w": {
+		"lines": ["A rainha Ondina conhece cada barco pelo som do casco no cais. Até com essa bruma toda."],
+		"choices": [{"label": "Até logo.", "action": "close"}]
+	},
+	"honor_guard_porto_bruma_e": {
+		"lines": ["Todo fim de turno passo óleo na cota de malha. Um dia de maresia e ela já começa a chiar."],
+		"choices": [{"label": "Até logo.", "action": "close"}]
+	},
+	"honor_guard_solmorto_w": {
+		"lines": ["Quem vem das dunas pode beber do jarro da guarda. Ordem do rei Nadir."],
+		"choices": [{"label": "Até logo.", "action": "close"}]
+	},
+	"honor_guard_solmorto_e": {
+		"lines": ["Se a areia começar a correr por baixo das portas, espere aqui. A tempestade passa depressa."],
+		"choices": [{"label": "Até logo.", "action": "close"}]
+	},
+	"honor_guard_fortefrio_w": {
+		"lines": ["Bata a neve das botas antes de chegar perto do trono. Já vi um embaixador deslizar de joelhos até a rainha."],
+		"choices": [{"label": "Até logo.", "action": "close"}]
+	},
+	"honor_guard_fortefrio_e": {
+		"lines": ["Ouviu o estalo? É o gelo no telhado. Na primeira noite de guarda saquei a espada umas dez vezes."],
+		"choices": [{"label": "Até logo.", "action": "close"}]
+	}
+}

@@ -41,6 +41,8 @@ const TOGGLE_MINIMAP_ACTION := "toggle_minimap"
 ## Folga (px) entre o mapa grande e o resto do HUD.
 const BIG_MAP_MARGIN := 8.0
 
+## Hora, período e descanso (hud_clock.gd), logo abaixo do minimapa.
+var clock: PanelContainer
 var _toast_tween: Tween
 var _banner_tween: Tween
 var _relayout_queued := false
@@ -71,6 +73,7 @@ func _ready() -> void:
 		bind(player.get_node("Stats") as Stats)
 	if player.has_node("Inventory"):
 		bind_inventory(player.get_node("Inventory") as Inventory)
+	_add_clock()
 	EventBus.quest_started.connect(_on_quest_event)
 	EventBus.quest_progress.connect(_on_quest_progress)
 	EventBus.quest_completable.connect(_on_quest_event)
@@ -92,6 +95,20 @@ func _ready() -> void:
 	for c: Control in [spell_bar, quest_tracker, gold_box, boss_bar]:
 		c.item_rect_changed.connect(_queue_relayout)
 	_queue_relayout()
+
+## O relógio acompanha o minimapa: embaixo do pequeno, no canto sem ele.
+func _add_clock() -> void:
+	clock = preload("res://scenes/ui/hud_clock.gd").new()
+	clock.name = "Clock"
+	clock.set_anchors_preset(Control.PRESET_TOP_RIGHT)
+	clock.offset_left = minimap.offset_left
+	clock.offset_right = minimap.offset_right
+	root_ctl.add_child(clock)
+	root_ctl.move_child(clock, minimap.get_index() + 1)
+	var dock := func() -> void: clock.dock(minimap.mode == Minimap.Mode.MINI)
+	minimap.item_rect_changed.connect(dock)
+	minimap.visibility_changed.connect(dock)
+	dock.call()
 
 ## Registra `toggle_minimap` (tecla N; M é o mapa-múndi desde a v7) em runtime se o project.godot não
 ## tiver a ação — assim não disputamos a seção [input] (dono: Agente C).
@@ -147,7 +164,8 @@ func bind(player_stats: Stats) -> void:
 	stats.mana_changed.connect(_on_mana)
 	stats.stamina_changed.connect(_on_stamina)
 	stats.xp_changed.connect(_on_xp)
-	GameOptions.changed.connect(func(): _on_xp(stats.xp, stats.level))
+	GameOptions.changed.connect(_refresh_xp)
+	GameClock.rested_changed.connect(_refresh_xp)
 	# v9: pontos de skill (API do Agente S) também acendem o selo.
 	if stats.has_signal("skills_changed"):
 		stats.connect("skills_changed", _on_skills_changed)
@@ -189,12 +207,17 @@ func _refresh_badge_tooltip() -> void:
 		lines.append(String(mana_orb.tooltip_text))
 	level_badge.tooltip_text = "\n".join(lines)
 
+func _refresh_xp() -> void:
+	_on_xp(stats.xp, stats.level)
+
 func _on_xp(cur: int, level_value: int) -> void:
 	var to_next := Stats.xp_for_level(level_value)
 	xp_line.set_values(cur, to_next)
 	level_label.text = str(level_value)
 	var tip := "Nível %d — %d / %d XP (%d%%)" % [level_value, cur, to_next, int(100.0 * cur / maxf(to_next, 1.0))]
 	tip += "  ·  Ganho " + GameOptions.rate_label()
+	if GameClock.is_rested():
+		tip += "  ·  +10% descanso"
 	xp_line.tooltip_text = tip
 	_xp_tip = tip
 	_refresh_badge_tooltip()
@@ -320,6 +343,11 @@ func reserved_rects() -> Array[Rect2]:
 	for c: Control in [hp_orb, mana_orb, level_badge, gold_box, xp_line, spell_bar, quest_tracker, boss_bar, toast]:
 		out.append(c.get_global_rect())
 	out.append(talent_seal.get_global_rect().merge(talent_hint.get_global_rect()))
+	if clock:
+		# Lugar do relógio com o mapa grande aberto: o canto.
+		var rect := clock.get_global_rect()
+		rect.position.y = root_ctl.global_position.y + clock.CORNER
+		out.append(rect)
 	return out
 
 ## Maior retângulo (proporção do Minimap.BIG_SIZE) no meio da tela que não

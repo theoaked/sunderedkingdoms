@@ -34,6 +34,15 @@ func _ready() -> void:
 	position = Grid.snap(position)
 	if name_label:
 		name_label.text = npc_name
+	# São mais de cem pelo mundo: só anima quem está na tela.
+	var visual := get_node_or_null("Visual")
+	if visual:
+		var seen := VisibleOnScreenNotifier2D.new()
+		seen.rect = Rect2(-64, -96, 128, 128)
+		seen.screen_entered.connect(visual.set_process.bind(true))
+		seen.screen_exited.connect(visual.set_process.bind(false))
+		add_child(seen)
+		visual.set_process(false)
 
 func _draw() -> void:
 	# A luz vem do alto à esquerda, como nas fachadas.

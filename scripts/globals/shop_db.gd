@@ -4,9 +4,11 @@ extends Node
 ## `{item_id, price}`).
 ##
 ## Bastião vende equipamento comum. As demais lojas podem oferecer
-## equipamento incomum e raro do próprio estoque.
+## equipamento incomum e raro do próprio estoque. O comerciante viajante das
+## estalagens (`inn_trader_<cidade>`) monta o estoque do dia em inn.gd.
 
 const SHOPS_PATH := "res://data/shops.json"
+const SHOPS_DIR := "res://data/shops"
 const STARTING_SHOPS := ["general_store", "blacksmith_shop", "healer_shop", "mage_shop"]
 
 var _shops: Dictionary = {}
@@ -22,8 +24,11 @@ func _ready() -> void:
 		push_error("ShopDB: %s não é um JSON object válido" % SHOPS_PATH)
 		return
 	_shops = parsed
+	JsonDir.merge_into(_shops, SHOPS_DIR)
 
 func get_shop(shop_id: String) -> Dictionary:
+	if shop_id.begins_with(Inn.TRADER_PREFIX):
+		return Inn.trader_shop(shop_id, _shops)
 	if not _shops.has(shop_id):
 		push_warning("ShopDB: shop_id desconhecido: %s" % shop_id)
 		return {}
@@ -42,4 +47,4 @@ static func sells(item_id: String, shop_id := "") -> bool:
 	return tier in ["common", "uncommon", "rare"]
 
 func has_shop(shop_id: String) -> bool:
-	return _shops.has(shop_id)
+	return _shops.has(shop_id) or shop_id.begins_with(Inn.TRADER_PREFIX)

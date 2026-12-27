@@ -4,6 +4,7 @@ extends Node
 ## tocar em código.
 
 const ITEMS_PATH := "res://data/items.json"
+const ITEMS_DIR := "res://data/items"
 
 var _items: Dictionary = {}
 
@@ -17,6 +18,7 @@ func _ready() -> void:
 		push_error("ItemDB: %s não é um JSON object válido" % ITEMS_PATH)
 		return
 	_items = parsed
+	JsonDir.merge_into(_items, ITEMS_DIR)
 
 func get_item(item_id: String) -> Dictionary:
 	if not _items.has(item_id):
@@ -99,7 +101,7 @@ const TYPE_NAMES := {
 	"ring": "Anel",
 	"weapon": "Arma", "armor": "Armadura", "helmet": "Elmo", "shield": "Escudo",
 	"legs": "Calças", "boots": "Botas", "gloves": "Luvas", "shoulders": "Ombreiras", "belt": "Cinto",
-	"focus": "Foco mágico", "potion": "Poção", "misc": "Material", "quest": "Item de missão", "currency": "Moeda",
+	"focus": "Foco mágico", "potion": "Poção", "misc": "Material", "quest": "Item de missão", "currency": "Moeda", "furniture": "Mobília",
 }
 ## Raridade (tier) → [nome, cor]. Sem campo `tier` no items.json, o tier
 ## sai do `value` (ver `tier()`).
@@ -136,7 +138,7 @@ func tier(item_id: String) -> String:
 		return "rare"
 	return "epic"
 
-const TYPE_ORDER := ["weapon", "armor", "helmet", "shield", "shoulders", "gloves", "belt", "legs", "boots", "ring", "elemental", "passive", "potion", "misc", "quest"]
+const TYPE_ORDER := ["weapon", "armor", "helmet", "shield", "shoulders", "gloves", "belt", "legs", "boots", "ring", "elemental", "passive", "potion", "furniture", "misc", "quest"]
 const RARITY_ORDER := ["legendary", "epic", "rare", "uncommon", "common", "quest"]
 
 func _type_rank(id: String) -> int:

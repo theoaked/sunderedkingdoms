@@ -2519,3 +2519,19 @@ uma única frente autorizada a mexer no gerador.
 - **Tarifas**: a fórmula ficou igual; a soma das 13 rotas subiu 36%.
 - **Carga**: com o dobro de células, voltar de masmorra foi de ~0,50 s para
   ~0,74 s, sob o fade. Os tetos de `check_pending_v9` acompanharam.
+
+## Casas, estalagens, ciclo do dia e tela de morte (coordenador + 4 agentes)
+
+Plano em `docs/plano_casas_estalagens_e_tempo.md`. A base (relógio, casas, save
+v7, dados em pastas) foi feita primeiro; depois arte, mundo, tempo e casas
+seguiram em paralelo, com contratos fechados de planta, móveis e luz. Nenhum
+crédito do PixelLab foi usado.
+- **Casa por cidade com corte**, vendida pelo próprio líder: dá um destino ao
+  ouro do fim da progressão. As cinco somam 142.000.
+- **Bônus de descanso multiplicativo** (`base × taxa × 1,10`): somar 0,10 à taxa
+  padrão de 0,5× daria 20%.
+- **12 h acordado antes de dormir de novo**, para a cama não virar atalho de
+  renascimento de inimigos.
+- **Viajante no Bastião só vende comuns**, pela regra das lojas iniciais.
+- **Clareira dos Ratos** foi de (0, 26) para (-10, 36): o bairro novo do Bastião
+  ficou no lugar dela. Só 23 dos 1107 pontos de surgimento mudaram.

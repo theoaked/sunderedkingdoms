@@ -37,6 +37,7 @@ var _voices: Array[AudioStreamPlayer] = []
 var _spatial: Array[AudioStreamPlayer2D] = []
 var _next_spatial := 0
 var _layers := {}
+var _events := preload("res://scripts/audio/ambient_events.gd").new()
 var _landscape := ""
 var _outdoors := ""
 var _fade := 1.0
@@ -55,6 +56,8 @@ func _ready() -> void:
 			AudioServer.add_bus()
 			AudioServer.set_bus_name(AudioServer.bus_count - 1, bus)
 	_apply_volume()
+	_events.bus = BUSES.ambience
+	add_child(_events)
 	GameOptions.changed.connect(_apply_volume)
 	for sound in SPELLS:
 		for id in SPELLS[sound].split(" "):
@@ -93,6 +96,8 @@ func _ready() -> void:
 
 func stop_all() -> void:
 	playback_enabled = false
+	_events.stop()
+	_events.configure("", "")
 	for player in _voices + _spatial + _layers.values():
 		player.stop()
 	_landscape = ""
@@ -227,6 +232,7 @@ func set_ambience(id: String, outdoors := "") -> void:
 		return
 	_landscape = id
 	_outdoors = outdoors
+	_events.configure(id, outdoors)
 	_start_layer(id)
 	_start_layer(outdoors)
 
@@ -248,6 +254,8 @@ func _start_layer(id: String) -> void:
 func _process(delta: float) -> void:
 	# Mantém o ambiente mais baixo durante os menus e libera cada loop após o fade.
 	_fade = move_toward(_fade, .48 if get_tree().paused else 1.0, delta * 1.6)
+	if playback_enabled:
+		_events.advance(delta, _fade, get_tree().paused)
 	for key in _layers.keys():
 		var layer: AudioStreamPlayer = _layers[key]
 		var gain := db_to_linear(layer.volume_db)

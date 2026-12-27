@@ -610,6 +610,7 @@ func _check_curses_heal_defense() -> void:
 	_stats().mana = 0.0
 	_stats().take_damage(_stats().hp + 5000, null)
 	_check(died[0] == 1, "na recarga, o próximo golpe fatal mata")
+	get_first_node_in_group("death_screen").revive()
 	await _wait(3)
 	_stats().defense = defense_bak
 	_full(p)

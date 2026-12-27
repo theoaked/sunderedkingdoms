@@ -655,6 +655,8 @@ static func item_summary(item_id: String) -> Dictionary:
 	if not effect.is_empty():
 		return {"text": "Consumível · " + ItemDB.describe_use_effect(effect), "bad": false}
 	var type_name := String(ItemDB.TYPE_NAMES.get(t, "Item"))
+	if t == "furniture":
+		return {"text": "%s · %s" % [type_name, HousePiece.describe(item.kind)], "bad": false}
 	if t == "quest":
 		return {"text": type_name, "bad": false}
 	return {"text": "%s · vende por %d g" % [type_name, ItemDB.sell_price(item_id)], "bad": false}
@@ -820,6 +822,9 @@ func _refresh_actions() -> void:
 	elif not (item.get("use_effect", {}) as Dictionary).is_empty():
 		_use_btn.text = "Usar"
 		_use_btn.disabled = false
+	elif item.get("type") == "furniture":
+		_use_btn.text = "Colocar"
+		_use_btn.disabled = false
 	else:
 		_use_btn.text = "Usar"
 		_use_btn.disabled = true
@@ -896,10 +901,22 @@ func _use_bag(index: int) -> void:
 		return
 	var id := String(s["item_id"])
 	var item := ItemDB.get_item(id)
+	if item.get("type") == "furniture":
+		_place_furniture(id)
+		return
 	if not ItemDB.is_equipable(id) and (item.get("use_effect", {}) as Dictionary).is_empty():
 		EventBus.toast_requested.emit("%s não pode ser usado." % String(item.get("name", id)))
 		return
 	inventory.use_item(index)
+
+## Mobília: dentro da casa própria, abre o modo de decorar com o móvel na mão.
+func _place_furniture(id: String) -> void:
+	var homes := get_tree().get_first_node_in_group("house_world")
+	if homes == null or homes.home_of(_player()).is_empty():
+		EventBus.toast_requested.emit("Mobília só pode ser colocada dentro da sua casa.")
+		return
+	close()
+	homes.open_decor(id)
 
 func _unequip(slot: String) -> void:
 	if equipment and not equipment.get_item(slot).is_empty():

@@ -34,7 +34,9 @@ var active_slot := 0
 ## `town` vira `overworld`; classe vira skills — ver migrate()).
 ## 6 = mundo de 900 × 600: posição e névoa do overworld convertidas para a
 ## geografia nova (ver `_migrate_v6` e scripts/world/geography.gd).
-const SAVE_VERSION := 6
+## 7 = relógio do jogo e casas próprias (`clock` e `housing`); os bairros
+## novos podem ter coberto a célula salva (ver `_unstick`).
+const SAVE_VERSION := 7
 const WORKSHOP_MOVED_NOTICE := "O Coureiro Baltar mudou a oficina para Duna Partida, a leste de Solmorto."
 const WORLD_MOVED_NOTICE := "Os reinos cresceram: há mais território entre as cidades."
 ## v14: aviso mostrado ao carregar um save com as árvores antigas.
@@ -144,6 +146,8 @@ func save_game(slot := 1) -> bool:
 		"legendaries": LegendaryRegistry.serialize(),
 		# v7 parte 2: névoa do mapa-múndi (áreas visitadas).
 		"map_fog": MapFog.serialize(),
+		"clock": GameClock.serialize(),
+		"housing": Housing.serialize(),
 	}
 	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(path).get_base_dir())
 	# Só substitui a partida anterior depois de escrever o arquivo inteiro.
@@ -177,6 +181,9 @@ func restore_game(parsed: Dictionary, slot: int) -> bool:
 	if player == null:
 		push_error("SaveSystem.load_game: player não encontrado.")
 		return false
+	# Relógio e casas antes do mapa: a luz e a mobília são montadas com ele.
+	GameClock.deserialize(data.get("clock", {}))
+	Housing.deserialize(data.get("housing", {}))
 	# Mapa primeiro (troca o World sem fade): o player.deserialize abaixo
 	# restaura a posição DENTRO desse mapa. Save antigo sem `world` = town.
 	WorldManager.deserialize(data.get("world", {}))
@@ -195,6 +202,8 @@ func restore_game(parsed: Dictionary, slot: int) -> bool:
 		player.deserialize(data["player"])
 	if bool(data.get("_world_moved", false)):
 		_place_moved_player(player)
+	elif int(parsed.get("version", 1)) < SAVE_VERSION:
+		_unstick(player)
 	QuestLog.deserialize(data.get("quests", {}))
 	if int(parsed.get("version", 1)) < 6 and QuestLog.get_status_string("crow_satchel") in ["active", "completable"]:
 		last_load_notices.append(WORKSHOP_MOVED_NOTICE)
@@ -218,6 +227,14 @@ func _place_moved_player(player: Node2D) -> void:
 	if not String(spot["settlement"]).is_empty():
 		last_load_notices.append("O lugar onde você estava mudou. Você foi levado para %s." % spot["settlement"])
 
+## Save de antes de uma construção nova: sai de dentro da parede.
+func _unstick(player: Node2D) -> void:
+	var cell := Grid.world_to_cell(player.global_position)
+	var free := Grid.nearest_free(cell, player, 20)
+	if free != cell:
+		player.global_position = Grid.cell_to_world(free)
+		player.grid_sync()
+
 ## Atualiza um save antigo para o formato atual (sem efeitos colaterais).
 ## v4 (personagem sem classe): ver `_migrate_v4`.
 ## v3 (overworld): o mapa `town` foi colado no overworld nas MESMAS
@@ -235,6 +252,7 @@ static func migrate(data: Dictionary) -> Dictionary:
 		_migrate_v5(out)
 	if version < 6:
 		_migrate_v6(out)
+	if version < SAVE_VERSION:
 		out["version"] = SAVE_VERSION
 	return out
 

@@ -5,6 +5,7 @@ const PERSON := preload("res://scenes/npcs/npc.tscn")
 const STYLES := {"forest":"bastiao", "plains":"altarrubra", "desert":"solmorto", "snow":"fortefrio"}
 const TITLES := {"runner":"Mensageiro", "baker":"Padeira", "grower":"Feirante", "watch":"Sentinela", "patrol":"Guarda da ronda"}
 const RANGE_SQ := 1152.0 * 1152.0
+const SCAN := 0.25
 
 class Walker:
 	var actor: NPC
@@ -18,6 +19,9 @@ class Walker:
 	var waiting := 0.0
 
 var _people: Array[Walker] = []
+## Quem está perto do jogador, revisto a cada SCAN segundos.
+var _nearby: Array[Walker] = []
+var _scan_left := 0.0
 var _claimed := {}
 var _player: Node2D
 
@@ -31,6 +35,18 @@ func _ready() -> void:
 			_add(place,"baker",[[-8,4],[-8,0],[1,0],[8,4]])
 		elif place.type in ["city","port"]:
 			_city(place)
+	# Por último para preservar os IDs dos moradores já existentes.
+	for place: Dictionary in layout.settlements:
+		for person: Dictionary in layout.npcs.get(place.id, []):
+			if person.id == "court_" + place.id:
+				_honor_guard(place, person.at)
+
+func _honor_guard(place: Dictionary, throne: Array) -> void:
+	# Um passo à frente do trono, com três casas livres no centro.
+	for side in [-1, 1]:
+		var guard := _add(place, "watch", [[throne[0] + 2 * side, throne[1] + 1]])
+		guard.npc_name = "Guarda da corte"
+		guard.dialogue_id = "honor_guard_" + place.id + ("_w" if side < 0 else "_e")
 
 func _city(place: Dictionary) -> void:
 	var west := -28 if place.id == "bastiao" else -26
@@ -48,8 +64,16 @@ func _city(place: Dictionary) -> void:
 	_add(place,"runner",[[-12,gate-6],[-13,gate-1],[-6,gate-1],[-6,gate-6]])
 	_add(place,"baker",[[0,4],[6,0],[0,gate-1],[5,gate-1]])
 	_add(place,"runner",[[0,gate+3],[0,0],[0,7],[-8,0]])
+	# Bairro do sul, contado a partir da antiga muralha.
+	var south := 10 if place.id == "bastiao" else 14
+	for side in [-1,1]:
+		_add(place,"watch",[[side,south+14]])
+	_add(place,"patrol",[[-15,south+13],[15,south+13],[0,south+13],[0,south-2]])
+	_add(place,"baker",[[-11,south+10],[-11,south+13],[0,south+12],[0,south-2]])
+	_add(place,"grower",[[14,south+8],[6,south+13],[0,south+4],[7,south+3]])
+	_add(place,"runner",[[0,south+10],[-9,south+1],[-6,south+13],[12,south+13]])
 
-func _add(place: Dictionary, role: String, points: Array) -> void:
+func _add(place: Dictionary, role: String, points: Array) -> NPC:
 	var home := Vector2i(place.cell[0],place.cell[1])
 	var style: String = STYLES[place.biome] if place.type == "village" else place.id
 	var w := Walker.new()
@@ -72,18 +96,25 @@ func _add(place: Dictionary, role: String, points: Array) -> void:
 	w.visual.set_process(false)
 	_claimed[w.target] = w
 	_people.append(w)
+	return npc
 
 func _process(delta: float) -> void:
 	if not is_instance_valid(_player):
 		_player = get_tree().get_first_node_in_group("player")
 		if not _player:
 			return
-	for w in _people:
-		var nearby := _player.global_position.distance_squared_to(w.actor.global_position) < RANGE_SQ
-		if nearby != w.visual.is_processing():
-			w.visual.set_process(nearby)
-		if nearby and w.stops.size() > 1:
-			_walk(w, delta)
+	_scan_left -= delta
+	if _scan_left <= 0.0:
+		_scan_left = SCAN
+		_nearby.clear()
+		for w in _people:
+			var nearby := _player.global_position.distance_squared_to(w.actor.global_position) < RANGE_SQ
+			if nearby != w.visual.is_processing():
+				w.visual.set_process(nearby)
+			if nearby and w.stops.size() > 1:
+				_nearby.append(w)
+	for w in _nearby:
+		_walk(w, delta)
 
 func _walk(w: Walker, delta: float) -> void:
 	var dest := Grid.cell_to_world(w.target)

@@ -270,6 +270,7 @@ func _check_neutral() -> void:
 	# Jogador morto: a criatura larga a luta, volta e se acalma.
 	stats.invulnerable = false
 	stats.take_damage(9999999, boar)
+	_check(get_first_node_in_group("death_screen").revive(), "tela de morte aberta")
 	stats.invulnerable = true
 	Engine.time_scale = 6.0
 	t = 0.0

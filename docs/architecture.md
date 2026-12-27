@@ -245,7 +245,7 @@ como `SpriteLookup.for_mob("rat")` ou `GridMover.new(self)`.
 | Signal | Quem emite | Quem escuta |
 |---|---|---|
 | `player_damaged(amount, source)` | Player (relay de `Stats.damaged`) | GameAudio |
-| `player_died()` | Player | WorldManager (sai da dungeon) |
+| `player_died()` | Player | WorldManager (cancela troca de mapa), GameAudio |
 | `enemy_killed(enemy, xp_reward)` | Enemy ao morrer | Player (XP), QuestLog (kill), EnemySpawner (chefe) |
 | `item_picked_up(item_id, amount)` | ItemPickup | — |
 | `flag_changed(key, value)` | GameState | — |
@@ -2417,7 +2417,7 @@ Merge `2fe700f` (`d38b9bb`, `d74edc8`, `abbf9c3`, `6126285`, `71a4821`).
 ## Próximos sistemas (planejados)
 
 - **Múltiplos slots de save** (hoje é 1 slot fixo).
-- **Penalidade de morte** (hoje só volta à cidade).
+- **Penalidade de morte** (hoje revive perto, sem perder nada).
 - **Persistência fina do mundo**: itens no chão (ervas).
 - **Feedback**: ícone de buff/lentidão na HUD. (O painel de skills
   veio na v8, aba Skills do menu.)
@@ -2452,3 +2452,35 @@ Merge `2fe700f` (`d38b9bb`, `d74edc8`, `abbf9c3`, `6126285`, `71a4821`).
   automática nova. `provoke()` acorda o indivíduo; o spawner chama
   `calm_down()` quando ele volta para casa. Só vale no overworld.
 - **Save v6**: `Geography` converte posição e névoa uma vez. Masmorras não mudam.
+
+## Tempo, morte, casas e estalagens (dezembro de 2026)
+
+- **`GameClock`** (autoload): `minutes` do jogo desde a meia-noite do dia 1, 1 por
+  segundo de partida. `advance(horas)` é o único jeito de saltar: também adianta
+  renascimentos e itens do mapa e emite `time_skipped`. `sleep()`, `is_rested()`
+  e `xp_bonus()` cuidam do descanso; `Stats.reward_xp` multiplica por ele.
+- **`DayLight`** (`scripts/world/day_light.gd`): véu multiplicativo sobre o
+  overworld, com um mapa de luzes a 1/4 da resolução. Luz nova:
+  `DayLight.add_light(pai, pos, raio, cor)`. Janelas, lareiras e poços vêm de
+  `light_points(area)` do relevo.
+- **`Housing`** (autoload): lotes (`data/house_furniture.json`), casas compradas,
+  móveis, itens guardados e expostos, aluguel e `bed_refusal(cell)`, que decide
+  onde se pode dormir. O que não puder voltar para a casa no load vai ao banco.
+  `HouseWorld`/`HousePiece` criam os nós; `Grid.refresh_furniture()` atualiza a
+  colisão sem reconstruir o mapa.
+- **`FurnitureArt`** (`scripts/world/furniture_art.gd`): único leitor de
+  `assets/tiles/furniture.json`. Serve à mobília fixa, à casa e aos ícones.
+- **Bairro do sul e mobília fixa**: saem do gerador para
+  `data/house_furniture.json`. O relevo desenha as plantas grandes de
+  `houses_large.png` e cria os pontos "Dormir" só perto da tela.
+- **Morte**: `Player._on_died` abre `DeathScreen` (grupo `death_screen`).
+  `revive()` usa `Respawn` para achar o assentamento conhecido mais próximo.
+  `WorldManager.life` guarda tempo, XP e abates desde o último renascimento.
+- **Dados em pastas**: `JsonDir` soma `data/items/*.json`, `data/shops/*.json` e
+  `data/dialogues/*.json` aos arquivos principais; id repetido é erro.
+- **Diálogo por código**: `{"page": "res://…gd"}` pede a página ao script
+  (`page(npc)`) e devolve a escolha a `choose(npc, arg)`. Exemplo:
+  `scripts/world/inn.gd`, que também monta o estoque do viajante.
+- **Save v7**: blocos `clock` e `housing`, e `world.life`. Save anterior começa
+  às 08:00 do dia 1, sem casa; quem ficaria dentro de uma parede nova vai para a
+  célula livre mais próxima.

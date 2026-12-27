@@ -173,6 +173,9 @@
 	"npcs": {
 		"_doc": "NPCs das cidades/vilarejos novos (v7 parte 5), colocados pelo gerador tools/build_overworld.gd. Chave = id do assentamento; cada NPC: id (npc_id: aparência em data/appearance.json npcs.<id>; quests), name (rótulo), at (célula relativa ao centro do assentamento; se não for andável o gerador usa a célula livre mais próxima DENTRO da zona segura e avisa no log), dialogue (data/dialogues.json), shop (data/shops.json, opcional), travel (cart|boat, opcional: cocheiro/barqueiro; a parada é o próprio assentamento). O Bastião tem os NPCs da v6 no TOWN_NODES do gerador; aqui entram o cocheiro e os novos moradores. A Ruína de Valgelo não tem NPCs.",
 		"bastiao": [
+			{"id": "market_carpintaria_bastiao", "name": "Carpintaria · Tonho", "at": [14, 13], "dialogue": "market_carpintaria_bastiao", "shop": "market_carpintaria_bastiao"},
+			{"id": "inn_keeper_bastiao", "name": "Estalagem · Berta", "at": [-7, 18], "dialogue": "inn_keeper_bastiao"},
+			{"id": "inn_trader_bastiao", "name": "Viajante · Corin", "at": [-12, 18], "dialogue": "inn_trader_bastiao"},
 			{"id": "market_couro_bastiao", "name": "Couros · Davi", "at": [-13, -20], "dialogue": "market_couro_bastiao"},
 			{"id": "court_bastiao", "name": "Rei Aldren", "at": [-28, -14], "dialogue": "court_bastiao"},
 			{"id": "market_armas_bastiao", "name": "Armas", "at": [-13, -15], "dialogue": "market_armas_bastiao", "shop": "market_armas_bastiao"},
@@ -187,6 +190,9 @@
 			{"id": "bastiao_tito", "name": "Aprendiz Tito", "at": [15, 7], "dialogue": "bastiao_tito_greet"}
 		],
 		"altarrubra": [
+			{"id": "market_carpintaria_altarrubra", "name": "Carpintaria · Rufo", "at": [14, 17], "dialogue": "market_carpintaria_altarrubra", "shop": "market_carpintaria_altarrubra"},
+			{"id": "inn_keeper_altarrubra", "name": "Estalagem · Dinis", "at": [-7, 22], "dialogue": "inn_keeper_altarrubra"},
+			{"id": "inn_trader_altarrubra", "name": "Viajante · Selma", "at": [-12, 22], "dialogue": "inn_trader_altarrubra"},
 			{"id": "market_couro_altarrubra", "name": "Couros · Íria", "at": [-13, -23], "dialogue": "market_couro_altarrubra"},
 			{"id": "court_altarrubra", "name": "Rainha Dália", "at": [-26, -14], "dialogue": "court_altarrubra"},
 			{"id": "market_armas_altarrubra", "name": "Armas", "at": [-13, -18], "dialogue": "market_armas_altarrubra", "shop": "market_armas_altarrubra"},
@@ -206,6 +212,9 @@
 			{"id": "altarrubra_joca", "name": "Mensageiro Joca", "at": [9, 5], "dialogue": "altarrubra_joca_greet"}
 		],
 		"porto_bruma": [
+			{"id": "market_carpintaria_porto_bruma", "name": "Carpintaria · Caio", "at": [14, 17], "dialogue": "market_carpintaria_porto_bruma", "shop": "market_carpintaria_porto_bruma"},
+			{"id": "inn_keeper_porto_bruma", "name": "Estalagem · Marisol", "at": [-7, 22], "dialogue": "inn_keeper_porto_bruma"},
+			{"id": "inn_trader_porto_bruma", "name": "Viajante · Duarte", "at": [-12, 22], "dialogue": "inn_trader_porto_bruma"},
 			{"id": "market_couro_porto_bruma", "name": "Couros · Téo", "at": [-13, -23], "dialogue": "market_couro_porto_bruma"},
 			{"id": "court_porto_bruma", "name": "Rainha Ondina", "at": [-26, -14], "dialogue": "court_porto_bruma"},
 			{"id": "market_armas_porto_bruma", "name": "Armas", "at": [-13, -18], "dialogue": "market_armas_porto_bruma", "shop": "market_armas_porto_bruma"},
@@ -226,6 +235,9 @@
 			{"id": "porto_vigia", "name": "Vigia Gil", "at": [9, 5], "dialogue": "porto_vigia_greet"}
 		],
 		"solmorto": [
+			{"id": "market_carpintaria_solmorto", "name": "Carpintaria · Idris", "at": [14, 17], "dialogue": "market_carpintaria_solmorto", "shop": "market_carpintaria_solmorto"},
+			{"id": "inn_keeper_solmorto", "name": "Estalagem · Soraya", "at": [-7, 22], "dialogue": "inn_keeper_solmorto"},
+			{"id": "inn_trader_solmorto", "name": "Viajante · Tarek", "at": [-12, 22], "dialogue": "inn_trader_solmorto"},
 			{"id": "market_couro_solmorto", "name": "Couros · Zara", "at": [-13, -23], "dialogue": "market_couro_solmorto"},
 			{"id": "court_solmorto", "name": "Rei Nadir", "at": [-26, -14], "dialogue": "court_solmorto"},
 			{"id": "market_armas_solmorto", "name": "Armas", "at": [-13, -18], "dialogue": "market_armas_solmorto", "shop": "market_armas_solmorto"},
@@ -245,6 +257,9 @@
 			{"id": "solmorto_daro", "name": "Oleiro Daro", "at": [9, 5], "dialogue": "solmorto_daro_greet"}
 		],
 		"fortefrio": [
+			{"id": "market_carpintaria_fortefrio", "name": "Carpintaria · Ulf", "at": [14, 17], "dialogue": "market_carpintaria_fortefrio", "shop": "market_carpintaria_fortefrio"},
+			{"id": "inn_keeper_fortefrio", "name": "Estalagem · Gerda", "at": [-7, 22], "dialogue": "inn_keeper_fortefrio"},
+			{"id": "inn_trader_fortefrio", "name": "Viajante · Ketil", "at": [-12, 22], "dialogue": "inn_trader_fortefrio"},
 			{"id": "market_couro_fortefrio", "name": "Couros · Bram", "at": [-13, -23], "dialogue": "market_couro_fortefrio"},
 			{"id": "court_fortefrio", "name": "Rainha Astrid", "at": [-26, -14], "dialogue": "court_fortefrio"},
 			{"id": "market_armas_fortefrio", "name": "Armas", "at": [-13, -18], "dialogue": "market_armas_fortefrio", "shop": "market_armas_fortefrio"},
@@ -367,7 +382,7 @@
 	],
 	"hunt_sites_doc": "Grupos de caça das missões de abate no mundo aberto. A espécie e a quantidade vêm de data/quests.json (campo quests): comum = maior quantidade pedida + 1, elite = quantidade pedida, com os pontos bem separados. cell/radius: referência e raio em células; bands: faixas do bioma em que os pontos podem cair (road, wild, deep, pass, rim, core; ruin e tribe = dentro da ruína ou do acampamento; town = arredores do Bastião, entre a muralha e a borda do bloco da cidade). nodes: pontos antigos da cidade que passam a fazer parte do grupo (mantêm o nome do nó). Reservados antes da fauna sorteada. Saída: metadata/hunt_site nos pontos e data/hunt_sites.json; cobertura no console do gerador e em tools/check_hunt_sites.gd.",
 	"hunt_sites": [
-		{ "id": "clareira_ratos", "name": "Clareira dos Ratos", "biome": "forest", "bands": ["town"], "cell": [0, 26], "radius": 10, "quests": ["rat_problem"], "nodes": ["RatSpawn1", "RatSpawn2", "RatSpawn3"] },
+		{ "id": "clareira_ratos", "name": "Clareira dos Ratos", "biome": "forest", "bands": ["town"], "cell": [-10, 36], "radius": 13, "quests": ["rat_problem"], "nodes": ["RatSpawn1", "RatSpawn2", "RatSpawn3"] },
 		{ "id": "clareira_norte", "name": "Clareira do Norte", "biome": "forest", "bands": ["town"], "cell": [-4, -36], "radius": 16, "quests": ["bell_bats"], "nodes": ["BatSpawn1", "BatSpawn2"] },
 		{ "id": "bosque_lobos", "name": "Bosque dos Lobos", "biome": "forest", "bands": ["road"], "cell": [-12, -62], "radius": 15, "quests": ["market_guilda_bastiao_1", "wolf_hunt"], "nodes": ["WolfSpawn1", "WolfSpawn2"] },
 		{ "id": "corte_lenhadores", "name": "Corte dos Lenhadores", "biome": "forest", "bands": ["wild"], "cell": [55, -20], "radius": 15, "quests": ["market_guilda_bastiao_2"] },
@@ -385,7 +400,7 @@
 		{ "id": "guarda_enterrada", "name": "Guarda Enterrada", "biome": "desert", "bands": ["wild"], "cell": [155, 240], "radius": 17, "quests": ["market_guilda_solmorto_2"] },
 		{ "id": "pasto_yara", "name": "Pasto de Yara", "biome": "desert", "bands": ["road", "wild"], "cell": [285, 256], "radius": 16, "quests": ["goat_trail"] },
 		{ "id": "marcha_gelida", "name": "Marcha Gélida", "biome": "snow", "bands": ["wild", "deep"], "cell": [185, -260], "radius": 17, "quests": ["court_fortefrio_1"] },
-		{ "id": "rastros_neve", "name": "Rastros na Neve", "biome": "snow", "bands": ["road", "wild"], "cell": [182, -206], "radius": 16, "quests": ["market_guilda_fortefrio_1"] },
+		{ "id": "rastros_neve", "name": "Rastros na Neve", "biome": "snow", "bands": ["road", "wild"], "cell": [182, -206], "radius": 16, "moved_to": [196, -208], "quests": ["market_guilda_fortefrio_1"] },
 		{ "id": "fogueira_soterrada", "name": "Fogueira Soterrada", "biome": "snow", "bands": ["wild", "deep"], "cell": [128, -264], "radius": 18, "quests": ["market_guilda_fortefrio_2"] },
 		{ "id": "ruinas_valgelo", "name": "Ruínas de Valgelo", "biome": "snow", "bands": ["ruin"], "cell": [390, -240], "radius": 18, "quests": ["ruin_lanterns"] },
 		{ "id": "cordas_partidas", "name": "Montanhas da Corda Partida", "biome": "snow", "bands": ["deep"], "cell": [240, -288], "radius": 18, "quests": ["fallen_ropes"] },

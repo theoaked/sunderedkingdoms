@@ -20,7 +20,8 @@ extends RefCounted
 ##    descoberta no mapa-múndi), menos as `always_open` da rede (o barco
 ##    conhece a rota da Enseada desde o começo);
 ##  - cobra o ouro, escurece a tela, põe o player na célula livre mais
-##    próxima da chegada (Grid.nearest_free) e clareia.
+##    próxima da chegada (Grid.nearest_free), adianta o relógio e clareia;
+##  - a viagem leva `hours()`: 1 h + distância / 80, em passos de meia hora.
 ##
 ## A UI é o DialoguePanel: a escolha `{"action": "travel_menu"}` no diálogo
 ## do cocheiro lista `options()`; cada destino chama `go()`.
@@ -28,6 +29,8 @@ extends RefCounted
 const LAYOUT_PATH := "res://data/world_layout.json"
 const MAP_ID := "overworld"
 const FADE_TIME := 0.3
+const BASE_HOURS := 1.0
+const CELLS_PER_HOUR := 80.0
 
 static var _cfg: Dictionary = {}
 
@@ -73,6 +76,15 @@ static func price(tree: SceneTree, net_id: String, from_id: String, to_id: Strin
 	var raw := float(cfg.get("base", 10)) + Vector2(a).distance_to(Vector2(b)) * float(cfg.get("per_cell", 0.3))
 	return maxi(5, int(round(raw / 5.0)) * 5)
 
+## Horas do jogo que a viagem leva.
+static func hours(tree: SceneTree, net_id: String, from_id: String, to_id: String) -> float:
+	var distance := Vector2(stop_cell(tree, net_id, from_id)).distance_to(Vector2(stop_cell(tree, net_id, to_id)))
+	return snappedf(BASE_HOURS + distance / CELLS_PER_HOUR, 0.5)
+
+## "9 h" ou "3 h 30".
+static func hours_text(value: float) -> String:
+	return "%d h" % int(value) if is_equal_approx(value, floorf(value)) else "%d h 30" % int(value)
+
 ## Destino liberado: sempre aberto na rede ou já visitado (MapFog).
 static func is_open(tree: SceneTree, net_id: String, to_id: String) -> bool:
 	if to_id in net(net_id).get("always_open", []):
@@ -80,7 +92,7 @@ static func is_open(tree: SceneTree, net_id: String, to_id: String) -> bool:
 	var fog := tree.root.get_node_or_null("MapFog")
 	return fog != null and fog.is_revealed(MAP_ID, stop_cell(tree, net_id, to_id))
 
-## Destinos a partir de `from_id`: [{id, name, price, open}], na ordem do JSON.
+## Destinos a partir de `from_id`: [{id, name, price, hours, open}], na ordem do JSON.
 static func options(tree: SceneTree, net_id: String, from_id: String) -> Array:
 	var out: Array = []
 	for s in net(net_id).get("stops", []):
@@ -88,6 +100,7 @@ static func options(tree: SceneTree, net_id: String, from_id: String) -> Array:
 		if sid == from_id or stop_npc(tree, net_id, sid) == null:
 			continue
 		out.append({"id": sid, "name": stop_name(sid), "price": price(tree, net_id, from_id, sid),
+			"hours": hours(tree, net_id, from_id, sid),
 			"open": is_open(tree, net_id, sid)})
 	return out
 
@@ -110,13 +123,14 @@ static func go(tree: SceneTree, net_id: String, from_id: String, to_id: String, 
 		EventBus.toast_requested.emit("Ouro insuficiente: a viagem custa %d." % cost)
 		return "gold"
 	var dest := stop_cell(tree, net_id, to_id)
+	var length := hours(tree, net_id, from_id, to_id)
 	if instant:
-		_arrive(tree, dest, to_id)
+		_arrive(tree, dest, to_id, length)
 	else:
-		_fade_and_arrive(tree, dest, to_id)
+		_fade_and_arrive(tree, dest, to_id, length)
 	return ""
 
-static func _fade_and_arrive(tree: SceneTree, dest: Vector2i, to_id: String) -> void:
+static func _fade_and_arrive(tree: SceneTree, dest: Vector2i, to_id: String, length: float) -> void:
 	var layer := CanvasLayer.new()
 	layer.layer = 99
 	layer.process_mode = Node.PROCESS_MODE_ALWAYS
@@ -130,7 +144,7 @@ static func _fade_and_arrive(tree: SceneTree, dest: Vector2i, to_id: String) -> 
 	var tw := layer.create_tween()
 	tw.tween_property(rect, "color:a", 1.0, FADE_TIME)
 	await tw.finished
-	_arrive(tree, dest, to_id)
+	_arrive(tree, dest, to_id, length)
 	var tw2 := layer.create_tween()
 	tw2.tween_interval(0.15)
 	tw2.tween_property(rect, "color:a", 0.0, FADE_TIME)
@@ -138,8 +152,8 @@ static func _fade_and_arrive(tree: SceneTree, dest: Vector2i, to_id: String) -> 
 	UIPause.release(layer)
 	layer.queue_free()
 
-## Põe o player na célula livre mais próxima de `dest`.
-static func _arrive(tree: SceneTree, dest: Vector2i, to_id: String) -> void:
+## Põe o player na célula livre mais próxima de `dest`, `length` horas depois.
+static func _arrive(tree: SceneTree, dest: Vector2i, to_id: String, length: float) -> void:
 	var player := tree.get_first_node_in_group("player") as Node2D
 	if player == null:
 		return
@@ -154,4 +168,5 @@ static func _arrive(tree: SceneTree, dest: Vector2i, to_id: String) -> void:
 	var cam := player.get_node_or_null("Camera2D") as Camera2D
 	if cam:
 		cam.reset_smoothing()
-	EventBus.toast_requested.emit("Você chegou: %s" % stop_name(to_id))
+	GameClock.advance(length)
+	EventBus.toast_requested.emit("Você chegou: %s, às %s" % [stop_name(to_id), GameClock.clock_text()])

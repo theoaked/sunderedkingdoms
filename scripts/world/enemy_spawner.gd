@@ -136,6 +136,7 @@ func _ready() -> void:
 	# Fase aleatória: os spawners não checam todos no mesmo frame.
 	_check_timer.start(randf_range(0.05, ACTIVITY_CHECK))
 	EventBus.enemy_killed.connect(_on_enemy_killed)
+	GameClock.time_skipped.connect(_on_time_skipped)
 	set_physics_process(false)
 	var left := WorldManager.respawn_left(respawn_key()) if get_rank() != "boss" else 0.0
 	if left > 0.0:
@@ -286,6 +287,13 @@ func _recall(mob: Node) -> void:
 	recalled_count += 1
 	Grid.release_all(mob)
 	mob.queue_free()
+
+## Viagem ou sono: a espera em curso anda junto com o relógio.
+func _on_time_skipped(hours: float) -> void:
+	var seconds := hours * 60.0
+	_killed_delay = maxf(0.0, _killed_delay - seconds)
+	if not _timer.is_stopped():
+		_timer.start(maxf(0.05, _timer.time_left - seconds))
 
 func _on_respawn_due() -> void:
 	_pending = true

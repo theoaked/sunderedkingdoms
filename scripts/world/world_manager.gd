@@ -13,6 +13,8 @@ extends Node
 ##     (ex: ervas) coletados ficam fora até PICKUP_RESPAWN s de jogo
 ##   schedule_respawn(key, delay) / respawn_left(key) — prazo de retorno de
 ##     inimigo comum/elite morto; vale entre mapas e vai no save
+##   fade_through(acao)                — escurece, roda a ação e clareia
+##   start_life() / life               — desde quando o jogador está vivo
 ##   serialize() / deserialize(data)   — chamados pelo SaveSystem
 ## Signals: `EventBus.map_changed(map_id)`, `EventBus.chest_opened`,
 ## `EventBus.boss_defeated`.
@@ -81,6 +83,10 @@ var collected_pickups: Dictionary = {}
 ## chave do ponto (EnemySpawner.respawn_key) -> play_time em que renasce
 var pending_respawns: Dictionary = {}
 
+## Desde o último renascimento: `since` (play_time), `xp` (total que o jogador
+## tinha; -1 = conferir) e `kills`. Alimenta a tela de morte.
+var life: Dictionary = {"since": 0.0, "xp": 0, "kills": 0}
+
 var _chests: Dictionary = {}
 var _changing: bool = false
 ## Incrementado a cada troca pedida; o change_map com fade só aplica a dele
@@ -102,11 +108,15 @@ func _ready() -> void:
 	_load_chests()
 	_build_fade()
 	EventBus.player_died.connect(_on_player_died)
+	EventBus.enemy_killed.connect(func(_enemy, _xp): life.kills += 1)
 	get_tree().node_added.connect(_on_node_added)
 
 func _process(delta: float) -> void:
 	if not get_tree().paused:
 		play_time += delta
+	if life.xp < 0:
+		var player := get_tree().get_first_node_in_group("player")
+		life.xp = player.stats.total_xp() if player else 0
 
 ## Fecha a carga em thread pendente (sair no meio dela gera erro de parse).
 func _exit_tree() -> void:
@@ -156,6 +166,19 @@ func change_map(map_id: String, spawn_point_name: String = DEFAULT_SPAWN) -> voi
 	await tw2.finished
 	_changing = false
 
+## Escurece a tela, roda `action` no escuro e clareia.
+func fade_through(action: Callable) -> void:
+	_changing = true
+	var tw := create_tween()
+	tw.tween_property(_fade_rect, "color:a", 1.0, FADE_TIME)
+	await tw.finished
+	action.call()
+	var tw2 := create_tween()
+	tw2.tween_interval(0.1)
+	tw2.tween_property(_fade_rect, "color:a", 0.0, FADE_TIME)
+	await tw2.finished
+	_changing = false
+
 ## Troca imediata, sem fade (usada pelo load do save e por testes).
 ## `force` recarrega mesmo se já estiver no mapa (load do save: mobs, chefe,
 ## corpos e itens de chão voltam ao estado salvo).
@@ -179,6 +202,7 @@ func attach_initial_map() -> void:
 	if player:
 		_apply_camera_limits(player, world)
 	_ensure_streamers_in(world)
+	_ensure_day_light(world)
 	_preload_kept_scenes()
 	EventBus.map_changed.emit(current_map_id)
 
@@ -217,6 +241,7 @@ func _swap_map(map_id: String, spawn_point_name: String, force: bool = false) ->
 		main.add_child(world)
 		main.move_child(world, index)
 		_ensure_streamers_in(world)
+		_ensure_day_light(world)
 		var t3 := Time.get_ticks_usec()
 		last_swap_ms = {"load": (t1 - t0) / 1000.0, "instantiate": (t2 - t1) / 1000.0, "add": (t3 - t2) / 1000.0}
 	current_map_id = map_id
@@ -327,13 +352,23 @@ func _apply_camera_limits(player: Node, world: Node) -> void:
 	cam.limit_bottom = int(r.end.y)
 	cam.reset_smoothing()
 
+## O mundo aberto segue a hora do dia; masmorras não.
+func _ensure_day_light(world: Node) -> void:
+	if world == null or world.get("map_id") != DEFAULT_MAP or world.has_node("DayLight"):
+		return
+	var light := DayLight.new()
+	light.name = "DayLight"
+	world.add_child(light)
+
+## Quem cai no meio de uma troca de mapa fica onde caiu: a tela de morte
+## decide o destino (scripts/world/respawn.gd).
 func _on_player_died() -> void:
-	# O player volta pro spawn dele (na cidade). Se morreu numa dungeon,
-	# leva ele pra cidade de verdade. Deferred: o player.gd reposiciona
-	# logo depois de emitir player_died.
-	var world := get_current_map()
-	if world and bool(world.get("is_dungeon")):
-		change_map.call_deferred(DEFAULT_MAP, DEFAULT_SPAWN)
+	_swap_serial += 1
+
+## Começa a contar a jornada do zero (renascimento, partida nova).
+func start_life() -> void:
+	var player := get_tree().get_first_node_in_group("player")
+	life = {"since": play_time, "xp": player.stats.total_xp() if player else 0, "kills": 0}
 
 # ------------------------------------------------------------------ baús
 
@@ -420,6 +455,13 @@ func respawn_left(key: String) -> float:
 		return 0.0
 	return left
 
+## Adianta os prazos em `seconds` de partida (viagem, sono). O tempo de
+## partida mostrado nos saves não muda.
+func skip_time(seconds: float) -> void:
+	for prazos: Dictionary in [pending_respawns, collected_pickups]:
+		for k in prazos:
+			prazos[k] -= seconds
+
 func _live_respawns() -> Dictionary:
 	var out := {}
 	for k: String in pending_respawns.keys():
@@ -448,6 +490,7 @@ func serialize() -> Dictionary:
 		"play_time": play_time,
 		"collected_pickups": collected_pickups.duplicate(),
 		"pending_respawns": _live_respawns(),
+		"life": life.duplicate(),
 	}
 
 ## Restaura o estado do mundo e carrega o mapa salvo (sem fade). Saves
@@ -468,11 +511,14 @@ func deserialize(data: Dictionary) -> void:
 	var pr: Dictionary = data.get("pending_respawns", {})
 	for k in pr.keys():
 		pending_respawns[String(k)] = float(pr[k])
+	# Save antigo não sabe quando foi a última queda: conta a partir de agora.
+	life = data.get("life", {"since": play_time, "xp": -1, "kills": 0}).duplicate()
 	load_map_now(String(data.get("map_id", DEFAULT_MAP)), DEFAULT_SPAWN, true)
 
 ## Partida nova: zera o estado do mundo e volta pra cidade.
 func clear_progress() -> void:
 	play_time = 0.0
+	life = {"since": 0.0, "xp": 0, "kills": 0}
 	opened_chests.clear()
 	bosses_defeated.clear()
 	collected_pickups.clear()

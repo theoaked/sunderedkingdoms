@@ -12,12 +12,14 @@ extends RefCounted
 ## devolve a mana (a recarga fica). Melhoria: mod `portal_return` > 0 deixa
 ## um portal de volta (`portal_gate.gd`) ao lado da chegada por
 ## `return_time` s, que leva de volta ao ponto de partida (mesmo mapa ou não).
+## Cada travessia adianta o relógio em `CROSS_HOURS`.
 
 const U := preload("res://scripts/abilities/arcane_util.gd")
 const LAYOUT := "res://data/world_layout.json"
 const OVERWORLD := "overworld"
 const PICKER := "res://scenes/ui/portal_picker.gd"
 const GATE := "res://scripts/abilities/portal_gate.gd"
+const CROSS_HOURS := 1.0
 
 static func cast(caster: Node, spell: Dictionary, stats: Node, _dir: Vector2, _target: Vector2) -> void:
 	var p: Dictionary = spell.get("portal", {})
@@ -67,7 +69,7 @@ static func travel(player: Node, dest: Dictionary, with_return := false, return_
 	U.spawn_fx("portal_open", from_pos)
 	U.toast("Portal: %s" % String(dest.get("name", "")))
 	var arrive := func():
-		var pos := place_player(player, dest["cell"])
+		var pos := cross(player, dest["cell"])
 		if with_return:
 			var gate: Node2D = load(GATE).new()
 			gate.call("setup", from_map, from_pos, return_time, "Voltar")
@@ -84,8 +86,18 @@ static func go_to_map(player: Node, map_id: String, then: Callable) -> void:
 		then.call()
 		return
 	var bus := player.get_tree().root.get_node_or_null("EventBus")
-	bus.map_changed.connect(func(_id): then.call_deferred(), CONNECT_ONE_SHOT)
 	wm.call("change_map", map_id, "PlayerSpawn")
+	# Morrer ou carregar no meio do escurecimento cancela a travessia.
+	var serial: int = wm.get("_swap_serial")
+	bus.map_changed.connect(func(id):
+		if id == map_id and wm.get("_swap_serial") == serial:
+			then.call_deferred(), CONNECT_ONE_SHOT)
+
+## Atravessa: chega perto de `cell` uma hora depois.
+static func cross(player: Node, cell: Vector2i) -> Vector2:
+	var pos := place_player(player, cell)
+	GameClock.advance(CROSS_HOURS)
+	return pos
 
 ## Põe o player no tile livre mais perto de `cell` (centro do lugar).
 static func place_player(player: Node, cell: Vector2i) -> Vector2:

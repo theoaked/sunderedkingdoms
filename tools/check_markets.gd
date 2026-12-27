@@ -28,6 +28,13 @@ func _run() -> void:
 		var throne := _cell(npcs["court_" + city.id]) + Vector2i.DOWN
 		var approach: Array = grid.find_path(plaza, throne, null, true)
 		_check(not approach.is_empty() and approach.back() == throne, "Chegar ao trono de " + city.id)
+		for side in [-1, 1]:
+			var post := throne + Vector2i(2 * side, 0)
+			var guard = _main.get_node("World/TownLife")._claimed.get(post)
+			_check(guard != null and guard.stops.size() == 1 and grid.can_enter(post)
+				and guard.actor.get_meta("appearance_id") == "folk_watch_" + city.id
+				and _g("DialogueDB").has_dialogue(guard.actor.dialogue_id),
+				"Guarda ao lado do trono de %s em %s" % [city.id, post])
 		for service in ["armas","armaduras","magia","pocoes","guilda","banco","couro"]:
 			var npc: Node2D = npcs["market_" + service + "_" + city.id]
 			var counter := _cell(npc) + Vector2i.DOWN
@@ -129,7 +136,7 @@ func _check_routes() -> void:
 			_check(safe, "ronda na cidade " + id)
 		if w.stops.size()>1:
 			positions[id] = w.actor.position
-	_check(guards == 35 and positions.size() == 101, "postos, rondas e moradores")
+	_check(guards == 60 and positions.size() == 121, "postos, rondas e moradores")
 	# Simula várias voltas, incluindo as pausas quando duas rotas se cruzam.
 	var visited := {}
 	for i in 3200:

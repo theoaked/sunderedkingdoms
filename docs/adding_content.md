@@ -3277,3 +3277,25 @@ Observações:
   retoques/ícones dos mobs do N2 → `python tools/build_mobs_v7_n2.py`;
   ícones dos materiais do N1 → `python tools/build_mobs_v7_n1_icons.py`;
   tema da UI → [Mudar o tema da UI](#mudar-o-tema-da-ui-cores-bordas-fonte).
+
+## Mobília, casas e estalagens
+
+- **Móvel novo**: desenhe em `tools/build_furniture.py`, dê nome e preço em
+  `tools/furniture_items.py` e rode `python tools/build_furniture.py`, depois
+  `python tools/build_carpentry_shops.py` e `--import`. O móvel ganha arte nos
+  cinco estilos, itens `furn_<kind>_<cidade>`, ícones e lugar na loja. Confira
+  com `check_furniture.gd`.
+- **Plantas grandes** (estalagem, casa, carpintaria): `tools/build_houses.py`.
+- **Mobília das construções**: em `tools/build_overworld.gd`, `INN_SETS` e
+  `INN_HALL` montam a estalagem, `WORKSHOP_SETS` a carpintaria e `HOME_WISH` as
+  casas comuns. Rode o gerador e `check_town_buildings.gd`. Não edite
+  `data/house_furniture.json` à mão.
+- **Preços**: casas em `Housing.PRICES`, quartos em `Housing.RENTS`.
+- **Viajante**: `GEAR_COUNT`, `GOODS_COUNT` e `MARKUP` em `scripts/world/inn.gd`.
+  O estoque sai do que os mercados das outras cidades vendem.
+- **Hora e luz**: duração do dia, períodos e bônus em
+  `scripts/globals/game_clock.gd`; cores em `scripts/world/day_light.gd`.
+- **Mover um grupo de caça** sem refazer o sorteio do mundo: `moved_to` no
+  layout.
+- **Teste que mata o jogador**: chame
+  `get_first_node_in_group("death_screen").revive()`.

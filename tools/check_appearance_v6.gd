@@ -312,6 +312,7 @@ func _check_game() -> void:
 			_check(m[part] == null, "player: item %s sem shader" % part)
 	# Morrer e respawnar: mesmo Visual, cores mantidas
 	p._on_died()
+	get_first_node_in_group("death_screen").revive()
 	await _wait(3)
 	m = _materials(v)
 	_check(m.get("plb_base") is ShaderMaterial, "após respawn: aparência mantida")

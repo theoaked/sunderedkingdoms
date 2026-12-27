@@ -37,8 +37,10 @@ const DIRS8_RING: Array[Vector2i] = [
 ]
 
 ## Cache estático por mapa (chave = cena do mapa):
-## { rect: Rect2i, walk: PackedByteArray, astar: AStarGrid2D }
+## { rect: Rect2i, walk: PackedByteArray, astar: AStarGrid2D,
+##   furniture: {Vector2i: byte anterior} (ver refresh_furniture) }
 var _cache: Dictionary = {}
+var _cache_key := ""
 
 var _map: Node = null
 var _dirty := true
@@ -184,7 +186,37 @@ func _ensure() -> void:
 	_rect = c["rect"]
 	_walk = c["walk"]
 	_astar = c["astar"]
+	_cache_key = key
 	_has_map = true
+	refresh_furniture()
+
+## Aplica no mapa aberto os móveis sólidos das casas do jogador, mexendo só
+## nas células que mudaram. Vale também para o mapa que veio do cache.
+func refresh_furniture() -> void:
+	if not _has_map or not is_instance_valid(_map) or _map.get("map_id") != "overworld":
+		return
+	var c: Dictionary = _cache[_cache_key]
+	var placed: Dictionary = c.get_or_add("furniture", {})
+	var wanted := {}
+	for cell in Housing.solid_cells():
+		if _rect.has_point(cell):
+			wanted[cell] = true
+	for cell: Vector2i in placed.keys():
+		if not wanted.has(cell):
+			_set_walk(cell, placed[cell])
+			placed.erase(cell)
+	for cell: Vector2i in wanted:
+		if not placed.has(cell):
+			placed[cell] = _walk[_index(cell)]
+			_set_walk(cell, 0)
+	c["walk"] = _walk
+
+func _index(cell: Vector2i) -> int:
+	return (cell.y - _rect.position.y) * _rect.size.x + (cell.x - _rect.position.x)
+
+func _set_walk(cell: Vector2i, value: int) -> void:
+	_walk[_index(cell)] = value
+	_astar.set_point_solid(cell, value == 0)
 
 func _build_static(m: Node) -> Dictionary:
 	var ground: TileMapLayer = m.get_ground() if m.has_method("get_ground") else null
@@ -219,7 +251,8 @@ func _build_static(m: Node) -> Dictionary:
 	# Corpos estáticos da layer World (paredes invisíveis, NPCs, baús).
 	for n in m.find_children("*", "StaticBody2D", true, false):
 		var sb := n as StaticBody2D
-		if (sb.collision_layer & 1) == 0:
+		# Os móveis do jogador entram e saem por refresh_furniture.
+		if (sb.collision_layer & 1) == 0 or sb.is_in_group("house_furniture"):
 			continue
 		for cs in sb.get_children():
 			if not (cs is CollisionShape2D) or (cs as CollisionShape2D).disabled or (cs as CollisionShape2D).shape == null:

@@ -5,6 +5,7 @@ extends Node
 ## DialoguePanel: `close`, `goto` (usa `next`), `open_shop` (usa `shop_id`).
 
 const DIALOGUES_PATH := "res://data/dialogues.json"
+const DIALOGUES_DIR := "res://data/dialogues"
 
 var _dialogues: Dictionary = {}
 
@@ -18,6 +19,7 @@ func _ready() -> void:
 		push_error("DialogueDB: %s não é um JSON object válido" % DIALOGUES_PATH)
 		return
 	_dialogues = parsed
+	JsonDir.merge_into(_dialogues, DIALOGUES_DIR)
 
 func get_dialogue(id: String) -> Dictionary:
 	if not _dialogues.has(id):

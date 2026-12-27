@@ -61,6 +61,35 @@ func _run() -> void:
 	current_scene.get_node("ClassSelect")._on_chosen("knight")
 	await _wait_frames(85)
 	_check(audio._landscape == "village" and audio._outdoors == "forest", "cidade inicial")
+	var events = audio._events
+	_check(events.bus == &"Ambiente" and events._profile == "village_forest", "atividade da cidade")
+	for profile in events.PROFILES:
+		var sources := {}
+		for source in events.PROFILES[profile].split(" "):
+			for variant in 2:
+				var path := "res://assets/audio/events/%s_%d.ogg" % [source, variant]
+				var clip := load(path) as AudioStreamOggVorbis
+				_check(clip != null and not clip.loop and clip.get_length() > 3, path)
+			if source != "forge":
+				sources[source] = true
+		_check(sources.size() >= 2, "variedade noturna em " + profile)
+	events.stop()
+	events.advance(10, 1, true)
+	_check(not events.playing, "não inicia eventos durante a pausa")
+	events.advance(10, 1, false)
+	_check(events.playing, "evento de cidade")
+	var last: String = events._last
+	events.stop()
+	events.advance(20, 1, false)
+	_check(events.playing and events._last != last, "sem repetição imediata")
+	var clock := root.get_node("GameClock")
+	var before: float = clock.minutes
+	clock.minutes = 22 * 60
+	for i in 10:
+		events.stop()
+		events.advance(20, 1, false)
+		_check(events._last != "forge" and events.volume_linear <= .131, "cidade à noite")
+	clock.minutes = before
 	var db := root.get_node("SpellDB")
 	for id in db.all_ids():
 		_check(audio._casts.has(id) and audio._clip(audio._casts[id]) is AudioStreamWAV, "som de " + str(id))
@@ -87,10 +116,12 @@ func _run() -> void:
 	_check(audio._landscape == "mine" and audio._layers.size() > 1, "transição com sobreposição")
 	await _wait_frames(110)
 	_check(audio._layers.size() == 1 and audio._layers.has("mine"), "liberou ambientes anteriores")
+	_check(events._profile == "mine" and events._choices.has("bats"), "morcegos na mina")
 	root.get_node("WorldManager").load_map_now("dg_farol")
 	await _wait_frames(5)
 	_check(audio._landscape == "lighthouse", "troca entre masmorras")
 	audio.stop_all()
+	_check(not events.playing and events._profile.is_empty(), "encerrou eventos")
 	await _peak(220)
 	AudioServer.remove_bus_effect(0, 0)
 	print("check_audio: %d magias, %d ambientes, picos %.4f/%.4f/%.4f, %d falha(s)" % [db.all_ids().size(), loops.size(), silent, peak, combat, failures])

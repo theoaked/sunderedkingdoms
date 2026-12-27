@@ -35,13 +35,15 @@ func mark_found(item_id: String) -> void:
 
 ## Devolve um lendário ao sorteio (o Corpse chama ao sumir com o lendário
 ## ainda dentro, sem ninguém ter pegado). Não mexe se o player já tem o item
-## (inventário/equipado).
+## (inventário, equipado, banco ou casa).
 func release(item_id: String) -> void:
 	if not _found.has(item_id) or _player_has(item_id):
 		return
 	_found.erase(item_id)
 
 func _player_has(item_id: String) -> bool:
+	if Housing.holds(item_id):
+		return true
 	var player := get_tree().get_first_node_in_group("player") if is_inside_tree() else null
 	if player == null:
 		return false

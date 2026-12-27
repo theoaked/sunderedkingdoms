@@ -339,6 +339,26 @@ func heal(amount: int) -> void:
 	if hp > 0:
 		is_dead = false
 
+## Barras cheias e vivo de novo (sono, renascimento).
+func restore_full() -> void:
+	hp = max_hp
+	mana = max_mana
+	stamina = max_stamina
+	is_dead = false
+	invulnerable = false
+	refresh()
+
+## Tira os efeitos temporários que pioram algum atributo.
+func clear_negative_effects() -> void:
+	var good := _timed_mods.filter(func(e): return e["mods"].values().all(func(v): return float(v) >= 0.0))
+	if good.size() == _timed_mods.size():
+		return
+	var old_hp := max_hp
+	var old_mana := max_mana
+	var old_stamina := max_stamina
+	_timed_mods = good
+	_after_mods_changed(old_hp, old_mana, old_stamina)
+
 func spend_mana(amount: float) -> bool:
 	if DebugMode.godmode and DebugMode.is_player(self):
 		return true
@@ -380,14 +400,19 @@ func spend_stamina(amount: float) -> bool:
 	stamina_changed.emit(stamina, max_stamina)
 	return true
 
-## Aplica a taxa apenas ao XP recebido em combate e em missões.
+## Aplica a taxa apenas ao XP recebido em combate e em missões. O descanso
+## vale +10% do que se receberia, seja qual for a taxa escolhida.
 func reward_xp(base: int) -> void:
 	if base <= 0:
 		return
-	var total := base * GameOptions.xp_multiplier + _xp_fraction
+	var total := base * GameOptions.xp_multiplier * (1.0 + GameClock.xp_bonus()) + _xp_fraction
 	var whole := floori(total)
 	_xp_fraction = total - whole
 	add_xp(whole)
+
+## XP acumulado desde o nível 1.
+func total_xp() -> int:
+	return xp_for_level(1) * level * (level - 1) / 2 + xp
 
 func add_xp(amount: int) -> void:
 	if amount <= 0:

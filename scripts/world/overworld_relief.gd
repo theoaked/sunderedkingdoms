@@ -45,6 +45,26 @@ const COURTS := preload("res://assets/tiles/courts.png")
 const SEATS := ["bastiao", "altarrubra", "porto_bruma", "solmorto", "fortefrio"]
 ## Oficina fora das capitais: usa a bancada da capital do mesmo bioma.
 const WORKSHOP_SEAT := {"duna": "solmorto"}
+## Plantas grandes: x em houses_large.png, tamanho e linha da frente da porta.
+const LARGE_PATH := "res://assets/tiles/houses_large.png"
+const LARGE_PLANS := {"inn": [0, 0], "home": [448, 32], "workshop": [704, 64]}
+const LARGE_ROW := 320
+const FURNITURE_PATH := "res://data/house_furniture.json"
+const FLAME_STEP := 0.16
+const WARM := Color(1.0, 0.7, 0.36)
+var _large_tex: Texture2D
+var _lots: Array[Dictionary] = []    # {rect, src, door, front}
+var _south_gates: Array[Vector2i] = []
+var _furniture := {}                  # fileira -> móveis parados
+var _rugs: Array[Dictionary] = []
+var _lit: Array[Dictionary] = []      # móveis com chama, um nó por peça visível
+var _flames: Array[Node2D] = []
+var _flame_left := 0.0
+var _lamps := {}                      # célula -> nome (tocha, fogueira, poço)
+const SECTOR := 16
+var _lights := {}                     # setor de 16 células -> luzes
+var _bed_spots := {}                  # célula noroeste -> tamanho
+var _beds := {}                       # célula noroeste -> Bed perto da tela
 var _halls := {}
 var _court_props := {}
 var _floor := Node2D.new()
@@ -55,6 +75,7 @@ func setup(tiles: Node) -> void:
 	add_to_group("overworld_relief")
 	ground = tiles.get_node("Ground")
 	objects = tiles.get_node("Objects")
+	_index_large()
 	_index_houses()
 	# Só o desenho de Objects é substituído. O streamer copia self_modulate.
 	objects.self_modulate.a = 0.0
@@ -82,6 +103,8 @@ func setup(tiles: Node) -> void:
 					_court_props[counter + Vector2i(side*3,y)] = Vector2(64,style*256+192)
 		if npc.npc_id.begins_with("market_"):
 			var service := String(npc.npc_id).get_slice("_", 1)
+			if service == "carpintaria":
+				continue
 			if service == "banco":
 				# O banco ocupa sempre o lote a cinco células a leste da avenida.
 				_avenues.append(counter + Vector2i(-5, 8))
@@ -97,23 +120,176 @@ func setup(tiles: Node) -> void:
 		if _tile(objects, counter) == "market_stall":
 			npc.name_label.position.y = -59
 			_stalls[counter] = 6 if npc.shop_id.get_slice("_", 1) in ["forja", "armas"] else 7
+	_index_furniture()
 	texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	process_mode = Node.PROCESS_MODE_ALWAYS
 
-func _process(_delta: float) -> void:
+func _process(delta: float) -> void:
 	var view := get_canvas_transform().affine_inverse() * get_viewport_rect()
 	var cells := Rect2i(Vector2i((view.position / 32).floor()), Vector2i((view.size / 32).ceil()) + Vector2i.ONE)
 	if not _area.encloses(cells.grow(2)) or _area.size.x > cells.size.x + 20:
 		_area = cells.grow(7)
 		_refresh()
+		_refresh_beds()
+	_flame_left -= delta
+	if _flame_left <= 0.0 and not get_tree().paused:
+		_flame_left = FLAME_STEP
+		for flame in _flames:
+			if flame.visible:
+				flame.queue_redraw()
 
 func _tile(layer: TileMapLayer, cell: Vector2i) -> String:
 	var data := layer.get_cell_tile_data(cell)
 	return String(data.get_custom_data("name")) if data else ""
 
+func _index_large() -> void:
+	if not FileAccess.file_exists(FURNITURE_PATH):
+		return
+	if ResourceLoader.exists(LARGE_PATH):
+		_large_tex = load(LARGE_PATH)
+	var data: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(FURNITURE_PATH))
+	for b: Dictionary in data.buildings:
+		var origin := Vector2i(b.origin[0], b.origin[1])
+		var size := Vector2i(b.size[0], b.size[1])
+		var door := Vector2i(b.door[0], b.door[1])
+		if _tile(objects, door) != "door_open":
+			continue
+		var top := int(b.finish) * LARGE_ROW
+		_lots.append({"kind": b.kind, "rect": Rect2i(origin, size), "door": door,
+			"src": Rect2(LARGE_PLANS[b.kind][0], top, size.x * 32, size.y * 32),
+			"front": Rect2(928, top + LARGE_PLANS[b.kind][1], 32, 32)})
+		_doors[door] = Vector2i.DOWN
+		for y in [-1, 0, 1]:
+			_passages[door + Vector2i(0, y)] = door
+		if b.kind == "inn":
+			# A estalagem fica sempre no mesmo lote a oeste da avenida.
+			_south_gates.append(origin + Vector2i(17, -2))
+
+## Móveis fixos: cada peça fica na fileira da célula mais ao sul, como as
+## paredes. O objeto sólido que o gerador pintou por baixo não é desenhado.
+func _index_furniture() -> void:
+	if not FileAccess.file_exists(FURNITURE_PATH):
+		return
+	var data: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(FURNITURE_PATH))
+	for f: Dictionary in data.furniture:
+		var info := FurnitureArt.info(f.kind)
+		if info.is_empty():
+			continue
+		var cell := Vector2i(f.cell[0], f.cell[1])
+		var cells := FurnitureArt.cells(f.kind, cell, f.facing)
+		if info.solid and _tile(objects, cell).is_empty():
+			continue
+		for g in cells:
+			_displays[g] = ""
+			_court_props.erase(g)
+		var piece := {"cell": cell, "kind": f.kind, "style": f.style, "facing": f.facing, "row": cells[-1].y}
+		if info.function == "sleep":
+			_bed_spots[cell] = FurnitureArt.size(f.kind, f.facing)
+		if info.layer == "floor":
+			_rugs.append(piece)
+		elif info.function == "light":
+			_lit.append(piece)
+		else:
+			if not _furniture.has(piece.row):
+				_furniture[piece.row] = []
+			_furniture[piece.row].append(piece)
+	for row in _furniture:
+		_furniture[row].sort_custom(func(a, b): return a.cell.x < b.cell.x)
+	var tiles := objects.tile_set
+	for i in tiles.get_source_count():
+		var source := tiles.get_source(tiles.get_source_id(i)) as TileSetAtlasSource
+		for k in source.get_tiles_count():
+			var at := source.get_tile_id(k)
+			var key := String(source.get_tile_data(at, 0).get_custom_data("name"))
+			if key in ["torch", "campfire", "well"]:
+				for cell in objects.get_used_cells_by_id(tiles.get_source_id(i), at):
+					_lamps[cell] = key
+
+func _draw_piece(canvas: CanvasItem, piece: Dictionary) -> void:
+	FurnitureArt.draw(canvas, piece.kind, piece.style, Vector2(piece.cell * 32), piece.facing,
+		FurnitureArt.flame_frame(piece.kind, piece.cell))
+
+func _draw_flame(flame: Node2D) -> void:
+	flame.draw_set_transform(-flame.position)
+	_draw_piece(flame, flame.get_meta("piece"))
+
+## Luzes dentro da área (células), em pixels do mundo, para acender à noite:
+## portas e janelas, lareiras, luminárias, tochas, fogueiras e poços.
+func light_points(area: Rect2i) -> Array:
+	if _lights.is_empty():
+		_index_lights()
+	var out := []
+	var first := _sector(area.position)
+	var last := _sector(area.end - Vector2i.ONE)
+	for y in range(first.y, last.y + 1):
+		for x in range(first.x, last.x + 1):
+			for l: Dictionary in _lights.get(Vector2i(x, y), []):
+				if area.has_point(l.cell):
+					out.append(l)
+	return out
+
+static func _sector(cell: Vector2i) -> Vector2i:
+	return Vector2i((Vector2(cell) / SECTOR).floor())
+
+func _index_lights() -> void:
+	var add := func(pos: Vector2, radius: float, color := WARM) -> void:
+		var cell := Vector2i((pos / 32).floor())
+		var key := _sector(cell)
+		if not _lights.has(key):
+			_lights[key] = []
+		_lights[key].append({"pos": to_global(pos), "color": color, "radius": radius, "cell": cell})
+	var plots: Array[Rect2i] = []
+	for origin: Vector2i in _houses:
+		plots.append(Rect2i(origin, Vector2i(_houses[origin].size / 32)))
+	for b in _lots:
+		plots.append(b.rect)
+	for lot in plots:
+		var p := Vector2(lot.position * 32)
+		var size := Vector2(lot.size * 32)
+		# Luz do cômodo e janelas das fachadas sul e leste.
+		if lot.size.x < 14:
+			add.call(p + size / 2.0, size.length() * 0.42)
+		else:
+			for room in [Vector2(80, 80), Vector2(208, 80), Vector2(352, 80), Vector2(112, 224), Vector2(336, 224)]:
+				add.call(p + room, 92.0)
+		var step := 3 if lot.size.x < 14 else 4
+		for x in range(2, lot.size.x - 1, step):
+			add.call(p + Vector2(x * 32, size.y - 12), 46.0)
+		add.call(p + Vector2(size.x - 12, 64), 46.0)
+	for door: Vector2i in _doors:
+		# Entre as duas lanternas da soleira.
+		var side: bool = _doors[door].x != 0
+		add.call(Vector2(door * 32) + (Vector2(12, 5) if side else Vector2(5, 12)), 64.0)
+	for origin: Vector2i in _halls:
+		add.call(Vector2(origin * 32) + Vector2(80, 96), 130.0)
+		add.call(Vector2(origin * 32) + Vector2(272, 96), 130.0)
+	for piece in _lit:
+		var l := FurnitureArt.light(piece.kind, piece.style, piece.facing)
+		add.call(Vector2(piece.cell * 32) + l.pos, l.radius, l.color)
+	for cell: Vector2i in _lamps:
+		match _lamps[cell]:
+			"well":
+				add.call(Vector2(cell * 32) + Vector2(16, 6), 40.0, Color(0.55, 0.8, 1.0))
+			"torch":
+				add.call(Vector2(cell * 32) + Vector2(10, 4), 88.0)
+			"campfire":
+				add.call(Vector2(cell * 32) + Vector2(16, 14), 128.0, Color(1.0, 0.6, 0.28))
+
+## Pontos de dormir só perto da tela: nascem e somem com a área desenhada.
+func _refresh_beds() -> void:
+	for cell: Vector2i in _beds.keys():
+		if not _area.has_point(cell):
+			_beds[cell].queue_free()
+			_beds.erase(cell)
+	for cell: Vector2i in _bed_spots:
+		if _area.has_point(cell) and not _beds.has(cell):
+			_beds[cell] = Bed.place(self, cell, _bed_spots[cell])
+
 func _index_houses() -> void:
 	# As portas das casas ficam em Objects, com piso por dentro e rua por fora.
 	for door in objects.get_used_cells_by_id(0, Vector2i(7, 4)):
+		if _doors.has(door):
+			continue
 		var found := false
 		for plan in ENTRIES.size():
 			var normal: Vector2i = OUTWARD[plan]
@@ -259,6 +435,22 @@ func _refresh() -> void:
 		row.visible = i < _area.size.y
 		row.position.y = (_area.position.y + i) * 32 + 15
 		row.queue_redraw()
+	var used := 0
+	for piece in _lit:
+		if not _area.has_point(piece.cell):
+			continue
+		if used == _flames.size():
+			var flame := Node2D.new()
+			flame.draw.connect(_draw_flame.bind(flame))
+			_flames.append(flame)
+			add_child(flame)
+		_flames[used].position = Vector2(piece.cell.x * 32, piece.row * 32 + 15)
+		_flames[used].set_meta("piece", piece)
+		_flames[used].visible = true
+		_flames[used].queue_redraw()
+		used += 1
+	for i in range(used, _flames.size()):
+		_flames[i].visible = false
 	_floor.queue_redraw()
 	_door_fronts.queue_redraw()
 
@@ -273,10 +465,15 @@ func _draw_door_fronts() -> void:
 		if _area.has_point(cell):
 			_door_fronts.draw_texture_rect_region(HOUSES, Rect2(Vector2(cell * 32), Vector2(32,32)),
 				Rect2(plan * 32, src.position.y + 160, 32, 32))
+	if _large_tex:
+		for b in _lots:
+			if _area.has_point(b.door):
+				_door_fronts.draw_texture_rect_region(_large_tex, Rect2(Vector2(b.door * 32), Vector2(32,32)), b.front)
 
-## Frisos de pedra e metal ladeiam a via do antigo portão até a nova praça.
-func _draw_avenue(gate: Vector2i) -> void:
-	if not _area.intersects(Rect2i(gate - Vector2i(3,12), Vector2i(7,17))):
+## Frisos de pedra e metal ladeiam a via do antigo portão até o bairro novo:
+## ao norte, o mercado; ao sul, a estalagem e as casas.
+func _draw_avenue(gate: Vector2i, south := false) -> void:
+	if not _area.intersects(Rect2i(gate - Vector2i(4, 4 if south else 12), Vector2i(9, 20 if south else 17))):
 		return
 	var style := Art.style_for(gate)
 	var trim: Color = [Color("bf955a"),Color("8fd2bc"),Color("9fcee8"),Color("ceac73")][style]
@@ -285,7 +482,7 @@ func _draw_avenue(gate: Vector2i) -> void:
 	for side in [-1, 1]:
 		var x: float = center.x + side * 42
 		for i in range(11):
-			var y := center.y - (i + 1) * 32
+			var y := center.y + (i + 1 if south else -i - 1) * 32
 			_floor.draw_rect(Rect2(x-3,y,7,32), dark)
 			_floor.draw_rect(Rect2(x-2,y,2,31), trim)
 			_floor.draw_rect(Rect2(x+2,y,1,31), trim)
@@ -293,15 +490,28 @@ func _draw_avenue(gate: Vector2i) -> void:
 				var half := 4 - absi(d)
 				_floor.draw_rect(Rect2(x-half-1,y+16+d,half*2+3,1),dark)
 				_floor.draw_rect(Rect2(x-half,y+16+d,half*2+1,1),trim)
-	_floor.draw_texture_rect_region(ATLAS, Rect2(center - Vector2(48,240), Vector2(96,96)), Rect2(384,512,128,128))
+	var rose := center + (Vector2(0, 432) if south else Vector2(0, -192))
+	_floor.draw_texture_rect_region(ATLAS, Rect2(rose - Vector2(48,48), Vector2(96,96)), Rect2(384,512,128,128))
 	var font := ThemeDB.fallback_font
-	var text := "Lojas · Banco · Guilda"
-	var pos := center + Vector2(-100,102)
-	_floor.draw_string_outline(font, pos, text, HORIZONTAL_ALIGNMENT_CENTER, 200, 14, 4, Color("251a1c"))
-	_floor.draw_string(font, pos, text, HORIZONTAL_ALIGNMENT_CENTER, 200, 14, Color("ffe5aa"))
+	# No sul, uma palavra por linha: as casas ladeiam a avenida.
+	var lines: Array = ["Estalagem", "Carpintaria"] if south else ["Lojas · Banco · Guilda"]
+	var pos := center + (Vector2(-100, -66) if south else Vector2(-100, 102))
+	for i in lines.size():
+		var at := pos - Vector2(0, 16 * (lines.size() - 1 - i))
+		_floor.draw_string_outline(font, at, lines[i], HORIZONTAL_ALIGNMENT_CENTER, 200, 14, 4, Color("251a1c"))
+		_floor.draw_string(font, at, lines[i], HORIZONTAL_ALIGNMENT_CENTER, 200, 14, Color("ffe5aa"))
 	for i in range(7):
-		_floor.draw_rect(Rect2(center.x-i-1,pos.y-22+i,i*2+3,2), dark)
-		_floor.draw_rect(Rect2(center.x-i,pos.y-22+i,i*2+1,1), Color("ffe5aa"))
+		var y := pos.y + (16 - i if south else i - 22)
+		_floor.draw_rect(Rect2(center.x-i-1,y,i*2+3,2), dark)
+		_floor.draw_rect(Rect2(center.x-i,y,i*2+1,1), Color("ffe5aa"))
+
+## Repete o chão de `from` em `cell` (cantos fora da projeção da planta).
+func _copy_floor(cell: Vector2i, from: Vector2i) -> void:
+	var source := ground.get_cell_source_id(from)
+	if source < 0:
+		return
+	_floor.draw_texture_rect_region(WORLD if source == 0 else BIOMES, Rect2(Vector2(cell * 32), Vector2(32,32)),
+		Rect2(Vector2(ground.get_cell_atlas_coords(from) * 32), Vector2(32,32)))
 
 func _draw_floor() -> void:
 	# Os cantos de fora da projeção deixam ver o terreno circundante.
@@ -318,6 +528,12 @@ func _draw_floor() -> void:
 			corners.append(origin + Vector2i(2,5))
 		for cell: Vector2i in corners:
 			_floor.draw_texture_rect_region(base, Rect2(Vector2(cell*32), Vector2(32,32)), Rect2(uv, Vector2(32,32)))
+	if _large_tex:
+		for b in _lots:
+			var lot: Rect2i = b.rect
+			if _area.intersects(lot):
+				_copy_floor(Vector2i(lot.end.x - 1, lot.position.y), Vector2i(lot.end.x, lot.position.y - 1))
+				_copy_floor(Vector2i(lot.position.x, lot.end.y - 1), Vector2i(lot.position.x, lot.end.y))
 	for cell: Vector2i in _accents:
 		var seed_value := hash(cell)
 		var offset := Vector2((seed_value >> 8) % 10 - 5, (seed_value >> 12) % 10 - 5)
@@ -377,6 +593,17 @@ func _draw_floor() -> void:
 		var shadow := Rect2(target.position + Vector2(7,8), target.size)
 		_floor.draw_texture_rect_region(HOUSES, shadow, src, Color(0.08,0.06,0.14,0.28))
 		_floor.draw_texture_rect_region(HOUSES, target, src)
+	if _large_tex:
+		for b in _lots:
+			var target := Rect2(Vector2(b.rect.position * 32), b.src.size)
+			if _area.intersects(b.rect):
+				_floor.draw_texture_rect_region(_large_tex, Rect2(target.position + Vector2(7,8), target.size), b.src, Color(0.08,0.06,0.14,0.28))
+				_floor.draw_texture_rect_region(_large_tex, target, b.src)
+	for gate in _south_gates:
+		_draw_avenue(gate, true)
+	for piece in _rugs:
+		if _area.has_point(piece.cell):
+			_draw_piece(_floor, piece)
 	for cell: Vector2i in _props:
 		var prop: String = _props[cell]
 		if not Art.ITEMS.has(prop):
@@ -402,6 +629,9 @@ func _draw_row(row: Node2D) -> void:
 					Art.draw_item(row, Vector2(cell * 32) + side * 16, "merlon", _walls[cell])
 		elif _fences.has(cell):
 			Art.draw_piece(row, cell, _fences[cell], Art.Piece.FENCE, Art.connections(_fences,cell))
+	for piece: Dictionary in _furniture.get(y, []):
+		if piece.cell.x >= _area.position.x - 1 and piece.cell.x < _area.end.x:
+			_draw_piece(row, piece)
 	for x in range(_area.position.x, _area.end.x):
 		var cell := Vector2i(x, y)
 		if _court_props.has(cell):

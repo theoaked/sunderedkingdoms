@@ -78,7 +78,7 @@ func _check_region_at() -> void:
 	var cases := [
 		["overworld", Vector2i(0, 0), "town_walls"],
 		["overworld", Vector2i(-1, -1), "town_walls"],
-		["overworld", Vector2i(0, 24), "town_rat_clearing"],
+		["overworld", Vector2i(-10, 36), "town_rat_clearing"],
 		["overworld", Vector2i(-30, 23), "town_swamp"],
 		["overworld", Vector2i(-37, 1), "town_west_thicket"],
 		["overworld", Vector2i(0, -24), "town_north_woods"],

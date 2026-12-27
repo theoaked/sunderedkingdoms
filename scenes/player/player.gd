@@ -173,6 +173,10 @@ func _spawn_ui() -> void:
 		var picker: Node = AttackPickerScript.new()
 		picker.name = "AttackPicker"
 		parent.add_child(picker)
+	if not parent.has_node("DeathScreen"):
+		var death: Node = load("res://scenes/ui/death_screen.gd").new()
+		death.name = "DeathScreen"
+		parent.add_child(death)
 
 func _physics_process(delta: float) -> void:
 	_attack_cd = maxf(0.0, _attack_cd - delta)
@@ -821,15 +825,54 @@ func _on_enemy_killed(_enemy: Node, xp_reward: int) -> void:
 func _on_leveled_up(new_level: int) -> void:
 	EventBus.player_leveled_up.emit(new_level)
 
+## Cai e espera a tela de morte (scenes/ui/death_screen.gd), que pausa o jogo
+## e chama `revive_at`. Sem a tela (cena de teste solta), revive na hora.
 func _on_died() -> void:
-	# MVP: morre, respawna no spawn original com HP cheio. Será substituído
-	# por tela de game-over / load do save mais pra frente.
-	push_warning("Player morreu — respawnando no spawn inicial.")
-	EventBus.player_died.emit()
 	release_target_lock()
-	global_position = _spawn_position
-	grid_sync()
-	stats.heal(stats.max_hp)
+	if is_dashing():
+		_end_dash()
+	velocity = Vector2.ZERO
+	EventBus.player_died.emit()
+	var screen := get_tree().get_first_node_in_group("death_screen")
+	if screen:
+		_visual_call("play_death")
+		screen.open()
+	else:
+		revive_at(_spawn_position)
+
+## Volta à vida em `pos`: barras cheias, de pé, sem alvo nem efeitos ruins.
+func revive_at(pos: Vector2) -> void:
+	release_target_lock()
+	for n in get_children():
+		if n is ItemEffects.Burn:
+			n.queue_free()
+	stats.clear_negative_effects()
+	stats.restore_full()
+	_stand_up()
+	Grid.release_all(self)
+	_mover.teleport(pos)
+	velocity = Vector2.ZERO
+	var cam := get_node_or_null("Camera2D") as Camera2D
+	if cam:
+		cam.reset_smoothing()
+
+## Desfaz a queda do `play_death` do Visual.
+func _stand_up() -> void:
+	var visual := get_node_or_null("Visual")
+	if visual == null or not visual.get("_dead"):
+		return
+	if visual._fx_tween:
+		visual._fx_tween.kill()
+	visual._dead = false
+	visual._action = ""
+	visual._anim = "walk"
+	visual._frame = 0
+	visual._frame_time = 0.0
+	visual._rig.rotation = 0.0
+	visual._rig.modulate = Color.WHITE
+	if visual._fallback_body:
+		visual._fallback_body.modulate = Color.WHITE
+	visual._apply_frame()
 
 # --- Save --------------------------------------------------------------------
 
@@ -856,6 +899,7 @@ func deserialize(data: Dictionary) -> void:
 	PerkSystem.deserialize(data.get("perks", {}), saved_level)
 	if data.has("stats"):
 		stats.deserialize(data["stats"])
+	_stand_up()
 	if data.has("inventory"):
 		inventory.deserialize(data["inventory"])
 	# Saves antigos (sem estes campos) ficam com o equipamento vazio e o

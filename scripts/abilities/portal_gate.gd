@@ -36,7 +36,7 @@ func interact(player: Node) -> void:
 	var pos := back_pos
 	U.toast("Portal de volta")
 	PortalScript.go_to_map(player, map_id, func():
-		PortalScript.place_player(player, Grid.world_to_cell(pos)))
+		PortalScript.cross(player, Grid.world_to_cell(pos)))
 	queue_free()
 
 func _process(delta: float) -> void:

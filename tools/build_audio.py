@@ -276,9 +276,10 @@ def landscape(name, length):
                     put(a,s+i*.27,bird(),rand(.14,.58),pan)
             scatter(24 if name == 'plains' else 7,cricket,.22)
         if name == 'village':
+            # Madeira ao longe. A forja agora toca separadamente só durante o dia.
             for s in rng.uniform(0, seconds, 3):
-                for i in range(3):
-                    put(a,s+i*.63,mode(t(.6),723,.11)+thud(t(.6),161),.92,-.52)
+                for i, offset in enumerate((0, .14, .51)):
+                    put(a,s+offset,mode(t(.6),213,.08)+thud(t(.6),112),.42/(i+1),-.52)
             scatter(8,creak,.58)
         if name == 'roots':
             scatter(15,drip,.84,.84)
