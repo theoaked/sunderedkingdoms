@@ -48,10 +48,13 @@ func _check_maps() -> void:
 	await process_frame
 	await process_frame
 	var targets := []
+	# Os finais (data/finales) usam o tema do material do mapa.
+	var finales: Script = load("res://scripts/world/finale_map.gd")
+	var entrances: Array = finales.all().keys().filter(func(id: String) -> bool: return finales.def(id).has("entrance"))
 	for node in get_nodes_in_group("map_exit"):
 		targets.append(node.target_map)
-		check(node.target_map in ids, "Entrada sem tema em " + str(node.position))
-	check(targets.size() == ids.size(), "Quantidade de entradas")
+		check((finales.material(node.target_map) if finales.has(node.target_map) else node.target_map) in ids, "Entrada sem tema em " + str(node.position))
+	check(targets.size() == ids.size() + entrances.size(), "Quantidade de entradas")
 	var places := {"bastiao":Vector2i.ZERO, "muralha":Vector2i(0,10), "porto":Vector2i(469,70),
 		"neve":Vector2i(105,-156), "ruinas":Vector2i(271,-188), "planicie":Vector2i(220,-19),
 		"deserto":Vector2i(105,150), "tribo":Vector2i(180,115), "vila":Vector2i(-41,120),
