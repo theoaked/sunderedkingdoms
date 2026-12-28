@@ -101,7 +101,8 @@ func _start() -> void:
 	current_scene.get_node("ClassSelect")._on_chosen(_who())
 	var intro := current_scene.get_node_or_null("Prologue")
 	_expect(intro != null and paused, "prólogo antes do bilhete")
-	for i in 3400:
+	var timeout := int(intro.get_script().LENGTH * 60) + 120 if intro else 0
+	for i in timeout:
 		if not is_instance_valid(intro):
 			break
 		await process_frame
