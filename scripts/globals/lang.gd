@@ -36,6 +36,9 @@ static func code() -> String:
 static func t(text: String) -> String:
 	return text if code() == DEFAULT else String(_table.get(text, text))
 
+static func game_title() -> String:
+	return t("Reinos Partidos")
+
 ## Muda o idioma do que já foi carregado. Telas abertas precisam ser refeitas:
 ## por isso a troca só é oferecida no menu inicial.
 static func use(new_code: String) -> void:

@@ -19,6 +19,7 @@ var path := "user://options.cfg"
 func _ready() -> void:
 	path = SaveLocation.options()
 	load_preferences()
+	get_tree().root.title = Lang.game_title()
 
 func load_preferences() -> void:
 	var config := ConfigFile.new()

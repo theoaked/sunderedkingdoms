@@ -283,12 +283,15 @@ func _line(value: String, y: float, size: int, font: Font, color: Color) -> void
 	_titles.draw_string_outline(font,pos,value,HORIZONTAL_ALIGNMENT_CENTER,1280,size,6,Color(.02,.02,.05,.85*color.a))
 	_titles.draw_string(font,pos,value,HORIZONTAL_ALIGNMENT_CENTER,1280,size,color)
 
+func caption(page: int) -> String:
+	return Lang.t(PAGES[page].text)
+
 func _lettering() -> void:
 	var t := elapsed
 	if t < ENDING:
 		var local := fmod(t,PAGE_TIME)
 		var alpha := smoothstep(.15,.45,minf(local,PAGE_TIME-local))
-		var lines := Lang.t(PAGES[_scene].text).split("\n")
+		var lines := caption(_scene).split("\n")
 		var size := 40
 		for line in lines:
 			while FONT.get_string_size(line,HORIZONTAL_ALIGNMENT_LEFT,-1,size).x > 1180:
@@ -299,7 +302,7 @@ func _lettering() -> void:
 		var a := smoothstep(ENDING,ENDING+1,t)*(1-smoothstep(LENGTH-2,LENGTH,t))
 		var gold := Color(1,.79,.45,a)
 		var w := 260.0*smoothstep(ENDING,ENDING+2.3,t)
-		_line(Lang.t("Reinos Partidos"),382+12*(1-a),117,DISPLAY,gold)
+		_line(Lang.game_title(),382+12*(1-a),117,DISPLAY,gold)
 		for side in [-1,1]:
 			_titles.draw_line(Vector2(640+side*12,422),Vector2(640+side*(12+w),422),gold,1)
 		_titles.draw_rect(Rect2(636,418,8,8),gold)

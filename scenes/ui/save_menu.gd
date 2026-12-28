@@ -116,6 +116,7 @@ func _button(caption: String, action: Callable, disabled := false, parent: Contr
 	return b
 
 func _title() -> void:
+	get_tree().root.title = Lang.game_title()
 	GameAudio.set_ambience("forest")
 	_page(Callable())
 	var logo := _label(Lang.t("Reinos\nPartidos"), 108, GOLD, true)

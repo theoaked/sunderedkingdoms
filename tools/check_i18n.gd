@@ -82,10 +82,17 @@ func _portuguese(text: String) -> bool:
 	# Palavra solta em minúscula, nos dados, é id.
 	return not (text == text.to_lower() and text.is_valid_ascii_identifier())
 
+func _check_title(expected: String) -> void:
+	_check(root.title == expected, "título da janela: " + expected)
+	_check(Lang.game_title() == expected, "título do prólogo: " + expected)
+	var labels := current_scene.find_children("*", "Label", true, false)
+	_check(labels.any(func(label: Label) -> bool: return label.text.replace("\n", " ") == expected), "título do menu: " + expected)
+
 func _switching() -> void:
 	change_scene_to_file("res://scenes/ui/start_menu.tscn")
 	await _wait()
 	_check(Lang.code() == "pt", "começa em português")
+	_check_title("Reinos Partidos")
 	# Enche os caches que só nascem quando alguém pergunta.
 	_class("Respawn").nearest("overworld", Vector2i.ZERO)
 	_class("DebugMode").reveal_map = true
@@ -104,6 +111,7 @@ func _switching() -> void:
 	button.pressed.emit()
 	await _wait()
 	_check(Lang.code() == "en", "o botão troca para inglês")
+	_check_title("Sundered Realms")
 	_check(current_scene.find_children("*", "Button", true, false).any(func(b: Button) -> bool: return b.text == "New game"), "menu em inglês")
 	var config := ConfigFile.new()
 	config.load(SaveLocation.options())
@@ -114,6 +122,7 @@ func _switching() -> void:
 	_check(_class("Respawn").nearest("overworld", Vector2i.ZERO).name == "Oakbastion", "nome da cidade ao renascer")
 	current_scene.find_child("Language", true, false).pressed.emit()
 	await _wait()
+	_check_title("Reinos Partidos")
 	_class("Respawn").nearest("overworld", Vector2i.ZERO)
 	_class("MapIcons").known_places("overworld")
 	var after := _memory()
@@ -147,7 +156,14 @@ func _playing(saves: Node) -> void:
 	field.close_pad()
 	creation._on_chosen("knight")
 	_check(state.player_name == "Ana", "nome vai para a partida")
-	current_scene.get_node("Prologue").finished.emit()
+	var intro := current_scene.get_node("Prologue")
+	for i in intro.PAGES.size():
+		var source: String = intro.PAGES[i].text
+		var caption: String = intro.caption(i)
+		_check(caption != source and caption == table.get(source), "legenda em inglês %d" % (i+1))
+		_check(caption.count("\n") == 1, "duas linhas na legenda %d" % (i+1))
+	_check(intro.DISPLAY.get_string_size(Lang.game_title(), HORIZONTAL_ALIGNMENT_LEFT, -1, 117).x < 1280, "título cabe na abertura")
+	intro.finished.emit()
 	for i in 400:
 		if current_scene.get_node("DialoguePanel").visible:
 			break
