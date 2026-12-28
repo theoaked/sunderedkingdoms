@@ -74,6 +74,11 @@ func _ready() -> void:
 	if player.has_node("Inventory"):
 		bind_inventory(player.get_node("Inventory") as Inventory)
 	_add_clock()
+	var status := preload("res://scenes/ui/hud_status.gd").new()
+	status.name = "Status"
+	status.player = player
+	root_ctl.add_child(status)
+	root_ctl.move_child(status, hp_orb.get_index())
 	EventBus.quest_started.connect(_on_quest_event)
 	EventBus.quest_progress.connect(_on_quest_progress)
 	EventBus.quest_completable.connect(_on_quest_event)

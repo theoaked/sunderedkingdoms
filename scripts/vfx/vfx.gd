@@ -487,6 +487,11 @@ func _on_stats_damaged(amount: int, source: Node, st: Stats) -> void:
 	if is_instance_valid(source) and source is Node2D:
 		away = (pos - (source as Node2D).global_position).normalized()
 	if who.is_in_group("player"):
+		if who.has_meta("_vfx_dot"):
+			# Tique de veneno: número pequeno, sem tranco nem faísca.
+			who.remove_meta("_vfx_dot")
+			damage_number(_number_pos(who), amount, "dot", ItemEffects.element_color(String(who.get_meta("_vfx_element", "poison"))))
+			return
 		damage_number(_number_pos(who), amount, "player_hit")
 		spawn("hit_player", pos, {"dir": away})
 		_knock(who, away)

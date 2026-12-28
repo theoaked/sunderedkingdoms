@@ -97,6 +97,9 @@ static func refund(caster: Node, stats: Node, spell: Dictionary) -> void:
 		stats.call("gain_mana", cost)
 	elif stats:
 		stats.call("gain_stamina", cost)
+	var gear := caster.get_node_or_null("ItemTriggers")
+	if gear:
+		gear.call("refund")
 
 static func toast(msg: String) -> void:
 	var tree := Engine.get_main_loop() as SceneTree
@@ -118,13 +121,14 @@ static func bolt(a: Vector2, b: Vector2, color: Color) -> void:
 	spawn_fx("chain_bolt", a, {"to": b, "color": color})
 
 ## Acerto mágico com cor de elemento (ItemEffects.deal_hit soma os efeitos
-## dos itens do conjurador, igual às magias de área).
-static func hit(caster: Node, target: Node, dmg: int, element := "") -> int:
+## dos itens do conjurador, igual às magias de área). `direct` = false nos
+## pulsos e explosões: não contam para os efeitos condicionais dos itens.
+static func hit(caster: Node, target: Node, dmg: int, element := "", direct := true) -> int:
 	var v := vfx()
 	if v and not element.is_empty():
 		v.call("mark_hit_element", target, element)
 	var ie: Script = load("res://scripts/combat/item_effects.gd")
-	return int(ie.call("deal_hit", caster, target, dmg))
+	return int(ie.call("deal_hit", caster, target, dmg, {"direct": direct}))
 
 static func color_of(arr: Variant, fallback := Color.WHITE) -> Color:
 	if arr is Array and (arr as Array).size() >= 3:

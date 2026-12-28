@@ -132,6 +132,8 @@ var _dash_time := 0.0
 var _dash_dur := 0.0
 ## Montaria (chamar, desmontar e as travas de combate).
 var riding: Riding
+var ailments: Ailments
+var triggers: ItemTriggers
 ## Retorno à residência (ação `recall`).
 var recall: Recall
 
@@ -157,6 +159,13 @@ func _ready() -> void:
 	recall.name = "Recall"
 	add_child(recall)
 	call_deferred("_spawn_ui")
+	# O que os inimigos põem no jogador e os efeitos condicionais dos itens.
+	ailments = Ailments.new()
+	ailments.name = "Ailments"
+	add_child(ailments)
+	triggers = ItemTriggers.new()
+	triggers.name = "ItemTriggers"
+	add_child(triggers)
 	# v9 (T2): passivos mágicos (escudo de mana, esquiva, ressurreição...).
 	load("res://scripts/abilities/arcane_hooks.gd").attach(self)
 	# Stats base, loadout de magias e inventário inicial vêm da classe via
@@ -212,11 +221,11 @@ func _physics_process(delta: float) -> void:
 ## Velocidade atual em px/s (buffs/perks de `move_speed_pct`). Em tiles/s =
 ## `/ Grid.TILE`.
 func get_move_speed() -> float:
-	return speed * maxf(0.1, 1.0 + stats.get_mod("move_speed_pct") + riding.bonus())
+	return speed * maxf(0.1, 1.0 + stats.get_mod("move_speed_pct") + riding.bonus()) * ailments.move_factor()
 
 ## Direção de movimento pedida ou ZERO.
 func get_input_dir() -> Vector2i:
-	if _pad_navigating_ui():
+	if _pad_navigating_ui() or not ailments.can_move():
 		return Vector2i.ZERO
 	var v := Input.get_vector("move_left", "move_right", "move_up", "move_down")
 	if v.length() < MOVE_DEADZONE:
@@ -252,7 +261,7 @@ func _grid_move(delta: float) -> void:
 ## `tiles_per_s`, na direção em que o jogador está andando (parado: para
 ## onde está virado). Para antes de parede/criatura. false = nem 1 tile livre.
 func start_dash(tiles: int, tiles_per_s: float, roll: bool) -> bool:
-	if is_dashing() or tiles <= 0 or riding.is_mounted():
+	if is_dashing() or tiles <= 0 or riding.is_mounted() or not ailments.can_move():
 		return false
 	var d := get_input_dir()
 	if d == Vector2i.ZERO:
@@ -326,9 +335,11 @@ func _end_dash() -> void:
 				vis.position = vis.get_meta("roll_base")
 				vis.remove_meta("roll_base")
 				vis.remove_meta("roll_h")
+	var roll := _dash_roll
 	_dash_dir = Vector2i.ZERO
 	_dash_left = 0
 	_dash_roll = false
+	triggers.on_dash(roll)
 
 ## Passo na direção `d`. Diagonal bloqueada tenta os ortogonais (o eixo
 ## mais inclinado primeiro) pra não "grudar" em quina com o analógico.
@@ -583,7 +594,7 @@ func _on_screen(n: Node2D) -> bool:
 ## Dispara o ataque padrão (clique esquerdo / RT): Golpe corpo a corpo ou a
 ## magia/ataque escolhido no SpellCaster.
 func _primary_attack() -> void:
-	if Riding.blocks(self):
+	if Riding.blocks(self) or Ailments.blocks(self):
 		return
 	if spell_caster.primary_is_melee():
 		if _attack_cd <= 0.0:
@@ -640,7 +651,7 @@ func _try_attack() -> void:
 			var dmg := stats.compute_damage(melee_base_damage(hand), "melee", true, equipment.melee_skill(),
 				float(prof["crit_chance"]), float(prof["crit_mult"]))
 			# v7: efeitos dos itens equipados (lendários) — ver ItemEffects.
-			ItemEffects.deal_hit(self, body, dmg)
+			ItemEffects.deal_hit(self, body, dmg, {"crit_chance": float(prof["crit_chance"]), "crit_mult": float(prof["crit_mult"])})
 			hit_any = true
 			# v11: martelo de batalha — chance de atordoar.
 			var stun_chance := float(prof["stun_chance"])
@@ -729,6 +740,8 @@ func apply_class(class_id: String) -> void:
 	var def := PlayerClassDB.get_class_def(class_id)
 	if def.is_empty():
 		return
+	ailments.clear()
+	triggers.reset()
 	stats.set_skills({}, 0)
 	var stats_dict: Dictionary = def.get("stats", {})
 	stats.apply_class_stats(stats_dict, def.get("stats_per_level", {}))
@@ -885,6 +898,8 @@ func revive_at(pos: Vector2) -> void:
 	for n in get_children():
 		if n is ItemEffects.Burn:
 			n.queue_free()
+	ailments.clear()
+	triggers.clear()
 	stats.clear_negative_effects()
 	stats.restore_full()
 	_stand_up()
@@ -927,6 +942,8 @@ func serialize() -> Dictionary:
 	}
 
 func deserialize(data: Dictionary) -> void:
+	ailments.clear()
+	triggers.reset()
 	var pos: Array = data.get("position", [0, 0])
 	if pos.size() >= 2:
 		global_position = Vector2(float(pos[0]), float(pos[1]))

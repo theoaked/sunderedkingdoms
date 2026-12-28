@@ -195,19 +195,19 @@ func get_primary_cooldown() -> float:
 ## Lança o ataque padrão (não-melee). Retorna false em cooldown, sem
 ## recurso ou se o ataque é `melee` (o player faz o golpe).
 func cast_primary() -> bool:
-	if Riding.blocks(get_parent()):
+	if Riding.blocks(get_parent()) or Ailments.blocks(get_parent()):
 		return false
 	var id := get_primary()
 	if primary_is_melee():
 		return false
 	var slot := loadout.find(id)
 	if slot != -1:
-		return cast(slot)
+		return cast(slot, false)
 	if _try_toggle_off(id):
 		return true
 	if _primary_cd > 0.0:
 		return false
-	var cd := _cast_spell(id)
+	var cd := _cast_spell(id, false)
 	if cd < 0.0:
 		return false
 	_primary_cd = cd
@@ -308,18 +308,23 @@ func ranked_spell(spell_id: String, spell: Dictionary = {}) -> Dictionary:
 	return PerkSystem.ranked_spell(spell_id, sp)
 
 ## Custo efetivo (com redução de custo dos perks) — usado também pela UI.
-func effective_cost(spell: Dictionary) -> float:
+## `skill` = false no ataque padrão, que não usa o desconto `skill_cost_pct`.
+func effective_cost(spell: Dictionary, skill := true) -> float:
 	var stats := get_parent().get_node_or_null("Stats") as Stats
-	var mult := stats.cost_multiplier() if stats else 1.0
+	if stats == null:
+		return float(spell.get("cost", 0))
+	var mult := stats.cost_multiplier()
+	if skill:
+		mult *= 1.0 - stats.get_mod("skill_cost_pct")
 	return float(spell.get("cost", 0)) * mult
 
 ## Tenta lançar a spell do slot. Retorna false se em cooldown ou recurso
-## insuficiente.
-func cast(slot: int) -> bool:
+## insuficiente. `skill` = false quando é o ataque padrão que está na barra.
+func cast(slot: int, skill := true) -> bool:
 	if slot < 0 or slot >= loadout.size():
 		return false
 	var spell_id := loadout[slot]
-	if spell_id.is_empty() or Riding.blocks(get_parent()):
+	if spell_id.is_empty() or Riding.blocks(get_parent()) or Ailments.blocks(get_parent()):
 		return false
 	# v12: magia de arco sem arco: o slot parece vazio na barra; avisa.
 	if not weapon_ok(spell_id):
@@ -329,7 +334,7 @@ func cast(slot: int) -> bool:
 		return true
 	if _cooldowns[slot] > 0.0:
 		return false
-	var cd := _cast_spell(spell_id)
+	var cd := _cast_spell(spell_id, skill)
 	if cd < 0.0:
 		return false
 	_cooldowns[slot] = cd
@@ -338,7 +343,7 @@ func cast(slot: int) -> bool:
 ## Lança `spell_id` (sem olhar cooldown — quem chama controla). Retorna o
 ## cooldown da magia, ou -1 se não lançou (sem recurso, magia inválida ou
 ## do tipo `melee`, que é o golpe do player).
-func _cast_spell(spell_id: String) -> float:
+func _cast_spell(spell_id: String, skill := true) -> float:
 	var spell := SpellDB.get_spell(spell_id)
 	if spell.is_empty() or String(spell.get("type", "")) == "melee":
 		return -1.0
@@ -351,8 +356,12 @@ func _cast_spell(spell_id: String) -> float:
 	if stats == null:
 		push_warning("SpellCaster: dono sem Stats irmão.")
 		return -1.0
-	if not _spend_resource(stats, String(spell.get("resource", "mana")), effective_cost(spell)):
+	var cost := effective_cost(spell, skill)
+	if not _spend_resource(stats, String(spell.get("resource", "mana")), cost):
 		return -1.0
+	var gear := ItemTriggers.of(owner_node)
+	if gear:
+		gear.begin_cast()
 	var track := String(spell.get("skill_track", "magic"))
 	var dir := _aim_direction(owner_node)
 	# O deslocamento instant?neo precisa do ponto de partida para o rastro.
@@ -376,6 +385,8 @@ func _cast_spell(spell_id: String) -> float:
 	# Efeito de conjuração (círculo/brilho no conjurador) — só visual.
 	VFX.spawn(VFX.spell_vfx(spell, "cast"), (owner_node as Node2D).global_position, {"dir": dir, "target": owner_node})
 	EventBus.spell_cast.emit(spell_id, owner_node)
+	if gear:
+		gear.on_cast(spell, cost, skill)
 	return float(spell.get("cooldown", 0.5))
 
 ## v10: habilidade "liga/desliga" (ex: transmutação). Se o script da

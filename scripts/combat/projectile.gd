@@ -65,6 +65,10 @@ func _ready() -> void:
 			_launch_origin = global_position
 			_launch_offset = visual.bow_release_point(bow_aim) - _launch_origin
 			_position_arrow()
+	if not hostile:
+		var gear := ItemTriggers.of(source)
+		if gear:
+			damage = gear.launch(damage)
 	_setup_fx_sprite()
 	_apply_element_tint()
 
@@ -117,7 +121,9 @@ func _on_body_entered(body: Node) -> void:
 		if not hostile:
 			VFX.mark_hit_crit(body, crit)
 			# v7: dano elemental / efeitos on_hit dos itens do atirador.
-			ItemEffects.deal_hit(src, body, final_damage)
+			ItemEffects.deal_hit(src, body, final_damage, {"crit": crit})
+		elif src is Enemy:
+			(src as Enemy).strike(body, final_damage)
 		else:
 			(body.get_node("Stats") as Stats).take_damage(final_damage, src)
 		if slow_factor < 1.0 and slow_duration > 0.0 and body.has_method("apply_slow"):

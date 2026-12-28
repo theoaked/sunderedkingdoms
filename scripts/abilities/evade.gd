@@ -15,6 +15,11 @@ const ARC := preload("res://scripts/abilities/arcane_util.gd")
 static func cast(caster: Node, spell: Dictionary, stats: Stats, _dir: Vector2, _target: Vector2) -> void:
 	if not caster.has_method("start_dash"):
 		return
+	var stuck := Ailments.of(caster)
+	if stuck and not stuck.can_move():
+		ARC.refund(caster, stats, spell)
+		ARC.toast("Você está preso no lugar.")
+		return
 	var roll := String(spell.get("mode", "dash")) == "roll"
 	var tiles := int(spell.get("tiles", 3))
 	var speed := float(spell.get("speed", 12.0 if roll else 18.0))

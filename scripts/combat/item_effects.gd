@@ -21,6 +21,9 @@ class_name ItemEffects
 ##   {"type": "passive", "mods": {"hp_regen": 1.0, "move_speed_pct": 0.1, ...}, "element": "holy"?}
 ##       modificadores do Stats enquanto equipado (mesmas chaves dos perks,
 ##       mais `damage_reduction_pct`). `element` opcional = só a cor do item.
+##   {"type": "while" | "strike" | "trigger", ...}
+##       efeitos condicionais (ao cair a vida, no décimo acerto, depois de um
+##       rolamento...): formato e regras no topo de item_triggers.gd.
 ##
 ## Elementos: fire, ice, lightning, poison, holy, shadow (ver ELEMENTS).
 ##
@@ -68,6 +71,11 @@ const MOD_NAMES := {
 	"cooldown_reduction_pct": "Recarga de habilidades -%s",
 	"punch_speed_pct": "Velocidade de soco +%s",
 	"punch_damage_pct": "Dano de soco +%s",
+	"healing_received_pct": "Cura recebida +%s",
+	"skill_cost_pct": "Custo da próxima habilidade -%s",
+	"stun_resist_pct": "Resistência a atordoamento +%s",
+	"slow_resist_pct": "Resistência a lentidão +%s",
+	"root_resist_pct": "Resistência a imobilização +%s",
 }
 
 ## Testes: força todos os efeitos com `chance` a acontecerem (sem sorteio).
@@ -161,13 +169,21 @@ static func passive_mods(holder: Node) -> Dictionary:
 ## Aplica um acerto do `attacker` no `target` com os efeitos dos itens
 ## equipados: dano elemental extra, cor do número/faísca, queimadura,
 ## lentidão, roubo de vida e corrente. Sem efeitos = `take_damage` normal.
-## Devolve o dano efetivamente tirado do alvo.
-static func deal_hit(attacker: Node, target: Node, damage: int) -> int:
+## Devolve o dano efetivamente tirado do alvo. `hit` (opcional) descreve o
+## golpe para os efeitos condicionais: `crit` (sem ele, o último sorteio do
+## atacante), `crit_chance`/`crit_mult` da arma e `"direct": false` no dano
+## periódico, que não ativa contadores.
+static func deal_hit(attacker: Node, target: Node, damage: int, hit := {}) -> int:
 	var tstats := target.get_node_or_null("Stats") as Stats if is_instance_valid(target) else null
 	if tstats == null or tstats.is_dead:
 		return 0
 	var src: Node = attacker if is_instance_valid(attacker) else null
 	var effects := equipped_effects(src)
+	var gear := ItemTriggers.of(src) if hit.get("direct", true) else null
+	if gear:
+		hit = hit.duplicate()
+		hit.crit = hit.get("crit", (src.get_node("Stats") as Stats).last_hit_crit)
+		damage = gear.before_hit(target, damage, hit)
 	var el := elemental(effects)
 	var element := String(el["element"])
 	var total := damage + int(round(damage * float(el["pct"]))) + int(el["flat"])
@@ -176,6 +192,9 @@ static func deal_hit(attacker: Node, target: Node, damage: int) -> int:
 	var before := tstats.hp
 	tstats.take_damage(total, src)
 	var dealt := before - tstats.hp
+	if gear:
+		hit.killed = tstats.is_dead
+		gear.after_hit(target, dealt, hit)
 	if effects.is_empty() or dealt <= 0:
 		return dealt
 	for e in effects:
@@ -200,7 +219,7 @@ static func deal_hit(attacker: Node, target: Node, damage: int) -> int:
 				var heal := maxi(1, int(round(dealt * float(e.get("pct", 0.0)))))
 				var ast := src.get_node_or_null("Stats") as Stats if src else null
 				if ast and not ast.is_dead and ast.hp < ast.max_hp:
-					ast.heal(heal)
+					ast.heal(heal, false)
 					if src is Node2D:
 						VFX.spawn("lifesteal", (src as Node2D).global_position, {"target": src})
 			"chain":
@@ -265,6 +284,9 @@ static func describe_lines(effects: Array) -> Array[String]:
 			continue
 		var el := String(e.get("element", ""))
 		var info: Dictionary = ELEMENTS.get(el, {})
+		if String(e.get("type", "")) in ItemTriggers.TYPES:
+			out.append("[color=%s]◆ %s[/color]" % [COLOR_PASSIVE, ItemTriggers.describe(e)])
+			continue
 		var ui := String(info.get("ui", COLOR_PASSIVE))
 		var el_name := String(info.get("name", el))
 		match String(e.get("type", "")):
@@ -293,10 +315,13 @@ static func describe_lines(effects: Array) -> Array[String]:
 			"passive":
 				var mods: Dictionary = e.get("mods", {})
 				for k in mods:
-					var v := float(mods[k])
-					var txt := _pct(v) if String(k).ends_with("_pct") or k == "crit_chance" else _num(v)
-					out.append("[color=%s]◆ %s[/color]" % [COLOR_PASSIVE, String(MOD_NAMES.get(k, k + " +%s")) % txt])
+					out.append("[color=%s]◆ %s[/color]" % [COLOR_PASSIVE, mod_text(k, mods[k])])
 	return out
+
+## "Vida máxima +14", "Chance de crítico +3%".
+static func mod_text(key: String, value: Variant) -> String:
+	var amount := _pct(value) if key.ends_with("_pct") or key == "crit_chance" else _num(value)
+	return String(MOD_NAMES.get(key, key + " +%s")) % amount
 
 static func _pct(v) -> String:
 	return _num(float(v) * 100.0) + "%"
@@ -331,8 +356,7 @@ class Burn extends Node:
 
 	## Um tique: dps × intervalo, compensando a defesa (DoT ignora armadura).
 	func tick(st: Stats) -> void:
-		var amount := maxi(1, int(round(dps * ItemEffects.BURN_TICK)))
-		amount += int(floor(st.get_total_defense() * Stats.DEFENSE_REDUCTION_PER_POINT))
+		var amount := st.past_defense(maxi(1, int(round(dps * ItemEffects.BURN_TICK))))
 		VFX.mark_hit_element(get_parent(), element)
 		VFX.mark_hit_crit(get_parent(), false)
 		VFX.mark_hit_dot(get_parent())
