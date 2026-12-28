@@ -156,6 +156,13 @@ static func _place(tree: SceneTree, quest_id: String, step: Dictionary, from: Ve
 		"bounty", "boss":
 			cell = QuestWorld.cell_of(step)
 			radius = 8.0
+		"decide" when not step.has("cell"):
+			# Um objeto por opção: o mapa mostra a área dos dois, sem escolher.
+			var own: Array = step.options.filter(func(o: Dictionary) -> bool: return o.has("cell"))
+			for o: Dictionary in own:
+				cell += QuestWorld.cell_of(o)
+			cell /= maxi(1, own.size())
+			radius = 4.0
 		_:
 			cell = QuestWorld.cell_of(step)
 			radius = float(step.get("radius", 4)) if step.type == "defend" or int(step.get("radius", 4)) > 5 else 0.0
