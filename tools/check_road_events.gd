@@ -645,7 +645,10 @@ func _riding() -> void:
 		for p: Node in e.people:
 			p.route.clear()
 			p.follows = true
-		var far: Vector2i = dir.ring(grid.cell_of(player), 60, 9, 12).back()
+		# O mais longe do soldado: de perto ele não precisa correr.
+		var from: Vector2i = grid.cell_of(soldier)
+		var far: Vector2i = dir.ring(grid.cell_of(player), 60, 9, 12).reduce(func(a: Vector2i, b: Vector2i) -> Vector2i:
+			return a if grid.cell_distance(a, from) >= grid.cell_distance(b, from) else b)
 		await _goto(far)
 		if not riding.is_mounted():
 			riding.call_mount()
