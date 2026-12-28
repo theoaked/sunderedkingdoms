@@ -56,7 +56,8 @@ func setup(at: Vector2i, info: Dictionary, room: Rect2i, enemy: Node2D) -> void:
 
 func _ready() -> void:
 	add_to_group("finale_fight")
-	_marks.z_index = -1
+	# Acima do piso (architecture.gd fica em -1) e, por estar em y 0, atrás de todos.
+	_marks.z_index = 0
 	_marks.draw.connect(_draw_marks)
 	add_child(_marks)
 	boss.stats.died.connect(_finish)
