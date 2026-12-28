@@ -60,6 +60,7 @@ func get_dialogue(id: String) -> Dictionary:
 					replaced = true
 		if v.has("more"):
 			page["lines"] = page.get("lines", []) + v.more
+			page["more"] = page.get("more", []) + v.more
 		if v.has("ask"):
 			var own: Array = page.get("choices", [])
 			var cut := maxi(0, own.size() - 1)

@@ -173,7 +173,8 @@ func _request_page(dialogue_id: String, data: Dictionary) -> Dictionary:
 	var q := QuestDB.get_quest(id)
 	var status := QuestLog.get_status_string(id)
 	if status == "completed":
-		return {"lines": [data.thanks], "choices": [{"label": "Até logo.", "action": "close"}]}
+		# As perguntas e as falas somadas pela história continuam valendo.
+		return {"lines": [data.thanks] + data.get("more", []), "choices": data.choices}
 	var lines: Array = data.lines.duplicate()
 	var choices: Array = data.choices.duplicate()
 	var task := "[b]%s[/b]\n%s" % [q.name, q.description]
