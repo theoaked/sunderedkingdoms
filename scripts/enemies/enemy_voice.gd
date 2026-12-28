@@ -33,7 +33,8 @@ static func family(id: String) -> String:
 	return ""
 
 func _init(id: String, boss: bool) -> void:
-	_family = family(id)
+	# Criatura de data/mobs/*.json escolhe a voz pelo campo `voice`.
+	_family = String(MobDB.get_mob(id).get("voice", family(id)))
 	_boss = boss
 	if _boss:
 		_pitch = .76
