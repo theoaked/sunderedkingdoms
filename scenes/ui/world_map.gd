@@ -7,8 +7,8 @@ class_name WorldMap
 ## pelo `MapRender` (1 pixel por célula, cor média do tile — o mesmo cache
 ## do minimapa), com:
 ##  - névoa nas áreas ainda não visitadas (`MapFog`, vai no save);
-##  - nomes dos biomas (de `data/world_layout.json` → `biomes`, ou, sem o
-##    arquivo, calculados das regiões do `data/regions.json`);
+##  - nome da região de cada bioma (`data/world_layout.json` → `biomes`), na
+##    célula `label`;
 ##  - cidades/vilarejos/acampamentos/entradas de dungeon de
 ##    `data/world_layout.json` (só os já visitados; arquivo ausente = sem
 ##    nomes, nada quebra) — formato em `_load_layout`;
@@ -59,10 +59,6 @@ const LABEL_SCALE := 7.0
 const HOVER := 11.0
 ## Letra da legenda, que tem uma linha por ícone (MapIcons.NAMES).
 const LEGEND_FONT := 13
-static var BIOME_NAMES := Lang.dict({
-	"forest": "Floresta", "plains": "Planícies", "desert": "Deserto",
-	"snow": "Neve", "cataclysm": "Cataclismo",
-})
 
 var zoom: float = 1.0
 ## Centro da vista em coordenadas da imagem (células a partir de `_origin`).
@@ -382,7 +378,7 @@ func _refresh_markers() -> void:
 ##                     "cell": [x, y]  (ou "pos"/"center"/"position", ou
 ##                     "x"/"y", ou "rect": [x, y, w, h] → centro)}],
 ##    "dungeon_entrances": [{"name", "cell"...}]   (opcional; também "entrances")
-##    "biomes": [{"id": "forest", "name": "Floresta", "cell"/"rect"/"rects"}]}
+##    "biomes": {"forest": {"name": "Floresta Sombria", "label": [x, y]}}}
 ## Coordenadas em CÉLULAS do mapa (as mesmas do regions.json).
 func _load_layout() -> Dictionary:
 	if _layout_cache == null:
@@ -399,7 +395,6 @@ func reload_layout() -> void:
 
 func _load_places() -> void:
 	_places.clear()
-	_biomes.clear()
 	var layout := _load_layout()
 	var layout_map := String(layout.get("map", layout.get("map_id", "overworld")))
 	if not layout.is_empty() and layout_map == _map_id:
@@ -413,17 +408,7 @@ func _load_places() -> void:
 				_add_place(s, "dungeon")
 		for id: String in FinaleMap.all():
 			_add_place(FinaleMap.def(id).get("entrance", {}).merged({"name": FinaleMap.def(id).name}), "dungeon")
-		for b in layout.get("biomes", []):
-			if not (b is Dictionary):
-				continue
-			var c: Variant = _cell_of_entry(b)
-			if c == null:
-				continue
-			var bname := String(b.get("name", BIOME_NAMES.get(String(b.get("id", "")), "")))
-			if not bname.is_empty():
-				_biomes.append({"name": bname, "cell": c})
-	if _biomes.is_empty():
-		_biomes = biomes_from_regions(_map_id)
+	_biomes = biome_labels(_map_id, layout.get("biomes", {}))
 
 func _add_place(s: Variant, kind: String) -> void:
 	if not (s is Dictionary):
@@ -468,16 +453,16 @@ static func _cell_of_entry(e: Dictionary) -> Variant:
 			area += a
 	return acc / area if area > 0.0 else null
 
-## Nome de cada bioma no "centro de massa" dos retângulos das regiões do
-## mapa com esse bioma (fallback sem world_layout.json). Dungeons e regiões
-## seguras (cidades) não contam.
-static func biomes_from_regions(map_id: String) -> Array:
+## Nome da região de cada bioma (`biomes` do world_layout.json) na célula
+## `label` ou, sem ela, no "centro de massa" dos retângulos desse bioma. Dungeons e regiões seguras
+## (cidades) não contam.
+static func biome_labels(map_id: String, biomes: Dictionary) -> Array:
 	var acc: Dictionary = {}
 	for r: Dictionary in WorldRegions.regions:
 		if String(r.get("map", "")) != map_id or WorldRegions.is_safe(r):
 			continue
 		var b := String(r.get("biome", ""))
-		if not BIOME_NAMES.has(b):
+		if not biomes.has(b):
 			continue
 		for rc in r.get("rects", []):
 			if rc is Array and rc.size() >= 4:
@@ -490,7 +475,8 @@ static func biomes_from_regions(map_id: String) -> Array:
 	var out: Array = []
 	for b in acc.keys():
 		if float(acc[b][1]) > 0.0:
-			out.append({"name": BIOME_NAMES[b], "cell": acc[b][0] / float(acc[b][1])})
+			var at: Variant = biomes[b].get("label")
+			out.append({"name": biomes[b].name, "cell": Vector2(at[0], at[1]) if at else acc[b][0] / float(acc[b][1])})
 	return out
 
 # --- Vista -------------------------------------------------------------------

@@ -506,6 +506,7 @@ func _check_world_map_synthetic() -> void:
 	# Layout no formato do Agente G (vários jeitos de dar a posição).
 	wm._layout_cache = {
 		"map": MAP_ID,
+		"biomes": wm._load_layout().biomes,
 		"settlements": [
 			{"name": "Vila do Início", "type": "village", "cell": [10, 12]},
 			{"name": "Cidade do Meio", "type": "city", "rect": [215, 215, 20, 16]},
@@ -521,7 +522,9 @@ func _check_world_map_synthetic() -> void:
 	# As entradas dos finais (data/finales) somam-se às do layout.
 	var expected: int = 6 + load("res://scripts/world/finale_map.gd").all().size()
 	_check(wm._places.size() == expected, "%d lugares lidos do layout (%d)" % [expected, wm._places.size()])
-	_check(wm._biomes.size() == 5, "5 biomas pelas regiões (%d)" % wm._biomes.size())
+	var regions: Array = wm._biomes.map(func(b: Dictionary) -> String: return b.name)
+	regions.sort()
+	_check(regions == ["Cratera do Cataclismo", "Deserto Rubro", "Ermos Gelados", "Floresta Sombria", "Planícies de Cinza"], "nome das 5 regiões no mapa (%s)" % [regions])
 	_check(wm._tex != null and Vector2i(wm._tex.get_size()) == Vector2i(W, H), "mapa-múndi usa o pré-render")
 	var t0 := Time.get_ticks_usec()
 	for i in 30:

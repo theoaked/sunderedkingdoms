@@ -1,5 +1,5 @@
 {
-	"_doc": "Layout do overworld (v7 parte 2). ENTRADA do gerador tools/build_overworld.gd (rode de novo depois de editar). Coordenadas em CÉLULAS globais (célula = 32 px, Grid.world_to_cell); a cidade da Floresta (cidade da v6) fica centrada em 0,0. size/origin: tamanho do mapa e célula do canto superior esquerdo. biomes: nome, faixa de level do bioma e faixas por distância da estrada (bands: road = perto da estrada, wild = longe, deep = muito longe) com o tier de loot de cada faixa. settlements: id, name (aparece na placa e no mapa-múndi), type (city|port|ruin|village), biome, cell (centro). camps: acampamentos tribais hostis (level e tier próprios, mob_pool). dungeons: entradas reservadas para a parte 4 (map_id futuro, fechadas com 'Em breve' até o mapa existir no WorldManager.MAPS). roads: pares de ids de assentamentos ligados por estrada (cidade-cidade = calçada). crater: cratera do Cataclismo (centro, raio interno, espessura do anel de montanhas e direções das passagens). biome_mobs: lista de mobs por bioma/sub-região, chave '<bioma>_<faixa>' (road|wild|deep), '<bioma>_tribe' (acampamentos), 'snow_ruin', 'cataclysm_pass|rim|core'; cada entrada {mob_id, weight}. spawn_min: mínimo de spawners por pool (sub-regiões pequenas); o gerador completa o que faltar depois dos outros, com RNG próprio. Só mobs existentes no data/mobs.json (sem chefes). Desde a v7 parte 3 cada bioma usa os mobs próprios (variantes e mobs novos); elite (troll, ice_troll, ash_troll, yeti, magma_golem, void_horror) com peso menor. O gerador sorteia o mob de cada spawner por esta lista (seed fixa) e grava o pool no metadata 'mob_pool' do spawner.",
+	"_doc": "Layout do overworld (v7 parte 2). ENTRADA do gerador tools/build_overworld.gd (rode de novo depois de editar). Coordenadas em CÉLULAS globais (célula = 32 px, Grid.world_to_cell); a cidade da Floresta (cidade da v6) fica centrada em 0,0. size/origin: tamanho do mapa e célula do canto superior esquerdo. biomes: nome, label (célula onde o mapa-múndi escreve o nome, longe dos ícones), faixa de level do bioma e faixas por distância da estrada (bands: road = perto da estrada, wild = longe, deep = muito longe) com o tier de loot de cada faixa. settlements: id, name (aparece na placa e no mapa-múndi), type (city|port|ruin|village), biome, cell (centro). camps: acampamentos tribais hostis (level e tier próprios, mob_pool). dungeons: entradas reservadas para a parte 4 (map_id futuro, fechadas com 'Em breve' até o mapa existir no WorldManager.MAPS). roads: pares de ids de assentamentos ligados por estrada (cidade-cidade = calçada). crater: cratera do Cataclismo (centro, raio interno, espessura do anel de montanhas e direções das passagens). biome_mobs: lista de mobs por bioma/sub-região, chave '<bioma>_<faixa>' (road|wild|deep), '<bioma>_tribe' (acampamentos), 'snow_ruin', 'cataclysm_pass|rim|core'; cada entrada {mob_id, weight}. spawn_min: mínimo de spawners por pool (sub-regiões pequenas); o gerador completa o que faltar depois dos outros, com RNG próprio. Só mobs existentes no data/mobs.json (sem chefes). Desde a v7 parte 3 cada bioma usa os mobs próprios (variantes e mobs novos); elite (troll, ice_troll, ash_troll, yeti, magma_golem, void_horror) com peso menor. O gerador sorteia o mob de cada spawner por esta lista (seed fixa) e grava o pool no metadata 'mob_pool' do spawner.",
 	"seed": 20261222,
 	"size": [900, 600],
 	"origin": [-165, -307],
@@ -7,6 +7,7 @@
 	"biomes": {
 		"forest": {
 			"name": "Floresta Sombria",
+			"label": [2, 95],
 			"level": [1, 20],
 			"bands": {
 				"road": { "level": [1, 6], "tier": 1 },
@@ -16,6 +17,7 @@
 		},
 		"plains": {
 			"name": "Planícies de Cinza",
+			"label": [593, -91],
 			"level": [10, 35],
 			"bands": {
 				"road": { "level": [10, 16], "tier": 2 },
@@ -25,6 +27,7 @@
 		},
 		"desert": {
 			"name": "Deserto Rubro",
+			"label": [416, 212],
 			"level": [25, 50],
 			"bands": {
 				"road": { "level": [25, 31], "tier": 3 },
@@ -34,6 +37,7 @@
 		},
 		"snow": {
 			"name": "Ermos Gelados",
+			"label": [159, -286],
 			"level": [40, 70],
 			"bands": {
 				"road": { "level": [40, 47], "tier": 4 },
@@ -43,6 +47,7 @@
 		},
 		"cataclysm": {
 			"name": "Cratera do Cataclismo",
+			"label": [584, -149],
 			"level": [70, 100],
 			"bands": {
 				"pass": { "level": [70, 76], "tier": 5 },

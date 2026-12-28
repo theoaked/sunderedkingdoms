@@ -1805,9 +1805,8 @@ laço antigo.
   (`draw_texture_rect_region`) e só os mobs dentro da moldura. No modo BIG
   aplica a névoa do `MapFog` e esconde saídas/mobs na névoa (QA).
 - **Mapa-múndi** (`WorldMap`, `CanvasLayer`, pausa via `UIPause`): mapa
-  atual inteiro do `MapRender`, névoa (`MapFog.fog_image`), nomes de bioma
-  (`world_layout.json` → `biomes`; sem o arquivo, calculados das
-  regiões), cidades/vilarejos/acampamentos/entradas do layout **só se já
+  atual inteiro do `MapRender`, névoa (`MapFog.fog_image`), nome da região
+  de cada bioma (`world_layout.json` → `biomes`, na célula `label`), cidades/vilarejos/acampamentos/entradas do layout **só se já
   visitados**, saídas, marcadores de quest e player. Zoom 1–16 (×1,5 por
   passo; roda ×1,2 no ponto do cursor), pan 700 px/s, centralizar,
   arrastar. A partir de `DETAIL_SCALE` px por célula os selos dos lugares
