@@ -30,6 +30,9 @@ static func family(id: String) -> String:
 		"void_horror", "arauto_cinzas", "coracao_estrela": return "void"
 		"wyrm_branco": return "dragon"
 		"magma_golem": return "rock"
+		"porto_naufrago": return "bones"
+		"porto_cacador", "porto_arqueiro", "porto_corretor_mortos": return "raider"
+		"porto_pratico_sal": return "mummy"
 	return ""
 
 func _init(id: String, boss: bool) -> void:
