@@ -2669,3 +2669,6 @@ Regras, arte e cavaleiro em uma frente; construções e tratadores em um agente.
   sendo só a conta dos serviços.
 - **Luta revivida sem prêmio**: o altar da sala chama o chefe de novo.
 - **Segredos do autor ficam no livro**: o jogo só mostra indícios.
+- **Morador que passeia não ocupa célula**: ao trocar de papel, ele era marcado como
+  parede onde estava, e cinco portas ficaram fechadas. Só quem tem colisão conta.
+- **Agradecimento próprio substitui o acréscimo** da variante, para não repetir a fala.

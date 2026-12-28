@@ -18,7 +18,7 @@ mago de batalha, feiticeiro, necromante, bruxo, druida, xamã, curandeiro),
 encantamentos de arma, invocações, transmutação (lobo, urso, corvo, até
 virar o inimigo), portais, maldições, ressurreição… Qualquer item serve
 para qualquer personagem. O mundo tem **101 NPCs** com falas próprias e
-**218 missões** (ver [Missões por etapas](#missões-por-etapas)), além de contratos novos todo dia.
+**245 missões** (ver [Missões por etapas](#missões-por-etapas)), além de contratos novos todo dia.
 Os biomas ganharam **11 dungeons** com chefes e baús, **12 lojas**
 novas e **viagem rápida** de carroça e barco. Ver [Testar a
 v9](#testar-a-v9-personagem-sem-classe-e-árvore-livre), [Testar a v7 parte
@@ -1752,7 +1752,8 @@ taverna, ou em casa própria.
 Você acorda às 6 (de dia, dorme 8 h) com vida, mana e vigor cheios e **+10% de
 XP por 24 horas do jogo**. O sono volta 12 h depois de acordar.
 
-**Comprar a casa.** Conclua as duas primeiras missões da corte e fale com o rei ou líder:
+**Comprar a casa.** Conclua as duas primeiras missões da corte e fale com o rei ou
+líder. Em Altarrubra, a casa só é vendida depois que o trono tiver rainha:
 
 | Cidade | Preço |
 |---|---|
@@ -1884,7 +1885,7 @@ As Ruínas de Valgelo não têm NPCs.
 
 ## Quests
 
-São **218 missões**: 58 pedidos simples em `data/quests.json` e 160 missões por
+São **245 missões**: 58 pedidos simples em `data/quests.json` e 187 missões por
 etapas em `data/quests/`. Você pode aceitar várias de
 uma vez. O painel abaixo do minimapa e os mapas mostram até três objetivos
 por vez. Abra a aba **Missões** do [menu de personagem](#menu-de-personagem-abas)
@@ -1950,6 +1951,27 @@ pedida. O diário indica a quem entregar e onde encontrar essa pessoa.
 | Solmorto | Tecelã Nara | Reunir 4 Bandagens de Múmia |
 | Fortefrio | Boticária Saga | Reunir 3 porções de Gel Congelado |
 | A oeste do Coração da Cratera | Astrônoma Íris | Derrotar o Coração da Estrela Caída |
+
+### A lore no mundo: trono vazio, dez finais e crônicas
+
+- **Altarrubra começa sem rainha.** O Conde Beltrão governa, e a corte não abre
+  missões nem tesouro. A história começa com **Lia**, na fila do caldo de
+  **Trigal Cinzento**, e tem oito partes. No fim dela, a rainha volta e você já
+  recebe o posto máximo da corte. A guilda de Altarrubra funciona desde o início.
+- **Saves antigos** que já serviram a rainha continuam com ela no trono; Dália
+  conta a história de Lia numa missão opcional.
+- **Dez finais**: entregue a sexta missão de uma corte ou guilda e fale de novo com
+  quem a deu. Cada final tem masmorra própria, um chefe que se vence com a mecânica
+  da sala, e uma decisão que muda pessoas e falas da cidade.
+- **Crônicas**: placas, livros, túmulos e objetos marcados no mundo. Leia com `E`/`A`;
+  tudo fica em **Missões → Crônicas**, junto das pistas que chegam com as missões.
+- **Postos 3 a 6** das cortes e guildas agora também vendem uma peça cada: 40 itens
+  com efeitos condicionais. O desconto da corte vale no tesouro e no arsenal.
+- **Inimigos** podem dar golpe crítico, prender, atordoar, retardar ou envenenar. Os
+  efeitos aparecem ao lado do orbe de vida.
+
+Como criar conteúdo assim: [`docs/adding_content.md`](docs/adding_content.md),
+seção "História". Contrato completo: [`docs/roadmap_lore.md`](docs/roadmap_lore.md).
 
 ### Sete missões da história de Bastião
 
