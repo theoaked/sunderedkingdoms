@@ -13,6 +13,10 @@ func _run() -> void:
 			DirAccess.make_dir_recursive_absolute(_shots)
 	_Debug = load("res://scripts/globals/debug_mode.gd")
 	await _new_game()
+	# Altarrubra começa sem rainha (ver check_regencia.gd); aqui Dália já reina.
+	_g("Story").legacy_crown = true
+	_g("Story").touch(true)
+	await _wait(3)
 	_Debug.godmode = true
 	var panel := _shop_panel()
 	var dialog := _main.get_node("DialoguePanel")

@@ -8,6 +8,10 @@ func _run() -> void:
 	await _wait_frames()
 	current_scene.get_node("ClassSelect")._on_chosen("knight")
 	await _wait_frames()
+	# Altarrubra começa sem rainha (ver check_regencia.gd); aqui Dália já reina.
+	root.get_node("Story").legacy_crown = true
+	root.get_node("Story").touch(true)
+	await _wait_frames()
 	var rep := root.get_node("Reputation")
 	var journal := root.get_node("QuestLog")
 	var db := root.get_node("QuestDB")

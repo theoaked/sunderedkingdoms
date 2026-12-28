@@ -66,12 +66,6 @@
 				"pl_npc_traveler_bastiao"
 			]
 		},
-		"mundo_ancia": {
-			"native": true,
-			"layers": [
-				"pl_npc_healer_desert"
-			]
-		},
 		"mundo_presa": {
 			"native": true,
 			"layers": [

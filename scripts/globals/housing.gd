@@ -95,8 +95,14 @@ func price(city: String) -> int:
 func owns(city: String) -> bool:
 	return owned.has(city)
 
-## Missões da corte exigidas pela escritura.
+## Missões da corte exigidas pela escritura. Em Altarrubra o regente não vende:
+## a casa abre com o trono restaurado, sem exigir mais nada do Herói.
 func required_quests(city: String) -> Array:
+	if city == "altarrubra":
+		if not Story.has_queen():
+			return [Story.CROWN_QUEST]
+		if Reputation.rank("court_altarrubra") >= 6:
+			return []
 	return ["court_%s_1" % city, "court_%s_2" % city]
 
 func quests_done(city: String) -> bool:

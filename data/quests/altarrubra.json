@@ -1,5 +1,6 @@
 {
 	"court_altarrubra_3": {
+		"when": "crown:rainha",
 		"name": "O imposto do sino",
 		"description": "Leve o decreto da Rainha Dália a Trigal Cinzento e ao Moinho do Enforcado e volte com as respostas.",
 		"giver_npc_id": "court_altarrubra",
@@ -48,6 +49,7 @@
 		}
 	},
 	"court_altarrubra_4": {
+		"when": "crown:rainha",
 		"name": "Duas viúvas, um campo",
 		"description": "Examine os marcos de um campo disputado ao norte da cidade e diga à rainha de quem é a terra.",
 		"giver_npc_id": "court_altarrubra",
@@ -156,6 +158,7 @@
 		}
 	},
 	"court_altarrubra_5": {
+		"when": "crown:rainha",
 		"name": "Fogo no trigal",
 		"description": "Defenda o celeiro real a leste da cidade durante a noite e capture quem mandou queimá-lo.",
 		"giver_npc_id": "court_altarrubra",
@@ -232,6 +235,7 @@
 		}
 	},
 	"court_altarrubra_6": {
+		"when": "crown:rainha",
 		"name": "A missa sem nome",
 		"description": "Acenda os três altares das Catacumbas de Altarrubra e devolva o descanso aos reis antigos.",
 		"giver_npc_id": "court_altarrubra",
@@ -1113,7 +1117,7 @@
 		"giver_npc_id": "market_carpintaria_altarrubra",
 		"return_to": "Rufo, Altarrubra",
 		"offer": [
-			"A rainha encomendou uma mesa para doze. Os bandoleiros levaram as tábuas. O que eles vão fazer com tábua de carvalho, um piquenique?",
+			"A corte encomendou uma mesa para doze e não disse quem vai sentar. Os bandoleiros levaram as tábuas. O que eles vão fazer com tábua de carvalho, um piquenique?",
 			"Estão largadas em algum lugar a sudeste. Quem rouba madeira descobre logo que ela pesa."
 		],
 		"done": [

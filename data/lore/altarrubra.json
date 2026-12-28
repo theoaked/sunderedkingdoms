@@ -1,0 +1,525 @@
+{
+	"altarrubra_duas_portas": {
+		"title": "Conselho de cocheiro",
+		"category": "costumes",
+		"place": "Altarrubra",
+		"cell": [
+			327,
+			-9
+		],
+		"kind": "notice",
+		"lines": [
+			"“Se precisa que lhe deem razão, procure a porta do oeste. Se precisa de alguém que vá junto, procure a do norte.”",
+			"Alguém riscou embaixo: “E se precisar das duas coisas, almoce antes.”"
+		]
+	},
+	"altarrubra_moleira_sentenca": {
+		"title": "A sentença de verso cheio",
+		"category": "historia",
+		"place": "Altarrubra",
+		"cell": [
+			319,
+			-27
+		],
+		"kind": "tablet",
+		"lines": [
+			"Uma moleira perdeu dois filhos defendendo uma carroça de trigo. A coroa lhe deu o direito de cobrar das famílias que comeram o grão. A guilda não deu os nomes: jurara que quem pedisse pão durante o cerco não sairia dali com dívida.",
+			"Ela passou o inverno sentada a esta porta. Na primavera, acordo: até o fim da vida, dois homens para trabalhar no moinho, pagos pelos cofres da casa.",
+			"A guilda guarda a sentença, com a assinatura real. No verso há vinte e oito anos de escalas de serviço."
+		]
+	},
+	"altarrubra_parte_dos_que_vao_nascer": {
+		"title": "A parte dos que ainda vão nascer",
+		"category": "costumes",
+		"place": "Altarrubra",
+		"cell": [
+			329,
+			-31
+		],
+		"kind": "sacks",
+		"verb": "Examinar",
+		"lines": [
+			"Na última ceifa, os devotos de Sólvia trazem o pão e os de Maelgoth acendem a palha velha. As duas procissões se encontram à porta da guilda para ver quem leva o primeiro saco de trigo-de-cinza.",
+			"É a única honra dos Ceifeiros que ninguém deseja. Quem leva o saco guarda até a semeadura, mesmo que a própria família passe fome."
+		]
+	},
+	"altarrubra_continue_guardando": {
+		"title": "Bilhete na porta do guardião",
+		"category": "costumes",
+		"place": "Altarrubra",
+		"cell": [
+			331,
+			-27
+		],
+		"kind": "notice",
+		"lines": [
+			"Um pano ainda morno, com cheiro de pão, e um bilhete preso por um espinho. “Continue guardando.”",
+			"Há outros treze bilhetes no mesmo prego. A frase nunca muda. A letra, sempre."
+		]
+	},
+	"altarrubra_primeira_fornada": {
+		"title": "A primeira fornada",
+		"category": "deuses",
+		"place": "Altarrubra",
+		"cell": [
+			333,
+			-14
+		],
+		"kind": "oven",
+		"verb": "Examinar",
+		"lines": [
+			"Nas aldeias de Sólvia, a primeira fornada depois da colheita pertence aos viajantes. Reservar pão para um desconhecido é pedir que, em terras distantes, alguém faça o mesmo por um filho ausente.",
+			"Na parede da enfermaria, um aviso novo: “Se uma curandeira de outra fé salvar a criança, a oferenda da mãe fica onde a mãe deixar.”"
+		]
+	},
+	"altarrubra_nomes_das_testemunhas": {
+		"title": "Os nomes das testemunhas",
+		"category": "deuses",
+		"place": "Altarrubra",
+		"cell": [
+			341,
+			-14
+		],
+		"kind": "altar",
+		"verb": "Examinar",
+		"lines": [
+			"O sacerdote de Aurelia que preside um tratado decora o nome de todas as testemunhas. Se um rei falta à palavra, elas são chamadas a repetir em público o que ouviram.",
+			"Ao pé do altar, uma fila de elmos de pedra, todos sem viseira. Desde a queda, emissário tira o elmo antes de jurar. Descobriu-se que um morto também sabe repetir um juramento."
+		]
+	},
+	"altarrubra_licenca_para_voltar": {
+		"title": "Licença para voltar",
+		"category": "deuses",
+		"place": "Altarrubra",
+		"cell": [
+			347,
+			20
+		],
+		"kind": "brazier",
+		"verb": "Examinar",
+		"lines": [
+			"Os fiéis de Maelgoth acompanham com os olhos a fumaça da pira. Quando o vento a dispersa, a pessoa mais velha da família dá aos outros licença para voltar para casa.",
+			"No chão, em volta das cinzas, a pedra está gasta no formato de pés que esperaram muito."
+		]
+	},
+	"altarrubra_conta_que_sobra": {
+		"title": "A conta que sobra um",
+		"category": "historia",
+		"place": "Altarrubra",
+		"cell": [
+			336,
+			-14
+		],
+		"kind": "book",
+		"lines": [
+			"Cópia de um monge de Kaelor, para conferência. Listas antigas de despesas dos templos: azeite, telha, lâmpadas, oleiros. Oito colunas, oito nomes.",
+			"“A soma das oito colunas fica sempre aquém do total registrado. Refiz onze vezes. A diferença paga, com exatidão, a manutenção de mais um templo.”",
+			"Na margem, outra letra: “Então some de novo.”"
+		]
+	},
+	"altarrubra_nos_do_sino": {
+		"title": "Os nós da corda",
+		"category": "costumes",
+		"place": "Altarrubra",
+		"cell": [
+			321,
+			-13
+		],
+		"kind": "knots",
+		"verb": "Contar",
+		"lines": [
+			"A corda do sino tem um nó para cada hora. O décimo está liso de tanto a mão parar nele. Era ali que terminava a jornada, no tempo do rei Estêvão, do pai dele e de quem quer que tenha feito a corda.",
+			"O décimo segundo ainda solta fiapo."
+		]
+	},
+	"altarrubra_marcas_no_tapete": {
+		"title": "As marcas no tapete",
+		"category": "historia",
+		"place": "Altarrubra",
+		"cell": [
+			299,
+			-20
+		],
+		"kind": "seat",
+		"verb": "Examinar",
+		"when": "past:trono_2:1",
+		"lines": [
+			"Uma cadeira de espaldar baixo, um degrau abaixo do trono. Os quatro pés afundaram no tapete. Um criado marcou a giz, ao lado, a fundura de cada semana.",
+			"São seis riscos. O último está mais fundo do que ele esperava: anotou uma interrogação."
+		]
+	},
+	"altarrubra_primeira_folha": {
+		"title": "A primeira folha",
+		"category": "historia",
+		"place": "Altarrubra",
+		"cell": [
+			309,
+			-21
+		],
+		"kind": "book",
+		"when": {
+			"any": [
+				"done:trono_8",
+				"done:trono_memoria"
+			]
+		},
+		"lines": [
+			"“Por proclamação da soberana, Herói de Altarrubra.” A letra do escrivão é bonita até aqui. Depois, corre para acompanhar.",
+			"“Item primeiro: consertou um balde. Item segundo: voltou para dobrar a ponta do arame.” Na margem: “A rainha pediu que constasse. Constou.”"
+		]
+	},
+	"altarrubra_sentenca_na_porta": {
+		"title": "A sentença na porta",
+		"category": "historia",
+		"place": "Altarrubra",
+		"cell": [
+			308,
+			-12
+		],
+		"kind": "notice",
+		"when": "done:trono_8",
+		"lines": [
+			"“Anula-se a deposição de Estêvão, por falso testemunho. As quatro linhas chamadas de oração tratam de dois oleiros e três lâmpadas quebradas.”",
+			"Embaixo, uma conta a lápis: preço de dois oleiros, menos três lâmpadas. O total confere. Alguém pôs uma flor de nabo no prego."
+		]
+	},
+	"altarrubra_reis_na_tampa": {
+		"title": "Os que batem na tampa",
+		"category": "historia",
+		"place": "Catacumbas de Altarrubra",
+		"cell": [
+			288,
+			43
+		],
+		"kind": "candles",
+		"lines": [
+			"“Aqui dormem os primeiros reis. Quando uma pessoa do sangue deles passa, batem do lado de dentro. Não é ameaça. Não é boas-vindas. Não sabemos o que é.”",
+			"Um coveiro acrescentou, a canivete: “Três batidas, pausa, três batidas. Como quem pede o próximo prato.”"
+		]
+	},
+	"altarrubra_mesa_baixa": {
+		"title": "A mesa baixa da fogueira",
+		"category": "costumes",
+		"place": "Altarrubra",
+		"cell": [
+			347,
+			17
+		],
+		"kind": "cups",
+		"verb": "Examinar",
+		"when": "done:final_guilda_altarrubra",
+		"lines": [
+			"A fogueira da última ceifa ganhou uma mesa de dois palmos de altura, com banco de um lado só. Adulto que senta fica com o queixo no joelho.",
+			"Quando cortam a primeira fatia, ouve-se um banco sendo arrastado para mais perto. Ninguém olha para trás. É falta de educação."
+		]
+	},
+	"trigal_moeda_de_perfil": {
+		"title": "A rainha de perfil",
+		"category": "costumes",
+		"place": "Trigal Cinzento",
+		"cell": [
+			206,
+			-109
+		],
+		"kind": "scale",
+		"verb": "Examinar",
+		"lines": [
+			"Na balança do feirante, uma moeda de Altarrubra serve de peso. A rainha Dália aparece de perfil, com tranças até a cintura.",
+			"“Quem quer saber se é falsa conta as tranças”, diz o risco na madeira. “Sete voltas. Rosto, ninguém confere.”"
+		]
+	},
+	"trigal_fila_do_caldo": {
+		"title": "As regras da fila",
+		"category": "costumes",
+		"place": "Trigal Cinzento",
+		"cell": [
+			217,
+			-115
+		],
+		"kind": "notice",
+		"lines": [
+			"“Uma tigela por boca. Quem trouxer balde enche o balde. Quem ler carta de outro passa na frente de quem só reclama.”",
+			"“Quem não tem dentes tem escada.” Ninguém na vila sabe explicar essa última. O velho debaixo da escada sorri."
+		]
+	},
+	"trigal_espantalho_de_um_braco": {
+		"title": "O espantalho de um braço",
+		"category": "costumes",
+		"place": "Trigal Cinzento",
+		"cell": [
+			211,
+			-120
+		],
+		"kind": "totem",
+		"verb": "Examinar",
+		"when": "done:trono_1",
+		"lines": [
+			"Puseram o espantalho de pé outra vez, com um braço só. Penduraram nele uma tabuleta: “Cedeu o arame. Não cedeu o posto.”"
+		]
+	},
+	"trigal_carta_das_galinhas": {
+		"title": "A carta das galinhas",
+		"category": "historia",
+		"place": "Trigal Cinzento",
+		"cell": [
+			217,
+			-109
+		],
+		"kind": "letters",
+		"when": "done:trono_8",
+		"lines": [
+			"“Mãe, não dá para ir antes de escurecer, o sino mudou. Peço que a senhora comece pela pintada, que as outras vão atrás. Na volta eu faço o poleiro novo.”",
+			"Até a metade o papel está gasto de tanto dedo. A outra metade está limpa. “O conde anda de mau humor. Se eu demorar, não mande ninguém perguntar.”"
+		]
+	},
+	"trigal_dez_dedos": {
+		"title": "Dez dedos",
+		"category": "costumes",
+		"place": "Trigal Cinzento",
+		"cell": [
+			205,
+			-99
+		],
+		"kind": "tablet",
+		"lines": [
+			"Dez entalhes no batente do celeiro, um de cada família que ergueu a vila. O primeiro é para a cidade. Os outros nove ficam.",
+			"O segundo entalhe foi alargado a faca, há pouco. Depois alguém o tapou com barro."
+		]
+	},
+	"moinho_ladrao_de_farinha": {
+		"title": "O ladrão de farinha",
+		"category": "historia",
+		"place": "Moinho do Enforcado",
+		"cell": [
+			500,
+			-47
+		],
+		"kind": "tablet",
+		"lines": [
+			"“Aqui penduraram um homem por causa de três medidas de farinha. O moinho ganhou nome. A família dele, não: pediu que não se escrevesse.”",
+			"Mais abaixo, na letra redonda da moleira: “Três medidas são o pão de uma casa por onze dias. Já fiz a conta. Continuo fazendo.”"
+		]
+	},
+	"moinho_semanas_de_pao": {
+		"title": "Dois sacos na parede",
+		"category": "costumes",
+		"place": "Moinho do Enforcado",
+		"cell": [
+			486,
+			-48
+		],
+		"kind": "sacks",
+		"verb": "Examinar",
+		"lines": [
+			"Dalva mede imposto em semanas de pão. Num saco, a colheita inteira. No outro, a colheita sem a semente que volta à terra.",
+			"“Um décimo daqui e um décimo dali parecem irmãos. A diferença são cinco semanas de pão. Em Trigal, enche um celeiro.”"
+		]
+	},
+	"moinho_corda_na_ceia": {
+		"title": "A corda na hora da ceia",
+		"category": "historia",
+		"place": "Moinho do Enforcado",
+		"cell": [
+			505,
+			-42
+		],
+		"kind": "knots",
+		"verb": "Examinar",
+		"lines": [
+			"A corda do moinho range sem vento. Dalva anotou as horas a carvão, durante um mês: sempre a mesma, quando as famílias se sentam para comer.",
+			"“Na mesma hora a tina baixa um dedo. Rato não tem hora certa. Corte tem.”"
+		]
+	},
+	"segundo_prato_escala": {
+		"title": "Escala dos criados",
+		"category": "historia",
+		"place": "A Sala do Segundo Prato",
+		"cell": "a",
+		"kind": "notice",
+		"map": "fin_segundo_prato",
+		"lines": [
+			"“Desce às seis: doze travessas. Sobe às sete: doze travessas. Não olhar para dentro. Não perguntar quem come.”",
+			"As assinaturas mudam a cada trinta anos. A última é de um menino que trabalha lá em cima e ainda usa a mesma letra."
+		]
+	},
+	"segundo_prato_juramento": {
+		"title": "O juramento do cerco",
+		"category": "deuses",
+		"place": "A Sala do Segundo Prato",
+		"cell": "b",
+		"kind": "tablet",
+		"map": "fin_segundo_prato",
+		"lines": [
+			"“Diante de Aurelia, juramos que, enquanto durar o cerco, a mesa real será servida antes de qualquer outra. Quem jurou: o rei, o despenseiro, o capitão.”",
+			"Abaixo há um lugar para escrever a data em que o cerco terminou. Está em branco."
+		]
+	},
+	"segundo_prato_sitiantes": {
+		"title": "Do lado de fora",
+		"category": "historia",
+		"place": "A Sala do Segundo Prato",
+		"cell": "c",
+		"kind": "letters",
+		"map": "fin_segundo_prato",
+		"lines": [
+			"Carta que nunca foi entregue. “Aos de dentro: aqui também acabou a farinha. Se abrirem, comemos juntos. Se não abrirem, escrevam ao menos que perguntamos.”",
+			"O lacre foi cortado e colado de volta. Alguém leu, e guardou no fundo da despensa."
+		]
+	},
+	"segundo_prato_padeirinha": {
+		"title": "Medidas de criança",
+		"category": "historia",
+		"place": "A Sala do Segundo Prato",
+		"cell": "d",
+		"kind": "toy",
+		"verb": "Examinar",
+		"map": "fin_segundo_prato",
+		"lines": [
+			"Riscos de altura no batente da despensa, como se faz com filho. O último fica a cinco palmos do chão. Ao lado de cada um, quantos pães ela fez naquele dia. Nunca menos de quarenta.",
+			"No lugar do nome, só: “a pequena do forno”."
+		]
+	},
+	"segundo_prato_cadeira_do_rei": {
+		"title": "A cadeira encostada",
+		"category": "historia",
+		"place": "A Sala do Segundo Prato",
+		"cell": "e",
+		"kind": "seat",
+		"verb": "Examinar",
+		"map": "fin_segundo_prato",
+		"lines": [
+			"Uma cadeira moderna no meio das antigas, com um toco de vela e migalhas. Estêvão desceu aqui mais de uma vez. Sentava encostado à parede, de frente para a mesa, sem tocar em nada.",
+			"Na poeira do encosto, uma soma feita com o dedo: travessas, farinha, casas. O total está sublinhado duas vezes."
+		]
+	},
+	"fornos_promessa": {
+		"title": "A promessa dos fundadores",
+		"category": "historia",
+		"place": "Os Fornos da Fome",
+		"cell": "a",
+		"kind": "tablet",
+		"map": "fin_fornos_fome",
+		"lines": [
+			"“Os que fugiram de Pedrabrasa mandaram os filhos na frente ou atrás, como deu. Esta cozinha dará de comer a todo filho que ainda estiver a caminho. Assinam os Ceifeiros, que ainda não têm nome.”",
+			"Os nomes dos pais estão numa coluna. A coluna dos filhos tem o dobro do tamanho."
+		]
+	},
+	"fornos_livro_de_porcoes": {
+		"title": "O livro das porções",
+		"category": "historia",
+		"place": "Os Fornos da Fome",
+		"cell": "b",
+		"kind": "book",
+		"map": "fin_fornos_fome",
+		"lines": [
+			"“Hoje, quarenta e um pães pequenos. Hoje, quarenta e um pães pequenos.” A mesma linha por páginas e páginas, em quatro letras diferentes.",
+			"Na última página, o escriba parou de contar pães e escreveu: “Se ninguém vier buscar, continuem anotando. Enquanto houver conta, há lugar.”"
+		]
+	},
+	"fornos_primeiro_inverno": {
+		"title": "O primeiro inverno de cinzas",
+		"category": "historia",
+		"place": "Os Fornos da Fome",
+		"cell": "c",
+		"kind": "bones",
+		"verb": "Examinar",
+		"map": "fin_fornos_fome",
+		"lines": [
+			"A cinza cobriu o telhado numa noite. Há marcas de colher na porta, do lado de dentro, e uma chaminé que alguém destampou por fora, três vezes, até a cinza ganhar.",
+			"Sobre a lavoura nova plantaram trigo. Foi o primeiro a nascer cinzento."
+		]
+	},
+	"fornos_caixa_da_familia": {
+		"title": "A família da cinza",
+		"category": "historia",
+		"place": "Os Fornos da Fome",
+		"cell": "d",
+		"kind": "crate",
+		"verb": "Examinar",
+		"map": "fin_fornos_fome",
+		"lines": [
+			"Uma família vendia cinza de forno para adubar as primeiras lavouras depois da queda. Levava em caixas de tampa dupla, que não queimam.",
+			"Na etiqueta da caixa que falta, o sobrenome de Anacleto e um peso de pão: “Para uma, mais duas, se vierem.”"
+		]
+	},
+	"fornos_brinquedo": {
+		"title": "Um cavalo de massa",
+		"category": "costumes",
+		"place": "Os Fornos da Fome",
+		"cell": "e",
+		"kind": "toy",
+		"verb": "Examinar",
+		"map": "fin_fornos_fome",
+		"lines": [
+			"Um cavalinho de pão, duro como pedra, com uma mordida só. Quem mordeu deixou o resto para depois e embrulhou num pano."
+		]
+	},
+	"lembranca_trono": {
+		"title": "Uma volta de arame",
+		"category": "lembranca",
+		"when": [
+			"done:trono_8"
+		],
+		"lines": [
+			"Um pedaço de arame de espantalho, dobrado duas vezes, com a ponta batida até não arranhar. Dália guardou o balde. O resto do rolo ela mandou para você."
+		]
+	},
+	"lembranca_trono_memoria": {
+		"title": "O relato de Lia",
+		"category": "lembranca",
+		"when": [
+			"done:trono_memoria"
+		],
+		"lines": [
+			"A rainha contou, e o escrivão anotou sem ser mandado. No alto da folha há uma mancha de cebola que ninguém quis limpar."
+		]
+	},
+	"lembranca_segundo_prato_so": {
+		"title": "Prato de louça remendado",
+		"category": "lembranca",
+		"when": [
+			"done:final_court_altarrubra",
+			"choice:final_court_altarrubra:so"
+		],
+		"lines": [
+			"O prato de Estêvão, colado com grude de farinha. Dália assinou a paz sozinha, em nome de quem começou a guerra.",
+			"À noite, Lia volta ao forno de Trigal sem escolta. O velho da escada olha para as duas tigelas e pergunta quem vem jantar."
+		]
+	},
+	"lembranca_segundo_prato_familias": {
+		"title": "Prato de louça remendado",
+		"category": "lembranca",
+		"when": [
+			"done:final_court_altarrubra",
+			"choice:final_court_altarrubra:familias"
+		],
+		"lines": [
+			"O prato de Estêvão, colado com grude de farinha. No fundo, as famílias dos sitiantes assinaram com carvão enquanto esperavam na fila. Foram três dias.",
+			"À noite, Lia volta ao forno de Trigal sem escolta. O velho da escada olha para as duas tigelas e pergunta quem vem jantar."
+		]
+	},
+	"lembranca_etiqueta_guilda": {
+		"title": "Etiqueta de uma menina",
+		"category": "lembranca",
+		"when": [
+			"done:final_guilda_altarrubra",
+			"choice:final_guilda_altarrubra:guilda"
+		],
+		"lines": [
+			"Bronze gasto, um nome e um peso de pão. É a cópia que Anacleto mandou bater para você. A original fica na caixa da guilda e é lida em voz alta na festa.",
+			"No verso, a avó dele riscou a receita de um pão para três pessoas."
+		]
+	},
+	"lembranca_etiqueta_familias": {
+		"title": "Etiqueta de uma menina",
+		"category": "lembranca",
+		"when": [
+			"done:final_guilda_altarrubra",
+			"choice:final_guilda_altarrubra:familias"
+		],
+		"lines": [
+			"Bronze gasto, um nome e um peso de pão. Anacleto não a pôs em caixa nenhuma. “Fica com quem conta a história em casa. Conte na sua.”",
+			"No verso, a avó dele riscou a receita de um pão para três pessoas."
+		]
+	}
+}

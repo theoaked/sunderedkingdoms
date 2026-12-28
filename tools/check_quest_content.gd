@@ -105,6 +105,8 @@ func _check_data(ids: Array) -> void:
 	for c: Dictionary in load("res://scripts/world/story_world.gd").cast().values():
 		if c.has("npc"):
 			npcs[c.npc] = c
+		if c.has("over"):
+			npcs[c.over] = c  # quem está na cena e hoje faz outro papel
 	var story := root.get_node("Story")
 	for id: String in ids:
 		var q: Dictionary = db.get_quest(id)

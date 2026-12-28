@@ -1,0 +1,750 @@
+{
+	"court_altarrubra": [
+		{
+			"when": [
+				"choice:final_court_altarrubra:familias"
+			],
+			"lines": [
+				"Três dias de fila neste salão, e ninguém furou. A paz ficou com mais nomes do que a guerra."
+			],
+			"thanks": "Assinei por último. Havia pouco lugar no papel, e achei bom."
+		},
+		{
+			"when": [
+				"choice:final_court_altarrubra:so"
+			],
+			"lines": [
+				"Assinei por gente que eu nunca vi, contra gente que eu nunca vi. O escrivão pediu data. Pus a de hoje."
+			],
+			"thanks": "As travessas não descem mais. O silêncio na cozinha é o melhor ruído deste palácio."
+		},
+		{
+			"when": [
+				"done:trono_8",
+				"!done:court_altarrubra_1"
+			],
+			"lines": [
+				"Ainda chamam a cadeira do conde de cadeira do conde. Mandei usar para trocar lamparina.",
+				"Há casos à espera, se você quiser. Seu nome já está na primeira folha do livro, com ou sem eles."
+			]
+		},
+		{
+			"when": [
+				"crown:rainha"
+			],
+			"lines": [
+				"[b]Corte das Espigas[/b] · A petição de hoje é uma cabra que come decreto. Se for assunto maior, pode falar primeiro."
+			],
+			"thanks": "Os seis casos estão no livro. Quando eu for lá para baixo, daqui a muitos anos, quero que riam ao fechar a tampa."
+		},
+		{
+			"when": "done:final_court_altarrubra",
+			"ask": [
+				{
+					"label": "Notícias de Trigal?",
+					"action": "goto",
+					"next": "dalia_trigal"
+				}
+			]
+		},
+		{
+			"when": [
+				"done:court_altarrubra_4"
+			],
+			"more": [
+				"O registro da próxima colheita ficou com quem você indicou. Leem em voz alta, na porta, para a vizinhança conferir."
+			]
+		}
+	],
+	"rank_court_altarrubra": [
+		{
+			"when": [
+				"crown:regencia",
+				"past:trono_7:9"
+			],
+			"lines": [
+				"O juiz lacrou o tesouro até alguém jurar. Pela primeira vez, concordo com um lacre."
+			],
+			"choices": [
+				{
+					"label": "Até logo.",
+					"action": "close"
+				}
+			]
+		},
+		{
+			"when": "crown:regencia",
+			"lines": [
+				"O tesouro da corte está sob o selo do regente. Posso mostrar a porta. É uma boa porta.",
+				"Ele não abre folha de serviço, e sem folha eu não vendo nem um botão."
+			],
+			"choices": [
+				{
+					"label": "Até logo.",
+					"action": "close"
+				}
+			]
+		},
+		{
+			"when": [
+				"done:trono_8"
+			],
+			"lines": [
+				"A rainha mandou abrir o tesouro inteiro para quem está na primeira folha. As peças que você já tinha continuam suas, claro."
+			]
+		}
+	],
+	"honor_guard_altarrubra_w": [
+		{
+			"when": "crown:regencia",
+			"lines": [
+				"O trono está vazio, mas mandam tirar o pó todo dia. Eu tiro. Alguém há de sentar."
+			]
+		},
+		{
+			"when": "done:final_court_altarrubra",
+			"lines": [
+				"Não descem mais travessas pela escada do forno. O despenseiro contou a louça duas vezes, de susto."
+			]
+		},
+		{
+			"when": "crown:rainha",
+			"lines": [
+				"Antes da audiência, tire a palha das botas. A rainha diz que não precisa. Eu digo que precisa."
+			]
+		}
+	],
+	"honor_guard_altarrubra_e": [
+		{
+			"when": "crown:regencia",
+			"lines": [
+				"Dizem que a rainha fugiu na carruagem. Eu estava no portão. As cortinas iam abertas e os assentos, vazios."
+			]
+		},
+		{
+			"when": "crown:rainha",
+			"lines": [
+				"O fim da jornada é na décima hora. Se ouvir um toque comprido e fora de hora, vem debaixo da terra."
+			]
+		}
+	],
+	"altarrubra_guarda": [
+		{
+			"when": "crown:regencia",
+			"lines": [
+				"Altarrubra está em paz. É o que está escrito no edital.",
+				"Na estrada, cuidado com goblins e javalis. Na cidade, com quem pergunta demais."
+			]
+		},
+		{
+			"when": "crown:rainha",
+			"more": [
+				"Na décima hora o portão enche. É gente voltando para casa com luz. Eu tinha esquecido como era."
+			]
+		}
+	],
+	"capitao_greet": [
+		{
+			"when": [
+				"past:trono_7:7"
+			],
+			"lines": [
+				"(Sem espada, com as mãos à vista.) Obedeci ao selo. Repita isso para você mesmo e veja se ajuda."
+			]
+		}
+	],
+	"porteiro_greet": [
+		{
+			"when": [
+				"past:trono_7:9",
+				"crown:regencia"
+			],
+			"lines": [
+				"O salão está vazio dos dois jeitos agora. O juiz mandou deixar as portas abertas até alguém jurar."
+			]
+		},
+		{
+			"when": "crown:rainha",
+			"lines": [
+				"Pode entrar. A rainha recebe por ordem de chegada, e o visconde teve de esperar atrás de um homem com um pato."
+			]
+		}
+	],
+	"carcereiro_greet": [
+		{
+			"when": [
+				"done:trono_6",
+				"crown:regencia"
+			],
+			"lines": [
+				"A moça saiu com ordem do juiz e roupa de domingo. Fiquei com três cadeados e ninguém dentro."
+			]
+		},
+		{
+			"when": "crown:rainha",
+			"lines": [
+				"Tenho três nobres e uma reclamação sobre o travesseiro. A Inês mandou o lençol dela. Bem passado."
+			]
+		}
+	],
+	"ines_greet": [
+		{
+			"when": "crown:rainha",
+			"lines": [
+				"A rainha devolveu o vestido de lavadeira, dobrado. No bolso havia uma cebola.",
+				"Convidou-me de volta ao palácio. Disse que vou quando terminar estes lençóis."
+			]
+		}
+	],
+	"despenseiro_greet": [
+		{
+			"when": "done:final_court_altarrubra",
+			"lines": [
+				"A louça do segundo prato veio trincada. Remendei com grude de farinha. Segura bem, se ninguém bater."
+			]
+		},
+		{
+			"when": "crown:rainha",
+			"lines": [
+				"Toda noite descem travessas vazias pela escada atrás do forno, e toda noite voltam com farelo. Ninguém mandou parar porque ninguém lembra quem mandou começar."
+			]
+		}
+	],
+	"sineiro_greet": [
+		{
+			"when": "crown:regencia",
+			"lines": [
+				"Mandaram parar a mão no décimo segundo nó. O décimo está gasto, o décimo segundo ainda pinica.",
+				"Duas horas. Parece pouco para quem ouve o sino de dentro de casa."
+			]
+		},
+		{
+			"when": "crown:rainha",
+			"lines": [
+				"Fim da jornada na décima hora, por ordem da rainha. Na primeira tarde puxei a corda e a rua inteira parou, achando que eu tinha errado."
+			]
+		}
+	],
+	"ceifeiro_greet": [
+		{
+			"when": "crown:regencia",
+			"lines": [
+				"Doze horas de foice. Minha roça eu limpo com lamparina, e a mulher segura a lamparina, e o menino segura a mulher."
+			]
+		},
+		{
+			"when": "crown:rainha",
+			"lines": [
+				"Larguei no décimo toque e plantei nabo com sol. Nem gosto de nabo."
+			]
+		}
+	],
+	"juiz_greet": [
+		{
+			"when": "crown:rainha",
+			"lines": [
+				"A sentença está pregada na porta da Corte, no lugar da outra. Cobri o buraco do prego com o mesmo prego."
+			]
+		}
+	],
+	"capelao_greet": [
+		{
+			"when": [
+				"done:trono_7"
+			],
+			"lines": [
+				"Agora vêm ler as contas toda manhã. Descobriram que pagamos azeite para uma lamparina que não existe desde o meu avô."
+			]
+		}
+	],
+	"lia_greet": [
+		{
+			"when": [
+				"done:trono_7",
+				"crown:regencia"
+			],
+			"lines": [
+				"(Ela olha para a estrada, atrás de você. Não vem mais ninguém.)"
+			]
+		},
+		{
+			"when": [
+				"done:trono_2",
+				"crown:regencia"
+			],
+			"lines": [
+				"Aqui eu continuo sendo Lia. O velho responde a esse nome, e as cartas também."
+			]
+		}
+	],
+	"trigal_velho_greet": [
+		{
+			"when": "done:final_court_altarrubra",
+			"lines": [
+				"Hoje vieram duas tigelas para esta escada. Perguntei quem vem jantar. A Lia disse que sou eu."
+			]
+		},
+		{
+			"when": "crown:rainha",
+			"lines": [
+				"Dizem que a Lia virou rainha. Pois ela já mandava em mim antes.",
+				"Outra moça amassa o meu caldo agora. Ainda está aprendendo o lado da colher."
+			]
+		}
+	],
+	"trigal_mae_greet": [
+		{
+			"when": "crown:rainha",
+			"lines": [
+				"Ele chega com luz. Antes das galinhas subirem no poleiro, imagine.",
+				"Guardei a carta. A Lia leu até a metade e nunca me disse o que vinha depois."
+			]
+		}
+	],
+	"trigal_camponesa_greet": [
+		{
+			"when": "crown:regencia",
+			"lines": [
+				"Um quinto da colheita. Os goblins, pelo menos, levam de noite e têm vergonha."
+			],
+			"thanks": "Um quinto da colheita. Os goblins, pelo menos, levam de noite e têm vergonha."
+		},
+		{
+			"when": "done:final_court_altarrubra",
+			"lines": [
+				"A farinha parou de sumir na hora da janta. Eu já tinha brigado com três gatos por causa disso."
+			],
+			"thanks": "A farinha parou de sumir na hora da janta. Eu já tinha brigado com três gatos por causa disso."
+		},
+		{
+			"when": "crown:rainha",
+			"lines": [
+				"Voltou a ser um décimo, e vieram devolver dois sacos com pedido de desculpas. Eu quis conferir o peso. Do pedido também."
+			],
+			"thanks": "Voltou a ser um décimo, e vieram devolver dois sacos com pedido de desculpas. Eu quis conferir o peso. Do pedido também."
+		}
+	],
+	"trigal_mercador_greet": [
+		{
+			"when": "crown:regencia",
+			"lines": [
+				"Trigo bom, pão bom, gente boa. O cobrador do conde leva o trigo bom.",
+				"O que sobrou está na prateleira. Poções também, que ninguém é de ferro."
+			]
+		},
+		{
+			"when": "crown:rainha",
+			"lines": [
+				"Trigo bom, pão bom, gente boa. E desta vez o trigo ficou."
+			]
+		}
+	],
+	"trigal_cocheiro_greet": [
+		{
+			"when": "crown:regencia",
+			"more": [
+				"Pediram para eu levar uma carruagem vazia, uma vez. De cortina aberta. Paguei para não perguntar."
+			]
+		}
+	],
+	"moinho_moleira_greet": [
+		{
+			"when": "crown:regencia",
+			"lines": [
+				"Dez punhados. Um para a cidade, um para quem carrega até a cidade. Se carregassem tanto assim, tinham a coluna torta.",
+				"À noite a corda range sozinha. Ultimamente range na hora da ceia."
+			]
+		},
+		{
+			"when": "done:final_court_altarrubra",
+			"lines": [
+				"A corda ainda range, mas a farinha amanhece no mesmo nível em que dormiu. Risquei a tina para conferir."
+			]
+		},
+		{
+			"when": "crown:rainha",
+			"lines": [
+				"Um décimo. E ela ainda quer saber se a semente entra na conta. O outro rei também perguntava antes de assinar."
+			]
+		}
+	],
+	"moinho_mercador_greet": [
+		{
+			"when": "crown:regencia",
+			"lines": [
+				"O moinho gira, a fila anda, o quinto vai embora. Farinha não vendo para aventureiro; poções e aço, sim."
+			]
+		}
+	],
+	"moinho_guarda_greet": [
+		{
+			"when": "crown:regencia",
+			"lines": [
+				"Mandaram escoltar os cobradores. Escolto. Devagar, pelo caminho mais comprido."
+			]
+		},
+		{
+			"when": "crown:rainha",
+			"lines": [
+				"A ordem agora é escoltar a carroça que devolve o trigo. Vou pelo caminho curto."
+			]
+		}
+	],
+	"altarrubra_ferreira_greet": [
+		{
+			"when": "crown:regencia",
+			"more": [
+				"Encomendaram quarenta fechaduras para celeiro. Nenhuma para o celeiro deles."
+			]
+		}
+	],
+	"altarrubra_boticario_greet": [
+		{
+			"when": "crown:regencia",
+			"lines": [
+				"Metade da cidade não dorme por causa dos gemidos das catacumbas. A outra metade, por causa do sino, que agora toca duas horas depois.",
+				"O cansaço é ótimo para o comércio e péssimo para todo o resto."
+			]
+		}
+	],
+	"altarrubra_taverneira_greet": [
+		{
+			"when": "crown:regencia",
+			"lines": [
+				"Bem-vindo ao Touro Cinzento. A freguesia chega duas horas mais tarde e dorme em cima do prato.",
+				"Ouvi que um barão de capa preta tomou o forte dos bandidos a leste. E que um conde de corrente no pescoço tomou o resto."
+			]
+		},
+		{
+			"when": "choice:final_court_altarrubra:familias",
+			"lines": [
+				"Tem mesa posta na cozinha do palácio, de graça, e ainda assim vêm comer aqui. Chorei um pouco na cebola."
+			]
+		},
+		{
+			"when": "crown:rainha",
+			"lines": [
+				"Bem-vindo ao Touro Cinzento! Na décima hora o sino toca e isto aqui enche. Se quiser sentar, venha na nona."
+			]
+		}
+	],
+	"altarrubra_irma_greet": [
+		{
+			"when": "crown:regencia",
+			"more": [
+				"Rezam por um rei que ninguém sabe onde está. Eu mantenho o nome dele no livro dos vivos, por teimosia."
+			],
+			"thanks": "A capela está silenciosa. Risquei os três nomes do livro dos mortos. O do rei Estêvão eu mantenho no dos vivos, por teimosia."
+		},
+		{
+			"when": [
+				"done:final_court_altarrubra",
+				"done:court_altarrubra_6"
+			],
+			"more": [
+				"Li o nome da padeirinha na missa. Era curto. Doroteia. A rainha deixou para ela o primeiro lugar."
+			],
+			"thanks": "A capela está silenciosa. Risquei os três nomes do livro dos mortos. E li o da padeirinha, Doroteia, antes do nome de qualquer rei."
+		},
+		{
+			"when": [
+				"done:final_court_altarrubra",
+				"!done:court_altarrubra_6"
+			],
+			"more": [
+				"O termo do cerco fala de uma padeirinha sem dizer o nome. Os reis lá embaixo devem saber. Quando houver missa, eu acrescento."
+			],
+			"thanks": "A capela está silenciosa. O termo do cerco fala de uma padeirinha sem dizer o nome. Os reis lá embaixo devem saber. Quando houver missa, eu acrescento."
+		}
+	],
+	"altarrubra_ivo_greet": [
+		{
+			"when": "crown:rainha",
+			"more": [
+				"Fiz um apito com o som da décima hora. Os meninos usam para chamar os pais."
+			]
+		}
+	],
+	"altarrubra_joca_greet": [
+		{
+			"when": "crown:regencia",
+			"lines": [
+				"Não leve carta para o palácio. Entra, não sai, e o guarda pergunta quem lhe ensinou a escrever."
+			]
+		}
+	],
+	"altarrubra_cocheiro_greet": [
+		{
+			"when": "crown:regencia",
+			"more": [
+				"Uma comitiva real partiu daqui com os assentos vazios. Eu conheço carruagem com gente dentro. Ela afunda."
+			]
+		},
+		{
+			"when": "crown:rainha",
+			"more": [
+				"Ofereci a carruagem à rainha. Ela perguntou quanto cobro pela carroça."
+			]
+		}
+	],
+	"market_banco_altarrubra": [
+		{
+			"when": "crown:regencia",
+			"more": [
+				"A regência pediu para ver os nomes dos cofres. Mostrei a lista em ordem alfabética, começando pelo dele."
+			]
+		}
+	],
+	"market_carpintaria_altarrubra": [
+		{
+			"when": "choice:final_court_altarrubra:familias",
+			"lines": [
+				"Desceram uma mesa de doze lugares para a cozinha pública e pediram bancos. Quantos? “Vá fazendo”, disse a rainha."
+			]
+		},
+		{
+			"when": "crown:regencia",
+			"more": [
+				"O conde mandou calçar uma cadeira. Os pés dela afundaram no tapete de tanto ficar."
+			]
+		}
+	],
+	"market_armas_altarrubra": [
+		{
+			"when": "crown:regencia",
+			"more": [
+				"A guarda do palácio comprou escudos largos, para andar em fileira. Dentro de casa. Achei esquisito."
+			]
+		}
+	],
+	"inn_trader_altarrubra": [
+		{
+			"when": "crown:regencia",
+			"more": [
+				"Cobraram imposto pela mula. Na outra ponta da rua, cobraram de novo, pela sombra dela."
+			]
+		}
+	],
+	"market_guilda_altarrubra": [
+		{
+			"when": "choice:final_guilda_altarrubra:guilda",
+			"lines": [
+				"[b]Ceifeiros de Cinza[/b] · Hoje se leram os nomes antes do pão. São quarenta e um. Já sei trinta sem olhar a caixa."
+			],
+			"thanks": "A caixa fica na mesa baixa, ao lado da fogueira. Na festa, quem sabe ler lê, quem não sabe repete."
+		},
+		{
+			"when": "choice:final_guilda_altarrubra:familias",
+			"lines": [
+				"[b]Ceifeiros de Cinza[/b] · Uma família de Trigal veio contar a história da etiqueta dela. Trouxe a receita também. Ficamos até o fogo baixar."
+			],
+			"thanks": "As etiquetas voltaram para as casas. A caixa ficou vazia, e agora a gente sabe do quê."
+		},
+		{
+			"when": "crown:regencia",
+			"lines": [
+				"[b]Ceifeiros de Cinza[/b] · Aqui ninguém pergunta quem você serviu. Protegemos as colheitas de Altarrubra.",
+				"O saco da próxima safra está escondido dos cobradores. Se perguntarem, você viu um saco de cinza."
+			],
+			"thanks": "Os celeiros estão cheios do que conseguimos esconder. Na festa haverá um lugar para você."
+		},
+		{
+			"when": "crown:rainha",
+			"lines": [
+				"[b]Ceifeiros de Cinza[/b] · A rainha mandou a guarda escoltar a família que guarda a semente. É a primeira vez que o saco anda pela rua do meio."
+			],
+			"thanks": "Os celeiros estão cheios. De madrugada, continuam pendurando pão na porta de quem guarda o saco. A frase é a mesma: “Continue guardando.”"
+		}
+	],
+	"rank_market_guilda_altarrubra": [
+		{
+			"when": "crown:regencia",
+			"more": [
+				"O regente mandou um fiscal contar estas peças. Contou botas. Foi embora descalço, por engano nosso."
+			]
+		}
+	],
+	"anacleto_greet": [
+		{
+			"when": "done:final_guilda_altarrubra",
+			"lines": [
+				"Minha avó tinha seis anos quando chegou àquela cozinha. Viveu até os noventa, e nunca deixou sobra no prato de ninguém.",
+				"Riscou uma receita atrás da etiqueta. Pão para três. Eu sempre achei que ela morasse sozinha com a mãe."
+			]
+		},
+		{
+			"when": [
+				"active:final_guilda_altarrubra"
+			],
+			"lines": [
+				"Vá na frente. Eu desço quando elas pararem de chorar. Ou quando eu parar."
+			]
+		}
+	],
+	"folk_watch_altarrubra": [
+		{
+			"when": "crown:regencia",
+			"lines": [
+				"Recebemos escudo novo e ordem de não conversar. Já falei demais."
+			]
+		},
+		{
+			"when": "crown:rainha",
+			"lines": [
+				"A rainha passa a pé e atrapalha a ronda. Ninguém sabe se a gente anda na frente ou do lado."
+			]
+		}
+	],
+	"folk_patrol_altarrubra": [
+		{
+			"when": "crown:regencia",
+			"lines": [
+				"Circulando. Depois do sino, três na mesma esquina é ajuntamento. Antes do sino, está todo mundo no campo."
+			]
+		},
+		{
+			"when": "crown:rainha",
+			"lines": [
+				"Quando o sino toca a décima hora, a ronda abre caminho. É muita gente com pressa de chegar em casa."
+			]
+		}
+	],
+	"folk_baker_altarrubra": [
+		{
+			"when": "crown:regencia",
+			"lines": [
+				"O pão encolheu e o preço ficou. O quinto sai do meu forno, não do forno do conde."
+			]
+		},
+		{
+			"when": "done:final_court_altarrubra",
+			"lines": [
+				"Reparou? A massa não some mais da gamela na hora da janta. Eu culpava o ajudante. Pedi desculpas."
+			]
+		},
+		{
+			"when": "crown:rainha",
+			"lines": [
+				"Pão do tamanho antigo! Se alguém reclamar que é grande, mando repetir."
+			]
+		}
+	],
+	"folk_grower_altarrubra": [
+		{
+			"when": "crown:regencia",
+			"lines": [
+				"Seis semanas esperando a carruagem que levaria o rei a julgamento. Minha irmã espera de manhã, eu espero de tarde."
+			]
+		},
+		{
+			"when": "crown:rainha",
+			"lines": [
+				"Devolveram trigo na minha porta. Três sacos, com o selo da baronesa. O selo eu vou usar de peso de porta."
+			]
+		}
+	],
+	"folk_runner_altarrubra": [
+		{
+			"when": "crown:regencia",
+			"lines": [
+				"Tenho uma petição para o palácio desde o mês passado. Todo dia levo, todo dia trago. Já é da família."
+			]
+		},
+		{
+			"when": "crown:rainha",
+			"lines": [
+				"Entreguei uma petição e recebi resposta no mesmo dia. Fiquei sem saber o que fazer com a tarde."
+			]
+		}
+	],
+	"folk_grower_trigal": [
+		{
+			"when": "crown:regencia",
+			"lines": [
+				"Um saco para a coroa, um para quem leva o saco. Meu avô contava até dez e chegava em casa com nove."
+			]
+		},
+		{
+			"when": "crown:rainha",
+			"lines": [
+				"Contei outra vez: um saco para o celeiro, nove para casa. O décimo toque, o décimo saco. Dá para ensinar menino assim."
+			]
+		}
+	],
+	"folk_baker_trigal": [
+		{
+			"when": "crown:regencia",
+			"lines": [
+				"O caldo rende até onde a fila dobra a esquina. Depois da esquina, rende conversa."
+			]
+		},
+		{
+			"when": "done:final_court_altarrubra",
+			"lines": [
+				"Ela voltou. Pegou o fim da fila! Ninguém soube onde pôr as mãos."
+			]
+		},
+		{
+			"when": "crown:rainha",
+			"lines": [
+				"A moeda nova já chegou, com a rainha de cabelo curto. Olhei para o forno e para a moeda. Olhei de novo."
+			]
+		}
+	],
+	"folk_runner_trigal": [
+		{
+			"when": "crown:regencia",
+			"lines": [
+				"Em Altarrubra leem um edital por dia. Eu trago a notícia. Só não trago o papel, que papel eles contam."
+			]
+		}
+	],
+	"folk_baker_moinho": [
+		{
+			"when": "crown:regencia",
+			"lines": [
+				"Na hora em que sento para comer, falta farinha na tina. Falta sempre a mesma medida."
+			]
+		}
+	],
+	"folk_runner_moinho": [
+		{
+			"when": "crown:regencia",
+			"lines": [
+				"Mandaram perguntar quantos sacos temos. Respondi que range, a corda range."
+			]
+		}
+	],
+	"folk_grower_moinho": [
+		{
+			"when": "crown:rainha",
+			"lines": [
+				"O marco do nosso campo ninguém mexe. Mas depois das duas viúvas, todo mundo foi olhar o seu."
+			]
+		}
+	],
+	"stable_altarrubra": [
+		{
+			"when": "crown:regencia",
+			"greet": [
+				"Coudelaria Real de Altarrubra. O “Real” é porque a rainha comprou uma sela aqui, antes de sumir. Fiado.",
+				"Se ela voltar, não vou cobrar juros."
+			]
+		},
+		{
+			"when": "crown:rainha",
+			"greet": [
+				"Coudelaria Real de Altarrubra. A rainha pagou a sela! Com moeda de cobre, contada uma por uma.",
+				"Escolha com calma. Eles também estão escolhendo você."
+			]
+		}
+	],
+	"deed_altarrubra": [
+		{
+			"when": [
+				"done:trono_8"
+			],
+			"offer": "Guardei uma casa para quem devolvesse o sino à décima hora. O telhado é novo e o celeiro do vizinho nunca falta."
+		}
+	]
+}
