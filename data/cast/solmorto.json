@@ -46,7 +46,7 @@
 		"dialogue": "solmorto_bashir_fala",
 		"cell": [
 			134,
-			196
+			199
 		],
 		"when": [
 			"done:final_court_solmorto",
@@ -60,7 +60,7 @@
 		"dialogue": "solmorto_fiscal_fala",
 		"cell": [
 			154,
-			181
+			180
 		],
 		"when": [
 			"done:final_guilda_solmorto",
@@ -74,7 +74,7 @@
 		"dialogue": "solmorto_copeiro_fala",
 		"cell": [
 			154,
-			181
+			180
 		],
 		"when": [
 			"done:final_guilda_solmorto",
@@ -132,7 +132,7 @@
 		"look": "escorpiao_filho",
 		"dialogue": "escorpiao_filho_fala",
 		"cell": [
-			393,
+			390,
 			163
 		],
 		"when": "done:market_guilda_solmorto_1"
