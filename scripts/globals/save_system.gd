@@ -20,8 +20,8 @@ extends Node
 ## save. `is_default_path()` diz se é o padrão (as suítes de teste se recusam
 ## a rodar nesse caso). Sem argumento nem variável, nada muda.
 
-const SAVE_PATH := "user://save_slot_1.json"
-const SAVE_FILE_NAME := "save_slot_1.json"
+const SAVE_PATH := SaveLocation.DEFAULT
+const SAVE_FILE_NAME := SaveLocation.FILE_NAME
 const SLOT_COUNT := 3
 # Zero até o primeiro salvamento de uma partida nova.
 var active_slot := 0
@@ -51,8 +51,8 @@ const LEGACY_CLASS_SKILLS := {
 	"mage": {"elemental": 5, "holy": 4, "defense": 1},
 	"paladin": {"archery": 4, "holy": 3, "defense": 3},
 }
-const CMDLINE_ARG := "--save-path="
-const ENV_VAR := "TIBIA_SAVE_PATH"
+const CMDLINE_ARG := SaveLocation.ARG
+const ENV_VAR := SaveLocation.ENV_VAR
 
 ## Arquivo efetivamente usado (ver cabeçalho). Resolvido no _init.
 var save_path: String = SAVE_PATH
@@ -62,24 +62,9 @@ func _init() -> void:
 	if not is_default_path():
 		print("SaveSystem: usando save alternativo em ", save_path)
 
-## Calcula o arquivo de save a partir dos argumentos de usuário e do valor da
-## variável de ambiente (vazio = não definida). Sem efeitos colaterais.
+## Ver SaveLocation: o idioma precisa dela antes de este autoload existir.
 static func resolve_save_path(user_args: PackedStringArray, env_value: String) -> String:
-	var raw := ""
-	for arg in user_args:
-		if arg.begins_with(CMDLINE_ARG):
-			raw = arg.substr(CMDLINE_ARG.length()).strip_edges()
-	if raw.is_empty():
-		raw = env_value.strip_edges()
-	if raw.is_empty():
-		return SAVE_PATH
-	raw = raw.replace("\\", "/")
-	# Relativo vira relativo ao user:// (nunca grava dentro do projeto).
-	if raw.is_relative_path() and not raw.contains("://"):
-		raw = "user://" + raw
-	if raw.ends_with("/") or DirAccess.dir_exists_absolute(raw):
-		raw = raw.trim_suffix("/") + "/" + SAVE_FILE_NAME
-	return raw
+	return SaveLocation.resolve(user_args, env_value)
 
 func is_default_path() -> bool:
 	return save_path == SAVE_PATH
@@ -178,7 +163,7 @@ func restore_game(parsed: Dictionary, slot: int) -> bool:
 	var data: Dictionary = migrate(parsed)
 	last_load_notices.clear()
 	if bool(data.get("_talents_reset", false)):
-		last_load_notices.append(TALENTS_RESET_NOTICE)
+		last_load_notices.append(Lang.t(TALENTS_RESET_NOTICE))
 	if int(data.get("version", 0)) > SAVE_VERSION:
 		push_warning("SaveSystem.load_game: save de versão mais nova (%s vs %s) — tentando carregar mesmo assim." % [data.get("version"), SAVE_VERSION])
 	var player := _get_player()
@@ -214,9 +199,9 @@ func restore_game(parsed: Dictionary, slot: int) -> bool:
 	QuestLog.deserialize(data.get("quests", {}))
 	Story.deserialize(data.get("story"))
 	for id in Mounts.sync_rewards():
-		last_load_notices.append("%s agora é sua montaria, pela missão que você já tinha concluído." % Mounts.mount_name(id))
+		last_load_notices.append(Lang.t("%s agora é sua montaria, pela missão que você já tinha concluído.") % Mounts.mount_name(id))
 	if int(parsed.get("version", 1)) < 6 and QuestLog.get_status_string("crow_satchel") in ["active", "completable"]:
-		last_load_notices.append(WORKSHOP_MOVED_NOTICE)
+		last_load_notices.append(Lang.t(WORKSHOP_MOVED_NOTICE))
 	GameState.quest_flags = data.get("flags", {}).duplicate(true)
 	# v7: save antigo sem `legendaries` = nenhum lendário encontrado.
 	LegendaryRegistry.deserialize(data.get("legendaries", []))
@@ -233,9 +218,9 @@ func _place_moved_player(player: Node2D) -> void:
 	var spot := Geography.safe_cell(Grid.world_to_cell(player.global_position), player)
 	player.global_position = Grid.cell_to_world(spot["cell"])
 	player.grid_sync()
-	last_load_notices.append(WORLD_MOVED_NOTICE)
+	last_load_notices.append(Lang.t(WORLD_MOVED_NOTICE))
 	if not String(spot["settlement"]).is_empty():
-		last_load_notices.append("O lugar onde você estava mudou. Você foi levado para %s." % spot["settlement"])
+		last_load_notices.append(Lang.t("O lugar onde você estava mudou. Você foi levado para %s.") % spot["settlement"])
 
 ## Save de antes de uma construção nova: sai de dentro da parede.
 func _unstick(player: Node2D) -> void:

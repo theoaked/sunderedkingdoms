@@ -81,7 +81,7 @@ static func deserialize(saved: Dictionary) -> void:
 static func page(npc: NPC) -> Dictionary:
 	var event: RefCounted = npc.get("event")
 	if event == null or event.over:
-		return {"lines": ["..."], "choices": [{"label": "Até logo.", "action": "close"}]}
+		return {"lines": ["..."], "choices": [{"label": Lang.t("Até logo."), "action": "close"}]}
 	event.talking = true
 	return event.page(String(npc.get("role")))
 

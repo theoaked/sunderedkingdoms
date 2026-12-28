@@ -60,16 +60,16 @@ func toggle() -> void:
 func refusal() -> String:
 	var player := get_parent()
 	if Mounts.active.is_empty():
-		return "Você ainda não tem montaria. Procure um haras."
+		return Lang.t("Você ainda não tem montaria. Procure um haras.")
 	if player.stats.is_dead or player.is_dashing():
-		return "Agora não dá."
+		return Lang.t("Agora não dá.")
 	var map := WorldManager.get_current_map() as GameMap
 	if map and map.is_dungeon:
-		return "Nenhuma montaria entra em masmorra."
+		return Lang.t("Nenhuma montaria entra em masmorra.")
 	if indoors(player.get_cell()):
-		return "Dentro de casa, não."
+		return Lang.t("Dentro de casa, não.")
 	if _startled > 0.0:
-		return "%s ainda está de longe, com medo da briga." % Mounts.mount_name(Mounts.active)
+		return Lang.t("%s ainda está de longe, com medo da briga.") % Mounts.mount_name(Mounts.active)
 	return ""
 
 func call_mount() -> bool:
@@ -110,7 +110,7 @@ func remind() -> void:
 	if _reminded > 0.0:
 		return
 	_reminded = REMIND_TIME
-	EventBus.toast_requested.emit("Não dá para lutar montado. Desmonte com %s." % InputHints.hint("mount"))
+	EventBus.toast_requested.emit(Lang.t("Não dá para lutar montado. Desmonte com %s.") % InputHints.hint("mount"))
 
 func _on_hit() -> void:
 	_startled = CALM_TIME

@@ -118,13 +118,13 @@ func _button(caption: String, action: Callable, disabled := false, parent: Contr
 func _title() -> void:
 	GameAudio.set_ambience("forest")
 	_page(Callable())
-	var logo := _label("Reinos\nPartidos", 108, GOLD, true)
+	var logo := _label(Lang.t("Reinos\nPartidos"), 108, GOLD, true)
 	logo.add_theme_constant_override("line_spacing", -33)
 	_ornament()
-	var new_game := _button("Novo jogo", _launch.bind(0))
-	var load_game := _button("Carregar", open_slots.bind(false))
-	_button("Áudio", _audio_options)
-	_button("Sair", GameAudio.quit_game)
+	var new_game := _button(Lang.t("Novo jogo"), _launch.bind(0))
+	var load_game := _button(Lang.t("Carregar"), open_slots.bind(false))
+	_button(Lang.t("Áudio"), _audio_options)
+	_button(Lang.t("Sair"), GameAudio.quit_game)
 	var found := false
 	for slot in range(1, SaveSystem.SLOT_COUNT + 1):
 		if SaveSystem.has_save(slot):
@@ -137,12 +137,12 @@ func open_pause() -> void:
 	show()
 	UIPause.acquire(self)
 	_page(_resume)
-	_heading("Jogo pausado")
-	UIFocus.grab_deferred(_button("Continuar", _resume))
-	_button("Salvar jogo", open_slots.bind(true))
-	_button("Carregar", open_slots.bind(false))
-	_button("Opções", _options)
-	_button("Menu inicial", _confirm.bind("Voltar ao início?", "O progresso não salvo será perdido.", "Voltar ao início", _return_to_title, open_pause))
+	_heading(Lang.t("Jogo pausado"))
+	UIFocus.grab_deferred(_button(Lang.t("Continuar"), _resume))
+	_button(Lang.t("Salvar jogo"), open_slots.bind(true))
+	_button(Lang.t("Carregar"), open_slots.bind(false))
+	_button(Lang.t("Opções"), _options)
+	_button(Lang.t("Menu inicial"), _confirm.bind(Lang.t("Voltar ao início?"), Lang.t("O progresso não salvo será perdido."), Lang.t("Voltar ao início"), _return_to_title, open_pause))
 
 func _row(title: String) -> HBoxContainer:
 	var row := HBoxContainer.new()
@@ -162,11 +162,11 @@ func _option_button(row: HBoxContainer, text: String, action: Callable, width: i
 func _options() -> void:
 	_page(open_pause)
 	_panel.custom_minimum_size.x = 544
-	_heading("Opções")
-	var cross := _option_button(_row("Mostrar mira"), "", _toggle_crosshair, 210)
+	_heading(Lang.t("Opções"))
+	var cross := _option_button(_row(Lang.t("Mostrar mira")), "", _toggle_crosshair, 210)
 	cross.name = "Crosshair"
 	UIFocus.grab_deferred(cross)
-	var row := _row("Multiplicador de XP")
+	var row := _row(Lang.t("Multiplicador de XP"))
 	var less := _option_button(row, "−", _change_xp.bind(-1), 50)
 	less.name = "LessXP"
 	_repeat_while_held(less, _change_xp.bind(-1))
@@ -177,23 +177,23 @@ func _options() -> void:
 	more.name = "MoreXP"
 	_repeat_while_held(more, _change_xp.bind(1))
 	_label("", 22, MUTED).name = "Example"
-	_button("Áudio", _audio_options)
+	_button(Lang.t("Áudio"), _audio_options)
 	if DebugMode.enabled():
 		_ornament()
 		_option_button(_row("Godmode  (F12)"), "", _toggle_godmode, 210).name = "Godmode"
-		_label("Imortalidade, mana e vigor infinitos e abate em um golpe.", 22, MUTED)
-		_option_button(_row("Revelar todo o mapa"), "", _toggle_map, 210).name = "RevealMap"
-		_label("Mostra áreas ocultas sem alterar a exploração ou liberar viagens.", 22, MUTED)
-		_button("Recursos de teste", _resources)
-	_button("Voltar", open_pause)
+		_label(Lang.t("Imortalidade, mana e vigor infinitos e abate em um golpe."), 22, MUTED)
+		_option_button(_row(Lang.t("Revelar todo o mapa")), "", _toggle_map, 210).name = "RevealMap"
+		_label(Lang.t("Mostra áreas ocultas sem alterar a exploração ou liberar viagens."), 22, MUTED)
+		_button(Lang.t("Recursos de teste"), _resources)
+	_button(Lang.t("Voltar"), open_pause)
 	_update_options()
 
 func _audio_options() -> void:
 	var back := _title if startup else _options
 	_page(back)
 	_panel.custom_minimum_size.x = 445
-	_heading("Áudio")
-	var names := {"master": "Geral", "effects": "Efeitos", "interface": "Menus", "ambience": "Ambiente"}
+	_heading(Lang.t("Áudio"))
+	var names := {"master": Lang.t("Geral"), "effects": Lang.t("Efeitos"), "interface": "Menus", "ambience": Lang.t("Ambiente")}
 	for key in names:
 		var row := _row(names[key])
 		var less := _option_button(row, "−", _change_volume.bind(key, -5), 50)
@@ -205,27 +205,27 @@ func _audio_options() -> void:
 		value.name = "Value_" + key
 		_option_button(row, "+", _change_volume.bind(key, 5), 50).name = "More_" + key
 	_label("", 22, MUTED).name = "AudioStatus"
-	_button("Voltar", back)
+	_button(Lang.t("Voltar"), back)
 
 func _change_volume(key: String, step: int) -> void:
 	GameOptions.volumes[key] = clampi(GameOptions.volumes[key] + step, 0, 100)
 	_panel.find_child("Value_" + key, true, false).text = "%d%%" % GameOptions.volumes[key]
 	var saved := GameOptions.save_preferences()
-	_panel.get_node("AudioStatus").text = "" if saved else "Não foi possível salvar as preferências."
+	_panel.get_node("AudioStatus").text = "" if saved else Lang.t("Não foi possível salvar as preferências.")
 	if key == "effects":
 		GameAudio.play_fx("swing", -4)
 
 func _update_options() -> void:
-	_panel.find_child("Crosshair", true, false).text = "Sim" if GameOptions.show_crosshair else "Não"
+	_panel.find_child("Crosshair", true, false).text = Lang.t("Sim") if GameOptions.show_crosshair else Lang.t("Não")
 	_panel.find_child("Rate", true, false).text = GameOptions.rate_label()
-	_panel.get_node("Example").text = "A cada 100 XP de combate e missões, você recebe %d XP." % roundi(100 * GameOptions.xp_multiplier)
+	_panel.get_node("Example").text = Lang.t("A cada 100 XP de combate e missões, você recebe %d XP.") % roundi(100 * GameOptions.xp_multiplier)
 	_show_toggle("Godmode", DebugMode.godmode)
 	_show_toggle("RevealMap", DebugMode.reveal_map)
 
 func _show_toggle(id: String, active: bool) -> void:
 	var button := _panel.find_child(id, true, false) as Button
 	if button:
-		button.text = "Ligado" if active else "Desligado"
+		button.text = Lang.t("Ligado") if active else Lang.t("Desligado")
 		button.modulate = Color("98ffbc") if active else Color.WHITE
 
 func _toggle_map() -> void:
@@ -256,7 +256,7 @@ func _repeat_while_held(button: Button, action: Callable) -> void:
 func _save_options() -> void:
 	_update_options()
 	if not GameOptions.save_preferences():
-		_panel.get_node("Example").text = "Não foi possível gravar as preferências em disco."
+		_panel.get_node("Example").text = Lang.t("Não foi possível gravar as preferências em disco.")
 
 func _toggle_godmode() -> void:
 	DebugMode.toggle_godmode()
@@ -265,10 +265,10 @@ func _toggle_godmode() -> void:
 func _resources() -> void:
 	_page(_options)
 	_panel.custom_minimum_size.x = 680
-	_heading("Recursos de teste")
-	_label("Escolha quanto adicionar. Os valores entram no próximo save.", 23, MUTED)
+	_heading(Lang.t("Recursos de teste"))
+	_label(Lang.t("Escolha quanto adicionar. Os valores entram no próximo save."), 23, MUTED)
 	for category in ["Ouro", "Skills", "Talentos", "Níveis"]:
-		var row := _row(category)
+		var row := _row(Lang.t(category))
 		row.get_child(0).name = category
 		var amounts := [1, 5, 10, 50]
 		if category == "Ouro":
@@ -279,18 +279,18 @@ func _resources() -> void:
 			var b := _option_button(row, "+%d" % amount, _grant.bind(category, amount), 104)
 			b.name = category + str(amount)
 	_ornament()
-	_button("Adicionar itens lendários", _grant.bind("Lendários", 0))
+	_button(Lang.t("Adicionar itens lendários"), _grant.bind("Lendários", 0))
 	_label("", 24, GOLD).name = "Result"
-	_button("Voltar", _options)
+	_button(Lang.t("Voltar"), _options)
 	_update_totals()
 	UIFocus.focus_first(_panel)
 
 func _update_totals() -> void:
 	var player := get_tree().get_first_node_in_group("player")
-	_panel.find_child("Ouro", true, false).text = "Ouro   %d" % player.inventory.gold
-	_panel.find_child("Skills", true, false).text = "Skills livres   %d" % player.stats.skill_points
-	_panel.find_child("Talentos", true, false).text = "Talentos livres   %d" % PerkSystem.points
-	_panel.find_child("Níveis", true, false).text = "Nível   %d" % player.stats.level
+	_panel.find_child("Ouro", true, false).text = Lang.t("Ouro   %d") % player.inventory.gold
+	_panel.find_child("Skills", true, false).text = Lang.t("Skills livres   %d") % player.stats.skill_points
+	_panel.find_child("Talentos", true, false).text = Lang.t("Talentos livres   %d") % PerkSystem.points
+	_panel.find_child("Níveis", true, false).text = Lang.t("Nível   %d") % player.stats.level
 
 func _grant(category: String, amount: int) -> void:
 	var main := get_tree().current_scene
@@ -301,7 +301,7 @@ func _grant(category: String, amount: int) -> void:
 		"Talentos": main.debug_grant(player, 0, amount)
 		"Níveis": main.debug_add_levels(player, amount)
 		"Lendários": amount = main.debug_grant_legendaries(player)
-	_panel.get_node("Result").text = "%s  +%d" % [category, amount]
+	_panel.get_node("Result").text = "%s  +%d" % [Lang.t(category), amount]
 	_update_totals()
 
 func _resume() -> void:
@@ -317,7 +317,7 @@ func open_slots(saving: bool) -> void:
 		UIPause.acquire(self)
 	_page(_title if startup else open_pause)
 	_panel.custom_minimum_size.x = 456
-	_heading("Salvar jogo" if saving else "Carregar jogo")
+	_heading(Lang.t("Salvar jogo") if saving else Lang.t("Carregar jogo"))
 	var focus: Button
 	for slot in range(1, SaveSystem.SLOT_COUNT + 1):
 		var exists := SaveSystem.has_save(slot)
@@ -329,21 +329,21 @@ func open_slots(saving: bool) -> void:
 		var number := _label("%02d" % slot, 42, GOLD if valid else MUTED, true, b)
 		number.position = Vector2(4, 19)
 		number.size = Vector2(70, 52)
-		var summary := "Arquivo inválido" if exists else "Espaço vazio"
-		var details := "Disponível para salvar" if saving else "Sem partida disponível"
+		var summary := Lang.t("Arquivo inválido") if exists else Lang.t("Espaço vazio")
+		var details := Lang.t("Disponível para salvar") if saving else Lang.t("Sem partida disponível")
 		if valid:
 			var hero := PlayerClassDB.archetype_name(String(data.get("class", "")))
 			var level := int(data.player.stats.get("level", 1))
-			summary = "%s  ·  Nível %d" % [hero if not hero.is_empty() else "Aventureiro", level]
+			summary = Lang.t("%s  ·  Nível %d") % [hero if not hero.is_empty() else Lang.t("Aventureiro"), level]
 			if not startup and slot == SaveSystem.active_slot:
-				summary += "  ·  Atual"
-			var place := String(data.get("map_name", data.get("world", {}).get("map_id", "Reinos Partidos")))
+				summary += Lang.t("  ·  Atual")
+			var place := String(data.get("map_name", data.get("world", {}).get("map_id", Lang.t("Reinos Partidos"))))
 			details = place + "   /   " + _date(data, slot)
 		_slot_text(b, summary, 27, 14, IVORY if valid or saving else MUTED)
 		_slot_text(b, details, 21, 51, MUTED)
 		if not b.disabled and (not focus or (not startup and slot == SaveSystem.active_slot)):
 			focus = b
-	var back := _button("Voltar", _back)
+	var back := _button(Lang.t("Voltar"), _back)
 	UIFocus.grab_deferred(focus if focus else back)
 
 func _slot_text(b: Button, value: String, size: int, y: int, color: Color) -> void:
@@ -363,22 +363,22 @@ func _date(data: Dictionary, slot: int) -> String:
 func _select(slot: int, saving: bool) -> void:
 	if saving:
 		if SaveSystem.has_save(slot):
-			_confirm("Sobrescrever?", "A partida do espaço %02d será substituída." % slot,
-				"Salvar por cima", _save.bind(slot), open_slots.bind(true))
+			_confirm(Lang.t("Sobrescrever?"), Lang.t("A partida do espaço %02d será substituída.") % slot,
+				Lang.t("Salvar por cima"), _save.bind(slot), open_slots.bind(true))
 		else:
 			_save(slot)
 	elif startup:
 		_launch(slot)
 	else:
-		_confirm("Carregar %02d?" % slot, "O progresso não salvo será perdido.",
-			"Carregar partida", _launch.bind(slot), open_slots.bind(false))
+		_confirm(Lang.t("Carregar %02d?") % slot, Lang.t("O progresso não salvo será perdido."),
+			Lang.t("Carregar partida"), _launch.bind(slot), open_slots.bind(false))
 
 func _confirm(title: String, warning: String, accept: String, action: Callable, cancel: Callable) -> void:
 	_page(cancel)
 	_heading(title)
 	_label(warning, 24, IVORY)
 	_button(accept, action)
-	UIFocus.grab_deferred(_button("Cancelar", cancel))
+	UIFocus.grab_deferred(_button(Lang.t("Cancelar"), cancel))
 
 func _save(slot: int) -> void:
 	if SaveSystem.save_game(slot):
@@ -386,7 +386,7 @@ func _save(slot: int) -> void:
 		EventBus.game_saved.emit()
 	else:
 		open_slots(true)
-		_label("Falha ao gravar. Verifique a pasta de saves.", 22, GOLD)
+		_label(Lang.t("Falha ao gravar. Verifique a pasta de saves."), 22, GOLD)
 
 func _launch(slot: int) -> void:
 	if _busy:
@@ -394,11 +394,11 @@ func _launch(slot: int) -> void:
 	var data := SaveSystem.read_slot(slot) if slot > 0 else {}
 	if slot > 0 and data.is_empty():
 		open_slots(false)
-		_label("Não foi possível ler a partida.", 22, GOLD)
+		_label(Lang.t("Não foi possível ler a partida."), 22, GOLD)
 		return
 	_busy = true
 	_page(Callable())
-	_label("Carregando…", 38, GOLD)
+	_label(Lang.t("Carregando…"), 38, GOLD)
 	await get_tree().process_frame
 	await get_tree().process_frame
 	var game := (load("res://scenes/main.tscn") as PackedScene).instantiate()

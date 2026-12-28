@@ -2836,7 +2836,7 @@
 			},
 			"wa_blood_pact": {
 				"name": "Pacto de Sangue",
-				"description": "Mais dano mágico ao custo de HP. Por rank: +4% dano mágico, +-4 HP máximo.",
+				"description": "Mais dano mágico ao custo de HP. Por rank: +4% dano mágico, -4 HP máximo.",
 				"type": "passive",
 				"skill": "shadow",
 				"effects": {

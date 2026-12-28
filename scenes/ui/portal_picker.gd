@@ -8,7 +8,7 @@ extends CanvasLayer
 signal chosen(dest: Dictionary)
 signal cancelled
 
-const TYPE_NAMES := {"city": "cidade", "village": "vilarejo", "port": "porto", "ruin": "ruínas"}
+static var TYPE_NAMES := Lang.dict({"city": "cidade", "village": "vilarejo", "port": "porto", "ruin": "ruínas"})
 const TYPE_ORDER := {"city": 0, "port": 1, "village": 2, "ruin": 3}
 
 var _list: VBoxContainer
@@ -39,7 +39,7 @@ func open(dests: Array) -> void:
 	box.add_theme_constant_override("separation", 6)
 	panel.add_child(box)
 	var title := Label.new()
-	title.text = "Portal — escolha o destino"
+	title.text = Lang.t("Portal — escolha o destino")
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	box.add_child(title)
 	var scroll := ScrollContainer.new()
@@ -58,7 +58,7 @@ func open(dests: Array) -> void:
 		_list.add_child(b)
 		buttons.append(b)
 	var cancel := Button.new()
-	cancel.text = "Cancelar (Esc / B)"
+	cancel.text = Lang.t("Cancelar (Esc / B)")
 	cancel.pressed.connect(_cancel)
 	box.add_child(cancel)
 	var ui_pause: Script = load("res://scenes/ui/ui_pause.gd")

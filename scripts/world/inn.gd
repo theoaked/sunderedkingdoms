@@ -6,7 +6,7 @@ extends RefCounted
 ##
 ## O quarto fica em `Housing.rents`; dormir é com a cama (scripts/world/bed.gd).
 
-const WELCOME := {
+static var WELCOME := Lang.dict({
 	"bastiao": "Bem-vindo ao Galho Dourado. Tem sopa no fogo e lençol limpo nas camas.",
 	"altarrubra": "Entre, entre! No Feixe de Trigo ninguém dorme de estômago vazio.",
 	"porto_bruma": "A Âncora Seca recebe marujo e andarilho. Só não reclame do barulho do cais.",
@@ -29,7 +29,7 @@ const WELCOME := {
 	"pinhal": "Bata a neve dos ombros. O caldo está no fogo desde a primeira geada.",
 	"nevasca": "Aberto? Está. É que a porta só destranca para quem bate três vezes. O frio bate uma.",
 	"lareira": "Esta brasa é mais velha que eu. Ninguém nesta casa deixou apagar.",
-}
+})
 
 ## Peças e provisões que o viajante expõe por dia.
 const GEAR_COUNT := 8
@@ -45,38 +45,38 @@ static func page(npc: NPC) -> Dictionary:
 	var choices: Array = []
 	_offer_room(npc, city, lines, choices)
 	if Housing.residence == city:
-		lines.append("Sua residência é aqui. Onde quer que esteja, volte com %s." % InputHints.hint("recall"))
+		lines.append(Lang.t("Sua residência é aqui. Onde quer que esteja, volte com %s.") % InputHints.hint("recall"))
 	else:
-		choices.append({"label": "Fazer de %s a minha residência" % Travel.stop_name(city), "action": "page", "arg": "home"})
-	choices.append({"label": "Até logo.", "action": "close"})
+		choices.append({"label": Lang.t("Fazer de %s a minha residência") % Travel.stop_name(city), "action": "page", "arg": "home"})
+	choices.append({"label": Lang.t("Até logo."), "action": "close"})
 	return {"lines": lines, "choices": choices}
 
 static func _offer_room(npc: NPC, city: String, lines: Array, choices: Array) -> void:
 	if Housing.has_room(city):
-		lines.append("Seu quarto está pago até o meio-dia de %s. Escolha uma cama livre e descanse." % _checkout_day(city))
+		lines.append(Lang.t("Seu quarto está pago até o meio-dia de %s. Escolha uma cama livre e descanse.") % _checkout_day(city))
 		return
 	var price := Housing.rent_price(city)
 	if price == 0:
-		lines.append("Para quem defende a cidade, o quarto é por conta da casa até o meio-dia de amanhã. Dormir numa boa cama dá +10% de XP por 24 horas.")
+		lines.append(Lang.t("Para quem defende a cidade, o quarto é por conta da casa até o meio-dia de amanhã. Dormir numa boa cama dá +10% de XP por 24 horas."))
 	else:
-		lines.append("O quarto custa %d de ouro e vale até o meio-dia de amanhã. Quem dorme numa boa cama acorda disposto: +10%% de XP por 24 horas." % price)
+		lines.append(Lang.t("O quarto custa %d de ouro e vale até o meio-dia de amanhã. Quem dorme numa boa cama acorda disposto: +10%% de XP por 24 horas.") % price)
 	if not GameClock.can_sleep():
-		lines.append("Mas você acordou faz pouco. O sono só volta 12 horas depois da última cama.")
+		lines.append(Lang.t("Mas você acordou faz pouco. O sono só volta 12 horas depois da última cama."))
 	var gold := _gold(npc)
 	if gold < price:
-		lines.append("Para o quarto, faltam %d de ouro." % (price - gold))
+		lines.append(Lang.t("Para o quarto, faltam %d de ouro.") % (price - gold))
 	else:
-		choices.append({"label": "Alugar um quarto · %d de ouro" % price if price > 0 else "Pegar a chave do quarto", "action": "page", "arg": "rent"})
+		choices.append({"label": Lang.t("Alugar um quarto · %d de ouro") % price if price > 0 else Lang.t("Pegar a chave do quarto"), "action": "page", "arg": "rent"})
 
 static func choose(npc: NPC, arg: Variant) -> bool:
 	var place := npc.npc_id.trim_prefix("inn_keeper_")
 	if arg != "home":
 		return arg == "rent" and Housing.rent(place)
-	EventBus.toast_requested.emit("Sua residência agora é %s." % Travel.stop_name(place))
+	EventBus.toast_requested.emit(Lang.t("Sua residência agora é %s.") % Travel.stop_name(place))
 	return Housing.set_residence(place)
 
 static func _checkout_day(city: String) -> String:
-	return "hoje" if Housing.rented_left(city) < GameClock.DAY - fposmod(GameClock.minutes, GameClock.DAY) else "amanhã"
+	return Lang.t("hoje") if Housing.rented_left(city) < GameClock.DAY - fposmod(GameClock.minutes, GameClock.DAY) else Lang.t("amanhã")
 
 static func _gold(npc: Node) -> int:
 	var player := npc.get_tree().get_first_node_in_group("player")
@@ -111,7 +111,7 @@ static func trader_shop(shop_id: String, shops: Dictionary) -> Dictionary:
 	var stock: Array = []
 	for item: String in _draw(goods, GOODS_COUNT, rng) + _draw(gear, GEAR_COUNT, rng):
 		stock.append({"item_id": item, "price": int(ceilf(prices[item] * MARKUP / 5.0)) * 5})
-	return {"name": "Mercadorias de longe", "sell_price_ratio": 0.5, "stock": stock}
+	return {"name": Lang.t("Mercadorias de longe"), "sell_price_ratio": 0.5, "stock": stock}
 
 ## Cidade de uma loja de mercado de equipamento ou poções ("" = outra loja).
 static func _market_city(shop_id: String) -> String:

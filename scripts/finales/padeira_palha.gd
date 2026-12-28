@@ -32,15 +32,15 @@ func shelters() -> Array:
 
 func on_start() -> void:
 	for i in TABLES.size():
-		var p := add_point(center + TABLES[i], "cups", "Liberar uma porção", "Mesa baixa", _on_table.bind(i))
+		var p := add_point(center + TABLES[i], "cups", Lang.t("Liberar uma porção"), Lang.t("Mesa baixa"), _on_table.bind(i))
 		_tables.append(p)
 	_close(3)
-	say("Ela varre tudo para o cofre. Abrigue-se atrás das mesas baixas!")
+	say(Lang.t("Ela varre tudo para o cofre. Abrigue-se atrás das mesas baixas!"))
 
 func on_phase(_n: int) -> void:
 	_close(2)
 	summon("final_cao_cinza", 1)
-	say("A palha se fecha. Faltam duas porções!")
+	say(Lang.t("A palha se fecha. Faltam duas porções!"))
 
 func _close(portions: int) -> void:
 	shield(true)
@@ -73,7 +73,7 @@ func on_tick(delta: float) -> void:
 		if _back <= 0.0:
 			move_boss(center + EMBER + Vector2i(0, 1))
 			_close(1)
-			say("Ela voltou ao forno e a palha se fechou. Falta uma porção!")
+			say(Lang.t("Ela voltou ao forno e a palha se fechou. Falta uma porção!"))
 	_burn -= delta
 	if _burn <= 0.0:
 		_burn = 5.0 - 0.6 * phase
@@ -103,7 +103,7 @@ func _swept() -> void:
 	for i in _tables.size():
 		if not i in _served:
 			_tables[i].rearm()
-	say("A vassoura passou. Libere uma porção!")
+	say(Lang.t("A vassoura passou. Libere uma porção!"))
 
 func _on_table(_p: QuestPoint, i: int) -> void:
 	if not is_shielded():
@@ -114,22 +114,22 @@ func _on_table(_p: QuestPoint, i: int) -> void:
 	_clear_tables()
 	_next = minf(_next, 1.0)
 	if _fed < _need:
-		say("Ouve-se mastigar. Faltam %d." % (_need - _fed))
+		say(Lang.t("Ouve-se mastigar. Faltam %d.") % (_need - _fed))
 		return
 	shield(false)
 	stun(4.0)
 	_back = RETURN
-	_ember = add_point(center + EMBER, "campfire", "Apagar a brasa", "Brasa da palha", _on_ember, 1.0)
-	say("A palha se abriu. Ataque, e apague a brasa antes que ela volte ao forno!")
+	_ember = add_point(center + EMBER, "campfire", Lang.t("Apagar a brasa"), Lang.t("Brasa da palha"), _on_ember, 1.0)
+	say(Lang.t("A palha se abriu. Ataque, e apague a brasa antes que ela volte ao forno!"))
 
 func _on_ember(_p: QuestPoint) -> void:
 	_drop_ember()
 	_back = 0.0
 	stun(3.0)
-	say("A brasa apagou. Ela não tem para onde voltar!")
+	say(Lang.t("A brasa apagou. Ela não tem para onde voltar!"))
 
 func on_end() -> void:
-	say("O avental cai vazio. Em volta das mesas, os bancos se arrastam para mais perto.")
+	say(Lang.t("O avental cai vazio. Em volta das mesas, os bancos se arrastam para mais perto."))
 
 func auto_play(p: Node2D) -> void:
 	if _sweeping:

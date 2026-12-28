@@ -5,7 +5,7 @@ extends VBoxContainer
 
 const BAD := Color(1.0, 0.62, 0.5)
 const GOOD := Color(0.75, 0.93, 1.0)
-const KINDS := {"stun": "Atordoado", "root": "Preso", "slow": "Lento", "poison": "Envenenado"}
+static var KINDS := Lang.dict({"stun": "Atordoado", "root": "Preso", "slow": "Lento", "poison": "Envenenado"})
 
 var player: Node
 
@@ -45,7 +45,7 @@ static func lines_of(who: Node) -> Array:
 			out.append(["%s · %d s" % [KINDS[kind], ceili(who.ailments.left(kind))], BAD])
 	var shield: int = who.stats.barrier()
 	if shield > 0:
-		out.append(["Barreira %d · %d s" % [shield, ceili(who.stats.barrier_left())], GOOD])
+		out.append([Lang.t("Barreira %d · %d s") % [shield, ceili(who.stats.barrier_left())], GOOD])
 	for r: Dictionary in who.triggers.running():
 		out.append(["%s · %d s" % [ItemDB.get_item(r.item).name, ceili(r.left)], GOOD])
 	return out

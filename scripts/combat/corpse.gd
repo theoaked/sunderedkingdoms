@@ -79,11 +79,11 @@ func is_empty() -> bool:
 	return loot.is_empty()
 
 func get_mob_name() -> String:
-	return String(MobDB.get_mob(mob_id).get("name", mob_id)) if not mob_id.is_empty() else "Criatura"
+	return String(MobDB.get_mob(mob_id).get("name", mob_id)) if not mob_id.is_empty() else Lang.t("Criatura")
 
 ## Texto curto de prompt ("Saquear Rato") — pra HUD/marcadores.
 func get_interact_label() -> String:
-	return "Saquear %s" % get_mob_name()
+	return Lang.t("Saquear %s") % get_mob_name()
 
 func interact(_player: Node = null) -> void:
 	EventBus.loot_requested.emit(self)

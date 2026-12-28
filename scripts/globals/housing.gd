@@ -165,19 +165,19 @@ static func _cells(rect: Rect2i) -> Array[Vector2i]:
 func place_refusal(city: String, kind: String, cell: Vector2i, facing: String, except := {}) -> String:
 	var lot := house(city)
 	if lot.is_empty() or not owns(city):
-		return "Esta casa não é sua."
+		return Lang.t("Esta casa não é sua.")
 	var interior: Rect2i = lot.interior
 	var area := Rect2i(cell, FurnitureArt.size(kind, facing))
 	if not interior.encloses(area):
-		return "Não cabe aqui."
+		return Lang.t("Não cabe aqui.")
 	for piece: Dictionary in pieces(city):
 		if not is_same(piece, except) and (piece.kind == "rug") == (kind == "rug") and rect_of(piece).intersects(area):
-			return "Já há um móvel aqui."
+			return Lang.t("Já há um móvel aqui.")
 	if kind == "rug":
 		return ""
 	var entry := _entry(lot)
 	if area.has_point(entry):
-		return "Bloqueia a porta."
+		return Lang.t("Bloqueia a porta.")
 	if not FurnitureArt.info(kind).solid:
 		return ""
 	var blocked := {}
@@ -185,7 +185,7 @@ func place_refusal(city: String, kind: String, cell: Vector2i, facing: String, e
 		blocked[c] = true
 	for c in _cells(area):
 		if Grid.is_occupied(c) or _pickup_at(c):
-			return IN_THE_WAY
+			return Lang.t(IN_THE_WAY)
 		blocked[c] = true
 	var reached := {entry: true}
 	var queue: Array[Vector2i] = [entry]
@@ -197,7 +197,7 @@ func place_refusal(city: String, kind: String, cell: Vector2i, facing: String, e
 				reached[next] = true
 				queue.append(next)
 	if reached.size() + blocked.size() < interior.get_area():
-		return "Fecha a passagem para uma parte da casa."
+		return Lang.t("Fecha a passagem para uma parte da casa.")
 	return ""
 
 ## Item largado no chão, que ficaria preso debaixo do móvel.
@@ -216,7 +216,7 @@ func place(city: String, item_id: String, cell: Vector2i, facing: String) -> Str
 	var item := ItemDB.get_item(item_id)
 	var inv := _inventory()
 	if item.get("type") != "furniture" or inv == null or not inv.has_item(item_id):
-		return "Você não tem este móvel."
+		return Lang.t("Você não tem este móvel.")
 	var refusal := place_refusal(city, item.kind, cell, facing)
 	if refusal.is_empty():
 		pieces(city).append(_new_piece(item.kind, item.style, cell, facing))
@@ -237,11 +237,11 @@ func pick_up(city: String, piece: Dictionary) -> String:
 	var inv := _inventory()
 	var index := index_of(city, piece)
 	if inv == null or index < 0:
-		return "Este móvel não está mais aqui."
+		return Lang.t("Este móvel não está mais aqui.")
 	var load_out: Array = [{"item_id": item_of(piece), "count": 1}]
 	load_out.append_array(contents(piece))
 	if not inv.can_fit_all(load_out):
-		return "Falta espaço na mochila para o móvel%s." % ("" if load_out.size() == 1 else " e o que está nele")
+		return Lang.t("Falta espaço na mochila para o móvel%s.") % ("" if load_out.size() == 1 else Lang.t(" e o que está nele"))
 	pieces(city).remove_at(index)
 	for entry: Dictionary in load_out:
 		inv.add_item(entry.item_id, entry.count)
@@ -301,9 +301,9 @@ static func _stack(item_id: String) -> int:
 func store(city: String, piece: Dictionary, item_id: String, count := 1) -> String:
 	var inv := _inventory()
 	if inv == null or count <= 0 or index_of(city, piece) < 0 or not inv.has_item(item_id, count):
-		return "Você não tem este item."
+		return Lang.t("Você não tem este item.")
 	if not can_leave(item_id):
-		return "Este item precisa ficar com você."
+		return Lang.t("Este item precisa ficar com você.")
 	var before := int(piece.items.get(item_id, 0))
 	piece.items[item_id] = before + count
 	if used_slots(piece) > storage_of(piece.kind):
@@ -311,7 +311,7 @@ func store(city: String, piece: Dictionary, item_id: String, count := 1) -> Stri
 			piece.items[item_id] = before
 		else:
 			piece.items.erase(item_id)
-		return "Não há espaço para isso aqui."
+		return Lang.t("Não há espaço para isso aqui.")
 	inv.remove_item(item_id, count)
 	furnished.emit(city)
 	return ""
@@ -321,9 +321,9 @@ func take(city: String, piece: Dictionary, item_id: String, count := 1) -> Strin
 	var inv := _inventory()
 	var stored := int(piece.items.get(item_id, 0))
 	if inv == null or index_of(city, piece) < 0 or count <= 0 or count > stored:
-		return "Este item não está mais aqui."
+		return Lang.t("Este item não está mais aqui.")
 	if not inv.can_fit_all([{"item_id": item_id, "count": count}]):
-		return "Sem espaço na mochila para essa quantidade."
+		return Lang.t("Sem espaço na mochila para essa quantidade.")
 	if stored == count:
 		piece.items.erase(item_id)
 	else:
@@ -343,9 +343,9 @@ static func can_show(piece: Dictionary, slot: int, item_id: String) -> bool:
 func show_item(city: String, piece: Dictionary, slot: int, item_id: String) -> String:
 	var inv := _inventory()
 	if inv == null or index_of(city, piece) < 0 or slot < 0 or slot >= piece.shown.size():
-		return "Este móvel não está mais aqui."
+		return Lang.t("Este móvel não está mais aqui.")
 	if not item_id.is_empty() and (not inv.has_item(item_id) or not can_show(piece, slot, item_id)):
-		return "Este item não pode ficar aqui."
+		return Lang.t("Este item não pode ficar aqui.")
 	var before: String = piece.shown[slot]
 	# A troca libera o espaço do item que sai da mochila.
 	var bag := inv.slots.duplicate(true)
@@ -353,7 +353,7 @@ func show_item(city: String, piece: Dictionary, slot: int, item_id: String) -> S
 		_take_one(inv.slots, item_id)
 	if not before.is_empty() and not inv.can_fit_all([{"item_id": before, "count": 1}]):
 		inv.slots = bag
-		return "Sem espaço na mochila."
+		return Lang.t("Sem espaço na mochila.")
 	piece.shown[slot] = item_id
 	if before.is_empty():
 		inv.changed.emit()
@@ -394,11 +394,11 @@ func rent(city: String) -> bool:
 func bed_refusal(cell: Vector2i) -> String:
 	var city := house_at(cell)
 	if not city.is_empty():
-		return "" if owns(city) else "Esta casa está à venda. Fale com quem governa a cidade."
+		return "" if owns(city) else Lang.t("Esta casa está à venda. Fale com quem governa a cidade.")
 	city = inn_at(cell)
 	if not city.is_empty():
-		return "" if has_room(city) else "Alugue um quarto com o estalajadeiro para dormir aqui."
-	return "Esta cama tem dono."
+		return "" if has_room(city) else Lang.t("Alugue um quarto com o estalajadeiro para dormir aqui.")
+	return Lang.t("Esta cama tem dono.")
 
 # -------------------------------------------------------------- residência
 
@@ -468,7 +468,7 @@ func _restore_piece(city: String, entry: Dictionary) -> void:
 		elif not shown[i].is_empty():
 			_lose(shown[i], 1)
 	if known and facing in FACINGS \
-			and place_refusal(city, kind, piece.cell, facing) in ["", IN_THE_WAY]:
+			and place_refusal(city, kind, piece.cell, facing) in ["", Lang.t(IN_THE_WAY)]:
 		pieces(city).append(piece)
 		return
 	_lose(item_of(piece), 1)
@@ -490,7 +490,7 @@ func _return_lost() -> void:
 			returned = true
 	if returned:
 		inv.changed.emit()
-		EventBus.toast_requested.emit("O que não coube mais na sua casa está no banco.")
+		EventBus.toast_requested.emit(Lang.t("O que não coube mais na sua casa está no banco."))
 
 func reset() -> void:
 	deserialize({})

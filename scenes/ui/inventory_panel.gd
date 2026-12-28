@@ -61,9 +61,9 @@ const DOLL_CAPTION_W := 84.0
 ## Altura (no quadro do boneco) onde fica o meio da arte do personagem.
 const DOLL_FIGURE_Y := 166.0
 const SORT_MODES := ["type", "name", "rarity", "value"]
-const SORT_NAMES := {"type": "Tipo", "name": "Nome", "rarity": "Raridade", "value": "Valor"}
+static var SORT_NAMES := Lang.dict({"type": "Tipo", "name": "Nome", "rarity": "Raridade", "value": "Valor"})
 const FILTERS := ["all", "equip", "use", "misc", "quest"]
-const FILTER_NAMES := {"all": "Tudo", "equip": "Equipáveis", "use": "Consumíveis", "misc": "Materiais", "quest": "Missão"}
+static var FILTER_NAMES := Lang.dict({"all": "Tudo", "equip": "Equipáveis", "use": "Consumíveis", "misc": "Materiais", "quest": "Missão"})
 const DROP_CONFIRM_TIME := 3.0
 const ROW_SELECTED_BG := Color(0.55, 0.36, 0.12, 0.30)
 const ROW_HOVER_BG := Color(0.47, 0.33, 0.16, 0.16)
@@ -281,7 +281,7 @@ func _build() -> void:
 	top.add_child(_bag_label)
 	_sort_btn = Button.new()
 	_sort_btn.name = "Sort"
-	_sort_btn.tooltip_text = "Trocar a ordem da lista (Y no controle)"
+	_sort_btn.tooltip_text = Lang.t("Trocar a ordem da lista (Y no controle)")
 	_sort_btn.pressed.connect(cycle_sort)
 	top.add_child(_sort_btn)
 	var filters := HBoxContainer.new()
@@ -322,7 +322,7 @@ func _build() -> void:
 	_content.add_child(center)
 	var eq_title := Label.new()
 	eq_title.theme_type_variation = &"HeaderLabel"
-	eq_title.text = "Equipamento"
+	eq_title.text = Lang.t("Equipamento")
 	eq_title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	center.add_child(eq_title)
 	var doll_frame := PanelContainer.new()
@@ -351,7 +351,7 @@ func _build() -> void:
 	details = ItemDetails.new()
 	details.custom_minimum_size = Vector2(300, 0)
 	details.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	details.set_hint("Selecione um item da mochila ou do boneco para ver os detalhes e comparar com o que está equipado.")
+	details.set_hint(Lang.t("Selecione um item da mochila ou do boneco para ver os detalhes e comparar com o que está equipado."))
 	right.add_child(details)
 	_sel_label = Label.new()
 	_sel_label.theme_type_variation = &"MutedLabel"
@@ -368,8 +368,8 @@ func _build() -> void:
 	actions.add_child(_use_btn)
 	_offhand_btn = Button.new()
 	_offhand_btn.name = "Offhand"
-	_offhand_btn.text = "Mão oposta"
-	_offhand_btn.tooltip_text = "Equipar esta faca na mão oposta (R / R3)"
+	_offhand_btn.text = Lang.t("Mão oposta")
+	_offhand_btn.tooltip_text = Lang.t("Equipar esta faca na mão oposta (R / R3)")
 	_offhand_btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_offhand_btn.pressed.connect(equip_selected_offhand)
 	_offhand_btn.visible = false
@@ -386,7 +386,7 @@ func _build() -> void:
 	_quick_row.visible = false
 	right.add_child(_quick_row)
 	var ql := Label.new()
-	ql.text = "Poção rápida:"
+	ql.text = Lang.t("Poção rápida:")
 	ql.theme_type_variation = &"MutedLabel"
 	_quick_row.add_child(ql)
 	for i in Inventory.QUICK_COUNT:
@@ -399,7 +399,7 @@ func _build() -> void:
 	var hint := Label.new()
 	hint.theme_type_variation = &"MutedLabel"
 	hint.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	hint.text = "A / Enter / duplo clique: usar · R / R3: outro anel ou faca na mão oposta · X / Delete: soltar · Y: ordenar"
+	hint.text = Lang.t("A / Enter / duplo clique: usar · R / R3: outro anel ou faca na mão oposta · X / Delete: soltar · Y: ordenar")
 	right.add_child(hint)
 	_refresh_actions()
 
@@ -526,9 +526,9 @@ func _refresh() -> void:
 	for s: Dictionary in inventory.slots:
 		if not s.is_empty():
 			used += 1
-	_bag_label.text = "Mochila  %d / %d" % [used, inventory.slots.size()]
-	_sort_btn.text = "Ordenar: %s" % SORT_NAMES[sort_mode]
-	_gold_label.text = "Ouro: %d" % inventory.gold
+	_bag_label.text = Lang.t("Mochila  %d / %d") % [used, inventory.slots.size()]
+	_sort_btn.text = Lang.t("Ordenar: %s") % SORT_NAMES[sort_mode]
+	_gold_label.text = Lang.t("Ouro: %d") % inventory.gold
 	var seen: Dictionary = {}
 	var entries := list_entries()
 	for e: Dictionary in entries:
@@ -539,7 +539,7 @@ func _refresh() -> void:
 	if entries.is_empty():
 		var empty := Label.new()
 		empty.theme_type_variation = &"MutedLabel"
-		empty.text = "Nada aqui." if used > 0 else "A mochila está vazia."
+		empty.text = Lang.t("Nada aqui.") if used > 0 else Lang.t("A mochila está vazia.")
 		empty.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		empty.custom_minimum_size = Vector2(0, 60)
 		empty.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
@@ -630,13 +630,13 @@ static func item_summary(item_id: String) -> Dictionary:
 	var t := String(item.get("type", "misc"))
 	if ItemDB.is_equipable(item_id):
 		var eq := ItemDB.get_equip(item_id)
-		var parts: Array[String] = [String(Equipment.SLOT_NAMES.get(String(eq.get("slot", "")), "Equipável"))]
+		var parts: Array[String] = [String(Equipment.SLOT_NAMES.get(String(eq.get("slot", "")), Lang.t("Equipável")))]
 		if t == "ring":
-			parts[0] = "Anel"
+			parts[0] = Lang.t("Anel")
 		# v11: arma/mão oposta mostram o tipo e as mãos ("Faca · 1 mão").
 		var wt := WeaponTypes.type_name(item_id)
 		if not wt.is_empty():
-			var hands := "mão oposta" if String(eq.get("slot", "")) == "shield" else ("2 mãos" if WeaponTypes.is_two_handed(item_id) else "1 mão")
+			var hands := Lang.t("mão oposta") if String(eq.get("slot", "")) == "shield" else (Lang.t("2 mãos") if WeaponTypes.is_two_handed(item_id) else Lang.t("1 mão"))
 			parts = [wt, hands]
 		var st := ItemDB.equip_stats(item_id)
 		for k: String in st:
@@ -649,17 +649,17 @@ static func item_summary(item_id: String) -> Dictionary:
 				parts.append("%s %s%s" % [row["label"], "+" if d > 0.0 else "-",
 					ItemDB._pct(absf(d)) if bool(row["pct"]) else ItemDB._num(absf(d))])
 		if ItemDB.is_legendary(item_id):
-			parts.append("Lendário")
+			parts.append(Lang.t("Lendário"))
 		return {"text": " · ".join(parts), "bad": false}
 	var effect: Dictionary = item.get("use_effect", {})
 	if not effect.is_empty():
-		return {"text": "Consumível · " + ItemDB.describe_use_effect(effect), "bad": false}
+		return {"text": Lang.t("Consumível · ") + ItemDB.describe_use_effect(effect), "bad": false}
 	var type_name := String(ItemDB.TYPE_NAMES.get(t, "Item"))
 	if t == "furniture":
 		return {"text": "%s · %s" % [type_name, HousePiece.describe(item.kind)], "bad": false}
 	if t == "quest":
 		return {"text": type_name, "bad": false}
-	return {"text": "%s · vende por %d g" % [type_name, ItemDB.sell_price(item_id)], "bad": false}
+	return {"text": Lang.t("%s · vende por %d g") % [type_name, ItemDB.sell_price(item_id)], "bad": false}
 
 # --- Equipamento / boneco ----------------------------------------------------
 
@@ -676,7 +676,7 @@ func _refresh_equipment() -> void:
 		if not item_id.is_empty() and btn.icon == null:
 			btn.text = String(ItemDB.get_item(item_id).get("name", item_id))
 		btn.modulate = SLOT_SELECTED if _is_selected_equip(slot) else Color.WHITE
-	_equip_stats_label.text = "Ataque %d · Distância %d\nDefesa %d · Poder mágico %d" % [
+	_equip_stats_label.text = Lang.t("Ataque %d · Distância %d\nDefesa %d · Poder mágico %d") % [
 		equipment.get_attack("melee"),
 		equipment.get_attack("ranged"),
 		equipment.get_defense(),
@@ -800,37 +800,37 @@ func _refresh_actions() -> void:
 	_refresh_offhand_btn(id, kind)
 	_refresh_quick_row(id, kind)
 	if id.is_empty():
-		_sel_label.text = "Nenhum item selecionado."
-		_use_btn.text = "Usar"
+		_sel_label.text = Lang.t("Nenhum item selecionado.")
+		_use_btn.text = Lang.t("Usar")
 		_use_btn.disabled = true
-		_drop_btn.text = "Soltar"
+		_drop_btn.text = Lang.t("Soltar")
 		_drop_btn.disabled = true
 		return
-	_sel_label.text = "Selecionado: %s" % String(ItemDB.get_item(id).get("name", id))
+	_sel_label.text = Lang.t("Selecionado: %s") % String(ItemDB.get_item(id).get("name", id))
 	if kind == "equip":
-		_use_btn.text = "Desequipar"
+		_use_btn.text = Lang.t("Desequipar")
 		_use_btn.disabled = false
-		_drop_btn.text = "Soltar"
+		_drop_btn.text = Lang.t("Soltar")
 		_drop_btn.disabled = true
 		return
 	var item := ItemDB.get_item(id)
 	if ItemDB.is_equipable(id):
-		_use_btn.text = "Equipar"
+		_use_btn.text = Lang.t("Equipar")
 		if item.get("type") == "ring" and equipment:
 			_use_btn.text = Equipment.SLOT_NAMES[equipment.target_slot_for(id)]
 		_use_btn.disabled = false
 	elif not (item.get("use_effect", {}) as Dictionary).is_empty():
-		_use_btn.text = "Usar"
+		_use_btn.text = Lang.t("Usar")
 		_use_btn.disabled = false
 	elif item.get("type") == "furniture":
-		_use_btn.text = "Colocar"
+		_use_btn.text = Lang.t("Colocar")
 		_use_btn.disabled = false
 	else:
-		_use_btn.text = "Usar"
+		_use_btn.text = Lang.t("Usar")
 		_use_btn.disabled = true
 	var is_quest := String(item.get("type", "")) == "quest"
 	_drop_btn.disabled = is_quest
-	_drop_btn.text = "Confirmar: soltar?" if _drop_armed == String(_selected["key"]) else ("Soltar" if not is_quest else "Item de missão")
+	_drop_btn.text = Lang.t("Confirmar: soltar?") if _drop_armed == String(_selected["key"]) else (Lang.t("Soltar") if not is_quest else Lang.t("Item de missão"))
 
 ## v13: linha "Poção rápida" só para consumível da mochila; o botão do
 ## atalho que já tem esta poção aparece marcado.
@@ -845,8 +845,8 @@ func _refresh_quick_row(id: String, kind: String) -> void:
 		var b: Button = _quick_btns[i]
 		var keys := InputHints.hint("potion_%d" % (i + 1))
 		var on := inventory.quick[i] == id
-		b.text = "%sAtalho %d (%s)" % ["✓ " if on else "", i + 1, keys]
-		b.tooltip_text = "Já está no atalho %d." % (i + 1) if on else "Beber esta poção com %s." % keys
+		b.text = Lang.t("%sAtalho %d (%s)") % ["✓ " if on else "", i + 1, keys]
+		b.tooltip_text = Lang.t("Já está no atalho %d.") % (i + 1) if on else Lang.t("Beber esta poção com %s.") % keys
 
 ## Põe a poção selecionada no atalho `i` (barra do HUD, teclas Q/R).
 func set_selected_quick(i: int) -> void:
@@ -854,7 +854,7 @@ func set_selected_quick(i: int) -> void:
 	if inventory == null or String(_selected.get("kind", "")) != "bag" or not Inventory.can_quick(id):
 		return
 	if inventory.set_quick(i, id):
-		EventBus.toast_requested.emit("%s no atalho %d." % [String(ItemDB.get_item(id).get("name", id)), i + 1])
+		EventBus.toast_requested.emit(Lang.t("%s no atalho %d.") % [String(ItemDB.get_item(id).get("name", id)), i + 1])
 	_refresh_actions()
 
 ## O mesmo botão e atalho permitem escolher o outro anel.
@@ -865,16 +865,16 @@ func _refresh_offhand_btn(id: String, kind: String) -> void:
 		_offhand_btn.visible = true
 		_offhand_btn.disabled = false
 		_offhand_btn.text = Equipment.SLOT_NAMES[equipment.target_slot_for(id, true)]
-		_offhand_btn.tooltip_text = "Equipar no outro espaço de anel (R / R3)"
+		_offhand_btn.tooltip_text = Lang.t("Equipar no outro espaço de anel (R / R3)")
 		return
-	_offhand_btn.text = "Mão oposta"
+	_offhand_btn.text = Lang.t("Mão oposta")
 	var show := kind == "bag" and not id.is_empty() and WeaponTypes.can_offhand(id)
 	_offhand_btn.visible = show
 	if not show:
 		return
-	var reason := equipment.offhand_block_reason(id) if equipment else "Sem equipamento."
+	var reason := equipment.offhand_block_reason(id) if equipment else Lang.t("Sem equipamento.")
 	_offhand_btn.disabled = not reason.is_empty()
-	_offhand_btn.tooltip_text = reason if not reason.is_empty() else "Equipar esta faca na mão oposta (R / R3)"
+	_offhand_btn.tooltip_text = reason if not reason.is_empty() else Lang.t("Equipar esta faca na mão oposta (R / R3)")
 
 ## O atalho segue adiante se a seleção não tem destino alternativo.
 func equip_selected_offhand() -> bool:
@@ -905,7 +905,7 @@ func _use_bag(index: int) -> void:
 		_place_furniture(id)
 		return
 	if not ItemDB.is_equipable(id) and (item.get("use_effect", {}) as Dictionary).is_empty():
-		EventBus.toast_requested.emit("%s não pode ser usado." % String(item.get("name", id)))
+		EventBus.toast_requested.emit(Lang.t("%s não pode ser usado.") % String(item.get("name", id)))
 		return
 	inventory.use_item(index)
 
@@ -913,7 +913,7 @@ func _use_bag(index: int) -> void:
 func _place_furniture(id: String) -> void:
 	var homes := get_tree().get_first_node_in_group("house_world")
 	if homes == null or homes.home_of(_player()).is_empty():
-		EventBus.toast_requested.emit("Mobília só pode ser colocada dentro da sua casa.")
+		EventBus.toast_requested.emit(Lang.t("Mobília só pode ser colocada dentro da sua casa."))
 		return
 	close()
 	homes.open_decor(id)
@@ -949,7 +949,7 @@ func _drop_slot(index: int) -> bool:
 	var cell := Grid.nearest_free(here, null, 2)
 	var map: Node = WorldManager.get_current_map()
 	if cell == here or map == null:
-		EventBus.toast_requested.emit("Sem espaço livre para soltar aqui.")
+		EventBus.toast_requested.emit(Lang.t("Sem espaço livre para soltar aqui."))
 		return false
 	var pickup := (load("res://scenes/world/item_pickup.tscn") as PackedScene).instantiate()
 	pickup.item_id = id
@@ -958,7 +958,7 @@ func _drop_slot(index: int) -> bool:
 	map.add_child(pickup)
 	inventory.take_from_slot(index, count)
 	var nm := String(ItemDB.get_item(id).get("name", id))
-	EventBus.toast_requested.emit("Você soltou %s%s." % [nm, " x%d" % count if count > 1 else ""])
+	EventBus.toast_requested.emit(Lang.t("Você soltou %s%s.") % [nm, " x%d" % count if count > 1 else ""])
 	return true
 
 func _disarm_drop() -> void:

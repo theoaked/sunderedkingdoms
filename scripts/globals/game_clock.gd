@@ -16,7 +16,7 @@ const DAY := 1440.0
 const START := 8.0 * 60.0
 ## Hora em que cada período começa.
 const PERIODS := {"manha": 5, "tarde": 12, "noite": 18}
-const PERIOD_NAMES := {"manha": "Manhã", "tarde": "Tarde", "noite": "Noite"}
+static var PERIOD_NAMES := Lang.dict({"manha": "Manhã", "tarde": "Tarde", "noite": "Noite"})
 const WAKE_HOUR := 6
 const NAP_HOURS := 8.0
 const REST_HOURS := 24.0

@@ -196,7 +196,7 @@ func start_quest(quest_id: String) -> bool:
 		_give_item(String(entry.get("item_id", "")), int(entry.get("count", 1)))
 	EventBus.quest_started.emit(quest_id)
 	_enter_step(quest_id, 0)
-	EventBus.toast_requested.emit("Nova quest: %s" % quest.get("name", quest_id))
+	EventBus.toast_requested.emit(Lang.t("Nova quest: %s") % quest.get("name", quest_id))
 	markers_changed.emit()
 	return true
 
@@ -299,19 +299,19 @@ func set_progress(quest_id: String, value: int) -> void:
 func use_point(quest_id: String, index: int) -> String:
 	var step := objective(quest_id)
 	if not is_live(quest_id) or step.get("type") != "use":
-		return "Isso não serve agora."
+		return Lang.t("Isso não serve agora.")
 	var done: Array = _state[quest_id].get_or_add("done", [])
 	if index in done:
-		return "Já está feito."
+		return Lang.t("Já está feito.")
 	if not period_ok(step):
-		return "Só %s." % PERIOD_WHEN[step.period]
+		return Lang.t("Só %s.") % PERIOD_WHEN[step.period]
 	if step.get("ordered", false) and index != done.size():
 		done.clear()
 		_state[quest_id]["progress"] = 0
 		EventBus.quest_progress.emit(quest_id, 0, get_total(quest_id))
 		step_changed.emit(quest_id)
 		markers_changed.emit()
-		return String(step.get("wrong", "Ordem errada. Tudo volta ao começo."))
+		return String(step.get("wrong", Lang.t("Ordem errada. Tudo volta ao começo.")))
 	done.append(index)
 	_add_progress(quest_id)
 	return ""
@@ -378,7 +378,7 @@ func _forget(quest_id: String) -> void:
 func _check_deadlines() -> void:
 	for id in get_active_ids():
 		if time_left(id) == 0.0:
-			fail(id, String(objective(id).get("late", "o prazo acabou")))
+			fail(id, String(objective(id).get("late", Lang.t("o prazo acabou"))))
 
 func _on_world_event(event: String, detail := "") -> void:
 	for id in get_active_ids():
@@ -413,7 +413,7 @@ func complete_quest(quest_id: String) -> bool:
 		_tracked = ""
 	_apply_reward(quest_id)
 	EventBus.quest_completed.emit(quest_id)
-	var message := "Quest concluída: %s" % QuestDB.get_quest(quest_id).get("name", quest_id)
+	var message := Lang.t("Quest concluída: %s") % QuestDB.get_quest(quest_id).get("name", quest_id)
 	var faction := Reputation.faction_for_quest(quest_id)
 	if not faction.is_empty():
 		var level := Reputation.rank(faction)
@@ -446,27 +446,27 @@ func talk_to(npc_id: String, quest_id: String = "") -> bool:
 			var inv := _player_inventory()
 			if inv == null or not inv.remove_item(item_id, 1):
 				var item_name := String(ItemDB.get_item(item_id).get("name", item_id))
-				EventBus.toast_requested.emit("Você não tem: %s." % item_name)
+				EventBus.toast_requested.emit(Lang.t("Você não tem: %s.") % item_name)
 				continue
 		advanced = finish_step(id) or advanced
 	return advanced
 
-const PERIOD_WHEN := {"manha": "de manhã", "tarde": "à tarde", "noite": "à noite"}
-const EVENT_TEXT := {
+static var PERIOD_WHEN := Lang.dict({"manha": "de manhã", "tarde": "à tarde", "noite": "à noite"})
+static var EVENT_TEXT := Lang.dict({
 	"sleep": "Durma numa cama", "travel": "Viaje de carroça ou barco", "chest": "Abra um baú",
 	"map": "Abra o mapa ({key:world_map})", "lock": "Trave a mira num inimigo ({key:target_lock})",
 	"loot": "Reviste um inimigo caído ({key:interact})", "equip": "Vista um equipamento ({key:toggle_inventory})",
 	"potion": "Beba uma poção ({key:potion_1})", "cast": "Use uma habilidade da barra ({key:cast_1})",
 	"learn": "Gaste um ponto de talento ({key:toggle_perks})", "buy": "Compre algo numa loja", "sell": "Venda algo numa loja",
-}
+})
 
 ## Texto curto do progresso para o rastreador e o diário.
 func describe_progress(quest_id: String) -> String:
 	if get_status(quest_id) == Status.COMPLETABLE:
-		return "Concluído — entregar!"
+		return Lang.t("Concluído — entregar!")
 	if not failure(quest_id).is_empty():
 		var q := QuestDB.get_quest(quest_id)
-		return "Falhou: %s. Fale com %s para tentar de novo." % [failure(quest_id), String(q.get("return_to", "quem pediu")).get_slice(",", 0)]
+		return Lang.t("Falhou: %s. Fale com %s para tentar de novo.") % [failure(quest_id), String(q.get("return_to", Lang.t("quem pediu"))).get_slice(",", 0)]
 	var step := objective(quest_id)
 	var cur := get_progress(quest_id)
 	var total := get_total(quest_id)
@@ -485,7 +485,7 @@ func describe_progress(quest_id: String) -> String:
 		text += " (%s)" % PERIOD_WHEN[step.period]
 	var left := time_left(quest_id)
 	if left >= 0.0:
-		text += " · resta %s" % duration_text(left)
+		text += Lang.t(" · resta %s") % duration_text(left)
 	return text
 
 ## O que a etapa pede, sem o progresso. `{key:ação}` vira o botão da ação.
@@ -510,11 +510,11 @@ func _default_text(step: Dictionary) -> String:
 	match String(step.get("type", "")):
 		"kill": return String(MobDB.get_mob(target).get("name", target))
 		"collect": return String(ItemDB.get_item(target).get("name", target))
-		"talk", "choice": return "Falar com %s" % step.get("target_name", target)
+		"talk", "choice": return Lang.t("Falar com %s") % step.get("target_name", target)
 		"deliver":
 			var what := "ouro" if step.has("gold") else String(ItemDB.get_item(String(step.item)).get("name", step.item))
-			return "Levar %s a %s" % [what, step.get("target_name", target)]
-		"bounty", "boss": return "Derrotar %s" % step.get("name", "a criatura")
+			return Lang.t("Levar %s a %s") % [what, step.get("target_name", target)]
+		"bounty", "boss": return Lang.t("Derrotar %s") % step.get("name", Lang.t("a criatura"))
 		"event": return EVENT_TEXT.get(step.event, "")
 	return ""
 
@@ -553,7 +553,7 @@ func _give_item(item_id: String, count: int) -> void:
 		pickup.count = leftover
 		pickup.position = player.global_position + Vector2(0, 20)
 		player.get_parent().add_child.call_deferred(pickup)
-		EventBus.toast_requested.emit("Inventário cheio — item deixado no chão.")
+		EventBus.toast_requested.emit(Lang.t("Inventário cheio — item deixado no chão."))
 
 func _player_inventory() -> Inventory:
 	var player := get_tree().get_first_node_in_group("player")

@@ -79,7 +79,7 @@ func spend(skill_id: String) -> String:
 	_bind()
 	var reason := SkillUI.spend(_stats, skill_id)
 	if reason.is_empty():
-		EventBus.toast_requested.emit("%s: nível %d" % [SkillUI.skill_name(skill_id), SkillUI.level(_stats, skill_id)])
+		EventBus.toast_requested.emit(Lang.t("%s: nível %d") % [SkillUI.skill_name(skill_id), SkillUI.level(_stats, skill_id)])
 	else:
 		EventBus.toast_requested.emit(reason)
 	refresh()
@@ -113,7 +113,7 @@ func _build() -> void:
 
 	_api_warning = Label.new()
 	_api_warning.theme_type_variation = &"MutedLabel"
-	_api_warning.text = "Sistema de skills ainda não disponível neste save."
+	_api_warning.text = Lang.t("Sistema de skills ainda não disponível neste save.")
 	_api_warning.visible = false
 	add_child(_api_warning)
 
@@ -133,7 +133,7 @@ func _build() -> void:
 	var cols := HBoxContainer.new()
 	cols.add_theme_constant_override("separation", 8)
 	list.add_child(cols)
-	for spec in [["Skill", 214.0, false], ["O que afeta", 0.0, true], ["Nível", 92.0, false], ["", 110.0, false], ["Bônus", 70.0, false], ["", 44.0, false]]:
+	for spec in [["Skill", 214.0, false], [Lang.t("O que afeta"), 0.0, true], [Lang.t("Nível"), 92.0, false], ["", 110.0, false], [Lang.t("Bônus"), 70.0, false], ["", 44.0, false]]:
 		var l := Label.new()
 		l.text = spec[0]
 		l.theme_type_variation = &"MutedLabel"
@@ -164,7 +164,7 @@ func _build() -> void:
 	arch.add_child(av)
 	var at := Label.new()
 	at.theme_type_variation = &"MutedLabel"
-	at.text = "Seu arquétipo (só informativo)"
+	at.text = Lang.t("Seu arquétipo (só informativo)")
 	av.add_child(at)
 	_arch_name = Label.new()
 	_arch_name.name = "ArchetypeName"
@@ -277,7 +277,7 @@ func _build_row(id: String) -> Control:
 	plus.text = "+"
 	plus.custom_minimum_size = Vector2(44, 34)
 	plus.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	plus.tooltip_text = "Gastar 1 ponto em %s" % SkillUI.skill_name(id)
+	plus.tooltip_text = Lang.t("Gastar 1 ponto em %s") % SkillUI.skill_name(id)
 	plus.pressed.connect(func(): spend(id))
 	plus.focus_entered.connect(_show_detail.bind(id))
 	plus.mouse_entered.connect(_show_detail.bind(id))
@@ -293,11 +293,11 @@ func refresh() -> void:
 	var api := SkillUI.has_api(st)
 	_api_warning.visible = not api
 	var pts := SkillUI.points(st)
-	_points_label.text = "Pontos de skill: %d" % pts
+	_points_label.text = Lang.t("Pontos de skill: %d") % pts
 	_points_label.add_theme_color_override("font_color", Color(INK_GREEN) if pts > 0 else Color(INK_MUTED))
 	if st:
 		var lvl = st.get("level")
-		_summary.text = "Nível %d · +1 ponto de skill e +2 de talento por nível" % int(lvl if lvl != null else 1)
+		_summary.text = Lang.t("Nível %d · +1 ponto de skill e +2 de talento por nível") % int(lvl if lvl != null else 1)
 	else:
 		_summary.text = ""
 	for id in SkillUI.SKILL_IDS:
@@ -312,10 +312,10 @@ func refresh() -> void:
 		var plus: Button = r["plus"]
 		var can := api and pts > 0 and lv < cap
 		plus.modulate = Color(0.55, 1.0, 0.55) if can else Color(0.6, 0.6, 0.62)
-		plus.tooltip_text = ("Gastar 1 ponto em %s" % SkillUI.skill_name(id)) if can else ("Sem pontos de skill." if pts <= 0 else ("No teto." if lv >= cap else "Indisponível."))
+		plus.tooltip_text = (Lang.t("Gastar 1 ponto em %s") % SkillUI.skill_name(id)) if can else (Lang.t("Sem pontos de skill.") if pts <= 0 else (Lang.t("No teto.") if lv >= cap else Lang.t("Indisponível.")))
 	_refresh_archetype()
 	_refresh_detail()
-	_footer.text = "[center]A cada nível você ganha [b]1 ponto de skill[/b] e [b]2 pontos de talento[/b]. As skills [b]não sobem com o uso[/b] — só com pontos. Cada ponto aumenta o dano/efeito do que a skill afeta (o [b]bônus[/b] é o multiplicador atual) e o crescimento de vida/mana/vigor segue as skills mais altas.[/center]"
+	_footer.text = Lang.t("[center]A cada nível você ganha [b]1 ponto de skill[/b] e [b]2 pontos de talento[/b]. As skills [b]não sobem com o uso[/b] — só com pontos. Cada ponto aumenta o dano/efeito do que a skill afeta (o [b]bônus[/b] é o multiplicador atual) e o crescimento de vida/mana/vigor segue as skills mais altas.[/center]")
 
 ## Dados do arquétipo atual (o mesmo que a aba mostra).
 func archetype_info() -> Dictionary:
@@ -324,8 +324,8 @@ func archetype_info() -> Dictionary:
 func _refresh_archetype() -> void:
 	var a := archetype_info()
 	if a.is_empty():
-		_arch_name.text = "Aventureiro"
-		_arch_body.text = "[color=%s]Distribua pontos de skill para descobrir com que classe seu estilo se parece.[/color]" % INK_MUTED
+		_arch_name.text = Lang.t("Aventureiro")
+		_arch_body.text = Lang.t("[color=%s]Distribua pontos de skill para descobrir com que classe seu estilo se parece.[/color]") % INK_MUTED
 		return
 	_arch_name.text = String(a.get("name", a.get("id", "?")))
 	var lines: Array[String] = []
@@ -338,10 +338,10 @@ func _refresh_archetype() -> void:
 		for t in top:
 			parts.append("[color=%s][b]%s %d[/b][/color]" % [SkillUI.color(t[0]).darkened(0.45).to_html(false), SkillUI.skill_name(t[0]), int(t[1])])
 		lines.append("")
-		lines.append("[b]Por quê:[/b] suas skills mais altas são " + ", ".join(parts) + ".")
+		lines.append(Lang.t("[b]Por quê:[/b] suas skills mais altas são ") + ", ".join(parts) + ".")
 	var score := float(a.get("score", -1.0))
 	if score >= 0.0:
-		lines.append("[color=%s]Semelhança: %d%%[/color]" % [INK_MUTED, int(round(score * 100.0))])
+		lines.append(Lang.t("[color=%s]Semelhança: %d%%[/color]") % [INK_MUTED, int(round(score * 100.0))])
 	var ranking: Array = a.get("ranking", [])
 	var others: Array[String] = []
 	for e in ranking:
@@ -351,9 +351,9 @@ func _refresh_archetype() -> void:
 		if others.size() >= 3:
 			break
 	if not others.is_empty():
-		lines.append("[b]Também lembra:[/b] " + ", ".join(others))
+		lines.append(Lang.t("[b]Também lembra:[/b] ") + ", ".join(others))
 	lines.append("")
-	lines.append("[color=%s]O arquétipo não muda nada no jogo: qualquer equipamento e qualquer talento continuam liberados.[/color]" % INK_MUTED)
+	lines.append(Lang.t("[color=%s]O arquétipo não muda nada no jogo: qualquer equipamento e qualquer talento continuam liberados.[/color]") % INK_MUTED)
 	_arch_body.text = "\n".join(lines)
 
 func _refresh_detail() -> void:
@@ -364,11 +364,11 @@ func _refresh_detail() -> void:
 	if not SkillUI.has_api(st):
 		_detail_body.text = SkillUI.affects(id)
 		return
-	_detail_body.text = "[b]Afeta:[/b] %s\n[b]Nível:[/b] %d de %d   [b]Bônus atual:[/b] [color=%s]%s[/color]" % [
+	_detail_body.text = Lang.t("[b]Afeta:[/b] %s\n[b]Nível:[/b] %d de %d   [b]Bônus atual:[/b] [color=%s]%s[/color]") % [
 		SkillUI.affects(id), SkillUI.level(st, id), SkillUI.cap(st, id), INK_GREEN, SkillUI.fmt_mult(SkillUI.mult(st, id))]
 	# QA v9: Defesa e curas escalam diferente do dano (Stats.defense_mult /
 	# heal_mult) — mostra o número certo.
 	if id == "defense" and st.has_method("defense_mult"):
-		_detail_body.text += "\n[b]Armadura do equipamento:[/b] [color=%s]%s[/color]" % [INK_GREEN, SkillUI.fmt_mult(float(st.call("defense_mult")))]
+		_detail_body.text += Lang.t("\n[b]Armadura do equipamento:[/b] [color=%s]%s[/color]") % [INK_GREEN, SkillUI.fmt_mult(float(st.call("defense_mult")))]
 	if id == "holy" and st.has_method("heal_mult"):
-		_detail_body.text += "\n[b]Curas:[/b] [color=%s]%s[/color]" % [INK_GREEN, SkillUI.fmt_mult(float(st.call("heal_mult", id)))]
+		_detail_body.text += Lang.t("\n[b]Curas:[/b] [color=%s]%s[/color]") % [INK_GREEN, SkillUI.fmt_mult(float(st.call("heal_mult", id)))]

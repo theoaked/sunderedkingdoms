@@ -11,7 +11,7 @@ extends RefCounted
 const SHEET := preload("res://assets/ui/map_icons.png")
 const CELL := 20
 ## Ordem das células da folha e da legenda.
-const NAMES := {
+static var NAMES := Lang.dict({
 	"city": "Cidade", "port": "Cidade portuária", "village": "Vilarejo", "ruin": "Ruína", "camp": "Acampamento hostil",
 	"dungeon": "Masmorra", "exit": "Saída",
 	"home": "Sua residência", "house": "Sua casa", "coach": "Cocheiro (viagem rápida)", "boat": "Barco (viagem rápida)",
@@ -20,7 +20,7 @@ const NAMES := {
 	"carpentry": "Carpintaria", "court": "Corte",
 	"available": "Missão disponível", "turn_in": "Falar ou entregar", "active": "Missão ativa",
 	"pin": "Seu marcador",
-}
+})
 const MARKETS := {
 	"armas": "weapons", "armaduras": "armor", "pocoes": "potions", "magia": "magic", "banco": "bank",
 	"guilda": "guild", "couro": "leather", "carpintaria": "carpentry",
@@ -88,7 +88,7 @@ static func points(tree: SceneTree, map_id: String, fog: bool, near := Vector2.Z
 		for city: String in Housing.owned:
 			var lot := Housing.house(city)
 			if not lot.is_empty():
-				out.append({"pos": Vector2(lot.door * Grid.TILE) + Vector2(16, 16), "kind": "house", "name": "Sua casa", "quest": "", "node": null})
+				out.append({"pos": Vector2(lot.door * Grid.TILE) + Vector2(16, 16), "kind": "house", "name": Lang.t("Sua casa"), "quest": "", "node": null})
 	return out
 
 static func seen(map_id: String, world: Vector2) -> bool:

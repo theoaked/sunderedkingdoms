@@ -50,15 +50,15 @@ static func use(new_code: String) -> void:
 	_undo.clear()
 	if not back.is_empty():
 		_table = back
-		for root: Variant in _roots:
-			_translate(root, false)
+		for root: Array in _roots:
+			_translate(root[0], false, root[1])
 	for cache: Variant in _caches:
 		cache.clear()
 	_code = new_code
 	_load_table()
 	if _code != DEFAULT:
-		for root: Variant in _roots:
-			_translate(root, true)
+		for root: Array in _roots:
+			_translate(root[0], true, root[1])
 
 ## Lê um JSON com os textos no idioma atual. `keep = false` para leituras de
 ## uma vez só, que ninguém guarda.
@@ -68,11 +68,11 @@ static func json(path: String, keep := true) -> Variant:
 	return data
 
 static func dict(data: Dictionary) -> Dictionary:
-	_adopt(data, true)
+	_adopt(data, true, true)
 	return data
 
 static func list(data: Array) -> Array:
-	_adopt(data, true)
+	_adopt(data, true, true)
 	return data
 
 ## Lista ou dicionário que copia textos dos dados: a troca de idioma o esvazia.
@@ -80,30 +80,34 @@ static func cache(empty: Variant) -> Variant:
 	_caches.append(empty)
 	return empty
 
-static func _adopt(data: Variant, keep: bool) -> void:
+## `words`: até palavra solta em minúscula é texto. Nos dados ela é um id.
+static func _adopt(data: Variant, keep: bool, words := false) -> void:
 	if keep and (data is Dictionary or data is Array):
-		_roots.append(data)
+		_roots.append([data, words])
 	if code() != DEFAULT:
-		_translate(data, keep)
+		_translate(data, keep, words)
 
-static func _translate(node: Variant, keep: bool) -> void:
+static func _translate(node: Variant, keep: bool, words: bool) -> void:
 	if node is Dictionary:
 		for key: Variant in node:
 			if not key is String or not key in SKIP_KEYS:
-				_visit(node, key, keep)
+				_visit(node, key, keep, words)
 	elif node is Array:
 		for i in node.size():
-			_visit(node, i, keep)
+			_visit(node, i, keep, words)
 
-static func _visit(node: Variant, key: Variant, keep: bool) -> void:
+static func _visit(node: Variant, key: Variant, keep: bool, words: bool) -> void:
 	var value: Variant = node[key]
 	if value is String:
-		if _table.has(value):
+		if _table.has(value) and (words or not _is_id(value)):
 			if keep:
 				_undo.append([node, key, value])
 			node[key] = _table[value]
 	elif value is Dictionary or value is Array:
-		_translate(value, keep)
+		_translate(value, keep, words)
+
+static func _is_id(value: String) -> bool:
+	return value == value.to_lower() and value.is_valid_ascii_identifier()
 
 static func _load_table() -> void:
 	_table = {}
@@ -121,13 +125,7 @@ static func _saved() -> String:
 		if arg.begins_with(ARG) and NAMES.has(arg.trim_prefix(ARG)):
 			return arg.trim_prefix(ARG)
 	var config := ConfigFile.new()
-	if config.load(options_path()) != OK:
+	if config.load(SaveLocation.options()) != OK:
 		return DEFAULT
 	var saved := str(config.get_value("game", "language", DEFAULT))
 	return saved if NAMES.has(saved) else DEFAULT
-
-## Arquivo de preferências; um save alternativo tem o seu.
-static func options_path() -> String:
-	var system: GDScript = load("res://scripts/globals/save_system.gd")
-	var save: String = system.resolve_save_path(OS.get_cmdline_user_args(), OS.get_environment(system.ENV_VAR))
-	return "user://options.cfg" if save == system.SAVE_PATH else save.get_basename() + "_options.cfg"

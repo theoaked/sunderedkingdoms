@@ -12,10 +12,10 @@ const PAD_NAMES := {
 	JOY_BUTTON_DPAD_UP: "D^", JOY_BUTTON_DPAD_DOWN: "Dv",
 	JOY_BUTTON_DPAD_LEFT: "D<", JOY_BUTTON_DPAD_RIGHT: "D>",
 }
-const MOUSE_NAMES := {
+static var MOUSE_NAMES := Lang.dict({
 	MOUSE_BUTTON_LEFT: "Clique", MOUSE_BUTTON_RIGHT: "Btn dir.",
 	MOUSE_BUTTON_MIDDLE: "Btn meio",
-}
+})
 
 ## Tecla (ou botão do mouse) da ação, "" se não tiver.
 static func key(action: String) -> String:
@@ -57,7 +57,7 @@ static func fill(text: String) -> String:
 		var action := text.substr(at + 5, end - at - 5)
 		var shown := hint(action)
 		if action == "move":
-			shown = "%s · analógico esquerdo" % "".join(["move_up", "move_left", "move_down", "move_right"].map(key))
+			shown = Lang.t("%s · analógico esquerdo") % "".join(["move_up", "move_left", "move_down", "move_right"].map(key))
 		text = text.substr(0, at) + shown + text.substr(end + 1)
 		at = text.find("{key:", at + shown.length())
 	return text

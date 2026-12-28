@@ -105,7 +105,7 @@ func weapon_block_reason(spell_id: String) -> String:
 	var names: Array[String] = []
 	for t in required_weapons(spell_id):
 		names.append(String(WeaponTypes.get_type(t).get("name", t)).to_lower())
-	return "Precisa de %s equipado." % (("um " + " ou ".join(names)) if not names.is_empty() else "outra arma")
+	return Lang.t("Precisa de %s equipado.") % (("um " + " ou ".join(names)) if not names.is_empty() else Lang.t("outra arma"))
 
 # --- Ataque padrão (v8) ---------------------------------------------------------
 
@@ -242,15 +242,15 @@ func learn_spell(spell_id: String, silent: bool = false) -> bool:
 	var spell_name := String(SpellDB.get_spell(spell_id).get("name", spell_id))
 	if knows_spell(spell_id):
 		if not silent:
-			EventBus.toast_requested.emit("%s já está na barra." % spell_name)
+			EventBus.toast_requested.emit(Lang.t("%s já está na barra.") % spell_name)
 		return false
 	var slot := loadout.find("")
 	if slot == -1:
 		if not silent:
-			EventBus.toast_requested.emit("Barra de magias cheia.")
+			EventBus.toast_requested.emit(Lang.t("Barra de magias cheia."))
 		return false
 	set_slot(slot, spell_id)
-	EventBus.toast_requested.emit("Nova magia: %s (slot %d)" % [spell_name, slot + 1])
+	EventBus.toast_requested.emit(Lang.t("Nova magia: %s (slot %d)") % [spell_name, slot + 1])
 	EventBus.spell_learned.emit(spell_id)
 	return true
 

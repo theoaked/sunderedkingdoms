@@ -13,7 +13,7 @@ class_name GameMap
 
 @export var map_id: String = "overworld"
 ## Nome mostrado ao jogador na troca de mapa (toast).
-@export var display_name: String = "Cidade"
+@export var display_name: String = Lang.t("Cidade")
 ## Dungeon? (o WorldManager manda o player de volta à cidade ao morrer
 ## lá dentro.)
 @export var is_dungeon: bool = false

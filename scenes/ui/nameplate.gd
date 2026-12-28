@@ -184,7 +184,7 @@ func local_rect() -> Rect2:
 	return Rect2(-half, top, half * 2.0, -top + 1.0)
 
 func _plate_text() -> String:
-	return "%s  Nv %d" % [mob_name, level]
+	return Lang.t("%s  Nv %d") % [mob_name, level]
 
 ## Topo do desenho do inimigo: o maior entre o Body (mobs.json) e o topo do
 ## primeiro Sprite2D visível (sprite estático ou CharacterVisual do Agente A).

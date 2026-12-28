@@ -33,21 +33,21 @@ func on_start() -> void:
 	_art.draw.connect(_draw_art)
 	add_child(_art)
 	for at in NICHES:
-		add_point(center + at, "carvao", "", "Nicho de Leif", func(_p: QuestPoint) -> void: pass).hide_prompt(true)
+		add_point(center + at, "carvao", "", Lang.t("Nicho de Leif"), func(_p: QuestPoint) -> void: pass).hide_prompt(true)
 	for at in PILLARS:
-		var p := add_point(center + at, "suporte_gelo", "", "Corneta no gelo", func(_p: QuestPoint) -> void: pass)
+		var p := add_point(center + at, "suporte_gelo", "", Lang.t("Corneta no gelo"), func(_p: QuestPoint) -> void: pass)
 		p.hide_prompt(true)
 		_pillars.append(p)
 	shield(true)
-	say("Ela mira no seu próximo passo. Recue para um suporte de gelo e saia de lado.")
+	say(Lang.t("Ela mira no seu próximo passo. Recue para um suporte de gelo e saia de lado."))
 
 func on_phase(n: int) -> void:
 	if n == 1:
 		_fallen = 2
-		say("Duas cornetas voltam a crescer. Agora a investida ecoa.")
+		say(Lang.t("Duas cornetas voltam a crescer. Agora a investida ecoa."))
 		shield(true)
 	else:
-		say("A lasca treme. Ela só sabe repetir.")
+		say(Lang.t("A lasca treme. Ela só sabe repetir."))
 		shield(false)
 
 func standing() -> Array:
@@ -68,7 +68,7 @@ func on_tick(delta: float) -> void:
 	if _roof_left > 0.0:
 		_roof_left -= delta
 		if _roof_left <= 0.0 and is_shielded() and standing().is_empty():
-			say("Sem as cornetas, ela não sabe para onde você vai.")
+			say(Lang.t("Sem as cornetas, ela não sabe para onde você vai."))
 			expose(OPEN_TIME)
 	elif phase >= 2:
 		_roof_wait -= delta
@@ -141,7 +141,7 @@ func _land_dash(_hit: bool) -> void:
 	move_boss(at)
 	struck.spend()
 	var left := standing().size()
-	say("Uma corneta cai. Restam %d. O teto vem junto: corra para o X!" % left if left else "A última corneta cai. O teto vem junto: corra para o X!")
+	say(Lang.t("Uma corneta cai. Restam %d. O teto vem junto: corra para o X!") % left if left else Lang.t("A última corneta cai. O teto vem junto: corra para o X!"))
 	_roof()
 
 func shelter() -> Array:
@@ -164,7 +164,7 @@ func _roof() -> void:
 
 func on_end() -> void:
 	_art.queue_redraw()
-	say("A armadura cai vazia. Na neve, uma lasca ainda treme.")
+	say(Lang.t("A armadura cai vazia. Na neve, uma lasca ainda treme."))
 
 func _draw_art() -> void:
 	if _aiming > 0.0:

@@ -17,7 +17,7 @@ signal ended(kind: String)
 
 const GRACE := 4.0
 const EVENTS := {"slow": "slowed", "root": "rooted", "stun": "stunned"}
-const NAMES := {"slow": "Lento", "root": "Preso", "stun": "Atordoado"}
+static var NAMES := Lang.dict({"slow": "Lento", "root": "Preso", "stun": "Atordoado"})
 const FX := {"slow": "frost_slow", "root": "root_bind", "stun": "daze"}
 
 ## Testes: todo `chance` de mob acontece.

@@ -30,13 +30,13 @@ func on_start() -> void:
 	_ropes.draw.connect(_draw_ropes)
 	add_child(_ropes)
 	for i in ROLLS.size():
-		var p := add_point(ROLLS[i], "porto_reel", "Soltar a trava", "Rolo da cordoaria", _use.bind(i))
+		var p := add_point(ROLLS[i], "porto_reel", Lang.t("Soltar a trava"), Lang.t("Rolo da cordoaria"), _use.bind(i))
 		p.hide_prompt(true)
 		brakes.append(p)
-	knife = add_point(center, "knots", "Cortar o cabo", "Cabo tenso", _use.bind(-1))
+	knife = add_point(center, "knots", Lang.t("Cortar o cabo"), Lang.t("Cabo tenso"), _use.bind(-1))
 	_stow_knife()
 	shield(true)
-	say("Os cabos rangem. Quando um deles esticar, corte-o ou solte a trava do rolo.")
+	say(Lang.t("Os cabos rangem. Quando um deles esticar, corte-o ou solte a trava do rolo."))
 
 func _stow_knife() -> void:
 	knife.hide()
@@ -98,7 +98,7 @@ func _use(_p: QuestPoint, which: int) -> void:
 	_broken[i] = true
 	brakes[i].spend()
 	_slacken()
-	say(["O cabo chicoteia de volta. O Corretor fica com a corda na mão.", "Sobra um rolo.", "O último rolo gira em falso."][_broken.size() - 1])
+	say([Lang.t("O cabo chicoteia de volta. O Corretor fica com a corda na mão."), Lang.t("Sobra um rolo."), Lang.t("O último rolo gira em falso.")][_broken.size() - 1])
 	stun(1.6)
 	expose(OPEN_TIME)
 	_next = 0.6
@@ -114,7 +114,7 @@ func on_shielded() -> void:
 func on_phase(n: int) -> void:
 	if duel:
 		if n == 3:
-			say("“Um nome a menos não muda a conta.” Ele rasga a lista e vem de vez.")
+			say(Lang.t("“Um nome a menos não muda a conta.” Ele rasga a lista e vem de vez."))
 		return
 	# Só fecha a guarda enquanto houver rolo para abri-la de novo.
 	if not _whole().is_empty():
@@ -138,7 +138,7 @@ func _start_duel() -> void:
 	helm.settle()
 	points.append(helm)
 	_kitchen(false)
-	say("Ele corre para o bote azul. Maren já está no leme: “Este passageiro desce aqui.”")
+	say(Lang.t("Ele corre para o bote azul. Maren já está no leme: “Este passageiro desce aqui.”"))
 
 ## Maren não fica em dois lugares: some da cozinha enquanto segura o leme.
 func _kitchen(there: bool) -> void:

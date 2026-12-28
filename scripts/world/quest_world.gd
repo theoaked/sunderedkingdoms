@@ -100,20 +100,20 @@ func _build(id: String, live: Dictionary) -> void:
 				var info: Dictionary = step.points[i]
 				live.nodes.append(_point(id, i, cell_of(info), {
 					"kind": info.get("kind", step.get("kind", "clue")), "label": info.get("label", ""),
-					"verb": info.get("verb", step.get("verb", "Examinar")), "lines": info.get("lines", []), "hold": step.get("hold", 0.0)}))
+					"verb": info.get("verb", step.get("verb", Lang.t("Examinar"))), "lines": info.get("lines", []), "hold": step.get("hold", 0.0)}))
 		"defend":
 			live.nodes.append(_point(id, -1, cell_of(step), {"kind": step.get("kind", "banner"),
-				"label": step.get("label", ""), "verb": step.get("verb", "Começar a defesa")}))
+				"label": step.get("label", ""), "verb": step.get("verb", Lang.t("Começar a defesa"))}))
 		"decide":
 			var own: Array = step.options.filter(func(o: Dictionary) -> bool: return o.has("cell"))
 			if own.is_empty():
 				live.nodes.append(_point(id, -1, cell_of(step), {"kind": step.get("kind", "altar"),
-					"label": step.get("label", ""), "verb": step.get("verb", "Decidir")}))
+					"label": step.get("label", ""), "verb": step.get("verb", Lang.t("Decidir"))}))
 			for o: Dictionary in own:
 				live.nodes.append(_point(id, step.options.find(o), cell_of(o), {"kind": o.get("kind", step.get("kind", "altar")),
-					"label": o.label, "verb": o.get("verb", step.get("verb", "Decidir"))}))
+					"label": o.label, "verb": o.get("verb", step.get("verb", Lang.t("Decidir")))}))
 		"escort":
-			live.nodes.append(_point(id, -1, cell_of(step), {"npc": step.npc, "label": step.name, "verb": "Acompanhar"}))
+			live.nodes.append(_point(id, -1, cell_of(step), {"npc": step.npc, "label": step.name, "verb": Lang.t("Acompanhar")}))
 
 static func cell_of(info: Dictionary, key := "cell") -> Vector2i:
 	return Vector2i(int(info[key][0]), int(info[key][1]))
@@ -144,7 +144,7 @@ func _on_point_used(index: int, id: String) -> void:
 			_sync()
 		"defend":
 			if not QuestLog.period_ok(live.step):
-				EventBus.toast_requested.emit("Só %s." % QuestLog.PERIOD_WHEN[live.step.period])
+				EventBus.toast_requested.emit(Lang.t("Só %s.") % QuestLog.PERIOD_WHEN[live.step.period])
 			elif not live.fight:
 				live.fight = true
 				live.wave = 0
@@ -259,7 +259,7 @@ func _group(live: Dictionary, center: Vector2i, info: Dictionary) -> void:
 		live.mobs.append(e)
 
 func _ambush(live: Dictionary, info: Dictionary, center: Vector2i) -> void:
-	EventBus.toast_requested.emit(String(info.get("cry", "Emboscada!")))
+	EventBus.toast_requested.emit(String(info.get("cry", Lang.t("Emboscada!"))))
 	_group(live, center, info)
 
 static func _alive(live: Dictionary) -> int:
@@ -275,7 +275,7 @@ func _on_player_died() -> void:
 	for id: String in _live:
 		var live: Dictionary = _live[id]
 		if live.fight:
-			_reset_fight(id, live, "A defesa caiu. Volte ao lugar para recomeçar.")
+			_reset_fight(id, live, Lang.t("A defesa caiu. Volte ao lugar para recomeçar."))
 		elif live.step.type == "bounty":
 			_clear_mobs(live)
 			live.erase("prey")
@@ -295,7 +295,7 @@ func _tick_visit(id: String, live: Dictionary, cell: Vector2i) -> void:
 	if not QuestLog.period_ok(step):
 		if not live.has("warned"):
 			live["warned"] = true
-			EventBus.toast_requested.emit("É aqui, mas só %s." % QuestLog.PERIOD_WHEN[step.period])
+			EventBus.toast_requested.emit(Lang.t("É aqui, mas só %s.") % QuestLog.PERIOD_WHEN[step.period])
 		return
 	QuestLog.finish_step(id)
 	if step.has("lines"):
@@ -305,7 +305,7 @@ func _tick_defend(id: String, live: Dictionary, cell: Vector2i) -> void:
 	if not live.fight:
 		return
 	if Grid.cell_distance(cell, cell_of(live.step)) > int(live.step.get("radius", 8)) + FLEE:
-		_reset_fight(id, live, "Você deixou o lugar. A defesa recomeça quando voltar.")
+		_reset_fight(id, live, Lang.t("Você deixou o lugar. A defesa recomeça quando voltar."))
 	elif _alive(live) == 0:
 		live.mobs.clear()
 		live.wave += 1
@@ -317,7 +317,7 @@ func _next_wave(id: String, live: Dictionary) -> void:
 	var waves: Array = live.step.waves
 	if live.wave >= waves.size():
 		return
-	EventBus.toast_requested.emit("Onda %d de %d" % [live.wave + 1, waves.size()])
+	EventBus.toast_requested.emit(Lang.t("Onda %d de %d") % [live.wave + 1, waves.size()])
 	var wave: Variant = waves[live.wave]
 	for info: Dictionary in (wave if wave is Array else [wave]):
 		_group(live, cell_of(live.step), info)
@@ -350,7 +350,7 @@ func _tick_bounty(id: String, live: Dictionary, cell: Vector2i) -> void:
 		var cells := _ring(lair, int(step.guards.get("count", 2)), 2, 4)
 		for c in cells:
 			live.mobs.append(_spawn(c, step.guards))
-	EventBus.toast_requested.emit("%s está por perto." % QuestDB.steps(id)[QuestLog.step_index(id)].name)
+	EventBus.toast_requested.emit(Lang.t("%s está por perto.") % QuestDB.steps(id)[QuestLog.step_index(id)].name)
 
 func _start_escort(id: String, live: Dictionary) -> void:
 	if is_instance_valid(live.escort):
@@ -365,7 +365,7 @@ func _start_escort(id: String, live: Dictionary) -> void:
 	live.nodes[0].hide_prompt(true)
 	live.nodes[0].hide()
 	get_parent().add_child(e)
-	EventBus.toast_requested.emit(String(step.get("start", "%s está com você. Não vá longe." % step.name)))
+	EventBus.toast_requested.emit(String(step.get("start", Lang.t("%s está com você. Não vá longe.") % step.name)))
 	QuestLog.markers_changed.emit()
 
 func _on_escort_lost(why: String, id: String) -> void:
@@ -430,7 +430,7 @@ func _tick_boss(id: String, live: Dictionary, cell: Vector2i) -> void:
 		if not room.grow(3).has_point(cell):
 			live.battle.cancel()
 			live.battle = null
-			EventBus.toast_requested.emit("Você deixou a sala. A luta recomeça quando voltar.")
+			EventBus.toast_requested.emit(Lang.t("Você deixou a sala. A luta recomeça quando voltar."))
 		return
 	if not room.has_point(cell):
 		return
@@ -452,7 +452,7 @@ func _sync_memories() -> void:
 		for step: Dictionary in QuestDB.steps(id):
 			if step.get("type") == "boss" and here(step) and step.get("memory", true):
 				var p := QuestPoint.new()
-				p.setup("", -1, {"kind": "altar", "label": String(step.name), "verb": "Relembrar a luta"})
+				p.setup("", -1, {"kind": "altar", "label": String(step.name), "verb": Lang.t("Relembrar a luta")})
 				p.position = Grid.cell_to_world(cell_of(step))
 				p.used.connect(func(_i: int) -> void: _relive(step))
 				add_child(p)

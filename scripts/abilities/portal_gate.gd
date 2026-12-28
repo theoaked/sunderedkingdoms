@@ -11,11 +11,11 @@ const U := preload("res://scripts/abilities/arcane_util.gd")
 var back_map := ""
 var back_pos := Vector2.ZERO
 var life_left := 60.0
-var label := "Voltar"
+var label := Lang.t("Voltar")
 var interact_range := 48.0
 var _t := 0.0
 
-func setup(map_id: String, pos: Vector2, seconds: float, text := "Voltar") -> void:
+func setup(map_id: String, pos: Vector2, seconds: float, text := Lang.t("Voltar")) -> void:
 	back_map = map_id
 	back_pos = pos
 	life_left = seconds
@@ -27,14 +27,14 @@ func _ready() -> void:
 	z_index = 1
 
 func get_interact_label() -> String:
-	return "%s (%ds)" % ["Portal de volta", int(ceil(life_left))]
+	return "%s (%ds)" % [Lang.t("Portal de volta"), int(ceil(life_left))]
 
 func interact(player: Node) -> void:
 	if is_queued_for_deletion():
 		return
 	var map_id := back_map
 	var pos := back_pos
-	U.toast("Portal de volta")
+	U.toast(Lang.t("Portal de volta"))
 	PortalScript.go_to_map(player, map_id, func():
 		PortalScript.cross(player, Grid.world_to_cell(pos)))
 	queue_free()

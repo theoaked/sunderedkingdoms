@@ -232,19 +232,19 @@ func gate_block_reason(perk_id: String) -> String:
 	var tree_id := tree_of(perk_id)
 	var g := gate_for_row(tree_id, int(get_perk(perk_id).get("row", 0)))
 	var layer := String(g.get("name", ""))
-	return "Requer %d pontos gastos nesta árvore%s (faltam %d)." % [int(g["points"]),
-		(" para a camada %s" % layer) if not layer.is_empty() else "", missing]
+	return Lang.t("Requer %d pontos gastos nesta árvore%s (faltam %d).") % [int(g["points"]),
+		(Lang.t(" para a camada %s") % layer) if not layer.is_empty() else "", missing]
 
 ## "" se pode comprar 1 rank agora; senão o motivo (texto pro jogador).
 func buy_block_reason(perk_id: String) -> String:
 	var def := get_perk(perk_id)
 	if def.is_empty():
-		return "Talento desconhecido."
+		return Lang.t("Talento desconhecido.")
 	if get_rank(perk_id) >= max_rank(perk_id):
-		return "Já no máximo."
+		return Lang.t("Já no máximo.")
 	var min_level := int(def.get("min_level", 0))
 	if _player_level() < min_level:
-		return "Requer level %d." % min_level
+		return Lang.t("Requer level %d.") % min_level
 	var gate := gate_block_reason(perk_id)
 	if not gate.is_empty():
 		return gate
@@ -253,9 +253,9 @@ func buy_block_reason(perk_id: String) -> String:
 		if get_rank(String(req)) < 1:
 			missing.append(String(get_perk(String(req)).get("name", req)))
 	if not missing.is_empty():
-		return "Requer: %s." % ", ".join(missing)
+		return Lang.t("Requer: %s.") % ", ".join(missing)
 	if points < perk_cost(perk_id):
-		return "Pontos insuficientes."
+		return Lang.t("Pontos insuficientes.")
 	return ""
 
 func can_buy(perk_id: String) -> bool:
@@ -432,7 +432,7 @@ func buy(perk_id: String) -> bool:
 	if String(def.get("type", "passive")) == "active" and get_rank(perk_id) == 1:
 		_grant_spell(String(def.get("spell", "")))
 	else:
-		EventBus.toast_requested.emit("Talento: %s (%d/%d)" % [perk_name, get_rank(perk_id), max_rank(perk_id)])
+		EventBus.toast_requested.emit(Lang.t("Talento: %s (%d/%d)") % [perk_name, get_rank(perk_id), max_rank(perk_id)])
 	EventBus.perk_purchased.emit(perk_id, get_rank(perk_id))
 	points_changed.emit(points)
 	perks_changed.emit()
@@ -448,7 +448,7 @@ func _grant_spell(spell_id: String) -> void:
 		return
 	# Barra cheia: a UI escolhe o slot a substituir.
 	var spell_name := String(SpellDB.get_spell(spell_id).get("name", spell_id))
-	EventBus.toast_requested.emit("Nova magia: %s — escolha um slot da barra." % spell_name)
+	EventBus.toast_requested.emit(Lang.t("Nova magia: %s — escolha um slot da barra.") % spell_name)
 	spell_needs_slot.emit(spell_id)
 
 ## Magias que o player conhece: as da base (todo personagem) + perks ativos.
@@ -534,16 +534,16 @@ func reset_tree() -> void:
 ## nada pra resetar ou falta ouro.
 func reset_with_gold() -> bool:
 	if ranks.is_empty():
-		EventBus.toast_requested.emit("Você não tem talentos para esquecer.")
+		EventBus.toast_requested.emit(Lang.t("Você não tem talentos para esquecer."))
 		return false
 	var player := _player()
 	var inv: Inventory = player.get_node_or_null("Inventory") as Inventory if player else null
 	var cost := reset_cost()
 	if inv == null or not inv.spend_gold(cost):
-		EventBus.toast_requested.emit("Ouro insuficiente (%d g)." % cost)
+		EventBus.toast_requested.emit(Lang.t("Ouro insuficiente (%d g).") % cost)
 		return false
 	reset_tree()
-	EventBus.toast_requested.emit("Talentos esquecidos: %d pontos devolvidos." % points)
+	EventBus.toast_requested.emit(Lang.t("Talentos esquecidos: %d pontos devolvidos.") % points)
 	return true
 
 # --- Ciclo de vida -----------------------------------------------------------
@@ -612,7 +612,7 @@ func describe_effects(effects: Dictionary, rank_mult: int = 1) -> String:
 		parts.append(_describe_effect(String(key), v))
 	return ", ".join(parts)
 
-const EFFECT_LABELS := {
+static var EFFECT_LABELS := Lang.dict({
 	# Área e efeitos que ficam no chão (scripts/abilities/area_mods.gd)
 	"area_radius_pct": "raio das habilidades em área",
 	"zone_duration_pct": "duração dos efeitos no chão",
@@ -673,7 +673,7 @@ const EFFECT_LABELS := {
 	"mana_shield_pct": "dano absorvido pela mana",
 	"resurrect_cd_pct": "recarga da ressurreição",
 	"resurrect_hp_pct": "vida ao ressuscitar",
-}
+})
 ## Chaves sem `_pct` no nome que também são frações (mostradas em %).
 const PERCENT_KEYS := [
 	"crit_chance", "summon_power", "curse_power", "drain_power", "heal_power",
@@ -682,11 +682,11 @@ const PERCENT_KEYS := [
 ## Chaves que reduzem algo (sinal de menos no texto).
 const NEGATIVE_KEYS := ["cost_reduction_pct", "damage_reduction_pct", "resurrect_cd_pct", "technique_cooldown_pct", "cooldown_reduction_pct"]
 ## Chaves "liga/desliga": só o texto, sem número.
-const FLAG_LABELS := {
+static var FLAG_LABELS := Lang.dict({
 	"self_resurrect": "ressurreição própria (1× a cada 5 min)",
 	"portal_return": "portal de volta ao ponto de partida",
 	"untargetable": "intangível (inimigos não miram você)",
-}
+})
 
 ## v14: chaves "em degraus" (o jogo usa int() do total): 0,5 por rank vira
 ## "+1 … a cada 2 ranks".
@@ -697,7 +697,7 @@ func _describe_effect(key: String, v: float) -> String:
 		return String(FLAG_LABELS[key])
 	var label := String(EFFECT_LABELS.get(key, key.replace("_", " ")))
 	if STEP_KEYS.has(key) and v > 0.0 and v < 1.0:
-		return "+1 %s a cada %d ranks" % [label, int(round(1.0 / v))]
+		return Lang.t("+1 %s a cada %d ranks") % [label, int(round(1.0 / v))]
 	if key.ends_with("_pct") or PERCENT_KEYS.has(key):
 		var prefix := "-" if NEGATIVE_KEYS.has(key) else "+"
 		var pct := v * 100.0

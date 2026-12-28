@@ -38,10 +38,10 @@ func all_ids() -> Array:
 # quem já caiu fica no LegendaryRegistry.
 
 const BIOMES: Array[String] = ["forest", "desert", "plains", "snow", "cataclysm"]
-const BIOME_NAMES := {
+static var BIOME_NAMES := Lang.dict({
 	"forest": "Floresta", "desert": "Deserto", "plains": "Planícies",
 	"snow": "Neve", "cataclysm": "Cataclismo", "dungeon": "Masmorra",
-}
+})
 
 func is_legendary(item_id: String) -> bool:
 	return String(_items.get(item_id, {}).get("rarity", "")) == "legendary"
@@ -83,11 +83,11 @@ func equip_summary(item_id: String) -> String:
 		return ""
 	var parts: Array[String] = []
 	if int(eq.get("attack", 0)) != 0:
-		parts.append("Ataque %d%s" % [int(eq["attack"]), " (distância)" if eq.get("ranged", false) else ""])
+		parts.append(Lang.t("Ataque %d%s") % [int(eq["attack"]), Lang.t(" (distância)") if eq.get("ranged", false) else ""])
 	if int(eq.get("defense", 0)) != 0:
-		parts.append("Defesa %d" % int(eq["defense"]))
+		parts.append(Lang.t("Defesa %d") % int(eq["defense"]))
 	if int(eq.get("magic_power", 0)) != 0:
-		parts.append("Poder mágico %d" % int(eq["magic_power"]))
+		parts.append(Lang.t("Poder mágico %d") % int(eq["magic_power"]))
 	return " · ".join(parts)
 
 # --- Descrição rica e comparação (UI) ---------------------------------------
@@ -97,22 +97,22 @@ const COLOR_GOOD := "#2e7d1f"
 const COLOR_BAD := "#b0281a"
 const COLOR_MUTED := "#6e5638"
 const COLOR_EFFECT := "#1f4f9a"
-const TYPE_NAMES := {
+static var TYPE_NAMES := Lang.dict({
 	"ring": "Anel",
 	"weapon": "Arma", "armor": "Armadura", "helmet": "Elmo", "shield": "Escudo",
 	"legs": "Calças", "boots": "Botas", "gloves": "Luvas", "shoulders": "Ombreiras", "belt": "Cinto",
 	"focus": "Foco mágico", "potion": "Poção", "misc": "Material", "quest": "Item de missão", "currency": "Moeda", "furniture": "Mobília",
-}
+})
 ## Raridade (tier) → [nome, cor]. Sem campo `tier` no items.json, o tier
 ## sai do `value` (ver `tier()`).
-const TIERS := {
+static var TIERS := Lang.dict({
 	"common": ["Comum", "#3b2a1a"],
 	"uncommon": ["Incomum", "#2e6b1e"],
 	"rare": ["Raro", "#1f4f9a"],
 	"epic": ["Épico", "#6b2a8a"],
 	"quest": ["Missão", "#8a5a00"],
 	"legendary": ["Lendário", "#c25400"],
-}
+})
 ## Laranja dos lendários fora do pergaminho (borda do slot, brilho no chão).
 const LEGENDARY_COLOR := Color(1.0, 0.55, 0.1)
 
@@ -173,10 +173,10 @@ func equip_stats(item_id: String) -> Dictionary:
 	var eq := get_equip(item_id)
 	var ranged: bool = eq.get("ranged", false)
 	return {
-		"Ataque": 0 if ranged else int(eq.get("attack", 0)),
-		"Distância": int(eq.get("attack", 0)) if ranged else 0,
-		"Defesa": int(eq.get("defense", 0)),
-		"Poder mágico": int(eq.get("magic_power", 0)),
+		Lang.t("Ataque"): 0 if ranged else int(eq.get("attack", 0)),
+		Lang.t("Distância"): int(eq.get("attack", 0)) if ranged else 0,
+		Lang.t("Defesa"): int(eq.get("defense", 0)),
+		Lang.t("Poder mágico"): int(eq.get("magic_power", 0)),
 	}
 
 ## Descrição completa em BBCode (RichTextLabel): nome na cor da raridade,
@@ -185,7 +185,7 @@ func equip_stats(item_id: String) -> Dictionary:
 ## a descrição/lore. `sell_ratio` = fração do valor que a loja paga.
 func describe(item_id: String, class_id: String = "", sell_ratio: float = 0.5) -> String:
 	if not _items.has(item_id):
-		return "[color=%s]Item desconhecido: %s[/color]" % [COLOR_BAD, item_id]
+		return Lang.t("[color=%s]Item desconhecido: %s[/color]") % [COLOR_BAD, item_id]
 	if class_id.is_empty():
 		class_id = GameState.player_class
 	var item: Dictionary = _items[item_id]
@@ -200,11 +200,11 @@ func describe(item_id: String, class_id: String = "", sell_ratio: float = 0.5) -
 		kind = wt_name
 	elif type == "weapon" and not eq.is_empty():
 		if eq.get("ranged", false):
-			kind = "Arma à distância"
+			kind = Lang.t("Arma à distância")
 		elif int(eq.get("magic_power", 0)) > int(eq.get("attack", 0)):
-			kind = "Cajado"
+			kind = Lang.t("Cajado")
 		else:
-			kind = "Arma corpo a corpo"
+			kind = Lang.t("Arma corpo a corpo")
 	if type == "quest" or type == "currency":
 		lines.append("[color=%s]%s[/color]" % [COLOR_MUTED, kind])
 	else:
@@ -228,20 +228,20 @@ func describe(item_id: String, class_id: String = "", sell_ratio: float = 0.5) -
 		# v9: sem trava de classe — mostra a skill que escala o item.
 		var sk := Equipment.item_skill(item_id)
 		if Stats.SKILL_INFO.has(sk):
-			lines.append("Escala com: [b]%s[/b]" % String(Stats.SKILL_INFO[sk]["name"]))
+			lines.append(Lang.t("Escala com: [b]%s[/b]") % String(Stats.SKILL_INFO[sk]["name"]))
 		for line: String in weapon_type_lines(item_id):
 			lines.append(line)
 	for line: String in ItemEffects.describe_lines(get_effects(item_id)):
 		lines.append(line)
 	if is_legendary(item_id):
-		lines.append("[color=%s]Único: só existe um destes no mundo.[/color]" % tier_color(item_id))
+		lines.append(Lang.t("[color=%s]Único: só existe um destes no mundo.[/color]") % tier_color(item_id))
 	var effect: Dictionary = item.get("use_effect", {})
 	if not effect.is_empty():
-		lines.append("[color=%s]Uso: %s[/color]" % [COLOR_EFFECT, describe_use_effect(effect)])
+		lines.append(Lang.t("[color=%s]Uso: %s[/color]") % [COLOR_EFFECT, describe_use_effect(effect)])
 	if type == "quest":
-		lines.append("[color=%s]Não pode ser vendido.[/color]" % COLOR_MUTED)
+		lines.append(Lang.t("[color=%s]Não pode ser vendido.[/color]") % COLOR_MUTED)
 	elif type != "currency":
-		lines.append("Venda: [b]%d g[/b]" % sell_price(item_id, sell_ratio))
+		lines.append(Lang.t("Venda: [b]%d g[/b]") % sell_price(item_id, sell_ratio))
 	var desc := String(item.get("description", ""))
 	if not desc.is_empty():
 		lines.append("[i][color=%s]%s[/color][/i]" % [COLOR_MUTED, _esc(desc)])
@@ -260,55 +260,55 @@ func weapon_type_lines(item_id: String) -> Array[String]:
 		if get_equip(item_id).get("slot") == "ring":
 			for sid in WeaponTypes.granted_spells(item_id):
 				var spell := SpellDB.get_spell(sid)
-				out.append("[color=%s]Habilidade enquanto equipado: [b]%s[/b][/color]" % [COLOR_EFFECT, spell.get("name", sid)])
-				out.append("Se a barra estiver cheia, use a aba Talentos para escolher o atalho.")
+				out.append(Lang.t("[color=%s]Habilidade enquanto equipado: [b]%s[/b][/color]") % [COLOR_EFFECT, spell.get("name", sid)])
+				out.append(Lang.t("Se a barra estiver cheia, use a aba Talentos para escolher o atalho."))
 		return out
 	var t := WeaponTypes.get_type(type_id)
 	var hands_txt := ""
 	if String(t.get("slot", "")) == "shield":
-		hands_txt = "mão oposta"
+		hands_txt = Lang.t("mão oposta")
 	elif WeaponTypes.is_two_handed(item_id):
-		hands_txt = "2 mãos"
+		hands_txt = Lang.t("2 mãos")
 	else:
-		hands_txt = "1 mão"
+		hands_txt = Lang.t("1 mão")
 	if WeaponTypes.can_offhand(item_id):
-		hands_txt += " · também na mão oposta (com outra faca: golpes alternados, recarga ×%s)" % _num(WeaponTypes.dual_wield_mult())
-	out.append("Tipo: [b]%s[/b] · %s" % [String(t.get("name", type_id)), hands_txt])
+		hands_txt += Lang.t(" · também na mão oposta (com outra faca: golpes alternados, recarga ×%s)") % _num(WeaponTypes.dual_wield_mult())
+	out.append(Lang.t("Tipo: [b]%s[/b] · %s") % [String(t.get("name", type_id)), hands_txt])
 	if WeaponTypes.is_melee(item_id):
 		var cd := WeaponTypes.cooldown(item_id)
-		out.append("Velocidade do golpe: [b]%s[/b] (%s s · %s golpes/s)" % [speed_name(cd), _num(cd), _num(1.0 / cd)])
+		out.append(Lang.t("Velocidade do golpe: [b]%s[/b] (%s s · %s golpes/s)") % [speed_name(cd), _num(cd), _num(1.0 / cd)])
 		var atk := int(get_equip(item_id).get("attack", 0))
 		var base := int(PlayerClassDB.base_def().get("melee_damage", MELEE_BASE))
-		out.append("Dano por golpe: [b]~%d[/b] (sem skill)" % int(round((base + atk) * WeaponTypes.hit_mult(item_id))))
+		out.append(Lang.t("Dano por golpe: [b]~%d[/b] (sem skill)") % int(round((base + atk) * WeaponTypes.hit_mult(item_id))))
 		var crit := float(t.get("crit_chance", 0.0))
 		if crit > 0.0:
 			var mult := float(t.get("crit_mult", 0.0))
-			out.append("[color=%s]Crítico do golpe +%s%s[/color]" % [COLOR_EFFECT, _pct(crit),
-				(" (dano ×%s)" % _num(mult)) if mult > 0.0 else ""])
+			out.append(Lang.t("[color=%s]Crítico do golpe +%s%s[/color]") % [COLOR_EFFECT, _pct(crit),
+				(Lang.t(" (dano ×%s)") % _num(mult)) if mult > 0.0 else ""])
 		if int(t.get("reach", 0)) >= 2:
-			out.append("[color=%s]Alcance: %d tiles em linha à frente[/color]" % [COLOR_EFFECT, int(t["reach"])])
+			out.append(Lang.t("[color=%s]Alcance: %d tiles em linha à frente[/color]") % [COLOR_EFFECT, int(t["reach"])])
 		if float(t.get("stun_chance", 0.0)) > 0.0:
-			out.append("[color=%s]%s de chance de atordoar (%s s)[/color]" % [COLOR_EFFECT, _pct(t["stun_chance"]), _num(t.get("stun_time", 0.0))])
+			out.append(Lang.t("[color=%s]%s de chance de atordoar (%s s)[/color]") % [COLOR_EFFECT, _pct(t["stun_chance"]), _num(t.get("stun_time", 0.0))])
 	elif String(t.get("slot", "")) == "weapon":
-		out.append("[color=%s]Não golpeia: o ataque básico corpo a corpo vira soco.[/color]" % COLOR_MUTED)
+		out.append(Lang.t("[color=%s]Não golpeia: o ataque básico corpo a corpo vira soco.[/color]") % COLOR_MUTED)
 	var cdm := float(t.get("cooldown_mult", 1.0))
 	if cdm > 1.0:
-		out.append("[color=%s]Golpes %s mais lentos[/color]" % [COLOR_BAD, _pct(cdm - 1.0)])
+		out.append(Lang.t("[color=%s]Golpes %s mais lentos[/color]") % [COLOR_BAD, _pct(cdm - 1.0)])
 	var mods := WeaponTypes.item_mods(item_id)
 	var ms := float(mods.get("move_speed_pct", 0.0))
 	if ms < 0.0:
-		out.append("[color=%s]Pesado: você anda %s mais devagar[/color]" % [COLOR_BAD, _pct(-ms)])
+		out.append(Lang.t("[color=%s]Pesado: você anda %s mais devagar[/color]") % [COLOR_BAD, _pct(-ms)])
 	elif ms > 0.0:
-		out.append("[color=%s]Você anda %s mais rápido[/color]" % [COLOR_GOOD, _pct(ms)])
+		out.append(Lang.t("[color=%s]Você anda %s mais rápido[/color]") % [COLOR_GOOD, _pct(ms)])
 	var dr := float(mods.get("damage_reduction_pct", 0.0))
 	if dr > 0.0:
-		out.append("[color=%s]Bloqueia %s do dano recebido[/color]" % [COLOR_GOOD, _pct(dr)])
+		out.append(Lang.t("[color=%s]Bloqueia %s do dano recebido[/color]") % [COLOR_GOOD, _pct(dr)])
 	var spells := WeaponTypes.granted_spells(item_id)
 	if not spells.is_empty():
 		var names: Array[String] = []
 		for sid in spells:
 			names.append(String(SpellDB.get_spell(sid).get("name", sid)) if SpellDB.has_spell(sid) else sid)
-		out.append("[color=%s]Habilidades (enquanto equipado): [b]%s[/b][/color]" % [COLOR_EFFECT, ", ".join(names)])
+		out.append(Lang.t("[color=%s]Habilidades (enquanto equipado): [b]%s[/b][/color]") % [COLOR_EFFECT, ", ".join(names)])
 	return out
 
 ## Golpe base do player (fallback; o valor real é o `melee_damage` da base
@@ -318,14 +318,14 @@ const MELEE_BASE := 16
 ## Nome da velocidade pela recarga do golpe.
 static func speed_name(cooldown: float) -> String:
 	if cooldown <= 0.42:
-		return "muito rápida"
+		return Lang.t("muito rápida")
 	if cooldown <= 0.58:
-		return "rápida"
+		return Lang.t("rápida")
 	if cooldown <= 0.72:
-		return "média"
+		return Lang.t("média")
 	if cooldown <= 0.9:
-		return "lenta"
-	return "muito lenta"
+		return Lang.t("lenta")
+	return Lang.t("muito lenta")
 
 static func _num(v) -> String:
 	var f := float(v)
@@ -342,9 +342,9 @@ func describe_use_effect(effect: Dictionary) -> String:
 	if effect.has("heal"):
 		parts.append("%d HP" % int(effect["heal"]))
 	if effect.has("mana"):
-		parts.append("%d de mana" % int(effect["mana"]))
+		parts.append(Lang.t("%d de mana") % int(effect["mana"]))
 	if effect.has("stamina"):
-		parts.append("%d de stamina" % int(effect["stamina"]))
+		parts.append(Lang.t("%d de stamina") % int(effect["stamina"]))
 	return "restaura " + " e ".join(parts) if not parts.is_empty() else "—"
 
 ## Compara `item_id` com o item equipado no MESMO slot de `equipment`
@@ -388,14 +388,14 @@ func _compare_slot(item_id: String, equipment, slot: String) -> String:
 	var ring := slot in ["ring", "ring2"]
 	var caption := String(Equipment.SLOT_NAMES.get(slot, slot))
 	if current_id == item_id:
-		return "[color=%s]Equipado%s.[/color]" % [COLOR_MUTED, " em " + caption if ring else ""]
+		return Lang.t("[color=%s]Equipado%s.[/color]") % [COLOR_MUTED, " em " + caption if ring else ""]
 	var lines: Array[String] = []
 	if current_id.is_empty():
 		if ring:
-			return "[i]%s livre[/i]" % caption
-		lines.append("Comparado com: [i]%s vazio[/i]" % caption.to_lower())
+			return Lang.t("[i]%s livre[/i]") % caption
+		lines.append(Lang.t("Comparado com: [i]%s vazio[/i]") % caption.to_lower())
 	else:
-		var label := caption if ring else "Comparado com"
+		var label := caption if ring else Lang.t("Comparado com")
 		lines.append("%s: [b]%s[/b]" % [label, _esc(String(get_item(current_id).get("name", current_id)))])
 	for row: Dictionary in compare_with_equipped(item_id, equipment, slot):
 		var d := int(row["delta"])
@@ -404,7 +404,7 @@ func _compare_slot(item_id: String, equipment, slot: String) -> String:
 		elif d < 0:
 			lines.append("[color=%s]▼ -%d %s[/color]" % [COLOR_BAD, -d, row["label"]])
 		else:
-			lines.append("[color=%s]= %s (igual)[/color]" % [COLOR_MUTED, row["label"]])
+			lines.append(Lang.t("[color=%s]= %s (igual)[/color]") % [COLOR_MUTED, row["label"]])
 	# v12: passivos (velocidade das botas, crítico das luvas, vida do cinto...).
 	for row: Dictionary in compare_passives(item_id, current_id):
 		var d := float(row["delta"])

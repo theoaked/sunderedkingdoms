@@ -28,7 +28,7 @@ func _ready() -> void:
 	add_to_group("interactable")
 	add_to_group("bed")
 	z_index = 3
-	_label.text = "Dormir (E)"
+	_label.text = Lang.t("Dormir (E)")
 	_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_label.position = Vector2(-60, -46)
 	_label.size = Vector2(120, 16)
@@ -45,7 +45,7 @@ func _process(_delta: float) -> void:
 	_label.visible = player != null and player.global_position.distance_to(global_position) <= interact_range
 
 func get_interact_label() -> String:
-	return "Dormir"
+	return Lang.t("Dormir")
 
 func interact(_player: Node = null) -> void:
 	try_sleep(get_tree(), cell)
@@ -56,8 +56,8 @@ static func refusal(tree: SceneTree, bed_cell: Vector2i) -> String:
 	if not why.is_empty():
 		return why
 	if not GameClock.can_sleep():
-		return "Você ainda não está com sono."
-	return "Há inimigos por perto. Não dá para dormir agora." if in_danger(tree) else ""
+		return Lang.t("Você ainda não está com sono.")
+	return Lang.t("Há inimigos por perto. Não dá para dormir agora.") if in_danger(tree) else ""
 
 ## Algum inimigo em combate a até DANGER células do jogador?
 static func in_danger(tree: SceneTree) -> bool:
@@ -81,7 +81,7 @@ static func try_sleep(tree: SceneTree, bed_cell: Vector2i, instant := false) -> 
 static func _wake(tree: SceneTree) -> void:
 	GameClock.sleep()
 	tree.get_first_node_in_group("player").get_node("Stats").restore_full()
-	EventBus.toast_requested.emit(WAKE_TEXT)
+	EventBus.toast_requested.emit(Lang.t(WAKE_TEXT))
 
 static func _sleep(tree: SceneTree) -> void:
 	var layer := CanvasLayer.new()

@@ -16,7 +16,7 @@ const TITLE_FONT := preload("res://assets/ui/fonts/Jacquard24-Regular.ttf")
 const HITS := 5
 const FALL_TIME := 1.0
 const SHOW_TIME := 0.45
-const SHOTS := {"enemy_arrow": "Flecha", "dark_bolt": "Projétil sombrio", "fire_bolt": "Projétil de fogo", "ice_lance": "Lança de gelo"}
+static var SHOTS := Lang.dict({"enemy_arrow": "Flecha", "dark_bolt": "Projétil sombrio", "fire_bolt": "Projétil de fogo", "ice_lance": "Lança de gelo"})
 const INK := Color("4a2c17")
 const BLOOD := Color("9c2a1c")
 const GOLD := Color("ffda87")
@@ -90,7 +90,7 @@ func _on_damaged(amount: int, source: Node) -> void:
 		_pending.who = String(MobDB.get_mob(source.enemy_id).get("name", source.enemy_id))
 		_pending.level = source.level
 		var fx := String(source._ranged.get("fx", "enemy_arrow")) if not source._ranged.is_empty() else ""
-		_pending.attack = "Golpe corpo a corpo" if fx.is_empty() else SHOTS.get(fx, "Projétil")
+		_pending.attack = Lang.t("Golpe corpo a corpo") if fx.is_empty() else SHOTS.get(fx, Lang.t("Projétil"))
 
 ## O Stats avisa `damaged` e, logo depois, a vida que sobrou: a diferença é o
 ## que o golpe tirou de fato.
@@ -171,7 +171,7 @@ func _build_summary() -> Dictionary:
 	return {
 		"killer": hits.back() if _stats.hp <= 0 and not hits.is_empty() else {},
 		"place": place,
-		"time": "%s do dia %d" % [GameClock.clock_text(), GameClock.day()],
+		"time": Lang.t("%s do dia %d") % [GameClock.clock_text(), GameClock.day()],
 		"alive": WorldManager.play_time - float(life.since),
 		"xp": maxi(0, _stats.total_xp() - int(life.xp)) if int(life.xp) >= 0 else 0,
 		"kills": int(life.kills),
@@ -229,7 +229,7 @@ func _build_page() -> void:
 	var box := VBoxContainer.new()
 	box.add_theme_constant_override("separation", 10)
 	_page.add_child(box)
-	var title := _text(box, "Você caiu", 84, GOLD)
+	var title := _text(box, Lang.t("Você caiu"), 84, GOLD)
 	title.add_theme_font_override("font", TITLE_FONT)
 	title.add_theme_constant_override("outline_size", 10)
 	_text(box, _killer_line(), 28, IVORY).add_theme_constant_override("outline_size", 6)
@@ -242,14 +242,14 @@ func _build_page() -> void:
 	var columns := HBoxContainer.new()
 	columns.add_theme_constant_override("separation", 22)
 	margin.add_child(columns)
-	_build_hits(_column(columns, "Últimos golpes", 390))
+	_build_hits(_column(columns, Lang.t("Últimos golpes"), 390))
 	var rule := ColorRect.new()
 	rule.color = Color(0.47, 0.345, 0.196, 0.5)
 	rule.custom_minimum_size.x = 2
 	columns.add_child(rule)
-	_build_life(_column(columns, "Esta jornada", 330))
+	_build_life(_column(columns, Lang.t("Esta jornada"), 330))
 	button = Button.new()
-	button.text = "Reviver em %s" % summary.dest.name
+	button.text = Lang.t("Reviver em %s") % summary.dest.name
 	button.custom_minimum_size = Vector2(420, 54)
 	button.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	button.add_theme_font_size_override("font_size", 28)
@@ -265,12 +265,12 @@ func _build_page() -> void:
 func _killer_line() -> String:
 	var k: Dictionary = summary.killer
 	if k.is_empty() or String(k.who).is_empty():
-		return "Os ferimentos venceram."
-	return "%s, nível %d  ·  %s" % [k.who, k.level, k.attack]
+		return Lang.t("Os ferimentos venceram.")
+	return Lang.t("%s, nível %d  ·  %s") % [k.who, k.level, k.attack]
 
 func _build_hits(parent: Control) -> void:
 	if hits.is_empty():
-		_text(parent, "Nenhum golpe recebido.", 20, INK, HORIZONTAL_ALIGNMENT_LEFT)
+		_text(parent, Lang.t("Nenhum golpe recebido."), 20, INK, HORIZONTAL_ALIGNMENT_LEFT)
 		return
 	var grid := GridContainer.new()
 	grid.columns = 2
@@ -280,7 +280,7 @@ func _build_hits(parent: Control) -> void:
 		var h: Dictionary = hits[i]
 		var amount := _text(grid, "−%d" % h.amount, 26, BLOOD, HORIZONTAL_ALIGNMENT_RIGHT)
 		amount.custom_minimum_size.x = 58
-		var who := "%s, nível %d" % [h.who, h.level] if h.who else "Origem desconhecida"
+		var who := Lang.t("%s, nível %d") % [h.who, h.level] if h.who else Lang.t("Origem desconhecida")
 		var line := VBoxContainer.new()
 		line.add_theme_constant_override("separation", -6)
 		grid.add_child(line)
@@ -294,8 +294,8 @@ func _build_life(parent: Control) -> void:
 	grid.add_theme_constant_override("h_separation", 16)
 	grid.add_theme_constant_override("v_separation", 8)
 	parent.add_child(grid)
-	for row in [["Lugar", summary.place], ["Hora", summary.time], ["De pé por", _duration(summary.alive)],
-			["XP ganho", str(summary.xp)], ["Inimigos abatidos", str(summary.kills)]]:
+	for row in [[Lang.t("Lugar"), summary.place], [Lang.t("Hora"), summary.time], [Lang.t("De pé por"), _duration(summary.alive)],
+			[Lang.t("XP ganho"), str(summary.xp)], [Lang.t("Inimigos abatidos"), str(summary.kills)]]:
 		_text(grid, row[0], 20, INK.lightened(0.22), HORIZONTAL_ALIGNMENT_LEFT)
 		var value := _text(grid, row[1], 20, INK, HORIZONTAL_ALIGNMENT_LEFT)
 		value.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -327,5 +327,5 @@ func _text(parent: Control, value: String, size: int, color: Color, align := HOR
 static func _duration(seconds: float) -> String:
 	var s := int(seconds)
 	if s < 3600:
-		return "%d min %02d s" % [s / 60, s % 60]
-	return "%d h %02d min" % [s / 3600, s / 60 % 60]
+		return Lang.t("%d min %02d s") % [s / 60, s % 60]
+	return Lang.t("%d h %02d min") % [s / 3600, s / 60 % 60]

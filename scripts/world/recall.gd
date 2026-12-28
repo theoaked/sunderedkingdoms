@@ -25,7 +25,7 @@ static func of(who: Node) -> Recall:
 
 func _ready() -> void:
 	var player := get_parent()
-	player.stats.damaged.connect(func(_amount: int, _source: Node) -> void: cancel("Você foi atingido e perdeu a concentração."))
+	player.stats.damaged.connect(func(_amount: int, _source: Node) -> void: cancel(Lang.t("Você foi atingido e perdeu a concentração.")))
 	player.stats.died.connect(cancel)
 	EventBus.spell_cast.connect(func(_id: String, caster: Node) -> void:
 		if caster == player:
@@ -46,13 +46,13 @@ func toggle() -> void:
 func refusal() -> String:
 	var player := get_parent()
 	if Housing.residence.is_empty():
-		return "Você ainda não tem residência. Fale com quem cuida da taverna de uma vila ou cidade."
+		return Lang.t("Você ainda não tem residência. Fale com quem cuida da taverna de uma vila ou cidade.")
 	if player.stats.is_dead or player.is_dashing():
-		return "Agora não dá."
+		return Lang.t("Agora não dá.")
 	if Housing.recall_left > 0.0:
-		return "O retorno estará pronto em %s." % time_text(Housing.recall_left)
+		return Lang.t("O retorno estará pronto em %s.") % time_text(Housing.recall_left)
 	if Bed.in_danger(get_tree()):
-		return "Há inimigos por perto. Não dá para se concentrar."
+		return Lang.t("Há inimigos por perto. Não dá para se concentrar.")
 	return ""
 
 func start() -> bool:
@@ -104,7 +104,7 @@ func go() -> void:
 		Portal.place_player(player, cell)
 		Housing.recall_left = COOLDOWN
 		GameAudio.play_fx("portal", -4.0)
-		EventBus.toast_requested.emit("Você está em casa: %s" % Travel.stop_name(place)))
+		EventBus.toast_requested.emit(Lang.t("Você está em casa: %s") % Travel.stop_name(place)))
 
 ## "9 min" ou "40 s".
 static func time_text(seconds: float) -> String:

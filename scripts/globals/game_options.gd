@@ -12,11 +12,12 @@ const DEFAULT_VOLUMES := {"master": 80, "effects": 85, "interface": 65, "ambienc
 var volumes := DEFAULT_VOLUMES.duplicate()
 var xp_multiplier := DEFAULT_XP
 var show_crosshair := true
+## Idioma dos textos ("pt" ou "en"). Quem traduz é `Lang`.
+var language := Lang.DEFAULT
 var path := "user://options.cfg"
 
 func _ready() -> void:
-	if not SaveSystem.is_default_path():
-		path = SaveSystem.save_path.get_basename() + "_options.cfg"
+	path = SaveLocation.options()
 	load_preferences()
 
 func load_preferences() -> void:
@@ -26,6 +27,8 @@ func load_preferences() -> void:
 	var rate = config.get_value("game", "xp_multiplier", DEFAULT_XP)
 	xp_multiplier = clean_rate(rate) if rate is float or rate is int else DEFAULT_XP
 	show_crosshair = config.get_value("game", "show_crosshair", true) != false
+	var saved_language: Variant = config.get_value("game", "language", Lang.DEFAULT)
+	language = saved_language if saved_language is String and Lang.NAMES.has(saved_language) else Lang.DEFAULT
 	for key in DEFAULT_VOLUMES:
 		var value = config.get_value("audio", key, DEFAULT_VOLUMES[key])
 		volumes[key] = clampi(value, 0, 100) if value is int else DEFAULT_VOLUMES[key]
@@ -36,6 +39,7 @@ func save_preferences() -> bool:
 	var config := ConfigFile.new()
 	config.set_value("game", "xp_multiplier", xp_multiplier)
 	config.set_value("game", "show_crosshair", show_crosshair)
+	config.set_value("game", "language", language)
 	for key in volumes:
 		config.set_value("audio", key, volumes[key])
 	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(path).get_base_dir())

@@ -36,7 +36,7 @@ class_name ItemEffects
 ##    e empurra para `Stats.set_equip_modifiers`.
 ## Nada aqui mexe no enemy.gd: queimadura é um nó filho (`ItemBurn`) no alvo.
 
-const ELEMENTS := {
+static var ELEMENTS := Lang.dict({
 	"fire": {"name": "Fogo", "color": Color(1.0, 0.55, 0.15), "ui": "#c2410c", "hit": "hit_fire", "status": "burn_fire"},
 	"ice": {"name": "Gelo", "color": Color(0.55, 0.92, 1.0), "ui": "#1f6f9a", "hit": "hit_ice", "status": "frost_slow"},
 	"lightning": {"name": "Raio", "color": Color(0.72, 0.78, 1.0), "ui": "#3b4fc4", "hit": "hit_lightning", "status": "shock"},
@@ -45,7 +45,7 @@ const ELEMENTS := {
 	"shadow": {"name": "Sombra", "color": Color(0.72, 0.42, 1.0), "ui": "#5b2a8a", "hit": "hit_shadow", "status": "burn_shadow"},
 	# v9 (T1): sangue = sangramento/roubo de vida (encantamento e Hemorragia).
 	"blood": {"name": "Sangue", "color": Color(0.9, 0.12, 0.18), "ui": "#8a1020", "hit": "hit_blood", "status": "bleed"},
-}
+})
 ## v9 (T1): efeitos temporários/passivos das habilidades (encantamento de
 ## arma, sangramento/veneno de passivos) somados aos dos itens equipados.
 const AbilityEffects := preload("res://scripts/abilities/ability_effects.gd")
@@ -53,7 +53,7 @@ const COLOR_PASSIVE := "#1f4f9a"
 ## Intervalo dos tiques de queimadura/veneno (s).
 const BURN_TICK := 1.0
 ## Nomes legíveis dos modificadores passivos (tooltip).
-const MOD_NAMES := {
+static var MOD_NAMES := Lang.dict({
 	"hp_regen": "Regeneração de vida +%s/s",
 	"mana_regen": "Regeneração de mana +%s/s",
 	"stamina_regen": "Regeneração de vigor +%s/s",
@@ -76,7 +76,7 @@ const MOD_NAMES := {
 	"stun_resist_pct": "Resistência a atordoamento +%s",
 	"slow_resist_pct": "Resistência a lentidão +%s",
 	"root_resist_pct": "Resistência a imobilização +%s",
-}
+})
 
 ## Testes: força todos os efeitos com `chance` a acontecerem (sem sorteio).
 static var force_procs: bool = false
@@ -292,26 +292,26 @@ static func describe_lines(effects: Array) -> Array[String]:
 		match String(e.get("type", "")):
 			"elemental":
 				if float(e.get("pct", 0.0)) > 0.0 or int(e.get("flat", 0)) <= 0:
-					out.append("[color=%s]◆ +%s de dano de %s[/color]" % [ui, _pct(e.get("pct", 0.0)), el_name.to_lower()])
+					out.append(Lang.t("[color=%s]◆ +%s de dano de %s[/color]") % [ui, _pct(e.get("pct", 0.0)), el_name.to_lower()])
 				if int(e.get("flat", 0)) > 0:
-					out.append("[color=%s]◆ +%d de dano de %s por acerto[/color]" % [ui, int(e["flat"]), el_name.to_lower()])
+					out.append(Lang.t("[color=%s]◆ +%d de dano de %s por acerto[/color]") % [ui, int(e["flat"]), el_name.to_lower()])
 			"on_hit":
-				var chance := ("%s de chance: " % _pct(e["chance"])) if e.has("chance") else ""
+				var chance := (Lang.t("%s de chance: ") % _pct(e["chance"])) if e.has("chance") else ""
 				match String(e.get("kind", "")):
 					"burn":
-						var verb := "envenena" if el == "poison" else ("corrói" if el == "shadow" else "queima")
-						out.append("[color=%s]◆ %s%s o alvo (%d/s por %ss, ignora defesa)[/color]" % [
+						var verb := Lang.t("envenena") if el == "poison" else (Lang.t("corrói") if el == "shadow" else Lang.t("queima"))
+						out.append(Lang.t("[color=%s]◆ %s%s o alvo (%d/s por %ss, ignora defesa)[/color]") % [
 							ui, chance, verb if not chance.is_empty() else verb.capitalize(), int(e.get("dps", 0)), _num(e.get("duration", 0))])
 					"slow":
-						out.append("[color=%s]◆ %sdeixa o alvo lento (-%s por %ss)[/color]" % [
+						out.append(Lang.t("[color=%s]◆ %sdeixa o alvo lento (-%s por %ss)[/color]") % [
 							String(ELEMENTS["ice"]["ui"]), chance, _pct(1.0 - float(e.get("factor", 1.0))), _num(e.get("duration", 0))])
 					"lifesteal":
-						out.append("[color=%s]◆ Rouba %s do dano como vida[/color]" % ["#9a1f2a", _pct(e.get("pct", 0.0))])
+						out.append(Lang.t("[color=%s]◆ Rouba %s do dano como vida[/color]") % ["#9a1f2a", _pct(e.get("pct", 0.0))])
 					"chain":
-						out.append("[color=%s]◆ %scorrente salta para %d inimigos próximos (%s do dano)[/color]" % [
+						out.append(Lang.t("[color=%s]◆ %scorrente salta para %d inimigos próximos (%s do dano)[/color]") % [
 							String(ELEMENTS["lightning"]["ui"]), chance, int(e.get("jumps", 0)), _pct(e.get("pct", 0.0))])
 					"crit":
-						out.append("[color=%s]◆ Chance de crítico +%s[/color]" % [COLOR_PASSIVE, _pct(e.get("chance", 0.0))])
+						out.append(Lang.t("[color=%s]◆ Chance de crítico +%s[/color]") % [COLOR_PASSIVE, _pct(e.get("chance", 0.0))])
 			"passive":
 				var mods: Dictionary = e.get("mods", {})
 				for k in mods:

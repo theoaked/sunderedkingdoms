@@ -484,7 +484,7 @@ func _live_respawns() -> Dictionary:
 func register_boss_kill(mob_id: String) -> void:
 	bosses_defeated[mob_id] = int(bosses_defeated.get(mob_id, 0)) + 1
 	var mob_name := String(MobDB.get_mob(mob_id).get("name", mob_id))
-	EventBus.toast_requested.emit("Chefe derrotado: %s!" % mob_name)
+	EventBus.toast_requested.emit(Lang.t("Chefe derrotado: %s!") % mob_name)
 	EventBus.boss_defeated.emit(mob_id, current_map_id)
 
 func boss_kills(mob_id: String) -> int:

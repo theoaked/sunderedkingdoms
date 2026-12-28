@@ -137,7 +137,7 @@ class DecorSpot extends Node2D:
 			func(node: HousePiece): return not node.verb().is_empty() and node.can_interact(player))
 
 	func get_interact_label() -> String:
-		return "Decorar"
+		return Lang.t("Decorar")
 
 	func interact(_player: Node = null) -> void:
 		homes.open_decor()

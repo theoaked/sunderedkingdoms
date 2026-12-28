@@ -14,7 +14,7 @@ class_name MapExit
 
 @export var target_map: String = "overworld"
 @export var target_spawn: String = "PlayerSpawn"
-@export var prompt: String = "E para descer"
+@export var prompt: String = Lang.t("E para descer")
 @export var auto_trigger: bool = false
 ## "down" desenha escada descendo (entrada de dungeon), "up" subindo,
 ## "none" não desenha nada (passagem invisível).
@@ -111,7 +111,7 @@ func activate() -> void:
 		EventBus.note_requested.emit(WorldManager.map_title(target_map), [gate_text])
 		return
 	if not is_open():
-		EventBus.toast_requested.emit("Em breve: %s" % prompt.trim_prefix("E: "))
+		EventBus.toast_requested.emit(Lang.t("Em breve: %s") % prompt.trim_prefix("E: "))
 		return
 	_label.visible = false
 	WorldManager.change_map(target_map, target_spawn)

@@ -74,11 +74,11 @@ func _build() -> void:
 	box.add_child(row)
 	var hint := Label.new()
 	hint.theme_type_variation = &"MutedLabel"
-	hint.text = "Chamar ou dispensar a montaria: %s" % InputHints.hint("mount")
+	hint.text = Lang.t("Chamar ou dispensar a montaria: %s") % InputHints.hint("mount")
 	hint.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	row.add_child(hint)
 	var close_button := Button.new()
-	close_button.text = "Fechar (Esc)"
+	close_button.text = Lang.t("Fechar (Esc)")
 	close_button.pressed.connect(close)
 	row.add_child(close_button)
 
@@ -112,7 +112,7 @@ func open(stable_id: String) -> void:
 		return
 	_stable = stable_id
 	var data := DialogueDB.get_dialogue("stable_" + stable_id)
-	_title.text = String(data.get("stable_name", "Haras"))
+	_title.text = String(data.get("stable_name", Lang.t("Haras")))
 	show()
 	UIPause.acquire(self)
 	_dress()
@@ -148,19 +148,19 @@ func _refresh() -> void:
 	for child in _list.get_children():
 		_list.remove_child(child)
 		child.queue_free()
-	_gold.text = "Ouro: %d" % _inventory().gold
-	_header("Suas montarias")
+	_gold.text = Lang.t("Ouro: %d") % _inventory().gold
+	_header(Lang.t("Suas montarias"))
 	if Mounts.owned.is_empty():
-		_note("Você ainda não tem nenhuma.")
+		_note(Lang.t("Você ainda não tem nenhuma."))
 	for id in Mounts.owned:
 		var on := id == Mounts.active
-		_row(id, "Equipada" if on else "Equipar", on, _equip.bind(id))
-	_header("À venda aqui")
+		_row(id, Lang.t("Equipada") if on else Lang.t("Equipar"), on, _equip.bind(id))
+	_header(Lang.t("À venda aqui"))
 	var sale := _for_sale()
 	if sale.is_empty():
-		_note("Você já tem todas as deste haras.")
+		_note(Lang.t("Você já tem todas as deste haras."))
 	for id in sale:
-		_row(id, "%d de ouro" % Mounts.price(id), _inventory().gold < Mounts.price(id), _buy.bind(id))
+		_row(id, Lang.t("%d de ouro") % Mounts.price(id), _inventory().gold < Mounts.price(id), _buy.bind(id))
 	UIFocus.restore(_root, memo)
 
 func _header(text: String) -> void:
@@ -223,11 +223,11 @@ func _equip(id: String) -> void:
 
 func _buy(id: String) -> void:
 	if not Mounts.buy(id, _inventory()):
-		EventBus.toast_requested.emit("Faltam %d de ouro." % (Mounts.price(id) - _inventory().gold))
+		EventBus.toast_requested.emit(Lang.t("Faltam %d de ouro.") % (Mounts.price(id) - _inventory().gold))
 		return
 	Mounts.equip(id)
 	GameAudio.play_fx("coin")
-	EventBus.toast_requested.emit("%s é sua montaria. Chame com %s." % [Mounts.mount_name(id), InputHints.hint("mount")])
+	EventBus.toast_requested.emit(Lang.t("%s é sua montaria. Chame com %s.") % [Mounts.mount_name(id), InputHints.hint("mount")])
 	_refresh()
 	_preview(id)
 

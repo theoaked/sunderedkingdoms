@@ -85,10 +85,10 @@ static func describe(spell: Dictionary) -> String:
 	var r := reach(spell)
 	if r > 0.0:
 		var shape := String(spell.get("shape", ""))
-		parts.append("%s %s quadrados" % ["alcance" if shape in ["cone", "line"] else "raio", _num(r / 32.0)])
+		parts.append(Lang.t("%s %s quadrados") % [Lang.t("alcance") if shape in ["cone", "line"] else Lang.t("raio"), _num(r / 32.0)])
 	var t := ground_time(spell)
 	if t > 0.0:
-		parts.append("%s s no chão" % _num(t))
+		parts.append(Lang.t("%s s no chão") % _num(t))
 	return ", ".join(parts)
 
 static func _num(v: float) -> String:

@@ -8,7 +8,7 @@ extends RefCounted
 ## Carregados na hora: `preload` aqui fecharia um círculo com o GameMap.
 const ENEMY := "res://scenes/enemies/enemy.tscn"
 const EVENT_ENEMY := "res://scripts/enemies/event_enemy.gd"
-const LEAVE := {"label": "Até logo.", "action": "close"}
+static var LEAVE := Lang.dict({"label": "Até logo.", "action": "close"})
 const POTIONS := ["small_health_potion", "health_potion"]
 ## Longe assim, o jogador deixou o encontro para trás.
 const LEFT_BEHIND := 34
@@ -292,13 +292,13 @@ func reward(gold: int, xp := 0.0) -> void:
 	var parts: Array[String] = []
 	if gold > 0:
 		inventory().add_item("gold_coin", gold)
-		parts.append("%d de ouro" % gold)
+		parts.append(Lang.t("%d de ouro") % gold)
 	if xp > 0.0:
 		var base := roundi((20.0 + level * 8.0) * xp)
 		player().stats.reward_xp(base)
 		parts.append("%d XP" % roundi(base * GameOptions.xp_multiplier * (1.0 + GameClock.xp_bonus())))
 	if not parts.is_empty():
-		toast("Você recebeu " + " e ".join(parts) + ".")
+		toast(Lang.t("Você recebeu ") + " e ".join(parts) + ".")
 
 func potion() -> String:
 	for item: String in POTIONS:

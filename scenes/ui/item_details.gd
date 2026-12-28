@@ -32,7 +32,7 @@ func _init() -> void:
 	var scroll_hint := Label.new()
 	scroll_hint.theme_type_variation = &"MutedLabel"
 	scroll_hint.add_theme_font_size_override("font_size", 18)
-	scroll_hint.text = "Role com o analógico direito"
+	scroll_hint.text = Lang.t("Role com o analógico direito")
 	scroll_hint.hide()
 	header.add_child(scroll_hint)
 	_text = RichTextLabel.new()

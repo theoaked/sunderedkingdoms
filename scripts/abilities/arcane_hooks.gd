@@ -88,7 +88,7 @@ func _on_damaged(amount: int, source: Node) -> void:
 		resurrections += 1
 		if me:
 			U.spawn_fx("resurrect_burst", me.global_position, {"target": me})
-		U.toast("Ressurreição! (recarga %d min)" % int(ceil(resurrect_cd / 60.0)))
+		U.toast(Lang.t("Ressurreição! (recarga %d min)") % int(ceil(resurrect_cd / 60.0)))
 
 func _on_enemy_killed(enemy: Node, _xp: int) -> void:
 	if stats == null or bool(stats.get("is_dead")):

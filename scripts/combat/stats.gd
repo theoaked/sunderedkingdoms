@@ -39,7 +39,7 @@ const SKILL_IDS: Array[String] = [
 ]
 ## Nome, descrição curta e categoria (`track` = trilha de dano compatível:
 ## `<track>_damage_pct` dos perks antigos continua valendo para a skill).
-const SKILL_INFO := {
+static var SKILL_INFO := Lang.dict({
 	"blades": {"name": "Lâminas", "track": "melee", "desc": "Dano de espadas, adagas e cimitarras; crítico leve."},
 	"heavy": {"name": "Armas Pesadas", "track": "melee", "desc": "Dano de machados, maças e montantes; vigor."},
 	"archery": {"name": "Arquearia", "track": "ranged", "desc": "Dano de arcos e flechas."},
@@ -50,7 +50,7 @@ const SKILL_INFO := {
 	"shadow": {"name": "Magia Sombria", "track": "magic", "desc": "Necromancia, maldições e dreno; mana."},
 	"holy": {"name": "Magia Sagrada", "track": "magic", "desc": "Cura, luz e proteção; mana."},
 	"nature": {"name": "Magia Natural", "track": "magic", "desc": "Natureza, espíritos, invocações e veneno; mana."},
-}
+})
 const MAGIC_SKILLS: Array[String] = ["elemental", "shadow", "holy", "nature"]
 const PHYSICAL_SKILLS: Array[String] = ["blades", "heavy", "archery", "unarmed", "defense", "stealth"]
 ## Teto por skill (resolve a pendência "skill sem teto" da v7).
@@ -680,11 +680,11 @@ func total_skill_points() -> int:
 ## "" se dá pra gastar 1 ponto na skill; senão o motivo.
 func skill_block_reason(id: String) -> String:
 	if not SKILL_INFO.has(id):
-		return "Skill desconhecida."
+		return Lang.t("Skill desconhecida.")
 	if get_skill(id) >= SKILL_CAP:
-		return "Skill no máximo (%d)." % SKILL_CAP
+		return Lang.t("Skill no máximo (%d).") % SKILL_CAP
 	if skill_points <= 0:
-		return "Sem pontos de skill."
+		return Lang.t("Sem pontos de skill.")
 	return ""
 
 func can_spend_skill_point(id: String) -> bool:

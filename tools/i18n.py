@@ -111,7 +111,7 @@ def main(cmd, arg=None):
         print("MARCADOR  %r -> %r" % (k[:90], v[:90]))
     for k in dup[:20]:
         print("DUPLICADO  %r" % k[:100])
-    stale = [k for k in known if k not in used]
+    stale = [k for k in known if k not in used and not re.fullmatch(r"[a-zà-ÿ]+", k)]
     for k in stale[:10]:
         print("SOBRA  %r" % k[:100])
     print("%d textos, %d faltam, %d com marcador diferente, %d duplicados, %d sobram" % (len(used), len(missing), len(bad), len(dup), len(stale)))

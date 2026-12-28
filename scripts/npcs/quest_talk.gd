@@ -7,7 +7,7 @@ extends RefCounted
 ## Página = {lines, choices}. As escolhas daqui usam `action: "quest"` com
 ## `do` (o que fazer) e `quest_id`.
 
-const LEAVE := {"label": "Até logo.", "action": "close"}
+static var LEAVE := Lang.dict({"label": "Até logo.", "action": "close"})
 
 ## Soma à conversa do NPC tudo que ele tem a tratar com o jogador.
 static func add_choices(npc_id: String, data: Dictionary) -> Dictionary:
@@ -18,8 +18,8 @@ static func add_choices(npc_id: String, data: Dictionary) -> Dictionary:
 	for entry: Dictionary in topics(npc_id):
 		var name := String(QuestDB.get_quest(entry.quest_id).get("name", ""))
 		var label: String = {
-			"done": "Concluir: %s", "step": "%s", "retry": "Tentar de novo: %s",
-			"offer": "Missão: %s", "about": "Sobre: %s",
+			"done": Lang.t("Concluir: %s"), "step": "%s", "retry": Lang.t("Tentar de novo: %s"),
+			"offer": Lang.t("Missão: %s"), "about": Lang.t("Sobre: %s"),
 		}[entry.do] % name
 		if entry.do == "step":
 			label = String(QuestLog.objective(entry.quest_id).get("ask", name))
@@ -64,18 +64,18 @@ static func page(what: String, quest_id: String, npc_id: String) -> Dictionary:
 	var q := QuestDB.get_quest(quest_id)
 	var step := QuestLog.objective(quest_id)
 	var task := "[b]%s[/b]\n%s" % [q.name, q.description]
-	var back := {"label": "Voltar.", "action": "quest", "do": "root", "quest_id": ""}
+	var back := {"label": Lang.t("Voltar."), "action": "quest", "do": "root", "quest_id": ""}
 	match what:
 		"offer":
-			return {"lines": q.offer + [task, "Recompensa: " + QuestDB.reward_text(quest_id)], "choices": [
-				{"label": "Aceito.", "action": "quest", "do": "accept", "quest_id": quest_id},
-				{"label": "Agora não.", "action": "quest", "do": "root", "quest_id": ""}]}
+			return {"lines": q.offer + [task, Lang.t("Recompensa: ") + QuestDB.reward_text(quest_id)], "choices": [
+				{"label": Lang.t("Aceito."), "action": "quest", "do": "accept", "quest_id": quest_id},
+				{"label": Lang.t("Agora não."), "action": "quest", "do": "root", "quest_id": ""}]}
 		"done":
-			return {"lines": q.get("done", ["Obrigado pela ajuda."]) + ["Recompensa: " + QuestDB.reward_text(quest_id, QuestLog.choice_of(quest_id))],
-				"choices": [{"label": "Receber a recompensa.", "action": "quest", "do": "finish", "quest_id": quest_id}]}
+			return {"lines": q.get("done", [Lang.t("Obrigado pela ajuda.")]) + [Lang.t("Recompensa: ") + QuestDB.reward_text(quest_id, QuestLog.choice_of(quest_id))],
+				"choices": [{"label": Lang.t("Receber a recompensa."), "action": "quest", "do": "finish", "quest_id": quest_id}]}
 		"retry":
-			return {"lines": q.get("again", ["Não deu certo desta vez. Quer tentar de novo?"]) + [task], "choices": [
-				{"label": "Vou tentar de novo.", "action": "quest", "do": "restart", "quest_id": quest_id}, back]}
+			return {"lines": q.get("again", [Lang.t("Não deu certo desta vez. Quer tentar de novo?")]) + [task], "choices": [
+				{"label": Lang.t("Vou tentar de novo."), "action": "quest", "do": "restart", "quest_id": quest_id}, back]}
 		"about":
 			return {"lines": [task, QuestLog.describe_progress(quest_id)], "choices": [back]}
 		"step":
@@ -84,18 +84,18 @@ static func page(what: String, quest_id: String, npc_id: String) -> Dictionary:
 					var options: Array = []
 					for o: Dictionary in step.options:
 						options.append({"label": o.label, "action": "quest", "do": "choose", "quest_id": quest_id, "option": o.id})
-					options.append({"label": "Preciso pensar.", "action": "quest", "do": "root", "quest_id": ""})
+					options.append({"label": Lang.t("Preciso pensar."), "action": "quest", "do": "root", "quest_id": ""})
 					return {"lines": step.lines, "choices": options}
 				"deliver":
 					if not QuestLog.can_deliver(quest_id):
-						return {"lines": step.get("missing", ["Volte quando tiver tudo."]) + [QuestLog.describe_progress(quest_id)], "choices": [back]}
-					var what_text := "%d de ouro" % int(step.gold) if step.has("gold") \
+						return {"lines": step.get("missing", [Lang.t("Volte quando tiver tudo.")]) + [QuestLog.describe_progress(quest_id)], "choices": [back]}
+					var what_text := Lang.t("%d de ouro") % int(step.gold) if step.has("gold") \
 						else "%d× %s" % [int(step.get("count", 1)), ItemDB.get_item(String(step.item)).name]
 					return {"lines": step.lines, "choices": [
-						{"label": "Entregar %s." % what_text, "action": "quest", "do": "deliver", "quest_id": quest_id}, back]}
+						{"label": Lang.t("Entregar %s.") % what_text, "action": "quest", "do": "deliver", "quest_id": quest_id}, back]}
 				_:
 					return {"lines": step.lines, "choices": [
-						{"label": step.get("reply", "Entendido."), "action": "quest", "do": "talk", "quest_id": quest_id}]}
+						{"label": step.get("reply", Lang.t("Entendido.")), "action": "quest", "do": "talk", "quest_id": quest_id}]}
 	return {}
 
 ## Executa a escolha e devolve a próxima página ({} fecha; {"root": true}

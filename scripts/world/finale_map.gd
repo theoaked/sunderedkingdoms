@@ -129,7 +129,7 @@ static func build(map_id: String) -> GameMap:
 	for letter in ["X", "Z"]:
 		var at := mark(map_id, letter)
 		if at.x >= 0:
-			map.add_child(_exit("Exit" + letter, at, "overworld", "From_" + map_id, "E para sair", "up"))
+			map.add_child(_exit("Exit" + letter, at, "overworld", "From_" + map_id, Lang.t("E para sair"), "up"))
 	var count := 0
 	for s: Dictionary in d.get("spawners", []):
 		count += 1
@@ -158,9 +158,9 @@ static func add_entrances(world: Node2D) -> void:
 		var gate: Dictionary = def(id).get("entrance", {})
 		if gate.is_empty() or String(gate.get("map", "overworld")) != String(world.get("map_id")):
 			continue
-		var e := _exit("Entrance_" + id, to_cell(gate.cell), id, "PlayerSpawn", String(gate.get("prompt", "E para entrar")), "down")
+		var e := _exit("Entrance_" + id, to_cell(gate.cell), id, "PlayerSpawn", String(gate.get("prompt", Lang.t("E para entrar"))), "down")
 		e.gate = gate.get("gate", "")
-		e.gate_text = String(gate.get("locked", "Está fechado."))
+		e.gate_text = String(gate.get("locked", Lang.t("Está fechado.")))
 		world.add_child(e)
 		var back := Marker2D.new()
 		back.name = "From_" + id

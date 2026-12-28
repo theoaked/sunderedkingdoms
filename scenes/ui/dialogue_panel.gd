@@ -94,7 +94,7 @@ func _show_note(title: String, lines: Array) -> void:
 	_current_npc = null
 	_shown_id = ""
 	name_label.text = title
-	_render({"lines": lines, "choices": [{"label": "Continuar.", "action": "close"}]})
+	_render({"lines": lines, "choices": [{"label": Lang.t("Continuar."), "action": "close"}]})
 
 ## Etapa `decide`: as opções, ou a confirmação da que está neste objeto.
 func _show_decision(quest_id: String, option: int) -> void:
@@ -108,7 +108,7 @@ func _show_decision(quest_id: String, option: int) -> void:
 	for i: int in (range(step.options.size()) if option < 0 else [option]):
 		var o: Dictionary = step.options[i]
 		choices.append({"label": o.label, "action": "decide", "quest_id": quest_id, "option": o.id})
-	choices.append({"label": "Preciso pensar.", "action": "close"})
+	choices.append({"label": Lang.t("Preciso pensar."), "action": "close"})
 	_render({"lines": step.lines if option < 0 else step.options[option].get("lines", step.lines), "choices": choices})
 
 func _render(data: Dictionary) -> void:
@@ -124,7 +124,7 @@ func _render(data: Dictionary) -> void:
 		choices_box.add_child(btn)
 	# Garantia: se nenhuma choice passou pelo filtro, oferece um "Tchau".
 	if choices_box.get_child_count() == 0:
-		var btn := _make_choice("Tchau.")
+		var btn := _make_choice(Lang.t("Tchau."))
 		btn.pressed.connect(_close)
 		choices_box.add_child(btn)
 	show()
@@ -134,20 +134,20 @@ func _render(data: Dictionary) -> void:
 func _leather_page(data: Dictionary, confirm := false) -> Dictionary:
 	var inv := _player_inventory()
 	var price := inv.expansion_price()
-	var leave := {"label": "Até logo.", "action": "close"}
+	var leave := {"label": Lang.t("Até logo."), "action": "close"}
 	var capacity := inv.slots.size()
 	if price == 0:
 		if data.has("master_contract"):
 			return {"quest": data.master_contract, "lines": data.lines, "choices": [leave], "thanks": data.thanks}
-		return {"lines": ["Mochila com %d espaços. %s" % [capacity, _master_hint(inv)]], "choices": [leave]}
-	var line := "Posso reforçar o fundo e acrescentar bolsos laterais. Sua mochila passa de %d para %d espaços.\nVocê tem %d de ouro." % [capacity, capacity + Inventory.EXPANSION_SIZE, inv.gold]
+		return {"lines": [Lang.t("Mochila com %d espaços. %s") % [capacity, _master_hint(inv)]], "choices": [leave]}
+	var line := Lang.t("Posso reforçar o fundo e acrescentar bolsos laterais. Sua mochila passa de %d para %d espaços.\nVocê tem %d de ouro.") % [capacity, capacity + Inventory.EXPANSION_SIZE, inv.gold]
 	if not data.has("master_contract"):
-		line += "\nA oficina de Baltar, em Duna Partida, reconhece os reforços feitos aqui."
+		line += Lang.t("\nA oficina de Baltar, em Duna Partida, reconhece os reforços feitos aqui.")
 		if not confirm and not data.lines.is_empty():
 			line = "%s\n\n%s" % ["\n".join(data.lines), line]
 	if inv.gold < price:
-		return {"lines": [line, "O reforço custa %d de ouro. Faltam %d." % [price, price - inv.gold]], "choices": [leave]}
-	var label := "Confirmar compra por %d de ouro" if confirm else "Ampliar mochila · %d de ouro"
+		return {"lines": [line, Lang.t("O reforço custa %d de ouro. Faltam %d.") % [price, price - inv.gold]], "choices": [leave]}
+	var label := Lang.t("Confirmar compra por %d de ouro") if confirm else Lang.t("Ampliar mochila · %d de ouro")
 	return {"lines": [line], "choices": [{"label": label % price, "action": "buy_bag" if confirm else "offer_bag", "price": price}, leave]}
 
 ## Com a mochila no limite, os outros coureiros mandam o jogador a Baltar.
@@ -155,16 +155,16 @@ func _leather_page(data: Dictionary, confirm := false) -> Dictionary:
 ## novo destino, sem precisar repetir a luta.
 func _master_hint(inv: Inventory) -> String:
 	if inv.slots.size() > Inventory.PAID_CAPACITY:
-		return "A dobra do Corvo está perfeita."
+		return Lang.t("A dobra do Corvo está perfeita.")
 	match QuestLog.get_status_string(MASTER_CONTRACT):
 		"completable":
-			return "Essa é a Bolsa das Mil Dobras! Leve-a a Baltar, em Duna Partida, a leste de Solmorto. Só ele sabe costurar esse forro."
+			return Lang.t("Essa é a Bolsa das Mil Dobras! Leve-a a Baltar, em Duna Partida, a leste de Solmorto. Só ele sabe costurar esse forro.")
 		"active":
 			var item := String(QuestDB.get_quest(MASTER_CONTRACT).objective.target)
 			if inv.bank.has(item):
-				return "A Bolsa das Mil Dobras está no seu banco. Retire-a e leve-a a Baltar, em Duna Partida, a leste de Solmorto."
-			return "Baltar espera a bolsa roubada pelo Barão Corvo. A oficina dele fica em Duna Partida, a leste de Solmorto."
-	return "Procure Baltar em Duna Partida, a leste de Solmorto. Ele conhece uma última costura."
+				return Lang.t("A Bolsa das Mil Dobras está no seu banco. Retire-a e leve-a a Baltar, em Duna Partida, a leste de Solmorto.")
+			return Lang.t("Baltar espera a bolsa roubada pelo Barão Corvo. A oficina dele fica em Duna Partida, a leste de Solmorto.")
+	return Lang.t("Procure Baltar em Duna Partida, a leste de Solmorto. Ele conhece uma última costura.")
 
 ## Pedido simples de um morador. Mantém as falas e opções originais
 ## intactas no banco de diálogos para a próxima conversa.
@@ -180,17 +180,17 @@ func _request_page(dialogue_id: String, data: Dictionary) -> Dictionary:
 	var task := "[b]%s[/b]\n%s" % [q.name, q.description]
 	var reward := QuestDB.reward_text(id)
 	if status == "completable":
-		lines = [task, "Recompensa de " + reward]
-		var label := "Entregar o pedido" if q.objective.type == "collect" else "Informar a vitória"
+		lines = [task, Lang.t("Recompensa de ") + reward]
+		var label := Lang.t("Entregar o pedido") if q.objective.type == "collect" else Lang.t("Informar a vitória")
 		choices.push_front({"label": label, "action": "turn_in_quest", "quest_id": id, "next": dialogue_id})
 	elif status == "active":
 		lines = [task, QuestLog.describe_progress(id)]
 		var inv := _player_inventory()
 		if q.objective.type == "collect" and inv and inv.bank.has(q.objective.target):
-			lines.append("Há %s no seu banco. Retire para entregar." % ItemDB.get_item(q.objective.target).get("name", q.objective.target))
+			lines.append(Lang.t("Há %s no seu banco. Retire para entregar.") % ItemDB.get_item(q.objective.target).get("name", q.objective.target))
 	elif QuestLog.is_available(id):
 		lines.append(task)
-		choices.push_front({"label": "Aceitar missão · " + reward, "action": "start_quest", "quest_id": id})
+		choices.push_front({"label": Lang.t("Aceitar missão · ") + reward, "action": "start_quest", "quest_id": id})
 	return {"lines": lines, "choices": choices}
 
 ## Botão de escolha: texto alinhado à esquerda e quebrando linha (escolhas
@@ -236,7 +236,7 @@ func _on_choice_pressed(choice: Dictionary) -> void:
 				return
 			var inv := _player_inventory()
 			if action == "buy_bag" and inv.expansion_price() == int(choice.price) and inv.expand_bag():
-				EventBus.toast_requested.emit("Mochila ampliada para %d espaços." % inv.slots.size())
+				EventBus.toast_requested.emit(Lang.t("Mochila ampliada para %d espaços.") % inv.slots.size())
 			_show_dialogue(id, action == "offer_bag")
 		"open_bank":
 			_close()
@@ -289,7 +289,7 @@ func _on_choice_pressed(choice: Dictionary) -> void:
 			if not QuestLog.choose(choice.quest_id, choice.option) or reply.is_empty():
 				_close()
 			else:
-				_render({"lines": reply, "choices": [{"label": "Continuar.", "action": "close"}]})
+				_render({"lines": reply, "choices": [{"label": Lang.t("Continuar."), "action": "close"}]})
 		"quest":
 			var page := QuestTalk.act(choice, _current_npc.npc_id) if _current_npc else {}
 			if page.has("root"):
@@ -314,28 +314,28 @@ func _show_travel_menu(page := 0) -> void:
 	var from_id := String(_current_npc.get_meta("travel_stop", ""))
 	var inv := _player_inventory()
 	var gold := inv.gold if inv else 0
-	lines_label.text = "%s — para onde?  (você tem %d de ouro)\nSó levo a lugares que você já conhece." % [Travel.net_name(net_id), gold]
+	lines_label.text = Lang.t("%s — para onde?  (você tem %d de ouro)\nSó levo a lugares que você já conhece.") % [Travel.net_name(net_id), gold]
 	_clear_choices()
 	var options := Travel.options(get_tree(), net_id, from_id)
 	for opt: Dictionary in options.slice(page * TRAVEL_PAGE, (page + 1) * TRAVEL_PAGE):
 		var btn: Button
 		if not bool(opt["open"]):
-			btn = _make_choice("%s — ainda não visitado" % opt["name"])
+			btn = _make_choice(Lang.t("%s — ainda não visitado") % opt["name"])
 			btn.disabled = true
 		else:
 			var cost := int(opt["price"])
-			btn = _make_choice("%s — %d de ouro · %s" % [opt["name"], cost, Travel.hours_text(opt["hours"])])
+			btn = _make_choice(Lang.t("%s — %d de ouro · %s") % [opt["name"], cost, Travel.hours_text(opt["hours"])])
 			btn.disabled = gold < cost
 			btn.pressed.connect(_on_travel_pressed.bind(net_id, from_id, String(opt["id"])))
 		btn.set_meta("travel_to", String(opt["id"]))
 		choices_box.add_child(btn)
 	var pages := ceili(options.size() / float(TRAVEL_PAGE))
 	if pages > 1:
-		var more := _make_choice("Outros destinos (%d de %d)" % [page + 1, pages])
+		var more := _make_choice(Lang.t("Outros destinos (%d de %d)") % [page + 1, pages])
 		more.name = "MoreStops"
 		more.pressed.connect(_show_travel_menu.bind((page + 1) % pages))
 		choices_box.add_child(more)
-	var back := _make_choice("Fica pra outra hora.")
+	var back := _make_choice(Lang.t("Fica pra outra hora."))
 	back.pressed.connect(_close)
 	choices_box.add_child(back)
 	UIFocus.focus_first(choices_box)

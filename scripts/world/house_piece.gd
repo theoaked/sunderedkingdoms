@@ -8,8 +8,8 @@ extends StaticBody2D
 
 const LABEL_COLOR := Color(0.953, 0.902, 0.769)
 const USE_KEYS := "(E / A)"
-const VERBS := {"sleep": "Dormir", "store": "Abrir", "display": "Expor"}
-const DISPLAYS := {"showcase": "expõe 1 item", "weapon_rack": "expõe 2 armas", "armor_stand": "expõe elmo, armadura e escudo"}
+static var VERBS := Lang.dict({"sleep": "Dormir", "store": "Abrir", "display": "Expor"})
+static var DISPLAYS := Lang.dict({"showcase": "expõe 1 item", "weapon_rack": "expõe 2 armas", "armor_stand": "expõe elmo, armadura e escudo"})
 
 var city: String
 var piece: Dictionary
@@ -125,12 +125,12 @@ class ShownItem extends TextureRect:
 ## "2 × 1 · guarda 20 pilhas".
 static func describe(kind: String) -> String:
 	var info := FurnitureArt.info(kind)
-	var use := "decoração"
+	var use := Lang.t("decoração")
 	match String(info.function):
-		"sleep": use = "dormir"
-		"store": use = "guarda %d pilhas" % Housing.storage_of(kind)
+		"sleep": use = Lang.t("dormir")
+		"store": use = Lang.t("guarda %d pilhas") % Housing.storage_of(kind)
 		"display": use = DISPLAYS[kind]
-		"light": use = "ilumina à noite"
+		"light": use = Lang.t("ilumina à noite")
 	return "%d × %d · %s" % [info.size.x, info.size.y, use]
 
 ## O que dá para fazer com o móvel ("" = só decora).
@@ -181,16 +181,16 @@ func _on_hit_input(event: InputEvent) -> void:
 		if behind and not behind.verb().is_empty() and behind.beside(player):
 			behind.interact()
 		else:
-			EventBus.toast_requested.emit("Chegue mais perto para usar.")
+			EventBus.toast_requested.emit(Lang.t("Chegue mais perto para usar."))
 
 func interact(_player: Node = null) -> void:
-	match verb():
-		"Dormir":
+	match String(FurnitureArt.info(piece.kind).function):
+		"sleep":
 			Bed.try_sleep(get_tree(), piece.cell)
-		"Abrir":
+		"store":
 			if piece.kind == "chest":
 				_set_frame(1)
 				EventBus.shop_closed.connect(_set_frame.bind(0), CONNECT_ONE_SHOT)
 			Housing.storage_requested.emit(city, piece)
-		"Expor":
+		"display":
 			Housing.display_requested.emit(city, piece)

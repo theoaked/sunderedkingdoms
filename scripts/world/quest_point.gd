@@ -74,14 +74,14 @@ func _ready() -> void:
 	_label.vertical_alignment = VERTICAL_ALIGNMENT_BOTTOM
 	_label.hide()
 	add_child(_label)
-	EventBus.player_damaged.connect(func(_a: int, _s: Node) -> void: _stop("Interrompido."))
+	EventBus.player_damaged.connect(func(_a: int, _s: Node) -> void: _stop(Lang.t("Interrompido.")))
 	refresh()
 
 func refresh() -> void:
 	if _settled:
 		return
 	_done = _spent or not quest_id.is_empty() and index >= 0 and index in QuestLog.used_points(quest_id)
-	_label.text = "%s\n%s (E / A)" % [info.get("label", ""), info.get("verb", "Usar")]
+	_label.text = "%s\n%s (E / A)" % [info.get("label", ""), info.get("verb", Lang.t("Usar"))]
 	_update_light()
 	queue_redraw()
 
@@ -111,7 +111,7 @@ func can_interact(_player: Node = null) -> bool:
 	return visible and not _done and not _busy and not _settled
 
 func get_interact_label() -> String:
-	return String(info.get("verb", "Usar"))
+	return String(info.get("verb", Lang.t("Usar")))
 
 func interact(player: Node = null) -> void:
 	if not can_interact() or _progress >= 0.0:
@@ -135,7 +135,7 @@ func _process(delta: float) -> void:
 	_label.visible = player != null and can_interact() and player.global_position.distance_to(global_position) <= interact_range
 	if _progress >= 0.0:
 		if player == null or Grid.cell_of(player) != _from:
-			_stop("Fique parado até terminar.")
+			_stop(Lang.t("Fique parado até terminar."))
 		else:
 			_progress += delta / float(info.hold)
 			if _progress >= 1.0:

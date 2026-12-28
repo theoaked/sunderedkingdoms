@@ -28,7 +28,7 @@ func _ready() -> void:
 	list.set_meta("focus_list", true)
 	details = ItemDetails.new()
 	details.custom_minimum_size = Vector2(340, 0)
-	details.set_hint("Navegue pelos itens para ver os detalhes.")
+	details.set_hint(Lang.t("Navegue pelos itens para ver os detalhes."))
 	_body.add_child(details)
 	EventBus.loot_requested.connect(open)
 	take_all_button.pressed.connect(_on_take_all)
@@ -54,7 +54,7 @@ func open(corpse: Node) -> void:
 	for body in _corpses:
 		body.changed.connect(_queue_rebuild)
 		body.tree_exiting.connect(close)
-	title_label.text = "Corpo de %s" % _corpses[0].get_mob_name() if _corpses.size() == 1 else "Saque de %d corpos" % _corpses.size()
+	title_label.text = Lang.t("Corpo de %s") % _corpses[0].get_mob_name() if _corpses.size() == 1 else Lang.t("Saque de %d corpos") % _corpses.size()
 	show()
 	UIPause.acquire(self)
 	_rebuild()
@@ -132,7 +132,7 @@ func _build_row(body: Corpse, index: int, entry: Dictionary) -> Control:
 	label.item_hovered.connect(details.show_item)
 	row.add_child(label)
 	var btn := ItemButton.new()
-	btn.text = "Pegar"
+	btn.text = Lang.t("Pegar")
 	btn.item_id = item_id
 	btn.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	btn.item_hovered.connect(details.show_item)
@@ -149,7 +149,7 @@ func _on_take(body: Corpse, index: int) -> void:
 	var entry_count := int(body.loot[index].get("count", 1))
 	var picked := body.take(index, _player_inventory())
 	if picked < entry_count:
-		EventBus.toast_requested.emit("Mochila cheia.")
+		EventBus.toast_requested.emit(Lang.t("Mochila cheia."))
 
 func _on_take_all() -> void:
 	var inv := _player_inventory()
@@ -160,7 +160,7 @@ func _on_take_all() -> void:
 	if emptied:
 		close()
 	else:
-		EventBus.toast_requested.emit("Mochila cheia — o restante ficou no chão.")
+		EventBus.toast_requested.emit(Lang.t("Mochila cheia — o restante ficou no chão."))
 
 func _unhandled_input(event: InputEvent) -> void:
 	if not visible:

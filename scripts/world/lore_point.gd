@@ -9,7 +9,7 @@ var lore_id := ""
 func setup_lore(id: String) -> void:
 	lore_id = id
 	var e := Story.entry(id)
-	setup("", -1, {"kind": e.get("kind", "tablet"), "verb": e.get("verb", "Ler"), "label": e.title})
+	setup("", -1, {"kind": e.get("kind", "tablet"), "verb": e.get("verb", Lang.t("Ler")), "label": e.title})
 
 func refresh() -> void:
 	_fresh = not Story.is_read(lore_id)

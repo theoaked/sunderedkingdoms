@@ -475,85 +475,85 @@ static func describe(fx: Dictionary) -> String:
 		"while":
 			var when: Array[String] = []
 			if fx.has("hp_below"):
-				when.append("Com menos de %s da vida" % _pct(fx.hp_below))
+				when.append(Lang.t("Com menos de %s da vida") % _pct(fx.hp_below))
 			if fx.has("mana_below"):
-				when.append("Com menos de %s da mana" % _pct(fx.mana_below))
+				when.append(Lang.t("Com menos de %s da mana") % _pct(fx.mana_below))
 			if fx.has("ally_near"):
-				when.append("Com um aliado invocado a até %d passos" % roundi(float(fx.ally_near) / Grid.TILE))
+				when.append(Lang.t("Com um aliado invocado a até %d passos") % roundi(float(fx.ally_near) / Grid.TILE))
 			text = " e ".join(when) + ": " + _mods(fx.mods)
 			if fx.get("share", false):
-				text += ", para os dois"
+				text += Lang.t(", para os dois")
 		"strike":
 			if fx.get("full_hp", false):
-				text = "Golpe em alvo com a vida cheia: "
+				text = Lang.t("Golpe em alvo com a vida cheia: ")
 			elif fx.has("every"):
-				text = "A cada %dº golpe direto: " % int(fx.every)
+				text = Lang.t("A cada %dº golpe direto: ") % int(fx.every)
 			elif fx.has("after_dodge"):
-				text = "Até %s s depois de escapar de um golpe: " % _num(fx.after_dodge)
+				text = Lang.t("Até %s s depois de escapar de um golpe: ") % _num(fx.after_dodge)
 			elif fx.has("still"):
-				text = "Parado há %s s: " % _num(fx.still)
-			var who := "o próximo projétil causa " if fx.get("projectile", false) else ""
+				text = Lang.t("Parado há %s s: ") % _num(fx.still)
+			var who := Lang.t("o próximo projétil causa ") if fx.get("projectile", false) else ""
 			if fx.has("pct"):
-				text += who + "+%s de dano" % _pct(fx.pct)
+				text += who + Lang.t("+%s de dano") % _pct(fx.pct)
 			if fx.has("crit"):
-				text += "+%s de chance de crítico" % _pct(fx.crit)
+				text += Lang.t("+%s de chance de crítico") % _pct(fx.crit)
 			if fx.has("repeat"):
-				text += "o próximo golpe repete %s do dano" % _pct(fx.repeat)
+				text += Lang.t("o próximo golpe repete %s do dano") % _pct(fx.repeat)
 		"trigger":
 			text = _when(fx) + ": " + _result(fx.do)
 	var locks: Array[String] = []
 	if fx.get("once", false):
-		locks.append("uma vez por combate")
+		locks.append(Lang.t("uma vez por combate"))
 	if fx.has("cooldown"):
-		locks.append("recarga %s s" % _num(fx.cooldown))
+		locks.append(Lang.t("recarga %s s") % _num(fx.cooldown))
 	return text if locks.is_empty() else "%s (%s)" % [text, ", ".join(locks)]
 
 static func _when(fx: Dictionary) -> String:
 	match String(fx.on):
 		"hit":
 			if fx.has("every"):
-				return "A cada %d golpes diretos" % int(fx.every)
+				return Lang.t("A cada %d golpes diretos") % int(fx.every)
 			if fx.has("targets"):
-				return "Acertar %d alvos em %s s" % [int(fx.targets), _num(fx.within)]
-			return "Derrubar um inimigo com golpe direto" if fx.get("kill", false) else ("Golpe crítico" if fx.get("crit", false) else "Golpe direto")
+				return Lang.t("Acertar %d alvos em %s s") % [int(fx.targets), _num(fx.within)]
+			return Lang.t("Derrubar um inimigo com golpe direto") if fx.get("kill", false) else (Lang.t("Golpe crítico") if fx.get("crit", false) else Lang.t("Golpe direto"))
 		"hurt":
-			return "Ao cair abaixo de %s da vida" % _pct(fx.hp_below) if fx.has("hp_below") else "Ao perder vida"
-		"crit_taken": return "Ao sofrer um crítico"
-		"block": return "Aparar com escudo um golpe vindo da frente"
-		"safe": return "%s s sem perder vida, uma vez até perder de novo" % _num(fx.after)
+			return Lang.t("Ao cair abaixo de %s da vida") % _pct(fx.hp_below) if fx.has("hp_below") else Lang.t("Ao perder vida")
+		"crit_taken": return Lang.t("Ao sofrer um crítico")
+		"block": return Lang.t("Aparar com escudo um golpe vindo da frente")
+		"safe": return Lang.t("%s s sem perder vida, uma vez até perder de novo") % _num(fx.after)
 		"healed":
 			if fx.do.has("cure"):
-				return "Receber cura envenenado"
-			var what := "Cura direta recebida" if fx.get("direct", false) else "Cura recebida"
-			return what + (" com menos de %s da vida" % _pct(fx.hp_below) if fx.has("hp_below") else "")
-		"potion": return "Beber uma poção de vida"
-		"heal_cast": return "Lançar uma cura direta"
-		"spend": return "Gastar %s de mana%s" % [_num(fx.every), " em combate" if fx.get("in_combat", false) else ""]
-		"dash": return "Fim de um rolamento" if fx.get("roll", false) else "Fim de um avanço ou rolamento"
-		"rooted": return "Ao ser imobilizado"
-		"slowed": return "Ao ficar lento"
-		"stunned": return "Ao ser atordoado"
-		"stun_end": return "Fim de um atordoamento"
+				return Lang.t("Receber cura envenenado")
+			var what := Lang.t("Cura direta recebida") if fx.get("direct", false) else Lang.t("Cura recebida")
+			return what + (Lang.t(" com menos de %s da vida") % _pct(fx.hp_below) if fx.has("hp_below") else "")
+		"potion": return Lang.t("Beber uma poção de vida")
+		"heal_cast": return Lang.t("Lançar uma cura direta")
+		"spend": return Lang.t("Gastar %s de mana%s") % [_num(fx.every), Lang.t(" em combate") if fx.get("in_combat", false) else ""]
+		"dash": return Lang.t("Fim de um rolamento") if fx.get("roll", false) else Lang.t("Fim de um avanço ou rolamento")
+		"rooted": return Lang.t("Ao ser imobilizado")
+		"slowed": return Lang.t("Ao ficar lento")
+		"stunned": return Lang.t("Ao ser atordoado")
+		"stun_end": return Lang.t("Fim de um atordoamento")
 	return String(fx.on)
 
 static func _result(out: Dictionary) -> String:
 	var parts: Array[String] = []
 	if out.has("mana"):
-		parts.append("recupera %s de mana" % _num(out.mana))
+		parts.append(Lang.t("recupera %s de mana") % _num(out.mana))
 	if out.has("stamina"):
-		parts.append("recupera %s de vigor" % _num(out.stamina))
+		parts.append(Lang.t("recupera %s de vigor") % _num(out.stamina))
 	if out.has("heal_pct"):
-		parts.append("recupera %s da vida%s" % [_pct(out.heal_pct), " em %s s" % _num(out.over) if out.has("over") else ""])
+		parts.append(Lang.t("recupera %s da vida%s") % [_pct(out.heal_pct), Lang.t(" em %s s") % _num(out.over) if out.has("over") else ""])
 	if out.has("barrier"):
-		parts.append("barreira de %d por %s s" % [int(out.barrier), _num(out.time)])
+		parts.append(Lang.t("barreira de %d por %s s") % [int(out.barrier), _num(out.time)])
 	if out.has("mods"):
-		parts.append(_mods(out.mods) + (" por até %s s" if out.has("until") else " por %s s") % _num(out.time))
+		parts.append(_mods(out.mods) + (Lang.t(" por até %s s") if out.has("until") else Lang.t(" por %s s")) % _num(out.time))
 	if out.has("echo"):
-		parts.append("%s dela volta %s s depois" % [_pct(out.echo), _num(out.after)])
+		parts.append(Lang.t("%s dela volta %s s depois") % [_pct(out.echo), _num(out.after)])
 	if out.has("cure"):
-		parts.append("o veneno sai")
+		parts.append(Lang.t("o veneno sai"))
 	if out.has("shorten_pct"):
-		parts.append("dura %s menos" % _pct(out.shorten_pct))
+		parts.append(Lang.t("dura %s menos") % _pct(out.shorten_pct))
 	return " e ".join(parts)
 
 static func _mods(mods: Dictionary) -> String:

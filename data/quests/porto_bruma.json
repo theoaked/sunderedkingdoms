@@ -391,7 +391,7 @@
 			{
 				"type": "use",
 				"kind": "net",
-				"verb": "Soltar",
+				"verb": "Libertar",
 				"text": "Solte as redes presas",
 				"points": [
 					{

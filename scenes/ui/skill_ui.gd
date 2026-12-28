@@ -25,13 +25,13 @@ const DEFAULT_CAP := 100
 const SKILLS_PATH := "res://data/skills.json"
 const ARCHETYPES_PATH := "res://data/archetypes.json"
 
-const NAMES := {
+static var NAMES := Lang.dict({
 	"blades": "Lâminas", "heavy": "Armas Pesadas", "archery": "Arquearia",
 	"unarmed": "Punhos", "defense": "Defesa", "stealth": "Furtividade",
 	"elemental": "Magia Elemental", "shadow": "Magia Sombria",
 	"holy": "Magia Sagrada", "nature": "Magia Natural",
-}
-const AFFECTS := {
+})
+static var AFFECTS := Lang.dict({
 	"blades": "Dano de espadas, adagas e cimitarras; crítico leve.",
 	"heavy": "Dano de machados, maças e montantes; vigor.",
 	"archery": "Dano e alcance de arcos; precisão.",
@@ -42,7 +42,7 @@ const AFFECTS := {
 	"shadow": "Necromancia, maldições e dreno; mana.",
 	"holy": "Cura, luz e proteção; mana.",
 	"nature": "Natureza, espíritos, invocações e veneno; mana.",
-}
+})
 ## Cores (faixa/ícone) — legíveis tanto na madeira quanto no pergaminho.
 const COLORS := {
 	"blades": Color("b8c4d6"), "heavy": Color("b0602c"), "archery": Color("8fbf3a"),
@@ -60,14 +60,14 @@ const ICONS := {
 	"holy": ["spell", "great_heal"], "nature": ["item", "healing_herb"],
 }
 ## Nome em pt-BR de cada ramo (id da classe), caso a árvore não traga "name".
-const CLASS_NAMES := {
+static var CLASS_NAMES := Lang.dict({
 	"warrior": "Guerreiro", "knight": "Cavaleiro", "paladin": "Paladino",
 	"barbarian": "Bárbaro", "monk": "Monge", "archer": "Arqueiro",
 	"thief": "Ladrão", "assassin": "Assassino", "mage": "Mago",
 	"battlemage": "Mago de Batalha", "sorcerer": "Feiticeiro",
 	"necromancer": "Necromante", "warlock": "Bruxo", "druid": "Druida",
 	"shaman": "Xamã", "healer": "Curandeiro",
-}
+})
 ## Ordem dos 16 ramos na lista (físicos, depois mágicos). Árvores com
 ## outros ids entram no fim, em ordem alfabética.
 const BRANCH_ORDER: Array[String] = ["warrior", "knight", "paladin", "barbarian", "monk",
@@ -168,14 +168,14 @@ static func points(stats: Object) -> int:
 ## Gasta 1 ponto. "" = deu certo; senão o motivo (texto pro jogador).
 static func spend(stats: Object, id: String) -> String:
 	if stats == null or not stats.has_method("spend_skill_point"):
-		return "Sistema de skills indisponível."
+		return Lang.t("Sistema de skills indisponível.")
 	if points(stats) <= 0:
-		return "Sem pontos de skill para gastar."
+		return Lang.t("Sem pontos de skill para gastar.")
 	if level(stats, id) >= cap(stats, id):
-		return "%s já está no teto (%d)." % [skill_name(id), cap(stats, id)]
+		return Lang.t("%s já está no teto (%d).") % [skill_name(id), cap(stats, id)]
 	var ok = stats.call("spend_skill_point", id)
 	if ok is bool and not ok:
-		return "Não deu para gastar o ponto em %s." % skill_name(id)
+		return Lang.t("Não deu para gastar o ponto em %s.") % skill_name(id)
 	return ""
 
 ## {id: nível} das 10 skills.

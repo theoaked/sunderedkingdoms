@@ -41,7 +41,7 @@ func _ready() -> void:
 	tag.add_theme_constant_override("outline_size", 6)
 	add_child(tag)
 	stats.hp_changed.connect(func(_hp: int, _max: int) -> void: queue_redraw())
-	stats.died.connect(_leave.bind("%s caiu. Volte ao começo para tentar de novo." % display_name))
+	stats.died.connect(_leave.bind(Lang.t("%s caiu. Volte ao começo para tentar de novo.") % display_name))
 
 func _draw() -> void:
 	draw_set_transform(Vector2(0, 11), 0.0, Vector2(1.0, 0.36))
@@ -56,7 +56,7 @@ func _choose_target() -> Node2D:
 
 func _think(left: float) -> void:
 	if Grid.cell_distance(_mover.cell, Grid.cell_of(owner_player)) > LEFT_BEHIND:
-		_leave("%s ficou para trás. Volte ao começo para tentar de novo." % display_name)
+		_leave(Lang.t("%s ficou para trás. Volte ao começo para tentar de novo.") % display_name)
 		dismiss()
 		return
 	super(left)

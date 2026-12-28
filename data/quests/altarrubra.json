@@ -56,7 +56,7 @@
 		"return_to": "Rainha Dahlia, Altarrubra",
 		"requires": "court_altarrubra_3",
 		"offer": [
-			"Duas famílias juram que o mesmo campo é delas. Os Falcão dizem que o marco sempre esteve no carvalho; os Sparrow, que ele estava na vala.",
+			"Duas famílias juram que o mesmo campo é delas. Os Falcon dizem que o marco sempre esteve no carvalho; os Sparrow, que ele estava na vala.",
 			"Pedra não mente, mas gente muda pedra de lugar. Vá ver."
 		],
 		"done": [
@@ -113,12 +113,12 @@
 						"id": "pardal",
 						"label": "Dos Sparrow. O marco foi mudado da vala.",
 						"reply": [
-							"Pano bordado e terra fofa. Os Falcão vão devolver o campo e pagar a cerca."
+							"Pano bordado e terra fofa. Os Falcon vão devolver o campo e pagar a cerca."
 						]
 					},
 					{
 						"id": "falcao",
-						"label": "Dos Falcão. O marco está no carvalho.",
+						"label": "Dos Falcon. O marco está no carvalho.",
 						"reply": [
 							"Está onde está, então. Espero que você tenha olhado bem o chão em volta dele."
 						]

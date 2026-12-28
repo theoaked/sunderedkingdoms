@@ -66,7 +66,7 @@ func _build() -> void:
 	box.add_theme_constant_override("separation", 8)
 	_panel.add_child(box)
 	_title.theme_type_variation = &"TitleLabel"
-	_title.text = "Decorar a casa"
+	_title.text = Lang.t("Decorar a casa")
 	box.add_child(_title)
 	var frame := PanelContainer.new()
 	frame.theme_type_variation = &"InsetPanel"
@@ -87,7 +87,7 @@ func _build() -> void:
 	_hint.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_hint.custom_minimum_size = Vector2(0, 64)
 	box.add_child(_hint)
-	_close_button.text = "Pronto (Esc / B)"
+	_close_button.text = Lang.t("Pronto (Esc / B)")
 	_close_button.pressed.connect(close)
 	box.add_child(_close_button)
 
@@ -146,23 +146,23 @@ func _refresh() -> void:
 		_list.remove_child(child)
 		child.queue_free()
 	var bag := _bag_furniture()
-	_header("Na mochila")
+	_header(Lang.t("Na mochila"))
 	if bag.is_empty():
-		_note("Nenhum móvel. A carpintaria da cidade vende mobília.")
+		_note(Lang.t("Nenhum móvel. A carpintaria da cidade vende mobília."))
 	for id: String in bag:
 		var item := ItemDB.get_item(id)
 		var row := _row(id, String(item.name) + ("  x%d" % bag[id] if bag[id] > 1 else ""), HousePiece.describe(item.kind))
-		row.add_child(_button("Colocar", "bag:" + id, id, hold_item.bind(id)))
+		row.add_child(_button(Lang.t("Colocar"), "bag:" + id, id, hold_item.bind(id)))
 	var placed := Housing.pieces(city)
-	_header("Na casa")
+	_header(Lang.t("Na casa"))
 	if placed.is_empty():
-		_note("A casa está vazia.")
+		_note(Lang.t("A casa está vazia."))
 	for i in placed.size():
 		var piece: Dictionary = placed[i]
 		var id := Housing.item_of(piece)
 		var row := _row(id, Housing.name_of(piece), _content_text(piece))
-		row.add_child(_button("Mover", "move:%d" % i, id, hold_piece.bind(piece), piece))
-		row.add_child(_button("Recolher", "pick:%d" % i, id, pick_up.bind(piece), piece))
+		row.add_child(_button(Lang.t("Mover"), "move:%d" % i, id, hold_piece.bind(piece), piece))
+		row.add_child(_button(Lang.t("Recolher"), "pick:%d" % i, id, pick_up.bind(piece), piece))
 	UIFocus.restore(_panel, memo)
 	_refresh_hint()
 
@@ -175,7 +175,7 @@ func _bag_furniture() -> Dictionary:
 
 func _content_text(piece: Dictionary) -> String:
 	if Housing.storage_of(piece.kind) > 0:
-		return "%d / %d espaços usados" % [Housing.used_slots(piece), Housing.storage_of(piece.kind)]
+		return Lang.t("%d / %d espaços usados") % [Housing.used_slots(piece), Housing.storage_of(piece.kind)]
 	var inside := Housing.contents(piece)
 	if inside.is_empty():
 		return HousePiece.describe(piece.kind)
@@ -298,7 +298,7 @@ func rotate_held() -> void:
 
 func _update_held() -> void:
 	refusal = Housing.place_refusal(city, held.kind, held.cell, held.facing, held.get("piece", {}))
-	_say(refusal if not refusal.is_empty() else "Cabe aqui.", refusal.is_empty())
+	_say(refusal if not refusal.is_empty() else Lang.t("Cabe aqui."), refusal.is_empty())
 	_overlay.queue_redraw()
 
 func confirm() -> void:
@@ -331,11 +331,11 @@ func _say(text: String, good := true) -> void:
 
 func _refresh_hint() -> void:
 	_scroll.modulate.a = 1.0 if held.is_empty() else 0.45
-	_close_button.text = "Pronto (Esc / B)" if held.is_empty() else "Desistir (Esc / B)"
+	_close_button.text = Lang.t("Pronto (Esc / B)") if held.is_empty() else Lang.t("Desistir (Esc / B)")
 	if held.is_empty():
-		_hint.text = "Escolha um móvel na lista ou clique nele dentro da casa."
+		_hint.text = Lang.t("Escolha um móvel na lista ou clique nele dentro da casa.")
 	else:
-		_hint.text = "Setas, WASD, direcional ou mouse: mover\nE / A / clique: colocar · R / X / botão direito: girar"
+		_hint.text = Lang.t("Setas, WASD, direcional ou mouse: mover\nE / A / clique: colocar · R / X / botão direito: girar")
 
 # ---------------------------------------------------------------- entrada
 

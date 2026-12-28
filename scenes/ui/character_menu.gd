@@ -43,14 +43,14 @@ signal opened
 signal closed
 
 const TAB_IDS: Array[String] = ["inventory", "talents", "skills", "map", "quests", "ranks"]
-const TAB_NAMES := {
+static var TAB_NAMES := Lang.dict({
 	"inventory": "Inventário",
 	"talents": "Talentos",
 	"skills": "Skills",
 	"map": "Mapa",
 	"quests": "Missões",
 	"ranks": "Ranks",
-}
+})
 ## Ação de input -> aba que ela abre.
 const SHORTCUTS := {
 	"toggle_inventory": "inventory",
@@ -389,8 +389,8 @@ func _build() -> void:
 	spacer.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	header.add_child(spacer)
 	var saves := Button.new()
-	saves.text = "Partidas"
-	saves.tooltip_text = "Salvar, carregar ou voltar ao menu inicial"
+	saves.text = Lang.t("Partidas")
+	saves.tooltip_text = Lang.t("Salvar, carregar ou voltar ao menu inicial")
 	saves.pressed.connect(func():
 		var menu := get_tree().current_scene.get_node_or_null("SaveMenu")
 		if menu and not WorldManager.is_changing():
@@ -399,7 +399,7 @@ func _build() -> void:
 	)
 	header.add_child(saves)
 	_close_btn = Button.new()
-	_close_btn.text = "Fechar (Esc / B)"
+	_close_btn.text = Lang.t("Fechar (Esc / B)")
 	_close_btn.focus_mode = Control.FOCUS_NONE
 	_close_btn.pressed.connect(close)
 	header.add_child(_close_btn)

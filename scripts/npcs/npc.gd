@@ -10,7 +10,7 @@ class_name NPC
 ## - `shop_id`: opcional, repassado em choice action `open_shop`.
 
 @export var npc_id: String = ""
-@export var npc_name: String = "Aldeão"
+@export var npc_name: String = Lang.t("Aldeão")
 @export var dialogue_id: String = ""
 @export var shop_id: String = ""
 
@@ -69,13 +69,13 @@ func get_interact_label() -> String:
 			"couro":
 				var player := get_tree().get_first_node_in_group("player")
 				var inv := player.get_node_or_null("Inventory") as Inventory if player else null
-				return "Ampliar mochila" if inv and inv.expansion_price() else "Falar com %s" % npc_name
-			"banco": return "Acessar o banco"
-			"guilda": return "Consultar a guilda"
-		return "Ver %s" % npc_name.to_lower()
+				return Lang.t("Ampliar mochila") if inv and inv.expansion_price() else Lang.t("Falar com %s") % npc_name
+			"banco": return Lang.t("Acessar o banco")
+			"guilda": return Lang.t("Consultar a guilda")
+		return Lang.t("Ver %s") % npc_name.to_lower()
 	if npc_id.begins_with("stable_"):
-		return "Ver montarias · %s" % npc_name.get_slice(" · ", 1)
-	return "Falar com %s" % npc_name
+		return Lang.t("Ver montarias · %s") % npc_name.get_slice(" · ", 1)
+	return Lang.t("Falar com %s") % npc_name
 
 func interact(_player: Node = null) -> void:
 	if dialogue_id.is_empty():

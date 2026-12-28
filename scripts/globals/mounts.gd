@@ -47,7 +47,7 @@ func speed(id: String) -> float:
 	return float(info(id).get("speed", 0.0))
 
 func speed_text(id: String) -> String:
-	return "+%d%% de velocidade" % roundi(speed(id) * 100.0)
+	return Lang.t("+%d%% de velocidade") % roundi(speed(id) * 100.0)
 
 ## {cell, columns, ground, behind, flank, seats}
 func art(id: String) -> Dictionary:
@@ -116,7 +116,7 @@ func quest_mount(quest_id: String) -> String:
 func _on_quest_completed(quest_id: String) -> void:
 	var id := quest_mount(quest_id)
 	if not id.is_empty() and grant(id):
-		EventBus.toast_requested.emit("Nova montaria: %s (%s)" % [mount_name(id), InputHints.hint("mount")])
+		EventBus.toast_requested.emit(Lang.t("Nova montaria: %s (%s)") % [mount_name(id), InputHints.hint("mount")])
 
 ## Partida antiga: entrega as montarias das missões que já tinham acabado.
 func sync_rewards() -> Array[String]:

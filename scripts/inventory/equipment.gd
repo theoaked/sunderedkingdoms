@@ -38,7 +38,7 @@ signal changed
 
 ## Ordem = ordem no save; slots novos sempre no fim (compatibilidade).
 const SLOTS: Array[String] = ["weapon", "armor", "helmet", "shield", "legs", "boots", "gloves", "shoulders", "belt", "ring", "ring2"]
-const SLOT_NAMES := {
+static var SLOT_NAMES := Lang.dict({
 	"weapon": "Arma",
 	"armor": "Armadura",
 	"helmet": "Elmo",
@@ -50,7 +50,7 @@ const SLOT_NAMES := {
 	"belt": "Cinto",
 	"ring": "Anel 1",
 	"ring2": "Anel 2",
-}
+})
 
 # slot -> item_id ("" = vazio)
 var slots: Dictionary = {}
@@ -160,20 +160,20 @@ func _displaced_by(item_id: String, target: String) -> Array[String]:
 ## "" se o item pode entrar em `target` agora; senão o motivo (toast).
 func equip_block_reason(item_id: String, target: String) -> String:
 	if target.is_empty():
-		return "Não dá para equipar isso aí."
+		return Lang.t("Não dá para equipar isso aí.")
 	if target == "shield" and String(ItemDB.get_equip(item_id).get("slot", "")) == "weapon":
 		if not WeaponTypes.can_offhand(item_id):
-			return "Essa arma não vai na mão oposta."
+			return Lang.t("Essa arma não vai na mão oposta.")
 		var main := get_item("weapon")
 		if main.is_empty() or not WeaponTypes.can_offhand(main):
-			return "Faca na mão oposta só com uma faca na mão principal."
+			return Lang.t("Faca na mão oposta só com uma faca na mão principal.")
 	return ""
 
 ## Motivo para NÃO pôr o item do inventário na mão oposta ("" = pode). A UI
 ## usa para habilitar o botão "Mão oposta".
 func offhand_block_reason(item_id: String) -> String:
 	if not WeaponTypes.can_offhand(item_id):
-		return "Só facas vão na mão oposta como arma."
+		return Lang.t("Só facas vão na mão oposta como arma.")
 	return equip_block_reason(item_id, "shield")
 
 ## Equipa o item que está no slot `index` do Inventory irmão. O item que
@@ -208,7 +208,7 @@ func equip_from_inventory(index: int, to_offhand: bool = false) -> bool:
 		var names: Array[String] = []
 		for s in back:
 			names.append(String(ItemDB.get_item(get_item(s)).get("name", get_item(s))))
-		EventBus.toast_requested.emit("Inventário cheio: sem espaço para guardar %s." % " e ".join(names))
+		EventBus.toast_requested.emit(Lang.t("Inventário cheio: sem espaço para guardar %s.") % " e ".join(names))
 		return false
 	inv.take_from_slot(index, 1)
 	var returned: Array[String] = []
@@ -264,7 +264,7 @@ func unequip(slot: String) -> bool:
 	if inv == null:
 		return false
 	if inv.add_item(item_id, 1) > 0:
-		EventBus.toast_requested.emit("Inventário cheio.")
+		EventBus.toast_requested.emit(Lang.t("Inventário cheio."))
 		return false
 	slots[slot] = ""
 	if slot == "weapon" and not offhand_weapon().is_empty():
@@ -466,7 +466,7 @@ func _fix_hands_after_load() -> void:
 	var inv := _inventory()
 	if inv and inv.add_item(off, 1) == 0:
 		slots["shield"] = ""
-		EventBus.toast_requested.emit("%s foi para a mochila (a mão oposta não fica livre com esta arma)." % String(ItemDB.get_item(off).get("name", off)))
+		EventBus.toast_requested.emit(Lang.t("%s foi para a mochila (a mão oposta não fica livre com esta arma).") % String(ItemDB.get_item(off).get("name", off)))
 
 ## Esvazia todos os slots sem devolver itens (nova partida / troca de classe).
 func clear() -> void:

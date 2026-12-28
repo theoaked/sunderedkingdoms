@@ -320,7 +320,7 @@ func can_show_tab() -> bool:
 	return get_tree().get_first_node_in_group("player") != null
 
 func tab_unavailable_reason() -> String:
-	return "Crie o personagem primeiro."
+	return Lang.t("Crie o personagem primeiro.")
 
 func on_tab_shown() -> void:
 	_place_spell = ""
@@ -731,11 +731,11 @@ func _build() -> void:
 	vbox.add_child(header)
 	_title = Label.new()
 	_title.theme_type_variation = &"TitleLabel"
-	_title.text = "Talentos"
+	_title.text = Lang.t("Talentos")
 	header.add_child(_title)
 	_search_edit = LineEdit.new()
 	_search_edit.name = "Search"
-	_search_edit.placeholder_text = "Buscar talento ( / )"
+	_search_edit.placeholder_text = Lang.t("Buscar talento ( / )")
 	_search_edit.clear_button_enabled = true
 	_search_edit.custom_minimum_size = Vector2(230, 36)
 	_search_edit.size_flags_vertical = Control.SIZE_SHRINK_CENTER
@@ -751,7 +751,7 @@ func _build() -> void:
 	_filter_opt.name = "SkillFilter"
 	_filter_opt.custom_minimum_size = Vector2(210, 36)
 	_filter_opt.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	_filter_opt.add_item("Todas as skills (Y / F)")
+	_filter_opt.add_item(Lang.t("Todas as skills (Y / F)"))
 	for id in SkillUI.SKILL_IDS:
 		_filter_opt.add_icon_item(SkillUI.icon(id), SkillUI.skill_name(id))
 	_filter_opt.item_selected.connect(func(i: int): set_filter_skill("" if i == 0 else SkillUI.SKILL_IDS[i - 1]))
@@ -817,7 +817,7 @@ func _build() -> void:
 		var picker := get_tree().get_first_node_in_group("attack_picker")
 		if picker:
 			picker.open_picker())
-	bar.add_child(_tile_section("Ataque padrão", _primary_button))
+	bar.add_child(_tile_section(Lang.t("Ataque padrão"), _primary_button))
 	bar.add_child(VSeparator.new())
 	_slots_row = HBoxContainer.new()
 	_slots_row.add_theme_constant_override("separation", 4)
@@ -825,7 +825,7 @@ func _build() -> void:
 		var b := _make_tile("Slot%d" % (i + 1))
 		b.pressed.connect(_on_slot_pressed.bind(i))
 		_slots_row.add_child(b)
-	bar.add_child(_tile_section("Barra (atalhos)", _slots_row))
+	bar.add_child(_tile_section(Lang.t("Barra (atalhos)"), _slots_row))
 	bar.add_child(VSeparator.new())
 	var extra_scroll := ScrollContainer.new()
 	extra_scroll.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
@@ -835,11 +835,11 @@ func _build() -> void:
 	_extra_row = HBoxContainer.new()
 	_extra_row.add_theme_constant_override("separation", 4)
 	extra_scroll.add_child(_extra_row)
-	var extra := _tile_section("Fora da barra — clique para equipar", extra_scroll)
+	var extra := _tile_section(Lang.t("Fora da barra — clique para equipar"), extra_scroll)
 	extra.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	bar.add_child(extra)
 	_close_button = Button.new()
-	_close_button.text = "Fechar (P / Esc)"
+	_close_button.text = Lang.t("Fechar (P / Esc)")
 	_close_button.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	_close_button.pressed.connect(close)
 	bar.add_child(_close_button)
@@ -987,14 +987,14 @@ func _build_details(body: Control) -> void:
 	dv.add_child(_detail_body)
 	_buy_button = Button.new()
 	_buy_button.name = "Buy"
-	_buy_button.text = "Comprar"
+	_buy_button.text = Lang.t("Comprar")
 	_buy_button.clip_text = true
 	_buy_button.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	_buy_button.pressed.connect(_on_buy_pressed)
 	dv.add_child(_buy_button)
 	_place_button = Button.new()
 	_place_button.name = "Place"
-	_place_button.text = "Colocar na barra"
+	_place_button.text = Lang.t("Colocar na barra")
 	_place_button.pressed.connect(_on_place_pressed)
 	dv.add_child(_place_button)
 
@@ -1085,9 +1085,9 @@ func _branch_tooltip(tree_id: String) -> String:
 	var sk := branch_skill(tree_id)
 	var n := PerkSystem.get_nodes(tree_id).size()
 	var gates := PerkSystem.get_gates(tree_id)
-	return "%s — %d talentos\nSkill: %s\nPontos gastos aqui: %d\nCamadas liberadas: %d/%d" % [
+	return Lang.t("%s — %d talentos\nSkill: %s\nPontos gastos aqui: %d\nCamadas liberadas: %d/%d") % [
 		SkillUI.branch_name(tree_id, PerkSystem.get_tree_def(tree_id)), n,
-		SkillUI.skill_name(sk) if not sk.is_empty() else "variada", branch_spent(tree_id),
+		SkillUI.skill_name(sk) if not sk.is_empty() else Lang.t("variada"), branch_spent(tree_id),
 		layers_open(tree_id), gates.size()]
 
 ## Mostra/esconde árvores e apaga nós conforme a busca e o filtro.
@@ -1225,7 +1225,7 @@ func _rebuild_graph() -> void:
 	_node_grid.clear()
 	_lines.clear()
 	if _branch.is_empty():
-		_branch_title.text = "Nenhuma árvore"
+		_branch_title.text = Lang.t("Nenhuma árvore")
 		_branch_sub.text = ""
 		_layer_label.text = ""
 		return
@@ -1542,7 +1542,7 @@ func _draw_world() -> void:
 			continue
 		# Placa da esquerda: numeral + nome da camada.
 		var lname := String(g.get("name", ""))
-		var title := ("%s · %s" % [ROMAN[mini(i, ROMAN.size() - 1)], lname.to_upper()]) if not lname.is_empty() else "Camada %s" % ROMAN[mini(i, ROMAN.size() - 1)]
+		var title := ("%s · %s" % [ROMAN[mini(i, ROMAN.size() - 1)], lname.to_upper()]) if not lname.is_empty() else Lang.t("Camada %s") % ROMAN[mini(i, ROMAN.size() - 1)]
 		var tsz := font.get_string_size(title, HORIZONTAL_ALIGNMENT_LEFT, -1, 18)
 		var plate := Rect2(10, hy - 11, tsz.x + 16, 22)
 		ci.draw_rect(plate, Color("120d0a"))
@@ -1551,11 +1551,11 @@ func _draw_world() -> void:
 		# Direita: requisito / progresso.
 		var req := ""
 		if need <= 0:
-			req = "aberta"
+			req = Lang.t("aberta")
 		elif open:
-			req = "liberada · %d pts" % need
+			req = Lang.t("liberada · %d pts") % need
 		else:
-			req = "Gaste %d pts nesta árvore · %d/%d" % [need, spent, need]
+			req = Lang.t("Gaste %d pts nesta árvore · %d/%d") % [need, spent, need]
 		var rsz := font.get_string_size(req, HORIZONTAL_ALIGNMENT_LEFT, -1, 16)
 		var rx := w - 12.0 - rsz.x
 		var rplate := Rect2(rx - (22.0 if not open else 8.0), hy - 10, rsz.x + (30.0 if not open else 16.0), 20)
@@ -1596,9 +1596,9 @@ func _draw_detail_pips() -> void:
 
 func _refresh() -> void:
 	var spent := PerkSystem.spent_points()
-	_points_label.text = "Pontos livres: %d" % PerkSystem.points
+	_points_label.text = Lang.t("Pontos livres: %d") % PerkSystem.points
 	_points_label.add_theme_color_override("font_color", INK_GREEN if PerkSystem.points > 0 else INK_MUTED)
-	_points_label.tooltip_text = "Pontos gastos nas árvores: %d\nCada nível dá %d pontos de talento." % [spent, PerkSystem.POINTS_PER_LEVEL]
+	_points_label.tooltip_text = Lang.t("Pontos gastos nas árvores: %d\nCada nível dá %d pontos de talento.") % [spent, PerkSystem.POINTS_PER_LEVEL]
 	_points_label.mouse_filter = Control.MOUSE_FILTER_PASS
 	for id in _branch_ids:
 		var b: Button = _branch_buttons[id]
@@ -1617,10 +1617,10 @@ func _refresh() -> void:
 		var st := SkillUI.player_stats(get_tree())
 		var scale_txt := ""
 		if not sk.is_empty():
-			scale_txt = "escala com %s" % SkillUI.skill_name(sk)
+			scale_txt = Lang.t("escala com %s") % SkillUI.skill_name(sk)
 			if SkillUI.has_api(st):
-				scale_txt += " (nv %d, %s)" % [SkillUI.level(st, sk), SkillUI.fmt_mult(SkillUI.mult(st, sk))]
-		_branch_sub.text = "%d talentos · %d pts gastos%s" % [n, branch_spent(_branch), (" · " + scale_txt) if not scale_txt.is_empty() else ""]
+				scale_txt += Lang.t(" (nv %d, %s)") % [SkillUI.level(st, sk), SkillUI.fmt_mult(SkillUI.mult(st, sk))]
+		_branch_sub.text = Lang.t("%d talentos · %d pts gastos%s") % [n, branch_spent(_branch), (" · " + scale_txt) if not scale_txt.is_empty() else ""]
 		_layer_label.text = _layer_summary(_branch)
 	var filtering := not _filter_skill.is_empty() or not _search.is_empty()
 	for perk_id: String in _node_buttons:
@@ -1658,10 +1658,10 @@ func _layer_summary(tree_id: String) -> String:
 			cur = String(g["name"])
 		else:
 			var nm := String(g["name"])
-			return "Próxima camada%s: faltam %s" % [(" (" + nm + ")") if not nm.is_empty() else "", _pts(int(g["points"]) - spent)]
+			return Lang.t("Próxima camada%s: faltam %s") % [(" (" + nm + ")") if not nm.is_empty() else "", _pts(int(g["points"]) - spent)]
 	if gates.size() <= 1:
 		return ""
-	return "Todas as camadas liberadas%s" % ((" · " + cur) if not cur.is_empty() else "")
+	return Lang.t("Todas as camadas liberadas%s") % ((" · " + cur) if not cur.is_empty() else "")
 
 func _refresh_reset() -> void:
 	var has_reset := PerkSystem.has_method("reset_with_gold")
@@ -1670,8 +1670,8 @@ func _refresh_reset() -> void:
 		return
 	var cost := int(PerkSystem.reset_cost()) if PerkSystem.has_method("reset_cost") else 0
 	_reset_button.disabled = PerkSystem.ranks.is_empty()
-	_reset_button.text = ("Confirmar? (%d g)" % cost) if _reset_armed else ("Resetar (%d g)" % cost)
-	_reset_button.tooltip_text = "Esquece todos os talentos e devolve os pontos.\nCusta %d de ouro. Aperte duas vezes para confirmar." % cost
+	_reset_button.text = (Lang.t("Confirmar? (%d g)") % cost) if _reset_armed else (Lang.t("Resetar (%d g)") % cost)
+	_reset_button.tooltip_text = Lang.t("Esquece todos os talentos e devolve os pontos.\nCusta %d de ouro. Aperte duas vezes para confirmar.") % cost
 
 func _select(perk_id: String) -> void:
 	_selected = perk_id
@@ -1685,12 +1685,12 @@ func _on_node_focused(perk_id: String) -> void:
 func _refresh_details() -> void:
 	_detail_pips.queue_redraw()
 	if _selected.is_empty() or PerkSystem.get_perk(_selected).is_empty():
-		_detail_name.text = "Árvore livre"
-		_detail_kind.text = "%d pontos por nível" % PerkSystem.POINTS_PER_LEVEL
+		_detail_name.text = Lang.t("Árvore livre")
+		_detail_kind.text = Lang.t("%d pontos por nível") % PerkSystem.POINTS_PER_LEVEL
 		_detail_node.get_parent().visible = false
-		_detail_body.text = "Todas as árvores estão abertas: gaste pontos em qualquer uma. Dentro da árvore, cada talento pede o anterior e cada [b]camada[/b] pede pontos gastos naquela árvore.\nAs [b]ativas[/b] (hexágonos) dão uma magia e ficam mais fortes até o rank 5; as [b]passivas[/b] (círculos) somam bônus por rank. O poder escala com a [b]skill[/b] da árvore.\n\n[color=#2e7d1f]Verde[/color]: dá pra comprar.\n[color=#8a5a00]Dourado[/color]: comprado.\n[color=#7a7068]Cinza[/color]: bloqueado."
+		_detail_body.text = Lang.t("Todas as árvores estão abertas: gaste pontos em qualquer uma. Dentro da árvore, cada talento pede o anterior e cada [b]camada[/b] pede pontos gastos naquela árvore.\nAs [b]ativas[/b] (hexágonos) dão uma magia e ficam mais fortes até o rank 5; as [b]passivas[/b] (círculos) somam bônus por rank. O poder escala com a [b]skill[/b] da árvore.\n\n[color=#2e7d1f]Verde[/color]: dá pra comprar.\n[color=#8a5a00]Dourado[/color]: comprado.\n[color=#7a7068]Cinza[/color]: bloqueado.")
 		_buy_button.disabled = true
-		_buy_button.text = "Comprar"
+		_buy_button.text = Lang.t("Comprar")
 		_place_button.visible = false
 		return
 	var def := PerkSystem.get_perk(_selected)
@@ -1699,8 +1699,8 @@ func _refresh_details() -> void:
 	var row := int(def.get("row", 0))
 	var kind := _node_kind(_selected, row) if tree_id == _branch else ("active" if String(def.get("type", "")) == "active" else "passive")
 	var layer := PerkSystem.layer_name(tree_id, row) if not tree_id.is_empty() else ""
-	_detail_kind.text = "%s%s" % ["Ativa" if kind == "active" else "Passiva",
-		(" · camada " + layer) if not layer.is_empty() else ""]
+	_detail_kind.text = "%s%s" % [Lang.t("Ativa") if kind == "active" else Lang.t("Passiva"),
+		(Lang.t(" · camada ") + layer) if not layer.is_empty() else ""]
 	_detail_node.get_parent().visible = true
 	_detail_node.kind = kind
 	_detail_node.state = node_state(_selected)
@@ -1712,20 +1712,20 @@ func _refresh_details() -> void:
 	_detail_body.text = _describe(_selected, true)
 	var reason := PerkSystem.buy_block_reason(_selected)
 	_buy_button.disabled = not reason.is_empty()
-	_buy_button.text = ("Comprar (%d pt)" % PerkSystem.perk_cost(_selected)) if reason.is_empty() else _short_reason(_selected, reason)
+	_buy_button.text = (Lang.t("Comprar (%d pt)") % PerkSystem.perk_cost(_selected)) if reason.is_empty() else _short_reason(_selected, reason)
 	_buy_button.tooltip_text = reason if not reason.is_empty() else _buy_button.text
 	var sid := _spell_of(_selected)
 	_place_button.visible = not sid.is_empty() and PerkSystem.get_rank(_selected) > 0
 	var caster := _caster()
-	_place_button.text = "Na barra (trocar slot)" if caster and caster.knows_spell(sid) else "Colocar na barra"
+	_place_button.text = Lang.t("Na barra (trocar slot)") if caster and caster.knows_spell(sid) else Lang.t("Colocar na barra")
 
 ## Motivo de bloqueio curto (cabe no botão); o completo fica no detalhe.
 func _short_reason(perk_id: String, reason: String) -> String:
 	var gm := PerkSystem.gate_points_missing(perk_id)
 	if gm > 0 and reason == PerkSystem.gate_block_reason(perk_id):
-		return "Camada travada (faltam %s)" % _pts(gm)
-	if reason.begins_with("Requer: "):
-		return "Requer o talento anterior"
+		return Lang.t("Camada travada (faltam %s)") % _pts(gm)
+	if reason.begins_with(Lang.t("Requer: ")):
+		return Lang.t("Requer o talento anterior")
 	return reason
 
 func _spell_of(perk_id: String) -> String:
@@ -1750,11 +1750,11 @@ func _active_rank_text(perk_id: String, sp: Dictionary, rank: int) -> String:
 	var rm := PerkSystem.rank_mods_for(perk_id, rank)
 	var sc := PerkSystem.rank_scaling(perk_id)
 	var parts: Array[String] = []
-	parts.append("poder %d%%" % int(round(float(rm["power"]) * 100.0)))
+	parts.append(Lang.t("poder %d%%") % int(round(float(rm["power"]) * 100.0)))
 	if sp.has("cooldown"):
-		parts.append("recarga %s s" % _num(float(sp.get("cooldown", 0)) * float(rm["cooldown"])))
+		parts.append(Lang.t("recarga %s s") % _num(float(sp.get("cooldown", 0)) * float(rm["cooldown"])))
 	if absf(float(sc.get("duration_pct", 0.0))) > 0.0001:
-		parts.append("duração %d%%" % int(round(float(rm["duration"]) * 100.0)))
+		parts.append(Lang.t("duração %d%%") % int(round(float(rm["duration"]) * 100.0)))
 	# Raio e tempo no chão já com as passivas compradas.
 	var area := PerkSystem.AreaMods.describe(PerkSystem.AreaMods.apply(sp, PerkSystem.area_factors()))
 	if not area.is_empty():
@@ -1772,9 +1772,9 @@ func _describe(perk_id: String, bbcode: bool) -> String:
 	var red := "#b0281a"
 	if not bbcode:
 		lines.append(String(def.get("name", perk_id)))
-		lines.append(("Ativa" if is_active else "Passiva") + " — rank %d/%d — custo %d pt" % [rank, mx, PerkSystem.perk_cost(perk_id)])
+		lines.append((Lang.t("Ativa") if is_active else Lang.t("Passiva")) + Lang.t(" — rank %d/%d — custo %d pt") % [rank, mx, PerkSystem.perk_cost(perk_id)])
 	else:
-		lines.append("[color=#6e5638]Custo: %d pt por rank · %d pts neste talento[/color]" % [PerkSystem.perk_cost(perk_id), rank * PerkSystem.perk_cost(perk_id)])
+		lines.append(Lang.t("[color=#6e5638]Custo: %d pt por rank · %d pts neste talento[/color]") % [PerkSystem.perk_cost(perk_id), rank * PerkSystem.perk_cost(perk_id)])
 	var desc := String(def.get("description", ""))
 	if not desc.is_empty():
 		lines.append(desc)
@@ -1782,41 +1782,41 @@ func _describe(perk_id: String, bbcode: bool) -> String:
 	if is_active:
 		var sid := String(def.get("spell", ""))
 		var sp := SpellDB.get_spell(sid) if SpellDB.has_spell(sid) else {}
-		lines.append("Magia: %s (%s %d)" % [sp.get("name", sid), sp.get("resource", "?"), int(sp.get("cost", 0))])
+		lines.append(Lang.t("Magia: %s (%s %d)") % [sp.get("name", sid), sp.get("resource", "?"), int(sp.get("cost", 0))])
 		if rank > 0:
 			lines.append("Rank %d: %s" % [rank, _active_rank_text(perk_id, sp, rank)])
 		if rank < mx:
-			var nxt := "Próximo (rank %d): %s" % [rank + 1, ("aprende a magia — " if rank == 0 else "") + _active_rank_text(perk_id, sp, rank + 1)]
+			var nxt := Lang.t("Próximo (rank %d): %s") % [rank + 1, (Lang.t("aprende a magia — ") if rank == 0 else "") + _active_rank_text(perk_id, sp, rank + 1)]
 			lines.append(("[color=%s]%s[/color]" % [green, nxt]) if bbcode else nxt)
 		var sc := PerkSystem.rank_scaling(perk_id)
 		if not sc.is_empty() and mx > 1:
 			var per: Array[String] = []
 			if absf(float(sc.get("power_pct", 0.0))) > 0.0001:
-				per.append("+%s%% poder" % _num(float(sc["power_pct"]) * 100.0))
+				per.append(Lang.t("+%s%% poder") % _num(float(sc["power_pct"]) * 100.0))
 			if absf(float(sc.get("duration_pct", 0.0))) > 0.0001:
-				per.append("%+d%% duração" % int(round(float(sc["duration_pct"]) * 100.0)))
+				per.append(Lang.t("%+d%% duração") % int(round(float(sc["duration_pct"]) * 100.0)))
 			if absf(float(sc.get("cooldown_pct", 0.0))) > 0.0001:
-				per.append("%s%% recarga" % _num(float(sc["cooldown_pct"]) * 100.0))
-			if not per.is_empty() and not desc.contains("Cada rank"):
-				var t := "Cada rank acima do 1: " + ", ".join(per)
+				per.append(Lang.t("%s%% recarga") % _num(float(sc["cooldown_pct"]) * 100.0))
+			if not per.is_empty() and not desc.contains(Lang.t("Cada rank")):
+				var t := Lang.t("Cada rank acima do 1: ") + ", ".join(per)
 				lines.append(("[color=#6e5638]%s[/color]" % t) if bbcode else t)
 	else:
 		var effects: Dictionary = def.get("effects", {})
-		if not effects.is_empty() and not desc.contains("Por rank:"):
-			lines.append("Por rank: " + PerkSystem.describe_effects(effects))
+		if not effects.is_empty() and not desc.contains(Lang.t("Por rank:")):
+			lines.append(Lang.t("Por rank: ") + PerkSystem.describe_effects(effects))
 		if not effects.is_empty():
 			if rank > 0:
-				lines.append("Atual (rank %d): %s" % [rank, PerkSystem.describe_effects(effects, rank)])
+				lines.append(Lang.t("Atual (rank %d): %s") % [rank, PerkSystem.describe_effects(effects, rank)])
 			if rank < mx:
-				var nxt := "Próximo (rank %d): %s" % [rank + 1, PerkSystem.describe_effects(effects, rank + 1)]
+				var nxt := Lang.t("Próximo (rank %d): %s") % [rank + 1, PerkSystem.describe_effects(effects, rank + 1)]
 				lines.append(("[color=%s]%s[/color]" % [green, nxt]) if bbcode else nxt)
 	# Escala pela skill do nó (API do Stats).
 	var sk := node_skill(tree_id, perk_id) if not tree_id.is_empty() else String(def.get("skill", ""))
 	if SkillUI.is_skill(sk):
 		var st := SkillUI.player_stats(get_tree())
-		var txt := "Escala com %s" % SkillUI.skill_name(sk)
+		var txt := Lang.t("Escala com %s") % SkillUI.skill_name(sk)
 		if SkillUI.has_api(st):
-			txt += ": nível %d → %s" % [SkillUI.level(st, sk), SkillUI.fmt_mult(SkillUI.mult(st, sk))]
+			txt += Lang.t(": nível %d → %s") % [SkillUI.level(st, sk), SkillUI.fmt_mult(SkillUI.mult(st, sk))]
 		lines.append(("[color=#6b4a1e]%s[/color]" % txt) if bbcode else txt)
 	var reqs: Array[String] = []
 	for r in def.get("requires", []):
@@ -1824,23 +1824,23 @@ func _describe(perk_id: String, bbcode: bool) -> String:
 		var nm := String(PerkSystem.get_perk(String(r)).get("name", r))
 		reqs.append(nm if not bbcode else ("[color=%s]%s[/color]" % [green if ok else red, nm]))
 	if not reqs.is_empty():
-		lines.append("Requer: " + ", ".join(reqs))
+		lines.append(Lang.t("Requer: ") + ", ".join(reqs))
 	var min_level := int(def.get("min_level", 0))
 	if min_level > 1:
-		lines.append("Nível mínimo: %d" % min_level)
+		lines.append(Lang.t("Nível mínimo: %d") % min_level)
 	# v14: camada (portão) do nó.
 	if not tree_id.is_empty():
 		var g := PerkSystem.gate_for_row(tree_id, int(def.get("row", 0)))
 		if int(g["points"]) > 0:
 			var gate_ok := PerkSystem.gate_points_missing(perk_id) <= 0
-			var gtxt := "Camada %s: %d pontos gastos na árvore (%d/%d)" % [String(g["name"]), int(g["points"]), PerkSystem.tree_points(tree_id), int(g["points"])]
+			var gtxt := Lang.t("Camada %s: %d pontos gastos na árvore (%d/%d)") % [String(g["name"]), int(g["points"]), PerkSystem.tree_points(tree_id), int(g["points"])]
 			if not gate_ok:
-				gtxt += " — faltam %d" % PerkSystem.gate_points_missing(perk_id)
+				gtxt += Lang.t(" — faltam %d") % PerkSystem.gate_points_missing(perk_id)
 			lines.append(("[color=%s]%s[/color]" % [green if gate_ok else red, gtxt]) if bbcode else gtxt)
 	var reason := PerkSystem.buy_block_reason(perk_id)
 	if not bbcode:
-		lines.append("Clique / A: comprar" if reason.is_empty() else reason)
-	elif not reason.is_empty() and reason != "Já no máximo." and PerkSystem.gate_points_missing(perk_id) <= 0:
+		lines.append(Lang.t("Clique / A: comprar") if reason.is_empty() else reason)
+	elif not reason.is_empty() and reason != Lang.t("Já no máximo.") and PerkSystem.gate_points_missing(perk_id) <= 0:
 		lines.append("[color=%s][b]%s[/b][/color]" % [red, reason])
 	return "\n".join(lines)
 
@@ -1929,7 +1929,7 @@ func _refresh_loadout() -> void:
 	var prim := caster.get_primary()
 	var prim_name := String(SpellDB.get_spell(prim).get("name", prim))
 	_set_tile(_primary_button, InputHints.hint("attack"), prim, prim_name)
-	_primary_button.tooltip_text = "Ataque: %s\nAtaque padrão (%s). Aperte para trocar." % [prim_name, InputHints.hint("attack")]
+	_primary_button.tooltip_text = Lang.t("Ataque: %s\nAtaque padrão (%s). Aperte para trocar.") % [prim_name, InputHints.hint("attack")]
 	for i in _slots_row.get_child_count():
 		var b: Button = _slots_row.get_child(i)
 		var sid := caster.get_spell_id(i)
@@ -1943,7 +1943,7 @@ func _refresh_loadout() -> void:
 		if srank > 0:
 			b.tooltip_text += " (rank %d)" % srank
 		if hidden:
-			b.tooltip_text = "Slot %d (%s): — (magia guardada: %s; %s)" % [i + 1, keys, nm, caster.weapon_block_reason(sid).to_lower()]
+			b.tooltip_text = Lang.t("Slot %d (%s): — (magia guardada: %s; %s)") % [i + 1, keys, nm, caster.weapon_block_reason(sid).to_lower()]
 		if not _place_spell.is_empty():
 			b.modulate = COLOR_AVAILABLE
 		elif i == _swap_from:
@@ -1960,26 +1960,26 @@ func _refresh_loadout() -> void:
 			off_bar.append(sid)
 	if off_bar.is_empty():
 		var l := Label.new()
-		l.text = "— (tudo equipado)"
+		l.text = Lang.t("— (tudo equipado)")
 		l.theme_type_variation = &"MutedLabel"
 		_extra_row.add_child(l)
 	for sid in off_bar:
 		var nm := String(SpellDB.get_spell(sid).get("name", sid))
 		var b := _make_tile("Extra_" + sid)
-		_set_tile(b, "+ equipar", sid, nm)
-		b.tooltip_text = "%s — clique e depois escolha o slot da barra." % nm
+		_set_tile(b, Lang.t("+ equipar"), sid, nm)
+		b.tooltip_text = Lang.t("%s — clique e depois escolha o slot da barra.") % nm
 		if sid == _place_spell:
 			b.modulate = COLOR_AVAILABLE
 		b.pressed.connect(_enter_place_mode.bind(sid))
 		_extra_row.add_child(b)
 	if not _place_spell.is_empty():
-		_hint_label.text = "Escolha o slot da barra para %s (substitui a magia que estiver lá). B/Esc cancela." % String(SpellDB.get_spell(_place_spell).get("name", _place_spell))
+		_hint_label.text = Lang.t("Escolha o slot da barra para %s (substitui a magia que estiver lá). B/Esc cancela.") % String(SpellDB.get_spell(_place_spell).get("name", _place_spell))
 		_hint_label.add_theme_color_override("font_color", INK_GREEN)
 	elif _swap_from >= 0:
-		_hint_label.text = "Escolha outro slot para trocar com o slot %d." % (_swap_from + 1)
+		_hint_label.text = Lang.t("Escolha outro slot para trocar com o slot %d.") % (_swap_from + 1)
 		_hint_label.add_theme_color_override("font_color", INK_GOLD)
 	else:
-		_hint_label.text = "Clique/A compra · B volta às classes · Arraste ou use o analógico dir. · Zoom com roda, +/- ou LT/RT · L3 visão geral · / busca · Y/F filtro · Clique em dois slots para trocar"
+		_hint_label.text = Lang.t("Clique/A compra · B volta às classes · Arraste ou use o analógico dir. · Zoom com roda, +/- ou LT/RT · L3 visão geral · / busca · Y/F filtro · Clique em dois slots para trocar")
 		_hint_label.add_theme_color_override("font_color", INK_MUTED)
 
 func _enter_place_mode(spell_id: String) -> void:
@@ -2045,7 +2045,7 @@ func _on_slot_pressed(slot: int) -> void:
 	if not _place_spell.is_empty():
 		caster.set_slot(slot, _place_spell)
 		var nm := String(SpellDB.get_spell(_place_spell).get("name", _place_spell))
-		EventBus.toast_requested.emit("%s no slot %d." % [nm, slot + 1])
+		EventBus.toast_requested.emit(Lang.t("%s no slot %d.") % [nm, slot + 1])
 		_place_spell = ""
 		_refresh_loadout()
 		_refresh_details()

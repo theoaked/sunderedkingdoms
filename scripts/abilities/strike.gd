@@ -152,5 +152,5 @@ static func _steal(caster: Node, spell: Dictionary, enemy: Node) -> void:
 	var inv := caster.get_node_or_null("Inventory")
 	if inv and inv.has_method("add_item"):
 		inv.call("add_item", "gold_coin", amount)
-		EventBus.toast_requested.emit("Furto: +%d de ouro" % amount)
+		EventBus.toast_requested.emit(Lang.t("Furto: +%d de ouro") % amount)
 		VFX.spawn("steal_coins", (enemy as Node2D).global_position)
