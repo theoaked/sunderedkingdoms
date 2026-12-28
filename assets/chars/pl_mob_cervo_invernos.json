@@ -1,0 +1,33 @@
+{
+	"foot": 57.0,
+	"layers": [
+		{
+			"anims": {
+				"hurt": [
+					0,
+					1408,
+					176,
+					8,
+					1
+				],
+				"slash": [
+					0,
+					704,
+					176,
+					8,
+					4
+				],
+				"walk": [
+					0,
+					0,
+					176,
+					9,
+					4
+				]
+			},
+			"texture": "res://assets/chars/pl_mob_cervo_invernos.png",
+			"z": 0
+		}
+	],
+	"source": "tools/build_chars_bastiao.py"
+}

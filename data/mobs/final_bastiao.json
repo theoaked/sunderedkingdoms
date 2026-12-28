@@ -1,0 +1,42 @@
+{
+	"cervo_sete_invernos": {
+		"name": "Cervo de Sete Invernos",
+		"level": 24,
+		"rank": "boss",
+		"max_hp": 2100,
+		"move_speed": 58.0,
+		"aggro_range": 600.0,
+		"attack_range": 40.0,
+		"attack_damage": 40,
+		"attack_cooldown": 2.0,
+		"xp_reward": 2600,
+		"defense": 8,
+		"visual": {"body_color": [0.62, 0.72, 0.48, 1.0], "body_size": [30, 30]},
+		"loot": [
+			{"item_id": "gold_coin", "count": 190},
+			{"item_id": "health_potion", "count": 3},
+			{"item_id": "rotten_bark", "count": 3},
+			{"item_id": "pine_elixir", "count": 2}
+		]
+	},
+	"silvo_mestre_caes": {
+		"name": "Silvo, o Mestre dos Cães",
+		"level": 23,
+		"rank": "boss",
+		"max_hp": 1500,
+		"move_speed": 74.0,
+		"aggro_range": 600.0,
+		"attack_range": 36.0,
+		"attack_damage": 34,
+		"attack_cooldown": 1.6,
+		"xp_reward": 2300,
+		"defense": 6,
+		"visual": {"body_color": [0.35, 0.5, 0.32, 1.0], "body_size": [28, 28]},
+		"loot": [
+			{"item_id": "gold_coin", "count": 210},
+			{"item_id": "health_potion", "count": 3},
+			{"item_id": "wolf_pelt", "count": 3},
+			{"item_id": "stamina_potion", "count": 2}
+		]
+	}
+}

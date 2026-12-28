@@ -1,0 +1,303 @@
+{
+	"bastiao_quiteria_dentro": {
+		"npc": "bastiao_quiteria",
+		"name": "Dona Quitéria",
+		"look": "villager",
+		"dialogue": "bastiao_quiteria_dentro",
+		"cell": [
+			18,
+			33
+		],
+		"when": "!done:final_court_bastiao",
+		"map": "fin_estrada_dentro"
+	},
+	"bastiao_ezo_dentro": {
+		"npc": "bastiao_ezo",
+		"name": "Lamparineiro Ezo",
+		"look": "folk_grower_bastiao",
+		"dialogue": "bastiao_ezo_dentro",
+		"cell": [
+			41,
+			8
+		],
+		"when": "!done:final_court_bastiao",
+		"map": "fin_estrada_dentro"
+	},
+	"bastiao_duarte_dentro": {
+		"npc": "bastiao_duarte",
+		"name": "Carreteiro Duarte",
+		"look": "bastiao_cocheiro",
+		"dialogue": "bastiao_duarte_dentro",
+		"cell": [
+			44,
+			36
+		],
+		"when": "!done:final_court_bastiao",
+		"map": "fin_estrada_dentro"
+	},
+	"bastiao_bruno_dentro": {
+		"npc": "bastiao_bruno_dentro",
+		"name": "Lenhador Bruno",
+		"look": "lenhafria_mercador",
+		"dialogue": "bastiao_bruno_dentro",
+		"cell": [
+			48,
+			23
+		],
+		"when": [
+			"!done:final_court_bastiao",
+			"choice:court_bastiao_4:cortar"
+		],
+		"map": "fin_estrada_dentro"
+	},
+	"bastiao_ancia_dentro": {
+		"npc": "bastiao_ancia_dentro",
+		"name": "Anciã Raiz",
+		"look": "musgo_ancia",
+		"dialogue": "bastiao_ancia_dentro",
+		"cell": [
+			52,
+			23
+		],
+		"when": [
+			"!done:final_court_bastiao",
+			"choice:court_bastiao_4:poupar"
+		],
+		"map": "fin_estrada_dentro"
+	},
+	"bastiao_ancia_vigia": {
+		"npc": "bastiao_ancia_dentro",
+		"name": "Anciã Raiz",
+		"look": "musgo_ancia",
+		"dialogue": "bastiao_ancia_vigilia",
+		"cell": [
+			36,
+			45
+		],
+		"when": [
+			"done:final_court_bastiao",
+			"choice:final_court_bastiao:vigilia"
+		],
+		"map": "fin_estrada_dentro"
+	},
+	"bastiao_zeca": {
+		"npc": "bastiao_zeca",
+		"name": "Menino Zeca",
+		"look": "folk_runner_bastiao",
+		"dialogue": "bastiao_zeca",
+		"cell": [
+			-30,
+			-11
+		],
+		"when": ""
+	},
+	"bastiao_duarte_sala": {
+		"npc": "bastiao_duarte_sala",
+		"name": "Carreteiro Duarte",
+		"look": "bastiao_cocheiro",
+		"dialogue": "bastiao_duarte_sala",
+		"cell": [
+			-30,
+			-12
+		],
+		"when": "done:final_court_bastiao"
+	},
+	"bastiao_quiteria_estrada": {
+		"npc": "bastiao_quiteria_estrada",
+		"name": "Dona Quitéria",
+		"look": "villager",
+		"dialogue": "bastiao_quiteria_estrada",
+		"cell": [
+			-7,
+			-89
+		],
+		"when": [
+			"done:final_court_bastiao",
+			"choice:final_court_bastiao:vigilia"
+		]
+	},
+	"bastiao_ezo_estrada": {
+		"npc": "bastiao_ezo_estrada",
+		"name": "Lamparineiro Ezo",
+		"look": "folk_grower_bastiao",
+		"dialogue": "bastiao_ezo_estrada",
+		"cell": [
+			-5,
+			-89
+		],
+		"when": [
+			"done:final_court_bastiao",
+			"choice:final_court_bastiao:vigilia"
+		]
+	},
+	"bastiao_quiteria_patio": {
+		"npc": "bastiao_quiteria_patio",
+		"name": "Dona Quitéria",
+		"look": "villager",
+		"dialogue": "bastiao_quiteria_patio",
+		"cell": [
+			-32,
+			-7
+		],
+		"when": [
+			"done:final_court_bastiao",
+			"choice:final_court_bastiao:fechar"
+		]
+	},
+	"bastiao_ezo_patio": {
+		"npc": "bastiao_ezo_patio",
+		"name": "Lamparineiro Ezo",
+		"look": "folk_grower_bastiao",
+		"dialogue": "bastiao_ezo_patio",
+		"cell": [
+			-24,
+			-6
+		],
+		"when": [
+			"done:final_court_bastiao",
+			"choice:final_court_bastiao:fechar"
+		]
+	},
+	"bastiao_bia_some": {
+		"over": "trilha_bia",
+		"hide": true,
+		"when": [
+			"done:market_guilda_bastiao_6",
+			"!done:final_guilda_bastiao"
+		]
+	},
+	"bastiao_bia_portao": {
+		"npc": "trilha_bia",
+		"name": "Batedora Bia",
+		"look": "trilha_bia",
+		"dialogue": "bastiao_bia_portao",
+		"cell": [
+			3,
+			-28
+		],
+		"when": [
+			"done:market_guilda_bastiao_6",
+			"!done:final_guilda_bastiao"
+		]
+	},
+	"bastiao_bia_corredor": {
+		"npc": "trilha_bia",
+		"name": "Batedora Bia",
+		"look": "trilha_bia",
+		"dialogue": "bastiao_bia_dentro",
+		"cell": [
+			35,
+			40
+		],
+		"when": [
+			"done:market_guilda_bastiao_6",
+			"!past:final_guilda_bastiao:1",
+			{
+				"any": [
+					"!choice:canil_apitos:conduzir",
+					"!active:final_guilda_bastiao"
+				]
+			}
+		],
+		"map": "fin_canil_vozes"
+	},
+	"bastiao_bia_abrigo": {
+		"npc": "trilha_bia",
+		"name": "Batedora Bia",
+		"look": "trilha_bia",
+		"dialogue": "bastiao_bia_abrigo",
+		"cell": [
+			17,
+			24
+		],
+		"when": [
+			"past:final_guilda_bastiao:1",
+			"!done:final_guilda_bastiao",
+			"!choice:canil_apitos:conduzir"
+		],
+		"map": "fin_canil_vozes"
+	},
+	"bastiao_rute_dentro": {
+		"npc": "bastiao_rute",
+		"name": "Batedora Rute",
+		"look": "folk_patrol_bastiao",
+		"dialogue": "bastiao_rute_dentro",
+		"cell": [
+			34,
+			42
+		],
+		"when": [
+			"past:canil_apitos:3",
+			"!active:final_guilda_bastiao",
+			"!done:final_guilda_bastiao"
+		],
+		"map": "fin_canil_vozes"
+	},
+	"bastiao_ivo_dentro": {
+		"npc": "bastiao_ivo",
+		"name": "Batedor Ivo",
+		"look": "folk_watch_bastiao",
+		"dialogue": "bastiao_ivo_dentro",
+		"cell": [
+			36,
+			42
+		],
+		"when": [
+			"past:canil_apitos:3",
+			"!active:final_guilda_bastiao",
+			"!done:final_guilda_bastiao"
+		],
+		"map": "fin_canil_vozes"
+	},
+	"bastiao_rute_guilda": {
+		"npc": "bastiao_rute_guilda",
+		"name": "Batedora Rute",
+		"look": "folk_patrol_bastiao",
+		"dialogue": "bastiao_rute_guilda",
+		"cell": [
+			2,
+			-18
+		],
+		"when": "done:canil_apitos"
+	},
+	"bastiao_viuva": {
+		"npc": "bastiao_viuva",
+		"name": "Viúva Amparo",
+		"look": "folk_baker_bastiao",
+		"dialogue": "bastiao_viuva",
+		"cell": [
+			0,
+			-19
+		],
+		"when": [
+			"done:final_guilda_bastiao",
+			"choice:final_guilda_bastiao:inteiro"
+		]
+	},
+	"bastiao_viuva_coberta": {
+		"npc": "bastiao_viuva",
+		"name": "Mulher do banco",
+		"look": "folk_baker_bastiao",
+		"dialogue": "bastiao_viuva_coberta",
+		"cell": [
+			0,
+			-19
+		],
+		"when": [
+			"done:final_guilda_bastiao",
+			"choice:final_guilda_bastiao:coberto"
+		]
+	},
+	"bastiao_silvo_preso": {
+		"npc": "bastiao_silvo",
+		"name": "Silvo",
+		"look": "guard",
+		"dialogue": "bastiao_silvo_preso",
+		"cell": [
+			18,
+			14
+		],
+		"when": "done:final_guilda_bastiao",
+		"map": "fin_canil_vozes"
+	}
+}

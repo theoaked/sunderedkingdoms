@@ -1,0 +1,828 @@
+{
+	"court_bastiao": [
+		{
+			"when": [
+				"done:final_court_bastiao",
+				"choice:final_court_bastiao:vigilia"
+			],
+			"thanks": "O menino pintou a grande no domingo. Ficou torta de um lado e o pai não corrigiu. No norte, a vigília já pediu mais panelas."
+		},
+		{
+			"when": [
+				"done:final_court_bastiao",
+				"choice:final_court_bastiao:fechar"
+			],
+			"thanks": "O pátio tem varal, galinha e uma discussão por dia. Meu avô está de camisa. Nunca o salão pareceu tão com o que ele queria."
+		},
+		{
+			"when": "active:final_court_bastiao",
+			"thanks": "A roda gira na sua mochila? Dormi com ela debaixo da cama e ela rodou a noite toda. Marco da neblina, ao lado do carvalho riscado."
+		},
+		{
+			"when": "done:court_bastiao_6",
+			"thanks": "Tenho o salvo-conduto pronto. Falta quem o leve e falta a data."
+		},
+		{
+			"when": "done:court_bastiao_5",
+			"lines": [
+				"[b]Salão das Folhas[/b] · O orc derrubava os marcos e eu mandei erguer. Agora leio o desenho da face de baixo e não durmo bem. Quebrei mais galhos nesta semana do que no ano."
+			]
+		},
+		{
+			"when": "done:court_bastiao_4",
+			"lines": [
+				"[b]Salão das Folhas[/b] · Está escrito: a lei da madeira. Bruno reclamou às nove. A Anciã, às nove e cinco. Sinal de que acertamos ou de que erramos com justiça."
+			]
+		},
+		{
+			"when": "done:court_bastiao_3",
+			"lines": [
+				"[b]Salão das Folhas[/b] · Quatro mudas, quatro portões, uma sombra só. A Anciã mandou uma estaca e um recado: “Siga para onde ela não deveria ir.”"
+			]
+		},
+		{
+			"when": "done:court_bastiao_2",
+			"lines": [
+				"[b]Salão das Folhas[/b] · Mila contou sete anéis em cima da tinta. Mandei contar de novo. Agora são sete e ela está ofendida."
+			]
+		},
+		{
+			"when": "done:court_bastiao_1",
+			"lines": [
+				"[b]Salão das Folhas[/b] · O risco de tinta era de roda. O filho do carreteiro devolveu o brinquedo que lhe fiz. Faltava o vermelho."
+			]
+		}
+	],
+	"market_guilda_bastiao": [
+		{
+			"when": [
+				"done:final_guilda_bastiao",
+				"choice:final_guilda_bastiao:inteiro"
+			],
+			"thanks": "O livro ainda está no balcão. Já não é para conferir conta. Vêm mostrar aos filhos a assinatura da avó."
+		},
+		{
+			"when": [
+				"done:final_guilda_bastiao",
+				"choice:final_guilda_bastiao:coberto"
+			],
+			"thanks": "O juiz devolveu o livro com as tiras no lugar. Uma foi descosturada e costurada de novo. Prefiro não saber por quem."
+		},
+		{
+			"when": "done:canil_apitos",
+			"thanks": "Os quatro voltaram. Juntei as talhas na mão deles, para eu ver as duas metades e as duas caras."
+		},
+		{
+			"when": "done:market_guilda_bastiao_6",
+			"thanks": "A caixa está de volta e falta uma metade. Bia levou a dela para o portão velho, acima da estrada do norte. Vá com ela."
+		},
+		{
+			"when": "done:market_guilda_bastiao_5",
+			"lines": [
+				"[b]Vigias do Carvalho[/b] · Um lobo que puxa correia aprendeu com alguém que tem mão. Bia achou os desenhos no canil. Não me pergunte da escala de pagamentos. Ainda."
+			]
+		},
+		{
+			"when": "done:market_guilda_bastiao_4",
+			"lines": [
+				"[b]Vigias do Carvalho[/b] · Cinco gatilhos, cinco meias talhas. Reconheci quatro nomes. O quinto estava ali, me olhando, com o arco no ombro."
+			]
+		},
+		{
+			"when": "done:market_guilda_bastiao_3",
+			"lines": [
+				"[b]Vigias do Carvalho[/b] · Quatro braseiros. Alguém da paliçada jura ter contado cinco. Mandei contar sóbrio e deu cinco."
+			]
+		},
+		{
+			"when": "done:market_guilda_bastiao_2",
+			"lines": [
+				"[b]Vigias do Carvalho[/b] · Este machado tem três dentes no gume, iguais aos do meu formão. Meu formão nunca saiu daqui. Eu saí, uma vez ou outra."
+			]
+		},
+		{
+			"when": "done:market_guilda_bastiao_1",
+			"lines": [
+				"[b]Vigias do Carvalho[/b] · Lobo com coleira de sebo de bota. Ou a mata ficou esquisita, ou alguém da guilda ficou."
+			]
+		}
+	],
+	"rank_court_bastiao": [
+		{
+			"when": "done:final_court_bastiao",
+			"more": [
+				"Escriturei uma segunda carroça de brinquedo. O rei quis pagar a tinta do próprio bolso."
+			]
+		},
+		{
+			"when": "done:court_bastiao_4",
+			"more": [
+				"O livro das licenças voltou a ser usado. A letra é nova. A briga é a mesma."
+			]
+		}
+	],
+	"rank_market_guilda_bastiao": [
+		{
+			"when": "done:final_guilda_bastiao",
+			"more": [
+				"Agora são os dois, em pé, na minha frente. Se um foi ao banheiro, eu espero."
+			]
+		},
+		{
+			"when": [
+				"done:market_guilda_bastiao_2",
+				"!done:final_guilda_bastiao"
+			],
+			"more": [
+				"Tranco o formão na gaveta e durmo com a chave. Três dentes. Quem copiou conhecia a minha mão."
+			]
+		}
+	],
+	"trilha_bia_greet": [
+		{
+			"when": [
+				"done:final_guilda_bastiao",
+				"done:lost_patrol"
+			],
+			"page": "res://scripts/finales/bia_pergunta.gd"
+		},
+		{
+			"when": [
+				"done:lost_patrol",
+				"!done:market_guilda_bastiao_6"
+			],
+			"page": "res://scripts/finales/bia_pergunta.gd"
+		},
+		{
+			"when": "done:market_guilda_bastiao_4",
+			"more": [
+				"A metade com o meu nome estava num gatilho. Não fale disso perto dos corvos. Eles repetem."
+			]
+		}
+	],
+	"bastiao_bia_portao": [
+		{
+			"when": "done:final_guilda_bastiao",
+			"thanks": "Pode juntar as suas coisas. A trilha de cima ou a de baixo?"
+		},
+		{
+			"when": "active:final_guilda_bastiao",
+			"thanks": "Ele comia antes de fazer conta. Cozinha, soldos, pátio. Eu cuido do portão."
+		},
+		{
+			"when": "done:canil_apitos",
+			"thanks": "Os feridos subiram. Agora falta quem os pôs lá embaixo."
+		},
+		{
+			"when": "active:canil_apitos",
+			"thanks": "O quinto fogo está aceso e a ronda inteira está olhando. Desça antes que façam perguntas."
+		}
+	],
+	"bastiao_bia_dentro": [
+		{
+			"when": "done:canil_apitos",
+			"lines": [
+				"Ouviu? Sou eu, no fim do corredor, chamando para cá. Só que eu estou aqui."
+			]
+		},
+		{
+			"when": "past:canil_apitos:3",
+			"lines": [
+				"Rute e Ivo estão inteiros, ou quase. Diga o que faço com eles."
+			]
+		}
+	],
+	"bastiao_zeca": [
+		{
+			"when": "done:final_court_bastiao",
+			"lines": [
+				"Esta é a segunda carroça. As rodas estão certas agora. Deixei um dedo marcado de propósito, para saber que é minha.",
+				"No domingo, meu pai vai me deixar pintar a grande de novo."
+			]
+		},
+		{
+			"when": "active:final_court_bastiao",
+			"lines": [
+				"O senhor vai pela estrada do norte? Se achar um pão quente, é meu."
+			]
+		},
+		{
+			"when": "done:court_bastiao_6",
+			"lines": [
+				"Viram a roda dele? Era vermelha? Ainda girava? Então ele está andando."
+			]
+		}
+	],
+	"bastiao_duarte_sala": [
+		{
+			"when": [
+				"done:final_court_bastiao",
+				"choice:final_court_bastiao:vigilia"
+			],
+			"more": [
+				"Passo pelo desvio com sal e lona. Entro devagar e saio no mesmo dia. Combinei isso com a mata e com a minha mulher."
+			]
+		},
+		{
+			"when": [
+				"done:final_court_bastiao",
+				"choice:final_court_bastiao:fechar"
+			],
+			"more": [
+				"Ouvi a mata fechar atrás da carroça. Não fez barulho nenhum. É disso que eu lembro à noite."
+			]
+		}
+	],
+	"bastiao_quiteria_dentro": [
+		{
+			"when": "past:final_court_bastiao:2",
+			"lines": [
+				"O senhor virou a pedra e meu cavalo respirou. Fazia uma tarde que ele não respirava direito."
+			]
+		}
+	],
+	"bastiao_ezo_dentro": [
+		{
+			"when": "past:final_court_bastiao:3",
+			"lines": [
+				"Obrigado pelo segundo marco. Tossi o que tinha de tossir. A cinza é da minha rua, sei pelo gosto."
+			]
+		}
+	],
+	"bastiao_duarte_dentro": [
+		{
+			"when": "past:final_court_bastiao:9",
+			"lines": [
+				"Ele deitou. Pode ir falar com ele, se é que se fala com aquilo. Nós esperamos. Temos prática."
+			]
+		}
+	],
+	"bastiao_viuva": [
+		{
+			"when": "lore:bastiao_livro_aberto",
+			"more": [
+				"Leu as margens? A resposta curta é a minha."
+			]
+		}
+	],
+	"honor_guard_bastiao_w": [
+		{
+			"when": [
+				"done:final_court_bastiao",
+				"choice:final_court_bastiao:fechar"
+			],
+			"more": [
+				"Tem uma camisa pendurada na estátua. A ordem é não reparar. Estou reparando em posição de sentido."
+			]
+		},
+		{
+			"when": [
+				"done:final_court_bastiao",
+				"choice:final_court_bastiao:vigilia"
+			],
+			"more": [
+				"Mandaram metade dos cobertores da guarda para a estrada do norte. A outra metade foi sem ordem."
+			]
+		},
+		{
+			"when": [
+				"done:court_bastiao_1",
+				"!done:final_court_bastiao"
+			],
+			"more": [
+				"O galho da mesa não estala há dias. O rei pega, olha e larga."
+			]
+		}
+	],
+	"honor_guard_bastiao_e": [
+		{
+			"when": "done:final_court_bastiao",
+			"more": [
+				"O piso parou de ranger de noite. Agora sinto falta e fico acordado."
+			]
+		},
+		{
+			"when": [
+				"done:court_bastiao_6",
+				"!done:final_court_bastiao"
+			],
+			"more": [
+				"A roda vermelha passou uma noite aqui. Girava no meio do salão. Ninguém quis ficar de costas para ela."
+			]
+		}
+	],
+	"bastiao_cocheiro_greet": [
+		{
+			"when": [
+				"done:final_court_bastiao",
+				"choice:final_court_bastiao:vigilia"
+			],
+			"more": [
+				"No marco da neblina eu paro sempre, mesmo sem freguês. Às vezes sobe gente que paga com moeda de rei que eu não conheço."
+			]
+		},
+		{
+			"when": [
+				"done:final_court_bastiao",
+				"choice:final_court_bastiao:fechar"
+			],
+			"more": [
+				"Perguntaram do marco deitado. Digo que é para perguntar. O rei mandou dizer assim."
+			]
+		},
+		{
+			"when": [
+				"done:court_bastiao_5",
+				"!done:final_court_bastiao"
+			],
+			"more": [
+				"Contei os marcos na ida e na volta. Três e três. Mesmo assim, a carroça puxa para a esquerda na neblina."
+			]
+		},
+		{
+			"when": [
+				"done:court_bastiao_1",
+				"!done:court_bastiao_5"
+			],
+			"more": [
+				"Duarte, o das rodas vermelhas, saiu antes de mim. Não o alcancei. Eu sempre alcanço o Duarte."
+			]
+		}
+	],
+	"bastiao_lia_greet": [
+		{
+			"when": [
+				"done:final_court_bastiao",
+				"choice:final_court_bastiao:vigilia"
+			],
+			"thanks": "Mandaram-me um casaco para remendar com ponto que só minha bisavó dava. A dona tem a minha idade. Cobrei o preço de hoje."
+		},
+		{
+			"when": [
+				"done:final_court_bastiao",
+				"choice:final_court_bastiao:fechar"
+			],
+			"thanks": "As camisas do pátio têm punho duplo. Ninguém corta assim há séculos. Estou copiando o molde, com licença da Quitéria."
+		},
+		{
+			"when": [
+				"done:final_guilda_bastiao",
+				"choice:final_guilda_bastiao:coberto"
+			],
+			"thanks": "Bia veio me pedir uma tira de pano que não desbotasse. Não disse para quê. Dei da boa."
+		}
+	],
+	"bastiao_nilo_greet": [
+		{
+			"when": "done:final_guilda_bastiao",
+			"thanks": "Da torre se veem cinco fogos. O quinto, agora, é da ronda. Bato uma badalada a mais por ele."
+		},
+		{
+			"when": "done:market_guilda_bastiao_5",
+			"thanks": "Dente-Cinzento existia. Paguei as dez moedas em cobre, para demorar a contar."
+		},
+		{
+			"when": "done:market_guilda_bastiao_3",
+			"thanks": "Bati palma da torre quando vi os quatro. Depois vi um quinto e parei. Não sabia se era para aplaudir."
+		}
+	],
+	"bastiao_tito_greet": [
+		{
+			"when": "done:final_court_bastiao",
+			"more": [
+				"O ferreiro me deixou fazer os pregos da carroça do Zeca. Doze pregos, um torto. Ele quis o torto."
+			]
+		},
+		{
+			"when": [
+				"done:market_guilda_bastiao_4",
+				"!done:final_court_bastiao"
+			],
+			"more": [
+				"Fiz dobradiça com os ferros das armadilhas. Rangem um pouco. O ferreiro disse que é saudade."
+			]
+		}
+	],
+	"guard_greet": [
+		{
+			"when": "done:final_guilda_bastiao",
+			"more": [
+				"Uma das duplas voltou com um só na semana passada. Abrimos o portão antes de perguntar. O outro vinha atrás, amarrando a bota."
+			]
+		},
+		{
+			"when": [
+				"done:market_guilda_bastiao_3",
+				"!done:final_guilda_bastiao"
+			],
+			"more": [
+				"Se ouvir a Batedora Bia chamar do lado de fora, pergunte pela cozinha antes de abrir. Ordem dela."
+			]
+		}
+	],
+	"guard_after": [
+		{
+			"when": [
+				"done:market_guilda_bastiao_1",
+				"!done:market_guilda_bastiao_3"
+			],
+			"more": [
+				"Quem volta só com metade da talha não explica nada. A gente abre o portão e acorda a próxima dupla."
+			]
+		}
+	],
+	"healer_greet": [
+		{
+			"when": "done:canil_apitos",
+			"more": [
+				"Ivo está bem. A bota é que não tem cura. Os aprendizes dormiram dois dias e acordaram com fome."
+			]
+		},
+		{
+			"when": [
+				"done:final_court_bastiao",
+				"choice:final_court_bastiao:vigilia"
+			],
+			"more": [
+				"Uma senhora da vigília trouxe um remédio que eu só conhecia de livro. Funciona. Tem gosto de telha."
+			]
+		}
+	],
+	"blacksmith_greet": [
+		{
+			"when": [
+				"done:market_guilda_bastiao_2",
+				"!done:final_guilda_bastiao"
+			],
+			"more": [
+				"Formão com três dentes? Só fiz um, para a guilda. Quem copiou limou de noite: dá para ver pela pressa."
+			]
+		},
+		{
+			"when": "done:final_court_bastiao",
+			"more": [
+				"A carroça vermelha passou pela minha porta hoje. Eixo bom. Cheirava a pão."
+			]
+		}
+	],
+	"merchant_greet": [
+		{
+			"when": [
+				"done:final_court_bastiao",
+				"choice:final_court_bastiao:vigilia"
+			],
+			"more": [
+				"Vendi três panelas para a vigília. Uma cliente quis pagar com uma moeda de Pedrabrasa. Fiquei com ela. Não vou vender."
+			]
+		},
+		{
+			"when": [
+				"done:final_court_bastiao",
+				"choice:final_court_bastiao:fechar"
+			],
+			"more": [
+				"O pátio do rei compra prego, corda e fermento. É assim que se sabe que gente veio para ficar."
+			]
+		}
+	],
+	"villager_greet": [
+		{
+			"when": "done:final_court_bastiao",
+			"more": [
+				"Voltou gente da estrada do norte. Minha vizinha reconheceu o sobrenome de uma delas. É o dela."
+			]
+		},
+		{
+			"when": [
+				"done:court_bastiao_3",
+				"!done:final_court_bastiao"
+			],
+			"more": [
+				"Plantaram a muda do portão no lugar da do meu bisavô. Ele ia reclamar da sombra. Era o jeito dele de gostar."
+			]
+		}
+	],
+	"mage_trainer_greet": [
+		{
+			"when": "done:final_court_bastiao",
+			"more": [
+				"Uma tarde para eles, centenas de anos para a madeira. Fiz a conta três vezes. O que me incomoda é que ela fecha."
+			]
+		}
+	],
+	"market_carpintaria_bastiao": [
+		{
+			"when": "done:final_court_bastiao",
+			"more": [
+				"O rei entalha com faca de cozinha. Dei-lhe um formão de presente. Ele agradeceu e continuou com a faca."
+			]
+		},
+		{
+			"when": "choice:court_bastiao_4:cortar",
+			"more": [
+				"Chegou carvalho doente de Lenhafria, com licença e tudo. Por fora serve para mesa. Por dentro, tem sete anéis que não deviam estar ali."
+			]
+		},
+		{
+			"when": "choice:court_bastiao_4:poupar",
+			"more": [
+				"Um ano sem corte. Estou fazendo banco com porta velha. Senta-se bem numa porta."
+			]
+		}
+	],
+	"market_couro_bastiao": [
+		{
+			"when": [
+				"done:market_guilda_bastiao_1",
+				"!done:final_guilda_bastiao"
+			],
+			"more": [
+				"Correia de lobo com sebo de Vigia? O furo é de sovela de seleiro. Cinco furos, passo de cão grande."
+			]
+		}
+	],
+	"market_banco_bastiao": [
+		{
+			"when": [
+				"done:final_guilda_bastiao",
+				"choice:final_guilda_bastiao:inteiro"
+			],
+			"more": [
+				"As famílias perguntaram se podiam devolver o soldo em parcelas. O mestre mandou perguntar quem tinha pedido devolução."
+			]
+		},
+		{
+			"when": [
+				"done:market_guilda_bastiao_5",
+				"!done:final_guilda_bastiao"
+			],
+			"more": [
+				"Há soldos da guilda sacados todo mês com assinatura tremida. Ninguém cobra. Eu anoto."
+			]
+		}
+	],
+	"market_pocoes_bastiao": [
+		{
+			"when": "done:canil_apitos",
+			"more": [
+				"Mandei unguento para os batedores. Voltou o pote com um bilhete: “maçã”. Dizem que é senha."
+			]
+		}
+	],
+	"market_armas_bastiao": [
+		{
+			"when": [
+				"done:market_guilda_bastiao_2",
+				"!done:market_guilda_bastiao_6"
+			],
+			"more": [
+				"Os machados devolvidos estão no cavalete. Um deles não vendo. Olhe o gume e me diga por quê."
+			]
+		}
+	],
+	"inn_trader_bastiao": [
+		{
+			"when": [
+				"done:final_court_bastiao",
+				"choice:final_court_bastiao:vigilia"
+			],
+			"more": [
+				"Comprei de uma senhora da vigília um lenço novo com estampa que só vi em ruína. Ela me achou caro."
+			]
+		},
+		{
+			"when": [
+				"done:court_bastiao_5",
+				"!done:final_court_bastiao"
+			],
+			"more": [
+				"Na neblina do norte, minha mula parou e não quis passar pelo segundo marco. Dei a volta. Mula velha sabe ler."
+			]
+		}
+	],
+	"musgo_ancia_greet": [
+		{
+			"when": [
+				"done:final_court_bastiao",
+				"choice:final_court_bastiao:vigilia"
+			],
+			"thanks": "A vigília vai bem. Sento, faço sopa e digo o ano a quem pergunta. Depois da sopa."
+		},
+		{
+			"when": [
+				"done:final_court_bastiao",
+				"choice:final_court_bastiao:fechar"
+			],
+			"thanks": "O caminho fechou. Fui até lá e encostei a orelha. Está quieto como casa depois de visita. Ainda não decidi se gosto."
+		},
+		{
+			"when": [
+				"done:court_bastiao_4",
+				"choice:court_bastiao_4:cortar",
+				"!done:final_court_bastiao"
+			],
+			"thanks": "Marquei de vermelho os que podem cair. Bruno respeitou todos e pediu desculpa a um que nem era doente."
+		},
+		{
+			"when": [
+				"done:court_bastiao_4",
+				"choice:court_bastiao_4:poupar",
+				"!done:final_court_bastiao"
+			],
+			"thanks": "Um ano inteiro sem machado. Os galhos já estão se dando as mãos lá em cima. Um dia lhe mostro por onde se passa."
+		},
+		{
+			"when": "done:court_bastiao_3",
+			"thanks": "Finque a estaca, risque a sombra e veja para onde ela não deveria ir. Foi assim que minha avó achou água. E uma sogra."
+		}
+	],
+	"musgo_mercador_greet": [
+		{
+			"when": "done:final_court_bastiao",
+			"more": [
+				"Passou por aqui uma família perguntando por uma aldeia que virou mata. Vendi botas. Dei as meias."
+			]
+		},
+		{
+			"when": [
+				"done:court_bastiao_1",
+				"!done:final_court_bastiao"
+			],
+			"more": [
+				"Quando alguém daqui disser “a senhora da mata”, pergunte qual. Uma vez elogiei Sylvara para uma caçadora e era a avó dela."
+			]
+		}
+	],
+	"musgo_cocheiro_greet": [
+		{
+			"when": [
+				"done:court_bastiao_5",
+				"!done:final_court_bastiao"
+			],
+			"more": [
+				"Pé-Torto me jogou uma pedra uma vez. Hoje acho que ele estava apontando. O homem tinha má pontaria para aviso."
+			]
+		},
+		{
+			"when": "done:final_court_bastiao",
+			"more": [
+				"Sinto falta do desvio. Não de entrar nele. De ter medo dele no lugar certo."
+			]
+		}
+	],
+	"toca_mila_greet": [
+		{
+			"when": "done:final_court_bastiao",
+			"lines": [
+				"Serrei um galho da estrada de dentro, com licença. Trezentos e quatro anéis e nenhuma cicatriz de inverno. Uma árvore que nunca teve frio."
+			]
+		},
+		{
+			"when": "done:court_bastiao_2",
+			"lines": [
+				"Sete anéis em cima da tinta. Tinta de quatro dias. Já contei com lupa, com alfinete e com raiva.",
+				"Se achar outra árvore assim, não corte. Me chame."
+			]
+		},
+		{
+			"when": "done:court_bastiao_1",
+			"lines": [
+				"Obrigada pela lasca. A tinta é de roda, com óleo de linhaça. Preciso de madeira sadia para comparar. Está difícil arranjar."
+			]
+		}
+	],
+	"corvos_pescadora_greet": [
+		{
+			"when": "done:final_guilda_bastiao",
+			"thanks": "Bia passou e perguntou o que o cozinheiro queimou. Respondi: “Pergunte ao peixe.” Ela riu. Era ela."
+		},
+		{
+			"when": "done:market_guilda_bastiao_3",
+			"thanks": "Um peixe me desejou bom dia com a voz do meu marido. Meu marido nunca me desejou bom dia. Foi assim que eu soube."
+		}
+	],
+	"corvos_guarda_greet": [
+		{
+			"when": "done:final_guilda_bastiao",
+			"lines": [
+				"Cinco fogos no Bastião, todos na escala. Posso voltar a contar só o que passa pelo vau."
+			]
+		},
+		{
+			"when": "done:market_guilda_bastiao_3",
+			"lines": [
+				"Contei cinco fogos no Bastião, na noite da sua ronda. O rei paga lenha para quatro. Escrevi no livro, a tinta.",
+				"Se quem chama não souber o que o cozinheiro queimou, não abra. Regra da Bia."
+			]
+		}
+	],
+	"corvos_mercador_greet": [
+		{
+			"when": [
+				"done:market_guilda_bastiao_4",
+				"!done:final_guilda_bastiao"
+			],
+			"more": [
+				"Os corvos andam trazendo lasca de madeira com nome. Compro as que não têm par. Alguém vai querer juntar."
+			]
+		},
+		{
+			"when": "done:final_guilda_bastiao",
+			"more": [
+				"Devolvi todas as meias talhas à guilda. Por conta da casa. Não me acostumem mal."
+			]
+		}
+	],
+	"corvos_cocheiro_greet": [
+		{
+			"when": "done:canil_apitos",
+			"more": [
+				"Levei dois batedores mancos até a estalagem. Vieram discutindo o que é uma maçã queimada e o que é uma maçã assada."
+			]
+		}
+	],
+	"lenhafria_mercador_greet": [
+		{
+			"when": "done:final_court_bastiao",
+			"more": [
+				"Duarte veio buscar as duas tábuas que faltaram na conta. Cobrei o preço de quatro dias atrás. Ou de sete anos. Ficou por um pão."
+			]
+		},
+		{
+			"when": [
+				"choice:court_bastiao_4:cortar",
+				"!done:final_court_bastiao"
+			],
+			"more": [
+				"Corte com regra é assim: a Anciã aponta, eu derrubo e nós dois resmungamos. O machado dura mais."
+			]
+		},
+		{
+			"when": [
+				"choice:court_bastiao_4:poupar",
+				"!done:final_court_bastiao"
+			],
+			"more": [
+				"Um ano sem derrubar. Estou empilhando o que já caiu, guardando as ferramentas e aprendendo a gostar de carvão."
+			]
+		},
+		{
+			"when": "done:market_guilda_bastiao_6",
+			"more": [
+				"O seu nome está no tronco do meio. Com dois erros agora: tentei consertar o primeiro."
+			]
+		}
+	],
+	"lenhafria_moradora_greet": [
+		{
+			"when": [
+				"choice:court_bastiao_4:cortar"
+			],
+			"thanks": "O tronco oco ao lado da casa foi abaixo, com licença assinada. Dormi a noite inteira. As abelhas foram para o telhado do Bruno."
+		},
+		{
+			"when": [
+				"choice:court_bastiao_4:poupar"
+			],
+			"thanks": "O carvão da mina chegou. Esquenta bem e suja tudo. Meus lençóis estão da cor do decreto."
+		}
+	],
+	"lenhafria_carreteira_greet": [
+		{
+			"when": "done:final_court_bastiao",
+			"lines": [
+				"Olhei a carroça do Duarte por baixo. A roda está nova e o eixo tem sete anos de musgo. Trinta anos de estrada e nunca vi isso.",
+				"Cobrei só a graxa."
+			]
+		},
+		{
+			"when": [
+				"done:court_bastiao_1",
+				"!done:final_court_bastiao"
+			],
+			"lines": [
+				"Duarte saiu para o norte com roda minha. Freixo com freixo, tinta vermelha. Se a roda aparecer sem ele, traga para mim. Quero perguntar a ela."
+			]
+		}
+	],
+	"lenhafria_cocheiro_greet": [
+		{
+			"when": "choice:court_bastiao_4:poupar",
+			"more": [
+				"Agora subo com carvão e desço com gente. Chego preto e ninguém me reconhece. Descanso bom."
+			]
+		},
+		{
+			"when": "choice:court_bastiao_4:cortar",
+			"more": [
+				"Só carrego tronco com marca vermelha da Anciã. Se não tem marca, não sobe. Nem se for o Bruno pedindo."
+			]
+		}
+	],
+	"mina_oslo_greet": [
+		{
+			"when": "choice:court_bastiao_4:poupar",
+			"thanks": "Lenhafria agora queima o nosso carvão. Meu irmão desce contente: disse que nunca cavou para esquentar criança."
+		}
+	]
+}

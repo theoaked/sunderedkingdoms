@@ -1,0 +1,248 @@
+{
+	"bastiao_quiteria_dentro": {
+		"lines": [
+			"Moço, esta é a fila para o Bastião? Saímos de Pedrabrasa hoje de manhã. Ainda tenho cinza na touca.",
+			"Não olhe assim para a minha roupa. Foi feita este ano."
+		],
+		"choices": [
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"bastiao_ezo_dentro": {
+		"lines": [
+			"Acendi o lampião da rua dos Fornos às seis e vim embora às sete, quando a segunda sombra apareceu.",
+			"Tenho medo de que ninguém o tenha apagado. É isso que me tira o sono, veja só."
+		],
+		"choices": [
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"bastiao_duarte_dentro": {
+		"lines": [
+			"Freixo com freixo, eixo novo, e a estrada me faz rodar a tarde inteira. Diga ao meu menino que o pão ainda está quente."
+		],
+		"choices": [
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"bastiao_bruno_dentro": {
+		"lines": [
+			"Contei os anéis deste aqui e desisti. Meu pai nem tinha nascido. O pai dele também não."
+		],
+		"choices": [
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"bastiao_ancia_dentro": {
+		"lines": [
+			"Cada volta, um ano para a madeira e uma tarde para vocês. Foi um pedido bem feito. Ninguém lembrou de dizer quando parar."
+		],
+		"choices": [
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"bastiao_ancia_vigilia": {
+		"lines": [
+			"Sentei aqui para descansar os joelhos e já vieram três famílias. Uma trouxe um galo.",
+			"O galo canta na hora de lá. Ninguém dorme, mas ninguém reclama."
+		],
+		"choices": [
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"bastiao_zeca": {
+		"lines": [
+			"Meu pai é carreteiro. A carroça dele tem as rodas vermelhas. O rei fez uma pequena para mim, mas esqueceu de pintar.",
+			"Devolvi. Assim ele lembra."
+		],
+		"choices": [
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"bastiao_duarte_sala": {
+		"lines": [
+			"Para mim foi uma tarde. Quando cheguei, ele tinha quatro dias de cara amarrada guardados para mim.",
+			"Comeu o pão inteiro sem dividir. Achei justo."
+		],
+		"choices": [
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"bastiao_quiteria_estrada": {
+		"lines": [
+			"Fico aqui na beira, que é onde se ouve quem vem. Gente que foge anda na ponta do pé, até quando não precisa mais.",
+			"Ontem me disseram o ano. Pedi que repetissem amanhã."
+		],
+		"choices": [
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"bastiao_ezo_estrada": {
+		"lines": [
+			"Acendo um lampião no toco toda noite. Rua é onde tem lampião. O resto vem depois."
+		],
+		"choices": [
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"bastiao_quiteria_patio": {
+		"lines": [
+			"O rei perguntou se eu precisava de alguma coisa. Pedi um prego. Trouxeram doze.",
+			"A chave está ali, pendurada. Não abre porta nenhuma daqui. Mas a mão procura."
+		],
+		"choices": [
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"bastiao_ezo_patio": {
+		"lines": [
+			"Contaram-me que a rua dos Fornos é um buraco com água quente no fundo. Perguntei se tinha luz. Disseram que sim, de noite, um pouco.",
+			"Então alguém está cuidando."
+		],
+		"choices": [
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"bastiao_bia_portao": {
+		"quest": "lost_patrol",
+		"thanks": "Deixei a trilha com os corvos por uns dias. O portão é aqui. As metades são nossas.",
+		"lines": [
+			"Conto cinco lanças no acampamento e só tenho duas flechas. Preciso abrir passagem para tirar os feridos."
+		],
+		"choices": [
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"bastiao_bia_dentro": {
+		"lines": [
+			"Fale baixo. Aqui embaixo a voz da gente volta com a opinião de outra pessoa."
+		],
+		"choices": [
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"bastiao_bia_abrigo": {
+		"lines": [
+			"Ele deixou duas tigelas. Uma é do cachorro mais velho. Reconheci os dentes na beirada.",
+			"Fico aqui na porta. Se ele me imitar, eu grito."
+		],
+		"choices": [
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"bastiao_rute_dentro": {
+		"lines": [
+			"Segui a voz da Bia por meia légua. No fim eu já sabia que não era ela. Ela nunca pede por favor."
+		],
+		"choices": [
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"bastiao_ivo_dentro": {
+		"lines": [
+			"Meu tornozelo faz um barulho que não fazia. Os aprendizes acham engraçado. Deixo achar."
+		],
+		"choices": [
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"bastiao_rute_guilda": {
+		"lines": [
+			"O Ivo está de pé no quarto da Berta e reclama da sopa. Os aprendizes já pediram para voltar à escala.",
+			"Eu disse que sim, desde que respondam o que o cozinheiro queimou."
+		],
+		"choices": [
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"bastiao_viuva": {
+		"lines": [
+			"Trouxe o meu banco. A fila é comprida e cada uma leva o tempo que quer.",
+			"Tião morreu em setembro. Recebi até março. Eu sabia, e comprei farinha. Pode escrever com essas palavras."
+		],
+		"choices": [
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"bastiao_viuva_coberta": {
+		"lines": [
+			"Vim só olhar. Tem uma tira de pano no lugar onde eu ia estar.",
+			"A moça batedora falou por nós e não disse o nome de ninguém. Deixei uma torta de maçã para ela. Não queimei."
+		],
+		"choices": [
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"bastiao_silvo_preso": {
+		"lines": [
+			"O juiz ainda não sabe para onde me mandar. Pedi este lugar. Os cães precisam de quem saiba o nome deles.",
+			"A Senhora comeu hoje. Conte para a Bia. Não, não conte. Diga só que ela comeu."
+		],
+		"choices": [
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	}
+}

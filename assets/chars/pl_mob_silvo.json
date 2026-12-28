@@ -1,0 +1,33 @@
+{
+	"foot": 18.0,
+	"layers": [
+		{
+			"anims": {
+				"hurt": [
+					0,
+					424,
+					53,
+					8,
+					1
+				],
+				"slash": [
+					0,
+					212,
+					53,
+					8,
+					4
+				],
+				"walk": [
+					0,
+					0,
+					53,
+					9,
+					4
+				]
+			},
+			"texture": "res://assets/chars/pl_mob_silvo.png",
+			"z": 0
+		}
+	],
+	"source": "tools/build_chars_bastiao.py"
+}

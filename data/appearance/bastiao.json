@@ -1,0 +1,7 @@
+{
+	"mobs": {
+		"cervo_sete_invernos": {"native": true, "layers": ["pl_mob_cervo_invernos"]},
+		"cervo_sem_galhada": {"native": true, "layers": ["pl_mob_cervo_nu"]},
+		"silvo_mestre_caes": {"native": true, "layers": ["pl_mob_silvo"]}
+	}
+}
