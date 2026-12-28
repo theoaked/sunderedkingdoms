@@ -23,6 +23,21 @@ var _fallers: Array = []       # objetos caindo (kind faller)
 var _serial: int = 0
 var _target: Node2D
 
+# Estilha?os e luz nascem no ponto da colis?o, inclusive nas quedas com atraso.
+const IMPACTS := {
+	"arcane_impact": "a996ff", "fire_explosion": "ff762a", "ice_shatter": "89eaff",
+	"holy_impact": "ffe781", "wind_spark_impact": "9dfaff", "arrow_impact": "ffce8b",
+	"dark_impact": "bb78ff", "meteor_explosion": "ff763a", "chain_explosion": "ff8539",
+	"charge_impact": "e8bf8f", "shield_bash_hit": "b3ddff", "parry_flash": "fff6b1",
+	"trap_snap": "e8d5b9", "caltrops_burst": "bed2eb", "ground_slam": "ecab79",
+	"frost_nova": "86dcff", "summon_rise": "cc88ff", "summon_nature": "96ef70",
+	"summon_arcane": "a4a7ff", "totem_raise": "8fcfff", "shadow_step": "ac72ff",
+	"holy_hammer": "ffe493", "heal_circle": "92ffc2", "ambush_strike": "ff697a",
+}
+var _impact_light: Node2D
+var _tint := Color.WHITE
+var _reach := 0.0
+
 func setup(p_id: String, p_def: Dictionary, p_params: Dictionary, vfx: Node) -> void:
 	effect_id = p_id
 	def = p_def
@@ -71,6 +86,10 @@ func _ready() -> void:
 	if _vfx:
 		_vfx._effect_started()
 		_serial = _vfx.map_serial()
+	if IMPACTS.has(effect_id):
+		_tint = Color(IMPACTS[effect_id])
+		_reach = clampf(float(params.get("radius", 28)), 16, 112)
+		_impact_light = DayLight.add_light(self, Vector2.ZERO, 54 + _reach, _tint * .53)
 	tree_exited.connect(func():
 		if is_instance_valid(_vfx):
 			_vfx._effect_finished())
@@ -78,6 +97,8 @@ func _ready() -> void:
 
 func _process(delta: float) -> void:
 	_t += delta
+	if _impact_light:
+		_impact_light.color = _tint * (.53 * (1.0 - smoothstep(.0, .42, _t)))
 	if _vfx and _vfx.map_serial() != _serial:
 		queue_free()
 		return
@@ -201,7 +222,33 @@ func _tick_fallers() -> void:
 
 # --- Desenho -------------------------------------------------------------------
 
+func _draw_impact() -> void:
+	var k := _t / .42
+	var a := 1.0 - smoothstep(.18, 1, k)
+	var count := clampi(int(_reach * .32), 8, 22)
+	var rising := effect_id.begins_with("summon") or effect_id in ["totem_raise", "heal_circle"]
+	var axis: Vector2 = params.get("dir", Vector2.ZERO)
+	var splinters := effect_id == "arrow_impact"
+	for i in count:
+		var u := Vector2.from_angle(i*2.4 + .4)
+		if splinters:
+			u = (u - axis.normalized() * .8).normalized()
+		var reach := _reach * (.45 + .55 * absf(sin(i*13.1)))
+		var p := u * reach * _ease_out(k)
+		var h := (27 + i%5*7) * k
+		if not rising:
+			draw_line(p, p+Vector2.RIGHT*3,Color(0,0,0,a*.23),1.5)
+			h -= k*k*48
+		p.y -= h
+		var tip := p + u * (1 + a*4)
+		draw_line(p,tip,Color(_tint,a),2.2)
+		draw_line(p,tip,Color(_tint.lightened(.6),a),1)
+		if i%3 == 0:
+			draw_texture_rect(_vfx.texture("glow"),Rect2(p-Vector2(7,7),Vector2(14,14)),false,Color(_tint,a*.52))
+
 func _draw() -> void:
+	if _impact_light and _t < .42:
+		_draw_impact()
 	for part: Dictionary in _draw_parts:
 		var delay := float(part.get("delay", 0.0))
 		var dur := maxf(0.01, float(part.get("time", 0.4)))
@@ -256,6 +303,16 @@ func _draw_bolt(part: Dictionary, k: float, c: Color) -> void:
 	pts.append(end)
 	var a := c.a * (1.0 - k * k)
 	var w := float(part.get("width", 2.0))
+	# Ramifica??es curtas com a mesma semente do canal principal.
+	for i in range(2, segs, 3):
+		var branch := PackedVector2Array([pts[i]])
+		var way := normal.rotated(rng.randf_range(-.6,.6)) * rng.randf_range(4,9)
+		if i%2 == 0:
+			way *= -1
+		for j in 3:
+			branch.append(branch[-1] + way.rotated(rng.randf_range(-.8,.8)))
+		draw_polyline(branch, Color(c,a*.65),1.2)
+	draw_polyline(pts, Color(c,a*.12),w*5)
 	draw_polyline(pts, Color(c.r, c.g, c.b, a * 0.45), w * 2.5, true)
 	draw_polyline(pts, Color(c.r, c.g, c.b, a), w, true)
 	draw_polyline(pts, Color(1, 1, 1, a), maxf(1.0, w * 0.4), true)

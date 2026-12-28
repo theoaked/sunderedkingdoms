@@ -364,7 +364,7 @@ func _check_game() -> void:
 	# v7 parte 5: + 1 placa por desembarque do barco (travel.landings).
 	var expected_signs: int = _layout["settlements"].size() + _layout["camps"].size() + _layout["dungeons"].size() \
 		+ _layout.get("travel", {}).get("landings", []).size() \
-		+ _layout.get("stables", {}).keys().filter(func(k: String) -> bool: return not k.begins_with("_")).size()
+		+ (_layout.stables.keys() + _layout.taverns.keys()).filter(func(k: String) -> bool: return not k.begins_with("_")).size()
 	_check(signs.size() == expected_signs, "placas com nome: %d (esperado %d)" % [signs.size(), expected_signs])
 	var sign_names := {}
 	var dark := 0

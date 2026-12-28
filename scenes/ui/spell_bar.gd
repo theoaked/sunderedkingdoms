@@ -46,6 +46,7 @@ var _potion_panels: Array = []
 var _primary_panel: PanelContainer
 ## Slot da montaria: só existe depois da primeira.
 var _mount_panel: PanelContainer
+var _recall_panel: PanelContainer
 ## slot (PanelContainer) -> {"sweep", "cd_label", "icon", "spell", "max", "flash"}
 var _parts: Dictionary = {}
 
@@ -61,6 +62,7 @@ func _ready() -> void:
 	# trocado ou save carregado.
 	EventBus.loadout_changed.connect(_rebuild_slots)
 	Mounts.changed.connect(_rebuild_slots)
+	Housing.changed.connect(_refresh_recall)
 	# v14 U: rank novo de uma ativa muda o tooltip (poder/recarga).
 	EventBus.perk_purchased.connect(func(_id, _r): _rebuild_slots())
 	EventBus.spell_cast.connect(_on_spell_cast)
@@ -88,6 +90,7 @@ func _rebuild_slots() -> void:
 		c.queue_free()
 	_primary_panel = null
 	_mount_panel = null
+	_recall_panel = null
 	_slot_panels.clear()
 	_potion_panels.clear()
 	_parts.clear()
@@ -156,6 +159,7 @@ func _build_potion_slots() -> void:
 	_build_mount_slot()
 
 func _build_mount_slot() -> void:
+	_build_recall_slot()
 	if Mounts.active.is_empty():
 		return
 	var gap := Control.new()
@@ -175,6 +179,49 @@ func _build_mount_slot() -> void:
 			Riding.of(_caster.get_parent()).toggle()
 			accept_event())
 	add_child(_mount_panel)
+
+## Retorno à residência: todo personagem tem. Apagado enquanto não há uma.
+func _build_recall_slot() -> void:
+	var gap := Control.new()
+	gap.name = "RecallGap"
+	gap.custom_minimum_size = Vector2(PRIMARY_GAP, 0)
+	gap.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(gap)
+	_recall_panel = _make_slot("", InputHints.key("recall"), InputHints.pad("recall"))
+	_recall_panel.name = "RecallSlot"
+	_recall_panel.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	(_parts[_recall_panel]["icon"] as TextureRect).texture = preload("res://assets/ui/recall.png")
+	_recall_panel.gui_input.connect(func(event: InputEvent) -> void:
+		var click := event as InputEventMouseButton
+		if click and click.pressed and click.button_index == MOUSE_BUTTON_LEFT:
+			Recall.of(_caster.get_parent()).toggle()
+			accept_event())
+	add_child(_recall_panel)
+	_refresh_recall()
+
+func _refresh_recall(_place := "") -> void:
+	if not is_instance_valid(_recall_panel):
+		return
+	var home := Housing.residence
+	(_parts[_recall_panel]["icon"] as TextureRect).modulate = Color.WHITE if not home.is_empty() else Color(0.5, 0.5, 0.5)
+	_recall_panel.tooltip_text = "Retorno à residência · %s\nTecla: %s\n%s" % [
+		Travel.stop_name(home) if not home.is_empty() else "nenhuma escolhida", InputHints.hint("recall"),
+		"Fique parado por %d s para voltar. Escolha outra residência na taverna de qualquer vila ou cidade." % int(Recall.CHANNEL)]
+
+## Brilha durante a concentração; varre a recarga.
+func _update_recall() -> void:
+	var recall := Recall.of(_caster.get_parent())
+	if recall == null:
+		return
+	_recall_panel.self_modulate = Color(1.5, 1.3, 0.8) if recall.is_channeling() else Color.WHITE
+	var d: Dictionary = _parts[_recall_panel]
+	var left := Housing.recall_left
+	_update_cooldown(d, left)
+	if left > 0.0:
+		# Depois de carregar o jogo a recarga já começa pela metade.
+		d["max"] = Recall.COOLDOWN
+	if left > 99.0:
+		(d["cd_label"] as Label).text = "%dm" % ceili(left / 60.0)
 
 ## Brilha enquanto montado; varre a recarga enquanto o animal se acalma.
 func _update_mount() -> void:
@@ -406,6 +453,8 @@ func _process(delta: float) -> void:
 			_update_potion(p, delta)
 		if _mount_panel:
 			_update_mount()
+		if _recall_panel:
+			_update_recall()
 
 func _update_slot(panel: PanelContainer, cd: float, stats: Stats, delta: float) -> void:
 	if not _parts.has(panel):

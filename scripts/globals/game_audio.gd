@@ -187,6 +187,32 @@ func at(id: String, pos: Vector2, db := 0.0, pitch := 1.0) -> void:
 			voice.play()
 			return
 
+# Segunda camada curta de foley, com a identidade original por baixo.
+const DETAILS := {
+	"swing": "steel", "metal": "steel", "bow": "string", "volley": "string",
+	"fist": "stone", "earth": "stone", "beast": "stone", "roar": "stone",
+	"wind": "flame", "fire": "flame", "meteor": "flame", "ice": "crystal",
+	"lightning": "bolt", "heal": "grace", "ward": "grace", "portal": "grace",
+	"curse": "void", "shadow": "void", "poison": "void", "arcane": "crystal", "coin": "crystal",
+}
+
+func cast_detail(id: String, caster: Node) -> void:
+	if not playback_enabled:
+		return
+	var family: String = _casts.get(id, "arcane")
+	var clip := "cast_" + String(DETAILS.get(family, "crystal"))
+	var pitch := 1.0
+	match family:
+		"wind", "fist", "coin", "poison": pitch = 1.55
+		"arcane", "beast", "meteor", "roar", "portal": pitch = .74
+		"volley", "ward": pitch = 1.18
+	var basic := bool(SpellDB.get_spell(id).get("basic", false)) if SpellDB.has_spell(id) else false
+	var db := -10.0 if basic else -5.0
+	if caster is Node2D and not caster.is_in_group("player"):
+		at(clip, caster.global_position, db - 4, pitch)
+	else:
+		play_fx(clip, db, pitch)
+
 func _cast(id: String, caster: Node) -> void:
 	var sound := String(_casts.get(id, "arcane"))
 	var pitch := 1.0
@@ -195,9 +221,10 @@ func _cast(id: String, caster: Node) -> void:
 	elif id in ["wind_spark", "arrow_basic", "lightning_call", "holy_arrow", "monk_flurry"]:
 		pitch = 1.22
 	if caster is Node2D and not caster.is_in_group("player"):
-		at(sound, caster.global_position, -5, pitch)
+		at(sound, caster.global_position, -8, pitch)
 	else:
-		play_fx(sound, -2, pitch)
+		play_fx(sound, -6, pitch)
+	cast_detail(id, caster)
 
 func _enemy_killed(enemy: Node, _xp: int) -> void:
 	if enemy is Node2D and enemy.is_inside_tree():

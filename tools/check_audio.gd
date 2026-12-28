@@ -59,6 +59,7 @@ func _run() -> void:
 	await _key(KEY_ENTER)
 	await _wait_frames()
 	current_scene.get_node("ClassSelect")._on_chosen("knight")
+	await _key(KEY_ESCAPE)
 	await _wait_frames(85)
 	_check(audio._landscape == "village" and audio._outdoors == "forest", "cidade inicial")
 	var events = audio._events

@@ -358,9 +358,14 @@ func _check_travel() -> void:
 		travel_btn.pressed.emit()
 		await _wait(2)
 		var seen := {}
-		for b: Button in dlg.choices_box.get_children():
-			if b.has_meta("travel_to"):
-				seen[String(b.get_meta("travel_to"))] = b.disabled
+		# Os liberados vêm primeiro; o resto fica em "Outros destinos".
+		_check(dlg.choices_box.get_child(0).get_meta("travel_to", "") == "bastiao", "menu: o visitado abre a lista")
+		for page in ceili((cart_stops.size() - 1) / float(dlg.TRAVEL_PAGE)):
+			for b: Button in dlg.choices_box.get_children():
+				if b.has_meta("travel_to"):
+					seen[String(b.get_meta("travel_to"))] = b.disabled
+			dlg.choices_box.get_node("MoreStops").pressed.emit()
+			await _wait(2)
 		_check(seen.size() == cart_stops.size() - 1, "menu: %d destinos (esperado %d)" % [seen.size(), cart_stops.size() - 1])
 		_check(seen.get("bastiao", true) == false, "menu: Bastião habilitado")
 		_check(seen.get("fortefrio", false) == true, "menu: Fortefrio (não visitado) desabilitado")

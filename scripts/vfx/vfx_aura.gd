@@ -193,6 +193,11 @@ func _draw_front() -> void:
 		var center := Vector2(0, float(b.get("y", -2.0)))
 		_front.draw_circle(center, r, Color(c.r, c.g, c.b, c.a * 0.12))
 		_front.draw_arc(center, r, 0.0, TAU, 48, Color(c.r, c.g, c.b, c.a * 0.55), 1.0, true)
+		# Facetas na borda, deixando o centro do personagem livre.
+		for i in 8:
+			var p := Vector2.from_angle(i*TAU/8 + _t*.35)
+			var q := p.rotated(.31)
+			_front.draw_polyline(PackedVector2Array([center+p*r, center+q*r*.82, center+p.rotated(.62)*r]), Color(c,.26),1)
 		# Brilhos girando na borda da bolha.
 		for i in 3:
 			var a0 := _t * 1.6 + TAU * float(i) / 3.0

@@ -15,6 +15,7 @@ var clock := 0.0
 var radius: float
 var tint: Color
 var serial: int
+var _light: Node2D
 
 static func cast(caster: Node2D, definition: Dictionary, attributes: Stats, _dir: Vector2, target: Vector2) -> void:
 	var seal := new()
@@ -31,6 +32,7 @@ static func cast(caster: Node2D, definition: Dictionary, attributes: Stats, _dir
 	seal.global_position = caster.global_position
 	if not definition.get("centered", false):
 		seal.global_position += (target - caster.global_position).limit_length(float(definition.range))
+	seal._light = DayLight.add_light(seal, Vector2.ZERO, seal.radius * 1.5, seal.tint * .45)
 	seal._pulse()
 
 func _process(delta: float) -> void:
@@ -73,6 +75,11 @@ func _pulse() -> void:
 func _draw() -> void:
 	var t := clock / interval
 	var fade := 1.0 - t if remaining == 0 else 1.0
+	_light.color = tint * ((.2 + .25 * (1.0 - t)) * fade)
+	for i in 12:
+		var a := TAU*i/12 + t*TAU/12
+		var p := Vector2.from_angle(a) * radius * (.38 + .46 * t)
+		draw_line(p,p+Vector2.UP*(2+5*t),Color(tint.lightened(.5),fade*sin(t*PI)),1.4)
 	var edge := Color(tint, (.52 + .4 * (1.0 - t)) * fade)
 	draw_circle(Vector2.ZERO, radius, Color(tint, (.07 + .12 * (1.0 - t)) * fade))
 	draw_arc(Vector2.ZERO, radius * t, 0, TAU, 36, Color(tint, (1.0 - t) * .8), 2)

@@ -308,8 +308,11 @@ func _on_choice_pressed(choice: Dictionary) -> void:
 			push_warning("DialoguePanel: action desconhecida: %s" % action)
 			_close()
 
+## Destinos por página da viagem.
+const TRAVEL_PAGE := 8
+
 ## Página de destinos da viagem (carroça/barco) do NPC atual.
-func _show_travel_menu() -> void:
+func _show_travel_menu(page := 0) -> void:
 	if _current_npc == null or not _current_npc.has_meta("travel_net"):
 		_close()
 		return
@@ -319,7 +322,8 @@ func _show_travel_menu() -> void:
 	var gold := inv.gold if inv else 0
 	lines_label.text = "%s — para onde?  (você tem %d de ouro)\nSó levo a lugares que você já conhece." % [Travel.net_name(net_id), gold]
 	_clear_choices()
-	for opt: Dictionary in Travel.options(get_tree(), net_id, from_id):
+	var options := Travel.options(get_tree(), net_id, from_id)
+	for opt: Dictionary in options.slice(page * TRAVEL_PAGE, (page + 1) * TRAVEL_PAGE):
 		var btn: Button
 		if not bool(opt["open"]):
 			btn = _make_choice("%s — ainda não visitado" % opt["name"])
@@ -331,6 +335,12 @@ func _show_travel_menu() -> void:
 			btn.pressed.connect(_on_travel_pressed.bind(net_id, from_id, String(opt["id"])))
 		btn.set_meta("travel_to", String(opt["id"]))
 		choices_box.add_child(btn)
+	var pages := ceili(options.size() / float(TRAVEL_PAGE))
+	if pages > 1:
+		var more := _make_choice("Outros destinos (%d de %d)" % [page + 1, pages])
+		more.name = "MoreStops"
+		more.pressed.connect(_show_travel_menu.bind((page + 1) % pages))
+		choices_box.add_child(more)
 	var back := _make_choice("Fica pra outra hora.")
 	back.pressed.connect(_close)
 	choices_box.add_child(back)

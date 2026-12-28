@@ -201,7 +201,7 @@ func _check_bed() -> void:
 	var bed: Script = load("res://scripts/world/bed.gd")
 	var cell: Vector2i = _g("Grid").cell_of(_player())
 	var lots: Dictionary = housing._lots
-	housing._lots = {"inns": {"bastiao": {"rect": [cell.x - 2, cell.y - 2, 5, 5], "beds": [[cell.x, cell.y]]}}}
+	housing._lots = {"inns": {"bastiao": {"rect": [cell.x - 2, cell.y - 2, 5, 5], "beds": [[cell.x, cell.y]], "door": [cell.x, cell.y + 2]}}}
 	var said: Array = []
 	var hear := func(m: String): said.append(m)
 	_g("EventBus").toast_requested.connect(hear)

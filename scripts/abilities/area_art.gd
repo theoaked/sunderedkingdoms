@@ -70,6 +70,14 @@ static func zone(on: CanvasItem, spell: Dictionary, radius: float, age: float, f
 	var c := tint(spell)
 	var theme := String(spell.theme)
 	_ground(on, radius, c, fade, beat)
+	# O pulso percorre a borda no ritmo dos tiques da zona.
+	var glow := VFX.texture("glow")
+	for i in 10:
+		var angle := TAU*i/10 + age*.42
+		var p := Vector2.from_angle(angle) * (radius-3)
+		var strength := fade * (.32 + .45 * beat)
+		on.draw_texture_rect(glow,Rect2(p-Vector2(11,11),Vector2(22,22)),false,Color(c,strength))
+		on.draw_arc(Vector2.ZERO,radius-3,angle-.16,angle,5,Color(c.lightened(.6),strength),1.5)
 	var frame := int(age * FPS)
 	if spell.get("follow", false):
 		_orbit(on, theme, radius, age, fade, c)
@@ -102,6 +110,49 @@ static func zone(on: CanvasItem, spell: Dictionary, radius: float, age: float, f
 			alpha *= 0.72
 			at += Vector2(sin(age * 1.3 + phase) * 4.0, cos(age * 0.9 + phase) * 2.0)
 		prop(on, theme, frame + int(phase * 2.0), at + Vector2(0, 6), alpha, 0.0, born)
+		_detail(on,theme,at,age,phase,c,fade*born,beat)
+
+# Movimento secund?rio com fase pr?pria por ponto, sem novos n?s por part?cula.
+static func _detail(on: CanvasItem, theme: String, at: Vector2, age: float, phase: float, c: Color, fade: float, beat: float) -> void:
+	var t := fposmod(age*1.45 + phase, 1.0)
+	var a := sin(t*PI)*fade
+	if a <= .02:
+		return
+	var u := Vector2.from_angle(phase*7)
+	var hot := Color(c.lightened(.65),a)
+	var p := at + Vector2(sin(phase*4+age*3)*6, -t*24)
+	match theme:
+		"sparks":
+			if t < .33:
+				return
+			var arc := PackedVector2Array([at])
+			var side := u.orthogonal()
+			for j in range(1,8):
+				var shift := sin(j*4.1 + floor(age*11) + phase)*3.8
+				arc.append(at + u*(5*j) + side*shift)
+			var fork := PackedVector2Array([arc[3],arc[3]+side*7,arc[3]+side*9+u*6,arc[3]+side*14+u*5])
+			on.draw_polyline(fork,Color(hot,a*.72),1)
+			on.draw_polyline(arc,Color(c,.28*a),3)
+			on.draw_polyline(arc,Color(hot,a*(.64+.36*beat)),1.1)
+			on.draw_texture_rect(VFX.texture("glow"),Rect2(arc[3]-Vector2(12,12),Vector2(24,24)),false,Color(c,a*.78))
+		"flames", "arrows", "corruption":
+			on.draw_texture_rect(VFX.texture("glow"),Rect2(at-Vector2(19,19),Vector2(38,38)),false,Color(c,a*.62))
+			on.draw_line(p,p+Vector2(1,-4),hot,1.5)
+			on.draw_rect(Rect2(at+u*9-Vector2(0,t*16),Vector2(2,2)),Color(c,a))
+		"sunbeams", "flowers":
+			var shaft := PackedVector2Array([at-Vector2(3,0),at+Vector2(3,0),at+Vector2(16,-55),at+Vector2(5,-55)])
+			on.draw_polygon(shaft,PackedColorArray([Color(c,a*.48),Color(c,a*.48),Color(c,0),Color(c,0)]))
+			on.draw_line(p-Vector2(3,0),p+Vector2(3,0),hot,1)
+			on.draw_line(p-Vector2(0,5),p+Vector2(0,5),hot,1)
+		"smoke", "hands", "shadows":
+			var r := 7 + 12*t
+			on.draw_texture_rect(VFX.texture("smoke"),Rect2(p-Vector2.ONE*r,Vector2.ONE*2*r),false,Color(c.darkened(.4),a*.48))
+		"rocks", "brambles":
+			var crack := PackedVector2Array([at,at+u.rotated(.45)*8,at+u*17])
+			on.draw_polyline(crack,Color(c.darkened(.72),fade*.7),3)
+			on.draw_polyline(crack,Color(c,a*beat),1)
+		_:
+			on.draw_line(p,p+u*4,hot,1.6)
 
 static func _ground(on: CanvasItem, radius: float, c: Color, fade: float, beat: float) -> void:
 	var edge := PackedVector2Array()
@@ -164,8 +215,10 @@ static func burst(caster: Node, spell: Dictionary, center: Vector2, dir: Vector2
 	art.dir = dir
 	art.falling = falling
 	art.z_index = 1
-	caster.get_tree().current_scene.add_child(art)
-	art.global_position = center
+	# _ready j? dispara o impacto. Posicione antes de entrar na ?rvore.
+	var scene := caster.get_tree().current_scene
+	art.position = scene.to_local(center) if scene is Node2D else center
+	scene.add_child(art)
 
 class BurstArt extends Node2D:
 	const LIFE := 0.55
@@ -239,6 +292,9 @@ class BurstArt extends Node2D:
 				var side := dir.orthogonal() * float(spell.width) / 2.0
 				draw_colored_polygon(PackedVector2Array([-side * 0.5, dir * front - side, dir * (front + 8.0), dir * front + side, side * 0.5]),
 					Color(c, 0.2 * fade))
+				for sign_side in [-1.0,1.0]:
+					var rim: Vector2 = side * sign_side
+					draw_line(rim*.5,dir*front+rim,Color(c.lightened(.4),fade*.7),1.5)
 				var crack := PackedVector2Array([Vector2.ZERO])
 				for i in range(1, 9):
 					crack.append(dir * front * i / 8.0 + dir.orthogonal() * (5.0 if i % 2 else -5.0))
@@ -258,4 +314,8 @@ class BurstArt extends Node2D:
 			var since: float = t - p.length() / _reach * 0.26
 			if since < 0.0:
 				continue
+			var lift := 14 * sin(clampf(since/.28,0,1)*PI) if theme in ["rocks","hands","brambles"] else 0.0
+			draw_texture_rect(VFX.texture("glow"), Rect2(p-Vector2(14,14),Vector2(28,28)),false,Color(c,fade*.48))
+			art._detail(self, theme, p, since, i*.618, c, fade, 1.0)
+			p.y -= lift
 			art.prop(self, theme, int(since * 12.0) + i, p + Vector2(0, 6), fade, 0.0, since / 0.09)

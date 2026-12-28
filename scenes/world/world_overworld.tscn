@@ -336,10 +336,25 @@ position = Vector2(4224, -3568)
 script = ExtResource("6_safe")
 size = Vector2(640, 288)
 
+[node name="SafeZone_inn_musgo" type="Node2D" parent="."]
+position = Vector2(3328, -3920)
+script = ExtResource("6_safe")
+size = Vector2(512, 352)
+
+[node name="SafeZone_inn_corvos" type="Node2D" parent="."]
+position = Vector2(-3616, -2416)
+script = ExtResource("6_safe")
+size = Vector2(512, 352)
+
 [node name="SafeZone_stable_lenhafria" type="Node2D" parent="."]
-position = Vector2(-3392, 2288)
+position = Vector2(-3456, 2256)
 script = ExtResource("6_safe")
 size = Vector2(640, 288)
+
+[node name="SafeZone_inn_lenhafria" type="Node2D" parent="."]
+position = Vector2(-2496, 2576)
+script = ExtResource("6_safe")
+size = Vector2(512, 352)
 
 [node name="SafeZone_court_altarrubra" type="Node2D" parent="."]
 position = Vector2(9728, -384)
@@ -361,15 +376,45 @@ position = Vector2(18432, 2896)
 script = ExtResource("6_safe")
 size = Vector2(640, 288)
 
+[node name="SafeZone_inn_trigal" type="Node2D" parent="."]
+position = Vector2(5952, -3600)
+script = ExtResource("6_safe")
+size = Vector2(512, 352)
+
 [node name="SafeZone_stable_vau_sereno" type="Node2D" parent="."]
 position = Vector2(12192, -3888)
 script = ExtResource("6_safe")
 size = Vector2(640, 288)
 
+[node name="SafeZone_inn_vau_sereno" type="Node2D" parent="."]
+position = Vector2(11616, -3920)
+script = ExtResource("6_safe")
+size = Vector2(512, 352)
+
 [node name="SafeZone_stable_moinho" type="Node2D" parent="."]
 position = Vector2(15808, -1840)
 script = ExtResource("6_safe")
 size = Vector2(640, 288)
+
+[node name="SafeZone_inn_moinho" type="Node2D" parent="."]
+position = Vector2(15072, -1552)
+script = ExtResource("6_safe")
+size = Vector2(512, 352)
+
+[node name="SafeZone_inn_ponte" type="Node2D" parent="."]
+position = Vector2(7200, 2064)
+script = ExtResource("6_safe")
+size = Vector2(512, 352)
+
+[node name="SafeZone_inn_cruz" type="Node2D" parent="."]
+position = Vector2(14080, 1840)
+script = ExtResource("6_safe")
+size = Vector2(512, 352)
+
+[node name="SafeZone_inn_campo_ossos" type="Node2D" parent="."]
+position = Vector2(17504, 5904)
+script = ExtResource("6_safe")
+size = Vector2(512, 352)
 
 [node name="SafeZone_court_solmorto" type="Node2D" parent="."]
 position = Vector2(4224, 6240)
@@ -381,15 +426,40 @@ position = Vector2(5024, 5328)
 script = ExtResource("6_safe")
 size = Vector2(640, 288)
 
+[node name="SafeZone_inn_poco" type="Node2D" parent="."]
+position = Vector2(-3168, 4976)
+script = ExtResource("6_safe")
+size = Vector2(512, 352)
+
 [node name="SafeZone_stable_oasis" type="Node2D" parent="."]
 position = Vector2(416, 6992)
 script = ExtResource("6_safe")
 size = Vector2(640, 288)
 
+[node name="SafeZone_inn_oasis" type="Node2D" parent="."]
+position = Vector2(1056, 6960)
+script = ExtResource("6_safe")
+size = Vector2(512, 352)
+
+[node name="SafeZone_inn_duna" type="Node2D" parent="."]
+position = Vector2(9056, 6928)
+script = ExtResource("6_safe")
+size = Vector2(512, 352)
+
 [node name="SafeZone_stable_escorpiao" type="Node2D" parent="."]
 position = Vector2(11648, 4976)
 script = ExtResource("6_safe")
 size = Vector2(640, 288)
+
+[node name="SafeZone_inn_escorpiao" type="Node2D" parent="."]
+position = Vector2(12384, 4624)
+script = ExtResource("6_safe")
+size = Vector2(512, 352)
+
+[node name="SafeZone_inn_pedra_sol" type="Node2D" parent="."]
+position = Vector2(1696, 4624)
+script = ExtResource("6_safe")
+size = Vector2(512, 352)
 
 [node name="SafeZone_court_fortefrio" type="Node2D" parent="."]
 position = Vector2(4224, -7424)
@@ -406,10 +476,25 @@ position = Vector2(-2720, -7600)
 script = ExtResource("6_safe")
 size = Vector2(640, 288)
 
+[node name="SafeZone_inn_pinhal" type="Node2D" parent="."]
+position = Vector2(-2656, -7280)
+script = ExtResource("6_safe")
+size = Vector2(512, 352)
+
+[node name="SafeZone_inn_nevasca" type="Node2D" parent="."]
+position = Vector2(-576, -5840)
+script = ExtResource("6_safe")
+size = Vector2(512, 352)
+
 [node name="SafeZone_stable_lareira" type="Node2D" parent="."]
 position = Vector2(9088, -5840)
 script = ExtResource("6_safe")
 size = Vector2(640, 288)
+
+[node name="SafeZone_inn_lareira" type="Node2D" parent="."]
+position = Vector2(8320, -5456)
+script = ExtResource("6_safe")
+size = Vector2(512, 352)
 
 [node name="Dungeon_raizes" type="Area2D" parent="."]
 position = Vector2(-4304, -1680)
@@ -1305,10 +1390,10 @@ metadata/place_kind = "stable"
 
 [node name="Placa_stable_lenhafria" type="Label" parent="." groups=["place_sign"]]
 z_index = 20
-offset_left = -3474
-offset_top = 2372
-offset_right = -3214
-offset_bottom = 2400
+offset_left = -3538
+offset_top = 2340
+offset_right = -3278
+offset_bottom = 2368
 mouse_filter = 2
 theme_override_colors/font_color = Color(0.9529412, 0.9019608, 0.76862746, 1)
 theme_override_colors/font_outline_color = Color(0.08, 0.05, 0.02, 1)
@@ -1421,6 +1506,295 @@ horizontal_alignment = 1
 vertical_alignment = 1
 metadata/place_id = "stable_lareira"
 metadata/place_kind = "stable"
+
+[node name="Placa_inn_musgo" type="Label" parent="." groups=["place_sign"]]
+z_index = 20
+offset_left = 3278
+offset_top = -3804
+offset_right = 3538
+offset_bottom = -3776
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.9529412, 0.9019608, 0.76862746, 1)
+theme_override_colors/font_outline_color = Color(0.08, 0.05, 0.02, 1)
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 14
+text = "Taverna da Raiz Funda"
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/place_id = "inn_musgo"
+metadata/place_kind = "inn"
+
+[node name="Placa_inn_corvos" type="Label" parent="." groups=["place_sign"]]
+z_index = 20
+offset_left = -3666
+offset_top = -2300
+offset_right = -3406
+offset_bottom = -2272
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.9529412, 0.9019608, 0.76862746, 1)
+theme_override_colors/font_outline_color = Color(0.08, 0.05, 0.02, 1)
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 14
+text = "Taverna do Corvo Manco"
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/place_id = "inn_corvos"
+metadata/place_kind = "inn"
+
+[node name="Placa_inn_lenhafria" type="Label" parent="." groups=["place_sign"]]
+z_index = 20
+offset_left = -2546
+offset_top = 2692
+offset_right = -2286
+offset_bottom = 2720
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.9529412, 0.9019608, 0.76862746, 1)
+theme_override_colors/font_outline_color = Color(0.08, 0.05, 0.02, 1)
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 14
+text = "Taverna do Toco Quente"
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/place_id = "inn_lenhafria"
+metadata/place_kind = "inn"
+
+[node name="Placa_inn_trigal" type="Label" parent="." groups=["place_sign"]]
+z_index = 20
+offset_left = 5902
+offset_top = -3484
+offset_right = 6162
+offset_bottom = -3456
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.9529412, 0.9019608, 0.76862746, 1)
+theme_override_colors/font_outline_color = Color(0.08, 0.05, 0.02, 1)
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 14
+text = "Taverna da Última Espiga"
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/place_id = "inn_trigal"
+metadata/place_kind = "inn"
+
+[node name="Placa_inn_vau_sereno" type="Label" parent="." groups=["place_sign"]]
+z_index = 20
+offset_left = 11566
+offset_top = -3804
+offset_right = 11826
+offset_bottom = -3776
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.9529412, 0.9019608, 0.76862746, 1)
+theme_override_colors/font_outline_color = Color(0.08, 0.05, 0.02, 1)
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 14
+text = "Taverna da Outra Margem"
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/place_id = "inn_vau_sereno"
+metadata/place_kind = "inn"
+
+[node name="Placa_inn_moinho" type="Label" parent="." groups=["place_sign"]]
+z_index = 20
+offset_left = 15022
+offset_top = -1436
+offset_right = 15282
+offset_bottom = -1408
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.9529412, 0.9019608, 0.76862746, 1)
+theme_override_colors/font_outline_color = Color(0.08, 0.05, 0.02, 1)
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 14
+text = "Taverna da Corda Solta"
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/place_id = "inn_moinho"
+metadata/place_kind = "inn"
+
+[node name="Placa_inn_ponte" type="Label" parent="." groups=["place_sign"]]
+z_index = 20
+offset_left = 7150
+offset_top = 2180
+offset_right = 7410
+offset_bottom = 2208
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.9529412, 0.9019608, 0.76862746, 1)
+theme_override_colors/font_outline_color = Color(0.08, 0.05, 0.02, 1)
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 14
+text = "Taverna do Meio Arco"
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/place_id = "inn_ponte"
+metadata/place_kind = "inn"
+
+[node name="Placa_inn_cruz" type="Label" parent="." groups=["place_sign"]]
+z_index = 20
+offset_left = 14030
+offset_top = 1956
+offset_right = 14290
+offset_bottom = 1984
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.9529412, 0.9019608, 0.76862746, 1)
+theme_override_colors/font_outline_color = Color(0.08, 0.05, 0.02, 1)
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 14
+text = "Taverna do Lenço Preto"
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/place_id = "inn_cruz"
+metadata/place_kind = "inn"
+
+[node name="Placa_inn_campo_ossos" type="Label" parent="." groups=["place_sign"]]
+z_index = 20
+offset_left = 17454
+offset_top = 6020
+offset_right = 17714
+offset_bottom = 6048
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.9529412, 0.9019608, 0.76862746, 1)
+theme_override_colors/font_outline_color = Color(0.08, 0.05, 0.02, 1)
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 14
+text = "Taverna do Descanso"
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/place_id = "inn_campo_ossos"
+metadata/place_kind = "inn"
+
+[node name="Placa_inn_poco" type="Label" parent="." groups=["place_sign"]]
+z_index = 20
+offset_left = -3218
+offset_top = 5092
+offset_right = -2958
+offset_bottom = 5120
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.9529412, 0.9019608, 0.76862746, 1)
+theme_override_colors/font_outline_color = Color(0.08, 0.05, 0.02, 1)
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 14
+text = "Taverna da Água Doce"
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/place_id = "inn_poco"
+metadata/place_kind = "inn"
+
+[node name="Placa_inn_oasis" type="Label" parent="." groups=["place_sign"]]
+z_index = 20
+offset_left = 1006
+offset_top = 7076
+offset_right = 1266
+offset_bottom = 7104
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.9529412, 0.9019608, 0.76862746, 1)
+theme_override_colors/font_outline_color = Color(0.08, 0.05, 0.02, 1)
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 14
+text = "Taverna da Tamareira"
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/place_id = "inn_oasis"
+metadata/place_kind = "inn"
+
+[node name="Placa_inn_duna" type="Label" parent="." groups=["place_sign"]]
+z_index = 20
+offset_left = 9006
+offset_top = 7044
+offset_right = 9266
+offset_bottom = 7072
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.9529412, 0.9019608, 0.76862746, 1)
+theme_override_colors/font_outline_color = Color(0.08, 0.05, 0.02, 1)
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 14
+text = "Taverna do Vento Partido"
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/place_id = "inn_duna"
+metadata/place_kind = "inn"
+
+[node name="Placa_inn_escorpiao" type="Label" parent="." groups=["place_sign"]]
+z_index = 20
+offset_left = 12334
+offset_top = 4740
+offset_right = 12594
+offset_bottom = 4768
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.9529412, 0.9019608, 0.76862746, 1)
+theme_override_colors/font_outline_color = Color(0.08, 0.05, 0.02, 1)
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 14
+text = "Taverna do Ferrão Seco"
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/place_id = "inn_escorpiao"
+metadata/place_kind = "inn"
+
+[node name="Placa_inn_pedra_sol" type="Label" parent="." groups=["place_sign"]]
+z_index = 20
+offset_left = 1646
+offset_top = 4740
+offset_right = 1906
+offset_bottom = 4768
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.9529412, 0.9019608, 0.76862746, 1)
+theme_override_colors/font_outline_color = Color(0.08, 0.05, 0.02, 1)
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 14
+text = "Taverna do Meio-Dia"
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/place_id = "inn_pedra_sol"
+metadata/place_kind = "inn"
+
+[node name="Placa_inn_pinhal" type="Label" parent="." groups=["place_sign"]]
+z_index = 20
+offset_left = -2706
+offset_top = -7164
+offset_right = -2446
+offset_bottom = -7136
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.9529412, 0.9019608, 0.76862746, 1)
+theme_override_colors/font_outline_color = Color(0.08, 0.05, 0.02, 1)
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 14
+text = "Taverna do Pinho Branco"
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/place_id = "inn_pinhal"
+metadata/place_kind = "inn"
+
+[node name="Placa_inn_nevasca" type="Label" parent="." groups=["place_sign"]]
+z_index = 20
+offset_left = -626
+offset_top = -5724
+offset_right = -366
+offset_bottom = -5696
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.9529412, 0.9019608, 0.76862746, 1)
+theme_override_colors/font_outline_color = Color(0.08, 0.05, 0.02, 1)
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 14
+text = "Taverna da Porta Trancada"
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/place_id = "inn_nevasca"
+metadata/place_kind = "inn"
+
+[node name="Placa_inn_lareira" type="Label" parent="." groups=["place_sign"]]
+z_index = 20
+offset_left = 8270
+offset_top = -5340
+offset_right = 8530
+offset_bottom = -5312
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.9529412, 0.9019608, 0.76862746, 1)
+theme_override_colors/font_outline_color = Color(0.08, 0.05, 0.02, 1)
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 14
+text = "Taverna da Brasa Velha"
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/place_id = "inn_lareira"
+metadata/place_kind = "inn"
 
 [node name="Placa_land_enseada" type="Label" parent="." groups=["place_sign"]]
 z_index = 20
@@ -4292,7 +4666,7 @@ mob_id = "frost_skeleton"
 metadata/mob_pool = "snow_wild"
 
 [node name="Spawn_snow_road_455" parent="." instance=ExtResource("3_spawner")]
-position = Vector2(7984, -5040)
+position = Vector2(8176, -4976)
 enemy_scene = ExtResource("1_enemy")
 mob_id = "snow_wolf"
 metadata/mob_pool = "snow_road"
@@ -4502,7 +4876,7 @@ mob_id = "plains_wolf"
 metadata/mob_pool = "plains_road"
 
 [node name="Spawn_plains_road_490" parent="." instance=ExtResource("3_spawner")]
-position = Vector2(5584, -3888)
+position = Vector2(5392, -4048)
 enemy_scene = ExtResource("1_enemy")
 mob_id = "plains_wolf"
 metadata/mob_pool = "plains_road"
@@ -5990,7 +6364,7 @@ mob_id = "plains_wolf"
 metadata/mob_pool = "plains_road"
 
 [node name="Spawn_plains_road_738" parent="." instance=ExtResource("3_spawner")]
-position = Vector2(13808, 1488)
+position = Vector2(13680, 1360)
 enemy_scene = ExtResource("1_enemy")
 mob_id = "plains_goblin"
 metadata/mob_pool = "plains_road"
@@ -6182,7 +6556,7 @@ mob_id = "plains_wolf"
 metadata/mob_pool = "plains_road"
 
 [node name="Spawn_plains_road_770" parent="." instance=ExtResource("3_spawner")]
-position = Vector2(13712, 2064)
+position = Vector2(13520, 1872)
 enemy_scene = ExtResource("1_enemy")
 mob_id = "plains_goblin"
 metadata/mob_pool = "plains_road"
@@ -6824,7 +7198,7 @@ mob_id = "sand_spider"
 metadata/mob_pool = "desert_road"
 
 [node name="Spawn_desert_road_877" parent="." instance=ExtResource("3_spawner")]
-position = Vector2(12016, 4464)
+position = Vector2(11600, 5424)
 enemy_scene = ExtResource("1_enemy")
 mob_id = "sand_spider"
 metadata/mob_pool = "desert_road"
@@ -7184,7 +7558,7 @@ mob_id = "plains_wolf"
 metadata/mob_pool = "plains_wild"
 
 [node name="Spawn_plains_road_937" parent="." instance=ExtResource("3_spawner")]
-position = Vector2(17168, 5744)
+position = Vector2(16944, 5520)
 enemy_scene = ExtResource("1_enemy")
 mob_id = "wild_boar"
 metadata/mob_pool = "plains_road"
@@ -9188,7 +9562,7 @@ dialogue_id = "stable_musgo"
 metadata/place = "musgo"
 
 [node name="NPC_stable_lenhafria" parent="." instance=ExtResource("2_npc")]
-position = Vector2(-3376, 2320)
+position = Vector2(-3440, 2288)
 npc_id = "stable_lenhafria"
 npc_name = "Estábulo · Nico"
 dialogue_id = "stable_lenhafria"
@@ -9235,6 +9609,295 @@ npc_id = "stable_lareira"
 npc_name = "Canil · Olaf"
 dialogue_id = "stable_lareira"
 metadata/place = "lareira"
+
+[node name="NPC_inn_keeper_musgo" parent="." instance=ExtResource("2_npc")]
+position = Vector2(3376, -3920)
+npc_id = "inn_keeper_musgo"
+npc_name = "Taverna · Iraci"
+dialogue_id = "inn_keeper_musgo"
+metadata/place = "musgo"
+
+[node name="NPC_musgo_cocheiro" parent="." instance=ExtResource("2_npc")]
+position = Vector2(3472, -3824)
+npc_id = "musgo_cocheiro"
+npc_name = "Cocheiro Jacó"
+dialogue_id = "musgo_cocheiro_greet"
+metadata/place = "musgo"
+metadata/travel_net = "cart"
+metadata/travel_stop = "musgo"
+metadata/arrive_cell = Vector2i(108, -119)
+
+[node name="NPC_inn_keeper_corvos" parent="." instance=ExtResource("2_npc")]
+position = Vector2(-3568, -2416)
+npc_id = "inn_keeper_corvos"
+npc_name = "Taverna · Edgar"
+dialogue_id = "inn_keeper_corvos"
+metadata/place = "corvos"
+
+[node name="NPC_corvos_cocheiro" parent="." instance=ExtResource("2_npc")]
+position = Vector2(-3472, -2320)
+npc_id = "corvos_cocheiro"
+npc_name = "Cocheira Marta"
+dialogue_id = "corvos_cocheiro_greet"
+metadata/place = "corvos"
+metadata/travel_net = "cart"
+metadata/travel_stop = "corvos"
+metadata/arrive_cell = Vector2i(-109, -72)
+
+[node name="NPC_inn_keeper_lenhafria" parent="." instance=ExtResource("2_npc")]
+position = Vector2(-2448, 2576)
+npc_id = "inn_keeper_lenhafria"
+npc_name = "Taverna · Amélia"
+dialogue_id = "inn_keeper_lenhafria"
+metadata/place = "lenhafria"
+
+[node name="NPC_lenhafria_cocheiro" parent="." instance=ExtResource("2_npc")]
+position = Vector2(-2352, 2672)
+npc_id = "lenhafria_cocheiro"
+npc_name = "Cocheiro Leôncio"
+dialogue_id = "lenhafria_cocheiro_greet"
+metadata/place = "lenhafria"
+metadata/travel_net = "cart"
+metadata/travel_stop = "lenhafria"
+metadata/arrive_cell = Vector2i(-74, 84)
+
+[node name="NPC_inn_keeper_trigal" parent="." instance=ExtResource("2_npc")]
+position = Vector2(6000, -3600)
+npc_id = "inn_keeper_trigal"
+npc_name = "Taverna · Adelina"
+dialogue_id = "inn_keeper_trigal"
+metadata/place = "trigal"
+
+[node name="NPC_trigal_cocheiro" parent="." instance=ExtResource("2_npc")]
+position = Vector2(6096, -3504)
+npc_id = "trigal_cocheiro"
+npc_name = "Cocheiro Firmino"
+dialogue_id = "trigal_cocheiro_greet"
+metadata/place = "trigal"
+metadata/travel_net = "cart"
+metadata/travel_stop = "trigal"
+metadata/arrive_cell = Vector2i(190, -109)
+
+[node name="NPC_inn_keeper_vau_sereno" parent="." instance=ExtResource("2_npc")]
+position = Vector2(11664, -3920)
+npc_id = "inn_keeper_vau_sereno"
+npc_name = "Taverna · Celina"
+dialogue_id = "inn_keeper_vau_sereno"
+metadata/place = "vau_sereno"
+
+[node name="NPC_vau_sereno_cocheiro" parent="." instance=ExtResource("2_npc")]
+position = Vector2(11760, -3824)
+npc_id = "vau_sereno_cocheiro"
+npc_name = "Cocheiro Matias"
+dialogue_id = "vau_sereno_cocheiro_greet"
+metadata/place = "vau_sereno"
+metadata/travel_net = "cart"
+metadata/travel_stop = "vau_sereno"
+metadata/arrive_cell = Vector2i(367, -119)
+
+[node name="NPC_inn_keeper_moinho" parent="." instance=ExtResource("2_npc")]
+position = Vector2(15120, -1552)
+npc_id = "inn_keeper_moinho"
+npc_name = "Taverna · Eulália"
+dialogue_id = "inn_keeper_moinho"
+metadata/place = "moinho"
+
+[node name="NPC_moinho_cocheiro" parent="." instance=ExtResource("2_npc")]
+position = Vector2(15216, -1456)
+npc_id = "moinho_cocheiro"
+npc_name = "Cocheiro Damião"
+dialogue_id = "moinho_cocheiro_greet"
+metadata/place = "moinho"
+metadata/travel_net = "cart"
+metadata/travel_stop = "moinho"
+metadata/arrive_cell = Vector2i(475, -45)
+
+[node name="NPC_inn_keeper_ponte" parent="." instance=ExtResource("2_npc")]
+position = Vector2(7248, 2064)
+npc_id = "inn_keeper_ponte"
+npc_name = "Taverna · Perpétua"
+dialogue_id = "inn_keeper_ponte"
+metadata/place = "ponte"
+
+[node name="NPC_ponte_cocheiro" parent="." instance=ExtResource("2_npc")]
+position = Vector2(7344, 2160)
+npc_id = "ponte_cocheiro"
+npc_name = "Cocheiro Zeca"
+dialogue_id = "ponte_cocheiro_greet"
+metadata/place = "ponte"
+metadata/travel_net = "cart"
+metadata/travel_stop = "ponte"
+metadata/arrive_cell = Vector2i(229, 68)
+
+[node name="NPC_inn_keeper_cruz" parent="." instance=ExtResource("2_npc")]
+position = Vector2(14128, 1840)
+npc_id = "inn_keeper_cruz"
+npc_name = "Taverna · Valdemar"
+dialogue_id = "inn_keeper_cruz"
+metadata/place = "cruz"
+
+[node name="NPC_cruz_cocheiro" parent="." instance=ExtResource("2_npc")]
+position = Vector2(14224, 1936)
+npc_id = "cruz_cocheiro"
+npc_name = "Cocheira Noêmia"
+dialogue_id = "cruz_cocheiro_greet"
+metadata/place = "cruz"
+metadata/travel_net = "cart"
+metadata/travel_stop = "cruz"
+metadata/arrive_cell = Vector2i(444, 61)
+
+[node name="NPC_inn_keeper_campo_ossos" parent="." instance=ExtResource("2_npc")]
+position = Vector2(17552, 5904)
+npc_id = "inn_keeper_campo_ossos"
+npc_name = "Taverna · Baltazar"
+dialogue_id = "inn_keeper_campo_ossos"
+metadata/place = "campo_ossos"
+
+[node name="NPC_campo_ossos_cocheiro" parent="." instance=ExtResource("2_npc")]
+position = Vector2(17648, 6000)
+npc_id = "campo_ossos_cocheiro"
+npc_name = "Cocheiro Abel"
+dialogue_id = "campo_ossos_cocheiro_greet"
+metadata/place = "campo_ossos"
+metadata/travel_net = "cart"
+metadata/travel_stop = "campo_ossos"
+metadata/arrive_cell = Vector2i(551, 188)
+
+[node name="NPC_inn_keeper_poco" parent="." instance=ExtResource("2_npc")]
+position = Vector2(-3120, 4976)
+npc_id = "inn_keeper_poco"
+npc_name = "Taverna · Farida"
+dialogue_id = "inn_keeper_poco"
+metadata/place = "poco"
+
+[node name="NPC_poco_cocheiro" parent="." instance=ExtResource("2_npc")]
+position = Vector2(-3024, 5072)
+npc_id = "poco_cocheiro"
+npc_name = "Cocheiro Nasser"
+dialogue_id = "poco_cocheiro_greet"
+metadata/place = "poco"
+metadata/travel_net = "cart"
+metadata/travel_stop = "poco"
+metadata/arrive_cell = Vector2i(-95, 159)
+
+[node name="NPC_inn_keeper_oasis" parent="." instance=ExtResource("2_npc")]
+position = Vector2(1104, 6960)
+npc_id = "inn_keeper_oasis"
+npc_name = "Taverna · Salma"
+dialogue_id = "inn_keeper_oasis"
+metadata/place = "oasis"
+
+[node name="NPC_oasis_cocheiro" parent="." instance=ExtResource("2_npc")]
+position = Vector2(1200, 7056)
+npc_id = "oasis_cocheiro"
+npc_name = "Cocheiro Jamil"
+dialogue_id = "oasis_cocheiro_greet"
+metadata/place = "oasis"
+metadata/travel_net = "cart"
+metadata/travel_stop = "oasis"
+metadata/arrive_cell = Vector2i(37, 221)
+
+[node name="NPC_inn_keeper_duna" parent="." instance=ExtResource("2_npc")]
+position = Vector2(9104, 6928)
+npc_id = "inn_keeper_duna"
+npc_name = "Taverna · Zuleica"
+dialogue_id = "inn_keeper_duna"
+metadata/place = "duna"
+
+[node name="NPC_duna_cocheiro" parent="." instance=ExtResource("2_npc")]
+position = Vector2(9200, 7024)
+npc_id = "duna_cocheiro"
+npc_name = "Cocheiro Yusuf"
+dialogue_id = "duna_cocheiro_greet"
+metadata/place = "duna"
+metadata/travel_net = "cart"
+metadata/travel_stop = "duna"
+metadata/arrive_cell = Vector2i(287, 220)
+
+[node name="NPC_inn_keeper_escorpiao" parent="." instance=ExtResource("2_npc")]
+position = Vector2(12432, 4624)
+npc_id = "inn_keeper_escorpiao"
+npc_name = "Taverna · Leila"
+dialogue_id = "inn_keeper_escorpiao"
+metadata/place = "escorpiao"
+
+[node name="NPC_escorpiao_cocheiro" parent="." instance=ExtResource("2_npc")]
+position = Vector2(12528, 4720)
+npc_id = "escorpiao_cocheiro"
+npc_name = "Cocheira Aisha"
+dialogue_id = "escorpiao_cocheiro_greet"
+metadata/place = "escorpiao"
+metadata/travel_net = "cart"
+metadata/travel_stop = "escorpiao"
+metadata/arrive_cell = Vector2i(391, 148)
+
+[node name="NPC_inn_keeper_pedra_sol" parent="." instance=ExtResource("2_npc")]
+position = Vector2(1744, 4624)
+npc_id = "inn_keeper_pedra_sol"
+npc_name = "Taverna · Nura"
+dialogue_id = "inn_keeper_pedra_sol"
+metadata/place = "pedra_sol"
+
+[node name="NPC_pedra_sol_cocheiro" parent="." instance=ExtResource("2_npc")]
+position = Vector2(1840, 4720)
+npc_id = "pedra_sol_cocheiro"
+npc_name = "Cocheiro Malik"
+dialogue_id = "pedra_sol_cocheiro_greet"
+metadata/place = "pedra_sol"
+metadata/travel_net = "cart"
+metadata/travel_stop = "pedra_sol"
+metadata/arrive_cell = Vector2i(57, 148)
+
+[node name="NPC_inn_keeper_pinhal" parent="." instance=ExtResource("2_npc")]
+position = Vector2(-2608, -7280)
+npc_id = "inn_keeper_pinhal"
+npc_name = "Taverna · Torsten"
+dialogue_id = "inn_keeper_pinhal"
+metadata/place = "pinhal"
+
+[node name="NPC_pinhal_cocheiro" parent="." instance=ExtResource("2_npc")]
+position = Vector2(-2512, -7184)
+npc_id = "pinhal_cocheiro"
+npc_name = "Cocheira Solveig"
+dialogue_id = "pinhal_cocheiro_greet"
+metadata/place = "pinhal"
+metadata/travel_net = "cart"
+metadata/travel_stop = "pinhal"
+metadata/arrive_cell = Vector2i(-79, -224)
+
+[node name="NPC_inn_keeper_nevasca" parent="." instance=ExtResource("2_npc")]
+position = Vector2(-528, -5840)
+npc_id = "inn_keeper_nevasca"
+npc_name = "Taverna · Halvard"
+dialogue_id = "inn_keeper_nevasca"
+metadata/place = "nevasca"
+
+[node name="NPC_nevasca_cocheiro" parent="." instance=ExtResource("2_npc")]
+position = Vector2(-432, -5744)
+npc_id = "nevasca_cocheiro"
+npc_name = "Cocheiro Leif"
+dialogue_id = "nevasca_cocheiro_greet"
+metadata/place = "nevasca"
+metadata/travel_net = "cart"
+metadata/travel_stop = "nevasca"
+metadata/arrive_cell = Vector2i(-14, -179)
+
+[node name="NPC_inn_keeper_lareira" parent="." instance=ExtResource("2_npc")]
+position = Vector2(8368, -5456)
+npc_id = "inn_keeper_lareira"
+npc_name = "Taverna · Ragna"
+dialogue_id = "inn_keeper_lareira"
+metadata/place = "lareira"
+
+[node name="NPC_lareira_cocheiro" parent="." instance=ExtResource("2_npc")]
+position = Vector2(8464, -5360)
+npc_id = "lareira_cocheiro"
+npc_name = "Cocheiro Arne"
+dialogue_id = "lareira_cocheiro_greet"
+metadata/place = "lareira"
+metadata/travel_net = "cart"
+metadata/travel_stop = "lareira"
+metadata/arrive_cell = Vector2i(264, -167)
 
 [node name="NPC_mina_oslo" parent="." instance=ExtResource("2_npc")]
 position = Vector2(3440, 1808)

@@ -8,7 +8,8 @@ extends Node2D
 ## Nada tem célula fixa: a estrada é achada pelos tiles do chão em volta do
 ## jogador, então o mapa pode ser gerado de novo à vontade.
 ##
-## Ritmo: o relógio só anda com o jogador numa estrada ou cidade; cada tipo
+## Ritmo: o relógio só anda com o jogador numa estrada ou cidade, e mais
+## depressa a cavalo (`pace`), para dar os mesmos encontros por caminho; cada tipo
 ## aparece uma vez por dia do jogo e o dia tem no máximo MAX_PER_DAY. O save
 ## guarda só isso; um encontro em curso some ao carregar.
 
@@ -126,7 +127,7 @@ func _tick() -> void:
 	if now.day != GameClock.day():
 		now.day = GameClock.day()
 		now.seen = []
-	now.wait -= TICK
+	now.wait -= TICK * pace()
 	if now.wait > 0.0 or now.seen.size() >= MAX_PER_DAY or not _quiet():
 		return
 	now.wait = RETRY
@@ -139,6 +140,14 @@ func _watch_heading() -> void:
 	if cell != _last_cell:
 		_heading = (_heading * 0.8 + Vector2(cell - _last_cell).limit_length(1.0)).limit_length(1.0)
 		_last_cell = cell
+
+## Montado e andando, o jogador cobre mais estrada por segundo.
+func pace() -> float:
+	return 1.0 + Riding.of(player).bonus() if on_the_move() else 1.0
+
+func on_the_move() -> bool:
+	var riding := Riding.of(player)
+	return riding != null and riding.is_mounted() and _heading.length() > 0.5
 
 ## Onde o jogador está para os encontros: "road", "city" ou "".
 func place_kind() -> String:
@@ -316,6 +325,9 @@ func far_street(safe := false, near := 12, far := 26) -> Vector2i:
 		if map[c] < near or map[c] > far or not hidden(c, 2) or not Grid.can_enter(c):
 			continue
 		(ahead if Vector2(c - me).normalized().dot(_heading) > 0.35 else others).append(c)
+	# Quem passa a galope não volta para ver o que ficou para trás.
+	if on_the_move():
+		others.clear()
 	# Região só para quem é sorteado: perguntar por todas as células pesa.
 	for pool: Array[Vector2i] in [ahead, others]:
 		pool.shuffle()

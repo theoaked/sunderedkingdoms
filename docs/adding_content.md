@@ -3385,11 +3385,25 @@ Observações:
   `python tools/build_carpentry_shops.py` e `--import`. O móvel ganha arte nos
   cinco estilos, itens `furn_<kind>_<cidade>`, ícones e lugar na loja. Confira
   com `check_furniture.gd`.
-- **Plantas grandes** (estalagem, casa, carpintaria): `tools/build_houses.py`.
+- **Plantas grandes** (estalagem, casa, carpintaria, haras, taverna):
+  `tools/build_houses.py`, com a coluna repetida em `LARGE_PLANS` de
+  `overworld_relief.gd`.
 - **Mobília das construções**: em `tools/build_overworld.gd`, `INN_SETS` e
   `INN_HALL` montam a estalagem, `WORKSHOP_SETS` a carpintaria e `HOME_WISH` as
   casas comuns. Rode o gerador e `check_town_buildings.gd`. Não edite
   `data/house_furniture.json` à mão.
+- **Taverna de vilarejo**: entrada em `taverns` (`data/world_layout.json`) com a
+  placa, a diária, o estalajadeiro e o cocheiro. Faltam ainda: a vila em
+  `travel.cart.stops` e `travel.names`; as aparências em `data/appearance.json`;
+  a página em `data/dialogues/estalagens.json`; a saudação em `WELCOME`
+  (`scripts/world/inn.gd`); a fala do cocheiro em `data/dialogues/cocheiros.json`.
+  O gerador escolhe o lote sozinho (constantes `TAVERN_*`, mobília em
+  `TAVERN_SETS`). Confira com `check_homes.gd`.
+- **Retorno à residência**: `CHANNEL` e `COOLDOWN` em `scripts/world/recall.gd`.
+- **Ícone de mapa novo**: desenho em `tools/build_map_icons.py` (`ORDER`), a mesma
+  posição em `MapIcons.NAMES` (`scenes/ui/map_icons.gd`), que também é a legenda,
+  e a regra em `MapIcons.service_of`. Rode `python tools/build_map_icons.py` e
+  `--import`.
 - **Preços**: casas em `Housing.PRICES`, quartos em `Housing.RENTS`.
 - **Viajante**: `GEAR_COUNT`, `GOODS_COUNT` e `MARKUP` em `scripts/world/inn.gd`.
   O estoque sai do que os mercados das outras cidades vendem.

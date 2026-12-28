@@ -42,6 +42,11 @@ func _run() -> void:
 		await _check_zone_traits()
 	else:
 		await _take_shots()
+		_g("GameAudio").stop_all()
+		# Com --fixed-fps o mixer ainda precisa de tempo real para soltar os streams.
+		for i in 20:
+			OS.delay_msec(8)
+			await process_frame
 	_main.queue_free()
 	await _wait(3)
 	print("check_area_skills: %d ok, %d falha(s)" % [_oks, _fails.size()])
@@ -444,8 +449,8 @@ func _check_zone_traits() -> void:
 func _take_shots() -> void:
 	DirAccess.make_dir_recursive_absolute(_shots_dir)
 	var night := _shots_dir.contains("noite")
-	if night and _g("DayNight"):
-		_g("DayNight").set("hour", 23.0)
+	if night:
+		_g("GameClock").minutes = 23.0 * 60.0
 	for sid in _spells:
 		_ready_for(sid)
 		if _shots_dir.contains("max"):

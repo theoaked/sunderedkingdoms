@@ -51,9 +51,10 @@ func _on_node_added(node: Node) -> void:
 	# Grupo "enemy" é adicionado no _ready do Enemy, que roda depois de
 	# node_added — checa no próximo idle.
 	if node is CharacterBody2D:
-		_try_attach.call_deferred(node)
+		_try_attach.call_deferred(node.get_instance_id())
 
-func _try_attach(node: Node) -> void:
+func _try_attach(id: int) -> void:
+	var node := instance_from_id(id) as Node
 	if is_instance_valid(node) and node.is_inside_tree() and node.is_in_group("enemy"):
 		attach(node)
 

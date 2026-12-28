@@ -23,9 +23,10 @@ LARGE = {
     "home": (8, 7, (3, 6), 448, []),
     "workshop": (7, 5, (3, 4), 704, []),
     "stable": (8, 6, (3, 5), 960, []),
+    "tavern": (10, 8, (4, 7), 1216, [("y", 4, 1, 2, ()), ("x", 3, 1, 8, (2, 6))]),
 }
 LARGE_ROW, LARGE_FRONTS = 320, 928
-LARGE_WIDTH = 1216
+LARGE_WIDTH = 1536
 # Peças soltas do haras, sob a planta dele: [x, y, largura, altura] a partir
 # da coluna 960. A meia-porta das baias passa na frente dos animais.
 STABLE_X = 960
@@ -323,6 +324,8 @@ def room(w, h, material, rng, plan=""):
         rug(d,w//2,64,material)
     elif plan == "inn":
         carpet(im,208,224,material)
+    elif plan == "tavern":
+        rug(d,152,190,material)
     elif plan == "stable":
         stalls(im,material,rng)
     elif plan == "workshop":

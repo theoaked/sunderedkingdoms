@@ -70,6 +70,8 @@ func _run() -> void:
 	await _shot("criacao")
 	_check(paused and current_scene.has_node("ClassSelect"), "criação de personagem")
 	current_scene.get_node("ClassSelect")._on_chosen("knight")
+	_check(paused and current_scene.has_node("Prologue"), "abertura de partida nova")
+	await _key(KEY_ESCAPE)
 	await _wait_frames()
 	for i in 200:
 		if current_scene.get_node("DialoguePanel").visible:

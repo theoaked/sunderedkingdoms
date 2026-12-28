@@ -14,8 +14,9 @@ class_name Minimap
 ## uma vez; a cada frame só o pedaço visível da imagem é desenhado
 ## (`draw_texture_rect_region`) e só os mobs dentro da moldura viram ponto.
 ##
-## Pontos: player (seta na direção do movimento), NPCs (grupo "npc"),
-## inimigos (grupo "enemy", cor por rank), saídas (grupo "map_exit") e os
+## Desenho: player (seta na direção do movimento), inimigos (ponto do grupo
+## "enemy", cor por rank), saídas (grupo "map_exit"), lojas, serviços e
+## missões disponíveis (MapIcons; os demais NPCs não aparecem) e os
 ## marcadores de quest (QuestTarget; área translúcida nas caçadas, losango
 ## nos demais, ou seta presa na borda quando o alvo está fora da área
 ## visível). Quest focada = 1ª do tracker (maior).
@@ -36,8 +37,6 @@ const TARGET_REFRESH := 0.25
 const C_BG := Color(0.05, 0.06, 0.08, 0.85)
 const C_BORDER := Color(0.85, 0.78, 0.55, 0.95)
 const C_PLAYER := Color(1, 1, 1)
-const C_NPC := Color(0.35, 0.75, 1.0)
-const C_EXIT := Color(0.3, 1.0, 0.95)
 const C_FOG := Color(0.06, 0.05, 0.04, 1.0)
 const C_ENEMY := {
 	"normal": Color(0.95, 0.25, 0.2),
@@ -77,6 +76,8 @@ var _player: Node2D
 var _facing := Vector2.DOWN
 ## QuestTarget.tracked_markers: [{quest_id, pos, color, focused, kind, …}]
 var markers: Array = []
+## Lojas, serviços e missões à vista (MapIcons.points).
+var points: Array = []
 var _refresh_t: float = 0.0
 var _mini_offsets: Array = []
 ## Névoa do modo BIG (MapFog.fog_image), refeita quando algo é descoberto.
@@ -224,7 +225,13 @@ func _process(delta: float) -> void:
 
 ## Recalcula os alvos das quests ativas (ordem do tracker).
 func refresh_markers() -> void:
-	markers = QuestTarget.tracked_markers(get_tree(), _player.global_position if _player else Vector2.ZERO)
+	var here := _player.global_position if _player else Vector2.ZERO
+	markers = QuestTarget.tracked_markers(get_tree(), here)
+	var map_id := QuestTarget.current_map_id(get_tree())
+	if mode == Mode.MINI:
+		points = MapIcons.points(get_tree(), map_id, false, here, (MINI_SIZE.x / 2.0 / MINI_PX_PER_TILE + 2.0) * _tile_size.x)
+	elif mode == Mode.BIG:
+		points = MapIcons.points(get_tree(), map_id, true)
 
 ## Pixels de tela por tile no modo atual.
 func px_per_tile() -> float:
@@ -281,12 +288,8 @@ func _draw() -> void:
 			if not fog_map.is_empty() and not MapFog.is_revealed(fog_map, Vector2i((ex.global_position / _tile_size).floor())):
 				continue
 			var p := world_to_map(ex.global_position)
-			draw_rect(Rect2(p - Vector2(dot + 1, dot + 1), Vector2(dot + 1, dot + 1) * 2.0), C_EXIT)
-	for npc in get_tree().get_nodes_in_group("npc"):
-		if npc is Node2D:
-			if not fog_map.is_empty() and not MapFog.is_revealed(fog_map, Vector2i((npc.global_position / _tile_size).floor())):
-				continue
-			draw_circle(world_to_map(npc.global_position), dot, C_NPC)
+			if r.grow(12).has_point(p):
+				MapIcons.draw(self, MapIcons.exit_kind(), p)
 	for e in get_tree().get_nodes_in_group("enemy"):
 		if not (e is Node2D):
 			continue
@@ -301,6 +304,7 @@ func _draw() -> void:
 		draw_circle(p, rad, col)
 		if rank != "normal":
 			draw_arc(p, rad + 1.0, 0, TAU, 12, Color(0, 0, 0, 0.8), 1.0)
+	_draw_points()
 	_draw_player()
 	# Marcadores: os não-focados primeiro, focado por cima.
 	for m in markers:
@@ -309,6 +313,7 @@ func _draw() -> void:
 	for m in markers:
 		if m["focused"]:
 			_draw_marker(m)
+	_draw_pin()
 	_draw_texts()
 	# Moldura de madeira do tema do HUD (assets/ui/medieval_hud_theme.tres);
 	# sem tema, a borda simples de antes.
@@ -316,6 +321,24 @@ func _draw() -> void:
 		draw_style_box(get_theme_stylebox("frame", "Minimap"), r.grow(4))
 	else:
 		draw_rect(r, C_BORDER, false, 2.0)
+
+## De perto, um ícone por loja, serviço ou missão; no mapa inteiro, os lugares
+## com os selos deles.
+func _draw_points() -> void:
+	var busy := MapIcons.targets_of(markers)
+	if mode == Mode.MINI:
+		for point: Dictionary in points:
+			MapIcons.draw_point(self, MapIcons.without_quest(point, busy), world_to_map(point.pos))
+		return
+	var places := MapIcons.known_places(QuestTarget.current_map_id(get_tree()))
+	var sum := MapIcons.overview(points, places)
+	for i in places.size():
+		var at := world_to_map(places[i].cell * _tile_size)
+		MapIcons.draw(self, places[i].kind, at)
+		MapIcons.draw_badges(self, sum.places[i].filter(func(k: String) -> bool: return k != "coach"), at + Vector2(0, 19))
+	for point: Dictionary in sum.loose:
+		if point.kind in MapIcons.BADGES or not point.quest.is_empty():
+			MapIcons.draw_point(self, MapIcons.without_quest(point, busy), world_to_map(point.pos))
 
 ## Refaz a textura da névoa (só no modo BIG, quando algo mudou).
 func _update_fog() -> void:
@@ -369,11 +392,17 @@ func _draw_marker(m: Dictionary) -> void:
 	if m.has("radius"):
 		return  # já desenhada como área
 	var focused: bool = m["focused"]
-	var k := 6.0 if focused else 4.5
-	var pts := PackedVector2Array([p + Vector2(0, -k), p + Vector2(k, 0), p + Vector2(0, k), p + Vector2(-k, 0)])
-	draw_colored_polygon(pts, m["color"])
-	pts.append(pts[0])
-	draw_polyline(pts, Color.WHITE if focused else Color(0, 0, 0, 0.9), 1.5 if focused else 1.0)
+	MapIcons.draw(self, "active", p, 1.0, m["color"])
+
+## O marcador que o jogador pôs no mapa-múndi (MapPin).
+func _draw_pin() -> void:
+	if not MapPin.is_on(QuestTarget.current_map_id(get_tree())):
+		return
+	var p := world_to_map(MapPin.world_pos(_tile_size))
+	if _inner_rect().has_point(p):
+		MapPin.draw(self, p)
+	else:
+		MapPin.draw_away(self, _inner_rect(), p)
 
 ## Pequeno: só o aviso de reposição da missão acompanhada, no rodapé.
 ## Grande: nome do alvo e progresso junto de cada área.

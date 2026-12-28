@@ -47,7 +47,7 @@ const SEATS := ["bastiao", "altarrubra", "porto_bruma", "solmorto", "fortefrio"]
 const WORKSHOP_SEAT := {"duna": "solmorto"}
 ## Plantas grandes: x em houses_large.png, tamanho e linha da frente da porta.
 const LARGE_PATH := "res://assets/tiles/houses_large.png"
-const LARGE_PLANS := {"inn": [0, 0], "home": [448, 32], "workshop": [704, 64], "stable": [960, 96]}
+const LARGE_PLANS := {"inn": [0, 0], "home": [448, 32], "workshop": [704, 64], "stable": [960, 96], "tavern": [1216, 128]}
 const LARGE_ROW := 320
 const FURNITURE_PATH := "res://data/house_furniture.json"
 const FLAME_STEP := 0.16

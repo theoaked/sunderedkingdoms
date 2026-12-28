@@ -335,7 +335,7 @@ func _check_shared_cell(p: Node2D, ally: Node2D) -> void:
 	_check(p._mover.try_step(d, 100.0), "jogador entra no tile da invocação")
 	p._mover.tick(1.0)
 	_check(p.get_cell() == shared and not ally._mover.needs_sync() and not p._mover.needs_sync(), "duas reservas estáveis")
-	_check(not grid.can_enter(shared, self), "outros continuam bloqueados")
+	_check(not grid.can_enter(shared, root), "outros continuam bloqueados")
 	_check(p._mover.try_step(d, 100.0), "jogador atravessa a invocação")
 	p._mover.tick(1.0)
 	_check(grid.occupant(shared) == ally and p.get_cell() == shared + d, "invocação mantém a reserva")

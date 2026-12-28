@@ -16,6 +16,8 @@ extends "res://tools/check_menu_v8.gd"
 const BASELINE := "res://evidencias/expansao_mundo/passo_1/baseline.json"
 const STOPS := ["cart/bastiao", "cart/altarrubra", "cart/porto_bruma", "cart/solmorto", "cart/fortefrio",
 	"boat/porto_bruma", "boat/enseada", "boat/cabo_gelado"]
+## Carroças dos vilarejos, com a arte do bioma.
+const VILLAGES := 17
 var _grid: Node
 var _wm: Node
 var _travel: Script
@@ -105,14 +107,13 @@ func _check_vehicles() -> void:
 	var fleet := _fleet()
 	_check(fleet != null, "nó dos veículos no mapa")
 	var all: Dictionary = fleet.vehicles
-	_check(all.size() == STOPS.size(), "8 paradas com veículo (%d)" % all.size())
+	_check(all.size() == STOPS.size() + VILLAGES, "todas as paradas com veículo (%d)" % all.size())
 	var flood := _flood()
 	var taken := {}
 	var sprites := {}
 	for key: String in STOPS:
-		if not all.has(key):
-			_check(false, "%s sem veículo" % key)
-			continue
+		_check(all.has(key), "%s com veículo" % key)
+	for key: String in all:
 		var v: Dictionary = all[key]
 		var net := key.get_slice("/", 0)
 		var npc: Node2D = _travel.stop_npc(self, net, key.get_slice("/", 1))
@@ -120,7 +121,7 @@ func _check_vehicles() -> void:
 		var arrive: Vector2i = npc.get_meta("arrive_cell")
 		var base: Rect2i = v["base"]
 		sprites[v["sprite"]] = true
-		_check(v["sprite"] == key.replace("/", "_"), "%s com arte própria (%s)" % [key, v["sprite"]])
+		_check(v["sprite"] == key.replace("/", "_") or not key in STOPS, "%s com arte própria (%s)" % [key, v["sprite"]])
 		for c in _cells(base):
 			_check(not _grid.is_walkable(c), "%s: base bloqueia %s" % [key, c])
 			_check(not taken.has(c), "%s: base sem outra por cima em %s" % [key, c])

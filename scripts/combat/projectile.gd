@@ -82,6 +82,8 @@ func setup(p_direction: Vector2, p_damage: int, p_speed: float, p_range: float, 
 func _physics_process(delta: float) -> void:
 	var step := speed * delta
 	_traveled += step
+	if _streak.a > 0:
+		queue_redraw()
 	if _launch_offset.is_zero_approx():
 		position += direction * step
 	else:
@@ -193,8 +195,31 @@ func _vfx_id(phase: String) -> String:
 	var d: Dictionary = vfx if not vfx.is_empty() else VFX.projectile_vfx(fx_id)
 	return String(d.get(phase, ""))
 
+var _streak := Color.TRANSPARENT
+var _thin := false
+
 func _start_trail() -> void:
-	VFX.attach_trail(_vfx_id("trail"), self)
+	var trail := _vfx_id("trail")
+	if VFX.attach_trail(trail, self) and not hostile:
+		_streak = VFX.color_of(VFX.get_effect(trail).get("color"))
+		_thin = trail == "arrow_trail"
+		set_meta("shot_light", _streak.lightened(.24) * .72)
+
+func _draw() -> void:
+	if _streak.a <= 0 or _traveled < 3:
+		return
+	# O proj?til j? gira com a mira. O rastro cresce a partir do lan?amento.
+	var length := minf(_traveled, 24 if _thin else 37)
+	var width := .8 if _thin else 2.6
+	var pts := PackedVector2Array([Vector2(-length,0),Vector2(-1,-width),Vector2(-1,width)])
+	draw_polygon(pts, PackedColorArray([Color(_streak,0),Color(_streak,.7),Color(_streak,.7)]))
+	if not _thin:
+		for i in 2:
+			var line := PackedVector2Array()
+			for j in 9:
+				var u := j / 8.0
+				line.append(Vector2(-length*u,sin(u*6+_traveled*.1+i*PI)*4*u))
+			draw_polyline(line,Color(_streak,.65),1.0)
 
 ## Some do mundo: impacto (se houver), solta o rastro pra terminar sozinho.
 func _finish(impact_id: String) -> void:

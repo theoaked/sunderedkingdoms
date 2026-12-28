@@ -1,7 +1,8 @@
 class_name Inn
 extends RefCounted
-## Estalagens: conversa do estalajadeiro (página de diálogo por script, ver
-## dialogue_panel.gd) e estoque do comerciante viajante.
+## Estalagens das cidades e tavernas das vilas: conversa do estalajadeiro
+## (página de diálogo por script, ver dialogue_panel.gd), que aluga o quarto e
+## faz do lugar a residência do jogador, e estoque do comerciante viajante.
 ##
 ## O quarto fica em `Housing.rents`; dormir é com a cama (scripts/world/bed.gd).
 
@@ -11,6 +12,23 @@ const WELCOME := {
 	"porto_bruma": "A Âncora Seca recebe marujo e andarilho. Só não reclame do barulho do cais.",
 	"solmorto": "Sombra, água fresca e almofada. No Oásis de Cedro o sol fica do lado de fora.",
 	"fortefrio": "Feche a porta, o frio entra! No Lobo Adormecido a lareira nunca apaga.",
+	"musgo": "Entra e limpa os pés. O musgo é bem-vindo em toda a aldeia, menos no meu assoalho.",
+	"corvos": "Se algum corvo pedir o seu pão, não dê. Ele volta com a família.",
+	"lenhafria": "Senta perto do toco. É o único móvel da casa que já veio pronto.",
+	"trigal": "Tem pão, tem caldo e tem cama. Do trigo ninguém reclama enquanto a boca está cheia.",
+	"vau_sereno": "Do rio para cá é tudo mais calmo. Pelo menos até o tio Osório pedir a segunda caneca.",
+	"moinho": "A corda solta é só o nome da casa. A outra continua lá em cima, e ninguém mexe.",
+	"ponte": "Metade dos fregueses ia para o outro lado. A ponte fez a minha freguesia.",
+	"cruz": "Aqui se fala baixo e se bebe devagar. A cama é boa e ninguém pergunta por quem você está de luto.",
+	"campo_ossos": "Descanso é só o nome, viajante. Aqui a gente acorda no dia seguinte.",
+	"poco": "A água do poço é amarga. A minha eu trago do oásis, e cobro o burro.",
+	"oasis": "Tâmara, sombra e uma cama. Quem pede mais do deserto não volta para contar.",
+	"duna": "O vento levou metade da vila e deixou a metade que sabe cozinhar.",
+	"escorpiao": "Sacuda as botas antes de calçar. É a única regra da casa.",
+	"pedra_sol": "Ao meio-dia ninguém anda. Sente, beba e espere a pedra esfriar.",
+	"pinhal": "Bata a neve dos ombros. O caldo está no fogo desde a primeira geada.",
+	"nevasca": "Aberto? Está. É que a porta só destranca para quem bate três vezes. O frio bate uma.",
+	"lareira": "Esta brasa é mais velha que eu. Ninguém nesta casa deixou apagar.",
 }
 
 ## Peças e provisões que o viajante expõe por dia.
@@ -23,11 +41,20 @@ const TRADER_PREFIX := "inn_trader_"
 
 static func page(npc: NPC) -> Dictionary:
 	var city := npc.npc_id.trim_prefix("inn_keeper_")
-	var leave := {"label": "Até logo.", "action": "close"}
 	var lines: Array = [WELCOME[city]]
+	var choices: Array = []
+	_offer_room(npc, city, lines, choices)
+	if Housing.residence == city:
+		lines.append("Sua residência é aqui. Onde quer que esteja, volte com %s." % InputHints.hint("recall"))
+	else:
+		choices.append({"label": "Fazer de %s a minha residência" % Travel.stop_name(city), "action": "page", "arg": "home"})
+	choices.append({"label": "Até logo.", "action": "close"})
+	return {"lines": lines, "choices": choices}
+
+static func _offer_room(npc: NPC, city: String, lines: Array, choices: Array) -> void:
 	if Housing.has_room(city):
 		lines.append("Seu quarto está pago até o meio-dia de %s. Escolha uma cama livre e descanse." % _checkout_day(city))
-		return {"lines": lines, "choices": [leave]}
+		return
 	var price := Housing.rent_price(city)
 	if price == 0:
 		lines.append("Para quem defende a cidade, o quarto é por conta da casa até o meio-dia de amanhã. Dormir numa boa cama dá +10% de XP por 24 horas.")
@@ -37,12 +64,16 @@ static func page(npc: NPC) -> Dictionary:
 		lines.append("Mas você acordou faz pouco. O sono só volta 12 horas depois da última cama.")
 	var gold := _gold(npc)
 	if gold < price:
-		lines.append("Faltam %d de ouro." % (price - gold))
-		return {"lines": lines, "choices": [leave]}
-	return {"lines": lines, "choices": [{"label": "Alugar um quarto · %d de ouro" % price if price > 0 else "Pegar a chave do quarto", "action": "page", "arg": "rent"}, leave]}
+		lines.append("Para o quarto, faltam %d de ouro." % (price - gold))
+	else:
+		choices.append({"label": "Alugar um quarto · %d de ouro" % price if price > 0 else "Pegar a chave do quarto", "action": "page", "arg": "rent"})
 
 static func choose(npc: NPC, arg: Variant) -> bool:
-	return arg == "rent" and Housing.rent(npc.npc_id.trim_prefix("inn_keeper_"))
+	var place := npc.npc_id.trim_prefix("inn_keeper_")
+	if arg != "home":
+		return arg == "rent" and Housing.rent(place)
+	EventBus.toast_requested.emit("Sua residência agora é %s." % Travel.stop_name(place))
+	return Housing.set_residence(place)
 
 static func _checkout_day(city: String) -> String:
 	return "hoje" if Housing.rented_left(city) < GameClock.DAY - fposmod(GameClock.minutes, GameClock.DAY) else "amanhã"

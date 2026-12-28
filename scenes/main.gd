@@ -33,6 +33,7 @@ func _enter_tree() -> void:
 	GameClock.reset()
 	Housing.reset()
 	RoadEvents.reset()
+	MapPin.reset()
 	Mounts.reset()
 
 ## Partida nova do menu: começa em `start` de data/world_layout.json (célula,
@@ -88,8 +89,12 @@ func _on_character_created(skills: Dictionary) -> void:
 	var player := get_tree().get_first_node_in_group("player")
 	if player and player.has_method("start_new_character"):
 		player.start_new_character(skills)
-	get_tree().paused = false
 	var opening := _opening()
+	if not opening.is_empty():
+		var intro := (load("res://scenes/ui/prologue.tscn") as PackedScene).instantiate()
+		add_child(intro)
+		await intro.finished
+	get_tree().paused = false
 	if not opening.is_empty():
 		QuestLog.start_quest(opening.quest)
 		# O bilhete pausa o jogo: antes, o vilarejo e o minimapa se montam.

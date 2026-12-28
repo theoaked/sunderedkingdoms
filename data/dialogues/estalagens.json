@@ -98,5 +98,56 @@
 				"action": "close"
 			}
 		]
+	},
+	"inn_keeper_musgo": {
+		"page": "res://scripts/world/inn.gd"
+	},
+	"inn_keeper_corvos": {
+		"page": "res://scripts/world/inn.gd"
+	},
+	"inn_keeper_lenhafria": {
+		"page": "res://scripts/world/inn.gd"
+	},
+	"inn_keeper_trigal": {
+		"page": "res://scripts/world/inn.gd"
+	},
+	"inn_keeper_vau_sereno": {
+		"page": "res://scripts/world/inn.gd"
+	},
+	"inn_keeper_moinho": {
+		"page": "res://scripts/world/inn.gd"
+	},
+	"inn_keeper_ponte": {
+		"page": "res://scripts/world/inn.gd"
+	},
+	"inn_keeper_cruz": {
+		"page": "res://scripts/world/inn.gd"
+	},
+	"inn_keeper_campo_ossos": {
+		"page": "res://scripts/world/inn.gd"
+	},
+	"inn_keeper_poco": {
+		"page": "res://scripts/world/inn.gd"
+	},
+	"inn_keeper_oasis": {
+		"page": "res://scripts/world/inn.gd"
+	},
+	"inn_keeper_duna": {
+		"page": "res://scripts/world/inn.gd"
+	},
+	"inn_keeper_escorpiao": {
+		"page": "res://scripts/world/inn.gd"
+	},
+	"inn_keeper_pedra_sol": {
+		"page": "res://scripts/world/inn.gd"
+	},
+	"inn_keeper_pinhal": {
+		"page": "res://scripts/world/inn.gd"
+	},
+	"inn_keeper_nevasca": {
+		"page": "res://scripts/world/inn.gd"
+	},
+	"inn_keeper_lareira": {
+		"page": "res://scripts/world/inn.gd"
 	}
 }

@@ -181,7 +181,7 @@ func _collect() -> void:
 		_push(player.global_position, PLAYER_RADIUS, PLAYER_LIGHT, 0.0, false)
 	# Projéteis e efeitos no chão ficam embaixo do véu: cada um se ilumina.
 	for n: Node in get_tree().get_nodes_in_group("projectile"):
-		_push(n.global_position, 52.0, SHOT_LIGHT, 0.0, false)
+		_push(n.global_position, 52.0, n.get_meta("shot_light", SHOT_LIGHT), 0.0, false)
 	for n: Node in get_tree().get_nodes_in_group("portal_gate"):
 		_push(n.global_position, 80.0, Color(0.35, 0.5, 0.8), 0.2, false)
 	for n: Node in get_tree().get_nodes_in_group("vfx"):

@@ -355,6 +355,8 @@ func _cast_spell(spell_id: String) -> float:
 		return -1.0
 	var track := String(spell.get("skill_track", "magic"))
 	var dir := _aim_direction(owner_node)
+	# O deslocamento instant?neo precisa do ponto de partida para o rastro.
+	VFX.release(spell_id, spell, owner_node, dir)
 	match String(spell.get("type", "")):
 		"projectile":
 			_cast_projectile(spell, owner_node, stats, dir)

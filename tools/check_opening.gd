@@ -99,6 +99,13 @@ func _start() -> void:
 	_expect(grid.cell_of(player) == START, "nasce em Lenhafria (%s)" % grid.cell_of(player))
 	_expect(not log_.get_active_ids().has("inicio_eixo"), "missão só depois da criação")
 	current_scene.get_node("ClassSelect")._on_chosen(_who())
+	var intro := current_scene.get_node_or_null("Prologue")
+	_expect(intro != null and paused, "prólogo antes do bilhete")
+	for i in 3400:
+		if not is_instance_valid(intro):
+			break
+		await process_frame
+	_expect(not is_instance_valid(intro), "prólogo termina sem precisar pular")
 	for i in 200:
 		if panel.visible:
 			break

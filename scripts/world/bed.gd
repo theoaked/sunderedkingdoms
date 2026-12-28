@@ -57,11 +57,13 @@ static func refusal(tree: SceneTree, bed_cell: Vector2i) -> String:
 		return why
 	if not GameClock.can_sleep():
 		return "Você ainda não está com sono."
+	return "Há inimigos por perto. Não dá para dormir agora." if in_danger(tree) else ""
+
+## Algum inimigo em combate a até DANGER células do jogador?
+static func in_danger(tree: SceneTree) -> bool:
 	var player := tree.get_first_node_in_group("player") as Node2D
-	for e in tree.get_nodes_in_group("enemy"):
-		if e.get("_engaged") and Grid.cell_distance(Grid.cell_of(e), Grid.cell_of(player)) <= DANGER:
-			return "Há inimigos por perto. Não dá para dormir agora."
-	return ""
+	return tree.get_nodes_in_group("enemy").any(func(e: Node) -> bool:
+		return e.get("_engaged") and Grid.cell_distance(Grid.cell_of(e), Grid.cell_of(player)) <= DANGER)
 
 ## Dorme. false = recusado (o motivo já foi avisado). `instant` pula o
 ## escurecimento (testes).

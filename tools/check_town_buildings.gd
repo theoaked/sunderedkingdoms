@@ -103,7 +103,7 @@ func _check_lots() -> void:
 	var regions := _g("WorldRegions")
 	var layout: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/world_layout.json"))
 	var relief: Node = get_first_node_in_group("overworld_relief")
-	_check(relief._lots.filter(func(b: Dictionary) -> bool: return b.kind != "stable").size() == 15 and relief._large_tex != null, "quinze plantas grandes com arte")
+	_check(relief._lots.filter(func(b: Dictionary) -> bool: return b.kind != "stable").size() == 32 and relief._large_tex != null, "15 plantas grandes das cidades e 17 tavernas com arte")
 	for s: Dictionary in layout.settlements:
 		if not s.type in ["city", "port"]:
 			continue

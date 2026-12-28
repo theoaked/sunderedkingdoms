@@ -149,6 +149,7 @@ func save_game(slot := 1) -> bool:
 		"clock": GameClock.serialize(),
 		"housing": Housing.serialize(),
 		"road_events": RoadEvents.serialize(),
+		"map_pin": MapPin.serialize(),
 		"mounts": Mounts.serialize(),
 	}
 	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(path).get_base_dir())
@@ -187,6 +188,7 @@ func restore_game(parsed: Dictionary, slot: int) -> bool:
 	GameClock.deserialize(data.get("clock", {}))
 	Housing.deserialize(data.get("housing", {}))
 	RoadEvents.deserialize(data.get("road_events", {}))
+	MapPin.deserialize(data.get("map_pin"))
 	Mounts.deserialize(data.get("mounts", {}))
 	# Mapa primeiro (troca o World sem fade): o player.deserialize abaixo
 	# restaura a posição DENTRO desse mapa. Save antigo sem `world` = town.

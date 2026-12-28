@@ -134,8 +134,9 @@ func _check_houses() -> void:
 	var img := (load("res://assets/tiles/houses_large.png") as Texture2D).get_image()
 	if img.is_compressed():
 		img.decompress()
-	_check(img.get_size() == Vector2i(1216, 2560), "tamanho de houses_large (%s)" % img.get_size())
-	var plans := {"inn": [0, Vector2i(14, 10), Vector2i(6, 9)], "home": [448, Vector2i(8, 7), Vector2i(3, 6)], "workshop": [704, Vector2i(7, 5), Vector2i(3, 4)]}
+	_check(img.get_size() == Vector2i(1536, 2560), "tamanho de houses_large (%s)" % img.get_size())
+	var plans := {"inn": [0, Vector2i(14, 10), Vector2i(6, 9)], "home": [448, Vector2i(8, 7), Vector2i(3, 6)], "workshop": [704, Vector2i(7, 5), Vector2i(3, 4)],
+		"stable": [960, Vector2i(8, 6), Vector2i(3, 5)], "tavern": [1216, Vector2i(10, 8), Vector2i(4, 7)]}
 	for row in 8:
 		var n := 0
 		for plan: String in plans:

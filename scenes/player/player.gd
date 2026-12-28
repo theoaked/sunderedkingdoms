@@ -132,6 +132,8 @@ var _dash_time := 0.0
 var _dash_dur := 0.0
 ## Montaria (chamar, desmontar e as travas de combate).
 var riding: Riding
+## Retorno à residência (ação `recall`).
+var recall: Recall
 
 func _ready() -> void:
 	add_to_group("player")
@@ -151,6 +153,9 @@ func _ready() -> void:
 	riding = Riding.new()
 	riding.name = "Riding"
 	add_child(riding)
+	recall = Recall.new()
+	recall.name = "Recall"
+	add_child(recall)
 	call_deferred("_spawn_ui")
 	# v9 (T2): passivos mágicos (escudo de mana, esquiva, ressurreição...).
 	load("res://scripts/abilities/arcane_hooks.gd").attach(self)
@@ -396,6 +401,10 @@ func _unhandled_input(event: InputEvent) -> void:
 		riding.toggle()
 		get_viewport().set_input_as_handled()
 		return
+	if event.is_action_pressed("recall") and not event.is_echo():
+		recall.toggle()
+		get_viewport().set_input_as_handled()
+		return
 	# v13: poções rápidas (Q/R, D-pad ←/→) — ver Inventory.use_quick.
 	for i in Inventory.QUICK_COUNT:
 		if event.is_action_pressed("potion_%d" % (i + 1)):
@@ -618,6 +627,9 @@ func _try_attack() -> void:
 	else:
 		melee_fx.play(dir)
 		_visual_call("play_attack", [dir])
+	var strike_id := "punch" if equipment.melee_skill() == "unarmed" else "melee_strike"
+	VFX.release(strike_id, SpellDB.get_spell(strike_id), self, dir, -1.0 if hand == "off" else 1.0)
+	GameAudio.cast_detail(strike_id, self)
 	var hit_any := false
 	var cells := melee_cells(dir)
 	for body in get_tree().get_nodes_in_group("enemy"):
@@ -650,6 +662,8 @@ func _try_punch() -> void:
 	var dir := get_aim_direction()
 	melee_fx.play(dir)
 	_visual_call("play_attack", [dir])
+	VFX.release("punch", SpellDB.get_spell("punch"), self, dir)
+	GameAudio.cast_detail("punch", self)
 	var cells := melee_cells(dir, 1)
 	for body in get_tree().get_nodes_in_group("enemy"):
 		if not (body is Node2D) or not body.has_node("Stats"):

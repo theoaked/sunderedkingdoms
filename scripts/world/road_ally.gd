@@ -7,6 +7,9 @@ extends "res://scripts/allies/ally.gd"
 const SIGHT := 6
 ## Inimigo a mais que isto da rota não desvia a patrulha.
 const HEAL_EVERY := 1.0
+const WALK := 78.0
+## Mais longe que isto, quem segue o jogador corre no passo dele, até montado.
+const CATCH_UP := 4
 
 var interact_range := 60.0
 var voice: RoadActor
@@ -25,7 +28,7 @@ func setup_person(speaker: RoadActor, look: String, level: int, player: Node2D, 
 	display_name = speaker.npc_name
 	set_meta("appearance_id", look)
 	life_left = INF
-	move_speed = 78.0
+	move_speed = WALK
 	# O dobro da vida e metade do dano de um bandoleiro do mesmo nível.
 	var like := Enemy.stats_at_level("bandit", level)
 	max_hp_value = roundi(int(like.hp) * 2.2 * power)
@@ -90,7 +93,9 @@ func _think(left: float) -> void:
 		return
 	if follows:
 		var at := Grid.cell_of(owner_player)
-		if Grid.cell_distance(_mover.cell, at) > 3:
+		var gap := Grid.cell_distance(_mover.cell, at)
+		move_speed = maxf(WALK, owner_player.get_move_speed()) if gap > CATCH_UP else WALK
+		if gap > 3:
 			_advance_toward(at, left)
 		return
 	while not route.is_empty() and Grid.cell_distance(_mover.cell, route[0]) <= 1:

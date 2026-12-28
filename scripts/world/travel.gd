@@ -1,6 +1,6 @@
 class_name Travel
 extends RefCounted
-## Viagem rápida (v7 parte 5): CARROÇA entre as cidades grandes e BARCO
+## Viagem rápida (v7 parte 5): CARROÇA entre as cidades e as vilas e BARCO
 ## saindo do cais do Porto da Bruma.
 ##
 ## Dados: bloco `travel` de data/world_layout.json (redes `cart` e `boat`:
@@ -17,7 +17,7 @@ extends RefCounted
 ##  - preço = base + distância (células, linha reta entre as paradas) ×
 ##    per_cell, arredondado para múltiplo de 5;
 ##  - só leva para paradas JÁ VISITADAS (MapFog: a célula de chegada já foi
-##    descoberta no mapa-múndi), menos as `always_open` da rede (o barco
+##    descoberta no mapa-múndi, ou o centro do lugar), menos as `always_open` da rede (o barco
 ##    conhece a rota da Enseada desde o começo);
 ##  - cobra o ouro, escurece a tela, põe o player na célula livre mais
 ##    próxima da chegada (Grid.nearest_free), adianta o relógio e clareia;
@@ -33,6 +33,9 @@ const BASE_HOURS := 1.0
 const CELLS_PER_HOUR := 80.0
 
 static var _cfg: Dictionary = {}
+## Centro de cada assentamento: o cocheiro das vilas para na taverna, que
+## fica um pouco fora delas.
+static var _centers: Dictionary = {}
 
 ## Bloco `travel` do world_layout.json (cacheado).
 static func config() -> Dictionary:
@@ -42,6 +45,8 @@ static func config() -> Dictionary:
 			var data: Variant = JSON.parse_string(f.get_as_text())
 			if data is Dictionary:
 				_cfg = data.get("travel", {})
+				for s: Dictionary in data.get("settlements", []):
+					_centers[s.id] = Vector2i(s.cell[0], s.cell[1])
 	return _cfg
 
 static func net(net_id: String) -> Dictionary:
@@ -90,9 +95,11 @@ static func is_open(tree: SceneTree, net_id: String, to_id: String) -> bool:
 	if to_id in net(net_id).get("always_open", []):
 		return true
 	var fog := tree.root.get_node_or_null("MapFog")
-	return fog != null and fog.is_revealed(MAP_ID, stop_cell(tree, net_id, to_id))
+	return fog != null and (fog.is_revealed(MAP_ID, stop_cell(tree, net_id, to_id))
+		or (_centers.has(to_id) and fog.is_revealed(MAP_ID, _centers[to_id])))
 
-## Destinos a partir de `from_id`: [{id, name, price, hours, open}], na ordem do JSON.
+## Destinos a partir de `from_id`: [{id, name, price, hours, open}]. Primeiro os
+## liberados, do mais barato ao mais caro.
 static func options(tree: SceneTree, net_id: String, from_id: String) -> Array:
 	var out: Array = []
 	for s in net(net_id).get("stops", []):
@@ -102,6 +109,8 @@ static func options(tree: SceneTree, net_id: String, from_id: String) -> Array:
 		out.append({"id": sid, "name": stop_name(sid), "price": price(tree, net_id, from_id, sid),
 			"hours": hours(tree, net_id, from_id, sid),
 			"open": is_open(tree, net_id, sid)})
+	out.sort_custom(func(a: Dictionary, b: Dictionary) -> bool:
+		return a.open if a.open != b.open else (a.price < b.price if a.price != b.price else a.name < b.name))
 	return out
 
 static func _player_inventory(tree: SceneTree) -> Inventory:

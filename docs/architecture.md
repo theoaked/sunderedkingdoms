@@ -1809,8 +1809,19 @@ laço antigo.
   regiões), cidades/vilarejos/acampamentos/entradas do layout **só se já
   visitados**, saídas, marcadores de quest e player. Zoom 1–16 (×1,5 por
   passo; roda ×1,2 no ponto do cursor), pan 700 px/s, centralizar,
-  arrastar. Abre/fecha pela ação `world_map` (M / R3); fecha também com
+  arrastar. A partir de `DETAIL_SCALE` px por célula os selos dos lugares
+  viram um ícone por serviço. Abre/fecha pela ação `world_map` (M / R3); fecha também com
   `ui_cancel`.
+
+- **`MapIcons`** (`scenes/ui/map_icons.gd`, estático): folha
+  `assets/ui/map_icons.png`, nomes da legenda, `service_of(npc)` (o que o NPC
+  é no mapa, "" = não aparece), `points(...)` (serviços e missões à vista) e
+  `overview(...)` (selos por lugar). Os dois mapas usam o mesmo desenho. O
+  mapa-múndi calcula os pontos ao abrir, porque o jogo fica pausado.
+
+- **`MapPin`** (`scripts/world/map_pin.gd`, estático): o marcador do jogador, um
+  só, como mapa + célula. `WorldMap.mark(ponto)` põe ou tira; os dois mapas o
+  desenham; save em `map_pin` (opcional).
 
 ### MapFog (névoa)
 
@@ -2533,6 +2544,13 @@ Merge `2fe700f` (`d38b9bb`, `d74edc8`, `abbf9c3`, `6126285`, `71a4821`).
 - **Bairro do sul e mobília fixa**: saem do gerador para
   `data/house_furniture.json`. O relevo desenha as plantas grandes de
   `houses_large.png` e cria os pontos "Dormir" só perto da tela.
+- **Tavernas**: as 17 vilas têm a planta `tavern`, posta por `_plan_taverns` com a
+  mesma busca de lote dos haras (`_find_lot`). `Housing.inn(id)` serve às
+  estalagens e às tavernas (`Housing.inns()` lista todas).
+- **Residência e `Recall`** (`scripts/world/recall.gd`, filho do player):
+  `Housing.residence` guarda o assentamento e `Housing.recall_left` a recarga. O
+  `Recall` cuida da concentração e das interrupções, e usa a travessia de
+  `portal.gd`. O slot fica no fim da barra (`SpellBar._build_recall_slot`).
 - **Morte**: `Player._on_died` abre `DeathScreen` (grupo `death_screen`).
   `revive()` usa `Respawn` para achar o assentamento conhecido mais próximo.
   `WorldManager.life` guarda tempo, XP e abates desde o último renascimento.
@@ -2541,7 +2559,8 @@ Merge `2fe700f` (`d38b9bb`, `d74edc8`, `abbf9c3`, `6126285`, `71a4821`).
 - **Diálogo por código**: `{"page": "res://…gd"}` pede a página ao script
   (`page(npc)`) e devolve a escolha a `choose(npc, arg)`. Exemplo:
   `scripts/world/inn.gd`, que também monta o estoque do viajante.
-- **Save v7**: blocos `clock` e `housing`, e `world.life`. Save anterior começa
+- **Save v7**: blocos `clock` e `housing` (com `residence` e `recall_left`,
+  opcionais), e `world.life`. Save anterior começa
   às 08:00 do dia 1, sem casa; quem ficaria dentro de uma parede nova vai para a
   célula livre mais próxima.
 
@@ -2550,6 +2569,9 @@ Merge `2fe700f` (`d38b9bb`, `d74edc8`, `abbf9c3`, `6126285`, `71a4821`).
 - **`RoadEvents`** (`scripts/world/road_events.gd`, filho do `GameMap`, só no
   overworld) sorteia e conduz um encontro por vez. Acha a rua pelos tiles do
   chão em volta do player, sem célula fixa.
+- **A cavalo**: `pace()` acelera o relógio na proporção da velocidade da montaria,
+  o lugar é sempre à frente (`on_the_move`), e o `RoadAlly` que segue o jogador
+  corre no passo dele quando fica para trás.
 - **Dados**: pesos por período e falas em `data/road_events.json`. O
   comportamento fica em `road_event_kinds.gd` (base `road_event.gd`). Pessoas
   são `RoadActor` (NPC) ou `RoadAlly`; inimigos usam `event_enemy.gd`. As

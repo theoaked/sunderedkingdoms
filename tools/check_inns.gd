@@ -1,5 +1,5 @@
 extends "res://tools/check_menu_v8.gd"
-## Estalagens: aluguel pelo diálogo, prazo do quarto, camas e estoque diário
+## Estalagens das cidades (as tavernas estão em check_homes): aluguel pelo diálogo, prazo do quarto, camas e estoque diário
 ## do comerciante viajante, nas cinco cidades com corte.
 ##
 ##   APPDATA=<tmp> godot --headless --path . --script res://tools/check_inns.gd -- --save-path=<tmp>/
@@ -52,16 +52,16 @@ func _check_keeper(city: String) -> void:
 	inv.gold = price - 1
 	npc.interact()
 	await _wait(1)
-	_check(panel.visible and _labels(panel).size() == 1 and "Faltam 1 de ouro" in panel.lines_label.get_parsed_text(), "%s: sem ouro não aluga" % city)
+	_check(panel.visible and _labels(panel).size() == 2 and "faltam 1 de ouro" in panel.lines_label.get_parsed_text(), "%s: sem ouro não aluga" % city)
 	panel._close()
 	inv.gold = price + 7
 	npc.interact()
 	await _wait(1)
-	_check(_labels(panel).size() == 2 and str(price) in _labels(panel)[0], "%s: oferta com preço %s" % [city, _labels(panel)])
+	_check(_labels(panel).size() == 3 and str(price) in _labels(panel)[0], "%s: oferta com preço %s" % [city, _labels(panel)])
 	panel.choices_box.get_child(0).pressed.emit()
 	await _wait(1)
 	_check(inv.gold == 7 and housing.has_room(city), "%s: cobra e aluga" % city)
-	_check(_labels(panel).size() == 1 and "amanhã" in panel.lines_label.get_parsed_text(), "%s: informa o prazo" % city)
+	_check(_labels(panel).size() == 2 and "amanhã" in panel.lines_label.get_parsed_text(), "%s: informa o prazo" % city)
 	panel._close()
 	_check(not housing.rent(city) and inv.gold == 7, "%s: não cobra duas vezes" % city)
 	for bed: Vector2i in lot.beds:

@@ -52,6 +52,10 @@ func _draw() -> void:
 	var c := Color(0.55, 0.75, 1.0)
 	draw_set_transform(Vector2(0, 2), 0.0, Vector2(1.0, 1.35))
 	draw_circle(Vector2.ZERO, 11.0, Color(0.1, 0.15, 0.35, 0.75))
+	for i in 16:
+		var k := fposmod(i*.618 + _t*.5,1.0)
+		var u := Vector2.from_angle(i*2.4 + k*4)
+		draw_line(u*(10-9*k),u.rotated(.27)*(9-9*k), Color(c.lightened(.4),sin(k*PI)),1)
 	draw_arc(Vector2.ZERO, 11.0, 0, TAU, 28, Color(c.r, c.g, c.b, 0.9), 2.0)
 	draw_arc(Vector2.ZERO, 7.0 + pulse * 2.0, _t * 2.0, _t * 2.0 + PI * 1.4, 18, Color(0.9, 0.95, 1.0, 0.8), 1.5)
 	draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)

@@ -2632,3 +2632,25 @@ Regras, arte e cavaleiro em uma frente; construções e tratadores em um agente.
   fauna do mapa inteiro.
 - **Bilhete 0,6 s depois da criação**: ele pausa o jogo, e o minimapa ainda
   mostrava a posição antiga.
+
+## Tavernas, residência e mapas legíveis
+
+- **Encontros a cavalo**: nada os bloqueava, mas o relógio contava segundos na
+  estrada, e a cavalo se passa mais depressa. Com +60% de velocidade, vinha um
+  encontro a cada 1.470 células, contra 920 a pé. O relógio agora acompanha a
+  velocidade, e a patrulha contratada não fica mais para trás.
+- **A taverna usa a busca de lote do haras**, agora com a forma do lote como
+  parâmetro e os candidatos em ordem de distância: 17 lotes a mais e o gerador
+  no mesmo tempo de antes. Haras e pontos de criaturas não mudaram de lugar.
+- **Cocheiro ao lado da taverna**: um só lugar para dormir, morar e viajar.
+- **Viagem para 21 destinos**: páginas de oito, com os visitados e baratos primeiro.
+  O centro da vila visitado já abre a parada, que fica um pouco fora dela.
+- **Retorno com recarga de 10 minutos e 5 s parado**: sem isso, a carroça e o
+  portal perderiam a função. Só a chegada gasta a recarga.
+- **Placa colorida para serviço, desenho solto para lugar**: a família se reconhece
+  antes do símbolo. Os ícones são feitos por código, sem créditos do PixelLab.
+- **Selos de longe, ícones de perto**: com o mundo inteiro na tela, uma cidade
+  tem dois dedos de largura e quinze lojas.
+- **Legenda em coluna própria**: por cima do mapa, tapava parte dele no zoom.
+- **Marcador com clique simples**: o arraste já movia o mapa, então só conta como
+  clique se o mouse andar menos de 5 px. Um marcador por vez, sem lista.

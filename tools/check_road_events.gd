@@ -51,6 +51,7 @@ func _play(_id: String) -> void:
 	if only.is_empty():
 		await _biomes()
 		await _rhythm()
+		await _riding()
 		await _ignore()
 		await _saving()
 	print("começo mais lento: %.1f ms (%s)" % [slowest, slowest_kind])
@@ -595,6 +596,45 @@ func _rhythm() -> void:
 	Events.enabled = false
 	dir.clear()
 	clock.set_hour(10.0)
+
+## A montaria não bloqueia os encontros: o relógio acompanha o passo e quem
+## segue o jogador não fica para trás.
+func _riding() -> void:
+	var mounts := root.get_node("Mounts")
+	var riding: Node = player.get_node("Riding")
+	mounts.owned.assign(["chestnut" if mounts.catalog().has("chestnut") else mounts.catalog().keys()[0]])
+	mounts.active = mounts.owned[0]
+	await _goto(spots.plains[0])
+	_expect(riding.call_mount(), "montado: chama a montaria na estrada")
+	dir._heading = Vector2.ZERO
+	_expect(is_equal_approx(dir.pace(), 1.0), "montado: parado, o relógio anda igual")
+	dir._heading = Vector2.RIGHT
+	_expect(is_equal_approx(dir.pace(), 1.0 + riding.bonus()) and dir.pace() > 1.2, "montado: andando, o relógio acelera (%.2f)" % dir.pace())
+	Events.reset()
+	Events.enabled = true
+	Events.state().wait = 0.1
+	dir._calm = 99.0
+	_expect(await _wait_until(func() -> bool: return dir.current != null, 40.0), "montado: encontro começa sozinho")
+	Events.enabled = false
+	dir.clear()
+	var e: Object = await _start("patrol")
+	if e != null:
+		var soldier: Node = e.people[0]
+		e.phase = "with"
+		for p: Node in e.people:
+			p.route.clear()
+			p.follows = true
+		var far: Vector2i = dir.ring(grid.cell_of(player), 60, 9, 12).back()
+		await _goto(far)
+		if not riding.is_mounted():
+			riding.call_mount()
+		await create_timer(0.6).timeout
+		_expect(soldier.move_speed >= player.get_move_speed() - 1.0 and soldier.move_speed > 180.0, "montado: a escolta corre no passo da montaria (%.0f)" % soldier.move_speed)
+		await _wait_until(func() -> bool: return grid.cell_distance(grid.cell_of(soldier), grid.cell_of(player)) <= 4, 8.0)
+		await create_timer(0.4).timeout
+		_expect(soldier.move_speed < 100.0, "montado: perto, a escolta volta ao passo normal (%.0f)" % soldier.move_speed)
+	dir.clear()
+	riding.dismount()
 
 func _ignore() -> void:
 	# Ninguém viu: some sem contar no dia.

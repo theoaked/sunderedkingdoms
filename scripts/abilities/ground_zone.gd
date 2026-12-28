@@ -34,6 +34,7 @@ var pulses := 0
 var _next := 0.0
 var _serial := 0
 var _props: Array = []
+var _light: Node2D
 
 static func cast(caster: Node, definition: Dictionary, attributes: Stats, dir: Vector2, target: Vector2) -> void:
 	var body := caster as Node2D
@@ -54,9 +55,7 @@ static func cast(caster: Node, definition: Dictionary, attributes: Stats, dir: V
 	zone.global_position = body.global_position
 	if definition.get("at_aim", false):
 		zone.global_position += (target - body.global_position).limit_length(float(definition.get("range", 200.0)))
-	if definition.get("light", false):
-		var c := Arcane.color_of(definition.color)
-		DayLight.add_light(zone, Vector2.ZERO, zone.radius * 1.5, c)
+	zone._light = DayLight.add_light(zone, Vector2.ZERO, zone.radius * 1.5, Color.BLACK)
 	var track := String(definition.get("skill_track", "magic"))
 	if track != "magic":
 		U.play(caster, "play_shoot" if track == "ranged" else "play_attack", dir)
@@ -157,4 +156,6 @@ func _slow(enemy: Node2D) -> void:
 func _draw() -> void:
 	var fade := minf(clampf(age / 0.25, 0.0, 1.0), clampf(left / FADE, 0.0, 1.0))
 	var beat := 1.0 - clampf((age - (_next - float(spell.every))) / float(spell.every), 0.0, 1.0)
+	var intensity := .8 if spell.get("light", false) else .34
+	_light.color = Art.tint(spell) * (intensity * fade * (.65 + beat * .35))
 	Art.zone(self, spell, radius, age, fade, beat, _props)

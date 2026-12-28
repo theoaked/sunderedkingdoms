@@ -34,6 +34,7 @@ extends Node
 ## configuração de projeto `game/vfx/screen_shake = false`.
 
 const DATA_PATH := "res://data/vfx.json"
+const Release := preload("res://scripts/vfx/spell_release.gd")
 const EffectScript := preload("res://scripts/vfx/vfx_effect.gd")
 const AuraScript := preload("res://scripts/vfx/vfx_aura.gd")
 const NumberScript := preload("res://scripts/vfx/damage_number.gd")
@@ -123,6 +124,19 @@ func spell_vfx(spell, phase: String) -> String:
 ## Efeitos padrão de projéteis sem magia (inimigos), por `fx_id`.
 func projectile_vfx(fx_id: String) -> Dictionary:
 	return _projectile_defaults.get(fx_id, {})
+
+func release(id: String, spell: Dictionary, caster: Node2D, dir: Vector2, hand := 1.0) -> Node2D:
+	if _active >= MAX_ACTIVE:
+		return null
+	var parent := _layer("top")
+	if parent == null:
+		return null
+	var fx := Release.new()
+	fx.configure(id, spell, caster, dir, self, hand)
+	parent.add_child(fx)
+	fx.global_position = caster.global_position
+	spawn_count += 1
+	return fx
 
 func spawn(effect_id: String, pos: Vector2, params: Dictionary = {}) -> Node:
 	if effect_id.is_empty() or not _effects.has(effect_id):

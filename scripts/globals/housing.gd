@@ -1,6 +1,7 @@
 extends Node
-## Casas do jogador e quartos de estalagem: o que é dele, o que está
-## mobiliado e em quais camas ele pode dormir.
+## Casas do jogador, quartos de estalagem e taverna, e a residência (para onde
+## o Retorno leva, scripts/world/recall.gd): o que é dele, o que está mobiliado
+## e em quais camas ele pode dormir.
 ##
 ## Os lotes vêm de data/house_furniture.json (gerado por build_overworld).
 ## Uma casa por cidade com corte; a escritura exige as missões da corte.
@@ -30,6 +31,10 @@ var owned: Dictionary = {}
 var lost: Dictionary = {}
 ## Cidade -> minuto do GameClock em que o quarto vence.
 var rents: Dictionary = {}
+## Assentamento cuja taverna é a residência ("" = nenhuma escolhida ainda).
+var residence := ""
+## Segundos de jogo até o Retorno ficar pronto.
+var recall_left := 0.0
 
 var _lots: Dictionary = {}
 
@@ -50,12 +55,17 @@ func house(city: String) -> Dictionary:
 		return {}
 	return {"interior": _rect(lot.interior), "door": _cell(lot.door), "sign": _cell(lot.sign)}
 
-## {rect: Rect2i, beds: Array[Vector2i]} ou {} sem estalagem.
+## {rect: Rect2i, beds: Array[Vector2i], door: Vector2i} ou {} sem estalagem
+## nem taverna.
 func inn(city: String) -> Dictionary:
 	var lot: Dictionary = _lots.get("inns", {}).get(city, {})
 	if lot.is_empty():
 		return {}
-	return {"rect": _rect(lot.rect), "beds": lot.beds.map(_cell)}
+	return {"rect": _rect(lot.rect), "beds": lot.beds.map(_cell), "door": _cell(lot.door)}
+
+## Cidades e vilas com estalagem ou taverna.
+func inns() -> Array:
+	return _lots.get("inns", {}).keys()
 
 ## Cidade cuja casa à venda contém a célula ("" = nenhuma).
 func house_at(cell: Vector2i) -> String:
@@ -66,10 +76,9 @@ func house_at(cell: Vector2i) -> String:
 	return ""
 
 func inn_at(cell: Vector2i) -> String:
-	for city: String in CITIES:
-		var lot := inn(city)
-		if not lot.is_empty() and lot.rect.has_point(cell):
-			return city
+	for place: String in inns():
+		if inn(place).rect.has_point(cell):
+			return place
 	return ""
 
 static func _cell(a: Array) -> Vector2i:
@@ -358,7 +367,7 @@ static func _take_one(slots: Array, item_id: String) -> void:
 # ------------------------------------------------------------------ quarto
 
 func rent_price(city: String) -> int:
-	return 0 if Reputation.free_room(city) else RENTS.get(city, 0)
+	return 0 if Reputation.free_room(city) else int(RENTS.get(city, _lots.get("inns", {}).get(city, {}).get("rent", 0)))
 
 func rented_left(city: String) -> float:
 	return maxf(0.0, float(rents.get(city, 0.0)) - GameClock.minutes)
@@ -369,7 +378,7 @@ func has_room(city: String) -> bool:
 ## Aluga até o meio-dia seguinte. Quem chega de manhã fica até o outro dia.
 func rent(city: String) -> bool:
 	var inv := _inventory()
-	if not RENTS.has(city) or has_room(city) or inv == null or not inv.spend_gold(rent_price(city)):
+	if inn(city).is_empty() or has_room(city) or inv == null or not inv.spend_gold(rent_price(city)):
 		return false
 	rents[city] = GameClock.day() * GameClock.DAY + CHECKOUT_HOUR * 60.0
 	changed.emit(city)
@@ -385,6 +394,20 @@ func bed_refusal(cell: Vector2i) -> String:
 		return "" if has_room(city) else "Alugue um quarto com o estalajadeiro para dormir aqui."
 	return "Esta cama tem dono."
 
+# -------------------------------------------------------------- residência
+
+## Muda a residência. Dá para trocar quantas vezes quiser.
+func set_residence(place: String) -> bool:
+	if inn(place).is_empty():
+		return false
+	residence = place
+	changed.emit(place)
+	return true
+
+## Célula da rua em frente à porta da taverna.
+func doorstep(place: String) -> Vector2i:
+	return inn(place).door + Vector2i.DOWN
+
 # ------------------------------------------------------------------ save
 
 func serialize() -> Dictionary:
@@ -396,7 +419,8 @@ func serialize() -> Dictionary:
 			out.cell = [piece.cell.x, piece.cell.y]
 			list.append(out)
 		homes[city] = {"furniture": list}
-	return {"owned": homes, "rents": rents.duplicate(), "lost": lost.duplicate()}
+	return {"owned": homes, "rents": rents.duplicate(), "lost": lost.duplicate(),
+		"residence": residence, "recall_left": recall_left}
 
 ## Tolerante: móvel desconhecido, repetido ou fora da casa vira item no
 ## banco, com tudo que havia nele.
@@ -404,6 +428,10 @@ func deserialize(data: Dictionary) -> void:
 	owned = {}
 	rents = data.get("rents", {}).duplicate()
 	lost = data.get("lost", {}).duplicate()
+	residence = String(data.get("residence", ""))
+	if inn(residence).is_empty():
+		residence = ""
+	recall_left = maxf(0.0, float(data.get("recall_left", 0.0)))
 	var homes: Dictionary = data.get("owned", {})
 	for city: String in homes:
 		owned[city] = {"furniture": []}

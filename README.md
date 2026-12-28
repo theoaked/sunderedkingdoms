@@ -560,6 +560,7 @@ chefes](#dungeons-e-chefes) e use **F11** até perto da faixa (ou **F12**).
 | `1` `2` `3` `4` `5` | Lançar a magia/habilidade do slot correspondente da barra inferior |
 | `Q` / `R` | **Poção rápida** 1 / 2 (v13). Padrão: melhor poção de vida / de mana da mochila; para escolher, selecione a poção no inventário e aperte "Atalho 1" ou "Atalho 2". Recarga de 1 s compartilhada; também dá para clicar no slot da barra |
 | `F` | **Montaria**: chama a que está equipada ou desce dela. Ver [Montarias](#montarias) |
+| `H` | **Retorno à residência**: leva à taverna onde você mora. Ver [Tavernas e residência](#tavernas-e-residência) |
 | `Tab` | **Travar mira** no inimigo mais perto da mira; de novo = próximo alvo; sem mais alvos = solta (v8). Habilidades "no ponto mirado" (Mimetismo, maldições, armadilhas…) miram o alvo travado |
 | `E` | Interagir com o que estiver mais perto, num dos 8 tiles em volta: NPC (inclusive cocheiro/barqueiro → viagem), corpo, baú ou escada (entrar/sair de dungeon) |
 | `I` | Abrir/fechar o [menu de personagem](#menu-de-personagem-abas) na aba **Inventário** (o jogo **pausa** enquanto o menu está aberto) |
@@ -600,6 +601,10 @@ normal do mouse volta**, para clicar nos botões.
 | Setas ou `W A S D` | Mover a vista |
 | `+` / `-`, `PgUp` / `PgDn` ou roda do mouse | Zoom (a roda aproxima no ponto do cursor) |
 | `Enter`, `Espaço` ou `C` | Centralizar em você |
+| Clique | Pôr o seu marcador ali; clicar nele tira. Só existe um por vez |
+| `G` (`X` no controle) | O mesmo no centro da vista, onde aparece uma cruz |
+| `L` (`L3` no controle) | Mostrar ou esconder a legenda |
+| Mouse sobre um ícone | Nome da loja, do serviço ou de quem dá a missão |
 | Arrastar com o botão esquerdo | Mover a vista |
 | `M` ou `Esc` | Fechar o menu |
 
@@ -616,6 +621,7 @@ Back = Share/Create, Start = Options).
 | `X` / `Y` / `LT` / `LB` / `RB` | Magias dos slots 1 / 2 / 3 / 4 / 5 (`B` fica só para fechar/cancelar) |
 | D-pad `←` / `→` | **Poção rápida** 1 / 2 (v13; nos selos da barra aparecem como `D<` / `D>`) |
 | D-pad `↑` | **Montaria**: chamar ou descer (`D^` na barra) |
+| D-pad `↓` | **Retorno à residência** (`Dv` na barra) |
 | `L3` (apertar o analógico esquerdo) | **Travar mira** (v8): trava no inimigo mais perto do ponto à frente da mira; de novo = próximo; sem mais = solta |
 | `A` | Interagir (NPC, corpo, baú, escada) |
 | `Back` (Select/View) | Menu na aba **Inventário** |
@@ -1568,9 +1574,9 @@ entrando por escada). Visão geral (norte em cima):
 - **Fronteiras entre biomas** (pendências da v9): a borda entre dois
   terrenos é ondulada e pontilhada (camadas de transição por cima do
   chão), em vez de degraus retos.
-- No mapa-múndi (`M`, aba Mapa do menu) cada tipo tem um ícone de cor: cidade dourada,
-  porto azul, ruína cinza, vilarejo claro, acampamento vermelho, dungeon
-  roxa.
+- No mapa-múndi (`M`, aba Mapa do menu) cada tipo tem um desenho: castelo vermelho
+  (cidade), castelo azul com mar (porto), casinhas (vilarejo), colunas (ruína),
+  tenda (acampamento hostil) e gruta (masmorra). A legenda explica todos.
 
 ### Lenhafria (onde o jogo começa)
 
@@ -1608,7 +1614,7 @@ lugar**:
   vá até a clareira nordeste (goblins) e continue pela trilha que sai dela.
   Prompt: "E para entrar na Caverna".
 - Na troca de mapa a tela escurece rapidamente e o nome do lugar aparece no
-  topo. O minimapa mostra as escadas em **ciano**.
+  topo. O minimapa mostra as entradas como uma **gruta** e as escadas de dentro em **ciano**.
 
 ### Encontros ao acaso
 
@@ -1737,11 +1743,12 @@ um bairro ao sul da muralha com três construções:
 
 | Construção | Para que serve |
 |---|---|
-| Estalagem | O estalajadeiro aluga um quarto até o meio-dia seguinte (40 a 160 de ouro). O **comerciante viajante** vende itens de outras cidades, 25% mais caros, com estoque novo a cada dia |
+| Estalagem | O estalajadeiro aluga um quarto até o meio-dia seguinte (40 a 160 de ouro) e faz da cidade a sua residência. O **comerciante viajante** vende itens de outras cidades, 25% mais caros, com estoque novo a cada dia |
 | Casa à venda | Dá para visitar antes. A placa mostra preço e exigências |
 | Carpintaria | 19 móveis no estilo da cidade; a revenda paga metade |
 
-**Dormir** (`E` perto da cama) só funciona no quarto alugado ou em casa própria.
+**Dormir** (`E` perto da cama) só funciona no quarto alugado, em estalagem ou
+taverna, ou em casa própria.
 Você acorda às 6 (de dia, dorme 8 h) com vida, mana e vigor cheios e **+10% de
 XP por 24 horas do jogo**. O sono volta 12 h depois de acordar.
 
@@ -1761,6 +1768,26 @@ giram; `E`, `A` ou o clique colocam. A porta fica sempre livre. Baú e armário
 guardam itens, mostrador, suporte e manequim expõem, cama dorme, lareira e
 luminária iluminam à noite. Tudo vai no save.
 
+## Tavernas e residência
+
+Os 17 vilarejos têm uma **taverna** no estilo do bioma, perto de uma das entradas:
+salão com lareira, balcão e dois quartos (15 a 80 de ouro por noite). O
+**cocheiro** da vila fica ao lado, com a carroça ou o trenó.
+
+Fale com quem cuida da taverna, ou da estalagem numa cidade, e escolha **Fazer de
+… a minha residência**. Dá para mudar quantas vezes quiser, de graça.
+
+**Retorno à residência** é uma habilidade de todo personagem, com lugar próprio no
+fim da barra: `H` no teclado, D-pad `↓` no controle ou clique.
+
+- Fique parado por 5 segundos e você chega à porta da taverna, de qualquer lugar,
+  até de dentro de uma masmorra.
+- Andar, apanhar, atacar ou apertar de novo interrompe sem gastar a recarga.
+- Não funciona com um inimigo atento por perto.
+- Recarga de 10 minutos de jogo, contada a partir da chegada. Vai no save.
+- Não custa ouro nem mana e não adianta o relógio. Quem estava montado chega
+  montado.
+
 ## Montarias
 
 Cada cidade e cada vila tem um haras, com cercado, baias e um tratador. Fale com
@@ -1777,6 +1804,8 @@ venda e o seu personagem montado na que estiver em foco.
   de 3 segundos.
 - Montar desfaz uma transformação em curso.
 - Montaria não entra em construções nem em masmorras.
+- Os [encontros ao acaso](#encontros-ao-acaso) acontecem também a cavalo, na mesma
+  proporção por distância, e quem acompanha você corre no passo da montaria.
 
 | Bioma | Montarias (velocidade a mais, preço em ouro) |
 |---|---|
@@ -1842,14 +1871,14 @@ As Ruínas de Valgelo não têm NPCs.
 **Viagem rápida** (`scripts/world/travel.gd`; dados no bloco `travel` de
 `world_layout.json`):
 
-- **Carroça** entre as 5 cidades grandes (Bastião, Altarrubra, Porto da
-  Bruma, Solmorto, Fortefrio): fale com o cocheiro → "Quero viajar de
-  carroça." → lista com os destinos e o preço.
+- **Carroça** entre as 5 cidades e os 17 vilarejos: fale com o cocheiro →
+  "Quero viajar de carroça." → lista com os destinos e o preço, dos já
+  visitados mais baratos aos ainda fechados ("Outros destinos" vira a página).
 - **Barco** do Porto da Bruma para a Enseada do Sol Poente (sempre aberta)
   e o Cabo Gelado.
 - Preço = base + distância × valor por célula, arredondado a 5 (carroça:
   10 + 0,3/célula; barco: 30 + 0,25/célula).
-- Só aparecem destinos **já visitados** (névoa do mapa-múndi), menos os
+- Só dá para ir a destinos **já visitados** (névoa do mapa-múndi), menos os
   "sempre abertos". A tela escurece e você chega ao lado do cocheiro/
   barqueiro de lá.
 
@@ -1983,10 +2012,19 @@ oculto; até a v7 parte 1 era `M`, e no controle era `L3` até a v8). O mapa
 grande ocupa o maior espaço livre no meio da tela **sem cobrir** orbes,
 barra de magias, tracker, ouro, selo, toasts e barra de chefe (v8):
 
-- ponto branco com seta = você; azul = NPCs; ciano = escadas/saídas;
-  vermelho = mobs normais, prateado = elites, dourado = chefes;
-- **marcador de quest**: um losango na cor da quest (a 1ª do tracker é a
-  maior); se o alvo está fora da área visível, vira uma seta na borda.
+- ponto branco com seta = você; pontos vermelhos = mobs normais, prateados =
+  elites, dourados = chefes;
+- **placas coloridas** = lojas e serviços, cada um com o seu símbolo: roda azul
+  (cocheiro), âncora (barco), caneca (taverna), casa verde (sua residência),
+  ferradura (haras), espadas (armas), escudo (armaduras), frasco (poções),
+  estrela (magia), moeda (banco), pergaminho (guilda), mochila (coureiro),
+  martelo (carpintaria), coroa (corte) e barraca (loja geral);
+- **`!` amarelo** = missão disponível; **`?` verde** = alguém para falar ou a quem
+  entregar. Moradores e guardas sem missão não aparecem;
+- **marcador de quest**: um losango na cor da quest; se o alvo está fora da área
+  visível, vira uma seta na borda;
+- **alfinete vermelho** = o marcador que você pôs no mapa-múndi. Longe dele, o
+  alfinete fica na borda com uma seta para o lado certo. Vai no save.
 - O fundo é a **cor média de cada tile** (v7 parte 2), então dá para ver
   estrada, água, muralha e bioma. No modo grande, o que você ainda não
   visitou fica coberto pela **névoa** (a mesma do mapa-múndi).
@@ -1995,7 +2033,9 @@ barra de magias, tracker, ouro, selo, toasts e barra de chefe (v8):
 [menu](#menu-de-personagem-abas)): o mapa atual inteiro (no mundo,
 os 900 × 600 tiles) com névoa nas áreas não visitadas, nomes dos biomas,
 ícones e nomes dos lugares já visitados, escadas, marcadores de quest e a
-sua posição. Pausa o jogo. Controles na [tabela de
+sua posição. De longe, cada lugar traz selos com a viagem rápida, a sua
+residência e as missões disponíveis; aproximando, aparece um ícone por loja e
+serviço. Pausa o jogo. Controles na [tabela de
 controles](#teclado-e-mouse). A névoa é salva no save (campo `map_fog`).
 
 **Placas dos inimigos**:
@@ -2122,7 +2162,8 @@ corrigido na v7 parte 2).
   tracejada, com o tempo de reposição, quando o grupo se esgota e não há outro.
   Fora do minimapa, uma seta indica a direção. A área não abre a névoa nem
   libera viagens. Cada missão externa tem um grupo com inimigos suficientes.
-- **Veículos**: as oito paradas de viagem têm carroça, trenó ou barco próprio.
+- **Veículos**: toda parada de viagem tem carroça, trenó ou barco; os das cidades e
+  dos portos têm desenho próprio.
 - **Oficina de Duna Partida**: o Coureiro Baltar atende em Duna Partida, a
   leste de Solmorto; Davi assumiu o balcão do Bastião. As seis ampliações de
   dez espaços (até 80) valem em qualquer oficina. Com 80 espaços, Baltar
@@ -2425,7 +2466,8 @@ falhas**, save isolado):
 | `check_hud_v8.gd` | (v8) orbes, vigor, XP, faixa de nível, selo, nada se sobrepõe (com `--shots=` sem `--headless`: prints) | 142 ok |
 | `check_controls_v8.gd` | (v8) ataque padrão, seletor, travar mira, input map sem teclas repetidas | 81 ok |
 | `check_menu_v8.gd` | (v8) menu com abas, inventário, Skills, Missões, loja e saque (com `--shots=`: prints) | 115 ok |
-| `check_road_events.gd` | os 16 encontros do começo ao fim, com cada escolha, ritmo, save no meio e limpeza (com `--shots=`: prints) | 756 ok |
+| `check_road_events.gd` | os 16 encontros do começo ao fim, com cada escolha, ritmo a pé e montado, save no meio e limpeza (com `--shots=`: prints) | 764 ok |
+| `check_homes.gd` | tavernas, cocheiros, residência, Retorno (atalhos, interrupções, recarga, masmorra, save), destinos da viagem, ícones e marcador dos mapas (com `--shots=`: prints) | 626 ok |
 | `check_opening.gd` (e `_mage`, `_monk`, `_archer`, `_direto`) | joga o começo desde o menu: vilarejo, cinco missões, morte antes da cidade, salvar/carregar e a caminhada até o Bastião; `_direto` vai à cidade no nível 1 sem fazer missões | 0 falhas |
 | `check_mounts.gd` | catálogo e arte das 25 montarias, compra, painel, atalhos, velocidade, golpe que desmonta, transformação, casas e masmorras, missões, save e partida antiga (com `--shots=`: prints) | 2283 ok |
 | `check_stables.gd` | os 13 haras: lote, cercado, tratador, placa, animais à mostra e acesso a pé (com `--shots=`: prints) | 190 ok |
@@ -2434,7 +2476,7 @@ falhas**, save isolado):
 | `check_quest_content_<arquivo>.gd` | joga cada missão de `data/quests/<arquivo>.json` do aceite à recompensa e valida os dados. `check_quest_content.gd` joga todas (`--only=<parte do id>` filtra) | 0 falhas |
 | `check_contracts.gd` | joga todas as fichas de `data/contracts.json` | 595 ok |
 | `check_dungeons_v7.gd` | (v7 parte 4) as 11 dungeons: mapa, regiões, população, chefe, baú, entrada e volta (`FromDungeon_<id>`) | 496 ok |
-| `check_cities_v7.gd` | (v7 parte 5) NPCs nas cidades/vilarejos, lojas, carroça e barco (preço, só visitados), confirmação de lendário, F8 (com `--shots=`: prints) | 886 ok |
+| `check_cities_v7.gd` | (v7 parte 5) NPCs nas cidades/vilarejos, lojas, carroça e barco (preço, só visitados), confirmação de lendário, F8 (com `--shots=`: prints) | 2035 ok |
 | `check_skills_v9.gd` | (v9 S) skills, fórmulas, pontos, criação, arquétipo, kit, sem trava de classe, migração v3 → v4 | 258 ok |
 | `check_ui_v9.gd` | (v9 U) árvore livre (16 ramos, busca, filtro, compra), aba Skills, selo (com `--shots=`: prints) | 100 ok |
 | `check_abilities_v9_t1.gd` | (v9 T1) os 8 ramos físicos: cada habilidade lança e faz efeito | 214 ok |
@@ -2648,7 +2690,7 @@ Documentação:
   você **já visitou** (a névoa do mapa-múndi conta). A mana volta se você
   cancelar.
 - **Cocheiro só oferece uma cidade (ou nenhuma)**: a carroça também só vai
-  a cidades já visitadas. Ande (ou teleporte, no modo de teste) até elas
+  a cidades e vilas já visitadas. Ande (ou teleporte, no modo de teste) até elas
   uma vez.
 - **Minha invocação sumiu**: aliados somem ao trocar de mapa (entrar/sair
   de dungeon, viajar), quando o tempo acaba ou quando morrem.

@@ -1,0 +1,274 @@
+{
+	"musgo_cocheiro_greet": {
+		"lines": [
+			"Subiu, sentou, segurou. As raízes da estrada não perdoam quem vai distraído.",
+			"Levo a qualquer cidade ou vila que você já conheça."
+		],
+		"choices": [
+			{
+				"label": "Quero viajar de carroça.",
+				"action": "travel_menu"
+			},
+			{
+				"label": "Hoje não.",
+				"action": "close"
+			}
+		]
+	},
+	"corvos_cocheiro_greet": {
+		"lines": [
+			"A carroça atravessa o vau. Os corvos vêm de graça.",
+			"Diga o lugar. Se você já esteve lá, eu acho o caminho."
+		],
+		"choices": [
+			{
+				"label": "Quero viajar de carroça.",
+				"action": "travel_menu"
+			},
+			{
+				"label": "Hoje não.",
+				"action": "close"
+			}
+		]
+	},
+	"lenhafria_cocheiro_greet": {
+		"lines": [
+			"Vou carregado de lenha e volto carregado de gente. A lenha conversa menos.",
+			"Só paro onde você já pisou. No escuro eu não ponho roda."
+		],
+		"choices": [
+			{
+				"label": "Quero viajar de carroça.",
+				"action": "travel_menu"
+			},
+			{
+				"label": "Hoje não.",
+				"action": "close"
+			}
+		]
+	},
+	"trigal_cocheiro_greet": {
+		"lines": [
+			"Cabe você, a mochila e três sacos de farinha. Os sacos vão na sombra.",
+			"Levo a cidades e vilas que você já conhece."
+		],
+		"choices": [
+			{
+				"label": "Quero viajar de carroça.",
+				"action": "travel_menu"
+			},
+			{
+				"label": "Hoje não.",
+				"action": "close"
+			}
+		]
+	},
+	"vau_sereno_cocheiro_greet": {
+		"lines": [
+			"A estrada daqui é boa. Dá para cochilar, desde que um de nós dois fique acordado.",
+			"Escolha um lugar que você já conheça."
+		],
+		"choices": [
+			{
+				"label": "Quero viajar de carroça.",
+				"action": "travel_menu"
+			},
+			{
+				"label": "Hoje não.",
+				"action": "close"
+			}
+		]
+	},
+	"moinho_cocheiro_greet": {
+		"lines": [
+			"Os cavalos não gostam do rangido do moinho. Quando ele range, eles andam mais.",
+			"Levo a qualquer lugar que você já tenha visitado."
+		],
+		"choices": [
+			{
+				"label": "Quero viajar de carroça.",
+				"action": "travel_menu"
+			},
+			{
+				"label": "Hoje não.",
+				"action": "close"
+			}
+		]
+	},
+	"ponte_cocheiro_greet": {
+		"lines": [
+			"Pela ponte não dá. Por isso existe a carroça.",
+			"Conheço todas as voltas. Você precisa conhecer só o destino."
+		],
+		"choices": [
+			{
+				"label": "Quero viajar de carroça.",
+				"action": "travel_menu"
+			},
+			{
+				"label": "Hoje não.",
+				"action": "close"
+			}
+		]
+	},
+	"cruz_cocheiro_greet": {
+		"lines": [
+			"Levo gente viva. Os outros vão em outra carroça, mais devagar.",
+			"Paro em toda cidade e vila que você já visitou."
+		],
+		"choices": [
+			{
+				"label": "Quero viajar de carroça.",
+				"action": "travel_menu"
+			},
+			{
+				"label": "Hoje não.",
+				"action": "close"
+			}
+		]
+	},
+	"campo_ossos_cocheiro_greet": {
+		"lines": [
+			"Não repare no barulho das rodas. É só cascalho. Quase sempre.",
+			"Escolha um lugar por onde você já passou."
+		],
+		"choices": [
+			{
+				"label": "Quero viajar de carroça.",
+				"action": "travel_menu"
+			},
+			{
+				"label": "Hoje não.",
+				"action": "close"
+			}
+		]
+	},
+	"poco_cocheiro_greet": {
+		"lines": [
+			"Beba antes de subir. Até a próxima sombra é um dia de areia.",
+			"Levo aonde você já esteve. Miragem não conta."
+		],
+		"choices": [
+			{
+				"label": "Quero viajar de carroça.",
+				"action": "travel_menu"
+			},
+			{
+				"label": "Hoje não.",
+				"action": "close"
+			}
+		]
+	},
+	"oasis_cocheiro_greet": {
+		"lines": [
+			"O camelo escolhe o passo, eu escolho a estrada, você escolhe o lugar.",
+			"Só não peça um lugar que você ainda não viu."
+		],
+		"choices": [
+			{
+				"label": "Quero viajar de carroça.",
+				"action": "travel_menu"
+			},
+			{
+				"label": "Hoje não.",
+				"action": "close"
+			}
+		]
+	},
+	"duna_cocheiro_greet": {
+		"lines": [
+			"A estrada muda de lugar toda semana. Eu mudo junto.",
+			"Diga aonde quer ir. Precisa ser um lugar que você já conheça."
+		],
+		"choices": [
+			{
+				"label": "Quero viajar de carroça.",
+				"action": "travel_menu"
+			},
+			{
+				"label": "Hoje não.",
+				"action": "close"
+			}
+		]
+	},
+	"escorpiao_cocheiro_greet": {
+		"lines": [
+			"Já olhei debaixo do banco. Pode sentar.",
+			"Vou a qualquer cidade ou vila que você já visitou."
+		],
+		"choices": [
+			{
+				"label": "Quero viajar de carroça.",
+				"action": "travel_menu"
+			},
+			{
+				"label": "Hoje não.",
+				"action": "close"
+			}
+		]
+	},
+	"pedra_sol_cocheiro_greet": {
+		"lines": [
+			"Saio agora ou só quando a pedra esfriar. Agora é melhor.",
+			"Levo a lugares que você já conhece."
+		],
+		"choices": [
+			{
+				"label": "Quero viajar de carroça.",
+				"action": "travel_menu"
+			},
+			{
+				"label": "Hoje não.",
+				"action": "close"
+			}
+		]
+	},
+	"pinhal_cocheiro_greet": {
+		"lines": [
+			"Tem pele no banco e brasa no balde. Passageiro meu chega com todos os dedos.",
+			"Escolha um lugar por onde você já passou."
+		],
+		"choices": [
+			{
+				"label": "Quero viajar de carroça.",
+				"action": "travel_menu"
+			},
+			{
+				"label": "Hoje não.",
+				"action": "close"
+			}
+		]
+	},
+	"nevasca_cocheiro_greet": {
+		"lines": [
+			"Quando neva assim, sigo o sino. Quando o sino para, sigo o cavalo.",
+			"Só levo a lugares que você já conhece. O cavalo também prefere."
+		],
+		"choices": [
+			{
+				"label": "Quero viajar de carroça.",
+				"action": "travel_menu"
+			},
+			{
+				"label": "Hoje não.",
+				"action": "close"
+			}
+		]
+	},
+	"lareira_cocheiro_greet": {
+		"lines": [
+			"Leve uma brasa no bolso da carroça. Costume da casa.",
+			"Vou a toda cidade e vila que você já tenha visto."
+		],
+		"choices": [
+			{
+				"label": "Quero viajar de carroça.",
+				"action": "travel_menu"
+			},
+			{
+				"label": "Hoje não.",
+				"action": "close"
+			}
+		]
+	}
+}
