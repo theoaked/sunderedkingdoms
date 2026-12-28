@@ -116,6 +116,9 @@ var _base_color: Color
 var _hurt_tween: Tween
 # Config de ataque à distância (`ranged` do mobs.json). Vazio = melee.
 var _ranged: Dictionary = {}
+# Chance de crítico e efeitos do golpe (`crit_chance`, `on_hit` do mobs.json).
+var _crit_chance := 0.0
+var _on_hit: Array = []
 # Lentidão temporária (ice_lance). Multiplica move_speed enquanto ativa.
 var _slow_factor: float = 1.0
 var _slow_time: float = 0.0
@@ -183,6 +186,8 @@ func _apply_mob_config() -> void:
 	attack_cooldown = float(mob.get("attack_cooldown", attack_cooldown))
 	xp_reward = maxi(1, int(round(float(mob.get("xp_reward", xp_reward)) * ratio)))
 	_ranged = mob.get("ranged", {})
+	_crit_chance = float(mob.get("crit_chance", 0.0))
+	_on_hit = mob.get("on_hit", [])
 	stats.defense = int(round(float(mob.get("defense", 0)) * sqrt(ratio)))
 	stats.level = level
 	var max_hp_base := int(mob.get("max_hp", 0))
@@ -443,7 +448,19 @@ func _try_attack(to_target: Vector2) -> void:
 		_visual_call("play_attack", [to_target])
 		melee_fx.play(to_target)
 		if _target.has_node("Stats"):
-			(_target.get_node("Stats") as Stats).take_damage(attack_damage, self)
+			strike(_target, attack_damage)
+
+## Golpe ou projétil deste mob: sorteia o crítico e, se tirou vida, aplica os
+## efeitos do `on_hit` (veneno, lentidão... — ver Ailments).
+func strike(target: Node, damage: int) -> void:
+	var life := target.get_node("Stats") as Stats
+	var crit := _crit_chance > 0.0 and randf() < _crit_chance
+	var before := life.hp
+	life.take_damage(roundi(damage * Stats.CRIT_MULTIPLIER) if crit else damage, self, crit)
+	if crit and life.hp < before and target is Node2D:
+		VFX.spawn("hit_crit", (target as Node2D).global_position, {"dir": (target as Node2D).global_position - global_position})
+	if life.hp < before and not life.is_dead:
+		Ailments.from_mob(_on_hit, damage, target)
 
 ## Um passo do caminho A* até `goal` (o tile do alvo pode estar ocupado por
 ## ele — o caminho termina ao lado). Sem mapa: passo guloso.

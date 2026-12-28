@@ -12,6 +12,26 @@
 				"item_id": "bulwark_bastiao",
 				"price": 230,
 				"rank": 2
+			},
+			{
+				"item_id": "belt_fallen_marker",
+				"price": 310,
+				"rank": 3
+			},
+			{
+				"item_id": "ring_seven_winters",
+				"price": 440,
+				"rank": 4
+			},
+			{
+				"item_id": "helm_open_canopy",
+				"price": 610,
+				"rank": 5
+			},
+			{
+				"item_id": "plate_four_saplings",
+				"price": 850,
+				"rank": 6
 			}
 		]
 	},
@@ -28,6 +48,26 @@
 				"item_id": "trailboots_bastiao",
 				"price": 110,
 				"rank": 2
+			},
+			{
+				"item_id": "belt_five_triggers",
+				"price": 180,
+				"rank": 3
+			},
+			{
+				"item_id": "hood_fifth_light",
+				"price": 280,
+				"rank": 4
+			},
+			{
+				"item_id": "ring_patrol_pair",
+				"price": 410,
+				"rank": 5
+			},
+			{
+				"item_id": "coat_homecoming",
+				"price": 590,
+				"rank": 6
 			}
 		]
 	},
@@ -44,6 +84,26 @@
 				"item_id": "bulwark_altarrubra",
 				"price": 520,
 				"rank": 2
+			},
+			{
+				"item_id": "ring_tenth_hour",
+				"price": 690,
+				"rank": 3
+			},
+			{
+				"item_id": "sash_miller",
+				"price": 890,
+				"rank": 4
+			},
+			{
+				"item_id": "helm_witness",
+				"price": 1180,
+				"rank": 5
+			},
+			{
+				"item_id": "jerkin_wire_handle",
+				"price": 1560,
+				"rank": 6
 			}
 		]
 	},
@@ -60,6 +120,26 @@
 				"item_id": "trailboots_altarrubra",
 				"price": 320,
 				"rank": 2
+			},
+			{
+				"item_id": "belt_first_sheaf",
+				"price": 460,
+				"rank": 3
+			},
+			{
+				"item_id": "ring_hot_furrow",
+				"price": 650,
+				"rank": 4
+			},
+			{
+				"item_id": "pants_scarecrow",
+				"price": 880,
+				"rank": 5
+			},
+			{
+				"item_id": "plate_last_harvest",
+				"price": 1220,
+				"rank": 6
 			}
 		]
 	},
@@ -76,6 +156,26 @@
 				"item_id": "bulwark_porto_bruma",
 				"price": 660,
 				"rank": 2
+			},
+			{
+				"item_id": "belt_royal_pilot",
+				"price": 840,
+				"rank": 3
+			},
+			{
+				"item_id": "ring_quarantine",
+				"price": 1100,
+				"rank": 4
+			},
+			{
+				"item_id": "circlet_veiled_light",
+				"price": 1460,
+				"rank": 5
+			},
+			{
+				"item_id": "coat_dry_ledger",
+				"price": 1960,
+				"rank": 6
 			}
 		]
 	},
@@ -92,6 +192,26 @@
 				"item_id": "trailboots_porto_bruma",
 				"price": 410,
 				"rank": 2
+			},
+			{
+				"item_id": "sash_lower_deck",
+				"price": 550,
+				"rank": 3
+			},
+			{
+				"item_id": "ring_three_houses",
+				"price": 790,
+				"rank": 4
+			},
+			{
+				"item_id": "pants_blue_boat",
+				"price": 1090,
+				"rank": 5
+			},
+			{
+				"item_id": "jacket_sewn_star",
+				"price": 1490,
+				"rank": 6
 			}
 		]
 	},
@@ -108,6 +228,26 @@
 				"item_id": "bulwark_solmorto",
 				"price": 1120,
 				"rank": 2
+			},
+			{
+				"item_id": "belt_three_sluices",
+				"price": 1360,
+				"rank": 3
+			},
+			{
+				"item_id": "ring_word_thirst",
+				"price": 1740,
+				"rank": 4
+			},
+			{
+				"item_id": "crown_fired_clay",
+				"price": 2280,
+				"rank": 5
+			},
+			{
+				"item_id": "robe_kept_name",
+				"price": 2990,
+				"rank": 6
 			}
 		]
 	},
@@ -124,6 +264,26 @@
 				"item_id": "trailboots_solmorto",
 				"price": 730,
 				"rank": 2
+			},
+			{
+				"item_id": "belt_fair_jar",
+				"price": 970,
+				"rank": 3
+			},
+			{
+				"item_id": "ring_seventh_camel",
+				"price": 1320,
+				"rank": 4
+			},
+			{
+				"item_id": "helm_boundary_stone",
+				"price": 1820,
+				"rank": 5
+			},
+			{
+				"item_id": "mail_open_grate",
+				"price": 2490,
+				"rank": 6
 			}
 		]
 	},
@@ -140,6 +300,26 @@
 				"item_id": "bulwark_fortefrio",
 				"price": 2100,
 				"rank": 2
+			},
+			{
+				"item_id": "belt_blue_door",
+				"price": 2540,
+				"rank": 3
+			},
+			{
+				"item_id": "ring_struck_hour",
+				"price": 3250,
+				"rank": 4
+			},
+			{
+				"item_id": "helm_second_sun",
+				"price": 4190,
+				"rank": 5
+			},
+			{
+				"item_id": "plate_two_birthdays",
+				"price": 5560,
+				"rank": 6
 			}
 		]
 	},
@@ -156,6 +336,26 @@
 				"item_id": "trailboots_fortefrio",
 				"price": 1230,
 				"rank": 2
+			},
+			{
+				"item_id": "belt_loaded_die",
+				"price": 1650,
+				"rank": 3
+			},
+			{
+				"item_id": "ring_double_ration",
+				"price": 2260,
+				"rank": 4
+			},
+			{
+				"item_id": "greaves_silent_round",
+				"price": 3080,
+				"rank": 5
+			},
+			{
+				"item_id": "mail_second_toll",
+				"price": 4350,
+				"rank": 6
 			}
 		]
 	}

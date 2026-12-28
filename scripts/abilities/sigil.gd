@@ -57,7 +57,7 @@ func _pulse() -> void:
 			if ally is Node2D and global_position.distance_to(ally.global_position) <= radius:
 				var life := ally.get_node_or_null("Stats") as Stats
 				if life and not life.is_dead:
-					life.heal(amount)
+					life.heal(amount, false)
 	if float(spell.damage) <= 0.0:
 		return
 	var base := float(spell.damage) + U.magic_power(source) * float(spell.gear_scale)
@@ -66,11 +66,11 @@ func _pulse() -> void:
 	for enemy in U.enemies_near(get_tree(), global_position, radius):
 		var dmg := stats.compute_damage(roundi(base), "magic", true, spell.skill)
 		VFX.mark_hit_crit(enemy, stats.last_hit_crit)
-		drained += U.hit(source, enemy, dmg)
+		drained += U.hit(source, enemy, dmg, "", false)
 		if spell.has("slow") and is_instance_valid(enemy) and enemy.has_method("apply_slow"):
 			enemy.apply_slow(float(spell.slow), interval + .3)
 	if drained > 0 and spell.has("drain"):
-		stats.heal(maxi(1, roundi(drained * float(spell.drain) * (1.0 + stats.get_mod("drain_power")))))
+		stats.heal(maxi(1, roundi(drained * float(spell.drain) * (1.0 + stats.get_mod("drain_power")))), false)
 
 func _draw() -> void:
 	var t := clock / interval

@@ -6,6 +6,7 @@ const TAB_ID := "ranks"
 const GREEN := Color("296123")
 const GOLD := Color("ffd75a")
 var _list := VBoxContainer.new()
+var _scroll := ScrollContainer.new()
 var _details := VBoxContainer.new()
 var _buttons := {}
 var _selected := ""
@@ -20,9 +21,15 @@ func _init() -> void:
 	add_child(scroll)
 	_list.size_flags_horizontal = SIZE_EXPAND_FILL
 	scroll.add_child(_list)
+	# Seis postos com peça e privilégio não cabem sempre na altura: a rolagem
+	# acompanha o foco, e cada cartão recebe foco (teclado e controle).
+	_scroll.size_flags_horizontal = SIZE_EXPAND_FILL
+	_scroll.follow_focus = true
+	_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	add_child(_scroll)
 	_details.size_flags_horizontal = SIZE_EXPAND_FILL
-	_details.add_theme_constant_override("separation", 8)
-	add_child(_details)
+	_details.add_theme_constant_override("separation", 6)
+	_scroll.add_child(_details)
 
 func get_tab_content() -> Control:
 	return self
@@ -61,6 +68,8 @@ func _add_faction(id: String) -> void:
 	_buttons[id] = button
 
 func _show_faction(id: String) -> void:
+	if id != _selected:
+		_scroll.scroll_vertical = 0
 	_selected = id
 	for key in _buttons:
 		var button: Button = _buttons[key]
@@ -98,30 +107,7 @@ func _show_faction(id: String) -> void:
 	grid.add_theme_constant_override("v_separation", 8)
 	_details.add_child(grid)
 	for i in quests.size():
-		var perk := Reputation.perk_text(id, i + 1)
-		if not perk.is_empty():
-			_perk(grid, id, i, perk, level)
-			continue
-		var card := PanelContainer.new()
-		card.theme_type_variation = &"InsetPanel"
-		card.size_flags_horizontal = SIZE_EXPAND_FILL
-		grid.add_child(card)
-		var body := VBoxContainer.new()
-		body.size_flags_vertical = SIZE_SHRINK_CENTER
-		card.add_child(body)
-		var row := HBoxContainer.new()
-		body.add_child(row)
-		var rank := _label(row, "Rank %d  ·  %s" % [i + 1, Reputation.rank_name(id, i + 1)], &"HeaderLabel")
-		rank.size_flags_horizontal = SIZE_EXPAND_FILL
-		var unlocked := level >= i + 1
-		var status := _label(row, "Liberado" if unlocked else "Bloqueado", &"MutedLabel")
-		if unlocked:
-			status.add_theme_color_override("font_color", GREEN)
-		var quest := quests[i]
-		_label(body, _caption(quest))
-		for entry: Dictionary in items:
-			if int(entry.rank) == i + 1:
-				_reward(body, entry)
+		_card(grid, id, i, items, level)
 	if id == "court_altarrubra" and level == quests.size() and quests.any(func(q: String) -> bool: return QuestLog.get_status(q) != QuestLog.Status.COMPLETED):
 		_note("[b]Herói de Altarrubra[/b] por proclamação da rainha. Os casos que faltam são opcionais.")
 	if _no_crown(id):
@@ -155,33 +141,56 @@ func _progress(quest: String) -> String:
 		QuestLog.Status.COMPLETED: return "Concluída"
 	return "Opcional" if Reputation.rank("court_altarrubra") == 6 and Reputation.faction_for_quest(quest) == "court_altarrubra" else "A iniciar"
 
-## Posto que dá um privilégio na cidade, em vez de um item.
-func _perk(parent: Control, id: String, i: int, perk: String, level: int) -> void:
+## Um posto: a missão que o dá, a peça que ele abre e, do terceiro em diante,
+## o privilégio na cidade.
+func _card(parent: Control, id: String, i: int, items: Array, level: int) -> void:
+	var unlocked := level >= i + 1
 	var card := PanelContainer.new()
 	card.theme_type_variation = &"InsetPanel"
 	card.size_flags_horizontal = SIZE_EXPAND_FILL
+	card.focus_mode = FOCUS_ALL
+	card.focus_entered.connect(card.set.bind("self_modulate", Color(1.0, 0.86, 0.5)))
+	card.focus_exited.connect(card.set.bind("self_modulate", Color.WHITE))
 	parent.add_child(card)
 	var body := VBoxContainer.new()
-	body.add_theme_constant_override("separation", 0)
+	body.add_theme_constant_override("separation", 1)
 	card.add_child(body)
-	_label(body, "Rank %d  ·  %s" % [i + 1, Reputation.rank_name(id, i + 1)], &"HeaderLabel")
+	var row := HBoxContainer.new()
+	body.add_child(row)
+	var rank := _label(row, "Rank %d  ·  %s" % [i + 1, Reputation.rank_name(id, i + 1)], &"HeaderLabel")
+	rank.size_flags_horizontal = SIZE_EXPAND_FILL
+	var status := _label(row, "Liberado" if unlocked else "Bloqueado", &"MutedLabel")
+	if unlocked:
+		status.add_theme_color_override("font_color", GREEN)
 	var quest: String = Reputation.quest_ids(id)[i]
-	for line: String in [_caption(quest), perk]:
-		var label := _label(body, line, &"MutedLabel" if line != perk else &"")
-		label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		if line == perk and level >= i + 1:
+	_wrap(_label(body, _caption(quest), &"MutedLabel"))
+	for entry: Dictionary in items:
+		if int(entry.rank) == i + 1:
+			_reward(body, entry)
+	var perk := Reputation.perk_text(id, i + 1)
+	if not perk.is_empty():
+		var label := _wrap(_label(body, "Privilégio: " + perk))
+		if unlocked:
 			label.add_theme_color_override("font_color", GREEN)
+
+func _wrap(label: Label) -> Label:
+	label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	return label
 
 func _reward(parent: Control, entry: Dictionary) -> void:
 	var item := String(entry.item_id)
 	var row := HBoxContainer.new()
 	row.add_theme_constant_override("separation", 12)
 	parent.add_child(row)
-	_icon(row, SpriteLookup.for_item(item), 52)
+	_icon(row, SpriteLookup.for_item(item), 48)
 	var description := VBoxContainer.new()
 	description.size_flags_horizontal = SIZE_EXPAND_FILL
 	row.add_child(description)
-	var title := _label(description, ItemDB.get_item(item).name)
+	var top := HBoxContainer.new()
+	description.add_child(top)
+	var title := _wrap(_label(top, ItemDB.get_item(item).name))
+	title.size_flags_horizontal = SIZE_EXPAND_FILL
+	_label(top, "%d ouro" % int(entry.price), &"HeaderLabel")
 	title.add_theme_color_override("font_color", Color(ItemDB.tier_color(item)))
 	var stats := ItemDB.equip_summary(item)
 	if not stats.is_empty():
@@ -192,7 +201,6 @@ func _reward(parent: Control, entry: Dictionary) -> void:
 	effects.scroll_active = false
 	effects.text = "   ".join(ItemEffects.describe_lines(ItemDB.get_effects(item)))
 	description.add_child(effects)
-	_label(row, "%d ouro" % int(entry.price), &"HeaderLabel")
 
 func _label(parent: Control, caption: String, style := &"") -> Label:
 	var label := Label.new()

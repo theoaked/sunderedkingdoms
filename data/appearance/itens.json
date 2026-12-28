@@ -1,0 +1,154 @@
+{
+	"items": {
+		"belt_fallen_marker": {
+			"pl": [
+				"plb_belt_fallen_marker"
+			]
+		},
+		"helm_open_canopy": {
+			"pl": [
+				"plb_helm_open_canopy"
+			]
+		},
+		"plate_four_saplings": {
+			"pl": [
+				"plb_plate_four_saplings"
+			]
+		},
+		"belt_five_triggers": {
+			"pl": [
+				"plb_belt_five_triggers"
+			]
+		},
+		"hood_fifth_light": {
+			"pl": [
+				"plb_hood_fifth_light"
+			]
+		},
+		"coat_homecoming": {
+			"pl": [
+				"plb_coat_homecoming"
+			]
+		},
+		"sash_miller": {
+			"pl": [
+				"plb_sash_miller"
+			]
+		},
+		"helm_witness": {
+			"pl": [
+				"plb_helm_witness"
+			]
+		},
+		"jerkin_wire_handle": {
+			"pl": [
+				"plb_jerkin_wire_handle"
+			]
+		},
+		"belt_first_sheaf": {
+			"pl": [
+				"plb_belt_first_sheaf"
+			]
+		},
+		"pants_scarecrow": {
+			"pl": [
+				"plb_pants_scarecrow"
+			]
+		},
+		"plate_last_harvest": {
+			"pl": [
+				"plb_plate_last_harvest"
+			]
+		},
+		"belt_royal_pilot": {
+			"pl": [
+				"plb_belt_royal_pilot"
+			]
+		},
+		"circlet_veiled_light": {
+			"pl": [
+				"plb_circlet_veiled_light"
+			]
+		},
+		"coat_dry_ledger": {
+			"pl": [
+				"plb_coat_dry_ledger"
+			]
+		},
+		"sash_lower_deck": {
+			"pl": [
+				"plb_sash_lower_deck"
+			]
+		},
+		"pants_blue_boat": {
+			"pl": [
+				"plb_pants_blue_boat"
+			]
+		},
+		"jacket_sewn_star": {
+			"pl": [
+				"plb_jacket_sewn_star"
+			]
+		},
+		"belt_three_sluices": {
+			"pl": [
+				"plb_belt_three_sluices"
+			]
+		},
+		"crown_fired_clay": {
+			"pl": [
+				"plb_crown_fired_clay"
+			]
+		},
+		"robe_kept_name": {
+			"pl": [
+				"plb_robe_kept_name"
+			]
+		},
+		"belt_fair_jar": {
+			"pl": [
+				"plb_belt_fair_jar"
+			]
+		},
+		"helm_boundary_stone": {
+			"pl": [
+				"plb_helm_boundary_stone"
+			]
+		},
+		"mail_open_grate": {
+			"pl": [
+				"plb_mail_open_grate"
+			]
+		},
+		"belt_blue_door": {
+			"pl": [
+				"plb_belt_blue_door"
+			]
+		},
+		"helm_second_sun": {
+			"pl": [
+				"plb_helm_second_sun"
+			]
+		},
+		"plate_two_birthdays": {
+			"pl": [
+				"plb_plate_two_birthdays"
+			]
+		},
+		"belt_loaded_die": {
+			"pl": [
+				"plb_belt_loaded_die"
+			]
+		},
+		"greaves_silent_round": {
+			"pl": [
+				"plb_greaves_silent_round"
+			]
+		},
+		"mail_second_toll": {
+			"pl": [
+				"plb_mail_second_toll"
+			]
+		}
+	}
+}

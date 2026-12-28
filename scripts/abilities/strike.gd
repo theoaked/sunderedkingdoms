@@ -133,7 +133,7 @@ static func _apply(caster: Node, spell: Dictionary, stats: Stats, enemy: Node2D,
 		ItemEffects.apply_burn(enemy, "poison", float(po.get("dps", 4)) * p, float(po.get("duration", 5.0)))
 	var hp := float(spell.get("heal_pct", 0.0))
 	if hp > 0.0 and dealt > 0:
-		stats.heal(maxi(1, int(round(dealt * hp))))
+		stats.heal(maxi(1, int(round(dealt * hp))), false)
 	_steal(caster, spell, enemy)
 
 static func _is_backstab(caster: Node, enemy: Node) -> bool:

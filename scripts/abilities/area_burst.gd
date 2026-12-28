@@ -108,9 +108,9 @@ static func _heal(caster: Node2D, spell: Dictionary, stats: Stats, center: Vecto
 	heal_allies(caster, center, radius, roundi(amount * (1.0 + stats.get_mod("heal_power"))))
 
 ## Cura o dono e os aliados vivos dentro do círculo.
-static func heal_allies(caster: Node2D, center: Vector2, radius: float, amount: int) -> void:
+static func heal_allies(caster: Node2D, center: Vector2, radius: float, amount: int, direct := true) -> void:
 	for ally in [caster] + caster.get_tree().get_nodes_in_group("ally"):
 		if ally is Node2D and center.distance_to(ally.global_position) <= radius:
 			var life := ally.get_node_or_null("Stats") as Stats
 			if life and not life.is_dead and life.hp < life.max_hp:
-				life.heal(maxi(1, amount))
+				life.heal(maxi(1, amount), direct)

@@ -339,6 +339,9 @@ func use_item(index: int) -> void:
 			owner_stats.gain_mana(float(effect["mana"]))
 		if effect.has("stamina"):
 			owner_stats.gain_stamina(float(effect["stamina"]))
+		var gear := ItemTriggers.of(get_parent())
+		if gear and item_data.get("type") == "potion":
+			gear.on_potion(effect)
 	slot["count"] -= 1
 	GameAudio.play_fx("potion", -4)
 	if slot["count"] <= 0:

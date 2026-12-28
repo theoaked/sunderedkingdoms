@@ -112,6 +112,9 @@ def main():
     art.save_appearance(layers)
     for folder, rows in (("items", items), ("shops", shops)):
         (DATA / folder / "reputacao.json").write_text(json.dumps(rows, ensure_ascii=False, indent="\t") + "\n", encoding="utf8", newline="\n")
+    # As ofertas dos postos 3 a 6 entram nos mesmos catálogos.
+    import build_rank_gear
+    build_rank_gear.main()
 
 
 if __name__ == "__main__":

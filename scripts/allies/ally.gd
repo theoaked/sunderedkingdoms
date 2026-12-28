@@ -268,6 +268,9 @@ func _shoot(to: Vector2) -> void:
 	proj.call("setup", to, damage, float(ranged.get("speed", 300.0)), float(ranged.get("range", 240.0)) + 40.0, self, c)
 	U.world_parent(get_tree()).add_child(proj)
 
+func _speed() -> float:
+	return move_speed * maxf(0.1, 1.0 + stats.get_mod("move_speed_pct"))
+
 func _advance_toward(goal: Vector2i, left: float) -> bool:
 	var my := _mover.cell
 	if goal == my:
@@ -276,7 +279,7 @@ func _advance_toward(goal: Vector2i, left: float) -> bool:
 		var d := Grid.move_dir(Vector2(goal - my))
 		if my + d == goal and Grid.is_occupied(goal, self):
 			return false
-		if _mover.try_step(d, move_speed):
+		if _mover.try_step(d, _speed()):
 			if left > 0.0:
 				_mover.tick(left)
 			return true
@@ -290,7 +293,7 @@ func _advance_toward(goal: Vector2i, left: float) -> bool:
 		var nxt: Vector2i = _path[1]
 		if nxt == goal and Grid.is_occupied(goal, self):
 			return false
-		if _mover.try_step(nxt - my, move_speed):
+		if _mover.try_step(nxt - my, _speed()):
 			_path.remove_at(0)
 			if left > 0.0:
 				_mover.tick(left)
@@ -322,14 +325,14 @@ func _tick_pulse(delta: float) -> void:
 				var e: Node2D = near[i]
 				_flash = 1.0
 				U.bolt(global_position + CRYSTAL, e.global_position, Color(0.7, 0.8, 1.0))
-				U.hit(owner_player if is_instance_valid(owner_player) else self, e, damage, "lightning")
+				U.hit(owner_player if is_instance_valid(owner_player) else self, e, damage, "lightning", false)
 		"heal":
 			var amount := int(pulse.get("amount", damage))
 			for n in [owner_player] + get_tree().get_nodes_in_group("ally"):
 				if n is Node2D and is_instance_valid(n) and (n as Node2D).global_position.distance_to(global_position) <= radius:
 					var st := (n as Node).get_node_or_null("Stats")
 					if st and not bool(st.get("is_dead")):
-						st.call("heal", amount)
+						st.call("heal", amount, false)
 			U.spawn_fx("heal_pulse", global_position, {"radius": radius})
 
 # --- Desenho (totem / arma espectral) -------------------------------------------

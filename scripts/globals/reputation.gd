@@ -10,13 +10,13 @@ const CITIES := {
 }
 const COURT := ["Visitante", "Aliado", "Campeão", "Protetor", "Conselheiro", "Guardião", "Herói"]
 const GUILD := ["Aspirante", "Membro", "Veterano", "Batedor", "Capitão", "Mestre", "Grão-mestre"]
-## Os dois primeiros postos liberam itens no intendente. Daí em diante, cada
-## um traz um privilégio na cidade. Posto -> texto da aba Ranks.
+## Cada posto abre uma peça no intendente. Do terceiro em diante vem também um
+## privilégio na cidade. Posto -> texto da aba Ranks.
 const COURT_PERKS := {
-	3: "5% de desconto nas lojas da cidade",
+	3: "5% de desconto na cidade, no tesouro e no arsenal",
 	4: "Quarto de graça na estalagem",
-	5: "10% de desconto nas lojas da cidade",
-	6: "15% de desconto nas lojas da cidade",
+	5: "10% de desconto na cidade, no tesouro e no arsenal",
+	6: "15% de desconto na cidade, no tesouro e no arsenal",
 }
 const GUILD_PERKS := {
 	3: "Contratos do dia pagam 15% a mais",
@@ -92,3 +92,16 @@ func rank_name(id: String, level: int) -> String:
 
 func stock(id: String) -> Array:
 	return ShopDB.rank_catalog(id)
+
+## O que o posto traz, para o aviso de promoção: a peça e, se houver, o
+## privilégio.
+func promotion_text(id: String, level: int) -> String:
+	var lines: Array[String] = []
+	for entry: Dictionary in stock(id):
+		if int(entry.rank) == level:
+			lines.append("Peça nova: " + String(ItemDB.get_item(entry.item_id).name))
+	var perk := perk_text(id, level)
+	if not perk.is_empty():
+		lines.append(perk)
+	# Numa linha só: o aviso divide o alto da tela com a faixa de nível.
+	return "  ·  ".join(lines)

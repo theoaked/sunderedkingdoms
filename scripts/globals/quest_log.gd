@@ -417,9 +417,8 @@ func complete_quest(quest_id: String) -> bool:
 	var faction := Reputation.faction_for_quest(quest_id)
 	if not faction.is_empty():
 		var level := Reputation.rank(faction)
-		var perk := Reputation.perk_text(faction, level)
-		message += "\n%s · %s   —   %s" % [
-			Reputation.title(faction), Reputation.rank_name(faction, level), "Novo item no intendente" if perk.is_empty() else perk]
+		message += "\n%s · %s\n%s" % [
+			Reputation.title(faction), Reputation.rank_name(faction, level), Reputation.promotion_text(faction, level)]
 	EventBus.toast_requested.emit(message)
 	if QuestDB.get_quest(quest_id).get("dynamic", false):
 		var city := String(QuestDB.get_quest(quest_id).get("city", ""))

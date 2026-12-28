@@ -62,7 +62,7 @@ func _process(delta: float) -> void:
 func _mod(key: String) -> float:
 	return float(stats.call("get_mod", key)) if stats else 0.0
 
-func _on_damaged(amount: int, _source: Node) -> void:
+func _on_damaged(amount: int, source: Node) -> void:
 	if stats == null or amount <= 0:
 		return
 	var me := get_parent() as Node2D
@@ -71,6 +71,8 @@ func _on_damaged(amount: int, _source: Node) -> void:
 		stats.hp = mini(int(stats.max_hp), int(stats.hp) + amount)
 		if me:
 			U.spawn_fx("dodge_feather", me.global_position, {"target": me})
+		if source != null:
+			stats.emit_signal("avoided", source)
 		return
 	var shield := clampf(_mod("mana_shield_pct"), 0.0, 0.9)
 	if shield > 0.0:
@@ -96,7 +98,7 @@ func _on_enemy_killed(enemy: Node, _xp: int) -> void:
 		stats.call("gain_mana", km)
 	var kh := _mod("kill_heal")
 	if kh > 0.0:
-		stats.call("heal", int(round(kh)))
+		stats.call("heal", int(round(kh)), false)
 	var chance := clampf(_mod("death_explosion"), 0.0, 1.0)
 	if chance > 0.0 and enemy is Node2D and _explosions_count < EXPLOSIONS_PER_SEC and (force_procs or randf() < chance):
 		_explosions_count += 1
@@ -109,4 +111,4 @@ func _explode(pos: Vector2, dead: Node) -> void:
 	U.spawn_fx("chain_explosion", pos, {"radius": EXPLOSION_RADIUS})
 	var dmg_base := 12.0 + 2.0 * float(stats.get("level"))
 	for e in U.enemies_near(get_tree(), pos, EXPLOSION_RADIUS, [dead]):
-		U.hit(me, e, U.magic_damage(me, stats, {"skill": "elemental"}, dmg_base), "fire")
+		U.hit(me, e, U.magic_damage(me, stats, {"skill": "elemental"}, dmg_base), "fire", false)

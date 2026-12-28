@@ -20,6 +20,15 @@ signal leveled_up(new_level: int)
 ## Modificadores (perks/buffs) mudaram — quem mostra stats derivados
 ## (velocidade, defesa total...) pode redesenhar.
 signal modifiers_changed
+## Golpe ou tique recebido, inclusive o que a barreira segurou: {source, crit,
+## before (vida antes), lost (vida perdida), absorbed}. Sai depois de `damaged`.
+signal hit_taken(info: Dictionary)
+## Um golpe passou sem acertar (rolamento, esquiva).
+signal avoided(source: Node)
+## Cura recebida: {amount (vida de fato recuperada), before, direct}. `direct`
+## = cura inteira de uma vez, sem roubo de vida nem pulsos.
+signal mended(info: Dictionary)
+signal barrier_changed(total: int)
 
 # --- Skills (v9 — personagem sem classe) ---------------------------------------
 ## As 10 skills. Sobem SÓ com pontos (10 na criação, +1 por nível), nunca
@@ -121,7 +130,13 @@ const MAX_COST_REDUCTION := 0.6
 ##  - punch_damage_pct (v14: dano do Soco e das ativas de monge, somado
 ##    ao multiplicador como os outros `_damage_pct`) / punch_speed_pct
 ##    (v14: recarga do Soco ÷ (1 + valor)) — ver scripts/combat/punch.gd
+##  - healing_received_pct: toda cura recebida por `heal`
+##  - skill_cost_pct: custo das habilidades da barra (não vale no ataque padrão)
+##  - stun_resist_pct / slow_resist_pct / root_resist_pct: encurtam o que os
+##    inimigos põem no jogador (Ailments)
 const MODIFIER_KEYS := [
+	"healing_received_pct", "skill_cost_pct",
+	"stun_resist_pct", "slow_resist_pct", "root_resist_pct",
 	"cooldown_reduction_pct",
 	"melee_damage_pct", "ranged_damage_pct", "magic_damage_pct", "crit_chance",
 	"defense", "max_hp", "max_mana", "max_stamina",
@@ -179,6 +194,12 @@ var _perk_mods: Dictionary = {}
 ## (o PerkSystem substitui `_perk_mods` inteiro). Ver ItemEffects.
 var _equip_mods: Dictionary = {}
 var _timed_mods: Array = []
+## Efeitos condicionais dos itens (ItemTriggers). Trocado inteiro, como os de
+## cima, mas não mexe nos máximos: aqui não entram `max_*`.
+var _state_mods: Dictionary = {}
+## Barreiras: origem → {amount, left}. A mesma origem renova a própria.
+var _barriers: Dictionary = {}
+var _heal_fraction := 0.0
 var _hp_regen_acc: float = 0.0
 ## true se o último compute_damage foi crítico (feedback visual/teste).
 var last_hit_crit: bool = false
@@ -190,6 +211,7 @@ func _ready() -> void:
 
 func _process(delta: float) -> void:
 	_tick_timed_mods(delta)
+	_tick_barriers(delta)
 	if mana < max_mana:
 		mana = minf(max_mana, mana + (mana_regen_per_sec + get_mod("mana_regen")) * delta)
 		mana_changed.emit(mana, max_mana)
@@ -209,7 +231,8 @@ func _process(delta: float) -> void:
 
 ## Valor somado de um modificador (perks + buffs ativos). 0 se ausente.
 func get_mod(key: String) -> float:
-	var total := float(_perk_mods.get(key, 0.0)) + float(_equip_mods.get(key, 0.0)) + _skill_mod(key)
+	var total := float(_perk_mods.get(key, 0.0)) + float(_equip_mods.get(key, 0.0)) \
+		+ float(_state_mods.get(key, 0.0)) + _skill_mod(key)
 	for entry: Dictionary in _timed_mods:
 		total += float(entry["mods"].get(key, 0.0))
 	return total
@@ -236,6 +259,71 @@ func set_equip_modifiers(mods: Dictionary) -> void:
 
 func get_equip_modifiers() -> Dictionary:
 	return _equip_mods.duplicate()
+
+func set_state_modifiers(mods: Dictionary) -> void:
+	if mods == _state_mods:
+		return
+	_state_mods = mods.duplicate()
+	modifiers_changed.emit()
+
+func get_state_modifiers() -> Dictionary:
+	return _state_mods.duplicate()
+
+# --- Barreira ----------------------------------------------------------------
+
+## Absorve até `amount` de dano por `duration` s. Chamar de novo com a mesma
+## origem recomeça a barreira dela, sem somar.
+func set_barrier(from: String, amount: int, duration: float) -> void:
+	if is_dead or amount <= 0 or duration <= 0.0:
+		return
+	_barriers[from] = {"amount": amount, "left": duration}
+	barrier_changed.emit(barrier())
+
+func clear_barrier(from: String) -> void:
+	if _barriers.erase(from):
+		barrier_changed.emit(barrier())
+
+func clear_barriers() -> void:
+	if not _barriers.is_empty():
+		_barriers.clear()
+		barrier_changed.emit(0)
+
+func barrier() -> int:
+	var total := 0
+	for b: Dictionary in _barriers.values():
+		total += int(b.amount)
+	return total
+
+## Segundos até a última barreira acabar.
+func barrier_left() -> float:
+	var left := 0.0
+	for b: Dictionary in _barriers.values():
+		left = maxf(left, float(b.left))
+	return left
+
+func _tick_barriers(delta: float) -> void:
+	if _barriers.is_empty():
+		return
+	for from: String in _barriers.keys():
+		_barriers[from].left -= delta
+		if _barriers[from].left <= 0.0:
+			clear_barrier(from)
+
+## Gasta primeiro a barreira que acaba antes. Devolve quanto foi absorvido.
+func _absorb(amount: int) -> int:
+	if _barriers.is_empty():
+		return 0
+	var order := _barriers.keys()
+	order.sort_custom(func(a: String, b: String) -> bool: return _barriers[a].left < _barriers[b].left)
+	var rest := amount
+	for from: String in order:
+		var used := mini(rest, int(_barriers[from].amount))
+		_barriers[from].amount -= used
+		rest -= used
+		if _barriers[from].amount <= 0:
+			_barriers.erase(from)
+	barrier_changed.emit(barrier())
+	return amount - rest
 
 ## Modificadores permanentes atuais (cópia) — pra UI/testes.
 func get_modifiers() -> Dictionary:
@@ -302,11 +390,13 @@ func refresh() -> void:
 	stamina_changed.emit(stamina, max_stamina)
 	xp_changed.emit(xp, level)
 
-func take_damage(amount: int, source: Node = null) -> void:
+func take_damage(amount: int, source: Node = null, crit := false) -> void:
 	if is_dead or amount <= 0:
 		return
 	# v10: quadros de invencibilidade (rolamento do player).
 	if invulnerable:
+		if source != null:
+			avoided.emit(source)
 		return
 	# Modo de teste (F12): player imortal e golpe dele mata na hora.
 	if DebugMode.godmode:
@@ -318,26 +408,48 @@ func take_damage(amount: int, source: Node = null) -> void:
 			amount = mitigate(amount)
 	else:
 		amount = mitigate(amount)
-	var actual := mini(hp, amount)
-	hp -= actual
-	damaged.emit(actual, source)
-	hp_changed.emit(hp, max_hp)
+	var before := hp
+	var absorbed := _absorb(amount)
+	var actual := mini(hp, amount - absorbed)
+	if actual > 0:
+		hp -= actual
+		damaged.emit(actual, source)
+		hp_changed.emit(hp, max_hp)
 	if hp == 0:
 		is_dead = true
+		clear_barriers()
 		died.emit()
+		return
+	# Quem ouve `damaged` pode ter devolvido vida (esquiva, escudo de mana).
+	hit_taken.emit({"source": source, "crit": crit, "before": before, "lost": maxi(0, before - hp), "absorbed": absorbed})
 
 ## v10: enquanto true, `take_damage` ignora todo dano (rolamento).
 var invulnerable := false
 
-func heal(amount: int) -> void:
+## `direct` = false para roubo de vida, pulsos e curas dadas por itens.
+func heal(amount: int, direct := true) -> void:
 	if amount <= 0 or hp >= max_hp:
 		return
+	var bonus := get_mod("healing_received_pct")
+	if bonus > 0.0:
+		# A sobra de cada cura conta na próxima: 5% de um pulso de 6 não some.
+		var total := amount * (1.0 + bonus) + _heal_fraction
+		amount = floori(total + 0.0001)
+		_heal_fraction = maxf(0.0, total - amount)
+	mend(amount, direct)
+
+## Cura exata, sem o bônus de cura recebida.
+func mend(amount: int, direct := false) -> void:
+	if amount <= 0 or hp >= max_hp:
+		return
+	var before := hp
 	var actual := mini(max_hp - hp, amount)
 	hp += actual
 	healed.emit(actual)
 	hp_changed.emit(hp, max_hp)
 	if hp > 0:
 		is_dead = false
+	mended.emit({"amount": actual, "before": before, "direct": direct})
 
 ## Barras cheias e vivo de novo (sono, renascimento).
 func restore_full() -> void:
@@ -346,6 +458,7 @@ func restore_full() -> void:
 	stamina = max_stamina
 	is_dead = false
 	invulnerable = false
+	clear_barriers()
 	refresh()
 
 ## Tira os efeitos temporários que pioram algum atributo.
@@ -390,6 +503,10 @@ func mitigate(amount: int) -> int:
 	if red > 0.0:
 		amount = maxi(1, int(round(amount * (1.0 - red))))
 	return amount
+
+## Dano que, depois da defesa, sobra `amount` (queimadura, repetição de golpe).
+func past_defense(amount: int) -> int:
+	return amount + floori(get_total_defense() * DEFENSE_REDUCTION_PER_POINT)
 
 func spend_stamina(amount: float) -> bool:
 	if DebugMode.godmode and DebugMode.is_player(self):
@@ -667,6 +784,7 @@ func apply_class_stats(stats_dict: Dictionary, per_level: Dictionary = {}) -> vo
 	_stamina_per_level = float(per_level.get("max_stamina", 0.0))
 	_has_growth = true
 	_timed_mods.clear()
+	clear_barriers()
 	_recompute_max_stats()
 	hp = max_hp
 	mana = max_mana
@@ -702,6 +820,7 @@ func serialize() -> Dictionary:
 	}
 
 func deserialize(data: Dictionary) -> void:
+	clear_barriers()
 	# Level primeiro: os máximos dependem dele, e hp/mana salvos podem ser
 	# maiores que o máximo do level 1.
 	xp = int(data.get("xp", 0))

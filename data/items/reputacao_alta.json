@@ -1,0 +1,1027 @@
+{
+	"belt_fallen_marker": {
+		"name": "Cinto do Marco Deitado",
+		"description": "A fivela é uma carroça apontando para o lado errado.",
+		"type": "belt",
+		"stack": false,
+		"value": 155,
+		"faction": "court_bastiao",
+		"biome": "forest",
+		"rarity": "rare",
+		"equip": {
+			"slot": "belt",
+			"defense": 1
+		},
+		"effects": [
+			{
+				"type": "passive",
+				"mods": {
+					"max_hp": 14
+				}
+			},
+			{
+				"type": "trigger",
+				"on": "rooted",
+				"in_combat": true,
+				"once": true,
+				"do": {
+					"shorten_pct": 0.3
+				},
+				"cooldown": 25
+			}
+		]
+	},
+	"ring_seven_winters": {
+		"name": "Anel dos Sete Invernos",
+		"description": "Há sete círculos no aro e só seis na sombra.",
+		"type": "ring",
+		"stack": false,
+		"value": 220,
+		"faction": "court_bastiao",
+		"biome": "forest",
+		"rarity": "rare",
+		"equip": {
+			"slot": "ring"
+		},
+		"effects": [
+			{
+				"type": "passive",
+				"mods": {
+					"max_mana": 12
+				}
+			},
+			{
+				"type": "trigger",
+				"on": "safe",
+				"after": 7,
+				"do": {
+					"mana": 2
+				}
+			}
+		]
+	},
+	"helm_open_canopy": {
+		"name": "Elmo da Copa Aberta",
+		"description": "Os recortes deixam passar as abelhas da Anciã.",
+		"type": "helmet",
+		"stack": false,
+		"value": 305,
+		"faction": "court_bastiao",
+		"biome": "forest",
+		"rarity": "epic",
+		"equip": {
+			"slot": "helmet",
+			"defense": 3
+		},
+		"effects": [
+			{
+				"type": "while",
+				"hp_below": 0.5,
+				"mods": {
+					"healing_received_pct": 0.08
+				}
+			}
+		]
+	},
+	"plate_four_saplings": {
+		"name": "Couraça das Quatro Mudas",
+		"description": "Um ramo de cada portão, enxertado na mesma peça.",
+		"type": "armor",
+		"stack": false,
+		"value": 425,
+		"faction": "court_bastiao",
+		"biome": "forest",
+		"rarity": "epic",
+		"equip": {
+			"slot": "armor",
+			"defense": 5
+		},
+		"effects": [
+			{
+				"type": "trigger",
+				"on": "hurt",
+				"hp_below": 0.3,
+				"do": {
+					"barrier": 22,
+					"time": 5
+				},
+				"cooldown": 45
+			}
+		]
+	},
+	"belt_five_triggers": {
+		"name": "Cinto dos Cinco Gatilhos",
+		"description": "Bia exige que o aprendiz saiba desmontar a fivela de olhos fechados.",
+		"type": "belt",
+		"stack": false,
+		"value": 90,
+		"faction": "market_guilda_bastiao",
+		"biome": "forest",
+		"rarity": "rare",
+		"equip": {
+			"slot": "belt",
+			"defense": 1
+		},
+		"effects": [
+			{
+				"type": "passive",
+				"mods": {
+					"max_stamina": 8,
+					"ranged_damage_pct": 0.03
+				}
+			}
+		]
+	},
+	"hood_fifth_light": {
+		"name": "Capuz da Quinta Luz",
+		"description": "O forro reflete a luz de uma fogueira escondida.",
+		"type": "helmet",
+		"stack": false,
+		"value": 140,
+		"faction": "market_guilda_bastiao",
+		"biome": "forest",
+		"rarity": "rare",
+		"equip": {
+			"slot": "helmet",
+			"defense": 2
+		},
+		"effects": [
+			{
+				"type": "strike",
+				"full_hp": true,
+				"pct": 0.08
+			}
+		]
+	},
+	"ring_patrol_pair": {
+		"name": "Elo da Dupla de Ronda",
+		"description": "Cada anel tem a metade de uma palavra.",
+		"type": "ring",
+		"stack": false,
+		"value": 205,
+		"faction": "market_guilda_bastiao",
+		"biome": "forest",
+		"rarity": "epic",
+		"equip": {
+			"slot": "ring"
+		},
+		"effects": [
+			{
+				"type": "passive",
+				"mods": {
+					"crit_chance": 0.02
+				}
+			},
+			{
+				"type": "while",
+				"ally_near": 96,
+				"share": true,
+				"mods": {
+					"move_speed_pct": 0.02
+				}
+			}
+		]
+	},
+	"coat_homecoming": {
+		"name": "Casaco do Regresso",
+		"description": "Dois bolsos internos para devolver as talhas.",
+		"type": "armor",
+		"stack": false,
+		"value": 295,
+		"faction": "market_guilda_bastiao",
+		"biome": "forest",
+		"rarity": "epic",
+		"equip": {
+			"slot": "armor",
+			"defense": 4
+		},
+		"effects": [
+			{
+				"type": "trigger",
+				"on": "dash",
+				"roll": true,
+				"do": {
+					"stamina": 5
+				},
+				"cooldown": 8
+			}
+		]
+	},
+	"ring_tenth_hour": {
+		"name": "Anel da Décima Hora",
+		"description": "O interior do aro guarda os nós da corda do sino.",
+		"type": "ring",
+		"stack": false,
+		"value": 345,
+		"faction": "court_altarrubra",
+		"biome": "plains",
+		"rarity": "rare",
+		"equip": {
+			"slot": "ring"
+		},
+		"effects": [
+			{
+				"type": "passive",
+				"mods": {
+					"max_hp": 18
+				}
+			},
+			{
+				"type": "trigger",
+				"on": "hit",
+				"every": 10,
+				"do": {
+					"mods": {
+						"skill_cost_pct": 0.1
+					},
+					"time": 6,
+					"until": "skill"
+				}
+			}
+		]
+	},
+	"sash_miller": {
+		"name": "Faixa da Moleira",
+		"description": "Dalva pesou a fivela diante das duas viúvas.",
+		"type": "belt",
+		"stack": false,
+		"value": 445,
+		"faction": "court_altarrubra",
+		"biome": "plains",
+		"rarity": "rare",
+		"equip": {
+			"slot": "belt",
+			"defense": 1
+		},
+		"effects": [
+			{
+				"type": "passive",
+				"mods": {
+					"max_stamina": 14,
+					"healing_received_pct": 0.05
+				}
+			}
+		]
+	},
+	"helm_witness": {
+		"name": "Elmo da Testemunha",
+		"description": "A viseira abre por dentro. Inês fez questão disso.",
+		"type": "helmet",
+		"stack": false,
+		"value": 590,
+		"faction": "court_altarrubra",
+		"biome": "plains",
+		"rarity": "epic",
+		"equip": {
+			"slot": "helmet",
+			"defense": 4
+		},
+		"effects": [
+			{
+				"type": "passive",
+				"mods": {
+					"stun_resist_pct": 0.12
+				}
+			}
+		]
+	},
+	"jerkin_wire_handle": {
+		"name": "Gibão da Alça de Arame",
+		"description": "Por ordem de Dália, as duas pontas ficam dobradas para dentro.",
+		"type": "armor",
+		"stack": false,
+		"value": 780,
+		"faction": "court_altarrubra",
+		"biome": "plains",
+		"rarity": "epic",
+		"equip": {
+			"slot": "armor",
+			"defense": 7
+		},
+		"effects": [
+			{
+				"type": "trigger",
+				"on": "potion",
+				"do": {
+					"barrier": 28,
+					"time": 4
+				},
+				"cooldown": 30
+			}
+		]
+	},
+	"belt_first_sheaf": {
+		"name": "Cinto do Primeiro Feixe",
+		"description": "A palha é da parte guardada para os que ainda vão nascer.",
+		"type": "belt",
+		"stack": false,
+		"value": 230,
+		"faction": "market_guilda_altarrubra",
+		"biome": "plains",
+		"rarity": "rare",
+		"equip": {
+			"slot": "belt",
+			"defense": 1
+		},
+		"effects": [
+			{
+				"type": "passive",
+				"mods": {
+					"max_hp": 16,
+					"melee_damage_pct": 0.03
+				}
+			}
+		]
+	},
+	"ring_hot_furrow": {
+		"name": "Anel do Sulco Quente",
+		"description": "O metal esquenta quando o trigo amadurece.",
+		"type": "ring",
+		"stack": false,
+		"value": 325,
+		"faction": "market_guilda_altarrubra",
+		"biome": "plains",
+		"rarity": "rare",
+		"equip": {
+			"slot": "ring"
+		},
+		"effects": [
+			{
+				"type": "passive",
+				"mods": {
+					"crit_chance": 0.03
+				}
+			},
+			{
+				"type": "trigger",
+				"on": "hit",
+				"crit": true,
+				"do": {
+					"stamina": 3
+				},
+				"cooldown": 5
+			}
+		]
+	},
+	"pants_scarecrow": {
+		"name": "Calças do Espantalho",
+		"description": "Os remendos têm a forma de pequenas asas pretas.",
+		"type": "legs",
+		"stack": false,
+		"value": 440,
+		"faction": "market_guilda_altarrubra",
+		"biome": "plains",
+		"rarity": "epic",
+		"equip": {
+			"slot": "legs",
+			"defense": 3
+		},
+		"effects": [
+			{
+				"type": "passive",
+				"mods": {
+					"slow_resist_pct": 0.1
+				}
+			}
+		]
+	},
+	"plate_last_harvest": {
+		"name": "Peitoral da Última Ceifa",
+		"description": "O bolso quadrado acomoda a primeira fatia da festa.",
+		"type": "armor",
+		"stack": false,
+		"value": 610,
+		"faction": "market_guilda_altarrubra",
+		"biome": "plains",
+		"rarity": "epic",
+		"equip": {
+			"slot": "armor",
+			"defense": 6
+		},
+		"effects": [
+			{
+				"type": "trigger",
+				"on": "hit",
+				"kill": true,
+				"do": {
+					"heal_pct": 0.04
+				},
+				"cooldown": 12
+			}
+		]
+	},
+	"belt_royal_pilot": {
+		"name": "Cinturão do Prático Real",
+		"description": "O apito é de prata maciça e não tem abertura.",
+		"type": "belt",
+		"stack": false,
+		"value": 420,
+		"faction": "court_porto_bruma",
+		"biome": "plains",
+		"rarity": "rare",
+		"equip": {
+			"slot": "belt",
+			"defense": 1
+		},
+		"effects": [
+			{
+				"type": "passive",
+				"mods": {
+					"max_mana": 16,
+					"move_speed_pct": 0.03
+				}
+			}
+		]
+	},
+	"ring_quarantine": {
+		"name": "Sinete da Quarentena",
+		"description": "O rosto do rei olha para o mar.",
+		"type": "ring",
+		"stack": false,
+		"value": 550,
+		"faction": "court_porto_bruma",
+		"biome": "plains",
+		"rarity": "rare",
+		"equip": {
+			"slot": "ring"
+		},
+		"effects": [
+			{
+				"type": "passive",
+				"mods": {
+					"magic_damage_pct": 0.04
+				}
+			},
+			{
+				"type": "trigger",
+				"on": "healed",
+				"do": {
+					"cure": "poison"
+				},
+				"cooldown": 30
+			}
+		]
+	},
+	"circlet_veiled_light": {
+		"name": "Diadema da Luz Encoberta",
+		"description": "Uma lâmina de latão cobre o cristal ao menor toque.",
+		"type": "helmet",
+		"stack": false,
+		"value": 730,
+		"faction": "court_porto_bruma",
+		"biome": "plains",
+		"rarity": "epic",
+		"equip": {
+			"slot": "helmet",
+			"defense": 4,
+			"magic_power": 5
+		},
+		"effects": [
+			{
+				"type": "passive",
+				"mods": {
+					"cost_reduction_pct": 0.03
+				}
+			}
+		]
+	},
+	"coat_dry_ledger": {
+		"name": "Casaca do Livro Seco",
+		"description": "As costuras seguem a caligrafia de Alda.",
+		"type": "armor",
+		"stack": false,
+		"value": 980,
+		"faction": "court_porto_bruma",
+		"biome": "plains",
+		"rarity": "epic",
+		"equip": {
+			"slot": "armor",
+			"defense": 7
+		},
+		"effects": [
+			{
+				"type": "trigger",
+				"on": "spend",
+				"every": 60,
+				"in_combat": true,
+				"do": {
+					"mana": 8
+				},
+				"cooldown": 15
+			}
+		]
+	},
+	"sash_lower_deck": {
+		"name": "Faixa do Convés Baixo",
+		"description": "Marejada a usa para prender as mangas antes de remar.",
+		"type": "belt",
+		"stack": false,
+		"value": 275,
+		"faction": "market_guilda_porto_bruma",
+		"biome": "plains",
+		"rarity": "rare",
+		"equip": {
+			"slot": "belt",
+			"defense": 1
+		},
+		"effects": [
+			{
+				"type": "passive",
+				"mods": {
+					"max_stamina": 12,
+					"ranged_damage_pct": 0.04
+				}
+			}
+		]
+	},
+	"ring_three_houses": {
+		"name": "Argola das Três Casas",
+		"description": "A marca de cada família ocupa um terço do aro.",
+		"type": "ring",
+		"stack": false,
+		"value": 395,
+		"faction": "market_guilda_porto_bruma",
+		"biome": "plains",
+		"rarity": "rare",
+		"equip": {
+			"slot": "ring"
+		},
+		"effects": [
+			{
+				"type": "passive",
+				"mods": {
+					"crit_chance": 0.03
+				}
+			},
+			{
+				"type": "trigger",
+				"on": "hit",
+				"targets": 3,
+				"within": 5,
+				"do": {
+					"stamina": 6
+				},
+				"cooldown": 12
+			}
+		]
+	},
+	"pants_blue_boat": {
+		"name": "Calças do Bote Azul",
+		"description": "Um pedaço da vela serve de forro.",
+		"type": "legs",
+		"stack": false,
+		"value": 545,
+		"faction": "market_guilda_porto_bruma",
+		"biome": "plains",
+		"rarity": "epic",
+		"equip": {
+			"slot": "legs",
+			"defense": 4
+		},
+		"effects": [
+			{
+				"type": "trigger",
+				"on": "dash",
+				"do": {
+					"mods": {
+						"move_speed_pct": 0.08
+					},
+					"time": 2
+				},
+				"cooldown": 8
+			}
+		]
+	},
+	"jacket_sewn_star": {
+		"name": "Jaqueta da Estrela Cosida",
+		"description": "O último ponto do bordado pertence a quem veste a peça.",
+		"type": "armor",
+		"stack": false,
+		"value": 745,
+		"faction": "market_guilda_porto_bruma",
+		"biome": "plains",
+		"rarity": "epic",
+		"equip": {
+			"slot": "armor",
+			"defense": 6
+		},
+		"effects": [
+			{
+				"type": "strike",
+				"projectile": true,
+				"still": 2,
+				"pct": 0.12,
+				"cooldown": 5
+			}
+		]
+	},
+	"belt_three_sluices": {
+		"name": "Cinto das Três Comportas",
+		"description": "A lingueta desliza entre três encaixes de barro.",
+		"type": "belt",
+		"stack": false,
+		"value": 680,
+		"faction": "court_solmorto",
+		"biome": "desert",
+		"rarity": "rare",
+		"equip": {
+			"slot": "belt",
+			"defense": 1
+		},
+		"effects": [
+			{
+				"type": "passive",
+				"mods": {
+					"max_mana": 22,
+					"mana_regen": 0.45
+				}
+			}
+		]
+	},
+	"ring_word_thirst": {
+		"name": "Anel da Palavra Sede",
+		"description": "Uma gota escura corre por baixo do esmalte.",
+		"type": "ring",
+		"stack": false,
+		"value": 870,
+		"faction": "court_solmorto",
+		"biome": "desert",
+		"rarity": "rare",
+		"equip": {
+			"slot": "ring"
+		},
+		"effects": [
+			{
+				"type": "passive",
+				"mods": {
+					"magic_damage_pct": 0.05
+				}
+			},
+			{
+				"type": "while",
+				"mana_below": 0.25,
+				"mods": {
+					"cost_reduction_pct": 0.05
+				}
+			}
+		]
+	},
+	"crown_fired_clay": {
+		"name": "Coroa de Barro Cozido",
+		"description": "Daro gravou um polegar no lugar da pedra preciosa.",
+		"type": "helmet",
+		"stack": false,
+		"value": 1140,
+		"faction": "court_solmorto",
+		"biome": "desert",
+		"rarity": "epic",
+		"equip": {
+			"slot": "helmet",
+			"defense": 5,
+			"magic_power": 6
+		},
+		"effects": [
+			{
+				"type": "passive",
+				"mods": {
+					"max_hp": 20
+				}
+			}
+		]
+	},
+	"robe_kept_name": {
+		"name": "Veste do Nome Guardado",
+		"description": "A fita da gola pode ser bordada ou permanecer vazia.",
+		"type": "armor",
+		"stack": false,
+		"value": 1495,
+		"faction": "court_solmorto",
+		"biome": "desert",
+		"rarity": "epic",
+		"equip": {
+			"slot": "armor",
+			"defense": 9
+		},
+		"effects": [
+			{
+				"type": "trigger",
+				"on": "heal_cast",
+				"do": {
+					"barrier": 38,
+					"time": 5
+				},
+				"cooldown": 20
+			}
+		]
+	},
+	"belt_fair_jar": {
+		"name": "Cinto do Jarro Justo",
+		"description": "Os pesos do mestre ficam à vista de quem bebe.",
+		"type": "belt",
+		"stack": false,
+		"value": 485,
+		"faction": "market_guilda_solmorto",
+		"biome": "desert",
+		"rarity": "rare",
+		"equip": {
+			"slot": "belt",
+			"defense": 1
+		},
+		"effects": [
+			{
+				"type": "passive",
+				"mods": {
+					"max_stamina": 18,
+					"healing_received_pct": 0.04
+				}
+			}
+		]
+	},
+	"ring_seventh_camel": {
+		"name": "Aro do Sétimo Camelo",
+		"description": "Um guizo abafado com lã de caravana.",
+		"type": "ring",
+		"stack": false,
+		"value": 660,
+		"faction": "market_guilda_solmorto",
+		"biome": "desert",
+		"rarity": "rare",
+		"equip": {
+			"slot": "ring"
+		},
+		"effects": [
+			{
+				"type": "passive",
+				"mods": {
+					"max_hp": 24
+				}
+			},
+			{
+				"type": "trigger",
+				"on": "crit_taken",
+				"do": {
+					"mods": {
+						"damage_reduction_pct": 0.12
+					},
+					"time": 3
+				},
+				"cooldown": 25
+			}
+		]
+	},
+	"helm_boundary_stone": {
+		"name": "Elmo da Pedra do Limite",
+		"description": "A abertura lateral permite ouvir os dois lados de uma conversa.",
+		"type": "helmet",
+		"stack": false,
+		"value": 910,
+		"faction": "market_guilda_solmorto",
+		"biome": "desert",
+		"rarity": "epic",
+		"equip": {
+			"slot": "helmet",
+			"defense": 5
+		},
+		"effects": [
+			{
+				"type": "trigger",
+				"on": "block",
+				"do": {
+					"stamina": 6
+				},
+				"cooldown": 6
+			}
+		]
+	},
+	"mail_open_grate": {
+		"name": "Cota da Grade Aberta",
+		"description": "A malha forma uma abertura do tamanho de uma mão.",
+		"type": "armor",
+		"stack": false,
+		"value": 1245,
+		"faction": "market_guilda_solmorto",
+		"biome": "desert",
+		"rarity": "epic",
+		"equip": {
+			"slot": "armor",
+			"defense": 9
+		},
+		"effects": [
+			{
+				"type": "trigger",
+				"on": "hurt",
+				"hp_below": 0.25,
+				"once": true,
+				"do": {
+					"heal_pct": 0.08,
+					"over": 4
+				},
+				"cooldown": 45
+			}
+		]
+	},
+	"belt_blue_door": {
+		"name": "Cinturão da Porta Azul",
+		"description": "Ingrid escolheu a cor da fivela sem consultar a rainha.",
+		"type": "belt",
+		"stack": false,
+		"value": 1270,
+		"faction": "court_fortefrio",
+		"biome": "snow",
+		"rarity": "rare",
+		"equip": {
+			"slot": "belt",
+			"defense": 2
+		},
+		"effects": [
+			{
+				"type": "passive",
+				"mods": {
+					"max_hp": 35,
+					"healing_received_pct": 0.05
+				}
+			}
+		]
+	},
+	"ring_struck_hour": {
+		"name": "Anel da Hora Riscada",
+		"description": "Por um instante ao amanhecer, a gravação fica legível.",
+		"type": "ring",
+		"stack": false,
+		"value": 1625,
+		"faction": "court_fortefrio",
+		"biome": "snow",
+		"rarity": "rare",
+		"equip": {
+			"slot": "ring"
+		},
+		"effects": [
+			{
+				"type": "passive",
+				"mods": {
+					"max_mana": 24
+				}
+			},
+			{
+				"type": "trigger",
+				"on": "stun_end",
+				"do": {
+					"barrier": 36,
+					"time": 4
+				},
+				"cooldown": 24
+			}
+		]
+	},
+	"helm_second_sun": {
+		"name": "Elmo do Segundo Sol",
+		"description": "A luz atravessa uma escama partida ao meio.",
+		"type": "helmet",
+		"stack": false,
+		"value": 2095,
+		"faction": "court_fortefrio",
+		"biome": "snow",
+		"rarity": "epic",
+		"equip": {
+			"slot": "helmet",
+			"defense": 7,
+			"magic_power": 7
+		},
+		"effects": [
+			{
+				"type": "passive",
+				"mods": {
+					"damage_reduction_pct": 0.04
+				}
+			}
+		]
+	},
+	"plate_two_birthdays": {
+		"name": "Armadura dos Dois Aniversários",
+		"description": "A parteira fez dois pontos azuis sobre o coração.",
+		"type": "armor",
+		"stack": false,
+		"value": 2780,
+		"faction": "court_fortefrio",
+		"biome": "snow",
+		"rarity": "epic",
+		"equip": {
+			"slot": "armor",
+			"defense": 12
+		},
+		"effects": [
+			{
+				"type": "trigger",
+				"on": "healed",
+				"direct": true,
+				"hp_below": 0.4,
+				"do": {
+					"echo": 0.25,
+					"after": 3
+				},
+				"cooldown": 24
+			}
+		]
+	},
+	"belt_loaded_die": {
+		"name": "Cinto do Dado Viciado",
+		"description": "Os seis lados mostram a mesma face.",
+		"type": "belt",
+		"stack": false,
+		"value": 825,
+		"faction": "market_guilda_fortefrio",
+		"biome": "snow",
+		"rarity": "rare",
+		"equip": {
+			"slot": "belt",
+			"defense": 2
+		},
+		"effects": [
+			{
+				"type": "passive",
+				"mods": {
+					"max_stamina": 20
+				}
+			},
+			{
+				"type": "strike",
+				"every": 6,
+				"crit": 0.06
+			}
+		]
+	},
+	"ring_double_ration": {
+		"name": "Sinete da Ração Dupla",
+		"description": "A tampa esconde uma migalha do pão de Torvald.",
+		"type": "ring",
+		"stack": false,
+		"value": 1130,
+		"faction": "market_guilda_fortefrio",
+		"biome": "snow",
+		"rarity": "rare",
+		"equip": {
+			"slot": "ring"
+		},
+		"effects": [
+			{
+				"type": "passive",
+				"mods": {
+					"max_hp": 32
+				}
+			},
+			{
+				"type": "trigger",
+				"on": "potion",
+				"do": {
+					"stamina": 8
+				},
+				"cooldown": 20
+			}
+		]
+	},
+	"greaves_silent_round": {
+		"name": "Perneiras da Ronda Surda",
+		"description": "Carvão nos joelhos, neve nas bainhas.",
+		"type": "legs",
+		"stack": false,
+		"value": 1540,
+		"faction": "market_guilda_fortefrio",
+		"biome": "snow",
+		"rarity": "epic",
+		"equip": {
+			"slot": "legs",
+			"defense": 6
+		},
+		"effects": [
+			{
+				"type": "passive",
+				"mods": {
+					"move_speed_pct": 0.05,
+					"root_resist_pct": 0.15
+				}
+			}
+		]
+	},
+	"mail_second_toll": {
+		"name": "Cota do Segundo Toque",
+		"description": "Duas lâminas de osso vibram juntas no peito.",
+		"type": "armor",
+		"stack": false,
+		"value": 2175,
+		"faction": "market_guilda_fortefrio",
+		"biome": "snow",
+		"rarity": "epic",
+		"equip": {
+			"slot": "armor",
+			"defense": 11
+		},
+		"effects": [
+			{
+				"type": "strike",
+				"after_dodge": 3,
+				"repeat": 0.2,
+				"cooldown": 10
+			}
+		]
+	}
+}

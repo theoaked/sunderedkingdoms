@@ -38,6 +38,9 @@ static func cast(caster: Node, spell: Dictionary, stats: Stats, dir: Vector2, ta
 			for c in cells:
 				VFX.spawn("dash_dust", Grid.cell_to_world(c), {"dir": -Vector2(step)})
 			U.move_to_cell(body, end_cell)
+			var gear := ItemTriggers.of(caster)
+			if gear and end_cell != start:
+				gear.on_dash(mode == "roll")
 			if mode == "charge":
 				var front: Array[Vector2i] = [end_cell + step]
 				var hit_any := false

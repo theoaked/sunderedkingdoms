@@ -106,7 +106,7 @@ func pulse() -> void:
 		stats.add_timed_modifier(spell.guard, float(spell.every))
 	if spell.has("heal"):
 		var amount := Arcane.scaled_amount(source, stats, spell, float(spell.heal), .1)
-		Burst.heal_allies(source, global_position, radius, roundi(amount * (1.0 + stats.get_mod("heal_power"))))
+		Burst.heal_allies(source, global_position, radius, roundi(amount * (1.0 + stats.get_mod("heal_power"))), false)
 	var found := _enemies(radius)
 	if spell.has("targets"):
 		found.shuffle()
@@ -115,7 +115,7 @@ func pulse() -> void:
 	for enemy in found:
 		drained += _strike(enemy, grow)
 	if drained > 0 and spell.has("drain"):
-		stats.heal(maxi(1, roundi(drained * (float(spell.drain) + stats.get_mod("drain_power") * .3))))
+		stats.heal(maxi(1, roundi(drained * (float(spell.drain) + stats.get_mod("drain_power") * .3))), false)
 	if inside and not found.is_empty() and spell.has("restore"):
 		stats.gain_stamina(float(spell.restore.get("stamina", 0)))
 		stats.gain_mana(float(spell.restore.get("mana", 0)))

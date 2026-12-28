@@ -29,7 +29,7 @@ static func cast(caster: Node, spell: Dictionary, stats: Node, _dir: Vector2, ta
 	var bonus := float(stats.call("get_mod", "drain_power"))
 	var heal_pct := float(d.get("heal_pct", 0.0))
 	if heal_pct > 0.0 and dealt > 0:
-		stats.call("heal", maxi(1, int(round(dealt * (heal_pct + bonus)))))
+		stats.call("heal", maxi(1, int(round(dealt * (heal_pct + bonus)))), false)
 	var mana := float(d.get("mana_flat", 0.0))
 	if float(d.get("mana_pct", 0.0)) > 0.0:
 		mana += dealt * (float(d.get("mana_pct", 0.0)) + bonus)
