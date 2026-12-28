@@ -59,6 +59,8 @@ func _run() -> void:
 			var gifts: Array = _g("QuestDB").get_quest(quest).reward.items
 			_check(gifts.size() == 1 and gifts[0].item_id == id and gifts[0].count == 1, "recompensa da corte " + id)
 			_check(not sources.has(id) and not pools.has(id), "exclusivo da corte " + id)
+		elif not String(db.get_item(id).get("faction", "")).is_empty():
+			_check(sources.has(id) and not pools.has(id), "só no intendente: " + id)
 		else:
 			_check(sources.has(id) and pools.has(id), "origem garantida e drop: " + id)
 		_check(eq.can_equip(id) and not db.get_item(id).stack, "anel equipável: " + id)

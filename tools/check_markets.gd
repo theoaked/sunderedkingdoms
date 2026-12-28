@@ -225,6 +225,6 @@ func _check_guilds(npcs: Dictionary, dialog: Node) -> void:
 		dialog.choices_box.get_child(0).pressed.emit()
 		var panel := _shop_panel()
 		_check(panel.visible and panel._shop_data.get("faction") == key
-			and panel._shop_data.stock.size() == 2, "Loja do intendente após entregas em " + key)
+			and panel._shop_data.stock.size() == 6, "Loja do intendente após entregas em " + key)
 		panel._close()
 	enemy.free()
