@@ -137,7 +137,18 @@ func _start_duel() -> void:
 	add_child(helm)
 	helm.settle()
 	points.append(helm)
+	_kitchen(false)
 	say("Ele corre para o bote azul. Marejada já está no leme: “Este passageiro desce aqui.”")
+
+## Marejada não fica em dois lugares: some da cozinha enquanto segura o leme.
+func _kitchen(there: bool) -> void:
+	for n: Node in get_tree().get_nodes_in_group("npc"):
+		if String(n.npc_id) == "porto_marejada_cozinha":
+			n.visible = there
+
+func _exit_tree() -> void:
+	if duel:
+		_kitchen(true)
 
 ## Investida: risca a linha e aparece no fim dela.
 func _lunge() -> void:

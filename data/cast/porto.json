@@ -27,8 +27,8 @@
 		"look": "porto_piloto_teles",
 		"dialogue": "porto_piloto_greet",
 		"cell": [
-			627,
-			97
+			630,
+			96
 		],
 		"when": "done:court_porto_bruma_2"
 	},

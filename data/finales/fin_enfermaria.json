@@ -218,6 +218,97 @@
 		},
 		{
 			"cell": [
+				15,
+				13
+			],
+			"kind": "porto_cot",
+			"done": "past:final_guilda_porto_bruma:2"
+		},
+		{
+			"cell": [
+				28,
+				13
+			],
+			"kind": "porto_cot",
+			"done": "past:final_guilda_porto_bruma:2"
+		},
+		{
+			"cell": [
+				20,
+				18
+			],
+			"kind": "porto_cot",
+			"done": "past:final_guilda_porto_bruma:2"
+		},
+		{
+			"cell": [
+				24,
+				18
+			],
+			"kind": "porto_cot",
+			"done": "past:final_guilda_porto_bruma:2"
+		},
+		{
+			"cell": [
+				21,
+				24
+			],
+			"kind": "porto_cot",
+			"done": "past:final_guilda_porto_bruma:2"
+		},
+		{
+			"cell": [
+				22,
+				22
+			],
+			"kind": "cups"
+		},
+		{
+			"cell": [
+				19,
+				6
+			],
+			"kind": "basin"
+		},
+		{
+			"cell": [
+				22,
+				5
+			],
+			"kind": "plates"
+		},
+		{
+			"cell": [
+				26,
+				8
+			],
+			"kind": "herbs"
+		},
+		{
+			"cell": [
+				77,
+				31
+			],
+			"kind": "porto_cot",
+			"done": "done:final_guilda_porto_bruma"
+		},
+		{
+			"cell": [
+				68,
+				22
+			],
+			"kind": "sacks"
+		},
+		{
+			"cell": [
+				56,
+				16
+			],
+			"kind": "porto_cot",
+			"done": "done:final_guilda_porto_bruma"
+		},
+		{
+			"cell": [
 				25,
 				6
 			],

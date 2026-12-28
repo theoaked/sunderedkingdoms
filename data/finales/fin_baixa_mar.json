@@ -183,6 +183,77 @@
 		},
 		{
 			"cell": [
+				30,
+				15
+			],
+			"kind": "scale",
+			"done": "past:final_court_porto_bruma:8"
+		},
+		{
+			"cell": [
+				24,
+				21
+			],
+			"kind": "seat"
+		},
+		{
+			"cell": [
+				27,
+				21
+			],
+			"kind": "seat"
+		},
+		{
+			"cell": [
+				34,
+				21
+			],
+			"kind": "seat"
+		},
+		{
+			"cell": [
+				37,
+				21
+			],
+			"kind": "seat"
+		},
+		{
+			"cell": [
+				11,
+				16
+			],
+			"kind": "tablet"
+		},
+		{
+			"cell": [
+				9,
+				20
+			],
+			"kind": "sacks"
+		},
+		{
+			"cell": [
+				5,
+				18
+			],
+			"kind": "book"
+		},
+		{
+			"cell": [
+				13,
+				4
+			],
+			"kind": "banner"
+		},
+		{
+			"cell": [
+				6,
+				5
+			],
+			"kind": "letters"
+		},
+		{
+			"cell": [
 				24,
 				16
 			],
