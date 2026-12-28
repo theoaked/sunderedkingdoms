@@ -21,7 +21,7 @@ static func page(_npc: Node) -> Dictionary:
 	if Story.check("done:final_guilda_bastiao"):
 		lines.append("O seu nome está ao lado do meu na escala. A trilha, você escolhe. Mas a pergunta continua valendo.")
 	else:
-		lines.append("Não leve a mal. Um peixe já desejou bom dia à Nena com a voz do marido.")
+		lines.append("Voltaram os cinco da patrulha, e agora confiro cada voz. Não leve a mal: um peixe já desejou bom dia à Nena com a voz do marido.")
 	lines.append("Hoje é %s. O que o cozinheiro queimou ontem?" % WEEK[today % 7])
 	var choices: Array = []
 	for k: int in [0, 2, 5]:

@@ -279,6 +279,11 @@ func _check_story() -> void:
 	king.interact(_player())
 	panel.choices_box.get_child(0).pressed.emit()
 	panel._close()
+	# A pista do serviço chega como nota atrás da conversa.
+	for i in 6:
+		await _wait(3)
+		if panel.visible:
+			panel._close()
 	_unpause()
 	_check(_log.get_status_string(QUEST) == "completed", "entrega ao rei")
 	_check((await _marker(QUEST, "entregue")).is_empty(), "indicação limpa ao concluir")

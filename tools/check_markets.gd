@@ -217,7 +217,7 @@ func _check_guilds(npcs: Dictionary, dialog: Node) -> void:
 			logbook._state[id] = {"status": 3, "progress": 0, "step": 0}
 		npc.interact(_player())
 		await _wait(2)
-		_check(dialog.lines_label.text.contains(page.thanks), "Encerramento " + key)
+		_check(dialog.lines_label.text.contains(_g("DialogueDB").get_dialogue(npc.dialogue_id).thanks), "Encerramento " + key)
 		dialog._close()
 		var clerk: Node2D = npcs["rank_" + key]
 		clerk.interact(_player())

@@ -149,6 +149,7 @@
 		{
 			"when": [
 				"done:lost_patrol",
+				"done:market_guilda_bastiao_3",
 				"!done:market_guilda_bastiao_6"
 			],
 			"page": "res://scripts/finales/bia_pergunta.gd"

@@ -89,7 +89,13 @@
 			-30,
 			-11
 		],
-		"when": ""
+		"when": {
+			"any": [
+				"active:court_bastiao_1",
+				"quest_status:court_bastiao_1:completable",
+				"done:court_bastiao_1"
+			]
+		}
 	},
 	"bastiao_duarte_sala": {
 		"npc": "bastiao_duarte_sala",
