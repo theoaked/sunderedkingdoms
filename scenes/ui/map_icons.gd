@@ -98,7 +98,7 @@ static func seen(map_id: String, world: Vector2) -> bool:
 static func exit_kind() -> String:
 	return "dungeon" if WorldManager.current_map_id == QuestTarget.HOME_MAP else "exit"
 
-static var _places: Array = []
+static var _places: Array = Lang.cache([])
 
 ## Lugares já visitados do mundo: [{id, name, kind, cell: Vector2}]. O mapa-múndi
 ## tem a própria lista, com as mesmas entradas do layout.
@@ -106,7 +106,7 @@ static func known_places(map_id: String) -> Array:
 	if map_id != QuestTarget.HOME_MAP:
 		return []
 	if _places.is_empty():
-		var layout: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/world_layout.json"))
+		var layout: Dictionary = Lang.json("res://data/world_layout.json", false)
 		for s: Dictionary in layout.settlements:
 			_places.append({"id": s.id, "name": s.name, "kind": s.type, "cell": Vector2(s.cell[0] + 0.5, s.cell[1] + 0.5)})
 	return _places.filter(func(p: Dictionary) -> bool: return DebugMode.reveal_map or MapFog.is_revealed(map_id, Vector2i(p.cell.floor())))

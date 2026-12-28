@@ -10,7 +10,7 @@ static func merge_into(target: Dictionary, dir: String) -> void:
 	for file in DirAccess.get_files_at(dir):
 		if file.get_extension() != "json":
 			continue
-		var extra = JSON.parse_string(FileAccess.get_file_as_string(dir.path_join(file)))
+		var extra = Lang.json(dir.path_join(file))
 		if typeof(extra) != TYPE_DICTIONARY:
 			push_error("%s/%s não é um JSON object válido" % [dir, file])
 			continue

@@ -223,7 +223,7 @@
 			{"id": "market_magia_porto_bruma", "name": "Itens mágicos", "at": [12, -18], "dialogue": "market_magia_porto_bruma", "shop": "market_magia_porto_bruma"},
 			{"id": "market_guilda_porto_bruma", "name": "Guilda", "at": [-6, -23], "dialogue": "market_guilda_porto_bruma"},
 			{"id": "market_banco_porto_bruma", "name": "Banco", "at": [5, -23], "dialogue": "market_banco_porto_bruma"},
-			{"id": "porto_armeiro", "name": "Armeiro Quilha", "at": [4, 2], "dialogue": "porto_armeiro_greet", "shop": "porto_armas"},
+			{"id": "porto_armeiro", "name": "Armeiro Keeler", "at": [4, 2], "dialogue": "porto_armeiro_greet", "shop": "porto_armas"},
 			{"id": "porto_ervanaria", "name": "Ervanária Selina", "at": [-4, 2], "dialogue": "porto_ervanaria_greet", "shop": "porto_ervas"},
 			{"id": "porto_taverneiro", "name": "Taverneiro Gavin", "at": [-5, -3], "dialogue": "porto_taverneiro_greet"},
 			{"id": "porto_guarda_n", "name": "Guarda do Porto", "at": [-2, -13], "dialogue": "porto_guarda"},

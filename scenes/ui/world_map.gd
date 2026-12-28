@@ -388,7 +388,7 @@ func _load_layout() -> Dictionary:
 	if _layout_cache == null:
 		_layout_cache = {}
 		if FileAccess.file_exists(LAYOUT_PATH):
-			var data: Variant = JSON.parse_string(FileAccess.get_file_as_string(LAYOUT_PATH))
+			var data: Variant = Lang.json(LAYOUT_PATH, false)
 			if data is Dictionary:
 				_layout_cache = data
 	return _layout_cache

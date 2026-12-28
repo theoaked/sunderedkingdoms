@@ -18,7 +18,7 @@ func _ready() -> void:
 	if f == null:
 		push_error("DialogueDB: não consegui abrir %s" % DIALOGUES_PATH)
 		return
-	var parsed = JSON.parse_string(f.get_as_text())
+	var parsed = Lang.json(DIALOGUES_PATH)
 	if typeof(parsed) != TYPE_DICTIONARY:
 		push_error("DialogueDB: %s não é um JSON object válido" % DIALOGUES_PATH)
 		return
@@ -32,7 +32,7 @@ func _load_variants() -> void:
 	for file in DirAccess.get_files_at(VARIANTS_DIR):
 		if file.get_extension() != "json":
 			continue
-		var data: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(VARIANTS_DIR.path_join(file)))
+		var data: Dictionary = Lang.json(VARIANTS_DIR.path_join(file))
 		for id: String in data:
 			_variants.get_or_add(id, []).append_array(data[id])
 

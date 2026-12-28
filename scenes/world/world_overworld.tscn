@@ -8840,7 +8840,7 @@ metadata/place = "porto_bruma"
 [node name="NPC_porto_armeiro" parent="." instance=ExtResource("2_npc")]
 position = Vector2(20080, 3056)
 npc_id = "porto_armeiro"
-npc_name = "Armeiro Quilha"
+npc_name = "Armeiro Keeler"
 dialogue_id = "porto_armeiro_greet"
 shop_id = "porto_armas"
 metadata/place = "porto_bruma"

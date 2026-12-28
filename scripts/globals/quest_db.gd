@@ -17,7 +17,7 @@ func _ready() -> void:
 	if f == null:
 		push_error("QuestDB: não consegui abrir %s" % QUESTS_PATH)
 		return
-	var parsed = JSON.parse_string(f.get_as_text())
+	var parsed = Lang.json(QUESTS_PATH)
 	if typeof(parsed) != TYPE_DICTIONARY:
 		push_error("QuestDB: %s não é um JSON object válido" % QUESTS_PATH)
 		return

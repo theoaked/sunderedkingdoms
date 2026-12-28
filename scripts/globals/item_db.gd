@@ -13,7 +13,7 @@ func _ready() -> void:
 	if f == null:
 		push_error("ItemDB: não consegui abrir %s" % ITEMS_PATH)
 		return
-	var parsed = JSON.parse_string(f.get_as_text())
+	var parsed = Lang.json(ITEMS_PATH)
 	if typeof(parsed) != TYPE_DICTIONARY:
 		push_error("ItemDB: %s não é um JSON object válido" % ITEMS_PATH)
 		return

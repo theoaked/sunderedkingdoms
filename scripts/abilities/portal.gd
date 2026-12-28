@@ -39,7 +39,7 @@ static func cast(caster: Node, spell: Dictionary, stats: Node, _dir: Vector2, _t
 ## Todos os lugares do layout com `visited` (MapFog): [{id, name, type, cell: Vector2i, visited}].
 static func destinations(kinds: Array = ["city", "village", "port"]) -> Array:
 	var out: Array = []
-	var data: Variant = JSON.parse_string(FileAccess.get_file_as_string(LAYOUT)) if FileAccess.file_exists(LAYOUT) else null
+	var data: Variant = Lang.json(LAYOUT, false) if FileAccess.file_exists(LAYOUT) else null
 	if not (data is Dictionary):
 		return out
 	var fog := (Engine.get_main_loop() as SceneTree).root.get_node_or_null("MapFog")

@@ -41,7 +41,7 @@ func _load_json(path: String) -> Dictionary:
 	if f == null:
 		push_error("PlayerClassDB: não consegui abrir %s" % path)
 		return {}
-	var parsed = JSON.parse_string(f.get_as_text())
+	var parsed = Lang.json(path)
 	if typeof(parsed) != TYPE_DICTIONARY:
 		push_error("PlayerClassDB: %s não é um JSON object válido" % path)
 		return {}

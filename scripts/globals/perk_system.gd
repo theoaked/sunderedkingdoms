@@ -101,7 +101,7 @@ func _ready() -> void:
 	if f == null:
 		push_error("PerkSystem: não consegui abrir %s" % PERKS_PATH)
 	else:
-		var parsed = JSON.parse_string(f.get_as_text())
+		var parsed = Lang.json(PERKS_PATH)
 		if typeof(parsed) != TYPE_DICTIONARY:
 			push_error("PerkSystem: %s não é um JSON object válido" % PERKS_PATH)
 		else:
@@ -110,7 +110,7 @@ func _ready() -> void:
 		for fname in DirAccess.get_files_at(PERKS_DIR):
 			if fname.get_extension() != "json":
 				continue
-			var extra = JSON.parse_string(FileAccess.get_file_as_string(PERKS_DIR.path_join(fname)))
+			var extra = Lang.json(PERKS_DIR.path_join(fname))
 			if typeof(extra) == TYPE_DICTIONARY:
 				_trees.merge(extra, true)
 			else:

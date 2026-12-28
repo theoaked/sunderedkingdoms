@@ -92,7 +92,7 @@ func _read_json(path: String) -> Variant:
 	if f == null:
 		push_warning("WorldRegions: não abriu %s" % path)
 		return null
-	return JSON.parse_string(f.get_as_text())
+	return Lang.json(path)
 
 ## Troca a lista de regiões (testes / mapa sintético) e reindexa. A ordem
 ## por prioridade é refeita aqui, igual ao `_load`.

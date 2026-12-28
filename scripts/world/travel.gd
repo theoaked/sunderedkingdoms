@@ -40,13 +40,11 @@ static var _centers: Dictionary = {}
 ## Bloco `travel` do world_layout.json (cacheado).
 static func config() -> Dictionary:
 	if _cfg.is_empty():
-		var f := FileAccess.open(LAYOUT_PATH, FileAccess.READ)
-		if f:
-			var data: Variant = JSON.parse_string(f.get_as_text())
-			if data is Dictionary:
-				_cfg = data.get("travel", {})
-				for s: Dictionary in data.get("settlements", []):
-					_centers[s.id] = Vector2i(s.cell[0], s.cell[1])
+		var data: Variant = Lang.json(LAYOUT_PATH)
+		if data is Dictionary:
+			_cfg = data.get("travel", {})
+			for s: Dictionary in data.get("settlements", []):
+				_centers[s.id] = Vector2i(s.cell[0], s.cell[1])
 	return _cfg
 
 static func net(net_id: String) -> Dictionary:

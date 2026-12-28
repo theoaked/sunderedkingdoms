@@ -613,7 +613,7 @@ func deserialize(data: Dictionary) -> void:
 	for quest_id: String in data.get("quests", {}):
 		var entry: Dictionary = data["quests"][quest_id]
 		if entry.has("def"):
-			QuestDB.register(quest_id, entry.def.duplicate(true))
+			QuestDB.register(quest_id, Contracts.refresh(quest_id, entry.def))
 		if not QuestDB.has_quest(quest_id):
 			continue
 		var state := {

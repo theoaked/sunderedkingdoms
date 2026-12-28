@@ -642,9 +642,9 @@
 	},
 	"rust_and_salt": {
 		"name": "Ferrugem e sal",
-		"description": "Entregue 3 Couros de Troll ao Armeiro Quilha.",
+		"description": "Entregue 3 Couros de Troll ao Armeiro Keeler.",
 		"giver_npc_id": "porto_armeiro",
-		"return_to": "Armeiro Quilha, Porto da Bruma",
+		"return_to": "Armeiro Keeler, Porto da Bruma",
 		"offer": [
 			"Maresia come aço em um mês. Untei com óleo de baleia, de peixe, de cozinha. Nada.",
 			"Couro de troll sua uma gordura que a ferrugem detesta. Eu também detesto, mas eu não sou o problema."
@@ -656,7 +656,7 @@
 			{
 				"type": "deliver",
 				"target": "porto_armeiro",
-				"target_name": "Armeiro Quilha (Porto da Bruma)",
+				"target_name": "Armeiro Keeler (Porto da Bruma)",
 				"lines": [
 					"Isso! Sinta esse cheiro! Não, espere, não sinta."
 				],

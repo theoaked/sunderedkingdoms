@@ -16,7 +16,7 @@ static func all() -> Dictionary:
 		if DirAccess.dir_exists_absolute(DIR):
 			for file in DirAccess.get_files_at(DIR):
 				if file.get_extension() == "json":
-					_defs[file.get_basename()] = JSON.parse_string(FileAccess.get_file_as_string(DIR.path_join(file)))
+					_defs[file.get_basename()] = Lang.json(DIR.path_join(file))
 	return _defs
 
 static func has(map_id: String) -> bool:

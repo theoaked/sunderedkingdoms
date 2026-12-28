@@ -298,7 +298,7 @@ static func _site_info(site: String) -> Dictionary:
 	if _sites == null:
 		_sites = {}
 		if FileAccess.file_exists(HUNT_SITES_PATH):
-			var data: Variant = JSON.parse_string(FileAccess.get_file_as_string(HUNT_SITES_PATH))
+			var data: Variant = Lang.json(HUNT_SITES_PATH)
 			if data is Dictionary:
 				_sites = data.get("sites", {})
 	return _sites.get(site, {})

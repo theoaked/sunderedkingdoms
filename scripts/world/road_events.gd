@@ -52,7 +52,7 @@ var _memo: Dictionary = {}
 
 static func data() -> Dictionary:
 	if _data.is_empty():
-		_data = JSON.parse_string(FileAccess.get_file_as_string(DATA_PATH))
+		_data = Lang.json(DATA_PATH)
 		_data.erase("_doc")
 	return _data
 
@@ -94,7 +94,7 @@ static func choose(npc: NPC, arg: Variant) -> bool:
 func _ready() -> void:
 	add_to_group("road_events")
 	y_sort_enabled = true
-	var layout: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(LAYOUT_PATH))
+	var layout: Dictionary = Lang.json(LAYOUT_PATH, false)
 	for place: Dictionary in layout.settlements:
 		_cities.append({"id": place.id, "name": place.name, "type": place.type, "cell": Vector2i(place.cell[0], place.cell[1])})
 	EventBus.player_damaged.connect(func(_amount: int, _source: Node) -> void: _calm = 0.0)

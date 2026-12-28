@@ -19,14 +19,14 @@ static var _data: Dictionary = {}
 
 static func data() -> Dictionary:
 	if _data.is_empty():
-		_data = JSON.parse_string(FileAccess.get_file_as_string(PATH))
+		_data = Lang.json(PATH)
 	return _data
 
 static func city_of(npc_id: String) -> String:
 	return npc_id.trim_prefix(GIVER)
 
 ## Os contratos de hoje: [{id, kind, card}]. Um de cada tipo.
-static func offers(city: String, day := GameClock.day()) -> Array:
+static func offers(city: String, day := GameClock.day(), amount := Reputation.contract_slots(city)) -> Array:
 	var cards: Dictionary = data()[city].cards
 	var rng := RandomNumberGenerator.new()
 	rng.seed = hash("%s:%d" % [city, day])
@@ -37,7 +37,7 @@ static func offers(city: String, day := GameClock.day()) -> Array:
 		kinds[i] = kinds[j]
 		kinds[j] = swap
 	var out: Array = []
-	for i in Reputation.contract_slots(city):
+	for i in amount:
 		var pool: Array = cards[kinds[i]]
 		out.append({"id": "contract_%s_%d_%s" % [city, day, kinds[i]], "kind": kinds[i], "card": pool[rng.randi_range(0, pool.size() - 1)]})
 	return out
@@ -90,6 +90,21 @@ static func accept(npc_id: String, id: String) -> bool:
 	QuestLog.contracts_taken.append(id)
 	QuestDB.register(id, quest)
 	return QuestLog.start_quest(id)
+
+## Contrato guardado num save, com os textos de hoje: o idioma ou os nomes
+## podem ter mudado desde então. A paga combinada não muda.
+static func refresh(id: String, saved: Dictionary) -> Dictionary:
+	var parts := id.trim_prefix("contract_").rsplit("_", true, 2)
+	if parts.size() == 3 and data().has(parts[0]):
+		for o: Dictionary in offers(parts[0], int(parts[1]), KINDS.size()):
+			if o.id != id:
+				continue
+			var quest := build(parts[0], o)
+			var step: Dictionary = saved.get("steps", [{}])[0]
+			if quest.steps[0].get("target", "") == step.get("target", "") and quest.steps[0].get("count", 0) == int(step.get("count", 0)):
+				quest["reward"] = saved.get("reward", quest.reward)
+				return quest
+	return saved.duplicate(true)
 
 ## Missão completa a partir da ficha.
 static func build(city: String, offer: Dictionary) -> Dictionary:

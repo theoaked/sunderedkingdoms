@@ -27,7 +27,7 @@ var _player: Node2D
 
 func _ready() -> void:
 	y_sort_enabled = true
-	var layout: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/world_layout.json"))
+	var layout: Dictionary = Lang.json("res://data/world_layout.json", false)
 	for place: Dictionary in layout.settlements:
 		if place.type == "village":
 			_add(place,"runner",[[0,6],[-8,0],[-1,2],[0,-6]])

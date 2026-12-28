@@ -40,7 +40,7 @@ var _lots: Dictionary = {}
 
 func _ready() -> void:
 	if FileAccess.file_exists(LOTS_PATH):
-		var data = JSON.parse_string(FileAccess.get_file_as_string(LOTS_PATH))
+		var data = Lang.json(LOTS_PATH)
 		if data is Dictionary:
 			_lots = data
 	furnished.connect(func(_city): Grid.refresh_furniture())

@@ -43,7 +43,7 @@ func _enter_tree() -> void:
 func _opening() -> Dictionary:
 	if start_slot != 0:
 		return {}
-	return JSON.parse_string(FileAccess.get_file_as_string(Respawn.LAYOUT)).get("start", {})
+	return Lang.json(Respawn.LAYOUT, false).get("start", {})
 
 func _ready() -> void:
 	var opening := _opening()

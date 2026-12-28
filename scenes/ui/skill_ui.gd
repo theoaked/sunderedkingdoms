@@ -84,7 +84,7 @@ static func _defs() -> Dictionary:
 	if not _skills_json_loaded:
 		_skills_json_loaded = true
 		if FileAccess.file_exists(SKILLS_PATH):
-			var parsed = JSON.parse_string(FileAccess.get_file_as_string(SKILLS_PATH))
+			var parsed = Lang.json(SKILLS_PATH)
 			if typeof(parsed) == TYPE_DICTIONARY:
 				_skills_json = parsed.get("skills", parsed) if parsed.get("skills") is Dictionary else parsed
 	return _skills_json
@@ -206,7 +206,7 @@ static func fmt_mult(m: float) -> String:
 static func load_archetypes() -> Dictionary:
 	if not FileAccess.file_exists(ARCHETYPES_PATH):
 		return {}
-	var parsed = JSON.parse_string(FileAccess.get_file_as_string(ARCHETYPES_PATH))
+	var parsed = Lang.json(ARCHETYPES_PATH, false)
 	return normalize_archetypes(parsed)
 
 static func normalize_archetypes(parsed: Variant) -> Dictionary:

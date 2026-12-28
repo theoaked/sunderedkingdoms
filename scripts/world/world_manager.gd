@@ -387,7 +387,7 @@ func _load_chests() -> void:
 	if f == null:
 		push_error("WorldManager: não consegui abrir %s" % CHESTS_PATH)
 		return
-	var parsed = JSON.parse_string(f.get_as_text())
+	var parsed = Lang.json(CHESTS_PATH)
 	if typeof(parsed) != TYPE_DICTIONARY:
 		push_error("WorldManager: %s não é um JSON object válido" % CHESTS_PATH)
 		return

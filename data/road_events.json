@@ -127,7 +127,7 @@
 	"hunter": {
 		"place": "road", "name": "Caçador de recompensas", "hostile": true, "min_level": 8,
 		"weight": {"manha": 6, "tarde": 7, "noite": 7},
-		"names": ["Dente-de-Lata", "Mão Leve", "Nico Sem-Sono", "a Viúva Verde", "Zé das Sombras", "o Coveiro"],
+		"names": ["Dente-de-Lata", "Mão Leve", "Nico Sem-Sono", "a Viúva Verde", "Joe das Sombras", "o Coveiro"],
 		"text": {
 			"hail": ["Pegadas frescas.", "Está perto. Sinto o cheiro."],
 			"greet": "Persigo {name} há nove dias. Está acampado aqui perto com um capanga. Dois contra dois é mais justo. Meio a meio na recompensa?",
