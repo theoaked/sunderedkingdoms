@@ -109,7 +109,7 @@ func _open(bank_mode: bool) -> void:
 		var faction: String = _shop_data.faction
 		shop_name_label.text += "  ·  " + Reputation.rank_name(faction, Reputation.rank(faction))
 		details.set_hint("Entregue missões para subir de rank. Veja as missões e os itens na aba Ranks do personagem.")
-	elif _shop_data.has("discount"):
+	if not bank_mode and _shop_data.has("discount"):
 		shop_name_label.text += "  ·  %d%% de desconto da corte" % roundi(float(_shop_data.discount) * 100)
 	show()
 	UIPause.acquire(self)
@@ -183,7 +183,10 @@ func _rebuild_buy_list() -> void:
 		if not faction.is_empty() and Reputation.rank(faction) < int(entry.rank):
 			btn.disabled = true
 			btn.text = "Rank %d" % int(entry.rank)
-			sub += "  ·  " + Reputation.rank_name(faction, int(entry.rank))
+			btn.add_theme_color_override("font_disabled_color", Color("fff0c8"))
+			btn.add_theme_color_override("font_outline_color", Color("2a170c"))
+			btn.add_theme_constant_override("outline_size", 6)
+			sub += "  ·  exige " + Reputation.rank_name(faction, int(entry.rank))
 			sub_color = ItemDB.COLOR_BAD
 		elif btn.disabled:
 			sub += "  ·  faltam %d g" % (price - _player_inventory.gold)

@@ -423,6 +423,38 @@ O personagem pode equipá-lo em qualquer nível.
    um baú com `cell` de região hostil de nível mínimo 60 ou superior.
    O jogo escolhe um item ainda disponível ao abrir o baú.
 
+### Efeito condicional de item (`while`, `strike`, `trigger`)
+
+Vale para qualquer equipável, no mesmo campo `effects`. O texto do tooltip
+sai dos dados. A lista completa de condições e resultados está no topo de
+`scripts/combat/item_triggers.gd`.
+
+| Quero… | Bloco |
+|---|---|
+| bônus enquanto algo vale | `{"type": "while", "hp_below": 0.5, "mods": {"healing_received_pct": 0.08}}` |
+| mudar o próprio golpe | `{"type": "strike", "full_hp": true, "pct": 0.08}` |
+| ganhar algo quando algo acontece | `{"type": "trigger", "on": "potion", "do": {"barrier": 28, "time": 4}, "cooldown": 30}` |
+
+Regras que o sistema já garante: peças iguais disparam uma vez, tirar a peça
+ou morrer limpa o que estava em curso, a recarga continua, e dano periódico,
+corrente e repetição não contam como golpe direto. Um golpe novo no código
+passa por `ItemEffects.deal_hit`; se ele se repete sozinho no tempo, mande
+`{"direct": false}`. Cura por pulsos ou roubo de vida: `heal(valor, false)`.
+
+### Peças dos postos 3 a 6 (cortes e guildas)
+
+As 40 peças, as ofertas dos intendentes e a arte saem de
+`tools/build_rank_gear.py`. Mude a tabela `G` lá, não o JSON:
+
+```
+cd tools
+py -B build_rank_gear.py --preview <pasta>   # itens, ofertas, ícones, camadas e prévia
+```
+
+Depois importe os PNG novos e rode `check_rank_effects.gd` (provoca cada
+efeito em jogo; a tabela `BOOK` do teste é a cópia do livro) e
+`check_reputation.gd`.
+
 ## Magia nova
 
 1. Abra `data/spells.json` e escolha o `type`.
@@ -1025,6 +1057,24 @@ entrada em `data/mobs.json`.
 
 A placa (nome, nível, vida), o ponto no minimapa, o corpo e o marcador de
 quest funcionam sozinhos para qualquer mob novo.
+
+### Efeitos do golpe do mob no jogador
+
+Em `data/mobs.json`, campos opcionais. Use chance baixa e duração curta: há
+uma folga de 4 s depois de prender ou atordoar (`Ailments.GRACE`).
+
+```json
+"crit_chance": 0.06,
+"on_hit": [
+	{ "kind": "poison", "chance": 0.2, "pct": 0.15, "duration": 4 },
+	{ "kind": "slow", "chance": 0.2, "factor": 0.65, "duration": 2 },
+	{ "kind": "root", "chance": 0.12, "duration": 1.2 },
+	{ "kind": "stun", "chance": 0.1, "duration": 0.7 }
+]
+```
+
+`pct` do veneno é a fração do dano do mob por segundo. Por script (armadilha,
+chefe), chame direto o nó: `Ailments.of(player).root(1.5)`.
 
 ## Chefe (boss)
 

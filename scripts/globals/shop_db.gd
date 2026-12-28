@@ -38,6 +38,9 @@ func get_shop(shop_id: String) -> Dictionary:
 		var level := Reputation.rank(faction)
 		var offer: Dictionary = _shops[shop_id].duplicate()
 		offer["faction"] = faction
+		var off := Reputation.discount(faction.trim_prefix("court_").trim_prefix("market_guilda_"))
+		if off > 0.0:
+			offer["discount"] = off
 		offer["stock"] = rank_catalog(faction).filter(func(e): return int(e.rank) <= level)
 		return offer
 	if not _filtered.has(shop_id):
@@ -55,13 +58,28 @@ func _discounted(shop_id: String) -> Dictionary:
 	var shop: Dictionary = _shops[shop_id].duplicate(true)
 	shop["discount"] = off
 	for entry: Dictionary in shop.stock:
-		entry["price"] = maxi(1, ceili(float(entry.price) * (1.0 - off)))
+		entry["price"] = _with_discount(entry.price, off)
 	return shop
 
+## Todas as ofertas do intendente. As que o posto já abre saem com o desconto
+## da corte da cidade, também no arsenal da guilda; as trancadas, no preço de
+## tabela. É a mesma lista na loja, na aba Ranks e na hora de cobrar.
 func rank_catalog(faction: String) -> Array:
 	var shop_id := "rank_" + faction
-	var catalog: Array = _shops.get(shop_id, {}).get("stock", [])
-	return catalog.filter(func(e): return sells(e.item_id, shop_id))
+	var level := Reputation.rank(faction)
+	var off := Reputation.discount(faction.trim_prefix("court_").trim_prefix("market_guilda_"))
+	var out: Array = []
+	for entry: Dictionary in _shops.get(shop_id, {}).get("stock", []):
+		if not sells(entry.item_id, shop_id):
+			continue
+		var offer := entry.duplicate()
+		if int(entry.rank) <= level:
+			offer.price = _with_discount(entry.price, off)
+		out.append(offer)
+	return out
+
+static func _with_discount(price: float, off: float) -> int:
+	return maxi(1, ceili(price * (1.0 - off) - 0.0001))
 
 static func sells(item_id: String, shop_id := "") -> bool:
 	var faction := String(ItemDB.get_item(item_id).get("faction", ""))
