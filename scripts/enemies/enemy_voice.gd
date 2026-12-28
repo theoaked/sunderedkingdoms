@@ -30,11 +30,11 @@ static func family(id: String) -> String:
 		"void_horror", "arauto_cinzas", "coracao_estrela": return "void"
 		"wyrm_branco": return "dragon"
 		"magma_golem": return "rock"
-	return ""
+	# Mobs de data/mobs/*.json dizem a própria voz.
+	return String(MobDB.get_mob(id).get("voice", ""))
 
 func _init(id: String, boss: bool) -> void:
-	# Criatura de data/mobs/*.json escolhe a voz pelo campo `voice`.
-	_family = String(MobDB.get_mob(id).get("voice", family(id)))
+	_family = family(id)
 	_boss = boss
 	if _boss:
 		_pitch = .76
