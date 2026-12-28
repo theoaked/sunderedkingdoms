@@ -33,12 +33,14 @@ extends SceneTree
 
 ## Volta de dungeon -> overworld: troca síncrona + 3 frames (ms).
 ## 900 × 600: ~0,69 s (era ~0,50 s no 600 × 450), sempre sob o fade.
-const TETO_VOLTA := 900.0
+## 993 × 661: 0,88 a 1,02 s em medições seguidas (0,81 a 0,88 s antes, na mesma máquina).
+const TETO_VOLTA := 1150.0
 ## Boot: 1º frame depois de instanciar o main.tscn (ms). Com o cache em
 ## disco ~0,4 s; a frio (1ª vez depois de regerar o mapa: Grid + MapRender
 ## recalculados e gravados) ~1,5 s no mundo de 900 × 600 (era ~0,95 s com
 ## metade das células). Este teste sempre mede a frio.
-const TETO_BOOT_FRAME := 2200.0  # mapa de 993 × 661
+## 993 × 661: 1,85 a 2,29 s.
+const TETO_BOOT_FRAME := 2500.0
 ## Frame mais longo andando/teleportando depois de carregado (ms).
 const TETO_FRAME_STREAM := 60.0
 

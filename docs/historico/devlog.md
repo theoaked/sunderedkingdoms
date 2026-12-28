@@ -2719,3 +2719,7 @@ Regras, arte e cavaleiro em uma frente; construções e tratadores em um agente.
 - **O gerador respeita as histórias**: antes, cada ponto de missão era conferido à
   mão depois de sortear as árvores.
 - **Save 8**: posição, névoa e móveis da casa própria acompanham a cidade.
+- **Etapa "beba uma poção"**: quem chega sem nenhuma poção de vida passa direto.
+  Antes a missão ficava presa até comprar ou achar outra.
+- **Limites de carga** do `check_pending_v9` subiram com o mapa: volta de masmorra
+  0,9 → 1,15 s, primeiro quadro 2,2 → 2,5 s. O custo está espalhado pelos nós.

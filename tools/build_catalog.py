@@ -216,7 +216,7 @@ def main() -> None:
 	passives = []
 	icons = passive_icons()
 	with open(os.path.join(ROOT, "scenes/ui/skill_ui.gd"), encoding="utf8") as f:
-		class_names = f.read().split("const CLASS_NAMES := {", 1)[1].split("}", 1)[0]
+		class_names = f.read().split("var CLASS_NAMES := Lang.dict({", 1)[1].split("}", 1)[0]
 		class_names = dict(re.findall(r'"(\w+)":\s*"([^"]+)"', class_names))
 	for tid, t in perk_trees.items():
 		branch = (t.get("branches") or [tid])[0]

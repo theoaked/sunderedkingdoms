@@ -81,6 +81,13 @@ func _run() -> void:
 	for i in 5:
 		player.spell_caster.set_slot(i, "")
 	_expect(log_._already({"event": "cast"}), "barra vazia não prende a missão")
+	var left: int = player.inventory.quick_count(0)
+	if left == 0:
+		player.inventory.add_item("small_health_potion", 1)
+	_expect(not log_._already({"event": "potion"}), "com poção na mochila, é preciso beber")
+	while player.inventory.quick_count(0) > 0:
+		player.inventory.remove_item(player.inventory.quick_item(0), 1)
+	_expect(log_._already({"event": "potion"}), "sem poção de vida, a etapa não prende")
 	Engine.time_scale = 1.0
 	print("%s: %d ok, %d falha(s)" % [String(get_script().resource_path).get_file().get_basename(), ok, failures])
 	quit(1 if failures else 0)
@@ -424,6 +431,9 @@ func _event_step(step: Dictionary) -> void:
 						loot.close()
 					break
 		"potion":
+			# Pode ter acabado de beber uma em combate.
+			while player.inventory.quick_cooldown() > 0.0:
+				await physics_frame
 			await _act("potion_1")
 		"cast":
 			await _cast()

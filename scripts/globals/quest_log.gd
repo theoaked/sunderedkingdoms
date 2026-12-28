@@ -247,7 +247,7 @@ func _reveal(step: Dictionary) -> void:
 			MapFog.reveal(String(step.get("map", "overworld")), Vector2i(a.move_toward(b, k)), 6)
 
 ## O que a etapa `event` pede já é verdade (item vestido, talento comprado) ou
-## não tem como acontecer (barra vazia, sem habilidade para usar).
+## não tem como acontecer (barra vazia, nenhuma poção de vida na mochila).
 func _already(step: Dictionary) -> bool:
 	var player := get_tree().get_first_node_in_group("player")
 	if player == null:
@@ -262,6 +262,10 @@ func _already(step: Dictionary) -> bool:
 				else not worn.get_item(detail).is_empty()
 		"learn":
 			return PerkSystem.spent_points() > 0 if detail.is_empty() else PerkSystem.get_rank(detail) > 0
+		"potion":
+			# Quem gastou todas lutando já aprendeu, e não fica preso aqui.
+			var bag := player.get_node_or_null("Inventory") as Inventory
+			return bag != null and bag.quick_count(0) <= 0
 		"cast":
 			var caster := player.get_node_or_null("SpellCaster") as SpellCaster
 			return caster != null and detail.is_empty() and range(SpellCaster.MAX_SLOTS).all(func(i: int) -> bool: return caster.get_spell_id(i).is_empty())

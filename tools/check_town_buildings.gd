@@ -206,6 +206,10 @@ func _door_side(cell: Vector2i, door: Vector2i) -> bool:
 func _check_interiors() -> void:
 	var relief: Node = get_first_node_in_group("overworld_relief")
 	var furnished := 0
+	# Peças de missão e de leitura também ocupam o chão: são sólidas e se usam do lado.
+	var props := {}
+	for point: Node2D in get_nodes_in_group("quest_point"):
+		props[_grid.world_to_cell(point.global_position)] = true
 	for door: Vector2i in relief._doors:
 		var normal: Vector2i = relief._doors[door]
 		for cell in [door - normal, door, door + normal]:
@@ -221,7 +225,7 @@ func _check_interiors() -> void:
 			seen[g] = true
 			if not _name(_objects, g).is_empty():
 				pieces += 1
-			elif not _reached(g) and not _npcs.values().has(g):
+			elif not _reached(g) and not _npcs.values().has(g) and not props.has(g):
 				closed.append(g)
 			for d: Vector2i in SIDES:
 				queue.append(g + d)
