@@ -2173,6 +2173,31 @@ com um diretório de save temporário.
    ```
 4. Teste: F5 → aceite → veja o tracker e o marcador → cumpra → entregue.
 
+## História: crônicas, elenco, variantes e finais
+
+O formato completo de cada arquivo está em `docs/roadmap_lore.md`. Resumo:
+
+| Quero… | Onde |
+|---|---|
+| um livro, placa ou objeto que conta algo | `data/lore/<x>.json`, com `cell`, `kind`, `title`, `category`, `lines` |
+| uma pista que chega depois de uma missão | o mesmo, sem `cell`, com `"when": "done:<missão>"` |
+| uma pessoa que só aparece às vezes | `data/cast/<x>.json`, com `cell` e `when` |
+| alguém da cena com outro papel | `data/cast/<x>.json`, com `over: "<npc_id>"` |
+| uma fala que muda com a história | `data/dialogue_variants/<x>.json` |
+| uma masmorra de história | `data/finales/fin_<x>.json`, desenhada em texto |
+| uma luta com mecânica própria | `scripts/finales/<x>.gd`, estende `FinaleFight`, na etapa `boss` |
+| uma decisão diante de um objeto | etapa `decide` da missão |
+
+- As condições (`when`, `gate`, `if`, `condition`) são as de `Story.check`, em
+  `scripts/globals/story.gd`.
+- Nada disso exige regerar o overworld. Rode `check_story` (acusa célula
+  bloqueada, missão citada que não existe, arte ou tile desconhecido) e o
+  `check_quest_content` do arquivo de missões.
+- Peças novas para o mundo: copie o modelo de `tools/build_quest_props_lore.py`.
+  Toda folha `assets/tiles/quest_props*.json` é lida sozinha.
+- Criatura ou aparência nova também pode ir em `data/mobs/*.json` e
+  `data/appearance/*.json`.
+
 ## Condições e ações de diálogo
 
 **Condições** (`condition` numa escolha; string ou array — no array **todas**

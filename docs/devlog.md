@@ -2654,3 +2654,18 @@ Regras, arte e cavaleiro em uma frente; construções e tratadores em um agente.
 - **Legenda em coluna própria**: por cima do mapa, tapava parte dele no zoom.
 - **Marcador com clique simples**: o arraste já movia o mapa, então só conta como
   clique se o mouse andar menos de 5 px. Um marcador por vez, sem lista.
+
+## A lore no jogo
+
+- **Condições num lugar só** (`Story.check`): conversa, missão, porta, pessoa e
+  crônica usam a mesma língua. Antes, só o painel de diálogo tinha condições.
+- **Elenco em dados, sem regerar o overworld**: regerar mudaria criaturas e
+  assinaturas de cache a cada morador novo.
+- **Altarrubra troca o papel do NPC do trono**, em vez de ter dois NPCs no mesmo
+  assento: missões, mapa e lojas continuam olhando para um `npc_id`.
+- **Finais desenhados em texto**: dez mapas pequenos, em que cada sala conta uma
+  parte da história. O gerador das masmorras antigas sorteia salas.
+- **Final não é sétimo posto**: a sexta entrega abre o convite, e o posto continua
+  sendo só a conta dos serviços.
+- **Luta revivida sem prêmio**: o altar da sala chama o chefe de novo.
+- **Segredos do autor ficam no livro**: o jogo só mostra indícios.

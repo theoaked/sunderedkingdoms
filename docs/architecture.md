@@ -2583,6 +2583,25 @@ Merge `2fe700f` (`d38b9bb`, `d74edc8`, `abbf9c3`, `6126285`, `71a4821`).
 - **Testes**: com `--script` o sorteio fica desligado (`RoadEvents.enabled`);
   eles chamam `start(id)`.
 
+## História no mundo (dezembro de 2026)
+
+| Peça | Papel |
+|---|---|
+| `Story` (autoload) | Condições, crônicas lidas, quem governa Altarrubra. Emite `changed` uma vez por quadro quando missão, leitura ou save mudam algo. |
+| `StoryWorld` | Um por `GameMap`. A cada `changed`, cria e remove elenco, troca papéis, põe crônicas, portas e objetos. |
+| `FinaleMap` | Lê `data/finales/*.json` e monta o `GameMap` na hora. Também entrega regiões, entradas, material e som. |
+| `FinaleFight` | Base das lutas: escudo, avisos no chão, objetos, reforços, fases. O `QuestWorld` cria, cancela e fecha a etapa. |
+
+- **Elenco e grade**: a grade do overworld fica em cache, então o elenco não tem
+  colisão física; `StoryWorld` informa as células a `Grid.set_story_solids`.
+- **Papel trocado** (`over`): muda `npc_id`, nome, fala, loja e arte do NPC da
+  cena. Missões e marcadores enxergam o papel atual.
+- **Variantes**: `DialogueDB.get_dialogue` aplica as válidas; `base` devolve a
+  página do arquivo (usada pela reputação, para não entrar em círculo).
+- **Altarrubra**: `Story.has_queen()`. Antes de `trono_8`, regência. Save antigo
+  que já serviu a rainha conta como trono restaurado (`legacy_crown`).
+- **Save**: chave `story` = `{read, legacy_crown}`. O resto sai do `QuestLog`.
+
 ## Montarias (dezembro de 2026)
 
 - **`Mounts`** (autoload, `scripts/globals/mounts.gd`): catálogo
