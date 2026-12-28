@@ -48,6 +48,7 @@ func _play(_id: String) -> void:
 		if only.is_empty() or kind.contains(only):
 			_expect(has_method("_ev_" + kind), "%s sem roteiro de teste" % kind)
 			await call("_ev_" + kind)
+	_tellings()
 	if only.is_empty():
 		await _biomes()
 		await _rhythm()
@@ -55,6 +56,26 @@ func _play(_id: String) -> void:
 		await _ignore()
 		await _saving()
 	print("começo mais lento: %.1f ms (%s)" % [slowest, slowest_kind])
+
+## Falas de lista com condição: citam missões que existem, sobra sempre uma sem
+## condição, e a notícia de Altarrubra muda com a coroa.
+func _tellings() -> void:
+	var story := root.get_node("Story")
+	for kind: String in Events.data():
+		var texts: Dictionary = Events.data()[kind].get("text", {})
+		for key: String in texts:
+			if texts[key] is Array:
+				_expect(texts[key].any(func(l: Variant) -> bool: return l is String), "%s/%s: sem fala livre" % [kind, key])
+				for l: Variant in texts[key]:
+					for id: String in (story.quests_in(l.when) if l is Dictionary else []):
+						_expect(db.has_quest(id), "%s/%s cita a missão %s" % [kind, key, id])
+	var news: RefCounted = load("res://scripts/world/road_event.gd").new()
+	news.info = Events.data().merchant
+	var regency: Array = news.tellings("news")
+	story.legacy_crown = true
+	var queen: Array = news.tellings("news")
+	story.legacy_crown = false
+	_expect(regency.size() == queen.size() and regency.back() != queen.back() and queen.back().contains("tem rainha"), "notícia muda com a coroa")
 
 func _free_mobs() -> void:
 	for e in get_nodes_in_group("enemy"):

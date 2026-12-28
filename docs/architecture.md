@@ -2576,6 +2576,12 @@ Merge `2fe700f` (`d38b9bb`, `d74edc8`, `abbf9c3`, `6126285`, `71a4821`).
   comportamento fica em `road_event_kinds.gd` (base `road_event.gd`). Pessoas
   são `RoadActor` (NPC) ou `RoadAlly`; inimigos usam `event_enemy.gd`. As
   conversas usam a página `road_event`.
+- **Falas que mudam com a história**: numa lista de `text`, um item pode ser
+  `{"when": …, "text": …}`, com as condições de `scripts/globals/story.gd`
+  (`tellings()`). Toda lista precisa de ao menos uma fala sem condição.
+- **Moradores com costume próprio**: `town_life.gd` usa a página
+  `folk_<papel>_<id do lugar>` quando ela existe (hoje em
+  `data/dialogues/lore_mundo.json`) e `folk_<papel>` nos outros lugares.
 - **Tipo novo**: cartão no JSON, classe em `make()` e roteiro `_ev_<id>` em
   `tools/check_road_events.gd`.
 - **Save**: só o ritmo (`road_events: {wait, day, seen}`). O encontro em curso

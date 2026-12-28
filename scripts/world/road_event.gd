@@ -263,8 +263,14 @@ static func every(path: Array[Vector2i], gap: int) -> Array[Vector2i]:
 
 func text(key: String, values := {}) -> String:
 	var raw: Variant = info.text[key]
-	var line := String(raw.pick_random() if raw is Array else raw)
+	var line := String(tellings(key).pick_random() if raw is Array else raw)
 	return line.format(values)
+
+## As falas da lista que valem agora: texto solto ou {when, text}, com as
+## condições de scripts/globals/story.gd.
+func tellings(key: String) -> Array:
+	return info.text[key].filter(func(l: Variant) -> bool: return l is String or Story.check(l.when)) \
+		.map(func(l: Variant) -> String: return l if l is String else l.text)
 
 func toast(line: String) -> void:
 	EventBus.toast_requested.emit(line)
