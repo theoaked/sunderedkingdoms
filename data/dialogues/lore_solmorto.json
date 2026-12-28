@@ -1,0 +1,623 @@
+{
+	"solmorto_nadir_copos": {
+		"lines": [
+			"Porque são três os que brigam. O Oásis da Viúva reclama a nascente. Duna Partida guarda os mortos debaixo do canal. Poço Amargo só quer saber a que horas chega o primeiro jarro.",
+			"A bacia foi o Amin quem pediu. Eu tinha pensado em repartir a água. Ele pensou em contar a que se perde."
+		],
+		"choices": [
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"solmorto_nadir_selos": {
+		"lines": [
+			"Houve um homem com uma faca fina. De manhã a aldeia inteira via o acordo. À noite ele mudava a marca. Levaram um ano para desconfiar.",
+			"Desde então, sol a pino e a porta aberta. Se quiser, ajoelhe e confira a minha. Todo mundo confere. Eu também."
+		],
+		"choices": [
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"solmorto_amin_leitor": {
+		"lines": [
+			"A pedra voltou a ficar lisa. Não vou escrever o nome dele de novo sem que me peçam.",
+			"Enquanto isso leio o que sobrou nas outras. Sobra pouco e quase sempre pela metade."
+		],
+		"choices": [
+			{
+				"label": "O que são esses jarros?",
+				"action": "goto",
+				"next": "solmorto_amin_jarros"
+			},
+			{
+				"label": "Quem apaga nomes de pedra?",
+				"action": "goto",
+				"next": "solmorto_amin_raspagem"
+			},
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"solmorto_amin_jarros": {
+		"lines": [
+			"O Daro tirou do forno uma fornada inteira com a mesma palavra escrita por dentro. Por dentro! Me chamou para ler.",
+			"Virei o jarro de boca para baixo antes de responder. Achei que a palavra podia cair. Não caiu. Era “sede”."
+		],
+		"choices": [
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"solmorto_amin_raspagem": {
+		"lines": [
+			"Quem tem tempo. Raiva quebra a pedra. Pressa risca por cima. Raspar bonito, letra por letra, é trabalho de repartição.",
+			"O que me tira o sono é que sempre deixam o tamanho. Dá para medir quem falta."
+		],
+		"choices": [
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"solmorto_daro_mesa": {
+		"lines": [
+			"Para a Mesa das Medidas. Vai entre os joelhos de um passageiro, o caminho todo. O último levou um poeta. Chegou inteiro. O poeta, mais ou menos.",
+			"Lá eles enchem, esvaziam e anotam. Um jarro honesto não faz nada além disso."
+		],
+		"choices": [
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"solmorto_nara_tear": {
+		"lines": [
+			"A trama é dupla! Agora posso cobrir o poço sem perder uma gota para o sol.",
+			"De manhã estendo o pano. À tarde torço. Dá meio copo. Meio copo é uma pessoa pequena."
+		],
+		"choices": [
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"solmorto_guarda_sul": {
+		"lines": [
+			"Feche a boca quando o vento soprar. A areia entra até na alma.",
+			"O mestre mandou alargar a grade do copo. Cabe a mão. O trinco, não. Medi com a minha."
+		],
+		"choices": [
+			{
+				"label": "De quem é o copo separado?",
+				"action": "goto",
+				"next": "solmorto_copo_separado"
+			},
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"solmorto_copo_separado": {
+		"lines": [
+			"De quem vier. É a primeira coisa do turno: separar água para quem pedir abrigo.",
+			"O Kadir perguntou se valia para o Crânio Branco. O mestre passou a tarde lendo o juramento. No outro dia veio com uma lima e alargou a grade. Foi essa a resposta."
+		],
+		"choices": [
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"solmorto_mestre_lanca": {
+		"lines": [
+			"O menino ganhou aos quatro anos. Na vila deles é assim: primeiro o risco na parede, depois a lança.",
+			"O pai atravessou o deserto para trocar aquilo por água. Mandei o jarro na mesma tarde. A lança ele não quis de volta."
+		],
+		"choices": [
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"solmorto_mestre_cofres": {
+		"lines": [
+			"Num ficam os pesos de bronze. Peça e eu mostro. Peso escondido não pesa nada.",
+			"No outro, os nomes de quem recebeu água na seca. A segunda chave é dos sacerdotes de Sólvia. Já houve um mestre que abriu sozinho. Os credores chegaram às casas antes dos aguadeiros."
+		],
+		"choices": [
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"solmorto_menina_fala": {
+		"lines": [
+			"O meu é este aqui. O mais fundo."
+		],
+		"choices": [
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"solmorto_halima_fala": {
+		"lines": [
+			"Três sementes. Era o nosso emblema. Minha avó plantava fava e dizia que o endereço dela era fava, fava, fava.",
+			"A gente achava que era caduquice. Era endereço."
+		],
+		"choices": [
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"solmorto_bashir_fala": {
+		"lines": [
+			"Procurei meu nome na parede lavada. Não achei. Fiquei parado na frente da fonte com a caneca na mão.",
+			"Uma mulher disse: “O senhor vai beber ou vai ler?” Bebi."
+		],
+		"choices": [
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"solmorto_fiscal_fala": {
+		"lines": [
+			"Conto os jarros que saem, os que voltam e os que quebram. O mestre me trouxe uma cadeira. Depois uma almofada.",
+			"No julgamento, o Tesoureiro pediu para conferir as minhas somas. Estavam certas. Ele ficou bem aborrecido."
+		],
+		"choices": [
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"solmorto_copeiro_fala": {
+		"lines": [
+			"De sete em sete dias eu venho, provo e volto. A anciã pergunta que gosto tem. Digo: gosto de nada. Ela fica satisfeita."
+		],
+		"choices": [
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"poco_aguadeira_jarro": {
+		"lines": [
+			"Provei a primeira caneca. Depois de tanto tempo, tinha esquecido que água não tem gosto.",
+			"Falta saber a que horas chega o primeiro jarro de Solmorto. Olho a sombra do balde o dia inteiro."
+		],
+		"choices": [
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"poco_plantador_fala": {
+		"lines": [
+			"Planto tâmara no lado da sombra. Rego com a água em que lavei o copo. Depois de lavar o pé."
+		],
+		"choices": [
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"poco_corredor_fala": {
+		"lines": [
+			"Levo recado para Solmorto. Antes de falar do assunto, oferecem água. Não se começa conversa de boca seca.",
+			"Recusar o primeiro copo é grosseria. Aceitar o terceiro também."
+		],
+		"choices": [
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"oasis_plantadora_fala": {
+		"lines": [
+			"A caneca emborcada na pedra era da dona Safira. Ninguém usa. Também ninguém tira o pó, porque não junta pó. Eu não explico, só conto."
+		],
+		"choices": [
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"oasis_corredor_fala": {
+		"lines": [
+			"Quem chega bebe. Quem bebe lava. Quem lava pode falar de negócios. Nessa ordem. Um duque já tentou de trás para frente."
+		],
+		"choices": [
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"duna_pastora_canal": {
+		"lines": [
+			"Recuperei dois chocalhos. A terceira cabra voltou sozinha, comendo a minha horta.",
+			"O canal passa por cima dos meus mortos. Se a água vier com pressa, eles acordam com as pernas doendo. O avô já reclamava em vida."
+		],
+		"choices": [
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"duna_plantador_fala": {
+		"lines": [
+			"Aqui ninguém cava sem perguntar antes à Pastora Yara. Ela sabe quem está embaixo. Já desviei a horta duas vezes de um tio dela."
+		],
+		"choices": [
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"duna_corredor_fala": {
+		"lines": [
+			"A rachadura da duna tem um lado de cada família. Casamento é feito no meio. Venta muito. Os votos são curtos."
+		],
+		"choices": [
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"escorpiao_kadir_posto": {
+		"lines": [
+			"Os nômades do Crânio Branco atacam do sul. Mantenha a arma à mão.",
+			"E um copo na outra. O costume é velho: quem chega ao posto bebe antes de dizer de que lado está."
+		],
+		"choices": [
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"escorpiao_filho_fala": {
+		"lines": [
+			"Meu pai levou minha lança para passear. Falou que ela volta quando chover.",
+			"Não chove aqui."
+		],
+		"choices": [
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"escorpiao_cacadora_vila": {
+		"lines": [
+			"Dois ferrões dão antídoto para a vila inteira. Desta vez não vou vender nenhum.",
+			"Guardei uma dose sem nome. Os do Crânio Branco também têm pé."
+		],
+		"choices": [
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"escorpiao_plantadora_fala": {
+		"lines": [
+			"Aos quatro anos a criança ganha a lança. Aos cinco, já sabe onde não pisar. Aos seis, ensina os turistas."
+		],
+		"choices": [
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"escorpiao_corredor_fala": {
+		"lines": [
+			"Bata a bota antes de calçar. Bata a porta antes de abrir. Bata no pote só se quiser conhecer o Zuri de perto."
+		],
+		"choices": [
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"pedra_sol_primeiro_gongo": {
+		"lines": [
+			"São três. Um para o sol, um para a vila, um para Sólvia. Meu avô nunca falhou o primeiro. Meu pai também não.",
+			"O sol provavelmente nasceria. Provavelmente é uma palavra muito grande para uma vila deste tamanho."
+		],
+		"choices": [
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"pedra_sol_segunda_chave": {
+		"lines": [
+			"A do cofre dos nomes? Os sacerdotes de Sólvia. Hoje, eu. Fica no fundo do pote de sal.",
+			"Só vou a Solmorto abrir quando os aguadeiros já estiverem na estrada. Aprendemos a ordem certa da pior maneira."
+		],
+		"choices": [
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"pedra_sol_plantador_fala": {
+		"lines": [
+			"O nono gancho do templo? Penduro ali o chapéu quando o Omar não vê. De manhã o chapéu está na cadeira, dobrado."
+		],
+		"choices": [
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"pedra_sol_corredor_fala": {
+		"lines": [
+			"A primeira fornada é de quem está de passagem. Sólvia manda. A segunda é da vila. A terceira queima, porque o Omar está tocando gongo."
+		],
+		"choices": [
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"lua_zafir_tenda": {
+		"lines": [
+			"Remendei as tendas antes da tempestade. A linha de pescar voltou para a vara.",
+			"Fiz lugar para cem. Somos onze. É o tamanho certo para falar de paz: os dois lados sempre trazem parentes."
+		],
+		"choices": [
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"solmorto_folk_carregador": {
+		"lines": [
+			"Jarro vai no ombro esquerdo. O direito é para o jarro da volta. Quem troca de ombro no meio do caminho não é daqui."
+		],
+		"choices": [
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"solmorto_folk_recado": {
+		"lines": [
+			"Trago recado do oásis, da duna e do poço. Os três começam com “diga ao rei”. Nenhum termina bem."
+		],
+		"choices": [
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"solmorto_folk_audiencia": {
+		"lines": [
+			"Vou à audiência todo meio-dia. Não tenho causa nenhuma. É o único lugar da cidade em que o rei ajoelha antes da gente, para limpar a pedra."
+		],
+		"choices": [
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"solmorto_folk_tamareira": {
+		"lines": [
+			"Esta tamareira é regada com a água da bacia, a que pinga dos copos do rei. É a árvore mais importante de Solmorto e nem sabe."
+		],
+		"choices": [
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"solmorto_folk_vala": {
+		"lines": [
+			"Tem uma faixa de chão, daqui até o salão, onde nasce capim sem ninguém regar. Estreita feito rua. Meu burro só quer andar por ela."
+		],
+		"choices": [
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"solmorto_folk_ronda": {
+		"lines": [
+			"Guarda da praça. Ao meio-dia todos correm para o salão, e eu fico com uma praça vazia para defender de ninguém."
+		],
+		"choices": [
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"solmorto_folk_patio": {
+		"lines": [
+			"O pátio atrás da guilda? Secagem. Fechado há dez anos. De noite, se o vento ajuda, cheira a couro molhado. O vento é que não devia ajudar."
+		],
+		"choices": [
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"solmorto_folk_pao": {
+		"lines": [
+			"O primeiro pão vai para o posto do sul, junto do copo separado. Água sem pão é só meia hospitalidade."
+		],
+		"choices": [
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"solmorto_folk_embrulho": {
+		"lines": [
+			"Embrulho pão em conta velha que compro a peso. Ontem um freguês leu o embrulho e saiu sem o pão."
+		],
+		"choices": [
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"solmorto_folk_portao": {
+		"lines": [
+			"Moro do lado de dentro do portão sul. À noite ouço o guarda pôr o copo na grade. É o meu relógio."
+		],
+		"choices": [
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"solmorto_testemunha_fala": {
+		"lines": [
+			"Vim de joelhos pelos canos. Karim mandou a caneca. Yara mandou dizer que cabra não atravessa."
+		],
+		"choices": [
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"solmorto_engenheiro_fala": {
+		"lines": [
+			"Aguenta doze pessoas. Ou onze e um camelo pequeno. Fiz a conta com camelo pequeno."
+		],
+		"choices": [
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"nadir_vala_fala": {
+		"lines": [
+			"Vinte e três casas. Eu dormia em cima delas e reclamava do barulho da água."
+		],
+		"choices": [
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"vala_moradora_fala": {
+		"lines": [
+			"A casa era pequena, a gente é que lembrava grande. Mas a janela dá para a água."
+		],
+		"choices": [
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"cranio_guia_fala": {
+		"lines": [
+			"Desamarre, não corte. Couro lembra."
+		],
+		"choices": [
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"solmorto_pedreira_fala": {
+		"lines": [
+			"Escora, espera, escuta. Se gemer, está viva. Muro também é assim."
+		],
+		"choices": [
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"solmorto_jafar_fala": {
+		"lines": [
+			"Barro. Pano. Cera. Nessa ordem. Era assim que eles andavam."
+		],
+		"choices": [
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"solmorto_tesoureiro_fala": {
+		"lines": [
+			"Eu nunca encostei numa lança. Está anotado. Pode conferir."
+		],
+		"choices": [
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"cranio_ancia_fala": {
+		"lines": [
+			"Escuto os seus odres daqui. Meio cheios. Dá para você voltar. Então dá para conversar."
+		],
+		"choices": [
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	}
+}

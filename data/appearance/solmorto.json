@@ -1,0 +1,105 @@
+{
+	"mobs": {
+		"escriba_mil_bocas": {
+			"native": true,
+			"layers": [
+				"pl_mob_necromancer"
+			]
+		},
+		"copia_fila": {
+			"native": true,
+			"layers": [
+				"pl_mob_mummy"
+			]
+		},
+		"tesoureiro_odres": {
+			"native": true,
+			"layers": [
+				"pl_npc_traveler_solmorto"
+			],
+			"scale": 1.25
+		},
+		"guarda_sepulta": {
+			"native": true,
+			"layers": [
+				"pl_mob_sand_skeleton"
+			]
+		},
+		"bolsa_fichas": {
+			"native": true,
+			"layers": [
+				"pl_mob_bolsa_fichas"
+			]
+		}
+	},
+	"npcs": {
+		"solmorto_tesoureiro": {
+			"native": true,
+			"layers": [
+				"pl_npc_traveler_solmorto"
+			]
+		},
+		"solmorto_menina": {
+			"native": true,
+			"layers": [
+				"pl_npc_villager_solmorto"
+			],
+			"scale": 0.75
+		},
+		"escorpiao_filho": {
+			"native": true,
+			"layers": [
+				"pl_npc_runner_solmorto"
+			],
+			"scale": 0.7
+		},
+		"cranio_ancia": {
+			"native": true,
+			"layers": [
+				"pl_mob_tribal_shaman"
+			]
+		},
+		"cranio_guia": {
+			"native": true,
+			"layers": [
+				"pl_mob_nomad_raider"
+			]
+		},
+		"solmorto_testemunha": {
+			"native": true,
+			"layers": [
+				"pl_npc_healer_solmorto"
+			]
+		},
+		"solmorto_fiscal": {
+			"native": true,
+			"layers": [
+				"pl_npc_mage_trainer_solmorto"
+			]
+		},
+		"solmorto_jafar": {
+			"native": true,
+			"layers": [
+				"pl_npc_merchant_solmorto"
+			]
+		},
+		"solmorto_engenheiro": {
+			"native": true,
+			"layers": [
+				"pl_npc_carpenter_solmorto"
+			]
+		},
+		"solmorto_pedreira": {
+			"native": true,
+			"layers": [
+				"pl_npc_baker_solmorto"
+			]
+		},
+		"solmorto_moradora": {
+			"native": true,
+			"layers": [
+				"pl_npc_villager_solmorto"
+			]
+		}
+	}
+}

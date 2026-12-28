@@ -1,0 +1,351 @@
+{
+	"papel_solmorto_amin": {
+		"over": "solmorto_amin",
+		"dialogue": "solmorto_amin_leitor",
+		"when": "done:nameless_procession"
+	},
+	"papel_solmorto_nara": {
+		"over": "solmorto_nara",
+		"dialogue": "solmorto_nara_tear",
+		"when": "done:well_linen"
+	},
+	"papel_solmorto_guarda_s": {
+		"over": "solmorto_guarda_s",
+		"dialogue": "solmorto_guarda_sul",
+		"when": ""
+	},
+	"solmorto_menina": {
+		"npc": "solmorto_menina",
+		"name": "Menina da tábua",
+		"look": "solmorto_menina",
+		"dialogue": "solmorto_menina_fala",
+		"cell": [
+			165,
+			197
+		],
+		"when": "done:final_court_solmorto"
+	},
+	"solmorto_halima": {
+		"npc": "solmorto_halima",
+		"name": "Halima, da Rua da Vala",
+		"look": "solmorto_moradora",
+		"dialogue": "solmorto_halima_fala",
+		"cell": [
+			130,
+			194
+		],
+		"when": [
+			"done:final_court_solmorto",
+			"choice:final_court_solmorto:nomes"
+		]
+	},
+	"solmorto_bashir": {
+		"npc": "solmorto_bashir",
+		"name": "Bashir, sem emblema",
+		"look": "solmorto_moradora",
+		"dialogue": "solmorto_bashir_fala",
+		"cell": [
+			134,
+			199
+		],
+		"when": [
+			"done:final_court_solmorto",
+			"choice:final_court_solmorto:direito"
+		]
+	},
+	"solmorto_fiscal": {
+		"npc": "solmorto_fiscal",
+		"name": "Fiscal Idris, do trono",
+		"look": "solmorto_fiscal",
+		"dialogue": "solmorto_fiscal_fala",
+		"cell": [
+			154,
+			180
+		],
+		"when": [
+			"done:final_guilda_solmorto",
+			"choice:final_guilda_solmorto:nadir"
+		]
+	},
+	"solmorto_copeiro": {
+		"npc": "solmorto_copeiro",
+		"name": "Urrak, copeiro do clã",
+		"look": "cranio_guia",
+		"dialogue": "solmorto_copeiro_fala",
+		"cell": [
+			154,
+			180
+		],
+		"when": [
+			"done:final_guilda_solmorto",
+			"choice:final_guilda_solmorto:limite"
+		]
+	},
+	"papel_poco_aguadeira": {
+		"over": "poco_aguadeira",
+		"dialogue": "poco_aguadeira_jarro",
+		"when": "done:bitter_water"
+	},
+	"papel_poco_grower_108": {
+		"over": "poco_grower_108",
+		"dialogue": "poco_plantador_fala",
+		"when": ""
+	},
+	"papel_poco_runner_107": {
+		"over": "poco_runner_107",
+		"dialogue": "poco_corredor_fala",
+		"when": ""
+	},
+	"papel_oasis_grower_111": {
+		"over": "oasis_grower_111",
+		"dialogue": "oasis_plantadora_fala",
+		"when": ""
+	},
+	"papel_oasis_runner_110": {
+		"over": "oasis_runner_110",
+		"dialogue": "oasis_corredor_fala",
+		"when": ""
+	},
+	"papel_duna_pastora": {
+		"over": "duna_pastora",
+		"dialogue": "duna_pastora_canal",
+		"when": "done:goat_trail"
+	},
+	"papel_duna_grower_114": {
+		"over": "duna_grower_114",
+		"dialogue": "duna_plantador_fala",
+		"when": ""
+	},
+	"papel_duna_runner_113": {
+		"over": "duna_runner_113",
+		"dialogue": "duna_corredor_fala",
+		"when": ""
+	},
+	"papel_escorpiao_guarda": {
+		"over": "escorpiao_guarda",
+		"dialogue": "escorpiao_kadir_posto",
+		"when": ""
+	},
+	"escorpiao_filho": {
+		"npc": "escorpiao_filho",
+		"name": "Filho de Kadir",
+		"look": "escorpiao_filho",
+		"dialogue": "escorpiao_filho_fala",
+		"cell": [
+			390,
+			163
+		],
+		"when": "done:market_guilda_solmorto_1"
+	},
+	"papel_escorpiao_cacadora": {
+		"over": "escorpiao_cacadora",
+		"dialogue": "escorpiao_cacadora_vila",
+		"when": "done:desert_antidote"
+	},
+	"papel_escorpiao_grower_117": {
+		"over": "escorpiao_grower_117",
+		"dialogue": "escorpiao_plantadora_fala",
+		"when": ""
+	},
+	"papel_escorpiao_runner_116": {
+		"over": "escorpiao_runner_116",
+		"dialogue": "escorpiao_corredor_fala",
+		"when": ""
+	},
+	"papel_pedra_sol_grower_120": {
+		"over": "pedra_sol_grower_120",
+		"dialogue": "pedra_sol_plantador_fala",
+		"when": ""
+	},
+	"papel_pedra_sol_runner_119": {
+		"over": "pedra_sol_runner_119",
+		"dialogue": "pedra_sol_corredor_fala",
+		"when": ""
+	},
+	"papel_lua_zafir": {
+		"over": "lua_zafir",
+		"dialogue": "lua_zafir_tenda",
+		"when": "done:stolen_silk"
+	},
+	"papel_solmorto_runner_98": {
+		"over": "solmorto_runner_98",
+		"dialogue": "solmorto_folk_carregador",
+		"when": ""
+	},
+	"papel_solmorto_runner_96": {
+		"over": "solmorto_runner_96",
+		"dialogue": "solmorto_folk_recado",
+		"when": ""
+	},
+	"papel_solmorto_runner_100": {
+		"over": "solmorto_runner_100",
+		"dialogue": "solmorto_folk_audiencia",
+		"when": ""
+	},
+	"papel_solmorto_grower_97": {
+		"over": "solmorto_grower_97",
+		"dialogue": "solmorto_folk_tamareira",
+		"when": ""
+	},
+	"papel_solmorto_grower_95": {
+		"over": "solmorto_grower_95",
+		"dialogue": "solmorto_folk_vala",
+		"when": ""
+	},
+	"papel_solmorto_patrol_91": {
+		"over": "solmorto_patrol_91",
+		"dialogue": "solmorto_folk_ronda",
+		"when": ""
+	},
+	"papel_solmorto_patrol_92": {
+		"over": "solmorto_patrol_92",
+		"dialogue": "solmorto_folk_patio",
+		"when": ""
+	},
+	"papel_solmorto_baker_94": {
+		"over": "solmorto_baker_94",
+		"dialogue": "solmorto_folk_pao",
+		"when": ""
+	},
+	"papel_solmorto_baker_99": {
+		"over": "solmorto_baker_99",
+		"dialogue": "solmorto_folk_embrulho",
+		"when": ""
+	},
+	"papel_solmorto_grower_105": {
+		"over": "solmorto_grower_105",
+		"dialogue": "solmorto_folk_portao",
+		"when": ""
+	},
+	"solmorto_testemunha": {
+		"npc": "solmorto_testemunha",
+		"name": "Samira, dos povoados",
+		"look": "solmorto_testemunha",
+		"dialogue": "solmorto_testemunha_fala",
+		"cell": [
+			31,
+			33
+		],
+		"when": [
+			"!choice:court_solmorto_4:sede",
+			"past:final_court_solmorto:3"
+		],
+		"map": "fin_chancelaria"
+	},
+	"solmorto_engenheiro": {
+		"npc": "solmorto_engenheiro",
+		"name": "Engenheiro Tarik",
+		"look": "solmorto_engenheiro",
+		"dialogue": "solmorto_engenheiro_fala",
+		"cell": [
+			40,
+			33
+		],
+		"when": [
+			"choice:court_solmorto_4:sede",
+			"past:final_court_solmorto:3"
+		],
+		"map": "fin_chancelaria"
+	},
+	"nadir_vala": {
+		"npc": "nadir_vala",
+		"name": "Rei Nadir",
+		"look": "court_solmorto",
+		"dialogue": "nadir_vala_fala",
+		"cell": [
+			32,
+			9
+		],
+		"when": [
+			"past:final_court_solmorto:8",
+			"!done:final_court_solmorto"
+		],
+		"map": "fin_chancelaria"
+	},
+	"vala_moradora": {
+		"npc": "vala_moradora",
+		"name": "Moradora da Rua da Vala",
+		"look": "solmorto_moradora",
+		"dialogue": "vala_moradora_fala",
+		"cell": [
+			31,
+			10
+		],
+		"when": "done:final_court_solmorto",
+		"map": "fin_chancelaria"
+	},
+	"cranio_guia": {
+		"npc": "cranio_guia",
+		"name": "Urrak, guia do Crânio Branco",
+		"look": "cranio_guia",
+		"dialogue": "cranio_guia_fala",
+		"cell": [
+			10,
+			32
+		],
+		"when": [
+			"choice:market_guilda_solmorto_6:agua",
+			"past:final_guilda_solmorto:1",
+			"!done:final_guilda_solmorto"
+		],
+		"map": "fin_odres"
+	},
+	"solmorto_pedreira": {
+		"npc": "solmorto_pedreira",
+		"name": "Mestra Dalila, pedreira",
+		"look": "solmorto_pedreira",
+		"dialogue": "solmorto_pedreira_fala",
+		"cell": [
+			10,
+			35
+		],
+		"when": [
+			"!choice:market_guilda_solmorto_6:agua",
+			"past:final_guilda_solmorto:1"
+		],
+		"map": "fin_odres"
+	},
+	"solmorto_jafar": {
+		"npc": "solmorto_jafar",
+		"name": "Cameleiro Jafar",
+		"look": "solmorto_jafar",
+		"dialogue": "solmorto_jafar_fala",
+		"cell": [
+			32,
+			32
+		],
+		"when": [
+			"past:final_guilda_solmorto:5"
+		],
+		"map": "fin_odres"
+	},
+	"solmorto_tesoureiro": {
+		"npc": "solmorto_tesoureiro",
+		"name": "O Tesoureiro",
+		"look": "solmorto_tesoureiro",
+		"dialogue": "solmorto_tesoureiro_fala",
+		"cell": [
+			24,
+			6
+		],
+		"when": [
+			"past:final_guilda_solmorto:8",
+			"!done:final_guilda_solmorto"
+		],
+		"map": "fin_odres"
+	},
+	"cranio_ancia": {
+		"npc": "cranio_ancia",
+		"name": "Anciã Morga, do Crânio Branco",
+		"look": "cranio_ancia",
+		"dialogue": "cranio_ancia_fala",
+		"cell": [
+			408,
+			202
+		],
+		"when": [
+			"past:final_guilda_solmorto:10",
+			"choice:final_guilda_solmorto:limite"
+		]
+	}
+}

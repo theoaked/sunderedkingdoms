@@ -1,0 +1,707 @@
+{
+	"final_court_solmorto": {
+		"name": "A Chancelaria Submersa",
+		"description": "Desça pela pedra dos selos e descubra quem despacha pedidos debaixo da sala do trono.",
+		"giver_npc_id": "court_solmorto",
+		"return_to": "Leitor Amin, Solmorto",
+		"end_npc_id": "solmorto_amin",
+		"requires": "court_solmorto_6",
+		"offer": [
+			"Vire a bandagem. No avesso há uma planta. Esta é a minha sala. Isto aqui embaixo é outra, e eu durmo em cima dela há vinte anos.",
+			"Ao meio-dia, os dentes da Chave do Zênite cabem nas fendas da pedra. Gire e desça. E não quebre promessa nenhuma por minha causa: porta que exige isso, eu mando arrombar."
+		],
+		"steps": [
+			{
+				"type": "use",
+				"kind": "rune",
+				"verb": "Girar a chave",
+				"hold": 1.5,
+				"if": "choice:court_solmorto_6:escrever",
+				"text": "Gire a chave na pedra dos selos",
+				"points": [
+					{
+						"cell": [
+							131,
+							189
+						],
+						"label": "Pedra dos selos",
+						"lines": [
+							"A pedra desce um palmo. Nas laterais, dois porteiros de barro seguram a porta fechada.",
+							"Você lê em voz alta a inscrição que Amin gravou na tumba. Os porteiros se curvam para “Azil, que teve sede” e soltam o ferrolho."
+						]
+					}
+				]
+			},
+			{
+				"type": "use",
+				"kind": "rune",
+				"verb": "Girar a chave",
+				"hold": 1.5,
+				"if": "!choice:court_solmorto_6:escrever",
+				"text": "Gire a chave na pedra dos selos",
+				"points": [
+					{
+						"cell": [
+							131,
+							189
+						],
+						"label": "Pedra dos selos",
+						"lines": [
+							"A pedra desce um palmo. Uma placa pede “nome de quem autoriza”. Você não diz nada.",
+							"Ao lado há uma marca de dedo, funda e gasta. Um aguadeiro da sala encosta o polegar por curiosidade. Serve. É a porta dos copistas."
+						]
+					}
+				]
+			},
+			{
+				"type": "use",
+				"map": "fin_chancelaria",
+				"kind": "tablet",
+				"verb": "Recolher",
+				"hold": 1.2,
+				"text": "Cadastro: recupere as impressões de barro",
+				"points": [
+					{
+						"cell": [
+							33,
+							38
+						],
+						"label": "Impressão pequena",
+						"lines": [
+							"Um dedo de criança. Ao lado, em letra de escriba: “não alcança a mesa. Volte crescido”."
+						]
+					},
+					{
+						"cell": [
+							38,
+							40
+						],
+						"label": "Impressão com cicatriz",
+						"lines": [
+							"Um polegar cortado ao meio. O corte é de quem amola faca ou tece com fio molhado."
+						]
+					},
+					{
+						"cell": [
+							40,
+							35
+						],
+						"label": "Impressão dupla",
+						"lines": [
+							"Dois dedos lado a lado, apertados na mesma hora. “Um pedido por pessoa”, diz a margem."
+						]
+					}
+				]
+			},
+			{
+				"type": "talk",
+				"if": "!choice:court_solmorto_4:sede",
+				"map": "fin_chancelaria",
+				"target": "solmorto_testemunha",
+				"target_name": "Samira, testemunha dos povoados",
+				"ask": "Mostrar as impressões",
+				"lines": [
+					"Karim mandou a caneca dele e Yara mandou a mim. Viemos pela passagem dos canos, de joelhos. Partes iguais, entrada igual.",
+					"Este polegar cortado é da minha avó. Ela dizia que tinha morado numa rua que não ficava em lugar nenhum.",
+					"Deixo a grade baixa aberta. A água bate no tornozelo. Vá pela esquerda."
+				],
+				"reply": "Eu levo a impressão dela."
+			},
+			{
+				"type": "talk",
+				"if": "choice:court_solmorto_4:sede",
+				"map": "fin_chancelaria",
+				"target": "solmorto_engenheiro",
+				"target_name": "Engenheiro Tarik",
+				"ask": "Mostrar as impressões",
+				"lines": [
+					"A cidade bebe primeiro, então a cidade constrói primeiro. Baixei a ponte pela entrada alta. Aguenta doze. Contei comigo.",
+					"Medi a vala na chegada. Falta um dedo de água. Faltava na terceira comporta, falta na partilha do rei. É sempre o mesmo dedo.",
+					"Vá pela direita. E me diga de quem é."
+				],
+				"reply": "Eu conto quando souber."
+			},
+			{
+				"type": "use",
+				"map": "fin_chancelaria",
+				"kind": "sol_jars",
+				"verb": "Alinhar",
+				"hold": 0.8,
+				"ordered": true,
+				"text": "Distribuição: alinhe os jarros, do nível mais baixo ao mais alto",
+				"wrong": "A água dos jarros se mistura e o nível se perde. Recomece pelo mais baixo.",
+				"points": [
+					{
+						"cell": [
+							38,
+							25
+						],
+						"label": "Jarro com um dedo de água"
+					},
+					{
+						"cell": [
+							32,
+							20
+						],
+						"label": "Jarro com três dedos"
+					},
+					{
+						"cell": [
+							39,
+							19
+						],
+						"label": "Jarro com cinco dedos"
+					},
+					{
+						"cell": [
+							34,
+							25
+						],
+						"label": "Jarro com seis dedos",
+						"lines": [
+							"A marca da vala fica em sete. A cidade recebe seis. O dedo que falta sai por um cano sem número, para o oeste."
+						]
+					}
+				]
+			},
+			{
+				"type": "use",
+				"map": "fin_chancelaria",
+				"kind": "clue",
+				"verb": "Decalcar",
+				"hold": 1.5,
+				"text": "Arquivo: refaça o mapa pelas marcas de umidade",
+				"points": [
+					{
+						"cell": [
+							16,
+							25
+						],
+						"label": "Mancha comprida",
+						"lines": [
+							"Reta demais para ser goteira. Tem a largura de uma rua."
+						]
+					},
+					{
+						"cell": [
+							20,
+							19
+						],
+						"label": "Manchas em fila",
+						"lines": [
+							"Vinte e três quadrados secos onde havia casas. No mapa oficial, só areia."
+						]
+					},
+					{
+						"cell": [
+							25,
+							24
+						],
+						"label": "Mancha com nome",
+						"lines": [
+							"Alguém raspou o papel até furar. A umidade guardou as letras do outro lado: “Rua da Vala”."
+						]
+					}
+				]
+			},
+			{
+				"type": "boss",
+				"map": "fin_chancelaria",
+				"cell": [
+					11,
+					8
+				],
+				"mob": "escriba_mil_bocas",
+				"name": "O Escriba das Mil Bocas",
+				"level": 54,
+				"fight": "res://scripts/finales/escriba_mil_bocas.gd",
+				"text": "Atenda a fila do Escriba das Mil Bocas"
+			},
+			{
+				"type": "talk",
+				"map": "fin_chancelaria",
+				"target": "nadir_vala",
+				"target_name": "Rei Nadir (bairro da vala)",
+				"ask": "Mostrar o bairro",
+				"lines": [
+					"A tinta escorreu até a sala do trono. Achei melhor descer antes que molhasse os selos.",
+					"Vinte e três casas. Raspou a lista quem raspou o nome do rei da tumba. Quem morava aqui pediu água, e o pedido voltou ao fim da fila até o escriba morrer. E depois.",
+					"O dedo de água é deles. Só não sei como escrever isso."
+				],
+				"reply": "Vejamos o que sobrou."
+			},
+			{
+				"type": "decide",
+				"map": "fin_chancelaria",
+				"cell": [
+					32,
+					10
+				],
+				"label": "O direito à vala",
+				"text": "Decida com Nadir de quem é a água da vala",
+				"lines": [
+					"O que Nadir deve assinar?"
+				],
+				"options": [
+					{
+						"id": "nomes",
+						"label": "Reconheça as famílias pelos nomes que sobraram.",
+						"cell": [
+							28,
+							10
+						],
+						"kind": "sol_clay",
+						"verb": "Examinar",
+						"lines": [
+							"Na parede lavada aparecem emblemas de porta: um peixe, três sementes, uma mão. Dezessete nomes se leem inteiros. Seis não.",
+							"Reconhecer as famílias devolve a cada uma sua casa e seu dedo de água."
+						],
+						"reply": [
+							"Dezessete, então. Mando pregar os emblemas hoje.",
+							"Nas outras seis portas, um prego sem nada. Alguém há de voltar e dizer que falta."
+						]
+					},
+					{
+						"id": "direito",
+						"label": "Declare o direito de qualquer morador à vala.",
+						"cell": [
+							36,
+							10
+						],
+						"kind": "sol_font",
+						"verb": "Examinar",
+						"lines": [
+							"No meio da rua há uma fonte seca. O cano sem número termina aqui, tapado com tinta endurecida.",
+							"Abrir a fonte dá água a quem chegar, com nome ou sem nome."
+						],
+						"reply": [
+							"Qualquer morador. O escriba do trono vai me perguntar como se prova que alguém mora.",
+							"Vou dizer que se prova bebendo."
+						]
+					}
+				]
+			},
+			{
+				"type": "talk",
+				"if": "nomes",
+				"target": "solmorto_amin",
+				"target_name": "Leitor Amin (Solmorto)",
+				"ask": "Contar da Rua da Vala",
+				"lines": [
+					"Dezessete emblemas. Minha mesa está cheia de gente trazendo porta velha para eu comparar.",
+					"Olhe esta raspagem. A lâmina entra de lado e puxa para cima. Vi o mesmo corte nos livros dos monges de Kaelor, onde faltam linhas. Não sei o que isso quer dizer.",
+					"Guardei duas impressões para a Mesa das Medidas. Lá eles gostam de conferir."
+				],
+				"reply": "Eu também vi."
+			},
+			{
+				"type": "talk",
+				"if": "direito",
+				"target": "solmorto_amin",
+				"target_name": "Leitor Amin (Solmorto)",
+				"ask": "Contar da Rua da Vala",
+				"lines": [
+					"Uma fonte sem lista. Passei a vida lendo listas e nunca tinha visto o rei assinar uma folha em branco.",
+					"Olhe esta raspagem. A lâmina entra de lado e puxa para cima. Vi o mesmo corte nos livros dos monges de Kaelor, onde faltam linhas. Não sei o que isso quer dizer.",
+					"Guardei duas impressões para a Mesa das Medidas. Lá eles gostam de conferir."
+				],
+				"reply": "Eu também vi."
+			}
+		],
+		"done": [
+			"Pus as impressões numa tábua, à altura da mesa. Faz pouco, uma menina parou aí, leu tudo e perguntou onde assinava.",
+			"Abri espaço no barro com o polegar. Ela apertou com tanta força que quase furou. O seu lugar é ao lado do dela."
+		],
+		"reward": {
+			"gold": 3500,
+			"xp": 9100,
+			"items": [
+				{
+					"item_id": "sun_elixir",
+					"count": 4
+				},
+				{
+					"item_id": "altar_elixir",
+					"count": 2
+				}
+			]
+		}
+	},
+	"final_guilda_solmorto": {
+		"name": "A Casa dos Odres Vazios",
+		"description": "Abra o cofre das matrizes e siga a água desviada até quem lucra com a sede dos dois lados.",
+		"giver_npc_id": "market_guilda_solmorto",
+		"return_to": "Vigia Kadir, Vila Escorpião",
+		"end_npc_id": "escorpiao_guarda",
+		"requires": "market_guilda_solmorto_6",
+		"offer": [
+			"Esta é a chave do cofre das matrizes. Só eu devia ter uma. Kadir comparou a braçadeira da teia com o distintivo dele, e a marca saiu daqui de dentro.",
+			"Abra você. Se eu abrir sozinho e estiver vazio, vão dizer que eu esvaziei. A lança do menino continua no balcão. Não consigo trabalhar olhando para ela."
+		],
+		"steps": [
+			{
+				"type": "use",
+				"kind": "sol_counter",
+				"verb": "Abrir o cofre",
+				"hold": 1.5,
+				"text": "Examine o cofre das matrizes, na guilda",
+				"points": [
+					{
+						"cell": [
+							153,
+							178
+						],
+						"label": "Cofre das matrizes",
+						"lines": [
+							"Vazio. No fundo ficou a forma das matrizes, limpa no meio do pó.",
+							"A mesma chave entra em outra fechadura: a do pátio de secagem, atrás da guilda. O mestre diz que ninguém seca couro ali há dez anos."
+						]
+					}
+				]
+			},
+			{
+				"type": "talk",
+				"if": "choice:market_guilda_solmorto_6:agua",
+				"map": "fin_odres",
+				"target": "cranio_guia",
+				"target_name": "Urrak, guia do Crânio Branco",
+				"ask": "A passagem",
+				"lines": [
+					"A anciã me esperou na pedra do limite com uma caneca da sua cidade. “Mandaram água. Mande você mesmo”, ela disse. Eu sou o que ela mandou.",
+					"Atrás dos odres pendurados há passagem. Eu sei porque os odres são nossos. Aquele pequeno era do meu sobrinho.",
+					"Desamarre. Não corte. Já cortaram bastante."
+				],
+				"reply": "Vou desamarrar."
+			},
+			{
+				"type": "talk",
+				"if": "!choice:market_guilda_solmorto_6:agua",
+				"map": "fin_odres",
+				"target": "solmorto_pedreira",
+				"target_name": "Mestra Dalila, pedreira do muro",
+				"ask": "A passagem",
+				"lines": [
+					"Quando reforçamos o muro, sobrou um buraco que não estava na conta. É um túnel de manutenção. Dá para o curral, do outro lado.",
+					"O teto está cansado. São três escoras. Ponha a madeira e fique parado até ela gemer. Se ela não gemer, corra.",
+					"Muro bom guarda dos dois lados. Este aqui estava guardando ladrão."
+				],
+				"reply": "Esperar gemer. Certo."
+			},
+			{
+				"type": "use",
+				"if": "choice:market_guilda_solmorto_6:agua",
+				"map": "fin_odres",
+				"kind": "sol_skins",
+				"verb": "Desamarrar",
+				"hold": 1,
+				"text": "Abra caminho entre os odres pendurados",
+				"points": [
+					{
+						"cell": [
+							17,
+							29
+						],
+						"label": "Odres com corte reto",
+						"lines": [
+							"O corte foi feito à faca. Os dentes de chacal vieram depois, apertados com alicate."
+						]
+					},
+					{
+						"cell": [
+							21,
+							30
+						],
+						"label": "Odres da guilda",
+						"lines": [
+							"O selo dos Guardiões, raspado pela metade. Aqui se tirava o dono."
+						]
+					},
+					{
+						"cell": [
+							26,
+							29
+						],
+						"label": "Odre de criança",
+						"lines": [
+							"Cabe uma caneca. Tem uma fita azul no gargalo. Você o deixa onde Urrak possa achar."
+						]
+					}
+				]
+			},
+			{
+				"type": "use",
+				"if": "!choice:market_guilda_solmorto_6:agua",
+				"map": "fin_odres",
+				"kind": "crate",
+				"verb": "Escorar",
+				"hold": 2,
+				"text": "Escore o teto do túnel",
+				"points": [
+					{
+						"cell": [
+							16,
+							36
+						],
+						"label": "Primeira escora",
+						"lines": [
+							"A madeira geme. Está segura."
+						]
+					},
+					{
+						"cell": [
+							20,
+							35
+						],
+						"label": "Segunda escora",
+						"lines": [
+							"Poeira, um estalo, silêncio. Alguém passou carga por aqui: há sulcos de roda."
+						]
+					},
+					{
+						"cell": [
+							24,
+							36
+						],
+						"label": "Terceira escora",
+						"lines": [
+							"Atrás da viga, uma conta riscada: “odres 40, reposição 40, clã 40”. A mesma água, três vezes."
+						]
+					}
+				]
+			},
+			{
+				"type": "talk",
+				"map": "fin_odres",
+				"target": "solmorto_jafar",
+				"target_name": "Cameleiro Jafar",
+				"ask": "Os sinos",
+				"lines": [
+					"Falo pouco. Ainda. Mas estes são os meus sinos. Sete camelos.",
+					"Três estão calados. O da Velha, com barro. O do Manco, com pano. O do Rei-Pequeno, com cera. Calaram os que levavam carga cheia.",
+					"Toque nessa ordem, como eles andavam. Barro, pano, cera. O eco para onde a água está."
+				],
+				"reply": "Barro, pano, cera."
+			},
+			{
+				"type": "use",
+				"map": "fin_odres",
+				"kind": "bell",
+				"verb": "Tocar",
+				"count": 3,
+				"ordered": true,
+				"text": "Toque os três sinos calados: barro, pano, cera",
+				"wrong": "O sino toca claro e longe. Não era a vez dele. Recomece pelo de barro.",
+				"points": [
+					{
+						"cell": [
+							40,
+							28
+						],
+						"label": "Sino entupido de barro",
+						"lines": [
+							"Um baque curto. O chão responde: oco."
+						]
+					},
+					{
+						"cell": [
+							34,
+							35
+						],
+						"label": "Sino enrolado em pano",
+						"lines": [
+							"Quase nada. Atrás da parede, líquido se mexe."
+						]
+					},
+					{
+						"cell": [
+							42,
+							32
+						],
+						"label": "Sino tapado com cera",
+						"lines": [
+							"O som morre no metal. No norte, uma porta destranca: atrás dela estão os recipientes cheios."
+						]
+					},
+					{
+						"cell": [
+							33,
+							28
+						],
+						"label": "Sino de cobre limpo"
+					},
+					{
+						"cell": [
+							37,
+							31
+						],
+						"label": "Sino com fita vermelha"
+					},
+					{
+						"cell": [
+							39,
+							35
+						],
+						"label": "Sino amassado, de som claro"
+					},
+					{
+						"cell": [
+							36,
+							27
+						],
+						"label": "Sino novo"
+					}
+				]
+			},
+			{
+				"type": "boss",
+				"map": "fin_odres",
+				"cell": [
+					9,
+					7
+				],
+				"mob": "tesoureiro_odres",
+				"name": "O Tesoureiro",
+				"level": 53,
+				"fight": "res://scripts/finales/tesoureiro_odres.gd",
+				"text": "Separe o Tesoureiro da Guarda Sepulta"
+			},
+			{
+				"type": "talk",
+				"map": "fin_odres",
+				"target": "solmorto_tesoureiro",
+				"target_name": "O Tesoureiro (escritório)",
+				"ask": "Os livros",
+				"lines": [
+					"Sem a bolsa sou um homem de chinelos. Sente. Os livros estão em ordem, isso ninguém me tira.",
+					"Eu pagava por odre perdido na fronteira. Vendia odre novo à cidade e a água desviada ao clã. Os dois lados sempre pagaram em dia. Medo é bom pagador.",
+					"Procurem a primeira autorização. A assinatura não é minha."
+				],
+				"reply": "Vou procurar."
+			},
+			{
+				"type": "decide",
+				"map": "fin_odres",
+				"cell": [
+					28,
+					7
+				],
+				"label": "O julgamento do Tesoureiro",
+				"text": "Decida quem julga o Tesoureiro",
+				"lines": [
+					"Quem vai julgar?"
+				],
+				"options": [
+					{
+						"id": "nadir",
+						"label": "Entregue o Tesoureiro e a caixa a Nadir.",
+						"cell": [
+							27,
+							6
+						],
+						"kind": "sacks",
+						"verb": "Lacrar",
+						"lines": [
+							"A caixa tem as matrizes, as fichas e os recibos dos dois lados. Lacrada, cabe num camelo.",
+							"No trono há selos, testemunhas e um rei que examina marcas ao meio-dia. O clã saberá pela boca dos outros."
+						],
+						"reply": [
+							"Você passa o lacre. O Tesoureiro ajeita a gola. “Pelo menos lá tem cadeira”, ele diz."
+						]
+					},
+					{
+						"id": "limite",
+						"label": "Leve os livros à pedra do limite.",
+						"cell": [
+							31,
+							8
+						],
+						"kind": "book",
+						"verb": "Recolher",
+						"lines": [
+							"Os livros têm duas colunas: cidade e clã. Lidas em voz alta, ficam do mesmo tamanho.",
+							"Na pedra do limite os dois lados ouvem. Também levam lanças."
+						],
+						"reply": [
+							"Você amarra os livros com uma corda de odre. O Tesoureiro perde a cor. “Eles vão ler as duas colunas?”"
+						]
+					}
+				]
+			},
+			{
+				"type": "talk",
+				"target": "market_guilda_solmorto",
+				"target_name": "Guilda (Solmorto)",
+				"ask": "Mostrar a primeira autorização",
+				"lines": [
+					"É a minha letra. Mais firme do que hoje.",
+					"Foi no ano da seca grande. Assinei um transporte de água para os dois lados, sem conferência, porque não dava tempo. Quando choveu, esqueci de revogar. Ele nunca esqueceu.",
+					"Pendurei na parede, do lado do juramento. Leve a lança para o Kadir quando voltar. Não quero jarro nenhum em troca."
+				],
+				"reply": "Eu levo a lança."
+			},
+			{
+				"type": "talk",
+				"if": "nadir",
+				"target": "court_solmorto",
+				"target_name": "Rei Nadir (Solmorto)",
+				"ask": "Entregar a caixa",
+				"lines": [
+					"Pesei as fichas contra as matrizes. São irmãs. Ele será julgado ao meio-dia, com a porta aberta.",
+					"Mandei pôr um banco para o Crânio Branco. Pode ficar vazio. O banco fica.",
+					"E um fiscal do trono vai contar jarro na guilda. O mestre pediu dois. Achei bonito."
+				],
+				"reply": "Eu aviso o Kadir."
+			},
+			{
+				"type": "talk",
+				"if": [
+					"choice:final_guilda_solmorto:limite",
+					"choice:market_guilda_solmorto_6:agua"
+				],
+				"target": "cranio_ancia",
+				"target_name": "Anciã Morga (pedra do limite)",
+				"ask": "Abrir os livros",
+				"lines": [
+					"Vocês mandaram água para as crianças e o meu povo tocou tambor. Agora mandam o ladrão. Duas vezes no mesmo ano. Vou acabar me acostumando.",
+					"Li a nossa coluna. Pagamos com couro pela água que era presente. Ele vai carregar odre daqui até o seu muro, e do muro até aqui, até as colunas fecharem.",
+					"Os seus podem vigiar. Os meus também."
+				],
+				"reply": "Duas colunas, dois vigias."
+			},
+			{
+				"type": "talk",
+				"if": [
+					"choice:final_guilda_solmorto:limite",
+					"!choice:market_guilda_solmorto_6:agua"
+				],
+				"target": "cranio_ancia",
+				"target_name": "Anciã Morga (pedra do limite)",
+				"ask": "Abrir os livros",
+				"lines": [
+					"Vocês levantaram um muro. Eu trouxe quarenta. Fique onde eu veja as suas mãos.",
+					"Leia. Alto. … A nossa coluna e a sua têm o mesmo tamanho. Então ele roubou os meus filhos com a mão esquerda e os seus com a direita.",
+					"Isto não é paz. É a primeira vez que alguém de lá lê para nós. Ele carrega odre até a conta fechar. Depois falamos do muro."
+				],
+				"reply": "Depois falamos do muro."
+			}
+		],
+		"done": [
+			"A lança dele! Amarre… não, deixe, eu amarro. Uma caneca de latão na haste. Pronto. Agora serve para alguma coisa.",
+			"Ele vai buscar água com ela no ombro, a caneca batendo. O posto do sul inteiro vê de longe. O menino não sabe que está levando uma bandeira. Não conte."
+		],
+		"reward": {
+			"gold": 3200,
+			"xp": 8600,
+			"items": [
+				{
+					"item_id": "sun_elixir",
+					"count": 4
+				},
+				{
+					"item_id": "health_potion",
+					"count": 6
+				}
+			]
+		}
+	}
+}

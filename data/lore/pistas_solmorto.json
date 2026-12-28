@@ -1,0 +1,124 @@
+{
+	"pista_court_solmorto_1": {
+		"title": "Papiro entre as teias",
+		"category": "pista",
+		"place": "Solmorto",
+		"when": "done:court_solmorto_1",
+		"lines": [
+			"Presas nas teias dos canais havia tiras de papiro com marcas de dedo, uma por linha.",
+			"O Oleiro Daro reconheceu: era assim que se assinava a entrega de água. O aguadeiro largava o jarro, quem recebia apertava o dedo no barro, e o escriba copiava.",
+			"Hoje de manhã, ele encontrou uma palavra escrita dentro de todos os jarros que tirou do forno. Não quis repetir qual."
+		]
+	},
+	"pista_court_solmorto_2": {
+		"title": "A sombra da chave",
+		"category": "pista",
+		"place": "Solmorto",
+		"when": "done:court_solmorto_2",
+		"lines": [
+			"Ao meio-dia, Nadir pousou a Chave do Zênite sobre a pedra dos selos. A sombra dos dentes caiu exatamente dentro de quatro fendas que todos achavam que eram rachaduras.",
+			"O rei cobriu a pedra com a manga antes que os requerentes vissem."
+		]
+	},
+	"pista_court_solmorto_3": {
+		"title": "Um dedo de diferença",
+		"category": "pista",
+		"place": "Solmorto",
+		"when": "done:court_solmorto_3",
+		"lines": [
+			"Você marcou a primeira linha molhada na parede de cada comporta. Na nascente, uma linha. Na do meio, uma linha.",
+			"Na da cidade há duas, separadas pela largura de um dedo. A água chegou mais alta e baixou logo depois, sem que ninguém a tirasse."
+		]
+	},
+	"pista_court_solmorto_4": {
+		"title": "A parte que falta",
+		"category": "pista",
+		"place": "Solmorto",
+		"when": "done:court_solmorto_4",
+		"lines": [
+			"O Leitor Amin mediu os três copos com a bacia embaixo. Somou o que cabia, o que pingou e o que secou no caminho.",
+			"Falta um dedo. Falta se os copos são iguais e falta se um deles é maior. Quem bebe essa parte não veio à audiência."
+		]
+	},
+	"pista_court_solmorto_5": {
+		"title": "A bandagem do escriba",
+		"category": "pista",
+		"place": "Solmorto",
+		"when": "done:court_solmorto_5",
+		"lines": [
+			"A bandagem do Escriba Sedento tem carimbo de repartição e um cargo bordado: “Pedidos recusados”.",
+			"Ele não envenenava os poços. Mergulhava a pena neles e escrevia o que tinha ouvido a vida inteira do outro lado da mesa: sede, sede, sede."
+		]
+	},
+	"pista_court_solmorto_6": {
+		"title": "O avesso da bandagem",
+		"category": "pista",
+		"place": "Solmorto",
+		"when": "done:court_solmorto_6",
+		"lines": [
+			"No avesso da bandagem há uma planta: um vestíbulo, uma fila, três mesas, um bairro com vinte e três casas.",
+			"Por cima de tudo, um retângulo com um vão no teto. É a sala de audiência de Nadir.",
+			"Ao lado do bairro, a lâmina raspou o nome da rua até furar o pano."
+		]
+	},
+	"pista_guilda_solmorto_1": {
+		"title": "O corte reto",
+		"category": "pista",
+		"place": "Solmorto",
+		"when": "done:market_guilda_solmorto_1",
+		"lines": [
+			"Os odres recolhidos têm marcas de dentes por toda parte. No meio delas, escondido, há sempre um corte reto, do comprimento de um dedo.",
+			"Chacal não corta reto. No balcão da guilda continua a lança de criança que o Vigia Kadir quis trocar por um jarro."
+		]
+	},
+	"pista_guilda_solmorto_2": {
+		"title": "Ficha de latão",
+		"category": "pista",
+		"place": "Solmorto",
+		"when": "done:market_guilda_solmorto_2",
+		"lines": [
+			"Cada esqueleto da guarda enterrada levava uma ficha de latão na palma, bem segura.",
+			"Um aguadeiro do posto do sul pegou uma, olhou os dois lados e pôs na caixa. “Vale um jarro”, disse. “Sempre valeu.” Ninguém lembra desde quando."
+		]
+	},
+	"pista_guilda_solmorto_3": {
+		"title": "Três jarros pesados",
+		"category": "pista",
+		"place": "Solmorto",
+		"when": "done:market_guilda_solmorto_3",
+		"lines": [
+			"Daro pesou os doze jarros na chegada. Três pesavam demais para a água que tinham.",
+			"Fundo duplo. No espaço escondido havia fichas de latão. As da guarda enterrada são escuras e gastas. Estas ainda soltam rebarba no dedo."
+		]
+	},
+	"pista_guilda_solmorto_4": {
+		"title": "O desenho de Jafar",
+		"category": "pista",
+		"place": "Solmorto",
+		"when": "done:market_guilda_solmorto_4",
+		"lines": [
+			"Jafar não falou. Desenhou na areia sete camelos, homens armados e uma braçadeira da guarda.",
+			"Você pediu que ele desenhasse a marca da braçadeira. Saiu invertida, como num espelho. Ele não errou: viu a peça que faz a marca, não a marca."
+		]
+	},
+	"pista_guilda_solmorto_5": {
+		"title": "O molde na teia",
+		"category": "pista",
+		"place": "Solmorto",
+		"when": "done:market_guilda_solmorto_5",
+		"lines": [
+			"Entre as cangas dos camelos, na teia da Mãe das Dunas, havia um molde de braçadeira.",
+			"Kadir encostou o próprio distintivo no molde. Coube. Nem a falha da borda faltava. A cópia saiu de uma matriz que nunca devia deixar a sede da guilda."
+		]
+	},
+	"pista_guilda_solmorto_6": {
+		"title": "A chave do cofre",
+		"category": "pista",
+		"place": "Solmorto",
+		"when": "done:market_guilda_solmorto_6",
+		"lines": [
+			"O mestre da guilda pôs na sua mão a chave do cofre das matrizes. Só existia uma. Ele mandou fazer a sua ontem, na frente de duas testemunhas.",
+			"“Antes de eu mandar água ou pedra a alguém, preciso saber quem anda usando a minha marca.”"
+		]
+	}
+}

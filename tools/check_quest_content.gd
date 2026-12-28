@@ -332,6 +332,9 @@ func _step(id: String, step: Dictionary, at: String) -> void:
 			await _close()
 		"use":
 			for i: int in step.points.size():
+				# Com `count`, os pontos que sobram são os errados.
+				if log_.get_status(id) != 1 or log_.objective(id) != step:
+					break
 				var c := Vector2i(int(step.points[i].cell[0]), int(step.points[i].cell[1]))
 				_reachable(c, at)
 				await _goto(c)

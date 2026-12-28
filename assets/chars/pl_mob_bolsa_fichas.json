@@ -1,0 +1,25 @@
+{
+	"foot": 15.0,
+	"layers": [
+		{
+			"anims": {
+				"walk": [
+					0,
+					0,
+					44,
+					1,
+					1
+				],
+				"hurt": [
+					0,
+					44,
+					44,
+					1,
+					1
+				]
+			},
+			"texture": "res://assets/chars/pl_mob_bolsa_fichas.png",
+			"z": 0
+		}
+	]
+}

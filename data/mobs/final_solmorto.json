@@ -1,0 +1,202 @@
+{
+	"escriba_mil_bocas": {
+		"name": "O Escriba das Mil Bocas",
+		"level": 54,
+		"rank": "boss",
+		"voice": "wraith",
+		"max_hp": 4300,
+		"move_speed": 46.0,
+		"aggro_range": 340.0,
+		"attack_range": 220.0,
+		"attack_damage": 72,
+		"attack_cooldown": 1.8,
+		"xp_reward": 5900,
+		"defense": 12,
+		"ranged": {
+			"projectile_speed": 230.0,
+			"projectile_range": 330.0,
+			"color": [
+				0.3,
+				0.34,
+				0.8
+			],
+			"fx": "dark_bolt"
+		},
+		"visual": {
+			"body_color": [
+				0.25,
+				0.27,
+				0.6,
+				1.0
+			],
+			"body_size": [
+				30,
+				38
+			]
+		},
+		"loot": [
+			{
+				"item_id": "mummy_wrappings",
+				"count": 6
+			},
+			{
+				"item_id": "gold_coin",
+				"count": 820
+			},
+			{
+				"item_id": "sun_elixir",
+				"count": 3
+			},
+			{
+				"item_id": "shadow_robe",
+				"count": 1,
+				"chance": 0.2
+			},
+			{
+				"item_id": "necro_staff",
+				"count": 1,
+				"chance": 0.2
+			}
+		]
+	},
+	"copia_fila": {
+		"name": "Cópia da Fila",
+		"level": 52,
+		"rank": "normal",
+		"voice": "mummy",
+		"max_hp": 330,
+		"move_speed": 48.0,
+		"aggro_range": 260.0,
+		"attack_range": 28.0,
+		"attack_damage": 42,
+		"attack_cooldown": 1.7,
+		"xp_reward": 0,
+		"defense": 4,
+		"visual": {
+			"body_color": [
+				0.25,
+				0.27,
+				0.6,
+				1.0
+			],
+			"body_size": [
+				22,
+				30
+			]
+		},
+		"loot": []
+	},
+	"tesoureiro_odres": {
+		"name": "O Tesoureiro",
+		"level": 53,
+		"rank": "boss",
+		"voice": "raider",
+		"max_hp": 4100,
+		"move_speed": 62.0,
+		"aggro_range": 340.0,
+		"attack_range": 190.0,
+		"attack_damage": 70,
+		"attack_cooldown": 1.7,
+		"xp_reward": 5700,
+		"defense": 14,
+		"ranged": {
+			"projectile_speed": 260.0,
+			"projectile_range": 300.0,
+			"color": [
+				1.0,
+				0.8,
+				0.25
+			],
+			"fx": ""
+		},
+		"visual": {
+			"body_color": [
+				0.8,
+				0.62,
+				0.3,
+				1.0
+			],
+			"body_size": [
+				26,
+				34
+			]
+		},
+		"loot": [
+			{
+				"item_id": "desert_silk",
+				"count": 4
+			},
+			{
+				"item_id": "gold_coin",
+				"count": 980
+			},
+			{
+				"item_id": "sun_elixir",
+				"count": 3
+			},
+			{
+				"item_id": "hunter_longbow",
+				"count": 1,
+				"chance": 0.2
+			},
+			{
+				"item_id": "obsidian_plate",
+				"count": 1,
+				"chance": 0.15
+			}
+		]
+	},
+	"guarda_sepulta": {
+		"name": "Guarda Sepulta",
+		"level": 52,
+		"rank": "normal",
+		"voice": "bones",
+		"max_hp": 720,
+		"move_speed": 60.0,
+		"aggro_range": 260.0,
+		"attack_range": 28.0,
+		"attack_damage": 50,
+		"attack_cooldown": 1.5,
+		"xp_reward": 0,
+		"defense": 9,
+		"visual": {
+			"body_color": [
+				0.9,
+				0.8,
+				0.55,
+				1.0
+			],
+			"body_size": [
+				22,
+				28
+			]
+		},
+		"loot": []
+	},
+	"bolsa_fichas": {
+		"name": "a bolsa de fichas",
+		"level": 53,
+		"rank": "normal",
+		"voice": "raider",
+		"max_hp": 1,
+		"move_speed": 0.0,
+		"aggro_range": 0.0,
+		"attack_range": 0.0,
+		"attack_damage": 1,
+		"attack_cooldown": 9.0,
+		"xp_reward": 0,
+		"visual": {
+			"body_color": [
+				0.5,
+				0.32,
+				0.16,
+				1.0
+			],
+			"body_size": [
+				18,
+				14
+			]
+		},
+		"loot": []
+	}
+}

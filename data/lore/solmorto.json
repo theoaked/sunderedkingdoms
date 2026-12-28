@@ -1,0 +1,697 @@
+{
+	"solmorto_pedra_selos": {
+		"title": "A pedra do meio-dia",
+		"category": "costumes",
+		"place": "Trono do Zênite",
+		"cell": [
+			134,
+			190
+		],
+		"kind": "tablet",
+		"lines": [
+			"“Nenhum selo é pousado antes do sol. Quem quiser pode chegar perto e olhar a marca.”",
+			"O costume vem do tempo em que um homem com uma faca fina mudava, à noite, o acordo que uma aldeia inteira tinha visto de manhã.",
+			"Em volta da pedra, o chão está gasto pelos joelhos de quem veio conferir."
+		]
+	},
+	"solmorto_parede_reis": {
+		"title": "A parede dos reis",
+		"category": "historia",
+		"place": "Trono do Zênite",
+		"cell": [
+			136,
+			190
+		],
+		"kind": "tablet",
+		"lines": [
+			"Nomes de reis, um por palmo. Samir. Antes dele, Hadi. Antes, uma falha funda, do tamanho de um nome.",
+			"Embaixo da falha, em letra pequena e recente: “Aqui havia alguém. Medi. Cabe.” Assina o Leitor Amin."
+		]
+	},
+	"solmorto_tres_copos": {
+		"title": "Três copos e uma bacia",
+		"category": "costumes",
+		"place": "Solmorto",
+		"cell": [
+			129,
+			195
+		],
+		"kind": "cups",
+		"lines": [
+			"Dos três copos da audiência, dois são de prata e um é de barro. Nadir mandou trazer copos. A bacia foi ideia de Amin, para medir o que se perde entre um copo e o outro.",
+			"O escrivão do canal anotou na borda: “Perda de hoje: dois goles. Perda que ninguém derramou: um dedo.”"
+		]
+	},
+	"solmorto_rua_raspada": {
+		"title": "Parede do canal velho",
+		"category": "historia",
+		"place": "Solmorto",
+		"cell": [
+			126,
+			199
+		],
+		"kind": "tablet",
+		"lines": [
+			"A pedra traz as ruas que o canal servia: rua do Forno, rua do Sal, rua dos Cameleiros.",
+			"Entre a segunda e a terceira, raspado com cuidado, um espaço. A distância até a rua seguinte continua marcada: vinte e três portas."
+		]
+	},
+	"solmorto_dois_cofres": {
+		"title": "Dois cofres",
+		"category": "costumes",
+		"place": "Guardiões da Cisterna",
+		"cell": [
+			151,
+			178
+		],
+		"kind": "scale",
+		"lines": [
+			"No primeiro cofre ficam os pesos de bronze que conferem os jarros. Qualquer pessoa pode pedir para ver.",
+			"No segundo ficam os nomes das famílias que receberam água na seca. São duas chaves, e uma mora com os sacerdotes de Sólvia. Da última vez que a lista saiu, os credores chegaram às casas antes dos aguadeiros."
+		]
+	},
+	"solmorto_juramento": {
+		"title": "O juramento mais antigo",
+		"category": "costumes",
+		"place": "Guardiões da Cisterna",
+		"cell": [
+			149,
+			180
+		],
+		"kind": "tablet",
+		"lines": [
+			"“Darei água a quem vier pedir abrigo.” O resto é sobre horários.",
+			"A lasca de giz ao lado é do mestre. Ele passou uma tarde procurando a palavra que dissesse a quem o juramento não valia. Sublinhou “quem vier” três vezes.",
+			"Na manhã seguinte mandou alargar a grade do posto do sul."
+		]
+	},
+	"solmorto_varal": {
+		"title": "Varal de secagem",
+		"category": "costumes",
+		"place": "Pátio da guilda",
+		"cell": [
+			154,
+			175
+		],
+		"kind": "sol_skins",
+		"verb": "Examinar",
+		"lines": [
+			"Odre novo seca de boca para baixo, três dias. Odre remendado, cinco. Odre de quem morreu na estrada volta vazio e fica pendurado até a família vir.",
+			"O portão do pátio está trancado há dez anos. A corda deste varal é nova."
+		]
+	},
+	"solmorto_jarro_mesa": {
+		"title": "Encomenda para a Mesa",
+		"category": "costumes",
+		"place": "Oficina do Daro",
+		"cell": [
+			166,
+			206
+		],
+		"kind": "sol_jars",
+		"verb": "Ler etiqueta",
+		"lines": [
+			"“Um jarro para a Mesa das Medidas. Um palmo e meio de boca, sem enfeite, sem defeito, sem conversa.”",
+			"“Viajar entre os joelhos de um passageiro durante todo o percurso. Já mandei em caixa, em palha e em camelo. Só joelho funciona. D.”"
+		]
+	},
+	"solmorto_folha_embrulho": {
+		"title": "Folha de embrulho",
+		"category": "estrada",
+		"place": "Solmorto",
+		"cell": [
+			160,
+			202
+		],
+		"kind": "letters",
+		"lines": [
+			"Papel comprado a peso, manchado de gordura de cordeiro. De um lado, uma conta de jarros. Do outro, a mesma conta refeita, com um jarro a mais.",
+			"“Conferido três vezes. Sobra um. Não perguntar de novo.” O resto da folha embrulhou o almoço de alguém."
+		]
+	},
+	"solmorto_credores": {
+		"title": "Aviso aos credores",
+		"category": "estrada",
+		"place": "Banco de Solmorto",
+		"cell": [
+			161,
+			180
+		],
+		"kind": "notice",
+		"lines": [
+			"“O banco não compra, não vende e não aceita em garantia lista de quem recebeu água.”",
+			"Alguém escreveu embaixo: “Desde quando?” Outra letra respondeu: “Desde a minha avó.”"
+		]
+	},
+	"solmorto_grade_sul": {
+		"title": "A grade do posto do sul",
+		"category": "costumes",
+		"place": "Portão sul",
+		"cell": [
+			157,
+			212
+		],
+		"kind": "cage",
+		"verb": "Examinar",
+		"lines": [
+			"A abertura por onde se entrega o copo foi alargada. As marcas da lima ainda brilham. Cabe a mão de um adulto. De fora, continua impossível alcançar o trinco.",
+			"Um copo cheio espera do lado de dentro. É o primeiro do turno, separado para quem vier pedir abrigo."
+		]
+	},
+	"poco_primeiro_jarro": {
+		"title": "A hora do primeiro jarro",
+		"category": "costumes",
+		"place": "Poço Amargo",
+		"cell": [
+			-73,
+			159
+		],
+		"kind": "notice",
+		"lines": [
+			"“Primeiro jarro: quando a sombra do balde tocar a terceira pedra. Segundo jarro: depois que o primeiro voltar.”",
+			"Riscos na madeira contam os dias em que o jarro atrasou. São muitos. No último mês, nenhum passou da quarta pedra."
+		]
+	},
+	"oasis_caneca_viuva": {
+		"title": "A caneca da dona",
+		"category": "costumes",
+		"place": "Oásis da Viúva",
+		"cell": [
+			25,
+			232
+		],
+		"kind": "cups",
+		"verb": "Examinar",
+		"lines": [
+			"Uma caneca de barro, emborcada na pedra. Quem bebe da nascente lava a própria e deixa esta como está.",
+			"Riscado no fundo, com ponta de faca: “Água que não corre apodrece. Gente também. K., vá passear.”"
+		]
+	},
+	"duna_mortos_canal": {
+		"title": "Os que dormem sob o canal",
+		"category": "historia",
+		"place": "Duna Partida",
+		"cell": [
+			288,
+			231
+		],
+		"kind": "cairn",
+		"lines": [
+			"“Aqui embaixo: Yusef, sua mulher, dois irmãos e um camelo que não quis ficar de fora.”",
+			"O canal passou por cima há três gerações. Os parentes pedem só que a água ande devagar neste trecho. Nas noites frias, dizem, ajuda a dormir."
+		]
+	},
+	"escorpiao_marcas_altura": {
+		"title": "Marcas de altura",
+		"category": "costumes",
+		"place": "Vila Escorpião",
+		"cell": [
+			393,
+			159
+		],
+		"kind": "tablet",
+		"lines": [
+			"Riscos na parede com o nome das crianças e a idade. Aos quatro anos, ao lado do risco, um segundo: o tamanho da lança.",
+			"Num deles alguém desenhou a lança mais alta que o menino. “Ele cresce até ela. K.”"
+		]
+	},
+	"pedra_sol_gongos": {
+		"title": "Livro dos gongos",
+		"category": "deuses",
+		"place": "Pedra do Sol",
+		"cell": [
+			62,
+			159
+		],
+		"kind": "book",
+		"lines": [
+			"“Primeiro gongo: para acordar o sol. Segundo: para acordar a vila. Terceiro: para avisar a Sólvia que estamos de pé.”",
+			"Folha após folha, o Sacerdote Omar anota a hora de cada um. Há uma pergunta na margem, repetida ano após ano: “E se eu não tocar o primeiro?” Nenhuma resposta."
+		]
+	},
+	"pedra_sol_ganchos": {
+		"title": "Os ganchos do altar",
+		"category": "deuses",
+		"place": "Pedra do Sol",
+		"cell": [
+			56,
+			159
+		],
+		"kind": "tablet",
+		"lines": [
+			"Oito lamparinas pendem na parede do templo, uma para cada deus. Os ganchos são nove.",
+			"O último está polido, como se ainda o usassem. Omar diz que o pedreiro contou errado. O avô de Omar dizia a mesma coisa."
+		]
+	},
+	"lua_tenda_cem": {
+		"title": "Tenda para cem",
+		"category": "tribos",
+		"place": "Tendas da Lua Seca",
+		"cell": [
+			263,
+			159
+		],
+		"kind": "notice",
+		"lines": [
+			"“Medidas: cem pessoas sentadas. Moradores: onze.”",
+			"“Zafir, por que tão grande?” “Para falar de paz. Os dois lados sempre trazem parentes.”",
+			"Embaixo, a conta da seda. Vem riscada e refeita com linha de pescar."
+		]
+	},
+	"limite_pedra": {
+		"title": "A pedra do limite",
+		"category": "tribos",
+		"place": "Terras do Crânio Branco",
+		"cell": [
+			406,
+			202
+		],
+		"kind": "totem",
+		"verb": "Examinar",
+		"lines": [
+			"A anciã do Crânio Branco conversa aqui. Dali se veem os homens dos dois lados e se escuta a água nos odres.",
+			"Quem vai discutir um poço precisa saber quanta água o outro ainda tem para voltar. Sobre a pedra, presentes: uma fivela, sal, um dente furado."
+		]
+	},
+	"chacais_aviso": {
+		"title": "Aviso aos cameleiros",
+		"category": "tribos",
+		"place": "Acampamento dos Chacais",
+		"cell": [
+			-104,
+			226
+		],
+		"kind": "bones",
+		"verb": "Decifrar",
+		"lines": [
+			"Três ossos cruzados e uma tira de pano. Entre as caravanas quer dizer: aqui se cobra passagem.",
+			"Alguém acrescentou um quarto osso, virado para o poço. Quer dizer: mas não de quem traz criança."
+		]
+	},
+	"estrada_pote_torto": {
+		"title": "Um pote torto",
+		"category": "estrada",
+		"place": "Rota das caravanas",
+		"cell": [
+			225,
+			221
+		],
+		"kind": "sol_jars",
+		"verb": "Examinar",
+		"lines": [
+			"Enterrado até o gargalo, como os outros. A boca é torta feito camelo sentado e tem marcas de dedos muito pequenos.",
+			"A água está limpa. Alguém passa aqui, troca a água e vai embora sem tirar o pote do lugar."
+		]
+	},
+	"estrada_estela_partida": {
+		"title": "Estela partida",
+		"category": "historia",
+		"place": "Caminho da tumba",
+		"cell": [
+			202,
+			226
+		],
+		"kind": "tablet",
+		"lines": [
+			"“...e no ano sem chuva, o rei abriu a cisterna. Beberam o povo, as cabras e os escribas. Ao inimigo ele mandou...”",
+			"A pedra acaba aí. A quebra é antiga. As marcas de martelo em volta da palavra “rei”, mais ainda."
+		]
+	},
+	"deserto_tabela_tributo": {
+		"title": "Tabela de tributo",
+		"category": "historia",
+		"place": "Deserto ao sul de Solmorto",
+		"cell": [
+			155,
+			240
+		],
+		"kind": "tablet",
+		"lines": [
+			"“Homem a pé: meio jarro. Camelo: dois. Criança: nada. Quem traz água: passa e recebe obrigado.”",
+			"É o posto da guarda enterrada. O cabo do último turno continuou a cobrar depois de morto. A linha do obrigado foi riscada muito depois, com outro ferro."
+		]
+	},
+	"estrada_conta_frete": {
+		"title": "Conta de frete",
+		"category": "estrada",
+		"place": "Trilha de Duna Partida",
+		"cell": [
+			244,
+			209
+		],
+		"kind": "letters",
+		"lines": [
+			"“Sete camelos, sete sinos. Ida: carga vazia. Volta: carga vazia.” Assina: J.",
+			"“Então por que eles afundam tanto na areia?” Assina: a mulher de J."
+		]
+	},
+	"deserto_lanca_miragem": {
+		"title": "Dia das duas sombras",
+		"category": "estrada",
+		"place": "Deserto Rubro",
+		"cell": [
+			184,
+			152
+		],
+		"kind": "letters",
+		"lines": [
+			"“Parei ao meio-dia e vi duas sombras minhas. Uma apontava para Solmorto. A outra, para onde caiu a estrela.”",
+			"“Segui a primeira. Cheguei. Sonhei com a segunda a semana inteira.” A folha está costurada no forro de uma sela."
+		]
+	},
+	"solmorto_tabua_barro": {
+		"title": "Tábua das impressões",
+		"category": "historia",
+		"place": "Mesa do Leitor Amin",
+		"cell": [
+			166,
+			196
+		],
+		"kind": "sol_clay_done",
+		"verb": "Examinar",
+		"when": "done:final_court_solmorto",
+		"lines": [
+			"Marcas de dedo em barro cozido e, embaixo, uma faixa de barro ainda fresco.",
+			"A última é pequena e quase atravessa a tábua. Ao lado dela há um lugar vazio, alisado com o polegar."
+		]
+	},
+	"solmorto_emblemas_vala": {
+		"title": "Emblemas da Rua da Vala",
+		"category": "historia",
+		"place": "Solmorto",
+		"cell": [
+			131,
+			195
+		],
+		"kind": "notice",
+		"when": "choice:final_court_solmorto:nomes",
+		"lines": [
+			"Um peixe, três sementes, uma mão aberta. Dezessete emblemas de porta, com as famílias que os reconheceram.",
+			"Depois, seis pregos sem nada. Num deles alguém pendurou um barbante com um nó. “Acho que era o nosso. Volto com a minha tia.”"
+		]
+	},
+	"solmorto_fonte_vala": {
+		"title": "A fonte sem lista",
+		"category": "costumes",
+		"place": "Solmorto",
+		"cell": [
+			135,
+			199
+		],
+		"kind": "sol_font_done",
+		"verb": "Examinar",
+		"when": "choice:final_court_solmorto:direito",
+		"lines": [
+			"A água da vala sobe na praça do trono. Não há guarda nem livro. Na borda, uma frase só: “Quem mora, bebe. Quem bebe, mora.”",
+			"A pedra já tem um lado mais gasto. É o lado da sombra."
+		]
+	},
+	"solmorto_peso_copo": {
+		"title": "O peso de um copo",
+		"category": "costumes",
+		"place": "Guardiões da Cisterna",
+		"cell": [
+			150,
+			180
+		],
+		"kind": "scale",
+		"verb": "Examinar",
+		"when": "done:final_guilda_solmorto",
+		"lines": [
+			"Na porta da guilda, a balança dos jarros ficou ao alcance de criança. Num prato, o menor peso de bronze. No outro, uma caneca de latão amassada.",
+			"Ao lado, emoldurada, uma autorização de transporte com a assinatura do mestre. Embaixo, na mesma letra, anos mais trêmula: “Revogada.”"
+		]
+	},
+	"escorpiao_lanca_caneca": {
+		"title": "A lança com a caneca",
+		"category": "costumes",
+		"place": "Vila Escorpião",
+		"cell": [
+			391,
+			164
+		],
+		"kind": "sol_lance_done",
+		"verb": "Examinar",
+		"when": "done:final_guilda_solmorto",
+		"lines": [
+			"Uma lança de criança cravada entre pedras, com uma caneca de latão amarrada na haste. O couro do nó está molhado.",
+			"Do outro lado da areia, nas terras do Crânio Branco, alguém fincou um pau com um copo de osso na ponta."
+		]
+	},
+	"chancelaria_regulamento": {
+		"title": "Regulamento da fila",
+		"category": "historia",
+		"place": "Chancelaria Submersa",
+		"cell": [
+			5,
+			38
+		],
+		"kind": "notice",
+		"map": "fin_chancelaria",
+		"lines": [
+			"“1. Diga o nome. 2. Diga a rua. 3. Se o nome não constar, receba um jarro e volte ao fim da fila.”",
+			"“4. O jarro contém tinta. Não beber.”",
+			"Alguém bebeu. A marca da boca ainda está no papel."
+		]
+	},
+	"chancelaria_senha": {
+		"title": "Senha sem número",
+		"category": "estrada",
+		"place": "Chancelaria Submersa",
+		"cell": [
+			23,
+			38
+		],
+		"kind": "clue",
+		"verb": "Examinar",
+		"map": "fin_chancelaria",
+		"lines": [
+			"Uma plaqueta de barro com a palavra “próximo”. No lugar do número, uma cova feita por anos do mesmo polegar.",
+			"As cadeiras da sala estão gastas só na beirada. Ninguém aqui se sentou achando que ia demorar."
+		]
+	},
+	"chancelaria_recusados": {
+		"title": "Livro dos recusados",
+		"category": "historia",
+		"place": "Chancelaria Submersa",
+		"cell": [
+			17,
+			20
+		],
+		"kind": "book",
+		"map": "fin_chancelaria",
+		"lines": [
+			"“Pede água. Rua inexistente. Recusado.” A mesma linha enche o livro. A letra começa bonita e termina em garranchos.",
+			"Na última folha, no lugar do pedido, o escriba pôs o próprio nome. No lugar da resposta: “Recusado.”"
+		]
+	},
+	"chancelaria_quadro": {
+		"title": "Quadro de funcionários",
+		"category": "historia",
+		"place": "Chancelaria Submersa",
+		"cell": [
+			9,
+			20
+		],
+		"kind": "notice",
+		"map": "fin_chancelaria",
+		"lines": [
+			"“Mesa do cadastro: um. Mesa da distribuição: um. Mesa do arquivo: um.” Os três nomes são o mesmo.",
+			"Data de saída: em branco. Férias: em branco. Alguém deixou na mesa uma bacia de água limpa e um pão que virou pedra."
+		]
+	},
+	"chancelaria_parede_lavada": {
+		"title": "Parede lavada",
+		"category": "historia",
+		"place": "Rua da Vala",
+		"cell": [
+			33,
+			9
+		],
+		"kind": "tablet",
+		"map": "fin_chancelaria",
+		"when": "past:final_court_solmorto:8",
+		"lines": [
+			"A tinta levou o rebocado e deixou o que havia embaixo: nomes de moradores, contas de jarro, a altura de uma criança.",
+			"Em cada nome houve uma lâmina. Ela entrou de lado e puxou para cima, sempre igual, sem pressa. Quem fez isto tinha uma lista e muito tempo."
+		]
+	},
+	"odres_reposicao": {
+		"title": "Tabela de reposição",
+		"category": "estrada",
+		"place": "Pátio de secagem",
+		"cell": [
+			8,
+			32
+		],
+		"kind": "letters",
+		"map": "fin_odres",
+		"lines": [
+			"“Odre perdido na fronteira: a guilda paga um novo. Odre achado na fronteira: pago eu, metade.”",
+			"“Não trazer inteiros. Inteiro não se repõe.”"
+		]
+	},
+	"odres_fita_azul": {
+		"title": "Etiquetas de couro",
+		"category": "tribos",
+		"place": "Varal dos odres",
+		"cell": [
+			23,
+			28
+		],
+		"kind": "knots",
+		"verb": "Decifrar",
+		"map": "fin_odres",
+		"when": "choice:market_guilda_solmorto_6:agua",
+		"lines": [
+			"Cada odre do clã tem um nó no gargalo. Um nó, homem. Dois, mulher. Um laço frouxo, criança que ainda vai trocar de nome.",
+			"No varal há catorze laços frouxos."
+		]
+	},
+	"odres_marca_pedreiros": {
+		"title": "Marca dos pedreiros",
+		"category": "historia",
+		"place": "Túnel de manutenção",
+		"cell": [
+			19,
+			37
+		],
+		"kind": "tablet",
+		"map": "fin_odres",
+		"when": "!choice:market_guilda_solmorto_6:agua",
+		"lines": [
+			"“Feito para a água passar nos dois sentidos. Turma da seca grande.”",
+			"Abaixo, mais nova: “Fechado do lado de fora por ordem de ninguém.”"
+		]
+	},
+	"odres_cangas": {
+		"title": "Sete cangas",
+		"category": "estrada",
+		"place": "Curral dos sinos",
+		"cell": [
+			31,
+			29
+		],
+		"kind": "satchel",
+		"verb": "Examinar",
+		"map": "fin_odres",
+		"lines": [
+			"Sete cangas numeradas. A do sexto camelo tem um remendo de seda e um nome bordado: “Rei-Pequeno”.",
+			"No verso, a carga anotada à unha: cheio, vazio, cheio, vazio, cheio, vazio, vazio."
+		]
+	},
+	"odres_dois_precos": {
+		"title": "Dois preços",
+		"category": "historia",
+		"place": "Mercado da sede",
+		"cell": [
+			33,
+			19
+		],
+		"kind": "notice",
+		"map": "fin_odres",
+		"lines": [
+			"À esquerda, em letra da cidade: “Odre novo, dez.” À direita, em sinais do clã: “Água do inimigo, um couro.”",
+			"A água é a mesma. O jarro está no meio do balcão, para ser servido dos dois lados."
+		]
+	},
+	"odres_cobradores": {
+		"title": "Contrato dos cobradores",
+		"category": "historia",
+		"place": "Sala dos cobradores",
+		"cell": [
+			18,
+			19
+		],
+		"kind": "tablet",
+		"map": "fin_odres",
+		"lines": [
+			"“A guarda serve a quem pagar o turno.” A frase é antiga e honesta: na época, quem pagava era a cidade inteira.",
+			"O Tesoureiro só precisou achar o molde das fichas. Os guardas nunca perguntaram quem estava pagando."
+		]
+	},
+	"odres_caneca_posto": {
+		"title": "Caneca do aguadeiro",
+		"category": "costumes",
+		"place": "Posto do aguadeiro",
+		"cell": [
+			5,
+			21
+		],
+		"kind": "cups",
+		"verb": "Examinar",
+		"map": "fin_odres",
+		"lines": [
+			"Um posto esquecido, com fogo, bacia e uma caneca virada para a porta. Primeiro turno: separar água para quem vier.",
+			"Na poeira há pegadas frescas. O Tesoureiro nunca tocou na caneca. Dava a volta nela."
+		]
+	},
+	"odres_autorizacao": {
+		"title": "A primeira autorização",
+		"category": "historia",
+		"place": "Escritório do Tesoureiro",
+		"cell": [
+			29,
+			4
+		],
+		"kind": "letters",
+		"map": "fin_odres",
+		"when": "past:final_guilda_solmorto:8",
+		"lines": [
+			"“Ano da seca grande. Passe a água para os dois lados, sem conferência, até chover.” Assina o mestre dos Guardiões da Cisterna.",
+			"Choveu dezenove vezes desde então. O Tesoureiro anotou todas."
+		]
+	},
+	"lembranca_tabua_nomes": {
+		"title": "Tábua das impressões",
+		"category": "lembranca",
+		"place": "Solmorto",
+		"when": [
+			"done:final_court_solmorto",
+			"choice:final_court_solmorto:nomes"
+		],
+		"lines": [
+			"Seu polegar ficou no barro de Amin, ao lado do de uma menina de seis anos. O dela é mais fundo.",
+			"Do outro lado da tábua ele copiou dezessete emblemas. Deixou seis quadrados em branco, do mesmo tamanho dos outros."
+		]
+	},
+	"lembranca_tabua_direito": {
+		"title": "Tábua das impressões",
+		"category": "lembranca",
+		"place": "Solmorto",
+		"when": [
+			"done:final_court_solmorto",
+			"choice:final_court_solmorto:direito"
+		],
+		"lines": [
+			"Seu polegar ficou no barro de Amin, ao lado do de uma menina de seis anos. O dela é mais fundo.",
+			"Ela saiu dali direto para a fonte da praça. Lavou a mão, bebeu e perguntou se precisava assinar para isso também."
+		]
+	},
+	"lembranca_copo_nadir": {
+		"title": "Peso de um copo",
+		"category": "lembranca",
+		"place": "Solmorto",
+		"when": [
+			"done:final_guilda_solmorto",
+			"choice:final_guilda_solmorto:nadir"
+		],
+		"lines": [
+			"O filho de Kadir põe o peso num prato da balança e uma caneca no outro. Torce para a caneca ganhar.",
+			"O fiscal do trono espera a vez, com um jarro no colo. Anota “caneca” sem que ninguém peça."
+		]
+	},
+	"lembranca_copo_limite": {
+		"title": "Peso de um copo",
+		"category": "lembranca",
+		"place": "Solmorto",
+		"when": [
+			"done:final_guilda_solmorto",
+			"choice:final_guilda_solmorto:limite"
+		],
+		"lines": [
+			"O filho de Kadir põe o peso num prato da balança e uma caneca no outro. Torce para a caneca ganhar.",
+			"Um rapaz do Crânio Branco olha de longe, com o copo de osso na mão. Kadir afasta o pé e deixa lugar no banco."
+		]
+	}
+}
