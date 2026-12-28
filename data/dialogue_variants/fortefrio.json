@@ -1,0 +1,758 @@
+{
+	"court_fortefrio": [
+		{
+			"when": [
+				"done:final_court_fortefrio",
+				"choice:final_court_fortefrio:parteira"
+			],
+			"more": [
+				"A parteira examinou metade da minha corte. Mandou o tesoureiro comer mais raiz. Ele está comendo."
+			]
+		},
+		{
+			"when": [
+				"done:final_court_fortefrio",
+				"choice:final_court_fortefrio:filha"
+			],
+			"more": [
+				"Mandei pôr degraus novos naquela escada. Toda semana a filha de Valgelo desce com pão e volta com história."
+			]
+		},
+		{
+			"when": "active:final_court_fortefrio",
+			"more": [
+				"A escama, a porta, o cobertor. Vá devagar. Quem espera há quarenta anos espera você descer com cuidado."
+			]
+		}
+	],
+	"honor_guard_fortefrio_w": [
+		{
+			"when": [
+				"done:final_court_fortefrio",
+				"choice:final_court_fortefrio:parteira"
+			],
+			"lines": [
+				"A parteira me mandou mostrar a língua. No meio da audiência. Mostrei."
+			]
+		},
+		{
+			"when": [
+				"done:final_court_fortefrio",
+				"choice:final_court_fortefrio:filha"
+			],
+			"lines": [
+				"A cadeira da filha de Valgelo está vazia. Ela pediu para ninguém guardar. Disse que agora sabe onde fica a casa dela."
+			]
+		}
+	],
+	"honor_guard_fortefrio_e": [
+		{
+			"when": "done:final_court_fortefrio",
+			"lines": [
+				"Ontem o relógio do salão amanheceu uma vez só. Fiquei esperando a segunda e perdi a troca da guarda."
+			]
+		}
+	],
+	"market_guilda_fortefrio": [
+		{
+			"when": [
+				"done:final_guilda_fortefrio",
+				"choice:final_guilda_fortefrio:preservar"
+			],
+			"more": [
+				"Quinta-feira eu jogo com ele. Perco. O gelo não sabe perder."
+			]
+		},
+		{
+			"when": [
+				"done:final_guilda_fortefrio",
+				"choice:final_guilda_fortefrio:desfazer"
+			],
+			"more": [
+				"Agora embrulho uma ração só. A primeira semana foi esquisita. Sobrou barbante."
+			]
+		},
+		{
+			"when": [
+				"done:final_court_fortefrio",
+				"!done:final_guilda_fortefrio"
+			],
+			"more": [
+				"Uma parteira contando sozinha quarenta anos. E eu achando que o teimoso da serra era o meu irmão."
+			]
+		}
+	],
+	"monge_kaelor_greet": [
+		{
+			"when": [
+				"done:final_court_fortefrio",
+				"choice:final_court_fortefrio:parteira"
+			],
+			"lines": [
+				"A parteira leu as tábuas e corrigiu nove nomes. Ingrid corrigiu a parteira em dois. Vou precisar de tábuas novas."
+			]
+		},
+		{
+			"when": [
+				"done:final_court_fortefrio",
+				"choice:final_court_fortefrio:filha"
+			],
+			"lines": [
+				"Risquei a parteira da lista dos mortos. Em trinta anos de ofício foi a primeira vez que usei o buril nesse sentido."
+			]
+		}
+	],
+	"filha_valgelo_greet": [
+		{
+			"when": [
+				"done:final_court_fortefrio",
+				"choice:final_court_fortefrio:parteira"
+			],
+			"lines": [
+				"Dois aniversários. No primeiro ela me deu o cobertor. No segundo, me mandou devolver para lavar.",
+				"Ela ainda conta quem está na sala antes de dormir. Eu respondo “presente”."
+			],
+			"choices": [
+				{
+					"label": "Até logo.",
+					"action": "close"
+				}
+			]
+		},
+		{
+			"when": [
+				"done:final_court_fortefrio",
+				"choice:final_court_fortefrio:filha"
+			],
+			"lines": [
+				"Abro as persianas de manhã e fecho de tarde. A porta azul agora fica encostada.",
+				"Há quem pergunte se vou morar numa ruína. Digo que estou esperando a tinta secar."
+			],
+			"choices": [
+				{
+					"label": "Até logo.",
+					"action": "close"
+				}
+			]
+		},
+		{
+			"when": [
+				"choice:final_court_fortefrio:filha",
+				"past:final_court_fortefrio:11"
+			],
+			"lines": [
+				"Ela tem as mãos geladas mesmo. Não vou soltar."
+			],
+			"choices": [
+				{
+					"label": "Até logo.",
+					"action": "close"
+				}
+			]
+		},
+		{
+			"when": [
+				"choice:final_court_fortefrio:parteira",
+				"past:final_court_fortefrio:10"
+			],
+			"lines": [
+				"Ela perguntou se eu mamo bem. Tenho quarenta anos. Respondi que sim."
+			],
+			"choices": [
+				{
+					"label": "Até logo.",
+					"action": "close"
+				}
+			]
+		}
+	],
+	"parteira_valgelo_greet": [
+		{
+			"when": [
+				"done:final_court_fortefrio",
+				"choice:final_court_fortefrio:parteira"
+			],
+			"lines": [
+				"Dormi uma noite inteira. Acordei e era OUTRO dia. Ninguém me avisou que era tão bom."
+			],
+			"choices": [
+				{
+					"label": "E as mãos, já aqueceu?",
+					"action": "goto",
+					"next": "parteira_valgelo_maos"
+				},
+				{
+					"label": "Até logo.",
+					"action": "close"
+				}
+			]
+		},
+		{
+			"when": [
+				"done:final_court_fortefrio",
+				"choice:final_court_fortefrio:filha"
+			],
+			"lines": [
+				"Ingrid me deu a cama perto da brasa e já brigamos por causa da janela. Eu gosto aberta.",
+				"Às quartas a menina vem me buscar para arejar a enfermaria. A menina tem quarenta anos."
+			],
+			"choices": [
+				{
+					"label": "E as mãos, já aqueceu?",
+					"action": "goto",
+					"next": "parteira_valgelo_maos"
+				},
+				{
+					"label": "Até logo.",
+					"action": "close"
+				}
+			]
+		},
+		{
+			"when": [
+				"choice:final_court_fortefrio:parteira",
+				"past:final_court_fortefrio:10"
+			],
+			"lines": [
+				"Quantas janelas. Todas com sol, e cada uma num lugar diferente."
+			],
+			"choices": [
+				{
+					"label": "Até logo.",
+					"action": "close"
+				}
+			]
+		},
+		{
+			"when": [
+				"choice:final_court_fortefrio:filha",
+				"past:final_court_fortefrio:8"
+			],
+			"lines": [
+				"Ela puxou ao avô: queixo e teimosia. Leu o meu livro de plantão inteiro. Coitada."
+			],
+			"choices": [
+				{
+					"label": "Até logo.",
+					"action": "close"
+				}
+			]
+		},
+		{
+			"when": "past:final_court_fortefrio:8",
+			"lines": [
+				"Parou. Ouviu? Parou. Agora me diga como está o tempo lá fora. O tempo mesmo, o de contar."
+			],
+			"choices": [
+				{
+					"label": "Até logo.",
+					"action": "close"
+				}
+			]
+		}
+	],
+	"leif_sentinela_greet": [
+		{
+			"when": [
+				"done:final_guilda_fortefrio",
+				"choice:final_guilda_fortefrio:preservar"
+			],
+			"lines": [
+				"Toda ronda passa longe da sala dos ausentes. Ideia minha. O mestre concordou sem discutir, o que me assustou.",
+				"Diga meu nome. É o sinal novo. Isso. Pode passar."
+			],
+			"choices": [
+				{
+					"label": "Até logo.",
+					"action": "close"
+				}
+			]
+		},
+		{
+			"when": [
+				"done:final_guilda_fortefrio",
+				"choice:final_guilda_fortefrio:desfazer"
+			],
+			"lines": [
+				"Gritei da muralha ontem. Voltou só o meu grito, com a minha idade.",
+				"Diga meu nome. É o sinal novo. Isso. Pode passar."
+			],
+			"choices": [
+				{
+					"label": "Até logo.",
+					"action": "close"
+				}
+			]
+		},
+		{
+			"when": "active:final_guilda_fortefrio",
+			"lines": [
+				"X no chão, teto firme. O resto a gente improvisa."
+			],
+			"choices": [
+				{
+					"label": "Até logo.",
+					"action": "close"
+				}
+			]
+		},
+		{
+			"when": [
+				"done:final_court_fortefrio",
+				"!done:final_guilda_fortefrio"
+			],
+			"more": [
+				"A parteira de Valgelo me perguntou do que tenho medo. Eco não pergunta isso. Eco só sabe o que você já disse."
+			]
+		}
+	],
+	"fortefrio_ferreiro_greet": [
+		{
+			"when": "done:final_guilda_fortefrio",
+			"lines": [
+				"O mestre me trouxe uma caixa de cornetas de barro para derreter. Barro não derrete, eu disse. Ele disse que era para guardar, então.",
+				"Precisa de aço?"
+			]
+		},
+		{
+			"when": "done:market_guilda_fortefrio_2",
+			"lines": [
+				"Viu os fechos dos potes de brasa? São meus. Três batidas de olhos fechados, como Vulkor mandaria. Se o aprendiz espiar, faz de novo.",
+				"Também vendo coisa que corta."
+			]
+		},
+		{
+			"when": [],
+			"more": [
+				"O fecho de cada pote de brasas dos postos sai desta bigorna. Nunca soltou um."
+			]
+		}
+	],
+	"fortefrio_runista_greet": [
+		{
+			"when": "done:final_court_fortefrio",
+			"lines": [
+				"A chama de Kaelor durou quarenta anos com uma promessa. A minha runa dura uma noite. Fui perguntar à parteira qual era o truque. “Teimosia”, ela disse.",
+				"Poções?"
+			],
+			"ask": [
+				{
+					"label": "Seu sinal ainda dura três noites?",
+					"action": "goto",
+					"next": "fortefrio_runista_sinal"
+				}
+			]
+		},
+		{
+			"when": [],
+			"ask": [
+				{
+					"label": "Seu sinal ainda dura três noites?",
+					"action": "goto",
+					"next": "fortefrio_runista_sinal"
+				}
+			]
+		}
+	],
+	"fortefrio_estalajadeiro_greet": [
+		{
+			"when": [
+				"done:final_court_fortefrio",
+				"choice:final_court_fortefrio:parteira"
+			],
+			"lines": [
+				"A festa foi em dois dias. No primeiro acabou a cerveja. No segundo a parteira mandou servir leite, e ninguém teve coragem de reclamar."
+			]
+		},
+		{
+			"when": [
+				"done:final_court_fortefrio",
+				"choice:final_court_fortefrio:filha"
+			],
+			"lines": [
+				"Mandaram descer dois barris para Valgelo. VALGELO! Voltaram vazios. Nunca entreguei tão longe com tanto gosto."
+			]
+		},
+		{
+			"when": "done:court_fortefrio_6",
+			"more": [
+				"Na manhã da batalha dei sopa de graça. Ainda tem gente dizendo que lutou para ver se ganha outra."
+			]
+		}
+	],
+	"fortefrio_guarda": [
+		{
+			"when": [
+				"done:final_guilda_fortefrio",
+				"choice:final_guilda_fortefrio:preservar"
+			],
+			"lines": [
+				"Novo sinal. Alguém diz o seu nome, aí você toca. O meu parceiro esqueceu o meu. Trabalhamos juntos há seis anos."
+			]
+		},
+		{
+			"when": [
+				"done:final_guilda_fortefrio",
+				"choice:final_guilda_fortefrio:desfazer"
+			],
+			"lines": [
+				"A serra está quieta. No começo dá medo. Depois a gente percebe que dá para ouvir a neve."
+			]
+		},
+		{
+			"when": "done:final_court_fortefrio",
+			"lines": [
+				"Fortefrio nunca caiu. Valgelo caiu, e sobrou uma parteira lá embaixo de mau humor. Isso conta."
+			]
+		},
+		{
+			"when": "done:court_fortefrio_6",
+			"lines": [
+				"Eu estava aqui na noite dos mortos. Amanheceu e eu ainda estava aqui. Fui dormir com o elmo."
+			]
+		}
+	],
+	"fortefrio_trenzeira_greet": [
+		{
+			"when": "done:final_court_fortefrio",
+			"lines": [
+				"Já me pediram Valgelo. Eu disse que ali não tem parada. Agora estou pensando onde pôr a parada."
+			]
+		},
+		{
+			"when": "done:market_guilda_fortefrio_3",
+			"more": [
+				"À noite eu guio pelas fogueiras. Uma piscada embaixo, duas em cima, e sei que a estrada está acordada."
+			]
+		}
+	],
+	"fortefrio_einar_greet": [
+		{
+			"when": [],
+			"ask": [
+				{
+					"label": "Quem leva as brasas aos postos?",
+					"action": "goto",
+					"next": "fortefrio_einar_velho"
+				}
+			]
+		},
+		{
+			"when": "done:final_guilda_fortefrio",
+			"more": [
+				"O velho das brasas soube do Torvald e pediu folga. Uma tarde. Depois subiu com o pote do último posto, cantando."
+			]
+		},
+		{
+			"when": "done:final_court_fortefrio",
+			"more": [
+				"Nenhum morto marchou de Valgelo desde que aquele relógio parou. Mantive a escala. Diminuí o vinho."
+			]
+		}
+	],
+	"fortefrio_saga_greet": [
+		{
+			"when": [
+				"done:final_court_fortefrio",
+				"choice:final_court_fortefrio:parteira"
+			],
+			"more": [
+				"A parteira cheirou minha pomada, provou e pediu a receita. PROVOU. Vou pôr isso no rótulo."
+			]
+		},
+		{
+			"when": [
+				"done:final_court_fortefrio",
+				"choice:final_court_fortefrio:filha"
+			],
+			"more": [
+				"Mandei três potes para a enfermaria de Valgelo. Voltaram vazios e com um bilhete: “Mais cânfora.”"
+			]
+		}
+	],
+	"fortefrio_brum_greet": [
+		{
+			"when": "lore:fortefrio_bau",
+			"lines": [
+				"Você achou o baú do meu avô? Vazio. E tinha um recado? Tomara que esteja com frio... É ele. É ele todinho."
+			]
+		}
+	],
+	"fortefrio_padeira_greet": [
+		{
+			"when": [
+				"done:final_guilda_fortefrio",
+				"choice:final_guilda_fortefrio:desfazer"
+			],
+			"lines": [
+				"O mestre veio buscar um pão. Um. Contei duas vezes e dei outro de graça, por susto."
+			]
+		},
+		{
+			"when": [
+				"done:final_guilda_fortefrio",
+				"choice:final_guilda_fortefrio:preservar"
+			],
+			"lines": [
+				"O mestre continua levando dois pães. Mas às quintas ele come os dois."
+			]
+		},
+		{
+			"when": [
+				"done:final_court_fortefrio",
+				"choice:final_court_fortefrio:parteira"
+			],
+			"lines": [
+				"Fiz o bolo do primeiro dia e o do segundo. No segundo a vela era uma só: ela disse que ali ainda era recém-nascida."
+			]
+		}
+	],
+	"fortefrio_mensageiro_greet": [
+		{
+			"when": [
+				"done:final_court_fortefrio",
+				"choice:final_court_fortefrio:parteira"
+			],
+			"lines": [
+				"Tenho carta para a parteira de Valgelo. O endereço está escrito assim: “Sala do trono, a que manda.”"
+			]
+		},
+		{
+			"when": [
+				"done:final_court_fortefrio",
+				"choice:final_court_fortefrio:filha"
+			],
+			"lines": [
+				"Carta para “Porta Azul, Valgelo”. Primeira em quarenta anos. Entreguei em mão e pedi para ela assinar duas vezes."
+			]
+		}
+	],
+	"fortefrio_sentinela_guilda_greet": [
+		{
+			"when": "done:final_guilda_fortefrio",
+			"lines": [
+				"Antes de tocar de novo, alguém diz seu nome. Parece bobagem. Ontem disseram o meu e eu quase chorei no elmo."
+			]
+		}
+	],
+	"fortefrio_ronda_greet": [
+		{
+			"when": "done:final_guilda_fortefrio",
+			"lines": [
+				"Uma vez embaixo, duas em cima. E agora, antes da segunda, dá para ver que demora um pouco. Estão dizendo o nome um do outro."
+			]
+		},
+		{
+			"when": "active:final_guilda_fortefrio",
+			"lines": [
+				"Ontem a segunda veio antes da primeira. Eu corri do mesmo jeito."
+			]
+		}
+	],
+	"fortefrio_feirante_greet": [
+		{
+			"when": "done:final_court_fortefrio",
+			"lines": [
+				"A parteira levou um repolho e disse que era do tamanho certo. Do tamanho dos de Valgelo. Vou emoldurar a caixa."
+			]
+		}
+	],
+	"pinhal_mercador_greet": [
+		{
+			"when": "done:court_fortefrio_6",
+			"more": [
+				"Meu lugar na mesa da rainha tem uma almofada. Quarenta anos vendendo casaco e ninguém nunca tinha me dado uma almofada."
+			]
+		}
+	],
+	"pinhal_lenhador_greet": [
+		{
+			"when": "done:final_court_fortefrio",
+			"more": [
+				"Aprendi os quatro versos. Canto rachando lenha. O quarto sai mais baixo."
+			]
+		},
+		{
+			"when": [
+				"done:court_fortefrio_3",
+				"!done:final_court_fortefrio"
+			],
+			"more": [
+				"Fico com aquele verso na cabeça. “Um sopro para o pinho.” E depois? Tem de ter um depois."
+			]
+		}
+	],
+	"pinhal_padeira_greet": [
+		{
+			"when": "done:final_court_fortefrio",
+			"lines": [
+				"Mandei pão de casca para a festa de Fortefrio. A aniversariante comeu dois. A parteira perguntou se era lenha."
+			]
+		}
+	],
+	"pinhal_mensageiro_greet": [
+		{
+			"when": "done:final_guilda_fortefrio",
+			"lines": [
+				"Agora tem um feixe só para o último posto. Quem sobe leva um pão e come lá em cima, olhando os dois lados."
+			]
+		}
+	],
+	"pinhal_cocheiro_greet": [
+		{
+			"when": "done:final_guilda_fortefrio",
+			"more": [
+				"Meu irmão mais novo entrou para as Sentinelas. Mandaram decorar nomes. Uma semana só de nomes."
+			]
+		}
+	],
+	"nevasca_mercador_greet": [
+		{
+			"when": "done:market_guilda_fortefrio_5",
+			"more": [
+				"Os pastores voltaram a passar pelos ermos à noite. Um deles comprou cera de ouvido por costume. Eu vendi por costume."
+			]
+		}
+	],
+	"nevasca_moradora_greet": [
+		{
+			"when": [
+				"done:final_court_fortefrio",
+				"choice:final_court_fortefrio:parteira"
+			],
+			"more": [
+				"Mandei uma coberta para a parteira. Ela mandou de volta com a barra refeita. Ficou melhor. Que raiva."
+			]
+		},
+		{
+			"when": [
+				"done:final_court_fortefrio",
+				"choice:final_court_fortefrio:filha"
+			],
+			"more": [
+				"Dezessete cobertas para dezessete camas. A filha de Valgelo disse que é cedo. Eu disse que lã não estraga."
+			]
+		}
+	],
+	"nevasca_feirante_greet": [
+		{
+			"when": "done:final_guilda_fortefrio",
+			"lines": [
+				"Uma cadela nossa passou anos latindo para a serra ao cair da tarde. Parou esta semana. Deitou no pé do forno e está gorda."
+			]
+		}
+	],
+	"nevasca_padeira_greet": [
+		{
+			"when": "done:final_guilda_fortefrio",
+			"lines": [
+				"Antes os cães iam até a encosta e voltavam sem ninguém, com o rabo baixo. Agora, quando vão, tem alguém."
+			]
+		}
+	],
+	"nevasca_cocheiro_greet": [
+		{
+			"when": "done:market_guilda_fortefrio_4",
+			"more": [
+				"Não, o Leif da corneta é outro. Eu sou o Leif do trenó. Já me trouxeram duas broncas que eram dele."
+			]
+		}
+	],
+	"lareira_mercador_greet": [
+		{
+			"when": [
+				"done:final_court_fortefrio",
+				"choice:final_court_fortefrio:filha"
+			],
+			"more": [
+				"A parteira passou por aqui e me fez abrir todas as janelas. Vendi três cobertores em uma hora. Volte sempre."
+			]
+		}
+	],
+	"lareira_velha_greet": [
+		{
+			"when": [
+				"done:final_court_fortefrio",
+				"choice:final_court_fortefrio:filha"
+			],
+			"more": [
+				"Ela dorme aqui em casa. Quarenta anos mais moça do que deveria e reclama como se fosse mais velha que eu. Que falta me fazia."
+			]
+		},
+		{
+			"when": [
+				"done:final_court_fortefrio",
+				"choice:final_court_fortefrio:parteira"
+			],
+			"more": [
+				"Fiz a parteira prometer que esquenta as mãos. Ela prometeu com as mãos nas minhas costas. GELADAS."
+			]
+		},
+		{
+			"when": "done:final_court_fortefrio",
+			"more": [
+				"E a festa é em dois dias. Já discuti com a rainha. Ganhei."
+			]
+		},
+		{
+			"when": [
+				"done:court_fortefrio_6",
+				"!done:final_court_fortefrio"
+			],
+			"more": [
+				"Quando ouvir aquela mulher contar, pergunte do que a Pipoquinha tem medo. Se ela souber, é ela."
+			]
+		},
+		{
+			"when": [],
+			"ask": [
+				{
+					"label": "Por que a porta era azul?",
+					"action": "goto",
+					"next": "lareira_velha_porta"
+				}
+			]
+		}
+	],
+	"lareira_guarda_greet": [
+		{
+			"when": "done:final_court_fortefrio",
+			"lines": [
+				"Ontem passou gente na estrada para Valgelo. Levavam tinta azul. Pedi para repetirem duas vezes."
+			]
+		},
+		{
+			"when": "done:court_fortefrio_4",
+			"lines": [
+				"As ruínas ficam a leste. Agora aparece gente querendo só olhar de longe. Eu deixo. Eu também olho."
+			]
+		}
+	],
+	"lareira_padeira_greet": [
+		{
+			"when": [
+				"done:final_court_fortefrio",
+				"choice:final_court_fortefrio:filha"
+			],
+			"lines": [
+				"A parteira acorda às cinco e quinze, todo dia, e vem ver se o pão está respirando. Pão respira? Agora eu escuto e acho que respira."
+			]
+		}
+	],
+	"lareira_mensageiro_greet": [
+		{
+			"when": "done:final_guilda_fortefrio",
+			"lines": [
+				"O pote do último posto voltou com a cinza ainda quente. Vinte e três anos que ele não voltava."
+			]
+		}
+	],
+	"lareira_cocheiro_greet": [
+		{
+			"when": "done:final_court_fortefrio",
+			"more": [
+				"Pediram uma parada nas ruínas. O cavalo empacou na entrada. Aí viu a luz na porta azul e foi sozinho."
+			]
+		}
+	]
+}

@@ -1,0 +1,108 @@
+{
+	"vigilia_osso": {
+		"name": "Vigília de Osso",
+		"level": 82,
+		"rank": "boss",
+		"max_hp": 7600,
+		"move_speed": 56.0,
+		"aggro_range": 320.0,
+		"attack_range": 36.0,
+		"attack_damage": 215,
+		"attack_cooldown": 1.8,
+		"xp_reward": 11600,
+		"defense": 16,
+		"voice": "bones",
+		"visual": {
+			"body_color": [
+				0.86,
+				0.8,
+				0.66,
+				1.0
+			],
+			"body_size": [
+				34,
+				38
+			]
+		},
+		"loot": [
+			{
+				"item_id": "frost_essence",
+				"count": 3
+			},
+			{
+				"item_id": "frost_bone",
+				"count": 6
+			},
+			{
+				"item_id": "gold_coin",
+				"count": 1250
+			},
+			{
+				"item_id": "frost_hourglass",
+				"count": 1,
+				"chance": 0.25
+			},
+			{
+				"item_id": "runic_robe",
+				"count": 1,
+				"chance": 0.25
+			},
+			{
+				"item_id": "runic_greatsword",
+				"count": 1,
+				"chance": 0.25
+			}
+		]
+	},
+	"batedor_amanha": {
+		"name": "Batedor de Amanhã",
+		"level": 82,
+		"rank": "boss",
+		"max_hp": 7200,
+		"move_speed": 72.0,
+		"aggro_range": 320.0,
+		"attack_range": 34.0,
+		"attack_damage": 205,
+		"attack_cooldown": 1.6,
+		"xp_reward": 11600,
+		"defense": 14,
+		"voice": "wraith",
+		"visual": {
+			"body_color": [
+				0.6,
+				0.85,
+				1.0,
+				1.0
+			],
+			"body_size": [
+				28,
+				36
+			]
+		},
+		"loot": [
+			{
+				"item_id": "frost_essence",
+				"count": 4
+			},
+			{
+				"item_id": "gold_coin",
+				"count": 1250
+			},
+			{
+				"item_id": "glacial_trident",
+				"count": 1,
+				"chance": 0.25
+			},
+			{
+				"item_id": "winter_longbow",
+				"count": 1,
+				"chance": 0.25
+			},
+			{
+				"item_id": "runic_belt",
+				"count": 1,
+				"chance": 0.25
+			}
+		]
+	}
+}

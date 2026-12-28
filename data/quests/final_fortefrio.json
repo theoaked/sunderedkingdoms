@@ -1,0 +1,619 @@
+{
+	"final_court_fortefrio": {
+		"name": "A Hora sob Valgelo",
+		"description": "Desça pela porta azul de Valgelo e descubra quem ainda conta a respiração das crianças debaixo do gelo.",
+		"giver_npc_id": "court_fortefrio",
+		"return_to": "Rainha Astrid, Fortefrio",
+		"requires": "court_fortefrio_6",
+		"offer": [
+			"As aldeias sabiam três versos. O quarto veio de baixo do gelo de Valgelo, e quem cantava estava contando.",
+			"Há uma porta azul de pé naquelas ruínas. Encoste a escama na soleira. O que Ingrid lhe entregou abre o resto. E leve este cobertor. Se houver alguém lá embaixo, espera por ele há quarenta anos."
+		],
+		"done": [
+			"As duas datas ficaram lado a lado no livro. O monge reclamou do espaço. Depois soprou a tinta com todo o cuidado.",
+			"Ingrid quer a festa de aniversário em dois dias seguidos. E fez a parteira prometer que, da próxima vez, aquece as mãos antes de pegar um recém-nascido."
+		],
+		"steps": [
+			{
+				"type": "use",
+				"if": "choice:court_fortefrio_4:voltar",
+				"kind": "crystal",
+				"verb": "Encostar a escama",
+				"text": "Abra a porta azul, nas ruínas de Valgelo",
+				"hold": 1.5,
+				"points": [
+					{
+						"cell": [
+							393,
+							-229
+						],
+						"label": "Soleira azul",
+						"lines": [
+							"A geada da soleira recua até a borda da escama. A chave de Ingrid entra, gira duas vezes e a porta abre por cima, como tampa.",
+							"O ar que sobe é morno. Cheira a leite e a cera."
+						]
+					}
+				]
+			},
+			{
+				"type": "use",
+				"if": "!choice:court_fortefrio_4:voltar",
+				"kind": "crystal",
+				"verb": "Encostar a escama",
+				"text": "Chame Pipoquinha pela fresta da porta azul, em Valgelo",
+				"hold": 1.5,
+				"points": [
+					{
+						"cell": [
+							393,
+							-229
+						],
+						"label": "Soleira azul",
+						"lines": [
+							"A geada da soleira recua até a borda da escama. Pela fresta, você lê o último nome da lista: “Pipoquinha”.",
+							"Um riso curto. Pés descalços correm do outro lado, e a tranca gira por dentro."
+						]
+					}
+				]
+			},
+			{
+				"type": "use",
+				"map": "fin_hora_valgelo",
+				"kind": "cama",
+				"verb": "Deitar a mão na cama",
+				"text": "Percorra as camas na ordem da cantiga",
+				"hold": 1.2,
+				"ordered": true,
+				"keep": true,
+				"wrong": "Você pisca e está ao pé da mesma cama. No gelo da cabeceira ficou gravada a última palavra que alguém disse: “um”.",
+				"points": [
+					{
+						"cell": [
+							17,
+							19
+						],
+						"label": "Cama do pinheiro",
+						"lines": [
+							"Um pinheirinho entalhado na cabeceira. O lençol sobe e desce uma vez."
+						]
+					},
+					{
+						"cell": [
+							27,
+							19
+						],
+						"label": "Cama do cachorro",
+						"lines": [
+							"Um cachorro deitado, entalhado a canivete. O lençol sobe e desce duas vezes."
+						]
+					},
+					{
+						"cell": [
+							7,
+							19
+						],
+						"label": "Cama da brasa",
+						"lines": [
+							"Três riscos vermelhos na madeira. O lençol sobe e desce três vezes."
+						]
+					},
+					{
+						"cell": [
+							28,
+							28
+						],
+						"label": "Cama sem desenho",
+						"lines": [
+							"Esta é maior e ninguém dormiu nela. Na beirada, o tecido está gasto de alguém sentar.",
+							"Uma voz completa a cantiga: “E o quarto é para quem ficou contando.”"
+						]
+					}
+				]
+			},
+			{
+				"type": "use",
+				"map": "fin_hora_valgelo",
+				"if": "choice:court_fortefrio_4:voltar",
+				"kind": "persiana",
+				"verb": "Abrir com a chave",
+				"text": "Abra as persianas e deixe o sol passar",
+				"hold": 1,
+				"ordered": false,
+				"points": [
+					{
+						"cell": [
+							36,
+							20
+						],
+						"label": "Persiana do nascente",
+						"lines": [
+							"A chave da porta azul serve aqui também. Entra uma luz de quinze para as seis."
+						]
+					},
+					{
+						"cell": [
+							39,
+							20
+						],
+						"label": "Persiana do meio",
+						"lines": [
+							"Mais luz. A sombra da grade anda dois dedos no chão e para."
+						]
+					},
+					{
+						"cell": [
+							42,
+							20
+						],
+						"label": "Persiana do poente",
+						"lines": [
+							"A mesma primeira luz, outra vez. O sol amanhece, chega ao peitoril e volta."
+						]
+					}
+				]
+			},
+			{
+				"type": "use",
+				"map": "fin_hora_valgelo",
+				"if": "!choice:court_fortefrio_4:voltar",
+				"kind": "tablet",
+				"verb": "Ler o nome",
+				"text": "Leia os nomes nos pés das camas",
+				"hold": 1,
+				"points": [
+					{
+						"cell": [
+							36,
+							24
+						],
+						"label": "Primeira cama",
+						"lines": [
+							"“Tove, três semanas.” Quando você lê, uma réstia de sol encosta na letra T."
+						]
+					},
+					{
+						"cell": [
+							39,
+							24
+						],
+						"label": "Segunda cama",
+						"lines": [
+							"“Aksel, dois dias. Chora de tarde.” A réstia anda até esta cama."
+						]
+					},
+					{
+						"cell": [
+							42,
+							24
+						],
+						"label": "Terceira cama",
+						"lines": [
+							"“Pipoquinha. Não quis dizer o outro nome.” A réstia chega ao peitoril, para e volta ao começo."
+						]
+					}
+				]
+			},
+			{
+				"type": "talk",
+				"map": "fin_hora_valgelo",
+				"if": "done:final_guilda_fortefrio",
+				"target": "parteira_valgelo",
+				"target_name": "a parteira",
+				"text": "Fale com a parteira de Valgelo",
+				"ask": "Leif ensinou: eco não responde pergunta nova. O que a senhora jantou?",
+				"lines": [
+					"“Jantar? Sopa de raiz. Queimei o fundo. Quem é Leif?” Eco não queima sopa. É gente.",
+					"“Passei os pequenos pela janela. Fiquei para entregar o último cobertor. A irmã pediu uma hora a Kaelor, e eu jurei cuidar da sala até o amanhecer. Ele amanhece e volta.”",
+					"“O relógio cobra o juramento. Cubra os três berços que eu seguro o pêndulo. As mantas estão nos baús.”"
+				],
+				"reply": "Eu cubro os berços."
+			},
+			{
+				"type": "talk",
+				"map": "fin_hora_valgelo",
+				"if": "!done:final_guilda_fortefrio",
+				"target": "parteira_valgelo",
+				"target_name": "a parteira",
+				"text": "Fale com a parteira de Valgelo",
+				"ask": "Ingrid quer saber: do que Pipoquinha tem medo?",
+				"lines": [
+					"“De meia molhada. Que pergunta. E Ingrid tem medo do quê, que mandou você?” Ela ouve e responde. É gente.",
+					"“Passei os pequenos pela janela. Fiquei para entregar o último cobertor. A irmã pediu uma hora a Kaelor, e eu jurei cuidar da sala até o amanhecer. Ele amanhece e volta.”",
+					"“O relógio cobra o juramento. Cubra os três berços que eu seguro o pêndulo. As mantas estão nos baús.”"
+				],
+				"reply": "Eu cubro os berços."
+			},
+			{
+				"type": "boss",
+				"map": "fin_hora_valgelo",
+				"cell": [
+					18,
+					7
+				],
+				"mob": "vigilia_osso",
+				"name": "Vigília de Osso",
+				"level": 82,
+				"fight": "res://scripts/finales/vigilia_osso.gd",
+				"text": "Vença a Vigília de Osso"
+			},
+			{
+				"type": "decide",
+				"map": "fin_hora_valgelo",
+				"cell": [
+					18,
+					10
+				],
+				"kind": "relogio",
+				"verb": "Olhar a janela",
+				"label": "O pêndulo parado",
+				"text": "Decida como a parteira vai reencontrar a criança",
+				"lines": [
+					"O pêndulo parou. Pela primeira vez em quarenta anos, a luz passa do peitoril.",
+					"Em Fortefrio há uma mulher que faz quarenta anos amanhã. No livro de Valgelo ela ainda está para nascer. A parteira tem na mão a outra ponta do cordão."
+				],
+				"options": [
+					{
+						"id": "parteira",
+						"label": "Levar a parteira à cidade.",
+						"reply": [
+							"“Já posso?” Ela dobra o cobertor no braço. “Então vamos. Lá em cima também deve nascer gente.”"
+						]
+					},
+					{
+						"id": "filha",
+						"label": "Trazer a filha de Valgelo à enfermaria.",
+						"reply": [
+							"“Ela vem aqui? Então me dê uma hora.” A parteira ouve o que disse. “Uma hora das que passam. Esta cama está uma vergonha.”"
+						]
+					}
+				]
+			},
+			{
+				"type": "escort",
+				"if": "parteira",
+				"npc": "parteira_valgelo",
+				"name": "Parteira de Valgelo",
+				"text": "Leve a parteira para fora das ruínas",
+				"cell": [
+					394,
+					-227
+				],
+				"to": [
+					371,
+					-239
+				],
+				"radius": 3,
+				"ambush": [
+					{
+						"at": 0.5,
+						"mob": "frost_skeleton",
+						"count": 4
+					}
+				],
+				"verb": "Dar o braço",
+				"start": "Ela sobe a escada contando os degraus. No último, conta de novo. “Tinha mais casa aqui.”"
+			},
+			{
+				"type": "talk",
+				"if": "filha",
+				"target": "filha_valgelo",
+				"target_name": "Filha de Valgelo (Salão Boreal)",
+				"ask": "A parteira de Valgelo está viva",
+				"lines": [
+					"Viva? De mim só sei o que me contaram: que me passaram por uma janela e que as mãos eram geladas.",
+					"Espere. Vou pôr o cordão por fora da gola. Se ela não me reconhecer, que reconheça o nó."
+				],
+				"reply": "Eu desço com você."
+			},
+			{
+				"type": "talk",
+				"if": "filha",
+				"map": "fin_hora_valgelo",
+				"target": "parteira_valgelo",
+				"target_name": "a parteira",
+				"text": "Leve a filha de Valgelo até a enfermaria",
+				"ask": "Esta é a criança da janela",
+				"lines": [
+					"A parteira não olha o rosto. Olha o pescoço. “Esse nó é meu. Duas voltas e mais uma, por garantia.”",
+					"“Quarenta anos? Eu só fui buscar o seu cobertor.” Ela o abre. Não cobre nem os joelhos. A filha o põe nos ombros mesmo assim."
+				],
+				"reply": "Vou avisar a rainha."
+			}
+		],
+		"reward": {
+			"gold": 5200,
+			"xp": 12900,
+			"items": [
+				{
+					"item_id": "white_wyrm_scale",
+					"count": 1
+				},
+				{
+					"item_id": "rime_elixir",
+					"count": 5
+				}
+			]
+		}
+	},
+	"final_guilda_fortefrio": {
+		"name": "A Garganta do Eco",
+		"description": "Leve a segunda ração ao último posto e descubra o que a montanha devolve a quem chama.",
+		"giver_npc_id": "market_guilda_fortefrio",
+		"end_npc_id": "leif_sentinela",
+		"return_to": "Sentinela Leif, Fortefrio",
+		"requires": "market_guilda_fortefrio_6",
+		"offer": [
+			"Você ouviu o pacote tocar. Não adianta eu fingir que não.",
+			"É a ração do Torvald. Vinte e três invernos embrulhando pão para um homem que não volta. Leve ao último posto e abra lá. Leve também o bocal que a Viúva deixou cair.",
+			"O Leif quer ir junto. Diga que não. Ele vai do mesmo jeito."
+		],
+		"done": [
+			"O dado ficou na mesa. Seis em todas as faces. Agora quem perde sabe por quê.",
+			"Mudei o sinal da ronda. Antes do segundo toque, a gente espera um companheiro de carne e osso dizer o nome da gente. Pode ir treinando o meu. O seu eu já sei."
+		],
+		"steps": [
+			{
+				"type": "use",
+				"kind": "satchel",
+				"verb": "Usar",
+				"text": "Abra a segunda ração no último posto e sopre junto à pedra",
+				"hold": 1.5,
+				"ordered": true,
+				"wrong": "A pedra continua muda. Abra o pacote primeiro.",
+				"points": [
+					{
+						"cell": [
+							432,
+							-205
+						],
+						"label": "Segunda ração",
+						"lines": [
+							"Pão, carne e uma corneta pequena, de barro. O pão ainda está macio: ele embrulhou hoje cedo.",
+							"Dentro da corneta há marcas de dedo. São muitas, de muitas tentativas."
+						],
+						"verb": "Abrir"
+					},
+					{
+						"cell": [
+							435,
+							-207
+						],
+						"label": "Pedra de Torvald",
+						"lines": [
+							"Você sopra a corneta de barro pelo bocal da Viúva. O som entra na pedra e risca o que faltava: “Torvald esteve aqui”, inteiro.",
+							"Atrás da última letra, a encosta se abre numa fenda virada para a cratera."
+						],
+						"verb": "Soprar",
+						"kind": "corneta"
+					}
+				]
+			},
+			{
+				"type": "use",
+				"map": "fin_garganta_eco",
+				"kind": "fivela",
+				"verb": "Soprar a corneta",
+				"text": "Siga o reflexo do fogo até a primeira fivela",
+				"hold": 1.2,
+				"points": [
+					{
+						"cell": [
+							21,
+							36
+						],
+						"label": "Primeiro sentinela",
+						"lines": [
+							"O fogo da entrada volta na fivela dele. Você gira a corneta de barro devagar: nada, nada, e então o sopro sai branco e estica para o leste.",
+							"Do beco ao norte vem um toque de socorro. O gelo do teto estala junto. Quem atendeu ao toque está todo ali."
+						],
+						"ambush": {
+							"mob": "frost_wraith",
+							"count": 2,
+							"cry": "Alguém respondeu ao toque falso."
+						}
+					}
+				]
+			},
+			{
+				"type": "use",
+				"map": "fin_garganta_eco",
+				"kind": "fivela",
+				"verb": "Soprar a corneta",
+				"text": "Siga o reflexo até a segunda fivela",
+				"hold": 1.2,
+				"points": [
+					{
+						"cell": [
+							38,
+							38
+						],
+						"label": "Segundo sentinela",
+						"lines": [
+							"Ele amarrou a própria fivela ao cabo da lança, para brilhar mais alto. Escolheu o lugar.",
+							"O sopro sobe pela parede e vira para o norte. Atrás de você, a corneta falsa toca o seu passo de agora há pouco."
+						]
+					}
+				]
+			},
+			{
+				"type": "use",
+				"map": "fin_garganta_eco",
+				"kind": "fivela",
+				"verb": "Soprar a corneta",
+				"text": "Siga o reflexo até a terceira fivela",
+				"hold": 1.2,
+				"points": [
+					{
+						"cell": [
+							45,
+							22
+						],
+						"label": "Terceiro sentinela",
+						"lines": [
+							"Uma mulher, sem farda. No lugar da fivela, um broche de noivado. Era ela quem cantava nos ermos.",
+							"O sopro vai para o oeste e para diante de um X de carvão, ainda fresco."
+						],
+						"ambush": {
+							"mob": "frost_wraith",
+							"count": 3,
+							"cry": "O teto responde ao canto."
+						}
+					}
+				]
+			},
+			{
+				"type": "talk",
+				"map": "fin_garganta_eco",
+				"if": "done:final_court_fortefrio",
+				"target": "leif_sentinela",
+				"target_name": "Leif",
+				"text": "Fale com Leif no abrigo",
+				"ask": "Eu disse para você não vir",
+				"lines": [
+					"“Disse. Marquei três nichos lá dentro. Teto caindo, você entra no X.” Os dedos dele estão pretos de carvão.",
+					"“Aquilo tem a minha armadura e sabe para onde você vai antes de você. Só que copia do que você já fez. A parteira de Valgelo responde pergunta nova. Ela, não.”",
+					"“Recue para um suporte de gelo, deixe ela mirar e saia de lado.”"
+				],
+				"reply": "De lado. Entendi."
+			},
+			{
+				"type": "talk",
+				"map": "fin_garganta_eco",
+				"if": "!done:final_court_fortefrio",
+				"target": "leif_sentinela",
+				"target_name": "Leif",
+				"text": "Fale com Leif no abrigo",
+				"ask": "Eu disse para você não vir",
+				"lines": [
+					"“Disse. Marquei três nichos lá dentro. Teto caindo, você entra no X.” Os dedos dele estão pretos de carvão.",
+					"“Aquilo tem a minha armadura e sabe para onde você vai antes de você. Só que copia do que você já fez. Perguntei meu nome e ela me perguntou o meu nome.”",
+					"“Recue para um suporte de gelo, deixe ela mirar e saia de lado.”"
+				],
+				"reply": "De lado. Entendi."
+			},
+			{
+				"type": "boss",
+				"map": "fin_garganta_eco",
+				"cell": [
+					22,
+					5
+				],
+				"mob": "batedor_amanha",
+				"name": "Batedor de Amanhã",
+				"level": 82,
+				"fight": "res://scripts/finales/batedor_amanha.gd",
+				"text": "Vença o Batedor de Amanhã"
+			},
+			{
+				"type": "use",
+				"map": "fin_garganta_eco",
+				"kind": "grave",
+				"verb": "Recolher a placa",
+				"text": "Procure Torvald junto à última fogueira",
+				"hold": 2,
+				"points": [
+					{
+						"cell": [
+							6,
+							6
+						],
+						"label": "A última fogueira",
+						"lines": [
+							"Uma placa de sentinela, limpa: “Torvald”. Ao lado, um dado de osso e uma corneta partida ao meio.",
+							"Ninguém parte uma corneta assim na queda. Ele a bateu contra a pedra, para que não servisse a ninguém, e sentou na fenda para mandar embora quem viesse."
+						]
+					}
+				]
+			},
+			{
+				"type": "decide",
+				"map": "fin_garganta_eco",
+				"verb": "Decidir",
+				"text": "Decida o que fazer com a voz de Torvald",
+				"lines": [
+					"A voz de Torvald ainda está na montanha."
+				],
+				"options": [
+					{
+						"id": "preservar",
+						"label": "Guardar o bocal com a voz.",
+						"cell": [
+							8,
+							10
+						],
+						"kind": "corneta",
+						"verb": "Pegar o bocal",
+						"lines": [
+							"No bocal, preso no gelo, um sopro que não termina: a voz de Torvald dizendo o nome do irmão.",
+							"Dá para levar assim, inteiro, até a mesa do mestre."
+						],
+						"reply": [
+							"O gelo não derrete na sua mão. Pesa menos que o pacote de pão."
+						]
+					},
+					{
+						"id": "desfazer",
+						"label": "Desfazer o eco com o mestre.",
+						"cell": [
+							4,
+							6
+						],
+						"kind": "crystal",
+						"verb": "Tocar a lasca",
+						"lines": [
+							"A lasca ainda treme. Enquanto estiver inteira, alguém na serra vai ouvir uma voz querida e sair para a neve.",
+							"Dá para chamar o mestre até aqui e quebrá-la com ele."
+						],
+						"reply": [
+							"Leif já saiu correndo para avisar. Dá para ouvir as botas. Desta vez são as dele."
+						]
+					}
+				]
+			},
+			{
+				"type": "talk",
+				"if": "preservar",
+				"target": "market_guilda_fortefrio",
+				"target_name": "o mestre das Sentinelas (Fortefrio)",
+				"ask": "Entregar a voz de Torvald",
+				"lines": [
+					"Ele encosta o bocal no ouvido e fica assim. Depois o põe na sala dos ausentes e fecha a porta. “Longe das rondas. Aqui ninguém sai atrás.”",
+					"Pega o dado. Olha as seis faces, uma por uma. “Vinte e três invernos perdendo minha paga para esse desgraçado.” E ri."
+				],
+				"reply": "Ele ganhou todas."
+			},
+			{
+				"type": "talk",
+				"if": "desfazer",
+				"map": "fin_garganta_eco",
+				"target": "mestre_sentinelas",
+				"target_name": "o mestre",
+				"text": "Quebre a lasca com o mestre, na última fogueira",
+				"ask": "Quebrar a lasca",
+				"lines": [
+					"“Subi com duas rações. Costume.” Ele ouve o irmão uma vez, até o fim. Depois lhe estende o martelo e não solta: os dois seguram o cabo.",
+					"A lasca se parte e a serra fica quieta. Ele examina o dado. “Vinte e três invernos perdendo minha paga para esse desgraçado.” E ri."
+				],
+				"reply": "Ele ganhou todas."
+			}
+		],
+		"reward": {
+			"gold": 5000,
+			"xp": 12400,
+			"items": [
+				{
+					"item_id": "runic_horned_helm",
+					"count": 1
+				},
+				{
+					"item_id": "runic_gloves",
+					"count": 1
+				},
+				{
+					"item_id": "rime_elixir",
+					"count": 5
+				}
+			]
+		}
+	}
+}

@@ -1,0 +1,320 @@
+{
+	"filha_valgelo_greet": {
+		"lines": [
+			"Nasci na noite em que Valgelo caiu. Faço quarenta anos amanhã. No livro de lá, ainda estou para nascer.",
+			"Só tenho este cordão. Ninguém aqui sabe dar este nó."
+		],
+		"choices": [
+			{
+				"label": "Quem passou você pela janela?",
+				"action": "goto",
+				"next": "filha_valgelo_janela"
+			},
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"filha_valgelo_janela": {
+		"lines": [
+			"Uma mulher de mãos geladas. É o que dizem todos que estavam do lado de fora: que os bebês choravam por causa das mãos dela.",
+			"Depois a janela ficou branca."
+		],
+		"choices": [
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"parteira_valgelo_greet": {
+		"lines": [
+			"Fale baixo. Dezesseis, dezessete... Não, já foram. Já foram todos.",
+			"Falta entregar este cobertor."
+		],
+		"choices": [
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"parteira_valgelo_maos": {
+		"lines": [
+			"Aqueço, sim. Prometi. No sovaco, que é mais rápido.",
+			"Mas nasceu alguém com as mãos quentes e cresceu melhor? Não nasceu."
+		],
+		"choices": [
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"monge_kaelor_greet": {
+		"lines": [
+			"Estas tábuas têm todos os nomes de Valgelo. Leio uma vez por ano. Ensaio o ano inteiro."
+		],
+		"choices": [
+			{
+				"label": "O que são aquelas contas no pátio?",
+				"action": "goto",
+				"next": "monge_kaelor_contas"
+			},
+			{
+				"label": "Quem é Pipoquinha?",
+				"action": "goto",
+				"next": "monge_kaelor_pipoquinha"
+			},
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"monge_kaelor_contas": {
+		"lines": [
+			"Despesas de templo. Coisa velha, copiada de cópia. Somo as parcelas e o total é sempre maior.",
+			"Copista erra. Mas erra para mais e para menos. Este erra sempre para o mesmo lado, e sempre a mesma quantia."
+		],
+		"choices": [
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"monge_kaelor_pipoquinha": {
+		"lines": [
+			"Uma criança de quem só sobrou o apelido. Eu queria deixar um espaço em branco. Ingrid me fez gravar.",
+			"Desde então, na noite da leitura, quando chego a esse nome, a porta do salão abre um dedo. É o vento. Eu espero mesmo assim."
+		],
+		"choices": [
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"leif_sentinela_greet": {
+		"lines": [
+			"O mestre me pôs perto da porta. Diz que é honra. É para me vigiar.",
+			"A corneta se toca duas vezes. Eu sei. Toquei uma só para ver quem respondia."
+		],
+		"choices": [
+			{
+				"label": "E quem respondeu?",
+				"action": "goto",
+				"next": "leif_sentinela_eco"
+			},
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"leif_sentinela_eco": {
+		"lines": [
+			"Eu. Só que velho. Com a voz de quem gritou muito.",
+			"Não conte ao mestre. Ele vai querer subir."
+		],
+		"choices": [
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"mestre_sentinelas_greet": {
+		"lines": [
+			"Vinte e três invernos olhando esta serra lá de baixo. Daqui ela é menor."
+		],
+		"choices": [
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"fortefrio_padeira_greet": {
+		"lines": [
+			"A segunda fornada é dos postos. Pão chato, que cabe em pote de brasa e chega quente.",
+			"Todo dia o mestre das Sentinelas leva um a mais. Já parei de perguntar."
+		],
+		"choices": [
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"fortefrio_mensageiro_greet": {
+		"lines": [
+			"Três cartas para Pinhal, uma para Nevasca e um queijo para Lareira. O queijo é o que mais reclamam se atrasar."
+		],
+		"choices": [
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"fortefrio_sentinela_guilda_greet": {
+		"lines": [
+			"Porta do norte. Se precisa de alguém que vá junto, é aqui. Se só quer ter razão, é a do oeste."
+		],
+		"choices": [
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"fortefrio_ronda_greet": {
+		"lines": [
+			"De tarde eu paro aqui e olho a serra. Embaixo cobrem a chama uma vez. Em cima, duas. Aí eu sigo a ronda.",
+			"Se um dia não vier a segunda, eu corro."
+		],
+		"choices": [
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"fortefrio_feirante_greet": {
+		"lines": [
+			"Repolho de estufa, que nasceu ouvindo a fornalha do Hrolf. Vende menos, dura mais.",
+			"Ingrid diz que em Valgelo eram maiores. Em Valgelo tudo era maior."
+		],
+		"choices": [
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"pinhal_padeira_greet": {
+		"lines": [
+			"Aqui a gente assa com casca de pinheiro. O pão fica com gosto de baú. Os lenhadores gostam."
+		],
+		"choices": [
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"pinhal_mensageiro_greet": {
+		"lines": [
+			"Doze feixes por semana para os postos. Subo com a lenha e desço com a cinza. Ninguém desperdiça nem cinza nesta serra."
+		],
+		"choices": [
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"nevasca_feirante_greet": {
+		"lines": [
+			"Os filhotes não estão à venda. Um mês de vigília na aldeia, e o cão escolhe quem leva.",
+			"No ano passado escolheu o cocheiro. O sentinela voltou a pé."
+		],
+		"choices": [
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"nevasca_padeira_greet": {
+		"lines": [
+			"Se um cão puxar sua manga, vá atrás. Eles não pedem pão desse jeito. Desse jeito é gente na neve."
+		],
+		"choices": [
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"lareira_padeira_greet": {
+		"lines": [
+			"O forno pega fogo da Lareira Velha, nunca de pederneira. Se a brasa de lá apagar, hoje não tem pão.",
+			"Nunca não teve pão."
+		],
+		"choices": [
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"lareira_mensageiro_greet": {
+		"lines": [
+			"Levo os potes de brasa. Cinza por baixo, cinza por cima, e nada de correr.",
+			"Ingrid conta os potes na saída. Na volta conta os meus dedos."
+		],
+		"choices": [
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"lareira_velha_porta": {
+		"lines": [
+			"Azul porque foi a tinta que sobrou do barco do meu pai. Em Valgelo não tem rio. Ele era assim.",
+			"A rainha guarda a chave. A porta não se guarda. Fica de pé porque ninguém disse a ela que a casa caiu."
+		],
+		"choices": [
+			{
+				"label": "E Pipoquinha?",
+				"action": "goto",
+				"next": "lareira_velha_pipoquinha"
+			},
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"lareira_velha_pipoquinha": {
+		"lines": [
+			"Não parava quieta. Nem dormindo. O nome de verdade eu esqueci, e tenho vergonha.",
+			"Se chamar por outro nome, ela não vem. Então chame certo."
+		],
+		"choices": [
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"fortefrio_runista_sinal": {
+		"lines": [
+			"Fiz um sinal de calor que durava três noites sozinho. Eu tinha orgulho dele.",
+			"Acharam o posto morto e o meu sinal aceso, dizendo que estava tudo bem. Agora faço durar uma. Se ninguém renovar, apaga. Tem de apagar."
+		],
+		"choices": [
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"fortefrio_einar_velho": {
+		"lines": [
+			"O velho das brasas anda devagar, reclama da neve e nunca perdeu um pote. Quiseram cortá-lo da escala por economia.",
+			"Eu disse que cortava os meus dentes primeiro."
+		],
+		"choices": [
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	}
+}

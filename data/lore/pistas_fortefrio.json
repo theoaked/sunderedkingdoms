@@ -1,0 +1,138 @@
+{
+	"fortefrio_pista_c1": {
+		"title": "A hora riscada",
+		"category": "pista",
+		"place": "Corte de Fortefrio",
+		"when": "done:court_fortefrio_1",
+		"lines": [
+			"Sob a couraça de um dos mortos havia uma folha dobrada em quatro: a escala de vigília da enfermaria de Valgelo. A última hora foi riscada com força, até furar o papel.",
+			"Embaixo assina a parteira."
+		]
+	},
+	"fortefrio_pista_c2": {
+		"title": "Duas vezes a primeira luz",
+		"category": "pista",
+		"place": "Corte de Fortefrio",
+		"when": "done:court_fortefrio_2",
+		"lines": [
+			"Astrid pôs a Escama da Aurora em cima da escala. Através dela, a hora riscada reaparece.",
+			"O turno começa na primeira luz. Termina na primeira luz. No mesmo dia."
+		]
+	},
+	"fortefrio_pista_c3": {
+		"title": "Um verso em cada aldeia",
+		"category": "pista",
+		"place": "Corte de Fortefrio",
+		"when": "done:court_fortefrio_3",
+		"lines": [
+			"Pinhal sabe um verso. Nevasca sabe outro. Lareira, um terceiro. Ninguém tinha reparado que são da mesma cantiga.",
+			"Era com ela que a parteira de Valgelo contava a respiração das crianças: um sopro, dois sopros, três sopros."
+		]
+	},
+	"fortefrio_pista_c4a": {
+		"title": "A chave da porta azul",
+		"category": "pista",
+		"place": "Corte de Fortefrio",
+		"when": [
+			"done:court_fortefrio_4",
+			"choice:court_fortefrio_4:voltar"
+		],
+		"lines": [
+			"Ingrid deixou para você uma chave com restos de tinta azul. “É da porta de casa. Quem vai voltar precisa entrar.”",
+			"A casa não tem mais paredes. A porta continua trancada."
+		]
+	},
+	"fortefrio_pista_c4b": {
+		"title": "Pipoquinha",
+		"category": "pista",
+		"place": "Corte de Fortefrio",
+		"when": [
+			"done:court_fortefrio_4",
+			"!choice:court_fortefrio_4:voltar"
+		],
+		"lines": [
+			"Ingrid deixou para você a lista das crianças de Valgelo. O último nome é um apelido: Pipoquinha.",
+			"“Se chamar por outro nome, ela não vem.”"
+		]
+	},
+	"fortefrio_pista_c5": {
+		"title": "Passos por dentro do gelo",
+		"category": "pista",
+		"place": "Corte de Fortefrio",
+		"when": "done:court_fortefrio_5",
+		"lines": [
+			"As placas de gelo que Hrungar guardava têm pegadas gravadas por dentro. São humanas. Passos curtos, de quem anda num quarto pequeno.",
+			"Vão até um ponto, param e voltam. Todas param no mesmo ponto."
+		]
+	},
+	"fortefrio_pista_c6": {
+		"title": "O quarto verso",
+		"category": "pista",
+		"place": "Corte de Fortefrio",
+		"when": "done:court_fortefrio_6",
+		"lines": [
+			"No pátio, as aldeias cantavam três versos. O quarto veio de baixo do gelo de Valgelo.",
+			"Astrid assinou a ordem de descida sem sentar. Pediu que você levasse um cobertor."
+		]
+	},
+	"fortefrio_pista_g1": {
+		"title": "A ração que ninguém comeu",
+		"category": "pista",
+		"place": "Sentinelas da Geada",
+		"when": "done:market_guilda_fortefrio_1",
+		"lines": [
+			"Um dos lobos arrastava um pacote de carne ainda fechado, amarrado com nó de sentinela. No papel, duas iniciais.",
+			"São de Torvald, irmão do mestre, desaparecido na serra. O pacote é desta semana."
+		]
+	},
+	"fortefrio_pista_g2": {
+		"title": "Seis em todas as faces",
+		"category": "pista",
+		"place": "Sentinelas da Geada",
+		"when": "done:market_guilda_fortefrio_2",
+		"lines": [
+			"No fundo de um dos potes de brasas havia um dado de osso. Seis pontos em cima. Seis embaixo. Seis em todas as faces.",
+			"O mestre o fechou na mão. “Meu irmão nunca perdia. Eu achava que era sorte.”"
+		]
+	},
+	"fortefrio_pista_g3": {
+		"title": "A resposta que veio antes",
+		"category": "pista",
+		"place": "Sentinelas da Geada",
+		"when": "done:market_guilda_fortefrio_3",
+		"lines": [
+			"O posto de baixo cobre a chama uma vez. O de cima responde cobrindo a dele duas vezes.",
+			"Naquela noite uma luz piscou duas vezes na encosta. Ninguém ainda tinha feito a pergunta."
+		]
+	},
+	"fortefrio_pista_g4": {
+		"title": "A voz de Leif, já velha",
+		"category": "pista",
+		"place": "Sentinelas da Geada",
+		"when": "done:market_guilda_fortefrio_4",
+		"lines": [
+			"Leif tocou uma vez só de propósito. Queria saber se alguém na serra completaria o par.",
+			"Completaram. Ele reconheceu a voz que veio junto com o toque: era a dele, rouca, com muitos anos a mais."
+		]
+	},
+	"fortefrio_pista_g5": {
+		"title": "O bocal da Viúva",
+		"category": "pista",
+		"place": "Sentinelas da Geada",
+		"when": "done:market_guilda_fortefrio_5",
+		"lines": [
+			"A Viúva deixou cair um bocal de corneta. As ranhuras servem na corneta de Leif.",
+			"Quem esteve perto dela diz que o canto cobria outra coisa: uma ordem, repetida, que vinha de dentro do gelo."
+		]
+	},
+	"fortefrio_pista_g6": {
+		"title": "“Torvald esteve aqu”",
+		"category": "pista",
+		"place": "Sentinelas da Geada",
+		"when": "done:market_guilda_fortefrio_6",
+		"lines": [
+			"Junto ao último braseiro há uma frase riscada na pedra. A última letra parou no meio.",
+			"Na mesa das Sentinelas, uma cadeira espera. Da segunda ração, ainda fechada, saiu um toque de corneta. O mestre confessou: há anos molda cornetas de barro para ouvir de novo a voz do irmão."
+		]
+	}
+}

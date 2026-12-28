@@ -10,7 +10,8 @@
 			"Leve o chamado às três. Não ordene. Convide. Faz quarenta anos que ninguém convida."
 		],
 		"done": [
-			"Vêm os três! Preciso de cadeiras. Quantas cadeiras tem este castelo?"
+			"Vêm os três! Preciso de cadeiras. Quantas cadeiras tem este castelo?",
+			"E cada um trouxe um pedaço da mesma cantiga. A parteira de Valgelo contava com ela a respiração das crianças. Três versos. Deve faltar um."
 		],
 		"steps": [
 			{
@@ -19,7 +20,8 @@
 				"target_name": "Moradora Freya (Aldeia da Nevasca)",
 				"lines": [
 					"Um convite? Com selo e tudo? A última carta do castelo pedia lenha.",
-					"Eu vou. Vou levar o cachorro também. Ele que se comporte."
+					"Eu vou. Vou levar o cachorro também. Ele que se comporte.",
+					"No caminho ela cantarola a parte da aldeia: “Dois sopros para o cão, que dorme de um lado.”"
 				],
 				"reply": "O castelo aguenta.",
 				"ask": "Um convite da rainha"
@@ -30,7 +32,8 @@
 				"target_name": "Lenhador Gunnar (Pinhal Branco)",
 				"lines": [
 					"Festa, é? Não tenho roupa. Tenho um machado bonito.",
-					"Diga que vou de machado bonito."
+					"Diga que vou de machado bonito.",
+					"O verso daqui é o primeiro: “Um sopro para o pinho, que dorme de pé.” É o único que eu sei."
 				],
 				"reply": "Combina com o salão.",
 				"ask": "Um convite da rainha"
@@ -41,7 +44,8 @@
 				"target_name": "Velha Ingrid (Lareira Velha)",
 				"lines": [
 					"Dancei naquele salão com o avô dela. Pisou no meu pé a noite inteira.",
-					"Diga a Astrid que vou. E que espero que ela dance melhor."
+					"Diga a Astrid que vou. E que espero que ela dance melhor.",
+					"E o nosso verso: “Três sopros para a brasa, que dorme acordada.” Quem ensinou às três aldeias foi a parteira."
 				],
 				"reply": "Vou avisar.",
 				"ask": "Um convite da rainha"
@@ -69,7 +73,8 @@
 			"Acenda três fogos nas ruínas. Olhe em volta enquanto queimam. Depois me diga o que viu."
 		],
 		"done": [
-			"Está decidido. Valgelo esperou quarenta anos por uma resposta. Qualquer uma já é um alívio."
+			"Está decidido. Valgelo esperou quarenta anos por uma resposta. Qualquer uma já é um alívio.",
+			"Ingrid deixou isto para você em cima do trono. Em cima do TRONO. Leve logo, antes que ela volte e me corrija a postura."
 		],
 		"steps": [
 			{
@@ -173,7 +178,8 @@
 			"Destrua os ovos que ainda estiverem gelados. Se algum estiver quente... use o seu juízo, eu não estarei lá."
 		],
 		"done": [
-			"Todos frios. Fico aliviada e não sei bem do quê."
+			"Todos frios. Fico aliviada e não sei bem do quê.",
+			"E estas placas de gelo, da toca do troll? Têm pegadas por dentro. Passos curtos, que voltam sempre ao mesmo ponto. Guarde uma. Não gosto dela na minha mesa."
 		],
 		"steps": [
 			{
@@ -259,7 +265,8 @@
 		],
 		"done": [
 			"Amanheceu. Amanheceu! Escute o pátio: estão cantando fora de tom, as quatro aldeias juntas.",
-			"Fortefrio nunca caiu. A partir de hoje a gente explica por quê: porque naquela noite você estava aqui."
+			"Fortefrio nunca caiu. A partir de hoje a gente explica por quê: porque naquela noite você estava aqui.",
+			"Espere. Escute de novo. Esse quarto verso ninguém no pátio está cantando. Vem de baixo do gelo. Volte a falar comigo. Vou assinar uma ordem de descida."
 		],
 		"steps": [
 			{
@@ -378,7 +385,8 @@
 			"Leve lenha seca. E dedos, se possível os dez."
 		],
 		"done": [
-			"Quatro luzes na serra. Voltou com quantos dedos? Ótimo, é o recorde da casa."
+			"Quatro luzes na serra. Voltou com quantos dedos? Ótimo, é o recorde da casa.",
+			"Respondeu antes de você perguntar? Deve ter sido o vento na brasa. O vento sabe contar até dois, às vezes."
 		],
 		"steps": [
 			{
@@ -406,7 +414,10 @@
 							143,
 							-266
 						],
-						"label": "Posto do norte"
+						"label": "Posto do norte",
+						"lines": [
+							"Você cobre a chama uma vez, como manda a ronda. O posto seguinte já tinha respondido. Duas vezes. Antes de você."
+						]
 					},
 					{
 						"cell": [
@@ -447,7 +458,8 @@
 			"Vá até onde o som veio, ao sudeste. E traga-o a pé, no colo ou xingando."
 		],
 		"done": [
-			"Veio xingando! Então está inteiro. Leif, a corneta se toca DUAS vezes!"
+			"Veio xingando! Então está inteiro. Leif, a corneta se toca DUAS vezes!",
+			"Ele diz que tocou uma só de propósito. Queria saber se alguém na serra completava o par. E completaram. Quem, ele não quer dizer."
 		],
 		"steps": [
 			{
@@ -459,7 +471,8 @@
 				],
 				"radius": 4,
 				"lines": [
-					"A corneta está pendurada num galho. O vento passa por ela e faz um som que quase parece um nome."
+					"A corneta está pendurada num galho. O vento passa por ela e faz um som que quase parece um nome.",
+					"Mais acima, a encosta devolve o som. Ele volta rouco, velho, e um pouco adiantado."
 				]
 			},
 			{
@@ -489,7 +502,7 @@
 					}
 				],
 				"verb": "Levantar Leif",
-				"start": "“Eu ESTAVA bem”, ele diz, antes de cair no seu ombro."
+				"start": "“Eu ESTAVA bem”, ele diz. A encosta repete com a voz dele, só que velha. Leif cai no seu ombro."
 			}
 		],
 		"reward": {
@@ -514,7 +527,8 @@
 			"Ponha cera nos ouvidos. Ou cante mais alto. O Einar canta mais alto, é pavoroso, funciona."
 		],
 		"done": [
-			"Silêncio nos ermos. O pessoal jura que sente falta da música. O pessoal é idiota."
+			"Silêncio nos ermos. O pessoal jura que sente falta da música. O pessoal é idiota.",
+			"E esse bocal? As ranhuras são da corneta do Leif. Das nossas. Então ela não cantava para chamar ninguém. Cantava por cima de alguma coisa."
 		],
 		"steps": [
 			{
@@ -552,12 +566,12 @@
 		"return_to": "Guilda, Fortefrio",
 		"requires": "market_guilda_fortefrio_5",
 		"offer": [
-			"Há um posto além de todos, a caminho da cratera. Está apagado desde que a estrela caiu.",
+			"Há um posto além de todos, a caminho da cratera. Está apagado há vinte e três invernos.",
 			"Quem o acende vê os dois lados do mundo. Meu irmão foi o último a tentar. Leve a chama dele."
 		],
 		"done": [
-			"Eu vi daqui. No começo achei que fosse uma estrela.",
-			"Meu irmão teria gostado de você. Teria perdido para você nos dados, também. A mesa das Sentinelas é sua."
+			"Eu vi daqui. No começo achei que fosse uma estrela. Torvald teria gostado de você. A mesa das Sentinelas é sua.",
+			"E o pacote... Tocou, não foi? Um segundo toque. Sou eu. Faço cornetas de barro há anos, para ver se alguma sai com a voz dele. Volte a falar comigo quando quiser me achar louco."
 		],
 		"steps": [
 			{
@@ -1102,11 +1116,11 @@
 	},
 	"empty_chair": {
 		"name": "A cadeira vazia",
-		"description": "Descubra de quem é a caneca que Gerda guarda há vinte anos.",
+		"description": "Descubra de quem é a caneca que Gerda guarda há vinte e três anos.",
 		"giver_npc_id": "inn_keeper_fortefrio",
 		"return_to": "Gerda, Fortefrio",
 		"offer": [
-			"Uma caneca. Vinte anos no gancho. O dono disse “segura para mim” e saiu na neve. Só sei que se chamava Torvald.",
+			"Uma caneca. Vinte e três anos no gancho. O dono disse “segura para mim” e saiu na neve. Só sei que se chamava Torvald.",
 			"Pergunte por ele. Se estiver morto, quero beber com a caneca dele. Se estiver vivo, quero bater com ela."
 		],
 		"done": [
@@ -1118,7 +1132,7 @@
 				"target": "lareira_guarda",
 				"target_name": "Sentinela Rolf (Lareira Velha)",
 				"lines": [
-					"Torvald? Passou por aqui faz vinte anos com uma tocha. Eu era menino. Ele me deu a luva dele."
+					"Torvald? Passou por aqui faz vinte e três anos com uma tocha. Eu era menino. Ele me deu a luva dele."
 				],
 				"reply": "E para onde ele foi?",
 				"ask": "Perguntar por Torvald"
@@ -1128,8 +1142,8 @@
 				"target": "cinzas_otto",
 				"target_name": "Sentinela Otto (Passagem das Cinzas)",
 				"lines": [
-					"O das Sentinelas. Encontrei a corneta dele neste posto, quando cheguei. Limpa, em cima de um pano.",
-					"Ele segurou a passagem sozinho para que Valgelo fugisse. Alguns fugiram. Meu pai fugiu."
+					"O das Sentinelas. Encontrei a corneta velha dele neste posto, quando cheguei. Limpa, em cima de um pano.",
+					"Meu pai vinha na última caravana que ele deixou passar. Disse que o homem mandava todo mundo descer e não descia."
 				],
 				"reply": "Vou contar a quem esperou.",
 				"ask": "Perguntar por Torvald"

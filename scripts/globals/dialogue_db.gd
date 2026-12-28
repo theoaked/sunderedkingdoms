@@ -60,10 +60,12 @@ func get_dialogue(id: String) -> Dictionary:
 					replaced = true
 		if v.has("more"):
 			page["lines"] = page.get("lines", []) + v.more
+			page["more"] = page.get("more", []) + v.more
 		if v.has("ask"):
 			var own: Array = page.get("choices", [])
 			var cut := maxi(0, own.size() - 1)
 			page["choices"] = own.slice(0, cut) + v.ask + own.slice(cut)
+			page["ask"] = page.get("ask", []) + v.ask
 	return page
 
 ## A página como está no arquivo, sem variantes.

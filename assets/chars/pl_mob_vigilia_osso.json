@@ -1,0 +1,33 @@
+{
+	"foot": 45,
+	"layers": [
+		{
+			"anims": {
+				"walk": [
+					0,
+					0,
+					96,
+					9,
+					4
+				],
+				"slash": [
+					0,
+					384,
+					96,
+					8,
+					4
+				],
+				"hurt": [
+					0,
+					768,
+					96,
+					8,
+					1
+				]
+			},
+			"texture": "res://assets/chars/pl_mob_vigilia_osso.png",
+			"z": 0
+		}
+	],
+	"origem": "tools/build_chars_fortefrio.py"
+}

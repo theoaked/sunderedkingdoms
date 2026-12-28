@@ -1,0 +1,603 @@
+{
+	"fortefrio_porta_azul": {
+		"title": "A porta azul",
+		"category": "historia",
+		"place": "Ruínas de Valgelo",
+		"cell": [
+			391,
+			-230
+		],
+		"kind": "porta_azul",
+		"verb": "Olhar",
+		"lines": [
+			"Uma porta azul em pé, com batente e soleira. A casa em volta sumiu há quarenta anos.",
+			"Em Lareira Velha contam que a rainha guarda esta porta no salão. A rainha guarda a chave."
+		]
+	},
+	"fortefrio_tabuas": {
+		"title": "A noite mais longa",
+		"category": "costumes",
+		"place": "Salão Boreal",
+		"cell": [
+			128,
+			-237
+		],
+		"kind": "tablet",
+		"verb": "Ler",
+		"lines": [
+			"Nestas tábuas estão os nomes de quem vivia em Valgelo. Na noite mais longa do ano os monges de Kaelor leem todos, em voz alta. Ingrid vem de Lareira Velha para ouvir e corrigir a pronúncia.",
+			"O último foi gravado depois, com outra mão. O monge hesitou com o buril. “Pipoquinha”, repetiu Ingrid. “Se chamar por outro nome, ela não vem.”"
+		]
+	},
+	"fortefrio_relogio": {
+		"title": "O relógio que amanheceu duas vezes",
+		"category": "historia",
+		"place": "Salão Boreal",
+		"cell": [
+			136,
+			-237
+		],
+		"kind": "relogio",
+		"verb": "Olhar",
+		"lines": [
+			"Na noite em que Valgelo caiu, este relógio marcou o amanhecer. Uma hora depois, marcou de novo.",
+			"Já trocaram a corda, o pêndulo e o relojoeiro. Todo ano, na mesma noite, ele repete a hora."
+		]
+	},
+	"fortefrio_contas": {
+		"title": "A soma dos Oito",
+		"category": "deuses",
+		"place": "Salão Boreal, pátio",
+		"cell": [
+			130,
+			-232
+		],
+		"kind": "book",
+		"verb": "Ler",
+		"lines": [
+			"Cópia de uma lista de despesas dos templos, trazida pelos monges de Kaelor. O original se perdeu em Pedrabrasa.",
+			"A soma do que coube aos Oito fica abaixo do total registrado. Na margem, a mesma conta refeita quatro vezes, em quatro letras diferentes.",
+			"A última anotação: “A diferença paga, com exatidão, a manutenção de mais um templo.”"
+		]
+	},
+	"fortefrio_escala": {
+		"title": "O velho das brasas",
+		"category": "costumes",
+		"place": "Fortefrio, quartel",
+		"cell": [
+			163,
+			-231
+		],
+		"kind": "notice",
+		"verb": "Ler",
+		"lines": [
+			"ESCALA DA SEMANA. Muralha norte, muralha sul, estrada. Na última linha, com a letra do capitão Einar: “Brasas: o velho, como sempre.”",
+			"Alguém escreveu ao lado que o velho custa o soldo de um arqueiro. Einar riscou e respondeu: “Então dispense um arqueiro.”"
+		]
+	},
+	"fortefrio_posto_frio": {
+		"title": "O sinal ficou aceso",
+		"category": "estrada",
+		"place": "Passo Norte",
+		"cell": [
+			186,
+			-256
+		],
+		"kind": "rune",
+		"verb": "Tocar",
+		"lines": [
+			"A runa de Sigrid ainda guarda um resto de calor. Ela dura três noites depois que o fogo morre.",
+			"A patrulha viu o brilho do outro lado do vale e subiu com pão. Encontrou o posto inteiro morto de frio. O sinal continuava dizendo que estava tudo bem.",
+			"Desde então, brilho não basta. Alguém tem de responder."
+		]
+	},
+	"fortefrio_resposta": {
+		"title": "A segunda resposta",
+		"category": "costumes",
+		"place": "Muralha leste",
+		"cell": [
+			195,
+			-234
+		],
+		"kind": "notice",
+		"verb": "Ler",
+		"lines": [
+			"AO CAIR DA TARDE. O posto mais baixo cobre a chama uma vez. O mais alto cobre a sua duas vezes.",
+			"Embaixo, a carvão: “Minha filha só dorme depois da segunda. Capricha aí em cima.”"
+		]
+	},
+	"fortefrio_fechos": {
+		"title": "Três batidas",
+		"category": "deuses",
+		"place": "Oficina de Hrolf",
+		"cell": [
+			160,
+			-223
+		],
+		"kind": "scale",
+		"verb": "Olhar",
+		"lines": [
+			"Um pote de barro com fecho de ferro, preso à bancada por uma corrente. É com ele que Hrolf testa aprendiz.",
+			"Olhos fechados, tenaz na mão. O mestre bate três vezes na peça. Na terceira, o aprendiz tem de dizer em que ponto o metal cedeu. Quem abre os olhos volta a varrer. Vulkor era cego e nunca varreu."
+		]
+	},
+	"fortefrio_duas_portas": {
+		"title": "Oeste ou norte",
+		"category": "costumes",
+		"place": "Fortefrio, porta da guilda",
+		"cell": [
+			149,
+			-247
+		],
+		"kind": "tablet",
+		"verb": "Ler",
+		"lines": [
+			"“Se precisa que lhe deem razão, procure a porta do oeste. Se precisa de alguém que vá junto, procure a do norte.”",
+			"Alguém completou, mais embaixo: “Nos dois casos, bata a neve das botas.”"
+		]
+	},
+	"fortefrio_moleira": {
+		"title": "O verso da sentença",
+		"category": "historia",
+		"place": "Fortefrio, porta da guilda",
+		"cell": [
+			155,
+			-247
+		],
+		"kind": "letters",
+		"verb": "Ler",
+		"lines": [
+			"Cópia de uma sentença antiga. A rainha dá a uma moleira o direito de cobrar das famílias que comeram o seu trigo durante um cerco. Ela tinha perdido dois filhos defendendo a carroça.",
+			"A guilda se recusou a dar os nomes. Ela passou o inverno sentada à porta. Na primavera acertaram: dois homens para o moinho, pagos pela casa, até o fim da vida dela.",
+			"No verso da folha há vinte e oito anos de escalas de serviço."
+		]
+	},
+	"fortefrio_botas": {
+		"title": "Fila das botas",
+		"category": "costumes",
+		"place": "Fortefrio, praça",
+		"cell": [
+			151,
+			-220
+		],
+		"kind": "notice",
+		"verb": "Ler",
+		"lines": [
+			"INTENDÊNCIA DAS SENTINELAS. Botas às terças. Espada de cerimônia recebida da corte não dá preferência na fila.",
+			"Traga o par velho. A gente olha para os pés antes de olhar para o peito."
+		]
+	},
+	"fortefrio_lenha": {
+		"title": "A lenha da montanha",
+		"category": "costumes",
+		"place": "Pinhal Branco",
+		"cell": [
+			-75,
+			-254
+		],
+		"kind": "sacks",
+		"verb": "Olhar",
+		"lines": [
+			"Doze feixes por semana sobem para os postos. Cada um leva um ramo verde amarrado por cima.",
+			"O ramo faz fumaça preta. Fumaça preta ao meio-dia quer dizer: a lenha chegou, estamos vivos, mandem menos ramo."
+		]
+	},
+	"fortefrio_caes": {
+		"title": "Coleira de guia",
+		"category": "costumes",
+		"place": "Aldeia da Nevasca",
+		"cell": [
+			-13,
+			-168
+		],
+		"kind": "satchel",
+		"verb": "Olhar",
+		"lines": [
+			"Coleiras penduradas pela ordem de aposentadoria. Os cães daqui acham a trilha debaixo de neve fresca, e os Sentinelas pagam cada filhote com um mês de vigília na aldeia.",
+			"A mais gasta tem uma placa: “Bruma. Achou onze. Procurou doze.”"
+		]
+	},
+	"fortefrio_potes": {
+		"title": "Cinza por baixo, cinza por cima",
+		"category": "costumes",
+		"place": "Lareira Velha",
+		"cell": [
+			286,
+			-168
+		],
+		"kind": "brasas",
+		"verb": "Olhar",
+		"lines": [
+			"Potes de barro forrados de cinza. A brasa vai no meio, com cinza por baixo e por cima, e o fecho é o de Hrolf. Assim ela dorme até o posto mais alto sem apagar.",
+			"Ingrid chama isso de “pôr a brasa na cama”. Quem mexe no pote antes da hora leva colherada."
+		]
+	},
+	"fortefrio_caravana": {
+		"title": "Última caravana",
+		"category": "estrada",
+		"place": "Estrada de Valgelo",
+		"cell": [
+			300,
+			-188
+		],
+		"kind": "cairn",
+		"verb": "Ler",
+		"lines": [
+			"Pedras empilhadas por gente com pressa. Cada família que passou deixou uma.",
+			"Uma foi pintada de vermelho: “O sentinela mandou todo mundo descer. Perguntei se ele vinha. Disse que já ia. Vinte e três invernos.”"
+		]
+	},
+	"fortefrio_torvald": {
+		"title": "Riscado na pedra",
+		"category": "estrada",
+		"place": "Último posto",
+		"cell": [
+			434,
+			-208
+		],
+		"kind": "tablet",
+		"verb": "Ler",
+		"lines": [
+			"“Torvald esteve aqu”. A última letra parou no meio, como se alguém tivesse chamado."
+		]
+	},
+	"fortefrio_noivado": {
+		"title": "Uma aliança na neve",
+		"category": "estrada",
+		"place": "Ermos do Passo Sul",
+		"cell": [
+			209,
+			-205
+		],
+		"kind": "clue",
+		"verb": "Olhar",
+		"lines": [
+			"Uma caneca, uma manta de casal e um mapa dos postos com dezenove cruzes, uma para cada inverno de procura.",
+			"A vigésima ficou pela metade. Dali em diante, os pastores começaram a ouvir alguém cantar."
+		]
+	},
+	"fortefrio_panelas": {
+		"title": "A mesa posta de Valgelo",
+		"category": "historia",
+		"place": "Ruínas de Valgelo",
+		"cell": [
+			385,
+			-244
+		],
+		"kind": "plates",
+		"verb": "Olhar",
+		"lines": [
+			"Oito pratos, a sopa congelada na altura da colher. Ninguém correu daqui. Alguém se levantou para ver o que havia lá fora, e os outros foram atrás."
+		]
+	},
+	"fortefrio_janela": {
+		"title": "A janela baixa",
+		"category": "historia",
+		"place": "Ruínas de Valgelo",
+		"cell": [
+			381,
+			-238
+		],
+		"kind": "clue",
+		"verb": "Olhar",
+		"lines": [
+			"Um peitoril sem parede. A tinta está gasta no meio, num lugar só, como se muita coisa tivesse sido passada por ali às pressas.",
+			"Do lado de fora, dezessete pares de pegadas de adulto, fundas, de quem saiu com peso nos braços. Do lado de dentro, um par. Vai e volta."
+		]
+	},
+	"fortefrio_bau": {
+		"title": "A poupança do avô",
+		"category": "historia",
+		"place": "Ruínas de Valgelo",
+		"cell": [
+			400,
+			-238
+		],
+		"kind": "crate",
+		"verb": "Olhar",
+		"lines": [
+			"Um baú de fundo falso, arrombado e já vazio. Na tampa: “Brum, se você achou isto, é porque eu não voltei. Se foi outro, tomara que esteja com frio.”"
+		]
+	},
+	"fortefrio_livro": {
+		"title": "Duas datas, uma linha",
+		"category": "historia",
+		"place": "Salão Boreal",
+		"cell": [
+			133,
+			-232
+		],
+		"kind": "book",
+		"verb": "Ler",
+		"lines": [
+			"O livro de nascimentos de Valgelo, aberto numa estante. Na última linha há uma criança com duas datas: a de quarenta anos atrás e a deste inverno.",
+			"O monge apertou a letra para caber. Na margem, Ingrid: “Festa nos DOIS dias.”"
+		],
+		"when": "done:final_court_fortefrio"
+	},
+	"fortefrio_ausentes": {
+		"title": "A sala dos ausentes",
+		"category": "historia",
+		"place": "Fortefrio, porta da guilda",
+		"cell": [
+			151,
+			-247
+		],
+		"kind": "corneta",
+		"verb": "Olhar",
+		"lines": [
+			"Uma porta estreita, sempre fechada. Lá dentro há um bocal num bloco de gelo e uma cadeira virada para ele.",
+			"O aviso: “Uma visita por vez. Não responda ao que ouvir. Ele já sabe que você veio.”"
+		],
+		"when": [
+			"done:final_guilda_fortefrio",
+			"choice:final_guilda_fortefrio:preservar"
+		]
+	},
+	"fortefrio_terceira_caneca": {
+		"title": "Dois pratos no último posto",
+		"category": "historia",
+		"place": "Último posto",
+		"cell": [
+			433,
+			-204
+		],
+		"kind": "plates",
+		"verb": "Olhar",
+		"lines": [
+			"Dois pratos vazios, um em cima do outro. O mestre subiu com duas rações e desta vez alguém comeu a segunda.",
+			"Na pedra, embaixo do nome de Torvald, uma linha nova: “E o irmão também.”"
+		],
+		"when": [
+			"done:final_guilda_fortefrio",
+			"choice:final_guilda_fortefrio:desfazer"
+		]
+	},
+	"fortefrio_hora_irma": {
+		"title": "O pedido da irmã",
+		"category": "deuses",
+		"place": "A Hora sob Valgelo",
+		"cell": [
+			10,
+			38
+		],
+		"kind": "letters",
+		"verb": "Ler",
+		"lines": [
+			"“Kaelor, que conta tudo: empreste uma hora. Só uma. Há dezessete berços e uma janela.”",
+			"A letra é firme. Embaixo, outra mão, trêmula: “Eu cuido da sala até o amanhecer. Juro.” Assina a parteira."
+		],
+		"map": "fin_hora_valgelo"
+	},
+	"fortefrio_hora_cantiga": {
+		"title": "A cantiga inteira",
+		"category": "costumes",
+		"place": "A Hora sob Valgelo",
+		"cell": [
+			10,
+			26
+		],
+		"kind": "tablet",
+		"verb": "Ler",
+		"lines": [
+			"“Um sopro para o pinho, que dorme de pé. Dois sopros para o cão, que dorme de um lado. Três sopros para a brasa, que dorme acordada. E o quarto é para quem ficou contando.”",
+			"Cada cama tem um desenho na cabeceira. A última não tem nenhum."
+		],
+		"map": "fin_hora_valgelo"
+	},
+	"fortefrio_hora_plantao": {
+		"title": "Livro de plantão",
+		"category": "historia",
+		"place": "A Hora sob Valgelo",
+		"cell": [
+			22,
+			26
+		],
+		"kind": "book",
+		"verb": "Ler",
+		"lines": [
+			"“Primeira luz. Dezessete dormindo. Falta um cobertor.” A linha seguinte é igual. A outra também.",
+			"O livro inteiro está escrito assim. Só a tinta vai ficando mais fraca."
+		],
+		"map": "fin_hora_valgelo"
+	},
+	"fortefrio_hora_janela": {
+		"title": "A janela das crianças",
+		"category": "historia",
+		"place": "A Hora sob Valgelo",
+		"cell": [
+			37,
+			29
+		],
+		"kind": "clue",
+		"verb": "Olhar",
+		"lines": [
+			"Neste peitoril a tinta está fresca. Dezessete marcas de lápis, uma por criança entregue. As duas últimas foram riscadas juntas, com pressa.",
+			"Lá fora é noite. Os braços que esperavam já foram embora."
+		],
+		"map": "fin_hora_valgelo"
+	},
+	"fortefrio_hora_cordao": {
+		"title": "Novelo de cordão",
+		"category": "costumes",
+		"place": "A Hora sob Valgelo",
+		"cell": [
+			42,
+			11
+		],
+		"kind": "knots",
+		"verb": "Olhar",
+		"lines": [
+			"Cordão azul, cortado em pedaços iguais. Um nó de duas voltas e mais uma para cada recém-nascido, até haver nome.",
+			"Falta um pedaço. O último registro ao lado está em branco: “Menina. Nasceu às”."
+		],
+		"map": "fin_hora_valgelo"
+	},
+	"fortefrio_hora_pegadas": {
+		"title": "Onde os passos acabam",
+		"category": "historia",
+		"place": "A Hora sob Valgelo",
+		"cell": [
+			3,
+			9
+		],
+		"kind": "clue",
+		"verb": "Olhar",
+		"lines": [
+			"As pegadas da parteira chegam até esta parede e voltam. Quarenta anos de ida e volta gastaram a pedra.",
+			"Hoje há uma que não volta."
+		],
+		"map": "fin_hora_valgelo",
+		"when": "past:final_court_fortefrio:8"
+	},
+	"fortefrio_eco_ordem": {
+		"title": "Ordem de busca",
+		"category": "estrada",
+		"place": "A Garganta do Eco",
+		"cell": [
+			10,
+			38
+		],
+		"kind": "notice",
+		"verb": "Ler",
+		"lines": [
+			"“Ouvido um toque de socorro ao norte. Subimos quatro.” Embaixo: “Ouvido um toque de socorro ao norte. Subimos seis, atrás dos quatro.”",
+			"A terceira ordem não diz quantos subiram."
+		],
+		"map": "fin_garganta_eco"
+	},
+	"fortefrio_eco_patrulha": {
+		"title": "A primeira patrulha",
+		"category": "historia",
+		"place": "A Garganta do Eco",
+		"cell": [
+			28,
+			41
+		],
+		"kind": "tablet",
+		"verb": "Ler",
+		"lines": [
+			"“Trouxemos da encosta de Magmord uma lasca da estrela, do tamanho de um polegar. À noite ela repete os nossos sinais. Os rapazes acham graça.”",
+			"Mais abaixo: “Hoje ela respondeu antes de a gente tocar. Ninguém achou graça.”"
+		],
+		"map": "fin_garganta_eco"
+	},
+	"fortefrio_eco_ensaio": {
+		"title": "Respostas ensaiadas",
+		"category": "historia",
+		"place": "A Garganta do Eco",
+		"cell": [
+			45,
+			32
+		],
+		"kind": "tablet",
+		"verb": "Ler",
+		"lines": [
+			"Duas colunas riscadas no gelo. À esquerda, “eu toquei”. À direita, “ela tocou”. No começo, a direita vem depois.",
+			"No meio da parede, vêm juntas. No fim, a coluna da esquerda está vazia.",
+			"Alguém escreveu: “Aquilo não sabe o que vai acontecer. Sabe o que a gente sempre faz.”"
+		],
+		"map": "fin_garganta_eco"
+	},
+	"fortefrio_eco_noiva": {
+		"title": "Carta que não foi entregue",
+		"category": "historia",
+		"place": "A Garganta do Eco",
+		"cell": [
+			46,
+			18
+		],
+		"kind": "letters",
+		"verb": "Ler",
+		"lines": [
+			"“Torvald: seu irmão diz que você morreu e continua mandando comida. Um dos dois está errado. Vou ver qual.”",
+			"No verso, com outra tinta: “Ele está vivo e me mandou embora. Não deixa ninguém responder ao toque. Vou cantar daqui de fora, bem alto, para ninguém ouvir a ordem.”"
+		],
+		"map": "fin_garganta_eco"
+	},
+	"fortefrio_eco_carvao": {
+		"title": "Marcas de Leif",
+		"category": "estrada",
+		"place": "A Garganta do Eco",
+		"cell": [
+			20,
+			19
+		],
+		"kind": "carvao",
+		"verb": "Ler",
+		"lines": [
+			"“X = teto firme. Contei três. Ficar dentro do X e NÃO sair por causa de voz nenhuma. Nem da minha.”",
+			"Embaixo: “Principalmente da minha.”"
+		],
+		"map": "fin_garganta_eco"
+	},
+	"fortefrio_eco_dias": {
+		"title": "Os dias de Torvald",
+		"category": "historia",
+		"place": "A Garganta do Eco",
+		"cell": [
+			8,
+			4
+		],
+		"kind": "tablet",
+		"verb": "Ler",
+		"lines": [
+			"Riscos na parede, em grupos de sete. Ao lado de cada grupo, um nome: gente que ouviu o toque e que ele mandou de volta. São quarenta e um.",
+			"O último risco está torto. “A comida ainda chega. Diga a ele que o dado é viciado.”"
+		],
+		"map": "fin_garganta_eco",
+		"when": "past:final_guilda_fortefrio:7"
+	},
+	"fortefrio_lembranca_certidao_a": {
+		"title": "Certidão com duas datas",
+		"category": "lembranca",
+		"place": "Fortefrio",
+		"when": [
+			"done:final_court_fortefrio",
+			"choice:final_court_fortefrio:parteira"
+		],
+		"lines": [
+			"Astrid lhe deu uma cópia. Uma menina, nascida em Valgelo, com duas datas lado a lado.",
+			"No canto há uma mancha de sopa. A parteira quis assinar durante o jantar, com a filha de Valgelo segurando o papel. Desde que chegou, conta as pessoas da sala e sempre dá certo."
+		]
+	},
+	"fortefrio_lembranca_certidao_b": {
+		"title": "Certidão com duas datas",
+		"category": "lembranca",
+		"place": "Fortefrio",
+		"when": [
+			"done:final_court_fortefrio",
+			"choice:final_court_fortefrio:filha"
+		],
+		"lines": [
+			"Astrid lhe deu uma cópia. Uma menina, nascida em Valgelo, com duas datas lado a lado.",
+			"Presos à folha há um fio azul de cobertor e um grão de areia do peitoril. As duas assinaram lá embaixo, na enfermaria, com a janela aberta."
+		]
+	},
+	"fortefrio_lembranca_dado_a": {
+		"title": "Dado de seis faces iguais",
+		"category": "lembranca",
+		"place": "Fortefrio",
+		"when": [
+			"done:final_guilda_fortefrio",
+			"choice:final_guilda_fortefrio:preservar"
+		],
+		"lines": [
+			"O mestre ficou com o dado. Este é outro, que Leif talhou para você: seis pontos em todas as faces.",
+			"“Para lembrar que nem toda resposta é resposta”, disse. Na sala dos ausentes, às quintas, alguém joga sozinho e perde."
+		]
+	},
+	"fortefrio_lembranca_dado_b": {
+		"title": "Dado de seis faces iguais",
+		"category": "lembranca",
+		"place": "Fortefrio",
+		"when": [
+			"done:final_guilda_fortefrio",
+			"choice:final_guilda_fortefrio:desfazer"
+		],
+		"lines": [
+			"O mestre jogou o dado na sua mão quando desceram da serra. Caiu seis. Ele riu de novo.",
+			"Está lascado numa quina: foi com ele que os dois irmãos se despediram, batendo na pedra. Na serra, agora, quem grita ouve só o próprio grito."
+		]
+	}
+}

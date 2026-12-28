@@ -1,0 +1,48 @@
+{
+	"npcs": {
+		"parteira_valgelo": {
+			"native": true,
+			"layers": [
+				"pl_npc_healer_snow"
+			]
+		},
+		"filha_valgelo": {
+			"native": true,
+			"layers": [
+				"pl_npc_grower_fortefrio"
+			]
+		},
+		"monge_kaelor": {
+			"native": true,
+			"layers": [
+				"pl_npc_mage_trainer_snow"
+			]
+		},
+		"leif_sentinela": {
+			"native": true,
+			"layers": [
+				"pl_npc_guard_snow"
+			]
+		},
+		"mestre_sentinelas": {
+			"native": true,
+			"layers": [
+				"pl_npc_patrol_fortefrio"
+			]
+		}
+	},
+	"mobs": {
+		"vigilia_osso": {
+			"native": true,
+			"layers": [
+				"pl_mob_vigilia_osso"
+			]
+		},
+		"batedor_amanha": {
+			"native": true,
+			"layers": [
+				"pl_mob_batedor_amanha"
+			]
+		}
+	}
+}

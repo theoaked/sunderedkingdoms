@@ -1,0 +1,217 @@
+{
+	"filha_valgelo": {
+		"npc": "filha_valgelo",
+		"name": "Filha de Valgelo",
+		"look": "filha_valgelo",
+		"dialogue": "filha_valgelo_greet",
+		"cell": [
+			130,
+			-237
+		],
+		"when": [
+			"done:court_fortefrio_1",
+			{
+				"any": [
+					"!choice:final_court_fortefrio:filha",
+					"!past:final_court_fortefrio:11"
+				]
+			}
+		]
+	},
+	"filha_valgelo_mapa": {
+		"npc": "filha_valgelo",
+		"name": "Filha de Valgelo",
+		"look": "filha_valgelo",
+		"dialogue": "filha_valgelo_greet",
+		"map": "fin_hora_valgelo",
+		"cell": "F",
+		"when": [
+			"choice:final_court_fortefrio:filha",
+			"past:final_court_fortefrio:11",
+			"!done:final_court_fortefrio"
+		]
+	},
+	"filha_valgelo_ruinas": {
+		"npc": "filha_valgelo",
+		"name": "Filha de Valgelo",
+		"look": "filha_valgelo",
+		"dialogue": "filha_valgelo_greet",
+		"cell": [
+			388,
+			-228
+		],
+		"when": [
+			"done:final_court_fortefrio",
+			"choice:final_court_fortefrio:filha"
+		]
+	},
+	"parteira_mapa": {
+		"npc": "parteira_valgelo",
+		"name": "Parteira de Valgelo",
+		"look": "parteira_valgelo",
+		"dialogue": "parteira_valgelo_greet",
+		"map": "fin_hora_valgelo",
+		"cell": "P",
+		"when": [
+			"!done:final_court_fortefrio",
+			"!choice:final_court_fortefrio:parteira"
+		]
+	},
+	"parteira_salao": {
+		"npc": "parteira_valgelo",
+		"name": "Parteira de Valgelo",
+		"look": "parteira_valgelo",
+		"dialogue": "parteira_valgelo_greet",
+		"cell": [
+			134,
+			-237
+		],
+		"when": [
+			"choice:final_court_fortefrio:parteira",
+			"past:final_court_fortefrio:10"
+		]
+	},
+	"parteira_lareira": {
+		"npc": "parteira_valgelo",
+		"name": "Parteira de Valgelo",
+		"look": "parteira_valgelo",
+		"dialogue": "parteira_valgelo_greet",
+		"cell": [
+			284,
+			-171
+		],
+		"when": [
+			"done:final_court_fortefrio",
+			"choice:final_court_fortefrio:filha"
+		]
+	},
+	"monge_kaelor": {
+		"npc": "monge_kaelor",
+		"name": "Monge de Kaelor",
+		"look": "monge_kaelor",
+		"dialogue": "monge_kaelor_greet",
+		"cell": [
+			127,
+			-238
+		]
+	},
+	"leif_sentinela": {
+		"npc": "leif_sentinela",
+		"name": "Sentinela Leif",
+		"look": "leif_sentinela",
+		"dialogue": "leif_sentinela_greet",
+		"cell": [
+			154,
+			-247
+		],
+		"when": [
+			"done:market_guilda_fortefrio_4",
+			{
+				"any": [
+					"!past:final_guilda_fortefrio:4",
+					"past:final_guilda_fortefrio:9"
+				]
+			}
+		]
+	},
+	"leif_mapa": {
+		"npc": "leif_sentinela",
+		"name": "Leif",
+		"look": "leif_sentinela",
+		"dialogue": "leif_sentinela_greet",
+		"map": "fin_garganta_eco",
+		"cell": "L",
+		"when": [
+			"past:final_guilda_fortefrio:4",
+			"!past:final_guilda_fortefrio:9"
+		]
+	},
+	"mestre_mapa": {
+		"npc": "mestre_sentinelas",
+		"name": "Mestre das Sentinelas",
+		"look": "mestre_sentinelas",
+		"dialogue": "mestre_sentinelas_greet",
+		"map": "fin_garganta_eco",
+		"cell": "M",
+		"when": [
+			"choice:final_guilda_fortefrio:desfazer",
+			"past:final_guilda_fortefrio:9",
+			"!done:final_guilda_fortefrio"
+		]
+	},
+	"fortefrio_mestre_subiu": {
+		"over": "market_guilda_fortefrio",
+		"hide": true,
+		"when": [
+			"choice:final_guilda_fortefrio:desfazer",
+			"past:final_guilda_fortefrio:9",
+			"!past:final_guilda_fortefrio:11"
+		]
+	},
+	"fortefrio_baker_134_fala": {
+		"over": "fortefrio_baker_134",
+		"npc": "fortefrio_baker_134",
+		"name": "Padeira",
+		"dialogue": "fortefrio_padeira_greet"
+	},
+	"fortefrio_runner_135_fala": {
+		"over": "fortefrio_runner_135",
+		"npc": "fortefrio_runner_135",
+		"name": "Mensageiro",
+		"dialogue": "fortefrio_mensageiro_greet"
+	},
+	"fortefrio_watch_125_fala": {
+		"over": "fortefrio_watch_125",
+		"npc": "fortefrio_watch_125",
+		"name": "Sentinela",
+		"dialogue": "fortefrio_sentinela_guilda_greet"
+	},
+	"fortefrio_patrol_126_fala": {
+		"over": "fortefrio_patrol_126",
+		"npc": "fortefrio_patrol_126",
+		"name": "Guarda da ronda",
+		"dialogue": "fortefrio_ronda_greet"
+	},
+	"fortefrio_grower_140_fala": {
+		"over": "fortefrio_grower_140",
+		"npc": "fortefrio_grower_140",
+		"name": "Feirante",
+		"dialogue": "fortefrio_feirante_greet"
+	},
+	"pinhal_baker_144_fala": {
+		"over": "pinhal_baker_144",
+		"npc": "pinhal_baker_144",
+		"name": "Padeira",
+		"dialogue": "pinhal_padeira_greet"
+	},
+	"pinhal_runner_142_fala": {
+		"over": "pinhal_runner_142",
+		"npc": "pinhal_runner_142",
+		"name": "Mensageiro",
+		"dialogue": "pinhal_mensageiro_greet"
+	},
+	"nevasca_grower_146_fala": {
+		"over": "nevasca_grower_146",
+		"npc": "nevasca_grower_146",
+		"name": "Feirante",
+		"dialogue": "nevasca_feirante_greet"
+	},
+	"nevasca_baker_147_fala": {
+		"over": "nevasca_baker_147",
+		"npc": "nevasca_baker_147",
+		"name": "Padeira",
+		"dialogue": "nevasca_padeira_greet"
+	},
+	"lareira_baker_150_fala": {
+		"over": "lareira_baker_150",
+		"npc": "lareira_baker_150",
+		"name": "Padeira",
+		"dialogue": "lareira_padeira_greet"
+	},
+	"lareira_runner_148_fala": {
+		"over": "lareira_runner_148",
+		"npc": "lareira_runner_148",
+		"name": "Mensageiro",
+		"dialogue": "lareira_mensageiro_greet"
+	}
+}

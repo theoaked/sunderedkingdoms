@@ -79,7 +79,7 @@ func _show_dialogue(dialogue_id: String, confirm_bag := false) -> void:
 			if QuestLog.get_status_string(contract) != "completed":
 				break
 		if data.contracts.all(func(id: String) -> bool: return QuestLog.get_status_string(id) == "completed"):
-			data.lines = [data.thanks]
+			data.lines = [data.thanks] + data.get("more", [])
 	var home_city := String(data.get("house", ""))
 	if data.has("quest"):
 		data = _request_page(dialogue_id, data)
@@ -173,7 +173,8 @@ func _request_page(dialogue_id: String, data: Dictionary) -> Dictionary:
 	var q := QuestDB.get_quest(id)
 	var status := QuestLog.get_status_string(id)
 	if status == "completed":
-		return {"lines": [data.thanks], "choices": [{"label": "Até logo.", "action": "close"}]}
+		# As falas e perguntas somadas pelas variantes continuam depois do pedido.
+		return {"lines": [data.thanks] + data.get("more", []), "choices": data.get("ask", []) + [{"label": "Até logo.", "action": "close"}]}
 	var lines: Array = data.lines.duplicate()
 	var choices: Array = data.choices.duplicate()
 	var task := "[b]%s[/b]\n%s" % [q.name, q.description]

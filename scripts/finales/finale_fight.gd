@@ -56,7 +56,7 @@ func setup(at: Vector2i, info: Dictionary, room: Rect2i, enemy: Node2D) -> void:
 
 func _ready() -> void:
 	add_to_group("finale_fight")
-	_marks.z_index = -1
+	_marks.z_index = 0
 	_marks.draw.connect(_draw_marks)
 	add_child(_marks)
 	boss.stats.died.connect(_finish)
