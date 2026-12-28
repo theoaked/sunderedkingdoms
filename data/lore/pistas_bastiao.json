@@ -1,0 +1,174 @@
+{
+	"bastiao_pista_corte_1": {
+		"title": "Tinta debaixo da seiva",
+		"category": "pista",
+		"place": "Bastião do Carvalho",
+		"when": "done:court_bastiao_1",
+		"lines": [
+			"Na última árvore, a seiva escorria por cima de um risco de tinta vermelha. A Botânica Mila guardou a lasca para comparar com madeira sadia.",
+			"Tinta de roda de carroça. Na altura de um eixo."
+		]
+	},
+	"bastiao_pista_corte_2": {
+		"title": "Sete anéis em quatro dias",
+		"category": "pista",
+		"place": "Bastião do Carvalho",
+		"when": "done:court_bastiao_2",
+		"lines": [
+			"Mila serrou a lasca e contou duas vezes. A tinta está debaixo de sete anéis de crescimento.",
+			"A carroça de rodas vermelhas sumiu há quatro dias. A árvore jura que faz sete anos."
+		]
+	},
+	"bastiao_pista_corte_3": {
+		"title": "Quatro sombras",
+		"category": "pista",
+		"place": "Bastião do Carvalho",
+		"when": "done:court_bastiao_3",
+		"lines": [
+			"Ao pôr do sol, a sombra de cada muda apontou para o mesmo trecho da estrada do norte. As quatro, de quatro portões diferentes.",
+			"A Anciã Raiz ensinou a tirar a direção com uma estaca: finque, risque a sombra, ande para onde ela não deveria ir."
+		]
+	},
+	"bastiao_pista_corte_4": {
+		"title": "O que os dois lados viram",
+		"category": "pista",
+		"place": "Bastião do Carvalho",
+		"when": "done:court_bastiao_4",
+		"lines": [
+			"Clara e a Anciã contaram a mesma coisa, cada uma para acusar a outra: no meio da mata há árvores que envelhecem de um dia para o outro.",
+			"Aldren mandou escrever a decisão e guardar uma cópia. “Quem for lá dentro vai precisar de quem conhece os troncos. Ou de quem conhece as copas.”"
+		]
+	},
+	"bastiao_pista_corte_5": {
+		"title": "A face enterrada",
+		"category": "pista",
+		"place": "Bastião do Carvalho",
+		"when": "done:court_bastiao_5",
+		"lines": [
+			"Na face que ficava debaixo da terra, os três marcos têm o mesmo desenho: uma carroça virando para um desvio.",
+			"Em pé, eles conduzem os viajantes para dentro dele. Pé-Torto não atacava a estrada. Tentava interromper a rota."
+		]
+	},
+	"bastiao_pista_corte_6": {
+		"title": "A roda que não para",
+		"category": "pista",
+		"place": "Bastião do Carvalho",
+		"when": "done:court_bastiao_6",
+		"lines": [
+			"Das raízes da Filha da Raiz-Mãe soltou-se uma roda vermelha, ainda girando. Não faz vento e ela não diminui.",
+			"Aldren escreveu um salvo-conduto para os desaparecidos. O lugar da data ficou em branco. Fale com ele quando estiver pronto para levar a roda ao norte."
+		]
+	},
+	"bastiao_pista_guilda_1": {
+		"title": "Cheiro de sebo",
+		"category": "pista",
+		"place": "Bastião do Carvalho",
+		"when": "done:market_guilda_bastiao_1",
+		"lines": [
+			"Um dos lobos carregava uma tira de couro no pescoço. Cheira ao sebo que os Vigias passam nas botas.",
+			"Lobo que rouba bota mastiga a bota. Este usava a tira como quem usa crachá."
+		]
+	},
+	"bastiao_pista_guilda_2": {
+		"title": "Três dentes no gume",
+		"category": "pista",
+		"place": "Bastião do Carvalho",
+		"when": "done:market_guilda_bastiao_2",
+		"lines": [
+			"Um dos machados tem três dentes no gume, idênticos aos do formão com que o intendente marca as talhas.",
+			"Alguém vem falsificando os entalhes da ronda. Uma dupla pode constar como chegada sem ter chegado."
+		]
+	},
+	"bastiao_pista_guilda_3": {
+		"title": "O quinto clarão",
+		"category": "pista",
+		"place": "Bastião do Carvalho",
+		"when": "done:market_guilda_bastiao_3",
+		"lines": [
+			"De cada um dos quatro braseiros se via um quinto clarão, além da paliçada do norte.",
+			"Bia reconheceu o sinal. Era assim que uma patrulha extinta avisava que tinha voltado inteira."
+		]
+	},
+	"bastiao_pista_guilda_4": {
+		"title": "Gatilhos de madeira",
+		"category": "pista",
+		"place": "Bastião do Carvalho",
+		"when": "done:market_guilda_bastiao_4",
+		"lines": [
+			"Os cinco gatilhos das armadilhas são metades de talhas verdadeiras. Você guardou todos.",
+			"No último, o nome de Bia encaixa. A outra metade foi assinada por Silvo, o instrutor que lhe ensinou a ronda. Silvo consta como morto."
+		]
+	},
+	"bastiao_pista_guilda_5": {
+		"title": "Mãos na parede",
+		"category": "pista",
+		"place": "Bastião do Carvalho",
+		"when": "done:market_guilda_bastiao_5",
+		"lines": [
+			"Dente-Cinzento aprendeu a abrir portões puxando a correia. Alguém ensinou: no canil abandonado há desenhos de mãos humanas mostrando o truque, quadro a quadro.",
+			"Debaixo dos desenhos, uma escala de pagamentos da guilda. As datas são deste ano."
+		]
+	},
+	"bastiao_pista_guilda_6": {
+		"title": "A metade assinada",
+		"category": "pista",
+		"place": "Bastião do Carvalho",
+		"when": "done:market_guilda_bastiao_6",
+		"lines": [
+			"A caixa de talhas voltou ao balcão com tudo dentro. Menos uma: Bia já tinha tirado a dela. “Esta metade fica com quem conhece a trilha. A outra é sua.”",
+			"Ela espera no portão de treino, do lado de fora da paliçada, logo acima da estrada do norte. As duas metades juntas devem servir no ferrolho."
+		]
+	},
+	"bastiao_lembranca_roda_vigilia": {
+		"title": "Roda de brinquedo",
+		"category": "lembranca",
+		"place": "Salão das Folhas",
+		"when": [
+			"done:final_court_bastiao",
+			"choice:final_court_bastiao:vigilia"
+		],
+		"lines": [
+			"Uma roda do tamanho de uma moeda, com tinta fresca demais. “No domingo, meu pai vai me deixar pintar a grande de novo.”",
+			"O desvio ficou aberto, com a Anciã de vigília. No norte há um marco deitado, para que ninguém entre por engano. Quem precisa entrar sabe onde procurar."
+		]
+	},
+	"bastiao_lembranca_roda_fechada": {
+		"title": "Roda de brinquedo",
+		"category": "lembranca",
+		"place": "Salão das Folhas",
+		"when": [
+			"done:final_court_bastiao",
+			"choice:final_court_bastiao:fechar"
+		],
+		"lines": [
+			"Uma roda do tamanho de uma moeda, com tinta fresca demais. “No domingo, meu pai vai me deixar pintar a grande de novo.”",
+			"O cervo fechou o caminho atrás da última família. No pátio do salão, alguém pendurou roupa na estátua do avô de Aldren. O rei pediu que deixassem."
+		]
+	},
+	"bastiao_lembranca_talha_inteiro": {
+		"title": "Talha de duas assinaturas",
+		"category": "lembranca",
+		"place": "Vigias do Carvalho",
+		"when": [
+			"done:final_guilda_bastiao",
+			"choice:final_guilda_bastiao:inteiro"
+		],
+		"lines": [
+			"Um pedaço de madeira partido ao comprido. Uma metade traz o nome de Bia. A outra, o seu. Falta o entalhe da volta, porque ainda não saíram.",
+			"O livro de soldos ficou uma semana aberto no balcão. As famílias vieram ler o próprio nome em voz alta antes que outro o lesse por elas."
+		]
+	},
+	"bastiao_lembranca_talha_coberto": {
+		"title": "Talha de duas assinaturas",
+		"category": "lembranca",
+		"place": "Vigias do Carvalho",
+		"when": [
+			"done:final_guilda_bastiao",
+			"choice:final_guilda_bastiao:coberto"
+		],
+		"lines": [
+			"Um pedaço de madeira partido ao comprido. Uma metade traz o nome de Bia. A outra, o seu. Falta o entalhe da volta, porque ainda não saíram.",
+			"Bia depôs no lugar das viúvas. O juiz perguntou os nomes quatro vezes. Ela respondeu o que o cozinheiro tinha queimado em cada um daqueles dias."
+		]
+	}
+}

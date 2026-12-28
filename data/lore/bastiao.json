@@ -1,0 +1,602 @@
+{
+	"bastiao_galho": {
+		"title": "O galho das audiências",
+		"category": "costumes",
+		"place": "Bastião do Carvalho",
+		"cell": [
+			-26,
+			-14
+		],
+		"kind": "b_branch",
+		"verb": "Observar",
+		"lines": [
+			"O rei Aldren recebe os pedidos de corte com um galho verde sobre a mesa. Quando decide, quebra o galho. O estalo avisa aos que esperam do lado de fora que a audiência terminou.",
+			"Este está inteiro há tanto tempo que criou folhas novas dentro da jarra. Foi o conselho entre Lenhafria e a Anciã Raiz."
+		]
+	},
+	"bastiao_carroca": {
+		"title": "A carroça sem cavalos",
+		"category": "estrada",
+		"place": "Bastião do Carvalho",
+		"cell": [
+			-31,
+			-11
+		],
+		"kind": "toy",
+		"verb": "Examinar",
+		"lines": [
+			"Uma carroça de brinquedo, entalhada pela mão do rei para o filho de um carreteiro desaparecido. O menino devolveu.",
+			"Alguém guardou o bilhete preso no eixo: “O senhor esqueceu de pintar as rodas de vermelho.”"
+		]
+	},
+	"bastiao_licencas": {
+		"title": "Livro das licenças de corte",
+		"category": "historia",
+		"place": "Bastião do Carvalho",
+		"cell": [
+			-24,
+			-14
+		],
+		"kind": "book",
+		"verb": "Folhear",
+		"lines": [
+			"Lenhafria pede para derrubar os troncos ocos antes que o vento os jogue sobre as casas. A Aldeia do Musgo pede que fiquem: é neles que as abelhas da mata fazem ninho.",
+			"Os dois pedidos invocam Sylvara. Ao lado do primeiro, a letra do sacerdote: “Concorda.” Ao lado do segundo, a mesma letra: “Concorda também.” Desde que a seiva escureceu, a coluna está em branco."
+		]
+	},
+	"bastiao_duas_portas": {
+		"title": "Conselho de cocheiro",
+		"category": "costumes",
+		"place": "Bastião do Carvalho",
+		"cell": [
+			13,
+			-1
+		],
+		"kind": "notice",
+		"verb": "Ler",
+		"lines": [
+			"“Se precisa que lhe deem razão, procure a porta do oeste. Se precisa de alguém que vá junto, procure a do norte.”",
+			"Embaixo, a carvão: “Se precisa das duas coisas, almoce antes.”"
+		]
+	},
+	"bastiao_regra_talha": {
+		"title": "Regra da ronda",
+		"category": "costumes",
+		"place": "Bastião do Carvalho",
+		"cell": [
+			-3,
+			-20
+		],
+		"kind": "notice",
+		"verb": "Ler",
+		"lines": [
+			"Toda dupla sai com um pedaço de madeira partido ao comprido. Uma metade fica com quem conhece a trilha. A outra, com quem está aprendendo. Na volta, juntam-se as duas para receber o entalhe. A marca atravessa a emenda.",
+			"Se volta uma metade só, o intendente larga a faca no balcão e acorda a próxima dupla. Não se pergunta nada antes de abrir o portão."
+		]
+	},
+	"bastiao_caixa_talhas": {
+		"title": "A caixa de meias talhas",
+		"category": "costumes",
+		"place": "Bastião do Carvalho",
+		"cell": [
+			-3,
+			-18
+		],
+		"kind": "b_talhas",
+		"verb": "Examinar",
+		"lines": [
+			"São as metades que voltaram sem o companheiro. Cada uma traz um nome e o dia da saída. O dia da volta foi riscado antes de escrito.",
+			"Bia tirou uma da caixa na semana passada. Tinha o nome dela, e ela estava ali, de pé, lendo."
+		]
+	},
+	"bastiao_lousa": {
+		"title": "A lousa do cozinheiro",
+		"category": "costumes",
+		"place": "Bastião do Carvalho",
+		"cell": [
+			-13,
+			23
+		],
+		"kind": "b_slate",
+		"verb": "Ler",
+		"lines": [
+			"Queimado, por dia da semana. Domingo: o arroz. Segunda: nada, milagre. Terça: o feijão, por conversa. Quarta: as cebolas, de propósito. Quinta: as maçãs. Sexta: a sopa. Sábado: a panela.",
+			"Embaixo, a letra de Bia: “Não apaguem antes da troca da ronda. Tem gente que depende disto.”"
+		]
+	},
+	"bastiao_carvalhos": {
+		"title": "Um carvalho por família",
+		"category": "historia",
+		"place": "Bastião do Carvalho",
+		"cell": [
+			7,
+			14
+		],
+		"kind": "tablet",
+		"verb": "Ler",
+		"lines": [
+			"Quando a paliçada ainda era de estacas, a cada família que ficava plantava-se um carvalho. Quem partia deixava o seu para o vizinho regar.",
+			"Há mais árvores do que famílias. Ninguém sabe o nome de quem plantou as da fileira do norte."
+		]
+	},
+	"bastiao_nicho": {
+		"title": "Nove nichos",
+		"category": "deuses",
+		"place": "Bastião do Carvalho",
+		"cell": [
+			-23,
+			-29
+		],
+		"kind": "idol",
+		"verb": "Examinar",
+		"lines": [
+			"Uma capela de beira de estrada, mais velha que o cemitério. Nove nichos na pedra. Em oito, os Oito, gastos de chuva.",
+			"O nono está vazio e a pedra, ali, é lisa. Chuva não alisa. Os Vigias penduram o lampião nele, porque é o único que não tem dono."
+		]
+	},
+	"bastiao_fogo_apagado": {
+		"title": "O braseiro que não se acende",
+		"category": "costumes",
+		"place": "Bastião do Carvalho",
+		"cell": [
+			-15,
+			-28
+		],
+		"kind": "brazier",
+		"verb": "Examinar",
+		"lines": [
+			"A ronda acende quatro braseiros. Este seria o quinto. O ferro está riscado com nomes de duplas, todos em pares, até um que ficou sozinho.",
+			"“Quando a patrulha do norte voltar inteira, acenda.” Ninguém acendeu. Ninguém tirou daqui."
+		]
+	},
+	"musgo_glossario": {
+		"title": "Aviso aos intérpretes",
+		"category": "tribos",
+		"place": "Aldeia do Musgo",
+		"cell": [
+			108,
+			-100
+		],
+		"kind": "notice",
+		"verb": "Ler",
+		"lines": [
+			"“Não traduzam por Sylvara o nome de toda senhora da mata.”",
+			"“Já fizemos isso diante de uma velha caçadora. Ela passou o resto da visita perguntando por que o rei da floresta prestava culto à avó dela.”"
+		]
+	},
+	"musgo_ocos": {
+		"title": "Os ocos que têm dono",
+		"category": "costumes",
+		"place": "Aldeia do Musgo",
+		"cell": [
+			101,
+			-109
+		],
+		"kind": "book",
+		"verb": "Folhear",
+		"lines": [
+			"A Anciã não escreve. Desenha. Cada página é um tronco oco visto por dentro, com as abelhas contadas a carvão.",
+			"“Neste, não.” “Neste, não.” “Neste pode, mas cantem antes, que elas mudam sozinhas.” Na última página há um tronco sem abelhas e com marca de roda."
+		]
+	},
+	"musgo_pedido": {
+		"title": "Pedido na casca",
+		"category": "historia",
+		"place": "Aldeia do Musgo",
+		"cell": [
+			101,
+			-94
+		],
+		"kind": "b_stump",
+		"verb": "Ler",
+		"lines": [
+			"“Que o caminho nunca se feche enquanto alguém ainda estiver fugindo.” A letra é de faca, e o corte tem centenas de anos. A casca cresceu em volta e não por cima.",
+			"Dizem na aldeia que as famílias da mata abriram um desvio para quem corria das cinzas. Dizem também que Sylvara costuma atender ao pé da letra."
+		]
+	},
+	"corvos_pergunta": {
+		"title": "Como saber quem chama",
+		"category": "costumes",
+		"place": "Vau dos Corvos",
+		"cell": [
+			-107,
+			-88
+		],
+		"kind": "b_slate",
+		"verb": "Ler",
+		"lines": [
+			"Antes bastava imitar uma ave. Desde que um peixe desejou bom dia à Pescadora Nena, a Batedora Bia não confia em voz nenhuma.",
+			"“Combinem uma pergunta cuja resposta mude a cada manhã. Quem decorou a de ontem erra a de hoje.” A favorita dela é o que o cozinheiro queimou."
+		]
+	},
+	"corvos_livro_odo": {
+		"title": "Livro de avistamentos de Odo",
+		"category": "estrada",
+		"place": "Vau dos Corvos",
+		"cell": [
+			-108,
+			-86
+		],
+		"kind": "book",
+		"verb": "Folhear",
+		"lines": [
+			"“Noite clara. Quatro fogos no Bastião. Contei de novo: cinco. O rei paga lenha para quatro.”",
+			"“Mandei um corvo perguntar. Voltou com uma tira de couro e cara de quem não vai contar.”"
+		]
+	},
+	"lenhafria_roda": {
+		"title": "Procura-se um carreteiro",
+		"category": "estrada",
+		"place": "Lenhafria",
+		"cell": [
+			-107,
+			95
+		],
+		"kind": "notice",
+		"verb": "Ler",
+		"lines": [
+			"“Duarte, carroça coberta, rodas vermelhas. Saiu para o norte com sal, duas tábuas e um pão para o filho. Deveria ter voltado anteontem.”",
+			"Zulmira escreveu ao lado: “Roda boa, freixo com freixo. Se acharem só a carroça, não mexam no eixo. Me chamem.”"
+		]
+	},
+	"lenhafria_ventania": {
+		"title": "Lista da ventania",
+		"category": "costumes",
+		"place": "Lenhafria",
+		"cell": [
+			-111,
+			80
+		],
+		"kind": "tablet",
+		"verb": "Ler",
+		"lines": [
+			"Aqui se escrevem os troncos que podem cair sobre as casas, na ordem em que os lenhadores acham que caem. Acertaram onze de doze.",
+			"O décimo segundo está de pé ao lado da casa de Clara. Todo inverno alguém risca o nome dele e todo inverno alguém escreve de novo."
+		]
+	},
+	"mata_carvalho": {
+		"title": "O carvalho riscado",
+		"category": "estrada",
+		"place": "Floresta Sombria",
+		"cell": [
+			-5,
+			-95
+		],
+		"kind": "b_stump",
+		"verb": "Examinar",
+		"lines": [
+			"Um toco ao lado do carvalho largo. Alguém contou os anéis a canivete: sete, bem apertados, por cima de um risco de tinta.",
+			"Quatro pares de trilhas de roda vão até o tronco vizinho. Nenhuma volta."
+		]
+	},
+	"mata_fronteira": {
+		"title": "A fronteira de próprio punho",
+		"category": "historia",
+		"place": "Floresta Sombria",
+		"cell": [
+			7,
+			-64
+		],
+		"kind": "tablet",
+		"verb": "Ler",
+		"lines": [
+			"Quando começaram as incursões dos goblins, um senhor do Bastião pediu guia aos caçadores da mata. O primeiro cobrou uma moeda de prata e o direito de desenhar, de próprio punho, a fronteira no mapa do senhor.",
+			"Este marco segue o desenho. Faz uma curva em volta de um pé de amora."
+		]
+	},
+	"mata_portao": {
+		"title": "Um portão no meio do mato",
+		"category": "estrada",
+		"place": "Floresta Sombria",
+		"cell": [
+			-19,
+			-66
+		],
+		"kind": "b_strap",
+		"verb": "Examinar",
+		"lines": [
+			"Um portão sozinho, sem cerca de lado nenhum. A correia de couro fica na altura de um focinho e está gasta de dentes.",
+			"Alguém ensinou aqui, com paciência, uma coisa que não deveria ser ensinada."
+		]
+	},
+	"mata_tronco_meio": {
+		"title": "O tronco do meio",
+		"category": "costumes",
+		"place": "Floresta Sombria",
+		"cell": [
+			53,
+			-19
+		],
+		"kind": "b_stump",
+		"verb": "Ler",
+		"lines": [
+			"Os lenhadores gravam neste toco o nome de quem defendeu o corte. Há três com erro de escrita e um que é só o desenho de uma mão com quatro dedos.",
+			"“Machado se afia na volta”, diz a beirada. “Quem afia na ida está com medo.”"
+		]
+	},
+	"mata_marca_vermelha": {
+		"title": "Três nomes, a mesma tinta",
+		"category": "tribos",
+		"place": "Floresta Sombria",
+		"cell": [
+			7,
+			-88
+		],
+		"kind": "notice",
+		"verb": "Ler",
+		"lines": [
+			"Cópia do mapa dos Vigias, pregada para os carroceiros. Presa-Rubra, Toco Podre e Totem dos Uivos têm a mesma marca vermelha.",
+			"Uma mão da mata acrescentou, com barro: “São três. Num, fale com quem caçou por último. Noutro, com quem guarda as árvores ocas. No terceiro, traga o que deve.”"
+		]
+	},
+	"mata_fogo_vigilia": {
+		"title": "Fogo da vigília",
+		"category": "estrada",
+		"place": "Floresta Sombria",
+		"cell": [
+			-6,
+			-88
+		],
+		"kind": "b_deitado",
+		"verb": "Examinar",
+		"lines": [
+			"Duas pedras, uma panela e um marco deitado, com a carroça desenhada virada para baixo. É a vigília da Anciã Raiz.",
+			"Quem chega de lá pergunta primeiro que ano é. O combinado é responder depois da sopa."
+		],
+		"when": [
+			"done:final_court_bastiao",
+			"choice:final_court_bastiao:vigilia"
+		]
+	},
+	"mata_marco_deitado": {
+		"title": "O marco deitado",
+		"category": "estrada",
+		"place": "Floresta Sombria",
+		"cell": [
+			-5,
+			-87
+		],
+		"kind": "b_deitado",
+		"verb": "Ler",
+		"lines": [
+			"Um marco deitado de propósito, com a carroça desenhada virada para baixo. Ao lado, uma tábua: “Ordem do rei. Não levantar.”",
+			"Outra letra: “Por quê?” E a do rei, de novo: “Pergunte no pátio do salão. Eles gostam de contar.”"
+		],
+		"when": [
+			"done:final_court_bastiao",
+			"choice:final_court_bastiao:fechar"
+		]
+	},
+	"bastiao_varal": {
+		"title": "Varal no pátio do rei",
+		"category": "costumes",
+		"place": "Bastião do Carvalho",
+		"cell": [
+			-32,
+			-6
+		],
+		"kind": "b_varal",
+		"verb": "Observar",
+		"lines": [
+			"Uma corda vai da coluna do salão à estátua do avô de Aldren. Nela secam camisas de um corte que ninguém usa há centenas de anos.",
+			"Uma etiqueta costurada diz “rua dos Fornos, terceira porta”. A rua ficava em Pedrabrasa."
+		],
+		"when": [
+			"done:final_court_bastiao",
+			"choice:final_court_bastiao:fechar"
+		]
+	},
+	"bastiao_escala_nova": {
+		"title": "A nova escala",
+		"category": "costumes",
+		"place": "Bastião do Carvalho",
+		"cell": [
+			-1,
+			-18
+		],
+		"kind": "notice",
+		"verb": "Ler",
+		"lines": [
+			"“Nenhuma ronda se dá por encerrada sem os dois Vigias diante do balcão. Metade de madeira não conta como pessoa.” Assina o intendente.",
+			"Na linha de amanhã, a letra de Bia escreveu o próprio nome. Ao lado, o seu. A coluna da trilha está vazia, com uma seta: “Você escolhe.”"
+		],
+		"when": "done:final_guilda_bastiao"
+	},
+	"bastiao_livro_aberto": {
+		"title": "Livro de soldos, inteiro",
+		"category": "historia",
+		"place": "Bastião do Carvalho",
+		"cell": [
+			1,
+			-18
+		],
+		"kind": "book",
+		"verb": "Ler",
+		"lines": [
+			"Está aberto para quem quiser. Nas margens, as famílias responderam. “Recebi até março. Ele morreu em setembro. Eu sabia e comprei farinha.”",
+			"“Não devolvo.” “Devolvo em lenha.” “Meu marido levou seis dias para morrer, escrevam isso também.”"
+		],
+		"when": [
+			"done:final_guilda_bastiao",
+			"choice:final_guilda_bastiao:inteiro"
+		]
+	},
+	"bastiao_livro_coberto": {
+		"title": "Livro de soldos, com tiras",
+		"category": "historia",
+		"place": "Bastião do Carvalho",
+		"cell": [
+			1,
+			-19
+		],
+		"kind": "book",
+		"verb": "Ler",
+		"lines": [
+			"Os valores e as datas estão à vista. Sobre cada nome de viúva há uma tira de pano, costurada dos dois lados.",
+			"O juiz mandou tirar. O intendente respondeu que a guilda só tem uma tesoura e que ela está com a Batedora Bia."
+		],
+		"when": [
+			"done:final_guilda_bastiao",
+			"choice:final_guilda_bastiao:coberto"
+		]
+	},
+	"estrada_pedido": {
+		"title": "O pedido, por dentro",
+		"category": "deuses",
+		"place": "A Estrada de Dentro",
+		"cell": [
+			23,
+			35
+		],
+		"kind": "b_stump",
+		"verb": "Ler",
+		"lines": [
+			"“Sylvara, que o caminho não se feche enquanto alguém ainda estiver fugindo.”",
+			"Embaixo, a mata respondeu à maneira dela: um anel de madeira para cada volta. Um ano na árvore, uma tarde na carroça. Ela nunca perguntou se as pessoas queriam chegar."
+		],
+		"map": "fin_estrada_dentro"
+	},
+	"estrada_riscos": {
+		"title": "Riscos na capota",
+		"category": "estrada",
+		"place": "A Estrada de Dentro",
+		"cell": [
+			21,
+			15
+		],
+		"kind": "satchel",
+		"verb": "Ler",
+		"lines": [
+			"Riscos de carvão, um por tarde, até a capota acabar. Depois continuam por dentro.",
+			"“As pedras giram. Vire primeiro a que mostra a carroça cheia. Depois a da roda caída. Por fim a da carroça vazia, se houver. Fora de ordem, a curva devolve a gente ao começo. Já perdi três bois e a paciência.”"
+		],
+		"map": "fin_estrada_dentro"
+	},
+	"estrada_duas_sombras": {
+		"title": "Duas sombras",
+		"category": "historia",
+		"place": "A Estrada de Dentro",
+		"cell": [
+			40,
+			11
+		],
+		"kind": "letters",
+		"verb": "Ler",
+		"lines": [
+			"“Eu estava na beira de cima, estendendo roupa. Cada camisa fez duas sombras, uma para cada lado. A menina achou graça.”",
+			"“Depois veio a claridade e apagou as duas. Só então o barulho. Trouxe as camisas porque estavam na mão. Não sei por que conto isto. Acho que é porque a chave de casa também estava.”"
+		],
+		"map": "fin_estrada_dentro"
+	},
+	"estrada_sete_cortes": {
+		"title": "Sete cortes",
+		"category": "costumes",
+		"place": "A Estrada de Dentro",
+		"cell": [
+			51,
+			20
+		],
+		"kind": "b_stump",
+		"verb": "Contar",
+		"lines": [
+			"Alguém serrou o mesmo tronco sete vezes, um palmo mais acima a cada vez, para saber quanto tempo tinha passado.",
+			"O corte mais baixo tem doze anéis. O mais alto tem trezentos e quatro. A serra é a mesma e ainda está com fio."
+		],
+		"map": "fin_estrada_dentro"
+	},
+	"estrada_lista": {
+		"title": "Lista de quem ainda espera",
+		"category": "estrada",
+		"place": "A Estrada de Dentro",
+		"cell": [
+			47,
+			36
+		],
+		"kind": "book",
+		"verb": "Ler",
+		"lines": [
+			"Nomes de família e, ao lado, o lugar para onde iam. Quase todos escreveram “casa de um primo”.",
+			"Três linhas foram riscadas por mãos diferentes, com a mesma palavra: “cansou”. Na última página, letra nova: “Duarte, carreteiro. Volto logo. Tenho pão no carro.”"
+		],
+		"map": "fin_estrada_dentro"
+	},
+	"canil_maos": {
+		"title": "Desenhos de mãos",
+		"category": "estrada",
+		"place": "O Canil das Vozes",
+		"cell": [
+			27,
+			36
+		],
+		"kind": "tablet",
+		"verb": "Examinar",
+		"lines": [
+			"Primeiro quadro: a mão abre e o lobo olha. Segundo: a mão puxa a correia. Terceiro: o lobo puxa a correia. Quarto: a mão dá a carne.",
+			"Num quinto quadro, menor, o lobo traz um pedaço de madeira na boca. A mão não sabe o que fazer e está desenhada fechada."
+		],
+		"map": "fin_canil_vozes"
+	},
+	"canil_nomes": {
+		"title": "Nomes dos cães",
+		"category": "costumes",
+		"place": "O Canil das Vozes",
+		"cell": [
+			48,
+			33
+		],
+		"kind": "tablet",
+		"verb": "Ler",
+		"lines": [
+			"“Botão. Ferrolho. Senhora. Meia-Noite. Dente, que ainda não é cinzento.”",
+			"Ao lado de cada nome, quem ele foi buscar na mata, e em quantos dias. Senhora voltou onze vezes. Na décima segunda voltou sem a talha e deitou na porta."
+		],
+		"map": "fin_canil_vozes"
+	},
+	"canil_carta": {
+		"title": "Carta sem selo",
+		"category": "estrada",
+		"place": "O Canil das Vozes",
+		"cell": [
+			34,
+			23
+		],
+		"kind": "letters",
+		"verb": "Ler",
+		"lines": [
+			"“Seu Silvo, o dinheiro chegou de novo e eu sei que não devia. A guilda disse que cancelava em abril. Se é o senhor, pare. Se não é, agradeça a quem for.”",
+			"“Vamos embora na quinta, para a casa da minha irmã. Não precisa mandar mais. Ele ficaria com vergonha. Eu fiquei, mas comi.”"
+		],
+		"map": "fin_canil_vozes"
+	},
+	"canil_caderno": {
+		"title": "Caderno do instrutor",
+		"category": "estrada",
+		"place": "O Canil das Vozes",
+		"cell": [
+			17,
+			22
+		],
+		"kind": "book",
+		"verb": "Folhear",
+		"lines": [
+			"“A família do Tião partiu. Era a última. O soldo dele continua vindo. Escrevi pedindo que parassem e não mandei a carta.”",
+			"Páginas adiante, a letra ficou menor: “B. confere as contas na próxima ronda. Dupla dela sai na terça. Falar com os de fora. Só a dupla dela. Ela era boa aluna.”"
+		],
+		"map": "fin_canil_vozes"
+	},
+	"canil_restos": {
+		"title": "Duas tigelas",
+		"category": "costumes",
+		"place": "O Canil das Vozes",
+		"cell": [
+			17,
+			28
+		],
+		"kind": "plates",
+		"verb": "Examinar",
+		"lines": [
+			"Alguém comeu aqui hoje de manhã. Uma tigela de homem e, no chão, uma de cachorro, com a mesma sopa e mais carne."
+		],
+		"map": "fin_canil_vozes"
+	}
+}

@@ -1,0 +1,666 @@
+{
+	"final_court_bastiao": {
+		"name": "A Estrada de Dentro",
+		"description": "Leve a roda vermelha ao marco da neblina, na estrada do norte, e traga de volta quem a estrada engoliu.",
+		"giver_npc_id": "court_bastiao",
+		"return_to": "Rei Aldren, Bastião do Carvalho",
+		"requires": "court_bastiao_6",
+		"offer": [
+			"Este é o salvo-conduto dos desaparecidos. Deixei o lugar da data em branco, porque não sei que dia é para eles.",
+			"Leve a roda ao marco da neblina e deixe que ela gire. Se a mata abrir caminho, traga quem encontrar.",
+			"E esta carroça pequena vai com você. O filho do carreteiro a devolveu. Disse que faltava vermelho nas rodas."
+		],
+		"again": [
+			"A roda gira sozinha até de noite. Marco da neblina, na estrada do norte. O carvalho ao lado dele tem uma risca de tinta."
+		],
+		"done": [
+			"O menino pediu a segunda carroça antes de eu terminar de lixar. O pai pintou as rodas. Ele pintou a mão, a mesa e um pedaço do trono.",
+			"“No domingo, meu pai vai me deixar pintar a grande de novo.” Ele mandou lhe entregar isto. É a roda que sobrou."
+		],
+		"steps": [
+			{
+				"type": "use",
+				"text": "Prenda a roda vermelha no carvalho junto ao marco da neblina",
+				"verb": "Prender a roda",
+				"kind": "b_wheel",
+				"points": [
+					{
+						"cell": [
+							-4,
+							-94
+						],
+						"label": "Carvalho riscado",
+						"lines": [
+							"À primeira volta do aro, a casca se abre de lado, como uma porta que tivesse esquecido a parede. Há uma estrada lá dentro.",
+							"A roda fica presa no tronco, girando, para marcar a entrada."
+						]
+					}
+				],
+				"hold": 1.5,
+				"keep": true
+			},
+			{
+				"type": "use",
+				"text": "Vire o marco para o lado do desenho",
+				"verb": "Virar o marco",
+				"kind": "b_turn",
+				"points": [
+					{
+						"cell": [
+							20,
+							28
+						],
+						"label": "Marco do pátio",
+						"lines": [
+							"A carroça gravada estava de costas para o caminho. Virada, a mata ao norte afrouxa.",
+							"Atrás de você, Dona Quitéria larga as rédeas pela primeira vez em muito tempo."
+						]
+					}
+				],
+				"map": "fin_estrada_dentro",
+				"hold": 1.2,
+				"keep": true
+			},
+			{
+				"type": "use",
+				"text": "Vire os dois marcos: carroça cheia, depois roda caída",
+				"verb": "Virar o marco",
+				"kind": "b_turn",
+				"points": [
+					{
+						"cell": [
+							16,
+							17
+						],
+						"label": "Carroça cheia",
+						"lines": [
+							"Encaixou com um baque. O ar cheira a cinza e a pão."
+						]
+					},
+					{
+						"cell": [
+							23,
+							16
+						],
+						"label": "Roda caída",
+						"lines": [
+							"A segunda pedra gira sozinha até a metade. Alguém tosse do outro lado da mata: Ezo, o lamparineiro."
+						]
+					}
+				],
+				"map": "fin_estrada_dentro",
+				"hold": 1.2,
+				"keep": true,
+				"ordered": true,
+				"wrong": "A curva devolve você ao começo. A ordem é a dos riscos na capota: cheia, caída, vazia."
+			},
+			{
+				"type": "use",
+				"text": "Vire os três marcos: cheia, caída e vazia",
+				"verb": "Virar o marco",
+				"kind": "b_turn",
+				"points": [
+					{
+						"cell": [
+							34,
+							9
+						],
+						"label": "Carroça cheia"
+					},
+					{
+						"cell": [
+							36,
+							13
+						],
+						"label": "Roda caída",
+						"lines": [
+							"A mata estala em volta. Mais uma."
+						]
+					},
+					{
+						"cell": [
+							43,
+							10
+						],
+						"label": "Carroça vazia",
+						"lines": [
+							"A última pedra resiste. Por baixo dela há terra fresca de quatro dias e um botão de casaco.",
+							"O carreteiro Duarte passou por aqui há uma tarde. Ou há sete anos."
+						]
+					}
+				],
+				"map": "fin_estrada_dentro",
+				"hold": 1.2,
+				"keep": true,
+				"ordered": true,
+				"wrong": "A curva devolve você ao começo. A ordem é a dos riscos na capota: cheia, caída, vazia."
+			},
+			{
+				"type": "talk",
+				"target": "bastiao_bruno_dentro",
+				"target_name": "Lenhador Bruno",
+				"lines": [
+					"Vim pela roda, com o salvo-conduto do rei e dois machados. Estes troncos eu conheço: são os doentes que a Anciã marcou de vermelho.",
+					"Podre por dentro. Cai para onde a gente mandar. Fique atrás de mim e não ajude, que ajuda é o que mais machuca lenhador."
+				],
+				"ask": "Por onde se passa?",
+				"reply": "Abra o atalho.",
+				"map": "fin_estrada_dentro",
+				"if": "choice:court_bastiao_4:cortar"
+			},
+			{
+				"type": "talk",
+				"target": "bastiao_ancia_dentro",
+				"target_name": "Anciã Raiz",
+				"lines": [
+					"Um ano sem machado, você pediu. Olhe para cima: os galhos deram as mãos. Por ali se atravessa sem pisar na pista.",
+					"Pé no nó, não no meio. E peça licença. Não por educação. É que alguns galhos estão dormindo."
+				],
+				"ask": "Por onde se passa?",
+				"reply": "Vou pelas copas.",
+				"map": "fin_estrada_dentro",
+				"if": "choice:court_bastiao_4:poupar"
+			},
+			{
+				"type": "use",
+				"text": "Arraste os troncos que fecham a curva",
+				"verb": "Arrastar",
+				"kind": "b_thicket",
+				"points": [
+					{
+						"cell": [
+							47,
+							25
+						],
+						"label": "Tronco atravessado"
+					},
+					{
+						"cell": [
+							45,
+							26
+						],
+						"label": "Galhos trançados",
+						"lines": [
+							"Ninguém aconselhou o rei sobre esta mata, então ninguém veio. Você arrasta os troncos com as mãos."
+						]
+					}
+				],
+				"map": "fin_estrada_dentro",
+				"hold": 2,
+				"keep": true,
+				"if": [
+					"!choice:court_bastiao_4:cortar",
+					"!choice:court_bastiao_4:poupar"
+				]
+			},
+			{
+				"type": "talk",
+				"target": "bastiao_duarte",
+				"target_name": "Carreteiro Duarte",
+				"lines": [
+					"Quatro dias? Comprei este pão agora à tarde. Ponha a mão, ainda está quente. É para o meu menino.",
+					"Tem um cervo na clareira. Carrega sete invernos na cabeça e, quando baixa a galhada, a mata envelhece e fecha. Já vi a pedra dos marcos rachar uma ponta dela.",
+					"As famílias vão atrás da minha carroça. Se eu recuar, recue junto."
+				],
+				"ask": "O que há adiante?",
+				"reply": "Fiquem perto da carroça.",
+				"map": "fin_estrada_dentro"
+			},
+			{
+				"type": "boss",
+				"map": "fin_estrada_dentro",
+				"cell": [
+					41,
+					49
+				],
+				"mob": "cervo_sete_invernos",
+				"name": "Cervo de Sete Invernos",
+				"level": 24,
+				"fight": "res://scripts/finales/cervo_sete_invernos.gd",
+				"text": "Conduza a investida do cervo contra os marcos antigos"
+			},
+			{
+				"type": "decide",
+				"map": "fin_estrada_dentro",
+				"cell": [
+					41,
+					45
+				],
+				"text": "Decida o que fazer com o desvio",
+				"lines": [
+					"O cervo respira devagar, sem galhada. Atrás dele a estrada continua, com vozes que ainda não chegaram. Atrás de você, as famílias esperam para sair."
+				],
+				"options": [
+					{
+						"id": "vigilia",
+						"label": "Manter o desvio aberto, sob vigília",
+						"cell": [
+							37,
+							44
+						],
+						"kind": "b_marco",
+						"verb": "Erguer o marco",
+						"lines": [
+							"De pé, este marco mantém o desvio aberto. A Anciã Raiz já disse que fica de vigília, se alguém lhe levar sopa.",
+							"Quem ainda estiver fugindo terá por onde vir. Quem estiver só passando também pode se perder."
+						],
+						"reply": [
+							"Você ergue o marco. As vozes ao longe se aproximam um pouco. Uma delas canta.",
+							"O cervo se levanta e deita atravessado na entrada, como cachorro de casa."
+						]
+					},
+					{
+						"id": "fechar",
+						"label": "Deixar o cervo fechar o caminho",
+						"cell": [
+							45,
+							44
+						],
+						"kind": "b_antlers",
+						"verb": "Devolver a galhada",
+						"lines": [
+							"Com a galhada de volta, o cervo fecha o desvio atrás das famílias. Ninguém mais se perde.",
+							"Ninguém mais chega, também. As vozes ao longe podem ser de gente. Podem ser só da mata, repetindo."
+						],
+						"reply": [
+							"Você encosta a galhada na testa do cervo. Ela pega, como enxerto. Ele olha para as famílias, uma por uma, e espera passar a última.",
+							"Atrás de Duarte, a mata se fecha sem barulho."
+						]
+					}
+				]
+			},
+			{
+				"type": "talk",
+				"target": "court_bastiao",
+				"target_name": "Rei Aldren (Bastião do Carvalho)",
+				"lines": [
+					"Então a vigília fica. Mandei lona, panela e cobertor para a beira da estrada, e um marco deitado, para que ninguém entre por engano.",
+					"Quem chega pergunta o ano. Pedi que respondam só depois da sopa."
+				],
+				"ask": "O desvio ficou aberto",
+				"reply": "A Anciã já escolheu o lugar.",
+				"if": "vigilia"
+			},
+			{
+				"type": "talk",
+				"target": "court_bastiao",
+				"target_name": "Rei Aldren (Bastião do Carvalho)",
+				"lines": [
+					"Então acabou. O pátio do salão é deles enquanto quiserem. Já penduraram roupa no meu avô, e ele nunca esteve tão útil.",
+					"Deixei um marco deitado na estrada do norte. Quem passar vai perguntar por quê. É para perguntar."
+				],
+				"ask": "O caminho se fechou",
+				"reply": "Eles trouxeram as chaves de casa.",
+				"if": "fechar"
+			}
+		],
+		"reward": {
+			"gold": 620,
+			"xp": 1500,
+			"items": [
+				{
+					"item_id": "pine_elixir",
+					"count": 3
+				},
+				{
+					"item_id": "health_potion",
+					"count": 4
+				}
+			]
+		}
+	},
+	"canil_apitos": {
+		"name": "O quinto fogo",
+		"description": "Junte as duas metades da talha no portão do velho canil e solte os batedores que Silvo prendeu.",
+		"giver_npc_id": "trilha_bia",
+		"return_to": "Batedora Bia, no portão do canil",
+		"requires": "market_guilda_bastiao_6",
+		"offer": [
+			"Sua metade e a minha. Silvo me ensinou a ronda e assinou a outra ponta no dia em que constou como morto.",
+			"O ferrolho deste portão tem o feitio de uma talha inteira. O caminho desce por baixo do pátio de treino. Passei anos correndo em cima dele.",
+			"Faltam duas duplas desde ontem. Se ouvir minha voz lá dentro, não abra nada antes de perguntar."
+		],
+		"again": [
+			"As duas metades no ferrolho. Depois desça comigo. Cubra os apitos antes de abrir as jaulas."
+		],
+		"done": [
+			"Quatro de pé. Dois mancam, e um quer voltar para buscar a bota. É bom sinal.",
+			"Silvo está mais para dentro. Ele sabe a minha voz de cor. Aprendeu quando eu ainda gaguejava."
+		],
+		"steps": [
+			{
+				"type": "use",
+				"text": "Junte as metades no portão do canil",
+				"verb": "Encaixar a talha",
+				"kind": "b_strap",
+				"points": [
+					{
+						"cell": [
+							0,
+							-29
+						],
+						"label": "Portão do velho canil",
+						"lines": [
+							"As duas metades fecham no ferrolho e a marca atravessa a emenda. O quinto fogo se acende em cima do portão, de dia.",
+							"Da paliçada, alguém da ronda bate palma. Depois para, lembrando o que aquele sinal queria dizer."
+						]
+					}
+				],
+				"hold": 1.2,
+				"keep": true
+			},
+			{
+				"type": "use",
+				"text": "Cubra dois apitos com os gatilhos das armadilhas",
+				"verb": "Tapar com o gatilho",
+				"kind": "b_whistle",
+				"points": [
+					{
+						"cell": [
+							18,
+							37
+						],
+						"label": "Primeiro apito",
+						"lines": [
+							"O vento do corredor passa pelo tubo e não sai som nenhum. Uma orelha se mexe no escuro e desiste."
+						]
+					},
+					{
+						"cell": [
+							24,
+							37
+						],
+						"label": "Segundo apito",
+						"lines": [
+							"O gatilho entra justo. É metade de uma talha, afinal. Foi cortado para caber em alguma coisa."
+						]
+					}
+				],
+				"map": "fin_canil_vozes",
+				"hold": 1.2,
+				"keep": true
+			},
+			{
+				"type": "use",
+				"text": "Solte os batedores das jaulas",
+				"verb": "Abrir a jaula",
+				"kind": "cage",
+				"points": [
+					{
+						"cell": [
+							18,
+							42
+						],
+						"label": "Batedora Rute",
+						"lines": [
+							"“A senha é maçã. Não é? Diga que é maçã.”"
+						]
+					},
+					{
+						"cell": [
+							24,
+							42
+						],
+						"label": "Batedor Ivo",
+						"lines": [
+							"“Ouvi a Bia nos chamar para cá. Era a Bia. Eu juro que era a Bia.”"
+						]
+					},
+					{
+						"cell": [
+							30,
+							42
+						],
+						"label": "Dois aprendizes",
+						"lines": [
+							"Dormem um encostado no outro. Acordam pedindo desculpa pelo atraso."
+						]
+					}
+				],
+				"map": "fin_canil_vozes",
+				"hold": 1,
+				"keep": true
+			},
+			{
+				"type": "use",
+				"text": "Toque o terceiro apito",
+				"verb": "Tocar",
+				"kind": "b_whistle",
+				"points": [
+					{
+						"cell": [
+							31,
+							37
+						],
+						"label": "Terceiro apito",
+						"lines": [
+							"A última porta do corredor sobe. Os cães que esperavam a comida chegam antes dela."
+						],
+						"ambush": {
+							"mob": "wolf",
+							"count": 2
+						}
+					}
+				],
+				"map": "fin_canil_vozes",
+				"keep": false
+			},
+			{
+				"type": "choice",
+				"map": "fin_canil_vozes",
+				"target": "trilha_bia",
+				"target_name": "Batedora Bia (O Canil das Vozes)",
+				"ask": "Os batedores estão soltos",
+				"lines": [
+					"Dois não andam sem apoio. Posso levá-los para cima agora. Ou fico e ajudo você a separar a minha voz da voz dele.",
+					"Escolha você. Se eu escolher, vou escolher os dois e não vou estar em lugar nenhum."
+				],
+				"options": [
+					{
+						"id": "conduzir",
+						"label": "Leve os feridos.",
+						"reply": [
+							"Então preste atenção nos cães. Eles viram a orelha para o som de verdade.",
+							"E passe na cozinha. O cozinheiro daqui também anota na lousa o que queima. Cozinheiro é tudo igual."
+						]
+					},
+					{
+						"id": "ficar",
+						"label": "Fique comigo.",
+						"reply": [
+							"Rute, você manda. Encoste na parede da direita e suba devagar.",
+							"Fico. Quando ele usar a minha voz, eu grito mais alto."
+						]
+					}
+				]
+			}
+		],
+		"reward": {
+			"gold": 280,
+			"xp": 700,
+			"items": [
+				{
+					"item_id": "stamina_potion",
+					"count": 3
+				}
+			]
+		}
+	},
+	"final_guilda_bastiao": {
+		"name": "O Canil das Vozes",
+		"description": "Encontre o cofre dos soldos e pare Silvo, o Mestre dos Cães.",
+		"giver_npc_id": "trilha_bia",
+		"return_to": "Batedora Bia, no portão do canil",
+		"requires": "canil_apitos",
+		"offer": [
+			"Silvo treinou os lobos para trazer as talhas de quem morria na mata. Dava a paga às famílias antes que o intendente cortasse o soldo. Isso era bondade.",
+			"Depois a última família foi embora, e o dinheiro continuou vindo. Agora ele paga para que certas duplas não voltem. A minha ia conferir as contas.",
+			"Ache o livro de soldos. E ache Silvo."
+		],
+		"again": [
+			"A cozinha, a sala dos soldos, o pátio. Nessa ordem. Ele sempre comia antes de fazer conta."
+		],
+		"done": [
+			"Saiu a nova escala. Escrevi o seu nome ao lado do meu. A trilha está em branco: é você que escolhe.",
+			"Esta é a nossa talha. Uma metade é sua. Falta o entalhe da volta, porque ainda não saímos."
+		],
+		"steps": [
+			{
+				"type": "talk",
+				"target": "trilha_bia",
+				"target_name": "Batedora Bia (O Canil das Vozes)",
+				"lines": [
+					"Ele vai pedir para abrir, com a minha voz. Pergunte o que o cozinheiro queimou ontem. Hoje a resposta é: as maçãs.",
+					"Quem errar, feche o postigo na cara. Eu aponto, se der tempo. A porta dos soldos é esta aqui, eu tenho a chave de quem limpava."
+				],
+				"ask": "Como reconheço a sua voz?",
+				"reply": "As maçãs. Entendi.",
+				"map": "fin_canil_vozes",
+				"if": "choice:canil_apitos:ficar"
+			},
+			{
+				"type": "use",
+				"text": "Leia a lousa da cozinha do canil",
+				"verb": "Ler a lousa",
+				"kind": "b_slate",
+				"points": [
+					{
+						"cell": [
+							46,
+							22
+						],
+						"label": "Lousa da cozinha",
+						"lines": [
+							"“Queimado ontem: as maçãs.” Embaixo, em letra de homem velho: “Bia ia rir.”",
+							"Atrás da lousa está pendurada a chave da sala dos soldos."
+						]
+					}
+				],
+				"map": "fin_canil_vozes",
+				"if": "choice:canil_apitos:conduzir"
+			},
+			{
+				"type": "use",
+				"text": "Procure os papéis de Silvo na sala dos soldos",
+				"verb": "Examinar",
+				"kind": "letters",
+				"points": [
+					{
+						"cell": [
+							28,
+							22
+						],
+						"label": "Folha de pagamentos",
+						"lines": [
+							"Nomes de ronda, valores, datas. Metade dos nomes está também na caixa de meias talhas. Mortos recebem no dia certo.",
+							"Na última linha: “dupla da B., terça-feira, trilha de cima. Pagar metade antes.”"
+						]
+					}
+				],
+				"map": "fin_canil_vozes",
+				"hold": 1.2,
+				"keep": true
+			},
+			{
+				"type": "boss",
+				"map": "fin_canil_vozes",
+				"cell": [
+					18,
+					10
+				],
+				"mob": "silvo_mestre_caes",
+				"name": "Silvo, o Mestre dos Cães",
+				"level": 23,
+				"fight": "res://scripts/finales/silvo_mestre_caes.gd",
+				"text": "Feche o postigo que mente e desarme Silvo"
+			},
+			{
+				"type": "decide",
+				"map": "fin_canil_vozes",
+				"cell": [
+					18,
+					8
+				],
+				"text": "Decida o que fazer com o livro de soldos",
+				"lines": [
+					"O livro de soldos tem os nomes dos mortos, os valores e quem assinou o recebimento. Quase todas são viúvas. Algumas sabiam."
+				],
+				"options": [
+					{
+						"id": "inteiro",
+						"label": "Divulgar o livro inteiro",
+						"cell": [
+							16,
+							8
+						],
+						"kind": "book",
+						"verb": "Levar o livro como está",
+						"lines": [
+							"Com tudo à vista, ninguém mais assina por um morto. As famílias vão ter de contar a própria história diante da guilda.",
+							"Algumas não pediram para contar."
+						],
+						"reply": [
+							"Você fecha o livro sem arrancar nada. Silvo olha para a capa. “A letra dela é bonita, a da mulher do Tião. Leiam direito.”"
+						]
+					},
+					{
+						"id": "coberto",
+						"label": "Entregar com os nomes cobertos",
+						"cell": [
+							20,
+							8
+						],
+						"kind": "satchel",
+						"verb": "Cobrir os nomes",
+						"lines": [
+							"O juiz recebe valores e datas. Os nomes das viúvas ficam debaixo de uma tira de pano.",
+							"Alguém terá de responder por elas, e o juiz não gosta de pano."
+						],
+						"reply": [
+							"Você costura as tiras com a linha dos arreios. Silvo segura a lamparina, sem que ninguém peça.",
+							"“Isso eu devia ter feito”, ele diz. “Antes de fazer o resto.”"
+						]
+					}
+				]
+			},
+			{
+				"type": "talk",
+				"target": "market_guilda_bastiao",
+				"target_name": "Mestre da ronda (Bastião do Carvalho)",
+				"lines": [
+					"Pus o livro no balcão, aberto. A primeira a chegar foi a viúva do Tião. Leu o nome dela em voz alta antes que outro lesse.",
+					"Agora há fila. Trouxeram banco de casa. E ronda, daqui em diante, só se dá baixa com os dois Vigias na minha frente."
+				],
+				"ask": "Trouxe o livro de Silvo",
+				"reply": "Deixe que falem.",
+				"if": "inteiro"
+			},
+			{
+				"type": "talk",
+				"target": "market_guilda_bastiao",
+				"target_name": "Mestre da ronda (Bastião do Carvalho)",
+				"lines": [
+					"O juiz perguntou os nomes quatro vezes. Bia respondeu quatro vezes o que o cozinheiro queimou naqueles dias. Constou em ata.",
+					"Valeu o depoimento dela. E ronda, daqui em diante, só se dá baixa com os dois Vigias na minha frente."
+				],
+				"ask": "Trouxe as contas de Silvo",
+				"reply": "Bia sabe o que faz.",
+				"if": "coberto"
+			}
+		],
+		"reward": {
+			"gold": 560,
+			"xp": 1350,
+			"items": [
+				{
+					"item_id": "health_potion",
+					"count": 4
+				},
+				{
+					"item_id": "wolf_pelt",
+					"count": 4
+				}
+			]
+		}
+	}
+}

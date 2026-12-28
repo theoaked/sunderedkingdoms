@@ -10,7 +10,8 @@
 			"Plante-as fora dos muros. Os bichos sentem o cheiro da seiva nova, então fique perto da última até a terra assentar."
 		],
 		"done": [
-			"Quatro mudas de pé. Daqui a trinta anos alguém vai reclamar da sombra, e eu vou rir de onde estiver."
+			"Quatro mudas de pé. Ontem, ao pôr do sol, a sombra de cada uma apontou para o mesmo trecho da estrada do norte. Quatro portões, quatro sombras, um lugar só.",
+			"A Anciã Raiz ensina a tirar direção com uma estaca. Tirei três vezes. Daqui a trinta anos alguém vai reclamar da sombra, e com razão."
 		],
 		"steps": [
 			{
@@ -204,7 +205,8 @@
 			"Reerga os três. Se encontrar quem anda fazendo isso, não precisa trazer aqui para julgamento."
 		],
 		"done": [
-			"O cocheiro já contou os marcos na ida e na volta. Três e três. Fazia tempo que essa conta não fechava."
+			"O cocheiro contou os marcos na ida e na volta. Três e três. E ninguém mais chegou vazio: quem passa por eles agora não chega.",
+			"Você viu a face enterrada? Uma carroça virando para um desvio. O orc não derrubava a estrada. Ele a tapava. E eu mandei destapar."
 		],
 		"steps": [
 			{
@@ -282,8 +284,8 @@
 			"Sele as raízes-mestras lá embaixo, na ordem em que cresceram: primeiro a que bebe água, depois a que bebe pedra, por fim a que bebe luz."
 		],
 		"done": [
-			"Esta noite dormi sem sonhar.",
-			"Você fez pelo Bastião o que reis prometem em discurso. De hoje em diante, quando perguntarem quem é o herói deste lugar, não vou apontar para as estátuas."
+			"Não ponha a roda na mesa. Ela não para, e o galho da audiência já caiu duas vezes.",
+			"É a do Duarte. Vou escrever um salvo-conduto para todos os que sumiram. Fale comigo quando estiver pronto para a estrada do norte."
 		],
 		"steps": [
 			{
@@ -381,7 +383,8 @@
 			"Se um deles amanhecer frio, o turno inteiro é seu de novo."
 		],
 		"done": [
-			"Da torre deu para contar os quatro. Alguém até bateu palma."
+			"Da torre deu para contar os quatro. E um quinto, além da paliçada, onde não temos braseiro nenhum.",
+			"Bia ficou branca. Era assim que uma patrulha antiga avisava que tinha voltado inteira. Essa patrulha não existe mais."
 		],
 		"steps": [
 			{
@@ -445,7 +448,8 @@
 			"São cinco, pelas nossas contas. Desarme devagar e olhe para os lados: quem põe a armadilha costuma ficar por perto."
 		],
 		"done": [
-			"Cinco ferros. O ferreiro vai fazer dobradiças com eles. Melhor destino, impossível."
+			"Ferro comum. Olhe os gatilhos, porém. São meias talhas. Verdadeiras. Quatro nomes da caixa e, na última, o de Bia.",
+			"A outra ponta está assinada: Silvo. Foi ele que ensinou a ronda a ela. Riscamos o nome dele há seis anos. Guarde os gatilhos com você."
 		],
 		"steps": [
 			{
@@ -522,7 +526,8 @@
 			"Só sai à noite, perto do Bosque dos Lobos. Leve luz e não leve pressa."
 		],
 		"done": [
-			"Então ele existia mesmo. O Nilo me deve dez moedas e eu devo a você bem mais que isso."
+			"Então ele existia mesmo. E puxava a correia com os dentes, como quem aprendeu com alguém.",
+			"Bia achou o canil velho. Há mãos desenhadas na parede, ensinando o truque, e uma escala dos nossos pagamentos. O Nilo me deve dez moedas. Hoje não vou cobrar."
 		],
 		"steps": [
 			{
@@ -555,17 +560,18 @@
 	},
 	"market_guilda_bastiao_6": {
 		"name": "O cerco ao corte",
-		"description": "Segure o Corte dos Lenhadores contra três ondas de goblins e orcs.",
+		"description": "Segure o Corte dos Lenhadores contra três ondas e recupere a caixa de meias talhas.",
 		"giver_npc_id": "market_guilda_bastiao",
 		"return_to": "Guilda, Bastião do Carvalho",
 		"requires": "market_guilda_bastiao_5",
 		"offer": [
 			"Os goblins juntaram gente. Batedores contaram tochas de orc no meio.",
-			"Os lenhadores se recusam a sair. Segure o corte até eles cansarem de atacar. Se cair, voltamos e tentamos outra vez."
+			"Os lenhadores não saem de perto das ferramentas e da madeira já empilhada. Segure o corte até eles cansarem de atacar.",
+			"Levei a caixa de talhas para lá, para conferir os nomes com Bruno. Agora acho que foi má ideia."
 		],
 		"done": [
-			"Os lenhadores gravaram seu nome no tronco do meio. Com um erro de escrita, mas gravaram fundo.",
-			"A mesa do mestre é sua quando quiser. Tem mais contratos do que eu consigo ler."
+			"A caixa, com tudo dentro. Menos uma: Bia já pegou a dela. Disse que a outra metade é sua, assinada por Silvo e tudo.",
+			"Os lenhadores gravaram seu nome no tronco do meio. Com um erro de escrita, mas gravaram fundo. Agora vá. Ela espera no portão velho, ao norte."
 		],
 		"steps": [
 			{
@@ -606,12 +612,27 @@
 				]
 			},
 			{
+				"type": "bounty",
+				"mob": "goblin",
+				"name": "Carregador da Caixa",
+				"cell": [
+					66,
+					-16
+				],
+				"power": 3.0,
+				"guards": {
+					"mob": "goblin_archer",
+					"count": 2
+				},
+				"text": "Alcance quem levou a caixa de talhas durante o ataque"
+			},
+			{
 				"type": "talk",
 				"target": "lenhafria_mercador",
 				"target_name": "Lenhador Bruno (Lenhafria)",
 				"lines": [
-					"Ouvi os tambores daqui! E depois ouvi eles pararem, o que foi bem melhor.",
-					"Diga à guilda que mando lenha seca. Da boa, da que pega fogo."
+					"Ouvi os tambores daqui! E depois ouvi eles pararem, o que foi bem melhor. Não queriam a lenha: enquanto uns gritavam, um corria com a caixa.",
+					"Diga ao mestre que não falta nenhum nome. Eu conferi. E que mando lenha seca, da que pega fogo."
 				],
 				"reply": "Eu digo.",
 				"ask": "O corte está seguro"
