@@ -45,6 +45,10 @@ func _run() -> void:
 	# e há um tratador em cada um dos 13 haras, a carreteira do começo do jogo
 	# e, em cada um dos 17 vilarejos, quem cuida da taverna e o cocheiro.
 	var expected := 141 + 5 * (14 + 9 + 2 + 2) + 17 * 3 + 13 + 1 + 17 * 2
+	# Gente que só existe pelo elenco da história (data/cast) fica fora da conta.
+	for who: Dictionary in load("res://scripts/world/story_world.gd").cast().values():
+		if not who.has("over"):
+			seen.erase(who.npc)
 	_check(seen.size() == expected, "NPCs únicos: %d de %d" % [seen.size(), expected])
 	_check(journal.get_active_ids().size() == 30 and bosses.size() == 11, "totais de missões e chefes")
 	await _wait(3)
