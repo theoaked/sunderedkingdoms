@@ -90,10 +90,7 @@
 		"name": "Monge de Kaelor",
 		"look": "monge_kaelor",
 		"dialogue": "monge_kaelor_greet",
-		"cell": [
-			127,
-			-238
-		]
+		"cell": [128, -238]
 	},
 	"leif_sentinela": {
 		"npc": "leif_sentinela",

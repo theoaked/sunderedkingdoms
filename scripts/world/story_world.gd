@@ -46,7 +46,8 @@ func sync() -> void:
 		solid.append(Grid.world_to_cell(npc.position))
 	# Quem trocou de papel e de lugar também ocupa a célula nova.
 	for npc: NPC in _played.values():
-		if npc.visible:
+		# Morador que passeia não tem colisão: marcá-lo fecharia a porta onde estava.
+		if npc.visible and npc.collision_layer & 1:
 			solid.append(Grid.world_to_cell(npc.position))
 	for g: Dictionary in FinaleMap.def(map_id).get("gates", []):
 		if not Story.check(g.get("when", "")):

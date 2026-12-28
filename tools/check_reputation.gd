@@ -147,6 +147,12 @@ func _check_locked_focus(bus: Node, panel: Node) -> void:
 	_check(seen.size() == 6, "foco nas seis trancadas: %s" % [seen.keys()])
 	panel._close()
 	await _wait_frames()
+	# As missões dadas como feitas deixaram pistas na fila.
+	root.get_node("Story")._notes.clear()
+	var note := current_scene.get_node("DialoguePanel")
+	if note.visible:
+		note._close()
+		await _wait_frames()
 	var menu := get_first_node_in_group("character_menu")
 	menu.open_tab("ranks")
 	await _wait_frames(8)
