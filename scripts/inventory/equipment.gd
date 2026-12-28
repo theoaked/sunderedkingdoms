@@ -208,7 +208,7 @@ func equip_from_inventory(index: int, to_offhand: bool = false) -> bool:
 		var names: Array[String] = []
 		for s in back:
 			names.append(String(ItemDB.get_item(get_item(s)).get("name", get_item(s))))
-		EventBus.toast_requested.emit(Lang.t("Inventário cheio: sem espaço para guardar %s.") % " e ".join(names))
+		EventBus.toast_requested.emit(Lang.t("Inventário cheio: sem espaço para guardar %s.") % Lang.t(" e ").join(names))
 		return false
 	inv.take_from_slot(index, 1)
 	var returned: Array[String] = []

@@ -14,7 +14,7 @@ class_name MapExit
 
 @export var target_map: String = "overworld"
 @export var target_spawn: String = "PlayerSpawn"
-@export var prompt: String = Lang.t("E para descer")
+@export var prompt: String = "E para descer"
 @export var auto_trigger: bool = false
 ## "down" desenha escada descendo (entrada de dungeon), "up" subindo,
 ## "none" não desenha nada (passagem invisível).
@@ -43,6 +43,7 @@ func _ready() -> void:
 	body_entered.connect(_on_body_entered)
 	body_exited.connect(_on_body_exited)
 	_label = Label.new()
+	prompt = Lang.t(prompt)
 	_label.text = prompt
 	_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_label.position = Vector2(-60, -area_size.y / 2.0 - 22)

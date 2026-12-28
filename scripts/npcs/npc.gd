@@ -10,13 +10,14 @@ class_name NPC
 ## - `shop_id`: opcional, repassado em choice action `open_shop`.
 
 @export var npc_id: String = ""
-@export var npc_name: String = Lang.t("Aldeão")
+@export var npc_name: String = "Aldeão"
 @export var dialogue_id: String = ""
 @export var shop_id: String = ""
 
 @onready var name_label: Label = $NameLabel
 
 func _ready() -> void:
+	npc_name = Lang.t(npc_name)
 	add_to_group("npc")
 	add_to_group("interactable")
 	if has_meta("resident"):

@@ -67,12 +67,22 @@ static func json(path: String, keep := true) -> Variant:
 	_adopt(data, keep)
 	return data
 
+## Textos escritos numa cena (.tscn). Chamar no `_ready` dela.
+static func scene(root: Node) -> void:
+	if code() == DEFAULT:
+		return
+	for control: Node in root.find_children("*", "Control"):
+		var text: Variant = control.get("text")
+		if text is String:
+			control.set("text", t(text))
+
 static func dict(data: Dictionary) -> Dictionary:
 	_adopt(data, true, true)
 	return data
 
-static func list(data: Array) -> Array:
-	_adopt(data, true, true)
+## `words = false` se a lista mistura ids e textos, como os dados.
+static func list(data: Array, words := true) -> Array:
+	_adopt(data, true, words)
 	return data
 
 ## Lista ou dicionário que copia textos dos dados: a troca de idioma o esvazia.

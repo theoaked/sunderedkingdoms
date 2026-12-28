@@ -206,7 +206,8 @@ func _make_choice(text: String) -> Button:
 func _format(text: String) -> String:
 	if not text.contains("{"):
 		return text
-	return InputHints.fill(text).replace("{reset_cost}", str(PerkSystem.reset_cost())).replace("{perk_points}", str(PerkSystem.points))
+	return InputHints.fill(text).replace("{reset_cost}", str(PerkSystem.reset_cost())).replace("{perk_points}", str(PerkSystem.points)) \
+		.replace("{player}", GameState.hero_name())
 
 ## Condições em scripts/globals/story.gd.
 func _check_condition(cond: Variant) -> bool:

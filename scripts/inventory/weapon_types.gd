@@ -34,7 +34,7 @@ static func _ensure() -> void:
 	if _loaded:
 		return
 	_loaded = true
-	var parsed = JSON.parse_string(FileAccess.get_file_as_string(PATH))
+	var parsed = Lang.json(PATH)
 	if typeof(parsed) != TYPE_DICTIONARY:
 		push_error("WeaponTypes: %s não é um JSON object válido" % PATH)
 		return

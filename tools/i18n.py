@@ -10,7 +10,7 @@ import collections, glob, io, json, os, re, sys
 os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 OUT = "data/i18n/en"
 SKIP_KEYS = {"when", "if", "rows", "script"}
-SKIP_FILES = ("data/i18n/", "data/vfx", "data/weapon_types")
+SKIP_FILES = ("data/i18n/", "data/vfx")
 WORD = re.compile(r"[À-ÿ]|\S \S|(?<![A-Za-z/_%])[A-Z][a-z]")
 MARKS = re.compile(r"\{[a-z_]+\}|%(?:\d*\.?\d*[dsf]|%)|\[/?[a-z_]+(?:=[^\]]*)?\]|\n")
 
@@ -45,6 +45,15 @@ NODE = re.compile(r"(\b(preload|load|get_node|get_node_or_null|has_node|find_chi
 
 def unescape(s):
     return s.replace("\\n", "\n").replace("\\t", "\t").replace('\\"', '"').replace("\\\\", "\\")
+
+
+def split_literals():
+    """Aspas que não fecham na linha: o texto escaparia da busca acima."""
+    for f in sorted(glob.glob("scenes/**/*.gd", recursive=True) + glob.glob("scripts/**/*.gd", recursive=True)):
+        for n, line in enumerate(io.open(f, encoding="utf-8"), 1):
+            rest = STRING.sub("", line).split("#")[0]
+            if '"' in rest and '"""' not in line and "shader_type" not in line and rest.strip() != '}"':
+                yield "%s:%d" % (f.replace("\\", "/"), n)
 
 
 def code_strings():
@@ -107,6 +116,9 @@ def main(cmd, arg=None):
     bad = [(k, v) for k, v in known.items() if sorted(MARKS.findall(k)) != sorted(MARKS.findall(v))]
     for s in missing[:40]:
         print("FALTA  %s  %r" % (used[s][0], s[:110]))
+    split = list(split_literals())
+    for at in split:
+        print("QUEBRA DE LINHA dentro do texto (use \\n)  " + at)
     for k, v in bad[:40]:
         print("MARCADOR  %r -> %r" % (k[:90], v[:90]))
     for k in dup[:20]:
@@ -115,7 +127,7 @@ def main(cmd, arg=None):
     for k in stale[:10]:
         print("SOBRA  %r" % k[:100])
     print("%d textos, %d faltam, %d com marcador diferente, %d duplicados, %d sobram" % (len(used), len(missing), len(bad), len(dup), len(stale)))
-    return 1 if missing or bad or dup else 0
+    return 1 if missing or bad or dup or split else 0
 
 
 if __name__ == "__main__":

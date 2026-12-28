@@ -480,7 +480,7 @@ static func describe(fx: Dictionary) -> String:
 				when.append(Lang.t("Com menos de %s da mana") % _pct(fx.mana_below))
 			if fx.has("ally_near"):
 				when.append(Lang.t("Com um aliado invocado a até %d passos") % roundi(float(fx.ally_near) / Grid.TILE))
-			text = " e ".join(when) + ": " + _mods(fx.mods)
+			text = Lang.t(" e ").join(when) + ": " + _mods(fx.mods)
 			if fx.get("share", false):
 				text += Lang.t(", para os dois")
 		"strike":
@@ -554,7 +554,7 @@ static func _result(out: Dictionary) -> String:
 		parts.append(Lang.t("o veneno sai"))
 	if out.has("shorten_pct"):
 		parts.append(Lang.t("dura %s menos") % _pct(out.shorten_pct))
-	return " e ".join(parts)
+	return Lang.t(" e ").join(parts)
 
 static func _mods(mods: Dictionary) -> String:
 	var parts: Array[String] = []

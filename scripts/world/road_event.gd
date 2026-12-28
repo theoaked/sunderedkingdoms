@@ -298,7 +298,7 @@ func reward(gold: int, xp := 0.0) -> void:
 		player().stats.reward_xp(base)
 		parts.append("%d XP" % roundi(base * GameOptions.xp_multiplier * (1.0 + GameClock.xp_bonus())))
 	if not parts.is_empty():
-		toast(Lang.t("Você recebeu ") + " e ".join(parts) + ".")
+		toast(Lang.t("Você recebeu ") + Lang.t(" e ").join(parts) + ".")
 
 func potion() -> String:
 	for item: String in POTIONS:

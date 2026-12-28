@@ -50,6 +50,7 @@ var _pending_item := ""
 var _pending_price := 0
 
 func _ready() -> void:
+	Lang.scene(self)
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	hide()
 	EventBus.shop_requested.connect(_on_shop_requested)

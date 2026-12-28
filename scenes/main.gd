@@ -23,6 +23,7 @@ func _enter_tree() -> void:
 	# filhos evita carregar o progresso da última partida no mundo novo.
 	SaveSystem.active_slot = 0
 	GameState.player_class = ""
+	GameState.set_player_name("")
 	GameState.quest_flags.clear()
 	GameState.set_appearance({})
 	PerkSystem.reset_state()

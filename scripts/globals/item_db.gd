@@ -345,7 +345,7 @@ func describe_use_effect(effect: Dictionary) -> String:
 		parts.append(Lang.t("%d de mana") % int(effect["mana"]))
 	if effect.has("stamina"):
 		parts.append(Lang.t("%d de stamina") % int(effect["stamina"]))
-	return "restaura " + " e ".join(parts) if not parts.is_empty() else "—"
+	return Lang.t("restaura ") + Lang.t(" e ").join(parts) if not parts.is_empty() else "—"
 
 ## Compara `item_id` com o item equipado no MESMO slot de `equipment`
 ## (Equipment do player). Devolve [{label, delta, current, value}] — uma
@@ -388,7 +388,7 @@ func _compare_slot(item_id: String, equipment, slot: String) -> String:
 	var ring := slot in ["ring", "ring2"]
 	var caption := String(Equipment.SLOT_NAMES.get(slot, slot))
 	if current_id == item_id:
-		return Lang.t("[color=%s]Equipado%s.[/color]") % [COLOR_MUTED, " em " + caption if ring else ""]
+		return Lang.t("[color=%s]Equipado%s.[/color]") % [COLOR_MUTED, Lang.t(" em ") + caption if ring else ""]
 	var lines: Array[String] = []
 	if current_id.is_empty():
 		if ring:

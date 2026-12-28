@@ -124,6 +124,7 @@ func _title() -> void:
 	var new_game := _button(Lang.t("Novo jogo"), _launch.bind(0))
 	var load_game := _button(Lang.t("Carregar"), open_slots.bind(false))
 	_button(Lang.t("Áudio"), _audio_options)
+	_button(Lang.t("Idioma: Português"), _switch_language).name = "Language"
 	_button(Lang.t("Sair"), GameAudio.quit_game)
 	var found := false
 	for slot in range(1, SaveSystem.SLOT_COUNT + 1):
@@ -131,6 +132,15 @@ func _title() -> void:
 			found = true
 	load_game.disabled = not found
 	UIFocus.grab_deferred(load_game if found else new_game)
+
+## Só aqui, com o jogo fechado: nada na tela guarda texto do outro idioma.
+func _switch_language() -> void:
+	GameOptions.language = "en" if Lang.code() == Lang.DEFAULT else Lang.DEFAULT
+	Lang.use(GameOptions.language)
+	_title()
+	if not GameOptions.save_preferences():
+		_label(Lang.t("Não foi possível gravar as preferências em disco."), 22, GOLD)
+	UIFocus.grab_deferred(_panel.get_node("Language"))
 
 func open_pause() -> void:
 	GameAudio.ui("page")
@@ -142,7 +152,28 @@ func open_pause() -> void:
 	_button(Lang.t("Salvar jogo"), open_slots.bind(true))
 	_button(Lang.t("Carregar"), open_slots.bind(false))
 	_button(Lang.t("Opções"), _options)
+	_button(Lang.t("Mudar o nome"), _rename)
 	_button(Lang.t("Menu inicial"), _confirm.bind(Lang.t("Voltar ao início?"), Lang.t("O progresso não salvo será perdido."), Lang.t("Voltar ao início"), _return_to_title, open_pause))
+
+func _rename() -> void:
+	_page(open_pause)
+	_panel.custom_minimum_size.x = 420
+	_heading(Lang.t("Nome"))
+	var field := NameEntry.new()
+	field.name = "NameField"
+	field.text = GameState.player_name
+	field.alignment = HORIZONTAL_ALIGNMENT_CENTER
+	field.custom_minimum_size.y = 54
+	field.add_theme_font_override("font", BODY_FONT)
+	field.add_theme_font_size_override("font_size", 32)
+	_panel.add_child(field)
+	var accept := func(_typed := "") -> void:
+		GameState.set_player_name(field.value())
+		open_pause()
+	field.text_submitted.connect(accept)
+	_button(Lang.t("Confirmar"), accept)
+	_button(Lang.t("Cancelar"), open_pause)
+	UIFocus.grab_deferred(field)
 
 func _row(title: String) -> HBoxContainer:
 	var row := HBoxContainer.new()
@@ -316,7 +347,7 @@ func open_slots(saving: bool) -> void:
 		show()
 		UIPause.acquire(self)
 	_page(_title if startup else open_pause)
-	_panel.custom_minimum_size.x = 456
+	_panel.custom_minimum_size.x = 560
 	_heading(Lang.t("Salvar jogo") if saving else Lang.t("Carregar jogo"))
 	var focus: Button
 	for slot in range(1, SaveSystem.SLOT_COUNT + 1):
@@ -334,10 +365,17 @@ func open_slots(saving: bool) -> void:
 		if valid:
 			var hero := PlayerClassDB.archetype_name(String(data.get("class", "")))
 			var level := int(data.player.stats.get("level", 1))
-			summary = Lang.t("%s  ·  Nível %d") % [hero if not hero.is_empty() else Lang.t("Aventureiro"), level]
+			if hero.is_empty():
+				hero = Lang.t("Aventureiro")
+			var called := GameState.clean_name(String(data.get("name", "")))
+			if not called.is_empty():
+				hero = "%s  ·  %s" % [called, hero]
+			summary = Lang.t("%s  ·  Nível %d") % [hero, level]
 			if not startup and slot == SaveSystem.active_slot:
 				summary += Lang.t("  ·  Atual")
 			var place := String(data.get("map_name", data.get("world", {}).get("map_id", Lang.t("Reinos Partidos"))))
+			var map := String(data.get("world", {}).get("map_id", ""))
+			place = String(FinaleMap.def(map).name) if FinaleMap.has(map) else Lang.t(place)
 			details = place + "   /   " + _date(data, slot)
 		_slot_text(b, summary, 27, 14, IVORY if valid or saving else MUTED)
 		_slot_text(b, details, 21, 51, MUTED)
@@ -351,7 +389,7 @@ func _slot_text(b: Button, value: String, size: int, y: int, color: Color) -> vo
 	line.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
 	line.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	line.position = Vector2(76, y)
-	line.size = Vector2(368, 30)
+	line.size = Vector2(472, 30)
 
 func _date(data: Dictionary, slot: int) -> String:
 	var stamp := String(data.get("saved_at", ""))

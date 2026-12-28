@@ -105,7 +105,7 @@ func weapon_block_reason(spell_id: String) -> String:
 	var names: Array[String] = []
 	for t in required_weapons(spell_id):
 		names.append(String(WeaponTypes.get_type(t).get("name", t)).to_lower())
-	return Lang.t("Precisa de %s equipado.") % (("um " + " ou ".join(names)) if not names.is_empty() else Lang.t("outra arma"))
+	return Lang.t("Precisa de %s equipado.") % ((Lang.t("um ") + Lang.t(" ou ").join(names)) if not names.is_empty() else Lang.t("outra arma"))
 
 # --- Ataque padrão (v8) ---------------------------------------------------------
 

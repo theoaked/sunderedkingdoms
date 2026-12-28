@@ -40,7 +40,7 @@ static func page(npc: NPC) -> Dictionary:
 			"choices": [back, leave]}
 	var missing := missing_quests(city)
 	if not missing.is_empty():
-		return {"lines": [texts.refusal, Lang.t("Antes, conclua para a corte: %s.") % " e ".join(missing.map(func(q): return "[b]%s[/b]" % q))],
+		return {"lines": [texts.refusal, Lang.t("Antes, conclua para a corte: %s.") % Lang.t(" e ").join(missing.map(func(q): return "[b]%s[/b]" % q))],
 			"choices": [back, leave]}
 	var price := Housing.price(city)
 	var gold: int = Housing.gold()
@@ -70,11 +70,11 @@ static func where_text(city: String, from: Vector2) -> String:
 
 static func sign_text(city: String) -> String:
 	if Housing.owns(city):
-		return Lang.t("Sua casa em %s\nDono: %s") % [CITY_NAMES[city], PlayerClassDB.archetype_name(GameState.player_class)]
+		return Lang.t("Sua casa em %s\nDono: %s") % [CITY_NAMES[city], GameState.hero_name()]
 	var text := Lang.t("Casa à venda · %s de ouro\n") % money(Housing.price(city))
 	if city == "altarrubra" and not Story.has_queen():
 		return text + Lang.t("O regente não assina escrituras.\nVolte quando houver quem jure pela cidade.")
 	var missing := missing_quests(city)
 	if missing.is_empty():
 		return text + Lang.t("Escritura com %s, na corte") % LEADERS[city]
-	return text + Lang.t("Exige as missões de %s:\n%s") % [LEADERS[city], " e ".join(missing)]
+	return text + Lang.t("Exige as missões de %s:\n%s") % [LEADERS[city], Lang.t(" e ").join(missing)]

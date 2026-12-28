@@ -4,7 +4,7 @@ extends CanvasLayer
 ## Pausada em runtime (process_mode = ALWAYS) e cobre a tela com um dim.
 ##
 ## Três colunas:
-##  1. **Aparência** (criador da v6, igual): cor de pele, cabelo e roupa em
+##  1. **Nome** (name_entry.gd; vazio = "Viajante") e **aparência**: cor de pele, cabelo e roupa em
 ##     quadradinhos (data/character_options.json) + prévia animada (andando e
 ##     girando). "Ver equipamento inicial" veste o kit que sai das skills.
 ##  2. **Skills**: distribuir `Stats.CREATION_POINTS` (10) pontos nas 10
@@ -53,6 +53,7 @@ const PIP_OFF := Color(0.3, 0.22, 0.14, 0.35)
 var _app: Dictionary = {}
 ## Distribuição sendo montada: skill_id -> pontos.
 var _skills: Dictionary = {}
+var name_field: NameEntry
 var _preview: CharacterVisual
 var _preview_label: Label
 var _show_gear := true
@@ -153,6 +154,7 @@ func can_confirm() -> bool:
 func confirm() -> bool:
 	if not can_confirm():
 		return false
+	GameState.set_player_name(name_field.value())
 	GameState.set_appearance(_app)
 	var skills := _skills.duplicate()
 	character_created.emit(skills)
@@ -372,6 +374,10 @@ func _build_result_panel() -> Control:
 func _build_appearance_panel() -> Control:
 	var p := _panel(APPEARANCE_PANEL_W)
 	var v: VBoxContainer = p["box"]
+	v.add_child(_title(Lang.t("Nome")))
+	name_field = NameEntry.new()
+	UIFocus.set_key(name_field, "name")
+	v.add_child(name_field)
 	v.add_child(_title(Lang.t("Aparência")))
 
 	var pv := _make_visual_holder(PREVIEW_SIZE, PREVIEW_SCALE)

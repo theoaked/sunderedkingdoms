@@ -118,7 +118,8 @@ func save_game(slot := 1) -> bool:
 	var data := {
 		"version": SAVE_VERSION,
 		"saved_at": Time.get_datetime_string_from_system(false, true),
-		"map_name": world.display_name if world else WorldManager.current_map_id,
+		"map_name": world.source_name if world else WorldManager.current_map_id,
+		"name": GameState.player_name,
 		"class": GameState.player_class,
 		# Cores de pele/cabelo/roupa (ids de data/character_options.json).
 		"appearance": GameState.appearance.duplicate(),
@@ -185,6 +186,7 @@ func restore_game(parsed: Dictionary, slot: int) -> bool:
 	# importa porque max_hp precisa estar correto quando hp é restaurado.
 	# Aparência antes da classe: o Visual do player já remonta recolorido.
 	# Save antigo (v1) sem `appearance` = aparência padrão.
+	GameState.set_player_name(String(data.get("name", "")))
 	GameState.set_appearance(data.get("appearance", {}))
 	if data.has("class"):
 		GameState.player_class = String(data["class"])

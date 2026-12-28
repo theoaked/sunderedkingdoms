@@ -692,7 +692,7 @@
 	},
 	"merchant_greet": {
 		"lines": [
-			"Bem-vindo, aventureiro!",
+			"Bem-vindo, {player}!",
 			"Tenho poções e suprimentos para quem se aventura nas masmorras."
 		],
 		"choices": [
@@ -810,7 +810,7 @@
 		]
 	},
 	"healer_greet": {
-		"lines": ["Que a luz te proteja, viajante.", "Precisa de poções? Ou talvez de um pouco de cuidado?"],
+		"lines": ["Que a luz te proteja, {player}.", "Precisa de poções? Ou talvez de um pouco de cuidado?"],
 		"choices": [
 			{ "label": "Quero ver suas poções.", "action": "open_shop", "shop_id": "healer_shop" },
 			{
@@ -961,7 +961,7 @@
 		]
 	},
 	"guard_greet": {
-		"lines": ["Alto lá! Ah, é só um aventureiro.", "A cidade anda agitada. Mantenha os olhos abertos."],
+		"lines": ["Alto lá! Ah, é só você, {player}.", "A cidade anda agitada. Mantenha os olhos abertos."],
 		"choices": [
 			{
 				"label": "Alguma tarefa para mim?",

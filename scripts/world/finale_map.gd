@@ -63,7 +63,7 @@ static func regions() -> Array:
 		if d.has("boss_room"):
 			var top := int(d.level[1])
 			out.append(base.merged({"id": id + "_boss", "level": [top, top], "priority": 20, "rects": [d.boss_room]}, true))
-	return out
+	return Lang.list(out, false)
 
 # ------------------------------------------------------------------ montagem
 

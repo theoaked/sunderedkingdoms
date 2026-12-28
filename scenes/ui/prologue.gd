@@ -288,7 +288,7 @@ func _lettering() -> void:
 	if t < ENDING:
 		var local := fmod(t,PAGE_TIME)
 		var alpha := smoothstep(.15,.45,minf(local,PAGE_TIME-local))
-		var lines := String(PAGES[_scene].text).split("\n")
+		var lines := Lang.t(PAGES[_scene].text).split("\n")
 		var size := 40
 		for line in lines:
 			while FONT.get_string_size(line,HORIZONTAL_ALIGNMENT_LEFT,-1,size).x > 1180:
@@ -299,12 +299,12 @@ func _lettering() -> void:
 		var a := smoothstep(ENDING,ENDING+1,t)*(1-smoothstep(LENGTH-2,LENGTH,t))
 		var gold := Color(1,.79,.45,a)
 		var w := 260.0*smoothstep(ENDING,ENDING+2.3,t)
-		_line("Reinos Partidos",382+12*(1-a),117,DISPLAY,gold)
+		_line(Lang.t("Reinos Partidos"),382+12*(1-a),117,DISPLAY,gold)
 		for side in [-1,1]:
 			_titles.draw_line(Vector2(640+side*12,422),Vector2(640+side*(12+w),422),gold,1)
 		_titles.draw_rect(Rect2(636,418,8,8),gold)
 	if t<_hint and not _standalone:
-		var hint := "Pular   B" if _pad else "Pular   Esc"
+		var hint := Lang.t("Pular   B") if _pad else Lang.t("Pular   Esc")
 		_titles.draw_string(FONT,Vector2(0,710),hint,HORIZONTAL_ALIGNMENT_RIGHT,1248,24,Color(.99,.87,.67,minf(1,_hint-t)))
 	if _skip>=0:
 		_titles.draw_rect(Rect2(0,0,1280,720),Color(0,0,0,smoothstep(0,.28,t-_skip)))

@@ -119,8 +119,7 @@ func _build_slots() -> void:
 		panel.name = "Slot%d" % (i + 1)
 		if not hidden_id.is_empty():
 			panel.set_meta("hidden_spell", hidden_id)
-			panel.tooltip_text += "
-(magia guardada: %s; %s)" % [String(SpellDB.get_spell(hidden_id).get("name", hidden_id)),
+			panel.tooltip_text += Lang.t("\n(magia guardada: %s; %s)") % [String(SpellDB.get_spell(hidden_id).get("name", hidden_id)),
 				_caster.weapon_block_reason(hidden_id).to_lower()]
 		add_child(panel)
 		_slot_panels.append(panel)
@@ -264,8 +263,7 @@ func _build_primary_slot() -> void:
 	var spell_id := _caster.get_primary()
 	_primary_panel = _make_slot(spell_id, InputHints.key("attack"), InputHints.pad("attack"), true)
 	_primary_panel.name = "PrimarySlot"
-	_primary_panel.tooltip_text = Lang.t("Ataque padrão: ") + _primary_panel.tooltip_text + "
-(clique para trocar)"
+	_primary_panel.tooltip_text = Lang.t("Ataque padrão: ") + _primary_panel.tooltip_text + Lang.t("\n(clique para trocar)")
 	_primary_panel.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 	_primary_panel.gui_input.connect(_on_primary_gui_input)
 	add_child(_primary_panel)
@@ -293,22 +291,19 @@ func _make_slot(spell_id: String, key_text: String, pad_text: String, primary :=
 	# Sem isto o HBox estica o slot na altura do rect do .tscn.
 	panel.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	panel.add_theme_stylebox_override("panel", _slot_style(PRIMARY_BORDER if primary else SLOT_BORDER, primary))
-	panel.tooltip_text = spell_name if is_empty else "%s
-%s" % [spell_name, _cost_text(spell)]
+	panel.tooltip_text = spell_name if is_empty else "%s\n%s" % [spell_name, _cost_text(spell)]
 	var key_parts: Array[String] = []
 	for s in [key_text, pad_text]:
 		if not String(s).is_empty():
 			key_parts.append(String(s))
 	var keys := " · ".join(key_parts)
 	if not keys.is_empty():
-		panel.tooltip_text += "
-Tecla: %s" % keys
+		panel.tooltip_text += Lang.t("\nTecla: %s") % keys
 	# v14 U: rank da ativa (talento) — poder e recarga reais do rank.
 	var srank := PerkSystem.spell_rank(spell_id) if not is_empty else 0
 	if srank > 0:
 		var rm := PerkSystem.rank_mods(spell_id)
-		panel.tooltip_text += "
-Rank %d: poder %d%%, recarga %s s" % [srank, int(round(float(rm["power"]) * 100.0)),
+		panel.tooltip_text += Lang.t("\nRank %d: poder %d%%, recarga %s s") % [srank, int(round(float(rm["power"]) * 100.0)),
 			("%.1f" % (float(spell.get("cooldown", 0.0)) * float(rm["cooldown"]))).replace(".", ",")]
 	if not is_empty:
 		var area := PerkSystem.AreaMods.describe(PerkSystem.ranked_spell(spell_id, spell))

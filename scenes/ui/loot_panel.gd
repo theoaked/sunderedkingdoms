@@ -23,6 +23,7 @@ var _rebuild_queued := false
 var details: ItemDetails
 
 func _ready() -> void:
+	Lang.scene(self)
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	hide()
 	list.set_meta("focus_list", true)

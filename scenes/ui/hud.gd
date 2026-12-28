@@ -56,6 +56,7 @@ var stats: Stats
 var inventory: Inventory
 
 func _ready() -> void:
+	Lang.scene(self)
 	_ensure_input()
 	_style_tooltips()
 	# v9 (Agente P): orbes e linha de XP são decorativos e grandes (cantos e
