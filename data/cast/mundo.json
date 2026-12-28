@@ -117,10 +117,10 @@
 	},
 	"cranio_ancia": {
 		"npc": "cranio_ancia",
-		"name": "Anciã do Crânio Branco",
-		"look": "mundo_ancia",
+		"name": "Anciã Morga, do Crânio Branco",
+		"look": "cranio_ancia",
 		"dialogue": "cranio_ancia_greet",
 		"cell": [406, 205],
-		"when": "done:escorpiao_white_skull"
+		"when": ["done:escorpiao_white_skull", {"any": ["!past:final_guilda_solmorto:10", "!choice:final_guilda_solmorto:limite"]}]
 	}
 }

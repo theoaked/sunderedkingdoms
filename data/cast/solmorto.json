@@ -334,7 +334,7 @@
 		],
 		"map": "fin_odres"
 	},
-	"cranio_ancia": {
+	"cranio_ancia_limite": {
 		"npc": "cranio_ancia",
 		"name": "Anciã Morga, do Crânio Branco",
 		"look": "cranio_ancia",
