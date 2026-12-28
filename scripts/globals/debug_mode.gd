@@ -48,5 +48,5 @@ static func teleport_player(tree: SceneTree, cell: Vector2i) -> bool:
 		player._mover.teleport(pos)
 	else:
 		player.global_position = pos
-	EventBus.toast_requested.emit("Teleporte: célula (%d, %d)" % [free.x, free.y])
+	EventBus.toast_requested.emit(Lang.t("Teleporte: célula (%d, %d)") % [free.x, free.y])
 	return true

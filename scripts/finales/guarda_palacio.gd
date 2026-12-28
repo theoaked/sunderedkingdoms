@@ -23,7 +23,7 @@ func on_start() -> void:
 	shield(true)
 	summon(GUARD, 1, {"cell": center + Vector2i(-2, 1)})
 	summon(GUARD, 1, {"cell": center + Vector2i(2, 1)})
-	say("Os escudos se fecham. Recue até os degraus do trono!")
+	say(Lang.t("Os escudos se fecham. Recue até os degraus do trono!"))
 
 func on_phase(n: int) -> void:
 	shield(true)
@@ -31,7 +31,7 @@ func on_phase(n: int) -> void:
 	# A segunda fileira contorna a mesa.
 	summon(GUARD, 1, {"cell": center + Vector2i(-4, -1)})
 	summon(GUARD, 1, {"cell": center + Vector2i(4, -1)})
-	say("A segunda fileira contorna a mesa!" if n == 1 else "Restam poucos. Eles fecham os escudos outra vez!")
+	say(Lang.t("A segunda fileira contorna a mesa!") if n == 1 else Lang.t("Restam poucos. Eles fecham os escudos outra vez!"))
 
 func on_tick(delta: float) -> void:
 	_next -= delta
@@ -62,7 +62,7 @@ func _on_steps(held: bool) -> void:
 	move_boss(center + Vector2i(0, -1))
 	stun(2.0)
 	expose(9.0)
-	say("Dois de cada vez, e os escudos se abrem. Ataque!")
+	say(Lang.t("Dois de cada vez, e os escudos se abrem. Ataque!"))
 
 func auto_play(p: Node2D) -> void:
 	if is_shielded() and not player_cell() in steps():

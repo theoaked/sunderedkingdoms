@@ -16,7 +16,7 @@ static func all() -> Dictionary:
 		if DirAccess.dir_exists_absolute(DIR):
 			for file in DirAccess.get_files_at(DIR):
 				if file.get_extension() == "json":
-					_defs[file.get_basename()] = JSON.parse_string(FileAccess.get_file_as_string(DIR.path_join(file)))
+					_defs[file.get_basename()] = Lang.json(DIR.path_join(file))
 	return _defs
 
 static func has(map_id: String) -> bool:
@@ -63,7 +63,7 @@ static func regions() -> Array:
 		if d.has("boss_room"):
 			var top := int(d.level[1])
 			out.append(base.merged({"id": id + "_boss", "level": [top, top], "priority": 20, "rects": [d.boss_room]}, true))
-	return out
+	return Lang.list(out, false)
 
 # ------------------------------------------------------------------ montagem
 
@@ -129,7 +129,7 @@ static func build(map_id: String) -> GameMap:
 	for letter in ["X", "Z"]:
 		var at := mark(map_id, letter)
 		if at.x >= 0:
-			map.add_child(_exit("Exit" + letter, at, "overworld", "From_" + map_id, "E para sair", "up"))
+			map.add_child(_exit("Exit" + letter, at, "overworld", "From_" + map_id, Lang.t("E para sair"), "up"))
 	var count := 0
 	for s: Dictionary in d.get("spawners", []):
 		count += 1
@@ -158,9 +158,9 @@ static func add_entrances(world: Node2D) -> void:
 		var gate: Dictionary = def(id).get("entrance", {})
 		if gate.is_empty() or String(gate.get("map", "overworld")) != String(world.get("map_id")):
 			continue
-		var e := _exit("Entrance_" + id, to_cell(gate.cell), id, "PlayerSpawn", String(gate.get("prompt", "E para entrar")), "down")
+		var e := _exit("Entrance_" + id, to_cell(gate.cell), id, "PlayerSpawn", String(gate.get("prompt", Lang.t("E para entrar"))), "down")
 		e.gate = gate.get("gate", "")
-		e.gate_text = String(gate.get("locked", "Está fechado."))
+		e.gate_text = String(gate.get("locked", Lang.t("Está fechado.")))
 		world.add_child(e)
 		var back := Marker2D.new()
 		back.name = "From_" + id

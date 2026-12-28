@@ -425,7 +425,7 @@ func _moor(entry: Dictionary, at: Vector2i, arrive: Vector2i) -> void:
 	if sign_cell != arrive:
 		entry["sign"] = _spawn("sign_anchor", Rect2i(sign_cell, Vector2i.ONE))
 		_reserved[sign_cell] = true
-		_label(entry["sign"], "Embarque →" if shore.x > at.x else "← Embarque")
+		_label(entry["sign"], Lang.t("Embarque →") if shore.x > at.x else Lang.t("← Embarque"))
 	for i in range(3, path.size() - 1, ARROW_STEP):
 		_arrows.append({"cell": path[i], "dir": Vector2i(path[i + 1]) - Vector2i(path[i])})
 

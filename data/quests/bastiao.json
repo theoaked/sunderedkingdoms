@@ -11,7 +11,7 @@
 		],
 		"done": [
 			"Quatro mudas de pé. Ontem, ao pôr do sol, a sombra de cada uma apontou para o mesmo trecho da estrada do norte. Quatro portões, quatro sombras, um lugar só.",
-			"A Anciã Raiz ensina a tirar direção com uma estaca. Tirei três vezes. Daqui a trinta anos alguém vai reclamar da sombra, e com razão."
+			"A Anciã Rowan ensina a tirar direção com uma estaca. Tirei três vezes. Daqui a trinta anos alguém vai reclamar da sombra, e com razão."
 		],
 		"steps": [
 			{
@@ -116,7 +116,7 @@
 		"return_to": "Rei Aldren, Bastião do Carvalho",
 		"requires": "court_bastiao_3",
 		"offer": [
-			"Os lenhadores querem cortar. A Anciã Raiz quer que ninguém toque num galho. Os dois lados juram que a floresta concorda com eles.",
+			"Os lenhadores querem cortar. A Anciã Rowan quer que ninguém toque num galho. Os dois lados juram que a floresta concorda com eles.",
 			"Já ouvi conselheiros demais. Vá até lá, escute, e me diga o que você faria."
 		],
 		"done": [
@@ -126,7 +126,7 @@
 			{
 				"type": "talk",
 				"target": "lenhafria_moradora",
-				"target_name": "Moradora Clara (Lenhafria)",
+				"target_name": "Moradora Claire (Lenhafria)",
 				"lines": [
 					"O rei quer saber da lenha? Diga que o inverno aqui não espera decreto.",
 					"Cortamos o que já está doente. Mas, se proibirem tudo, queimamos os móveis."
@@ -137,7 +137,7 @@
 			{
 				"type": "talk",
 				"target": "musgo_ancia",
-				"target_name": "Anciã Raiz (Aldeia do Musgo)",
+				"target_name": "Anciã Rowan (Aldeia do Musgo)",
 				"lines": [
 					"Cada árvore tombada abre um buraco por onde a doença respira.",
 					"Mas a mentira também adoece: há troncos podres que ninguém teve coragem de derrubar. Diga isso ao rei. Vindo de mim, ele vai estranhar."
@@ -280,12 +280,12 @@
 		"return_to": "Rei Aldren, Bastião do Carvalho",
 		"requires": "court_bastiao_5",
 		"offer": [
-			"A Raiz-Mãe caiu, mas sonhei com ela três noites seguidas. A Anciã Raiz também. Isso não é sonho, é aviso.",
+			"A Raiz-Mãe caiu, mas sonhei com ela três noites seguidas. A Anciã Rowan também. Isso não é sonho, é aviso.",
 			"Sele as raízes-mestras lá embaixo, na ordem em que cresceram: primeiro a que bebe água, depois a que bebe pedra, por fim a que bebe luz."
 		],
 		"done": [
 			"Não ponha a roda na mesa. Ela não para, e o galho da audiência já caiu duas vezes.",
-			"É a do Duarte. Vou escrever um salvo-conduto para todos os que sumiram. Fale comigo quando estiver pronto para a estrada do norte."
+			"É a do Duncan. Vou escrever um salvo-conduto para todos os que sumiram. Fale comigo quando estiver pronto para a estrada do norte."
 		],
 		"steps": [
 			{
@@ -333,7 +333,7 @@
 			{
 				"type": "talk",
 				"target": "musgo_ancia",
-				"target_name": "Anciã Raiz (Aldeia do Musgo)",
+				"target_name": "Anciã Rowan (Aldeia do Musgo)",
 				"lines": [
 					"Selou as três? Então falta a que fugiu. Vi uma árvore andando perto do meu cercado, e não era por causa do vento.",
 					"Fogo e coragem, já lhe disse uma vez. Hoje talvez a coragem baste."
@@ -384,7 +384,7 @@
 		],
 		"done": [
 			"Da torre deu para contar os quatro. E um quinto, além da paliçada, onde não temos braseiro nenhum.",
-			"Bia ficou branca. Era assim que uma patrulha antiga avisava que tinha voltado inteira. Essa patrulha não existe mais."
+			"Bea ficou branca. Era assim que uma patrulha antiga avisava que tinha voltado inteira. Essa patrulha não existe mais."
 		],
 		"steps": [
 			{
@@ -448,8 +448,8 @@
 			"São cinco, pelas nossas contas. Desarme devagar e olhe para os lados: quem põe a armadilha costuma ficar por perto."
 		],
 		"done": [
-			"Ferro comum. Olhe os gatilhos, porém. São meias talhas. Verdadeiras. Quatro nomes da caixa e, na última, o de Bia.",
-			"A outra ponta está assinada: Silvo. Foi ele que ensinou a ronda a ela. Riscamos o nome dele há seis anos. Guarde os gatilhos com você."
+			"Ferro comum. Olhe os gatilhos, porém. São meias talhas. Verdadeiras. Quatro nomes da caixa e, na última, o de Bea.",
+			"A outra ponta está assinada: Whistler. Foi ele que ensinou a ronda a ela. Riscamos o nome dele há seis anos. Guarde os gatilhos com você."
 		],
 		"steps": [
 			{
@@ -527,7 +527,7 @@
 		],
 		"done": [
 			"Então ele existia mesmo. E puxava a correia com os dentes, como quem aprendeu com alguém.",
-			"Bia achou o canil velho. Há mãos desenhadas na parede, ensinando o truque, e uma escala dos nossos pagamentos. O Nilo me deve dez moedas. Hoje não vou cobrar."
+			"Bea achou o canil velho. Há mãos desenhadas na parede, ensinando o truque, e uma escala dos nossos pagamentos. O Niles me deve dez moedas. Hoje não vou cobrar."
 		],
 		"steps": [
 			{
@@ -567,10 +567,10 @@
 		"offer": [
 			"Os goblins juntaram gente. Batedores contaram tochas de orc no meio.",
 			"Os lenhadores não saem de perto das ferramentas e da madeira já empilhada. Segure o corte até eles cansarem de atacar.",
-			"Levei a caixa de talhas para lá, para conferir os nomes com Bruno. Agora acho que foi má ideia."
+			"Levei a caixa de talhas para lá, para conferir os nomes com Bruce. Agora acho que foi má ideia."
 		],
 		"done": [
-			"A caixa, com tudo dentro. Menos uma: Bia já pegou a dela. Disse que a outra metade é sua, assinada por Silvo e tudo.",
+			"A caixa, com tudo dentro. Menos uma: Bea já pegou a dela. Disse que a outra metade é sua, assinada por Whistler e tudo.",
 			"Os lenhadores gravaram seu nome no tronco do meio. Com um erro de escrita, mas gravaram fundo. Agora vá. Ela espera no portão velho, ao norte."
 		],
 		"steps": [
@@ -629,7 +629,7 @@
 			{
 				"type": "talk",
 				"target": "lenhafria_mercador",
-				"target_name": "Lenhador Bruno (Lenhafria)",
+				"target_name": "Lenhador Bruce (Lenhafria)",
 				"lines": [
 					"Ouvi os tambores daqui! E depois ouvi eles pararem, o que foi bem melhor. Não queriam a lenha: enquanto uns gritavam, um corria com a caixa.",
 					"Diga ao mestre que não falta nenhum nome. Eu conferi. E que mando lenha seca, da que pega fogo."
@@ -678,7 +678,7 @@
 							-33,
 							-31
 						],
-						"label": "“Berto, que não sabia nadar”"
+						"label": "“Bert, que não sabia nadar”"
 					},
 					{
 						"cell": [
@@ -844,15 +844,15 @@
 	},
 	"first_nail": {
 		"name": "O primeiro prego",
-		"description": "Mostre o prego torto de Tito ao Ferreiro e ao carpinteiro Tonho.",
+		"description": "Mostre o prego torto de Titus ao Ferreiro e ao carpinteiro Tony.",
 		"giver_npc_id": "bastiao_tito",
-		"return_to": "Aprendiz Tito, Bastião do Carvalho",
+		"return_to": "Aprendiz Titus, Bastião do Carvalho",
 		"offer": [
 			"Fiz outro prego! Este ficou... quase reto. Você mostra ao Ferreiro? Se eu for, ele me manda varrer.",
-			"E depois ao Tonho, da carpintaria. Ele entende de prego. Não diga que fui eu. Ou diga, se ele gostar."
+			"E depois ao Tony, da carpintaria. Ele entende de prego. Não diga que fui eu. Ou diga, se ele gostar."
 		],
 		"done": [
-			"O Tonho usou? Na escada da capela? Vou subir essa escada todo dia. Bem naquele degrau."
+			"O Tony usou? Na escada da capela? Vou subir essa escada todo dia. Bem naquele degrau."
 		],
 		"steps": [
 			{
@@ -860,8 +860,8 @@
 				"target": "blacksmith",
 				"target_name": "Ferreiro (Bastião do Carvalho)",
 				"lines": [
-					"Hum. Cabeça gorda, corpo torto. Foi o Tito, não foi?",
-					"O meu primeiro saiu pior. Não conte a ele. Leve ao Tonho, quero ver a cara dele."
+					"Hum. Cabeça gorda, corpo torto. Foi o Titus, não foi?",
+					"O meu primeiro saiu pior. Não conte a ele. Leve ao Tony, quero ver a cara dele."
 				],
 				"reply": "Pode deixar.",
 				"ask": "Mostrar o prego"
@@ -869,13 +869,13 @@
 			{
 				"type": "talk",
 				"target": "market_carpintaria_bastiao",
-				"target_name": "Tonho (Bastião do Carvalho)",
+				"target_name": "Tony (Bastião do Carvalho)",
 				"lines": [
 					"Torto para a esquerda. Sabe que é disso que eu precisava? O terceiro degrau da capela entorta para a direita.",
 					"Diga ao menino que o prego dele está segurando um padre inteiro."
 				],
 				"reply": "Ele vai gostar de saber.",
-				"ask": "Mostrar o prego de Tito"
+				"ask": "Mostrar o prego de Titus"
 			}
 		],
 		"reward": {
@@ -891,15 +891,15 @@
 	},
 	"hot_bread_run": {
 		"name": "Pão ainda quente",
-		"description": "Leve a fornada de Berta à Anciã Raiz, na Aldeia do Musgo, antes que esfrie.",
+		"description": "Leve a fornada de Bertha à Anciã Rowan, na Aldeia do Musgo, antes que esfrie.",
 		"giver_npc_id": "inn_keeper_bastiao",
-		"return_to": "Berta, Bastião do Carvalho",
+		"return_to": "Bertha, Bastião do Carvalho",
 		"again": [
 			"Esfriou? Tem outra fornada saindo. Desta vez, sem parar para brigar com lobo."
 		],
 		"offer": [
-			"A Anciã Raiz já me curou de tudo, menos da teimosia. Hoje é aniversário dela e saiu uma fornada.",
-			"Tem de chegar quente. Conheço a carroça do Tomé: ele para em cada curva para conversar. Vá a pé, e vá depressa."
+			"A Anciã Rowan já me curou de tudo, menos da teimosia. Hoje é aniversário dela e saiu uma fornada.",
+			"Tem de chegar quente. Conheço a carroça do Thomas: ele para em cada curva para conversar. Vá a pé, e vá depressa."
 		],
 		"done": [
 			"Chegou quente? Então ela vai fingir que não chorou. Coma um, sobrou."
@@ -908,16 +908,16 @@
 			{
 				"type": "talk",
 				"target": "musgo_ancia",
-				"target_name": "Anciã Raiz (Aldeia do Musgo)",
+				"target_name": "Anciã Rowan (Aldeia do Musgo)",
 				"lines": [
-					"Isso é pão da Berta. Senti o cheiro antes de ouvir seus passos.",
+					"Isso é pão da Bertha. Senti o cheiro antes de ouvir seus passos.",
 					"Ela ainda põe erva-doce, depois de todos esses anos. Diga que estava... diga que estava bom."
 				],
 				"reply": "Feliz aniversário.",
 				"ask": "Entregar o pão quente",
 				"limit": 130,
 				"late": "o pão esfriou",
-				"text": "Leve o pão à Anciã Raiz"
+				"text": "Leve o pão à Anciã Rowan"
 			}
 		],
 		"reward": {
@@ -933,9 +933,9 @@
 	},
 	"room_three": {
 		"name": "O hóspede do quarto três",
-		"description": "Descubra quem anda assaltando a despensa da estalagem de Berta.",
+		"description": "Descubra quem anda assaltando a despensa da estalagem de Bertha.",
 		"giver_npc_id": "inn_keeper_bastiao",
-		"return_to": "Berta, Bastião do Carvalho",
+		"return_to": "Bertha, Bastião do Carvalho",
 		"requires": "hot_bread_run",
 		"offer": [
 			"Toda noite some comida da minha despensa. Queijo, linguiça, até um pote de picles. Quem rouba picles?",
@@ -986,7 +986,7 @@
 			{
 				"type": "choice",
 				"target": "inn_keeper_bastiao",
-				"target_name": "Berta (Bastião do Carvalho)",
+				"target_name": "Bertha (Bastião do Carvalho)",
 				"lines": [
 					"E então? Quem é o meu ladrão de picles?"
 				],
@@ -1000,7 +1000,7 @@
 					},
 					{
 						"id": "tito",
-						"label": "Tito, o aprendiz do ferreiro.",
+						"label": "Titus, o aprendiz do ferreiro.",
 						"reply": [
 							"Fuligem, prego torto e altura de menino. Claro! Ele trabalha até tarde e ninguém lembra de lhe dar janta. A partir de hoje tem um prato no fogão com o nome dele."
 						]
@@ -1033,12 +1033,12 @@
 	},
 	"singing_wood": {
 		"name": "Madeira que canta",
-		"description": "Leve 3 Cascas Apodrecidas à Moradora Clara e volte com a resposta para Tonho.",
+		"description": "Leve 3 Cascas Apodrecidas à Moradora Claire e volte com a resposta para Tony.",
 		"giver_npc_id": "market_carpintaria_bastiao",
-		"return_to": "Tonho, Bastião do Carvalho",
+		"return_to": "Tony, Bastião do Carvalho",
 		"offer": [
 			"Fiz uma cama com madeira de Lenhafria. À noite ela geme. O casal devolveu a cama e quase devolveu o casamento.",
-			"A Clara entende de tora doente. Leve três cascas das árvores podres para ela comparar."
+			"A Claire entende de tora doente. Leve três cascas das árvores podres para ela comparar."
 		],
 		"done": [
 			"Banho de sal? Só isso? Vou salgar a oficina inteira. O gato vai adorar."
@@ -1047,17 +1047,17 @@
 			{
 				"type": "deliver",
 				"target": "lenhafria_moradora",
-				"target_name": "Moradora Clara (Lenhafria)",
+				"target_name": "Moradora Claire (Lenhafria)",
 				"lines": [
 					"Deixe ver. Preta por dentro, e o veio vira contra a mão... É a mesma doença.",
-					"Diga ao Tonho para lavar a tora com sal grosso e secar sete dias. A madeira para de gemer. A gente se acostuma, mas os outros não."
+					"Diga ao Tony para lavar a tora com sal grosso e secar sete dias. A madeira para de gemer. A gente se acostuma, mas os outros não."
 				],
 				"missing": [
 					"Preciso de três cascas das Árvores Apodrecidas para comparar."
 				],
 				"item": "rotten_bark",
 				"count": 3,
-				"ask": "Levar as cascas de Tonho"
+				"ask": "Levar as cascas de Tony"
 			}
 		],
 		"reward": {
@@ -1073,9 +1073,9 @@
 	},
 	"morning_scale": {
 		"name": "A escala da manhã",
-		"description": "Afine os três sinos de estrada na ordem que Nilo ensinou: grave, médio, agudo.",
+		"description": "Afine os três sinos de estrada na ordem que Niles ensinou: grave, médio, agudo.",
 		"giver_npc_id": "bastiao_nilo",
-		"return_to": "Sineiro Nilo, Bastião do Carvalho",
+		"return_to": "Sineiro Niles, Bastião do Carvalho",
 		"requires": "bell_bats",
 		"offer": [
 			"Sem os morcegos, o sino toca limpo. O problema é que agora ouço os outros três, os da estrada. Desafinados!",
@@ -1206,7 +1206,7 @@
 			{
 				"type": "escort",
 				"npc": "lenhafria_mercador",
-				"name": "Lenhador Rufino",
+				"name": "Lenhador Rupert",
 				"text": "Traga o lenhador ferido até a cidade",
 				"cell": [
 					-78,
@@ -1230,7 +1230,7 @@
 					}
 				],
 				"verb": "Ajudar a levantar",
-				"start": "Rufino se apoia em você. Não vá longe dele."
+				"start": "Rupert se apoia em você. Não vá longe dele."
 			}
 		],
 		"reward": {
@@ -1246,13 +1246,13 @@
 	},
 	"winter_blanket": {
 		"name": "Remendo de família",
-		"description": "Leve 3 Peles de Lobo ao coureiro Davi e busque a manta pronta para Lia.",
+		"description": "Leve 3 Peles de Lobo ao coureiro David e busque a manta pronta para Leah.",
 		"giver_npc_id": "bastiao_lia",
-		"return_to": "Costureira Lia, Bastião do Carvalho",
+		"return_to": "Costureira Leah, Bastião do Carvalho",
 		"requires": "seamstress_thread",
 		"offer": [
 			"Minha irmã vai ter um bebê em Lenhafria, e inverno lá não perdoa. Quero mandar uma manta.",
-			"O Davi, dos couros, curte peles melhor do que eu costuro. Leve três peles de lobo para ele."
+			"O David, dos couros, curte peles melhor do que eu costuro. Leve três peles de lobo para ele."
 		],
 		"done": [
 			"Ficou macia. Já costurei o nome dentro. Só falta minha irmã escolher um nome. Costurei “Bebê”."
@@ -1261,16 +1261,16 @@
 			{
 				"type": "deliver",
 				"target": "market_couro_bastiao",
-				"target_name": "Davi (Bastião do Carvalho)",
+				"target_name": "David (Bastião do Carvalho)",
 				"lines": [
-					"Para a irmã da Lia? Então não cobro. Dê uma volta no quarteirão... Pronto. Não me pergunte como, segredo do Baltar."
+					"Para a irmã da Leah? Então não cobro. Dê uma volta no quarteirão... Pronto. Não me pergunte como, segredo do Baltar."
 				],
 				"missing": [
 					"Três peles de lobo, sem furo de flecha, se der."
 				],
 				"item": "wolf_pelt",
 				"count": 3,
-				"ask": "Levar as peles de Lia"
+				"ask": "Levar as peles de Leah"
 			}
 		],
 		"reward": {
@@ -1288,7 +1288,7 @@
 		"name": "A roda que foge",
 		"description": "Conserte a carroça quebrada na estrada do leste e volte de carona com qualquer cocheiro.",
 		"giver_npc_id": "bastiao_cocheiro",
-		"return_to": "Cocheiro Tomé, Bastião do Carvalho",
+		"return_to": "Cocheiro Thomas, Bastião do Carvalho",
 		"offer": [
 			"Minha segunda carroça perdeu a roda na estrada do leste. O ajudante voltou a pé, chorando.",
 			"Ponha a roda no lugar. Depois faça uma viagem de carroça, qualquer uma, e me diga se o eixo range. O cliente nunca me conta a verdade."

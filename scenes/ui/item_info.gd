@@ -17,7 +17,7 @@ static func bbcode(item_id: String, sell_ratio: float = 0.5) -> String:
 	var text := ItemDB.describe(item_id, "", sell_ratio)
 	var item := ItemDB.get_item(item_id)
 	if item.get("type") == "furniture":
-		text += "\nTamanho: [b]%s[/b]\n[color=%s]Para colocar, abra o modo de decorar dentro da sua casa.[/color]" % [HousePiece.describe(item.kind), ItemDB.COLOR_EFFECT]
+		text += Lang.t("\nTamanho: [b]%s[/b]\n[color=%s]Para colocar, abra o modo de decorar dentro da sua casa.[/color]") % [HousePiece.describe(item.kind), ItemDB.COLOR_EFFECT]
 	var cmp := ItemDB.compare_bbcode(item_id, player_equipment())
 	if not cmp.is_empty():
 		text += "\n[color=#7a5c34]────────────[/color]\n" + cmp

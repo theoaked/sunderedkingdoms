@@ -14,7 +14,7 @@ const DARK_TIME := 10.0
 const BEAM_EVERY := 5.0
 const AMBER := Color(1.0, 0.78, 0.25)
 const WAVE := Color(0.35, 0.75, 1.0)
-const CRIES := ["A primeira crosta cai. Por baixo da manga não há braço.", "Falta uma manga. O apito chama de novo."]
+static var CRIES := Lang.list(["A primeira crosta cai. Por baixo da manga não há braço.", "Falta uma manga. O apito chama de novo."])
 
 var lens: QuestPoint
 var dark := false
@@ -37,10 +37,10 @@ func on_start() -> void:
 	_front.z_index = 6
 	_front.draw.connect(_draw_front)
 	add_child(_front)
-	lens = add_point(LENS, "porto_lens", "Cobrir a lente", "Lente do palácio", _cover)
+	lens = add_point(LENS, "porto_lens", Lang.t("Cobrir a lente"), Lang.t("Lente do palácio"), _cover)
 	lens.hide_prompt(true)
 	shield(true)
-	say("A farda não tem rosto. Quando os fachos se cruzarem, cubra a lente.")
+	say(Lang.t("A farda não tem rosto. Quando os fachos se cruzarem, cubra a lente."))
 
 func on_tick(delta: float) -> void:
 	_night.color.a = move_toward(_night.color.a, 0.5 if dark else 0.0, delta * 1.6)
@@ -103,7 +103,7 @@ func _cover(_p: QuestPoint) -> void:
 	stun(DARK_TIME)
 	expose(DARK_TIME)
 	_next = 1.6
-	say("Escuro. Siga as boias de cortiça e bata nas crostas das mangas.")
+	say(Lang.t("Escuro. Siga as boias de cortiça e bata nas crostas das mangas."))
 
 func _wave() -> void:
 	_next = 3.6
@@ -132,7 +132,7 @@ func on_phase(n: int) -> void:
 	say(CRIES[n - 1])
 	shield(true)
 	move_boss(center)
-	summon("porto_naufrago", 1, {"cell": LAMPS[n - 1] + Vector2i(2 if n == 1 else -2, 2), "level": 40, "name": "Náufrago do apito"})
+	summon("porto_naufrago", 1, {"cell": LAMPS[n - 1] + Vector2i(2 if n == 1 else -2, 2), "level": 40, "name": Lang.t("Náufrago do apito")})
 
 func auto_play(p: Node2D) -> void:
 	if dark or not lens.can_interact():

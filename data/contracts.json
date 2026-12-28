@@ -24,12 +24,12 @@
 				{
 					"item": "spider_silk",
 					"count": 4,
-					"who": "A Costureira Lia"
+					"who": "A Costureira Leah"
 				},
 				{
 					"item": "wolf_pelt",
 					"count": 4,
-					"who": "O coureiro Davi"
+					"who": "O coureiro David"
 				},
 				{
 					"item": "bat_wing",
@@ -40,19 +40,19 @@
 			"express": [
 				{
 					"target": "musgo_ancia",
-					"target_name": "Anciã Raiz",
+					"target_name": "Anciã Rowan",
 					"place": "Aldeia do Musgo",
 					"limit": 200
 				},
 				{
 					"target": "lenhafria_moradora",
-					"target_name": "Moradora Clara",
+					"target_name": "Moradora Claire",
 					"place": "Lenhafria",
 					"limit": 200
 				},
 				{
 					"target": "corvos_pescadora",
-					"target_name": "Pescadora Nena",
+					"target_name": "Pescadora Nell",
 					"place": "Vau dos Corvos",
 					"limit": 220
 				}
@@ -157,7 +157,7 @@
 				{
 					"item": "plains_wolf_pelt",
 					"count": 4,
-					"who": "A coureira Íria"
+					"who": "A coureira Irene"
 				},
 				{
 					"item": "plains_goblin_ear",
@@ -174,13 +174,13 @@
 				},
 				{
 					"target": "trigal_camponesa",
-					"target_name": "Camponesa Rosa",
+					"target_name": "Camponesa Rose",
 					"place": "Trigal Cinzento",
 					"limit": 320
 				},
 				{
 					"target": "moinho_moleira",
-					"target_name": "Moleira Dalva",
+					"target_name": "Moleira Dawn",
 					"place": "Moinho do Enforcado",
 					"limit": 380
 				}
@@ -224,7 +224,7 @@
 			"wanted": [
 				{
 					"mob": "bandit",
-					"name": "Navalha Zeca",
+					"name": "Navalha Zeke",
 					"cell": [
 						372,
 						24
@@ -280,12 +280,12 @@
 				{
 					"item": "stolen_pouch",
 					"count": 4,
-					"who": "A Escrivã Alda"
+					"who": "A Escrivã Ada"
 				},
 				{
 					"item": "plains_wolf_pelt",
 					"count": 5,
-					"who": "O coureiro Téo"
+					"who": "O coureiro Theo"
 				},
 				{
 					"item": "troll_hide",
@@ -302,13 +302,13 @@
 				},
 				{
 					"target": "campo_ossos_coveiro",
-					"target_name": "Coveira Ágata",
+					"target_name": "Coveira Agatha",
 					"place": "Campo dos Ossos",
 					"limit": 320
 				},
 				{
 					"target": "estrada_raul",
-					"target_name": "Tropeiro Raul",
+					"target_name": "Tropeiro Ralph",
 					"place": "estrada do porto",
 					"limit": 400
 				}
@@ -352,7 +352,7 @@
 			"wanted": [
 				{
 					"mob": "bandit",
-					"name": "Capitã Gancho",
+					"name": "Capitã Hooke",
 					"cell": [
 						596,
 						120

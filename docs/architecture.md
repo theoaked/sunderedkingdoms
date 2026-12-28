@@ -1326,7 +1326,7 @@ sumindo debaixo de outros mobs.
    **`perks_spent`** (tem algum talento comprado). Array = todas.
 3. Ações: `close`, `goto`, `open_shop`, `start_quest`, `turn_in_quest`,
    `talk_quest_target`, **`reset_perks`**, **`travel_menu`** (v7 parte 5: menu de viagem do NPC com `travel_net`/`travel_stop`).
-4. Placeholders em `lines`/`label`: **`{reset_cost}`**, **`{perk_points}`**.
+4. Placeholders em `lines`/`label`: **`{reset_cost}`**, **`{perk_points}`**, **`{player}`**.
 5. ShopPanel: comprar/vender como na v2 (venda = `value × sell_price_ratio`); lendário pede confirmação (v7 parte 5).
 
 ## Fluxo de quests
@@ -1398,6 +1398,7 @@ O arquivo só vira v3 no próximo save.
 ```json
 {
   "version": 3,
+  "name": "Ana",            // "" ou ausente = "Viajante"
   "class": "knight",
   "appearance": { "skin": "clara", "hair": "castanho", "outfit": "linho" },
   "player": {
@@ -2607,6 +2608,32 @@ Merge `2fe700f` (`d38b9bb`, `d74edc8`, `abbf9c3`, `6126285`, `71a4821`).
 - **Altarrubra**: `Story.has_queen()`. Antes de `trono_8`, regência. Save antigo
   que já serviu a rainha conta como trono restaurado (`legacy_crown`).
 - **Save**: chave `story` = `{read, legacy_crown}`. O resto sai do `QuestLog`.
+
+## Idioma e nome do jogador (dezembro de 2026)
+
+O português dos dados e do código é a fonte e a chave da tradução:
+`data/i18n/en/*.json` = `{"texto em português": "texto em inglês"}`. Os arquivos
+são juntados numa tabela só; a divisão serve para achar as coisas.
+
+| Peça | Papel |
+|---|---|
+| `Lang` (`scripts/globals/lang.gd`, estática) | `t("frase")`, `json(caminho)`, `dict({...})`, `list([...])`, `scene(raiz)`, `cache([])` e `use("en")`. |
+| `SaveLocation` | Pasta do save e das preferências. Não depende de autoload: o `Lang` lê o idioma antes de eles existirem. |
+| `NameEntry` (`scenes/ui/name_entry.gd`) | Campo do nome, com quadro de letras para o controle. |
+| `NameTag` (`scripts/visual/name_tag.gd`) | Nome sobre a cabeça do jogador. Sobe com elmo e montaria. |
+
+- **Troca sem reabrir**: `Lang` guarda os dicionários e listas que traduziu e
+  desfaz a troca neles. Telas abertas não são refeitas; por isso o botão só
+  existe no menu inicial.
+- **Id não é traduzido**: nos dados, palavra solta em minúscula e sem acento é
+  tratada como id. `Lang.dict` e `Lang.list` traduzem também essas.
+- **Código nunca compara texto de tela**: compare ids.
+- **Cópia de texto** guardada em variável estática usa `Lang.cache`, ou fica no
+  idioma antigo depois da troca.
+- **Save**: guarda textos em português. Contratos são refeitos ao carregar, no
+  idioma atual.
+- **Nome**: `GameState.player_name`. Para mostrar, `GameState.hero_name()`.
+  `clean_name` tira `[`, `{` e `%`, que quebrariam os textos.
 
 ## Montarias (dezembro de 2026)
 

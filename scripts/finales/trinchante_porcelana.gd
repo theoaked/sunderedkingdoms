@@ -5,7 +5,7 @@ extends FinaleFight
 ## ele ainda chama um prato para se remendar; quem o retira a tempo impede.
 
 const ORDER := ["foice", "chave", "pão"]
-const NAMES := {"foice": "Travessa da foice", "chave": "Travessa da chave", "pão": "Travessa do pão partido"}
+static var NAMES := Lang.dict({"foice": "Travessa da foice", "chave": "Travessa da chave", "pão": "Travessa do pão partido"})
 const SPOTS := [Vector2i(-7, -3), Vector2i(7, -3), Vector2i(-7, 2), Vector2i(7, 2), Vector2i(0, -4)]
 const TABLE := Vector2i(0, 4)
 const GOLD := Color(1.0, 0.84, 0.3)
@@ -22,16 +22,16 @@ var _call := 4.0
 func phases() -> Array: return [0.66, 0.33]
 
 func on_start() -> void:
-	_table = add_point(center + TABLE, "seat", "Servir", "Mesa dos criados", _on_table)
+	_table = add_point(center + TABLE, "seat", Lang.t("Servir"), Lang.t("Mesa dos criados"), _on_table)
 	_lay()
-	say("A couraça de louça se fecha. Tire as travessas na ordem gravada no forno!")
+	say(Lang.t("A couraça de louça se fecha. Tire as travessas na ordem gravada no forno!"))
 
 func on_phase(_n: int) -> void:
 	_drop(_dish)
 	_dish = null
 	_lay()
 	summon("final_louca_viva", 1)
-	say("Os cacos voltam ao lugar. A mesa foi posta de novo!")
+	say(Lang.t("Os cacos voltam ao lugar. A mesa foi posta de novo!"))
 
 ## Põe as três travessas em lugares sorteados.
 func _lay() -> void:
@@ -44,7 +44,7 @@ func _lay() -> void:
 	var spots := SPOTS.duplicate()
 	spots.shuffle()
 	for i in ORDER.size():
-		_platters[ORDER[i]] = add_point(center + spots[i], "plates", "Tirar da mesa", NAMES[ORDER[i]], _on_platter.bind(ORDER[i]))
+		_platters[ORDER[i]] = add_point(center + spots[i], "plates", Lang.t("Tirar da mesa"), NAMES[ORDER[i]], _on_platter.bind(ORDER[i]))
 
 func _drop(p: Variant) -> void:
 	if is_instance_valid(p):
@@ -53,30 +53,30 @@ func _drop(p: Variant) -> void:
 
 func _on_platter(p: QuestPoint, what: String) -> void:
 	if not _carrying.is_empty():
-		say("Suas mãos estão ocupadas. Leve a travessa à mesa dos criados.")
+		say(Lang.t("Suas mãos estão ocupadas. Leve a travessa à mesa dos criados."))
 		p.rearm()
 	elif what != ORDER[_served]:
-		say("Fora da ordem! Primeiro quem semeou, depois quem guardou, por último quem repartiu.")
+		say(Lang.t("Fora da ordem! Primeiro quem semeou, depois quem guardou, por último quem repartiu."))
 		warn(disc(player_cell(), 2.2), 1.0, 0.8)
 		p.rearm()
 	else:
 		_carrying = what
-		say("%s nas mãos. Leve à mesa dos criados!" % NAMES[what])
+		say(Lang.t("%s nas mãos. Leve à mesa dos criados!") % NAMES[what])
 
 func _on_table(p: QuestPoint) -> void:
 	p.rearm()
 	if _carrying.is_empty():
-		say("A mesa dos criados está vazia. Traga uma travessa.")
+		say(Lang.t("A mesa dos criados está vazia. Traga uma travessa."))
 		return
 	_carrying = ""
 	_served += 1
 	if _served < ORDER.size():
-		say("Servida. Faltam %d." % (ORDER.size() - _served))
+		say(Lang.t("Servida. Faltam %d.") % (ORDER.size() - _served))
 		return
 	shield(false)
 	stun(2.5)
 	_call = 4.0
-	say("A couraça se parte. Ataque!")
+	say(Lang.t("A couraça se parte. Ataque!"))
 
 func on_tick(delta: float) -> void:
 	_cut -= delta
@@ -98,23 +98,23 @@ func on_tick(delta: float) -> void:
 ## Um prato sobe da cozinha: se ficar na mesa, o chefe se remenda.
 func _call_dish() -> void:
 	var at: Vector2i = center + SPOTS.pick_random()
-	var dish := add_point(at, "cups", "Retirar o prato", "Prato servido", _on_dish)
+	var dish := add_point(at, "cups", Lang.t("Retirar o prato"), Lang.t("Prato servido"), _on_dish)
 	_dish = dish
 	warn(disc(at, 1.0), SERVED, 0.0, {"color": GOLD, "landed": func(_hit: bool) -> void:
 		if is_instance_valid(dish) and dish == _dish:
 			_drop(dish)
 			_dish = null
 			boss.stats.heal(roundi(boss.stats.max_hp * 0.05))
-			say("O prato foi servido. Ele se remenda!")})
-	say("Um prato sobe da cozinha. Retire antes que ele coma!")
+			say(Lang.t("O prato foi servido. Ele se remenda!"))})
+	say(Lang.t("Um prato sobe da cozinha. Retire antes que ele coma!"))
 
 func _on_dish(p: QuestPoint) -> void:
 	_drop(p)
 	_dish = null
-	say("Prato retirado.")
+	say(Lang.t("Prato retirado."))
 
 func on_end() -> void:
-	say("O cutelo cai e racha o piso. Lá em cima, alguém larga uma travessa vazia.")
+	say(Lang.t("O cutelo cai e racha o piso. Lá em cima, alguém larga uma travessa vazia."))
 
 func auto_play(p: Node2D) -> void:
 	var goal: QuestPoint = null

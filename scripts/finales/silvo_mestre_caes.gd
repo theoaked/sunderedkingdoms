@@ -1,14 +1,14 @@
 extends FinaleFight
-## Silvo, o Mestre dos Cães (O Canil das Vozes, cap. 35). Do estrado, com os
-## cães em volta, ele não se fere. Três postigos falam com a voz de Bia; a
+## Whistler, o Mestre dos Cães (O Canil das Vozes, cap. 35). Do estrado, com os
+## cães em volta, ele não se fere. Três postigos falam com a voz de Bea; a
 ## verdadeira sabe o que o cozinheiro queimou ontem (as maçãs). Fechar o que
-## mente corta o reforço e obriga Silvo a descer para assobiar ele mesmo.
+## mente corta o reforço e obriga Whistler a descer para assobiar ele mesmo.
 
 const HATCHES := [Vector2i(13, 7), Vector2i(18, 7), Vector2i(23, 7)]
-const WHERE := ["da esquerda", "do meio", "da direita"]
+static var WHERE := Lang.list(["da esquerda", "do meio", "da direita"])
 const STAGE := Vector2i(18, 14)
-const TRUTH := ["As maçãs!", "Queimou as maçãs."]
-const LIES := ["O feijão!", "O arroz, de novo.", "Nada. Abra logo!", "As cebolas."]
+static var TRUTH := Lang.list(["As maçãs!", "Queimou as maçãs."])
+static var LIES := Lang.list(["O feijão!", "O arroz, de novo.", "Nada. Abra logo!", "As cebolas."])
 const ANSWER := 9.0
 const OPEN := 9.0
 const RUN := 1.1
@@ -30,7 +30,7 @@ func phases() -> Array: return [0.66, 0.33]
 func on_start() -> void:
 	_stays = Story.check("choice:canil_apitos:ficar")
 	for i in HATCHES.size():
-		var p := add_point(HATCHES[i], "b_hatch", "Fechar o postigo", "Postigo " + WHERE[i], _on_hatch.bind(i))
+		var p := add_point(HATCHES[i], "b_hatch", Lang.t("Fechar o postigo"), Lang.t("Postigo ") + WHERE[i], _on_hatch.bind(i))
 		p.settle(false)
 		_points.append(p)
 		var sign := Label.new()
@@ -46,7 +46,7 @@ func on_start() -> void:
 		add_child(sign)
 		_signs.append(sign)
 	_climb()
-	say("“Abram, sou eu, Bia!” A mesma voz, em três postigos. Uma delas mente.")
+	say(Lang.t("“Abram, sou eu, Bea!” A mesma voz, em três postigos. Uma delas mente."))
 
 func _climb() -> void:
 	shield(true)
@@ -60,7 +60,7 @@ func on_shielded() -> void:
 ## Machucado, volta para o estrado se ainda tem postigo para enganar.
 func on_phase(n: int) -> void:
 	if _closed <= n and not is_shielded():
-		say("Silvo assobia e os cães abrem caminho até o estrado.")
+		say(Lang.t("Whistler assobia e os cães abrem caminho até o estrado."))
 		_climb()
 
 # ------------------------------------------------------------------ postigos
@@ -79,7 +79,7 @@ func _ask() -> void:
 		_points[i].add_to_group("interactable")
 		_points[i].set_process(true)
 		_points[i].rearm()
-	say("“O que o cozinheiro queimou ontem?” Feche o postigo que errar a resposta.")
+	say(Lang.t("“O que o cozinheiro queimou ontem?” Feche o postigo que errar a resposta."))
 
 func _quiet() -> void:
 	_liar = -1
@@ -95,7 +95,7 @@ func _on_hatch(_p: QuestPoint, i: int) -> void:
 	_quiet()
 	if right:
 		_closed += 1
-		say("O postigo bate e o assobio engasga. Silvo desce para chamar ele mesmo.")
+		say(Lang.t("O postigo bate e o assobio engasga. Whistler desce para chamar ele mesmo."))
 		if _closed >= 3:
 			shield(false)
 		else:
@@ -104,21 +104,21 @@ func _on_hatch(_p: QuestPoint, i: int) -> void:
 		_stunned = 0.0
 		_whistle = 2.0
 	else:
-		say("Era a voz certa. Do outro lado, alguém solta um lobo.")
+		say(Lang.t("Era a voz certa. Do outro lado, alguém solta um lobo."))
 		_reinforce(1)
 
 func _reinforce(count: int) -> void:
 	_pause = 3.0
 	for k in mini(count, 4 - alive()):
-		summon("wolf", 1, {"cell": HATCHES[k * 2] + Vector2i(0, 1), "level": boss.level - 3, "name": "Cão de Silvo", "power": 0.7})
+		summon("wolf", 1, {"cell": HATCHES[k * 2] + Vector2i(0, 1), "level": boss.level - 3, "name": Lang.t("Cão de Whistler"), "power": 0.7})
 
 func _hint() -> void:
 	_hinted = true
 	_signs[_liar].modulate = Color(1.0, 0.6, 0.45)
 	if _stays:
-		say("Bia aponta o postigo %s: “Essa aí não sou eu!”" % WHERE[_liar])
+		say(Lang.t("Bea aponta o postigo %s: “Essa aí não sou eu!”") % WHERE[_liar])
 	else:
-		say("Os cães viram as orelhas para o postigo %s. É de lá que vem o assobio." % WHERE[_liar])
+		say(Lang.t("Os cães viram as orelhas para o postigo %s. É de lá que vem o assobio.") % WHERE[_liar])
 
 func on_tick(delta: float) -> void:
 	for r: Dictionary in _runs.duplicate():
@@ -145,7 +145,7 @@ func on_tick(delta: float) -> void:
 		for p in _points:
 			p.settle(false)
 		_quiet()
-		say("Ninguém fechou o postigo a tempo. Os lobos entram.")
+		say(Lang.t("Ninguém fechou o postigo a tempo. Os lobos entram."))
 		_reinforce(2)
 
 ## Uma fila de cães atravessa o pátio, avisada no chão.
@@ -159,7 +159,7 @@ func _call_dogs() -> void:
 
 func on_end() -> void:
 	_quiet()
-	say("Silvo larga o apito. Os cães sentam, esperando a próxima ordem. Ela não vem.")
+	say(Lang.t("Whistler larga o apito. Os cães sentam, esperando a próxima ordem. Ela não vem."))
 
 func _draw() -> void:
 	# O estrado de onde ele manda, em tábuas.
@@ -190,7 +190,7 @@ func auto_play(p: Node2D) -> void:
 	if _liar < 0:
 		return
 	for i in 3:
-		if not _signs[i].text.contains("maçãs"):
+		if not _signs[i].text.contains(Lang.t("maçãs")):
 			p._mover.teleport(Grid.cell_to_world(Grid.nearest_free(HATCHES[i] + Vector2i(0, 1), p)))
 			_points[i].interact(p)
 			return

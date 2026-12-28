@@ -11,13 +11,13 @@ const KINDS := ["city", "port", "village"]
 ## Entradas da Cripta e da Caverna, fixas em build_overworld.gd.
 const OLD_ENTRANCES := {"crypt": Vector2i(-30, -23), "cave": Vector2i(40, -31)}
 
-static var _places: Array = []        # {id, name, cell}
+static var _places: Array = Lang.cache([])  # {id, name, cell}
 static var _entrances: Dictionary = {}
 
 static func _load() -> void:
 	if not _places.is_empty():
 		return
-	var layout: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(LAYOUT))
+	var layout: Dictionary = Lang.json(LAYOUT, false)
 	for s: Dictionary in layout.settlements:
 		if s.type in KINDS:
 			_places.append({"id": s.id, "name": s.name, "cell": Vector2i(s.cell[0], s.cell[1])})

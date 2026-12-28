@@ -73,9 +73,9 @@ func refresh() -> void:
 	_bed.visible = not rest.is_empty()
 	_rest.visible = _bed.visible
 	_rest.text = rest
-	tooltip_text = "Dia %d, %s (%s)" % [GameClock.day(), GameClock.clock_text(), GameClock.period_name().to_lower()]
+	tooltip_text = Lang.t("Dia %d, %s (%s)") % [GameClock.day(), GameClock.clock_text(), GameClock.period_name().to_lower()]
 	if _bed.visible:
-		tooltip_text += "\nDescansado: +10%% de XP por mais %s." % rest
+		tooltip_text += Lang.t("\nDescansado: +10%% de XP por mais %s.") % rest
 
 ## Encosta no minimapa pequeno ou sobe para o canto.
 func dock(below_map: bool) -> void:
@@ -87,5 +87,5 @@ func _on_period_changed(period: String) -> void:
 	if GameClock.minutes - _last > 5.0 or GameClock.minutes < _last or WorldManager.current_map_id != "overworld":
 		return
 	match period:
-		"manha": EventBus.toast_requested.emit("O dia amanhece.")
-		"noite": EventBus.toast_requested.emit("A noite começa a cair.")
+		"manha": EventBus.toast_requested.emit(Lang.t("O dia amanhece."))
+		"noite": EventBus.toast_requested.emit(Lang.t("A noite começa a cair."))

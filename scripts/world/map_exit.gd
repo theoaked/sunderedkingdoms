@@ -43,6 +43,7 @@ func _ready() -> void:
 	body_entered.connect(_on_body_entered)
 	body_exited.connect(_on_body_exited)
 	_label = Label.new()
+	prompt = Lang.t(prompt)
 	_label.text = prompt
 	_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_label.position = Vector2(-60, -area_size.y / 2.0 - 22)
@@ -111,7 +112,7 @@ func activate() -> void:
 		EventBus.note_requested.emit(WorldManager.map_title(target_map), [gate_text])
 		return
 	if not is_open():
-		EventBus.toast_requested.emit("Em breve: %s" % prompt.trim_prefix("E: "))
+		EventBus.toast_requested.emit(Lang.t("Em breve: %s") % prompt.trim_prefix("E: "))
 		return
 	_label.visible = false
 	WorldManager.change_map(target_map, target_spawn)

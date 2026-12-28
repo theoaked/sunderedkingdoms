@@ -3,11 +3,11 @@ extends CanvasLayer
 ## armadura. Abre com `Housing.display_requested`. Cada espaço do móvel tem
 ## uma seção: o item atual (retirar) e os da mochila que servem (expor).
 
-const SLOT_NAMES := {
+static var SLOT_NAMES := Lang.dict({
 	"showcase": ["Em exposição"],
 	"weapon_rack": ["Arma da esquerda", "Arma da direita"],
 	"armor_stand": ["Elmo", "Armadura", "Escudo"],
-}
+})
 
 var _city := ""
 var _piece := {}
@@ -57,17 +57,17 @@ func _build() -> void:
 	_list.set_meta("focus_list", true)
 	scroll.add_child(_list)
 	_details.custom_minimum_size = Vector2(320, 0)
-	_details.set_hint("O item exposto sai da mochila e fica à vista na sala. Itens de missão não podem ser expostos.")
+	_details.set_hint(Lang.t("O item exposto sai da mochila e fica à vista na sala. Itens de missão não podem ser expostos."))
 	cols.add_child(_details)
 	var row := HBoxContainer.new()
 	box.add_child(row)
 	var hint := Label.new()
 	hint.theme_type_variation = &"MutedLabel"
-	hint.text = "A / clique: expor ou retirar · B / Esc: fechar"
+	hint.text = Lang.t("A / clique: expor ou retirar · B / Esc: fechar")
 	hint.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	row.add_child(hint)
 	var close_button := Button.new()
-	close_button.text = "Fechar (Esc)"
+	close_button.text = Lang.t("Fechar (Esc)")
 	close_button.pressed.connect(close)
 	row.add_child(close_button)
 
@@ -105,14 +105,14 @@ func _refresh() -> void:
 		_list.add_child(header)
 		var current: String = _piece.shown[slot]
 		if not current.is_empty():
-			_row(current, "exposto agora", "Retirar", "slot:%d" % slot, _show.bind(slot, ""))
+			_row(current, Lang.t("exposto agora"), Lang.t("Retirar"), "slot:%d" % slot, _show.bind(slot, ""))
 		var options := _options(slot)
 		for id: String in options:
-			_row(id, "na mochila", "Expor", "slot:%d:%s" % [slot, id], _show.bind(slot, id))
+			_row(id, Lang.t("na mochila"), Lang.t("Expor"), "slot:%d:%s" % [slot, id], _show.bind(slot, id))
 		if current.is_empty() and options.is_empty():
 			var empty := Label.new()
 			empty.theme_type_variation = &"MutedLabel"
-			empty.text = "Nada na mochila serve aqui."
+			empty.text = Lang.t("Nada na mochila serve aqui.")
 			_list.add_child(empty)
 	UIFocus.restore(_root, memo)
 	_details.refresh()

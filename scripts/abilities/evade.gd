@@ -18,14 +18,14 @@ static func cast(caster: Node, spell: Dictionary, stats: Stats, _dir: Vector2, _
 	var stuck := Ailments.of(caster)
 	if stuck and not stuck.can_move():
 		ARC.refund(caster, stats, spell)
-		ARC.toast("Você está preso no lugar.")
+		ARC.toast(Lang.t("Você está preso no lugar."))
 		return
 	var roll := String(spell.get("mode", "dash")) == "roll"
 	var tiles := int(spell.get("tiles", 3))
 	var speed := float(spell.get("speed", 12.0 if roll else 18.0))
 	if not bool(caster.call("start_dash", tiles, speed, roll)):
 		ARC.refund(caster, stats, spell)
-		ARC.toast("Sem espaço para %s." % ("rolar" if roll else "avançar"))
+		ARC.toast(Lang.t("Sem espaço para %s.") % (Lang.t("rolar") if roll else Lang.t("avançar")))
 		return
 	VFX.spawn("dash_dust", (caster as Node2D).global_position)
 	var buff: Dictionary = spell.get("self_buff", {})

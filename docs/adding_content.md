@@ -74,6 +74,7 @@ Sumário:
 [Tema da UI](#mudar-o-tema-da-ui-cores-bordas-fonte) ·
 [Input/gamepad](#adicionar-uma-ação-de-input-teclado--gamepad) ·
 [Aba nova no menu (v8)](#adicionar-uma-aba-nova-ao-menu-de-personagem-v8) ·
+[Tradução](#traduzir-um-texto) ·
 [Validações](#rodar-as-validações-headless)
 
 ---
@@ -2014,7 +2015,7 @@ de nada em `dialogues.json`. As antigas, de um objetivo só, ficam em
   "name": "A escala da manhã",
   "description": "Resumo que aparece na oferta e no diário.",
   "giver_npc_id": "bastiao_nilo",
-  "return_to": "Sineiro Nilo, Bastião do Carvalho",
+  "return_to": "Sineiro Niles, Bastião do Carvalho",
   "requires": "bell_bats",
   "offer": ["Fala de quem pede."],
   "done": ["Fala ao entregar."],
@@ -2274,7 +2275,7 @@ precisam ser verdadeiras):
 | `reset_perks` | `next` opcional | cobra `max(100, level × 40)` de ouro e devolve todos os pontos de talento (fecha com aviso se não há talentos ou ouro) |
 
 **Placeholders** em `lines` e `label`: `{reset_cost}` (preço do reset) e
-`{perk_points}` (pontos livres). Exemplo real: diálogo `mage_trainer_*`.
+`{perk_points}` (pontos livres) e `{player}` (nome do jogador). Exemplo real: diálogo `mage_trainer_*`.
 
 Se nenhuma escolha passar no filtro, aparece um "Tchau." automático.
 Condição com nome errado gera warning no console e é tratada como verdadeira.
@@ -2652,7 +2653,7 @@ nova, ex. `gruta` na Floresta:
 1. `data/world_layout.json` → `npcs` → lista do assentamento (chave = id
    do `settlements`):
    ```json
-   {"id": "trigal_padeira", "name": "Padeira Rosa", "at": [3, -2],
+   {"id": "trigal_padeira", "name": "Padeira Rose", "at": [3, -2],
     "dialogue": "trigal_padeira_greet", "shop": "trigal_padaria"}
    ```
    `at` = célula relativa ao centro do lugar (se não for andável, o
@@ -3159,6 +3160,27 @@ Cuidados:
    `docs/architecture.md` → Save / Load).
 3. Trate a chave ausente (`data.get("x", padrão)`) para saves antigos
    continuarem carregando. Só aumente `SAVE_VERSION` se quebrar compatibilidade.
+
+## Traduzir um texto
+
+Escreva o texto em português, como sempre. Depois:
+
+1. No código, passe a frase por `Lang.t`, **antes** do `%`:
+   `Lang.t("Faltam %d.") % n`. Tabela de textos:
+   `static var NAMES := Lang.dict({...})`, não `const`. JSON novo: leia com
+   `Lang.json(caminho)`.
+2. Rode `python tools/i18n.py check`. Ele lista o que falta, marcador que não
+   bate (`%d`, `{player}`, `[b]`) e tradução que sobrou.
+3. Acrescente a linha no arquivo de `data/i18n/en/` do assunto:
+   `"texto em português": "texto em inglês"`.
+
+- Mudou uma vírgula do português? A chave mudou: ajuste também na tabela.
+- Sem tradução, o texto aparece em português. Nada quebra.
+- Texto que não deve ser traduzido vai em `tools/i18n_ignore.txt`.
+- Quebra de linha dentro de aspas: escreva `\n`.
+- Nome de personagem: ver [nomes_personagens.md](nomes_personagens.md).
+- Para abrir o jogo direto em inglês: `-- --lang=en` no fim do comando. O teste
+  `check_i18n` troca o idioma e procura sobras em português.
 
 ## Rodar as validações headless
 

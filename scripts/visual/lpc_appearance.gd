@@ -42,7 +42,7 @@ static func _ensure() -> void:
 static func _read_json(path: String) -> Dictionary:
 	if not FileAccess.file_exists(path):
 		return {}
-	var parsed: Variant = JSON.parse_string(FileAccess.get_file_as_string(path))
+	var parsed: Variant = Lang.json(path)
 	return parsed if parsed is Dictionary else {}
 
 ## Entrada de `section` ("classes" | "items" | "npcs" | "mobs") ou {}.

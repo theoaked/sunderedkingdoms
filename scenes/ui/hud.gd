@@ -56,6 +56,7 @@ var stats: Stats
 var inventory: Inventory
 
 func _ready() -> void:
+	Lang.scene(self)
 	_ensure_input()
 	_style_tooltips()
 	# v9 (Agente P): orbes e linha de XP são decorativos e grandes (cantos e
@@ -164,7 +165,7 @@ func _update_boss_bar() -> void:
 		boss_bar.visible = false
 		return
 	boss_bar.visible = true
-	boss_name_label.text = "%s  —  Nv %d" % [boss.mob_name, boss.level]
+	boss_name_label.text = Lang.t("%s  —  Nv %d") % [boss.mob_name, boss.level]
 	boss_hp_bar.max_value = boss.max_hp
 	boss_hp_bar.value = boss.hp
 
@@ -193,7 +194,7 @@ func _on_hp(cur: int, mx: int) -> void:
 
 func _on_mana(cur: float, mx: float) -> void:
 	mana_orb.set_values(cur, mx, "%d" % int(cur))
-	mana_orb.tooltip_text = "Mana %d / %d" % [int(cur), int(mx)]
+	mana_orb.tooltip_text = Lang.t("Mana %d / %d") % [int(cur), int(mx)]
 	_mana = Vector2(cur, mx)
 	_refresh_badge_tooltip()
 
@@ -204,7 +205,7 @@ func _on_stamina(cur: float, mx: float) -> void:
 
 ## O orbe de vida também mostra o vigor (arco dourado em volta dele).
 func _refresh_hp_tooltip() -> void:
-	hp_orb.tooltip_text = "Vida %d / %d\nVigor %d / %d (arco dourado)" % [int(_hp.x), int(_hp.y), int(_stamina.x), int(_stamina.y)]
+	hp_orb.tooltip_text = Lang.t("Vida %d / %d\nVigor %d / %d (arco dourado)") % [int(_hp.x), int(_hp.y), int(_stamina.x), int(_stamina.y)]
 	_refresh_badge_tooltip()
 
 ## Selo de nível: XP + os números dos orbes (que não capturam mais o mouse).
@@ -224,10 +225,10 @@ func _on_xp(cur: int, level_value: int) -> void:
 	var to_next := Stats.xp_for_level(level_value)
 	xp_line.set_values(cur, to_next)
 	level_label.text = str(level_value)
-	var tip := "Nível %d — %d / %d XP (%d%%)" % [level_value, cur, to_next, int(100.0 * cur / maxf(to_next, 1.0))]
-	tip += "  ·  Ganho " + GameOptions.rate_label()
+	var tip := Lang.t("Nível %d — %d / %d XP (%d%%)") % [level_value, cur, to_next, int(100.0 * cur / maxf(to_next, 1.0))]
+	tip += Lang.t("  ·  Ganho ") + GameOptions.rate_label()
 	if GameClock.is_rested():
-		tip += "  ·  +10% descanso"
+		tip += Lang.t("  ·  +10% descanso")
 	xp_line.tooltip_text = tip
 	_xp_tip = tip
 	_refresh_badge_tooltip()
@@ -240,8 +241,8 @@ func _on_gold(amount: int) -> void:
 ## Mensagem de level-up (não pausa, não rouba foco): "Nível N" + lembrete
 ## dos pontos. Os pontos em si são do PerkSystem (ouve player_leveled_up).
 func _on_leveled_up(level: int) -> void:
-	level_banner_title.text = "Nível %d" % level
-	level_banner_sub.text = (("+%d pontos de talento e +1 de skill" if stats and stats.has_signal("skills_changed") else "+%d pontos de talento") % PerkSystem.POINTS_PER_LEVEL) + " — clique no selo ou aperte P"
+	level_banner_title.text = Lang.t("Nível %d") % level
+	level_banner_sub.text = ((Lang.t("+%d pontos de talento e +1 de skill") if stats and stats.has_signal("skills_changed") else Lang.t("+%d pontos de talento")) % PerkSystem.POINTS_PER_LEVEL) + Lang.t(" — clique no selo ou aperte P")
 	if _banner_tween:
 		_banner_tween.kill()
 	level_banner.modulate.a = 0.0
@@ -280,17 +281,17 @@ func _refresh_talent_seal(_p: Variant = null) -> void:
 	badge.visible = k > 0
 	(badge.get_node("Text") as Label).text = str(k)
 	if k > 0 and n > 0:
-		talent_hint.text = "Pontos (P)"
+		talent_hint.text = Lang.t("Pontos (P)")
 	elif k > 0:
 		talent_hint.text = "Skills"
 	else:
-		talent_hint.text = "Talentos (P)"
+		talent_hint.text = Lang.t("Talentos (P)")
 	var tip: Array[String] = []
 	if n > 0:
-		tip.append("%d ponto(s) de talento para gastar." % n)
+		tip.append(Lang.t("%d ponto(s) de talento para gastar.") % n)
 	if k > 0:
-		tip.append("%d ponto(s) de skill para distribuir." % k)
-	tip.append("Clique aqui ou aperte P.")
+		tip.append(Lang.t("%d ponto(s) de skill para distribuir.") % k)
+	tip.append(Lang.t("Clique aqui ou aperte P."))
 	talent_seal.tooltip_text = "\n".join(tip)
 
 ## Bolinha com os pontos de skill, criada em runtime (sem mexer no .tscn).
@@ -318,7 +319,7 @@ func _skill_badge() -> Control:
 	l.add_theme_color_override("font_color", Color(1, 1, 1))
 	l.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	p.add_child(l)
-	p.tooltip_text = "Pontos de skill"
+	p.tooltip_text = Lang.t("Pontos de skill")
 	talent_seal.add_child(p)
 	return p
 
@@ -462,17 +463,17 @@ func _refresh_tracker() -> void:
 		box.add_child(prog_l)
 	if ids.size() > QuestLog.TRACKER_LIMIT:
 		var more := Label.new()
-		more.text = "+%d no diário" % (ids.size() - QuestLog.TRACKER_LIMIT)
+		more.text = Lang.t("+%d no diário") % (ids.size() - QuestLog.TRACKER_LIMIT)
 		more.modulate = quest_progress_label.modulate
 		box.add_child(more)
 
 func _on_game_saved() -> void:
-	show_toast("Jogo salvo!")
+	show_toast(Lang.t("Jogo salvo!"))
 
 func _on_game_loaded() -> void:
 	# Load pode ter zerado quests sem emitir quest_* (ex: save sem quests).
 	_refresh_tracker()
-	show_toast("Jogo carregado!")
+	show_toast(Lang.t("Jogo carregado!"))
 
 ## Toast simples: aparece, segura por 1.5s, fade out 0.5s.
 func show_toast(message: String) -> void:

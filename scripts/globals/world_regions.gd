@@ -92,7 +92,7 @@ func _read_json(path: String) -> Variant:
 	if f == null:
 		push_warning("WorldRegions: não abriu %s" % path)
 		return null
-	return JSON.parse_string(f.get_as_text())
+	return Lang.json(path)
 
 ## Troca a lista de regiões (testes / mapa sintético) e reindexa. A ordem
 ## por prioridade é refeita aqui, igual ao `_load`.
@@ -437,7 +437,7 @@ func check_danger(r: Dictionary, player_level: int) -> bool:
 		return false
 	_last_warn[rid] = _clock
 	danger_warning.emit(r, player_level)
-	_show_warning("Região perigosa: %s (Nv %d–%d)" % [String(r.get("name", rid)), lr.x, lr.y])
+	_show_warning(Lang.t("Região perigosa: %s (Nv %d–%d)") % [String(r.get("name", rid)), lr.x, lr.y])
 	return true
 
 ## Some com o aviso (fade curto). Chamado ao entrar em região sem perigo.

@@ -298,7 +298,7 @@ static func _site_info(site: String) -> Dictionary:
 	if _sites == null:
 		_sites = {}
 		if FileAccess.file_exists(HUNT_SITES_PATH):
-			var data: Variant = JSON.parse_string(FileAccess.get_file_as_string(HUNT_SITES_PATH))
+			var data: Variant = Lang.json(HUNT_SITES_PATH)
 			if data is Dictionary:
 				_sites = data.get("sites", {})
 	return _sites.get(site, {})
@@ -502,10 +502,10 @@ static func describe(quest_id: String, m: Dictionary) -> String:
 			var otype := String(QuestLog.objective(quest_id).get("type", ""))
 			if otype == "event" and not done:
 				return QuestLog.describe_progress(quest_id)
-			var verb := "Entregar" if done else ("Retirar do cofre" if otype == "collect" else ("Levar a" if otype == "deliver" else "Falar com"))
+			var verb := Lang.t("Entregar") if done else (Lang.t("Retirar do cofre") if otype == "collect" else (Lang.t("Levar a") if otype == "deliver" else Lang.t("Falar com")))
 			return "%s: %s" % [verb, m["node"].get("npc_name")]
 		"exit":
-			return "Entregar: siga pela saída" if done else "Siga por aqui"
+			return Lang.t("Entregar: siga pela saída") if done else Lang.t("Siga por aqui")
 	return QuestLog.describe_progress(quest_id)
 
 ## "" enquanto houver alvos; senão a espera aproximada.
@@ -514,8 +514,8 @@ static func respawn_notice(m: Dictionary) -> String:
 		return ""
 	var left := float(m["next_respawn"])
 	if left > 57.5:
-		return "Reposição em ~%d min" % ceili(left / 60.0)
-	return "Reposição em ~%d s" % maxi(5, ceili(left / 5.0) * 5)
+		return Lang.t("Reposição em ~%d min") % ceili(left / 60.0)
+	return Lang.t("Reposição em ~%d s") % maxi(5, ceili(left / 5.0) * 5)
 
 ## Área translúcida com borda. Tracejada enquanto o grupo está esgotado.
 static func draw_area(ci: CanvasItem, center: Vector2, radius: float, m: Dictionary) -> void:

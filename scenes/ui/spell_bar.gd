@@ -119,8 +119,7 @@ func _build_slots() -> void:
 		panel.name = "Slot%d" % (i + 1)
 		if not hidden_id.is_empty():
 			panel.set_meta("hidden_spell", hidden_id)
-			panel.tooltip_text += "
-(magia guardada: %s; %s)" % [String(SpellDB.get_spell(hidden_id).get("name", hidden_id)),
+			panel.tooltip_text += Lang.t("\n(magia guardada: %s; %s)") % [String(SpellDB.get_spell(hidden_id).get("name", hidden_id)),
 				_caster.weapon_block_reason(hidden_id).to_lower()]
 		add_child(panel)
 		_slot_panels.append(panel)
@@ -170,7 +169,7 @@ func _build_mount_slot() -> void:
 	_mount_panel = _make_slot("", InputHints.key("mount"), InputHints.pad("mount"))
 	_mount_panel.name = "MountSlot"
 	_mount_panel.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
-	_mount_panel.tooltip_text = "%s · %s\nChamar ou dispensar: %s\nQualquer golpe desmonta. Troque de montaria em um haras." % [
+	_mount_panel.tooltip_text = Lang.t("%s · %s\nChamar ou dispensar: %s\nQualquer golpe desmonta. Troque de montaria em um haras.") % [
 		Mounts.mount_name(Mounts.active), Mounts.speed_text(Mounts.active), InputHints.hint("mount")]
 	(_parts[_mount_panel]["icon"] as TextureRect).texture = Mounts.icon(Mounts.active)
 	_mount_panel.gui_input.connect(func(event: InputEvent) -> void:
@@ -204,9 +203,9 @@ func _refresh_recall(_place := "") -> void:
 		return
 	var home := Housing.residence
 	(_parts[_recall_panel]["icon"] as TextureRect).modulate = Color.WHITE if not home.is_empty() else Color(0.5, 0.5, 0.5)
-	_recall_panel.tooltip_text = "Retorno à residência · %s\nTecla: %s\n%s" % [
-		Travel.stop_name(home) if not home.is_empty() else "nenhuma escolhida", InputHints.hint("recall"),
-		"Fique parado por %d s para voltar. Escolha outra residência na taverna de qualquer vila ou cidade." % int(Recall.CHANNEL)]
+	_recall_panel.tooltip_text = Lang.t("Retorno à residência · %s\nTecla: %s\n%s") % [
+		Travel.stop_name(home) if not home.is_empty() else Lang.t("nenhuma escolhida"), InputHints.hint("recall"),
+		Lang.t("Fique parado por %d s para voltar. Escolha outra residência na taverna de qualquer vila ou cidade.") % int(Recall.CHANNEL)]
 
 ## Brilha durante a concentração; varre a recarga.
 func _update_recall() -> void:
@@ -251,8 +250,8 @@ func _update_potion(panel: PanelContainer, delta: float) -> void:
 		(d["icon"] as TextureRect).texture = SpriteLookup.for_item(icon_id)
 		(d["count_label"] as Label).text = str(n) if not id.is_empty() else ""
 		panel.self_modulate = Color.WHITE if n > 0 else Color(0.55, 0.55, 0.55)
-		var nm := String(ItemDB.get_item(id).get("name", id)) if not id.is_empty() else "Nenhuma poção"
-		panel.tooltip_text = "Poção rápida %d: %s%s\nTecla: %s\nDefina no inventário: selecione a poção e escolha o atalho." % [
+		var nm := String(ItemDB.get_item(id).get("name", id)) if not id.is_empty() else Lang.t("Nenhuma poção")
+		panel.tooltip_text = Lang.t("Poção rápida %d: %s%s\nTecla: %s\nDefina no inventário: selecione a poção e escolha o atalho.") % [
 			i + 1, nm, (" (%d)" % n) if not id.is_empty() else "", InputHints.hint("potion_%d" % (i + 1))]
 	(d["icon"] as TextureRect).modulate = Color.WHITE if n > 0 else Color(0.5, 0.5, 0.5)
 	_update_cooldown(d, _inventory.quick_cooldown())
@@ -264,8 +263,7 @@ func _build_primary_slot() -> void:
 	var spell_id := _caster.get_primary()
 	_primary_panel = _make_slot(spell_id, InputHints.key("attack"), InputHints.pad("attack"), true)
 	_primary_panel.name = "PrimarySlot"
-	_primary_panel.tooltip_text = "Ataque padrão: " + _primary_panel.tooltip_text + "
-(clique para trocar)"
+	_primary_panel.tooltip_text = Lang.t("Ataque padrão: ") + _primary_panel.tooltip_text + Lang.t("\n(clique para trocar)")
 	_primary_panel.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 	_primary_panel.gui_input.connect(_on_primary_gui_input)
 	add_child(_primary_panel)
@@ -293,22 +291,19 @@ func _make_slot(spell_id: String, key_text: String, pad_text: String, primary :=
 	# Sem isto o HBox estica o slot na altura do rect do .tscn.
 	panel.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	panel.add_theme_stylebox_override("panel", _slot_style(PRIMARY_BORDER if primary else SLOT_BORDER, primary))
-	panel.tooltip_text = spell_name if is_empty else "%s
-%s" % [spell_name, _cost_text(spell)]
+	panel.tooltip_text = spell_name if is_empty else "%s\n%s" % [spell_name, _cost_text(spell)]
 	var key_parts: Array[String] = []
 	for s in [key_text, pad_text]:
 		if not String(s).is_empty():
 			key_parts.append(String(s))
 	var keys := " · ".join(key_parts)
 	if not keys.is_empty():
-		panel.tooltip_text += "
-Tecla: %s" % keys
+		panel.tooltip_text += Lang.t("\nTecla: %s") % keys
 	# v14 U: rank da ativa (talento) — poder e recarga reais do rank.
 	var srank := PerkSystem.spell_rank(spell_id) if not is_empty else 0
 	if srank > 0:
 		var rm := PerkSystem.rank_mods(spell_id)
-		panel.tooltip_text += "
-Rank %d: poder %d%%, recarga %s s" % [srank, int(round(float(rm["power"]) * 100.0)),
+		panel.tooltip_text += Lang.t("\nRank %d: poder %d%%, recarga %s s") % [srank, int(round(float(rm["power"]) * 100.0)),
 			("%.1f" % (float(spell.get("cooldown", 0.0)) * float(rm["cooldown"]))).replace(".", ",")]
 	if not is_empty:
 		var area := PerkSystem.AreaMods.describe(PerkSystem.ranked_spell(spell_id, spell))
@@ -425,11 +420,11 @@ func _draw() -> void:
 
 func _cost_text(spell: Dictionary) -> String:
 	if String(spell.get("type", "")) == "melee":
-		return "vigor"
+		return Lang.t("vigor")
 	var cost := int(spell.get("cost", 0))
 	if cost <= 0:
-		return "grátis"
-	return "%s %d" % [{"mana": "mana", "stamina": "vigor"}.get(String(spell.get("resource", "")), "?"), cost]
+		return Lang.t("grátis")
+	return "%s %d" % [{"mana": "mana", "stamina": Lang.t("vigor")}.get(String(spell.get("resource", "")), "?"), cost]
 
 ## Brilho no slot da magia lançada.
 func _on_spell_cast(spell_id: String, caster: Node) -> void:

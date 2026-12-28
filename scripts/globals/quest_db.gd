@@ -17,7 +17,7 @@ func _ready() -> void:
 	if f == null:
 		push_error("QuestDB: não consegui abrir %s" % QUESTS_PATH)
 		return
-	var parsed = JSON.parse_string(f.get_as_text())
+	var parsed = Lang.json(QUESTS_PATH)
 	if typeof(parsed) != TYPE_DICTIONARY:
 		push_error("QuestDB: %s não é um JSON object válido" % QUESTS_PATH)
 		return
@@ -34,7 +34,7 @@ func _prepare(id: String) -> void:
 	# Quem entrega uma montaria tem uma fala sobre ela (data/mounts.json).
 	var animal := Mounts.quest_mount(id)
 	if not animal.is_empty():
-		q["done"] = q.get("done", ["Obrigado pela ajuda."]) + [Mounts.info(animal).gift]
+		q["done"] = q.get("done", [Lang.t("Obrigado pela ajuda.")]) + [Mounts.info(animal).gift]
 	var giver := String(q.get("giver_npc_id", ""))
 	if not id in _by_giver.get_or_add(giver, []):
 		_by_giver[giver].append(id)
@@ -92,9 +92,9 @@ func reward_text(quest_id: String, option := "") -> String:
 	var reward := reward(quest_id, option)
 	var parts: Array[String] = []
 	if reward.get("special_bag", false):
-		parts.append("+%d espaços permanentes" % Inventory.SPECIAL_SLOTS)
+		parts.append(Lang.t("+%d espaços permanentes") % Inventory.SPECIAL_SLOTS)
 	if int(reward.get("gold", 0)) > 0:
-		parts.append("%d de ouro" % int(reward["gold"]))
+		parts.append(Lang.t("%d de ouro") % int(reward["gold"]))
 	if int(reward.get("xp", 0)) > 0:
 		var amount := int(reward["xp"]) * GameOptions.xp_multiplier
 		var xp := str(int(amount)) if amount == floor(amount) else String.num(amount, 2).replace(".", ",")
@@ -103,12 +103,12 @@ func reward_text(quest_id: String, option := "") -> String:
 		var iid := String((it as Dictionary).get("item_id", ""))
 		parts.append("%s x%d" % [ItemDB.get_item(iid).get("name", iid), int((it as Dictionary).get("count", 1))])
 	if reward.has("mount"):
-		parts.append("montaria %s" % Mounts.mount_name(reward.mount))
+		parts.append(Lang.t("montaria %s") % Mounts.mount_name(reward.mount))
 	if option.is_empty() and get_quest(quest_id).get("reward", {}).has("by_choice"):
-		parts.append("um extra conforme a sua decisão")
+		parts.append(Lang.t("um extra conforme a sua decisão"))
 	var faction := Reputation.faction_for_quest(quest_id)
 	if quest_id in Reputation.HERO_QUESTS:
-		parts.append("título Herói de Altarrubra (posto máximo na corte)")
+		parts.append(Lang.t("título Herói de Altarrubra (posto máximo na corte)"))
 	if not faction.is_empty() and Reputation.rank(faction) < Reputation.quest_ids(faction).size():
-		parts.append("+1 de reputação em " + Reputation.title(faction))
+		parts.append(Lang.t("+1 de reputação em ") + Reputation.title(faction))
 	return ", ".join(parts)

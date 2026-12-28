@@ -19,7 +19,7 @@ func _ready() -> void:
 	if f == null:
 		push_error("ShopDB: não consegui abrir %s" % SHOPS_PATH)
 		return
-	var parsed = JSON.parse_string(f.get_as_text())
+	var parsed = Lang.json(SHOPS_PATH)
 	if typeof(parsed) != TYPE_DICTIONARY:
 		push_error("ShopDB: %s não é um JSON object válido" % SHOPS_PATH)
 		return

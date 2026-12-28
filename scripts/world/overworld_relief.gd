@@ -502,7 +502,7 @@ func _draw_avenue(gate: Vector2i, south := false) -> void:
 	_floor.draw_texture_rect_region(ATLAS, Rect2(rose - Vector2(48,48), Vector2(96,96)), Rect2(384,512,128,128))
 	var font := ThemeDB.fallback_font
 	# No sul, uma palavra por linha: as casas ladeiam a avenida.
-	var lines: Array = ["Estalagem", "Carpintaria"] if south else ["Lojas · Banco · Guilda"]
+	var lines: Array = [Lang.t("Estalagem"), Lang.t("Carpintaria")] if south else [Lang.t("Lojas · Banco · Guilda")]
 	var pos := center + (Vector2(-100, -66) if south else Vector2(-100, 102))
 	for i in lines.size():
 		var at := pos - Vector2(0, 16 * (lines.size() - 1 - i))

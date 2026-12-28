@@ -14,7 +14,7 @@ func _ready() -> void:
 	if f == null:
 		push_error("MobDB: não consegui abrir %s" % MOBS_PATH)
 		return
-	var parsed = JSON.parse_string(f.get_as_text())
+	var parsed = Lang.json(MOBS_PATH)
 	if typeof(parsed) != TYPE_DICTIONARY:
 		push_error("MobDB: %s não é um JSON object válido" % MOBS_PATH)
 		return

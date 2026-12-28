@@ -27,7 +27,7 @@ static func cast(caster: Node, spell: Dictionary, stats: Node, _dir: Vector2, _t
 	var visited: Array = dests.filter(func(d): return bool(d["visited"]))
 	if visited.is_empty():
 		U.refund(caster, stats, spell)
-		U.toast("Nenhuma cidade ou vilarejo visitado ainda.")
+		U.toast(Lang.t("Nenhuma cidade ou vilarejo visitado ainda."))
 		return
 	var picker: Node = load(PICKER).new()
 	picker.name = "PortalPicker"
@@ -39,7 +39,7 @@ static func cast(caster: Node, spell: Dictionary, stats: Node, _dir: Vector2, _t
 ## Todos os lugares do layout com `visited` (MapFog): [{id, name, type, cell: Vector2i, visited}].
 static func destinations(kinds: Array = ["city", "village", "port"]) -> Array:
 	var out: Array = []
-	var data: Variant = JSON.parse_string(FileAccess.get_file_as_string(LAYOUT)) if FileAccess.file_exists(LAYOUT) else null
+	var data: Variant = Lang.json(LAYOUT, false) if FileAccess.file_exists(LAYOUT) else null
 	if not (data is Dictionary):
 		return out
 	var fog := (Engine.get_main_loop() as SceneTree).root.get_node_or_null("MapFog")
@@ -62,7 +62,7 @@ static func find(id: String) -> Dictionary:
 ## Leva o player ao destino. Recusa (false) lugar não visitado.
 static func travel(player: Node, dest: Dictionary, with_return := false, return_time := 60.0) -> bool:
 	if dest.is_empty() or not bool(dest.get("visited", false)) or not (player is Node2D):
-		U.toast("Você ainda não visitou esse lugar.")
+		U.toast(Lang.t("Você ainda não visitou esse lugar."))
 		return false
 	var from_map := _current_map()
 	var from_pos := (player as Node2D).global_position
@@ -72,7 +72,7 @@ static func travel(player: Node, dest: Dictionary, with_return := false, return_
 		var pos := cross(player, dest["cell"])
 		if with_return:
 			var gate: Node2D = load(GATE).new()
-			gate.call("setup", from_map, from_pos, return_time, "Voltar")
+			gate.call("setup", from_map, from_pos, return_time, Lang.t("Voltar"))
 			var gc := Grid.nearest_free(Grid.world_to_cell(pos) + Vector2i(1, 0), gate, 4)
 			gate.global_position = Grid.cell_to_world(gc)
 			U.world_parent(player.get_tree()).add_child(gate)

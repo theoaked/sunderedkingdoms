@@ -42,8 +42,8 @@ func _on_hp_changed(cur: int, mx: int) -> void:
 	_boss.modulate = Color(1.35, 0.75, 0.75)
 	VFX.spawn("boss_enrage", _boss.global_position, {"target": _boss})
 	GameAudio.at("roar", _boss.global_position)
-	var mob_name := String(MobDB.get_mob(String(_boss.get("enemy_id"))).get("name", "O chefe"))
-	EventBus.toast_requested.emit("%s entra em fúria!" % mob_name)
+	var mob_name := String(MobDB.get_mob(String(_boss.get("enemy_id"))).get("name", Lang.t("O chefe")))
+	EventBus.toast_requested.emit(Lang.t("%s entra em fúria!") % mob_name)
 
 func _physics_process(delta: float) -> void:
 	var summon: Dictionary = config.get("summon", {})
@@ -80,8 +80,8 @@ func _physics_process(delta: float) -> void:
 	if free_cells.is_empty():
 		return
 	GameAudio.at("portal", _boss.global_position, -4, .8)
-	var mob_name := String(MobDB.get_mob(String(_boss.get("enemy_id"))).get("name", "O chefe"))
-	EventBus.toast_requested.emit("%s invoca lacaios!" % mob_name)
+	var mob_name := String(MobDB.get_mob(String(_boss.get("enemy_id"))).get("name", Lang.t("O chefe")))
+	EventBus.toast_requested.emit(Lang.t("%s invoca lacaios!") % mob_name)
 
 ## Até `n` tiles livres (andáveis e desocupados) em anéis em volta de `c`
 ## (raio 1 e depois 2), em ordem aleatória dentro de cada anel.

@@ -3,7 +3,7 @@ extends Node2D
 ## jogador, com paradas junto às portas e nas praças. Apenas a vizinhança anda.
 const PERSON := preload("res://scenes/npcs/npc.tscn")
 const STYLES := {"forest":"bastiao", "plains":"altarrubra", "desert":"solmorto", "snow":"fortefrio"}
-const TITLES := {"runner":"Mensageiro", "baker":"Padeira", "grower":"Feirante", "watch":"Sentinela", "patrol":"Guarda da ronda"}
+static var TITLES := Lang.dict({"runner":"Mensageiro", "baker":"Padeira", "grower":"Feirante", "watch":"Sentinela", "patrol":"Guarda da ronda"})
 const RANGE_SQ := 1152.0 * 1152.0
 const SCAN := 0.25
 
@@ -27,7 +27,7 @@ var _player: Node2D
 
 func _ready() -> void:
 	y_sort_enabled = true
-	var layout: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/world_layout.json"))
+	var layout: Dictionary = Lang.json("res://data/world_layout.json", false)
 	for place: Dictionary in layout.settlements:
 		if place.type == "village":
 			_add(place,"runner",[[0,6],[-8,0],[-1,2],[0,-6]])
@@ -50,21 +50,21 @@ func _quartermaster(place: Dictionary, host: Dictionary, guild: bool) -> void:
 	cell += Vector2i.RIGHT if guild else Vector2i(3, 2)
 	var npc := PERSON.instantiate() as NPC
 	npc.npc_id = "rank_" + host.id
-	npc.npc_name = "Intendente da guilda" if guild else "Intendente da corte"
+	npc.npc_name = Lang.t("Intendente da guilda") if guild else Lang.t("Intendente da corte")
 	npc.shop_id = npc.npc_id
 	npc.dialogue_id = npc.npc_id
 	npc.position = Grid.cell_to_world(cell)
 	add_child(npc)
 	if guild:
 		# Na guilda os dois balcões dividem a mesma parede de três células.
-		npc.name_label.text = "Intendente"
+		npc.name_label.text = Lang.t("Intendente")
 		npc.name_label.position.x += 25
 
 func _honor_guard(place: Dictionary, throne: Array) -> void:
 	# Um passo à frente do trono, com três casas livres no centro.
 	for side in [-1, 1]:
 		var guard := _add(place, "watch", [[throne[0] + 2 * side, throne[1] + 1]])
-		guard.npc_name = "Guarda da corte"
+		guard.npc_name = Lang.t("Guarda da corte")
 		guard.dialogue_id = "honor_guard_" + place.id + ("_w" if side < 0 else "_e")
 
 func _city(place: Dictionary) -> void:

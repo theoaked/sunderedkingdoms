@@ -149,7 +149,7 @@
 	},
 	"star_3": {
 		"name": "III · A vela com a estrela",
-		"description": "Recupere o diário de bordo do segundo barco e leve-o à Rainha Ondina.",
+		"description": "Recupere o diário de bordo do segundo barco e leve-o à Rainha Ondine.",
 		"giver_npc_id": "farol_cora",
 		"return_to": "Náufraga Cora, Farol Afogado",
 		"requires": "star_2",
@@ -198,7 +198,7 @@
 			{
 				"type": "talk",
 				"target": "court_porto_bruma",
-				"target_name": "Rainha Ondina (Porto da Bruma)",
+				"target_name": "Rainha Ondine (Porto da Bruma)",
 				"lines": [
 					"“Bate mais forte perto da água.” Eu ouço do meu quarto. Achei que fosse o mar.",
 					"A caixa afundou e o farol enlouqueceu na mesma noite. Não foi o Capitão. Foi ela."
@@ -339,7 +339,7 @@
 		],
 		"done": [
 			"Cantei os três versos e a neve parou no ar. Durou o tempo de um susto.",
-			"Falta alguém que meça o tempo entre as batidas. Procure a Astrônoma Íris, na cratera. E agasalhe-se. É piada, lá faz calor."
+			"Falta alguém que meça o tempo entre as batidas. Procure a Astrônoma Iris, na cratera. E agasalhe-se. É piada, lá faz calor."
 		],
 		"steps": [
 			{
@@ -404,9 +404,9 @@
 	},
 	"star_6": {
 		"name": "VI · Cinco coroas",
-		"description": "Leve o aviso de Íris aos cinco soberanos e peça ajuda a cada um.",
+		"description": "Leve o aviso de Iris aos cinco soberanos e peça ajuda a cada um.",
 		"giver_npc_id": "cratera_iris",
-		"return_to": "Astrônoma Íris, cratera",
+		"return_to": "Astrônoma Iris, cratera",
 		"requires": "star_5",
 		"when": "crown:rainha",
 		"offer": [
@@ -430,7 +430,7 @@
 			{
 				"type": "talk",
 				"target": "court_altarrubra",
-				"target_name": "Rainha Dália (Altarrubra)",
+				"target_name": "Rainha Dahlia (Altarrubra)",
 				"lines": [
 					"Mando pão para um mês e o sino. Sim, o sino. Se é uma batida que ela quer, vai ouvir a nossa."
 				],
@@ -440,7 +440,7 @@
 			{
 				"type": "talk",
 				"target": "court_porto_bruma",
-				"target_name": "Rainha Ondina (Porto da Bruma)",
+				"target_name": "Rainha Ondine (Porto da Bruma)",
 				"lines": [
 					"Mando barcos pela costa do norte e quem saiba navegar no escuro. Tenho experiência em dormir mal por causa dela."
 				],
@@ -462,7 +462,7 @@
 				"target": "court_fortefrio",
 				"target_name": "Rainha Astrid (Fortefrio)",
 				"lines": [
-					"Já perdi uma cidade para uma noite ruim. Não vou perder outra. Vou eu. Avise a Íris que ponha mais uma cadeira."
+					"Já perdi uma cidade para uma noite ruim. Não vou perder outra. Vou eu. Avise a Iris que ponha mais uma cadeira."
 				],
 				"reply": "Fortefrio vem.",
 				"ask": "O aviso da cratera"
@@ -568,7 +568,7 @@
 		],
 		"done": [
 			"Está pronto. É feio, não é? É o sino mais feio que já fiz. Tenho tanto orgulho.",
-			"Leve à Íris. E olhe por onde pisa: se tocar antes da hora, não tem segunda vez."
+			"Leve à Iris. E olhe por onde pisa: se tocar antes da hora, não tem segunda vez."
 		],
 		"steps": [
 			{
@@ -634,7 +634,7 @@
 		"name": "IX · O coração que caiu",
 		"description": "Leve o sino ao Coração da Cratera, enfrente a última sombra e decida o destino da estrela.",
 		"giver_npc_id": "cratera_iris",
-		"return_to": "Astrônoma Íris, cratera",
+		"return_to": "Astrônoma Iris, cratera",
 		"requires": "star_8",
 		"offer": [
 			"Os cinco reinos estão na borda. Dá para ver as fogueiras daqui. Nunca tantos ficaram acordados pela mesma razão.",
@@ -708,7 +708,7 @@
 			{
 				"type": "choice",
 				"target": "cratera_iris",
-				"target_name": "Astrônoma Íris (cratera)",
+				"target_name": "Astrônoma Iris (cratera)",
 				"lines": [
 					"Você voltou! O que ela disse? “Tem direito de escolher”? Ela perguntou a VOCÊ?",
 					"E o que você respondeu? Que durma, ou que vá para casa?"
@@ -773,7 +773,7 @@
 		},
 		"offer": [
 			"A taça parou de tremer, sabia? Agora só balança de leve. Como quem respira dormindo.",
-			"Falta canção. A Íris quer um verso de cada canto do mundo, para revezar. Peça a gente comum. Reis rimam mal."
+			"Falta canção. A Iris quer um verso de cada canto do mundo, para revezar. Peça a gente comum. Reis rimam mal."
 		],
 		"done": [
 			"Cinco versos, e nenhum rima com o outro. Ficou perfeito.",
@@ -783,7 +783,7 @@
 			{
 				"type": "talk",
 				"target": "bastiao_nilo",
-				"target_name": "Sineiro Nilo (Bastião do Carvalho)",
+				"target_name": "Sineiro Niles (Bastião do Carvalho)",
 				"lines": [
 					"“Quando o sino bate três, é que o dia já se fez.” É o que sei. Serve?"
 				],
@@ -793,7 +793,7 @@
 			{
 				"type": "talk",
 				"target": "trigal_camponesa",
-				"target_name": "Camponesa Rosa (Trigal Cinzento)",
+				"target_name": "Camponesa Rose (Trigal Cinzento)",
 				"lines": [
 					"“Galinha de chapéu não tem medo do céu.” Não ria, meus meninos dormem com essa."
 				],

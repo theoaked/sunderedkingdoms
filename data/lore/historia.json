@@ -85,9 +85,9 @@
 		"kind": "book",
 		"verb": "Ler",
 		"lines": [
-			"Cópia de contrato, guardada em lata. “O mestre Aldo recebe o menino Tomé por sete anos. Dá teto, comida e um par de botas por inverno. O menino parte para Pedrabrasa na quinta-feira.”",
+			"Cópia de contrato, guardada em lata. “O mestre Aldous recebe o menino Thomas por sete anos. Dá teto, comida e um par de botas por inverno. O menino parte para Pedrabrasa na quinta-feira.”",
 			"Os monges de Kaelor contaram os mortos por papéis como este. Faltavam os viajantes, os recém-nascidos, quem morava fora das muralhas.",
-			"Outra letra, muito mais nova: “Tomé perdeu a carroça. Morreu velho, sapateiro. Risquem.”"
+			"Outra letra, muito mais nova: “Thomas perdeu a carroça. Morreu velho, sapateiro. Risquem.”"
 		]
 	},
 	"pedra_atirou": {
@@ -150,9 +150,9 @@
 		"kind": "tablet",
 		"verb": "Ler",
 		"lines": [
-			"“Aqui ardeu o celeiro do Nuno. Uma moça afastou as chamas do telhado com um gesto, como quem enxota galinha. Depois sentou no chão e ficou olhando a mão.”",
+			"“Aqui ardeu o celeiro do Nolan. Uma moça afastou as chamas do telhado com um gesto, como quem enxota galinha. Depois sentou no chão e ficou olhando a mão.”",
 			"A palavra magia, até então, só servia para acusar vizinho. Naquela semana ganhou uso toda noite.",
-			"“O Nuno lhe deu um saco de aveia e pediu que ela fosse morar mais longe.” Alguém riscou a última frase. Alguém a escreveu de novo."
+			"“O Nolan lhe deu um saco de aveia e pediu que ela fosse morar mais longe.” Alguém riscou a última frase. Alguém a escreveu de novo."
 		]
 	},
 	"queda_rapaz": {
@@ -190,7 +190,7 @@
 			"Quando a terra apareceu, o homem do leme perguntou se havia alguém à sua espera.",
 			"“Que eu saiba, não.” “E a bagagem?” Você abriu as mãos. Ele riu e lhe atirou uma ponta de corda. Há trabalho para todos quando se chega ao cais.",
 			"O Porto da Bruma cheirava a sal e alcatrão. Ninguém ali conhecia seu pai. A primeira coisa que fez nos Reinos Partidos foi um nó, e o nó aguentou.",
-			"No mesmo dia, a Carreteira Zulmira procurava alguém que ajudasse a descarregar."
+			"No mesmo dia, a Carreteira Zinnia procurava alguém que ajudasse a descarregar."
 		]
 	}
 }

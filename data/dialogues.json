@@ -692,7 +692,7 @@
 	},
 	"merchant_greet": {
 		"lines": [
-			"Bem-vindo, aventureiro!",
+			"Bem-vindo, {player}!",
 			"Tenho poções e suprimentos para quem se aventura nas masmorras."
 		],
 		"choices": [
@@ -810,7 +810,7 @@
 		]
 	},
 	"healer_greet": {
-		"lines": ["Que a luz te proteja, viajante.", "Precisa de poções? Ou talvez de um pouco de cuidado?"],
+		"lines": ["Que a luz te proteja, {player}.", "Precisa de poções? Ou talvez de um pouco de cuidado?"],
 		"choices": [
 			{ "label": "Quero ver suas poções.", "action": "open_shop", "shop_id": "healer_shop" },
 			{
@@ -961,7 +961,7 @@
 		]
 	},
 	"guard_greet": {
-		"lines": ["Alto lá! Ah, é só um aventureiro.", "A cidade anda agitada. Mantenha os olhos abertos."],
+		"lines": ["Alto lá! Ah, é só você, {player}.", "A cidade anda agitada. Mantenha os olhos abertos."],
 		"choices": [
 			{
 				"label": "Alguma tarefa para mim?",
@@ -1813,7 +1813,7 @@
 	},
 	"bastiao_lia_greet": {
 		"quest": "seamstress_thread",
-		"thanks": "Dei dois pontos a mais em cada alça. Agora até dá para carregar as bigornas do Tito.",
+		"thanks": "Dei dois pontos a mais em cada alça. Agora até dá para carregar as bigornas do Titus.",
 		"lines": ["Os ratos roeram as alças das mochilas. Fio de linho arrebenta, mas a seda das aranhas daqui aguenta até uma espada."],
 		"choices": [{"label": "Até logo.", "action": "close"}]
 	},
@@ -1904,7 +1904,7 @@
 		"choices": [{"label": "Até logo.", "action": "close"}]
 	},
 	"toca_mila_greet": {
-		"lines": ["As folhas daqui estão verdes por cima e pretas por baixo. A Anciã Raiz, na Aldeia do Musgo, sabe de onde veio a doença."],
+		"lines": ["As folhas daqui estão verdes por cima e pretas por baixo. A Anciã Rowan, na Aldeia do Musgo, sabe de onde veio a doença."],
 		"choices": [{"label": "Até logo.", "action": "close"}]
 	},
 	"estrada_raul_greet": {

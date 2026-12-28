@@ -4,7 +4,7 @@ extends CanvasLayer
 ## Pausada em runtime (process_mode = ALWAYS) e cobre a tela com um dim.
 ##
 ## Três colunas:
-##  1. **Aparência** (criador da v6, igual): cor de pele, cabelo e roupa em
+##  1. **Nome** (name_entry.gd; vazio = "Viajante") e **aparência**: cor de pele, cabelo e roupa em
 ##     quadradinhos (data/character_options.json) + prévia animada (andando e
 ##     girando). "Ver equipamento inicial" veste o kit que sai das skills.
 ##  2. **Skills**: distribuir `Stats.CREATION_POINTS` (10) pontos nas 10
@@ -45,7 +45,7 @@ const PREVIEW_TURN := 1.4
 const SWATCH_SIZE := Vector2(28, 28)
 const SWATCH_BORDER := Color("2a1d10")
 const SWATCH_SELECTED := Color("f2c14e")
-const GROUP_LABELS := {"skin": "Pele", "hair": "Cabelo", "outfit": "Roupa"}
+static var GROUP_LABELS := Lang.dict({"skin": "Pele", "hair": "Cabelo", "outfit": "Roupa"})
 const PIP_ON := Color("c8902a")
 const PIP_OFF := Color(0.3, 0.22, 0.14, 0.35)
 
@@ -53,6 +53,7 @@ const PIP_OFF := Color(0.3, 0.22, 0.14, 0.35)
 var _app: Dictionary = {}
 ## Distribuição sendo montada: skill_id -> pontos.
 var _skills: Dictionary = {}
+var name_field: NameEntry
 var _preview: CharacterVisual
 var _preview_label: Label
 var _show_gear := true
@@ -153,6 +154,7 @@ func can_confirm() -> bool:
 func confirm() -> bool:
 	if not can_confirm():
 		return false
+	GameState.set_player_name(name_field.value())
 	GameState.set_appearance(_app)
 	var skills := _skills.duplicate()
 	character_created.emit(skills)
@@ -191,13 +193,13 @@ func _build() -> void:
 	banner.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	vbox.add_child(banner)
 	var title := Label.new()
-	title.text = "Crie seu personagem"
+	title.text = Lang.t("Crie seu personagem")
 	title.theme_type_variation = &"TitleLabel"
 	title.add_theme_font_size_override("font_size", 40)
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	banner.add_child(title)
 	var back := Button.new()
-	back.text = "Voltar (Esc / B)"
+	back.text = Lang.t("Voltar (Esc / B)")
 	back.position = Vector2(20, 18)
 	back.pressed.connect(_back_to_title)
 	add_child(back)
@@ -288,18 +290,18 @@ func _build_skills_panel() -> Control:
 	hint.theme_type_variation = &"MutedLabel"
 	hint.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	hint.custom_minimum_size = Vector2(SKILLS_PANEL_W - 30, 0)
-	hint.text = "Cada ponto: +%d%% de dano/efeito no que a skill afeta e mais vida/mana/vigor. A cada nível: +1 ponto de skill e +2 de talento. Passe o mouse no nome para ver o que a skill faz." % int(round(Stats.SKILL_DAMAGE_PER_POINT * 100.0))
+	hint.text = Lang.t("Cada ponto: +%d%% de dano/efeito no que a skill afeta e mais vida/mana/vigor. A cada nível: +1 ponto de skill e +2 de talento. Passe o mouse no nome para ver o que a skill faz.") % int(round(Stats.SKILL_DAMAGE_PER_POINT * 100.0))
 	v.add_child(hint)
 
 	var preset_row := HBoxContainer.new()
 	preset_row.add_theme_constant_override("separation", 6)
 	v.add_child(preset_row)
 	var pl := Label.new()
-	pl.text = "Sugestão:"
+	pl.text = Lang.t("Sugestão:")
 	preset_row.add_child(pl)
 	_preset = OptionButton.new()
 	_preset.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	_preset.add_item("— escolher arquétipo —")
+	_preset.add_item(Lang.t("— escolher arquétipo —"))
 	_preset.set_item_metadata(0, "")
 	for id in PlayerClassDB.archetype_ids():
 		_preset.add_item(PlayerClassDB.archetype_name(id))
@@ -307,7 +309,7 @@ func _build_skills_panel() -> Control:
 	_preset.item_selected.connect(_on_preset)
 	preset_row.add_child(_preset)
 	var clear := Button.new()
-	clear.text = "Limpar"
+	clear.text = Lang.t("Limpar")
 	clear.pressed.connect(set_distribution.bind({}))
 	preset_row.add_child(clear)
 	return p["panel"]
@@ -322,7 +324,7 @@ func _on_preset(index: int) -> void:
 func _build_result_panel() -> Control:
 	var p := _panel(RESULT_PANEL_W)
 	var v: VBoxContainer = p["box"]
-	v.add_child(_title("Seu estilo"))
+	v.add_child(_title(Lang.t("Seu estilo")))
 	_arch_name = Label.new()
 	_arch_name.theme_type_variation = &"HeaderLabel"
 	_arch_name.add_theme_font_size_override("font_size", 30)
@@ -358,10 +360,10 @@ func _build_result_panel() -> Control:
 	note.theme_type_variation = &"MutedLabel"
 	note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	note.custom_minimum_size = Vector2(RESULT_PANEL_W - 30, 0)
-	note.text = "A classe é só um nome: muda conforme você distribui pontos. Qualquer item e qualquer talento servem para qualquer personagem."
+	note.text = Lang.t("A classe é só um nome: muda conforme você distribui pontos. Qualquer item e qualquer talento servem para qualquer personagem.")
 	v.add_child(note)
 	_start_btn = Button.new()
-	_start_btn.text = "Começar aventura"
+	_start_btn.text = Lang.t("Começar aventura")
 	_start_btn.custom_minimum_size = Vector2(0, 40)
 	_start_btn.pressed.connect(confirm)
 	v.add_child(_start_btn)
@@ -372,7 +374,11 @@ func _build_result_panel() -> Control:
 func _build_appearance_panel() -> Control:
 	var p := _panel(APPEARANCE_PANEL_W)
 	var v: VBoxContainer = p["box"]
-	v.add_child(_title("Aparência"))
+	v.add_child(_title(Lang.t("Nome")))
+	name_field = NameEntry.new()
+	UIFocus.set_key(name_field, "name")
+	v.add_child(name_field)
+	v.add_child(_title(Lang.t("Aparência")))
 
 	var pv := _make_visual_holder(PREVIEW_SIZE, PREVIEW_SCALE)
 	v.add_child(pv["holder"])
@@ -412,7 +418,7 @@ func _build_appearance_panel() -> Control:
 	spacer.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	v.add_child(spacer)
 	var gear := CheckButton.new()
-	gear.text = "Ver equipamento inicial"
+	gear.text = Lang.t("Ver equipamento inicial")
 	gear.button_pressed = _show_gear
 	gear.toggled.connect(_on_gear_toggled)
 	v.add_child(gear)
@@ -457,7 +463,7 @@ func _refresh_all() -> void:
 	if _points_label == null:
 		return
 	var left := points_left()
-	_points_label.text = "Pontos para distribuir: %d / %d" % [left, Stats.CREATION_POINTS]
+	_points_label.text = Lang.t("Pontos para distribuir: %d / %d") % [left, Stats.CREATION_POINTS]
 	_points_label.add_theme_color_override("font_color", INK_GREEN if left == 0 else INK_GOLD)
 	for s: String in _rows:
 		var r: Dictionary = _rows[s]
@@ -475,7 +481,7 @@ func _refresh_result() -> void:
 	var arch := current_archetype()
 	if arch.is_empty():
 		_arch_name.text = "?"
-		_arch_desc.text = "Distribua os pontos para descobrir a classe que mais combina com você."
+		_arch_desc.text = Lang.t("Distribua os pontos para descobrir a classe que mais combina com você.")
 		_arch_others.text = ""
 	else:
 		var rank := PlayerClassDB.archetype_ranking(_skills)
@@ -484,16 +490,16 @@ func _refresh_result() -> void:
 		var parts: Array[String] = []
 		for i in range(0, mini(3, rank.size())):
 			parts.append("%s %d%%" % [String(rank[i]["name"]), int(round(float(rank[i]["score"]) * 100.0))])
-		_arch_others.text = "Parecido com: " + " · ".join(parts)
+		_arch_others.text = Lang.t("Parecido com: ") + " · ".join(parts)
 	# Vida/mana/vigor do nível 1 (mesma conta do jogo: Stats).
 	var base := PlayerClassDB.base_def()
 	_calc.apply_class_stats(base.get("stats", {}), base.get("stats_per_level", {}))
 	_calc.set_skills(_skills, 0)
-	_stats_label.text = "Nível 1:  Vida %d · Mana %d · Vigor %d" % [_calc.max_hp, int(_calc.max_mana), int(_calc.max_stamina)]
+	_stats_label.text = Lang.t("Nível 1:  Vida %d · Mana %d · Vigor %d") % [_calc.max_hp, int(_calc.max_mana), int(_calc.max_stamina)]
 	# Kit inicial.
 	var lines: Array[String] = []
 	if points_left() == Stats.CREATION_POINTS:
-		lines.append("[color=#%s]Kit inicial: escolhido pelas 2 skills mais altas.[/color]" % INK_GOLD.to_html(false))
+		lines.append(Lang.t("[color=#%s]Kit inicial: escolhido pelas 2 skills mais altas.[/color]") % INK_GOLD.to_html(false))
 	else:
 		var kit := PlayerClassDB.starting_kit(_skills)
 		var gear_names: Array[String] = []
@@ -501,18 +507,18 @@ func _refresh_result() -> void:
 			var id := String(kit["equipment"][slot])
 			gear_names.append(String(ItemDB.get_item(id).get("name", id)))
 		if not (kit["equipment"] as Dictionary).has("weapon"):
-			gear_names.push_front("punhos")
-		lines.append("[color=#%s][b]Equipamento:[/b] %s[/color]" % [INK_GOLD.to_html(false), ", ".join(gear_names)])
+			gear_names.push_front(Lang.t("punhos"))
+		lines.append(Lang.t("[color=#%s][b]Equipamento:[/b] %s[/color]") % [INK_GOLD.to_html(false), ", ".join(gear_names)])
 		var prim := String(kit["primary"])
-		lines.append("[color=#%s][b]Ataque padrão:[/b] %s[/color]" % [INK_BLUE.to_html(false), String(SpellDB.get_spell(prim).get("name", prim))])
+		lines.append(Lang.t("[color=#%s][b]Ataque padrão:[/b] %s[/color]") % [INK_BLUE.to_html(false), String(SpellDB.get_spell(prim).get("name", prim))])
 		var spell_names: Array[String] = []
 		for sid in kit["loadout"]:
 			if not String(sid).is_empty():
 				spell_names.append(String(SpellDB.get_spell(String(sid)).get("name", sid)))
-		lines.append("[color=#%s][b]Magias:[/b] %s[/color]" % [INK_BLUE.to_html(false), ", ".join(spell_names) if not spell_names.is_empty() else "—"])
+		lines.append(Lang.t("[color=#%s][b]Magias:[/b] %s[/color]") % [INK_BLUE.to_html(false), ", ".join(spell_names) if not spell_names.is_empty() else "—"])
 	_kit_label.text = "\n".join(lines)
 	_start_btn.disabled = not can_confirm()
-	_start_btn.text = "Começar aventura" if can_confirm() else "Faltam %d pontos" % points_left()
+	_start_btn.text = Lang.t("Começar aventura") if can_confirm() else Lang.t("Faltam %d pontos") % points_left()
 
 func _refresh_preview() -> void:
 	if _preview == null or not is_instance_valid(_preview) or not _preview.is_inside_tree():
@@ -529,7 +535,7 @@ func _refresh_preview() -> void:
 		for slot in eq:
 			gear[slot] = String(eq[slot])
 	_preview.set_equipment(gear)
-	_preview_label.text = "Com o equipamento inicial" if (_show_gear and has_points) else "Sem equipamento"
+	_preview_label.text = Lang.t("Com o equipamento inicial") if (_show_gear and has_points) else Lang.t("Sem equipamento")
 
 func _refresh_swatches() -> void:
 	for group: String in _swatches:

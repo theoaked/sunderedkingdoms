@@ -40,13 +40,11 @@ static var _centers: Dictionary = {}
 ## Bloco `travel` do world_layout.json (cacheado).
 static func config() -> Dictionary:
 	if _cfg.is_empty():
-		var f := FileAccess.open(LAYOUT_PATH, FileAccess.READ)
-		if f:
-			var data: Variant = JSON.parse_string(f.get_as_text())
-			if data is Dictionary:
-				_cfg = data.get("travel", {})
-				for s: Dictionary in data.get("settlements", []):
-					_centers[s.id] = Vector2i(s.cell[0], s.cell[1])
+		var data: Variant = Lang.json(LAYOUT_PATH)
+		if data is Dictionary:
+			_cfg = data.get("travel", {})
+			for s: Dictionary in data.get("settlements", []):
+				_centers[s.id] = Vector2i(s.cell[0], s.cell[1])
 	return _cfg
 
 static func net(net_id: String) -> Dictionary:
@@ -124,12 +122,12 @@ static func go(tree: SceneTree, net_id: String, from_id: String, to_id: String, 
 	if from_id == to_id or stop_npc(tree, net_id, to_id) == null or not (to_id in net(net_id).get("stops", [])):
 		return "unknown"
 	if not is_open(tree, net_id, to_id):
-		EventBus.toast_requested.emit("Você ainda não conhece o caminho para %s." % stop_name(to_id))
+		EventBus.toast_requested.emit(Lang.t("Você ainda não conhece o caminho para %s.") % stop_name(to_id))
 		return "closed"
 	var inv := _player_inventory(tree)
 	var cost := price(tree, net_id, from_id, to_id)
 	if inv == null or not inv.spend_gold(cost):
-		EventBus.toast_requested.emit("Ouro insuficiente: a viagem custa %d." % cost)
+		EventBus.toast_requested.emit(Lang.t("Ouro insuficiente: a viagem custa %d.") % cost)
 		return "gold"
 	var dest := stop_cell(tree, net_id, to_id)
 	var length := hours(tree, net_id, from_id, to_id)
@@ -179,4 +177,4 @@ static func _arrive(tree: SceneTree, dest: Vector2i, to_id: String, length: floa
 		cam.reset_smoothing()
 	GameClock.advance(length)
 	EventBus.world_event.emit("travel")
-	EventBus.toast_requested.emit("Você chegou: %s, às %s" % [stop_name(to_id), GameClock.clock_text()])
+	EventBus.toast_requested.emit(Lang.t("Você chegou: %s, às %s") % [stop_name(to_id), GameClock.clock_text()])

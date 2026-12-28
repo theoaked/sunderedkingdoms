@@ -23,13 +23,13 @@
 		{
 			"when": "choice:mundo_mesa:publico",
 			"more": [
-				"A banca da Lia tem fila de gente trazendo o caderno velho. Ela paga todo mundo e ainda corrige a conta deles."
+				"A banca da Leah tem fila de gente trazendo o caderno velho. Ela paga todo mundo e ainda corrige a conta deles."
 			]
 		},
 		{
 			"when": "choice:mundo_mesa:reservado",
 			"more": [
-				"A Lia trouxe um peso novo e bateu com ele na Mesa. Estava certo. Ela ficou olhando para você, não para a balança."
+				"A Leah trouxe um peso novo e bateu com ele na Mesa. Estava certo. Ela ficou olhando para você, não para a balança."
 			]
 		}
 	],
@@ -132,7 +132,7 @@
 		{
 			"when": "choice:mundo_vinte_passos:todos",
 			"more": [
-				"O nome do Damásio entrou no acordo. Escrevi na pedra-chave também. Do lado de dentro, onde só a ponte lê."
+				"O nome do Dominic entrou no acordo. Escrevi na pedra-chave também. Do lado de dentro, onde só a ponte lê."
 			]
 		},
 		{
@@ -164,7 +164,7 @@
 		{
 			"when": "choice:mundo_vinte_passos:todos",
 			"lines": [
-				"Tabela nova: “morte em serviço da estrada, andando ou parado”. Mandei a primeira cópia à viúva do Damásio. Ela corrigiu uma vírgula.",
+				"Tabela nova: “morte em serviço da estrada, andando ou parado”. Mandei a primeira cópia à viúva do Dominic. Ela corrigiu uma vírgula.",
 				"Já posso ir embora. Estou esperando a ponte durar mais uma semana, por curiosidade."
 			]
 		},

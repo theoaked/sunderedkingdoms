@@ -14,12 +14,17 @@ class_name GameMap
 @export var map_id: String = "overworld"
 ## Nome mostrado ao jogador na troca de mapa (toast).
 @export var display_name: String = "Cidade"
+## O nome como está nos dados, para o save não depender do idioma.
+var source_name := ""
 ## Dungeon? (o WorldManager manda o player de volta à cidade ao morrer
 ## lá dentro.)
 @export var is_dungeon: bool = false
 
 func _ready() -> void:
 	add_to_group("game_map")
+	source_name = display_name
+	display_name = Lang.t(display_name)
+	Lang.scene(self)
 	var quests := QuestWorld.new()
 	quests.name = "QuestWorld"
 	add_child(quests)

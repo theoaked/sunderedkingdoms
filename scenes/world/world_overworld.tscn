@@ -8495,7 +8495,7 @@ metadata/hunt_site = "toca_lenhafria"
 [node name="NPC_market_carpintaria_bastiao" parent="." instance=ExtResource("2_npc")]
 position = Vector2(464, 432)
 npc_id = "market_carpintaria_bastiao"
-npc_name = "Carpintaria · Tonho"
+npc_name = "Carpintaria · Tony"
 dialogue_id = "market_carpintaria_bastiao"
 shop_id = "market_carpintaria_bastiao"
 metadata/place = "bastiao"
@@ -8503,7 +8503,7 @@ metadata/place = "bastiao"
 [node name="NPC_inn_keeper_bastiao" parent="." instance=ExtResource("2_npc")]
 position = Vector2(-208, 592)
 npc_id = "inn_keeper_bastiao"
-npc_name = "Estalagem · Berta"
+npc_name = "Estalagem · Bertha"
 dialogue_id = "inn_keeper_bastiao"
 metadata/place = "bastiao"
 
@@ -8517,7 +8517,7 @@ metadata/place = "bastiao"
 [node name="NPC_market_couro_bastiao" parent="." instance=ExtResource("2_npc")]
 position = Vector2(-400, -624)
 npc_id = "market_couro_bastiao"
-npc_name = "Couros · Davi"
+npc_name = "Couros · David"
 dialogue_id = "market_couro_bastiao"
 metadata/place = "bastiao"
 
@@ -8577,7 +8577,7 @@ metadata/place = "bastiao"
 [node name="NPC_bastiao_cocheiro" parent="." instance=ExtResource("2_npc")]
 position = Vector2(464, 48)
 npc_id = "bastiao_cocheiro"
-npc_name = "Cocheiro Tomé"
+npc_name = "Cocheiro Thomas"
 dialogue_id = "bastiao_cocheiro_greet"
 metadata/place = "bastiao"
 metadata/travel_net = "cart"
@@ -8587,28 +8587,28 @@ metadata/arrive_cell = Vector2i(14, 2)
 [node name="NPC_bastiao_lia" parent="." instance=ExtResource("2_npc")]
 position = Vector2(272, -144)
 npc_id = "bastiao_lia"
-npc_name = "Costureira Lia"
+npc_name = "Costureira Leah"
 dialogue_id = "bastiao_lia_greet"
 metadata/place = "bastiao"
 
 [node name="NPC_bastiao_nilo" parent="." instance=ExtResource("2_npc")]
 position = Vector2(-304, 208)
 npc_id = "bastiao_nilo"
-npc_name = "Sineiro Nilo"
+npc_name = "Sineiro Niles"
 dialogue_id = "bastiao_nilo_greet"
 metadata/place = "bastiao"
 
 [node name="NPC_bastiao_tito" parent="." instance=ExtResource("2_npc")]
 position = Vector2(496, 240)
 npc_id = "bastiao_tito"
-npc_name = "Aprendiz Tito"
+npc_name = "Aprendiz Titus"
 dialogue_id = "bastiao_tito_greet"
 metadata/place = "bastiao"
 
 [node name="NPC_market_carpintaria_altarrubra" parent="." instance=ExtResource("2_npc")]
 position = Vector2(11024, 336)
 npc_id = "market_carpintaria_altarrubra"
-npc_name = "Carpintaria · Rufo"
+npc_name = "Carpintaria · Rufus"
 dialogue_id = "market_carpintaria_altarrubra"
 shop_id = "market_carpintaria_altarrubra"
 metadata/place = "altarrubra"
@@ -8616,7 +8616,7 @@ metadata/place = "altarrubra"
 [node name="NPC_inn_keeper_altarrubra" parent="." instance=ExtResource("2_npc")]
 position = Vector2(10352, 496)
 npc_id = "inn_keeper_altarrubra"
-npc_name = "Estalagem · Dinis"
+npc_name = "Estalagem · Dennis"
 dialogue_id = "inn_keeper_altarrubra"
 metadata/place = "altarrubra"
 
@@ -8630,14 +8630,14 @@ metadata/place = "altarrubra"
 [node name="NPC_market_couro_altarrubra" parent="." instance=ExtResource("2_npc")]
 position = Vector2(10160, -944)
 npc_id = "market_couro_altarrubra"
-npc_name = "Couros · Íria"
+npc_name = "Couros · Irene"
 dialogue_id = "market_couro_altarrubra"
 metadata/place = "altarrubra"
 
 [node name="NPC_court_altarrubra" parent="." instance=ExtResource("2_npc")]
 position = Vector2(9744, -656)
 npc_id = "court_altarrubra"
-npc_name = "Rainha Dália"
+npc_name = "Rainha Dahlia"
 dialogue_id = "court_altarrubra"
 metadata/place = "altarrubra"
 
@@ -8690,7 +8690,7 @@ metadata/place = "altarrubra"
 [node name="NPC_altarrubra_ferreira" parent="." instance=ExtResource("2_npc")]
 position = Vector2(10704, -144)
 npc_id = "altarrubra_ferreira"
-npc_name = "Ferreira Brasa"
+npc_name = "Ferreira Ember"
 dialogue_id = "altarrubra_ferreira_greet"
 shop_id = "altarrubra_forja"
 metadata/place = "altarrubra"
@@ -8706,7 +8706,7 @@ metadata/place = "altarrubra"
 [node name="NPC_altarrubra_taverneira" parent="." instance=ExtResource("2_npc")]
 position = Vector2(10416, -304)
 npc_id = "altarrubra_taverneira"
-npc_name = "Taverneira Mirta"
+npc_name = "Taverneira Myrtle"
 dialogue_id = "altarrubra_taverneira_greet"
 metadata/place = "altarrubra"
 
@@ -8727,7 +8727,7 @@ metadata/place = "altarrubra"
 [node name="NPC_altarrubra_cocheiro" parent="." instance=ExtResource("2_npc")]
 position = Vector2(10064, -144)
 npc_id = "altarrubra_cocheiro"
-npc_name = "Cocheiro Bento"
+npc_name = "Cocheiro Bennett"
 dialogue_id = "altarrubra_cocheiro_greet"
 metadata/place = "altarrubra"
 metadata/travel_net = "cart"
@@ -8751,14 +8751,14 @@ metadata/place = "altarrubra"
 [node name="NPC_altarrubra_joca" parent="." instance=ExtResource("2_npc")]
 position = Vector2(10864, -48)
 npc_id = "altarrubra_joca"
-npc_name = "Mensageiro Joca"
+npc_name = "Mensageiro Jock"
 dialogue_id = "altarrubra_joca_greet"
 metadata/place = "altarrubra"
 
 [node name="NPC_market_carpintaria_porto_bruma" parent="." instance=ExtResource("2_npc")]
 position = Vector2(20400, 3536)
 npc_id = "market_carpintaria_porto_bruma"
-npc_name = "Carpintaria · Caio"
+npc_name = "Carpintaria · Caleb"
 dialogue_id = "market_carpintaria_porto_bruma"
 shop_id = "market_carpintaria_porto_bruma"
 metadata/place = "porto_bruma"
@@ -8766,28 +8766,28 @@ metadata/place = "porto_bruma"
 [node name="NPC_inn_keeper_porto_bruma" parent="." instance=ExtResource("2_npc")]
 position = Vector2(19728, 3696)
 npc_id = "inn_keeper_porto_bruma"
-npc_name = "Estalagem · Marisol"
+npc_name = "Estalagem · Marigold"
 dialogue_id = "inn_keeper_porto_bruma"
 metadata/place = "porto_bruma"
 
 [node name="NPC_inn_trader_porto_bruma" parent="." instance=ExtResource("2_npc")]
 position = Vector2(19568, 3696)
 npc_id = "inn_trader_porto_bruma"
-npc_name = "Viajante · Duarte"
+npc_name = "Viajante · Duncan"
 dialogue_id = "inn_trader_porto_bruma"
 metadata/place = "porto_bruma"
 
 [node name="NPC_market_couro_porto_bruma" parent="." instance=ExtResource("2_npc")]
 position = Vector2(19536, 2256)
 npc_id = "market_couro_porto_bruma"
-npc_name = "Couros · Téo"
+npc_name = "Couros · Theo"
 dialogue_id = "market_couro_porto_bruma"
 metadata/place = "porto_bruma"
 
 [node name="NPC_court_porto_bruma" parent="." instance=ExtResource("2_npc")]
 position = Vector2(19120, 2544)
 npc_id = "court_porto_bruma"
-npc_name = "Rainha Ondina"
+npc_name = "Rainha Ondine"
 dialogue_id = "court_porto_bruma"
 metadata/place = "porto_bruma"
 
@@ -8840,7 +8840,7 @@ metadata/place = "porto_bruma"
 [node name="NPC_porto_armeiro" parent="." instance=ExtResource("2_npc")]
 position = Vector2(20080, 3056)
 npc_id = "porto_armeiro"
-npc_name = "Armeiro Quilha"
+npc_name = "Armeiro Keeler"
 dialogue_id = "porto_armeiro_greet"
 shop_id = "porto_armas"
 metadata/place = "porto_bruma"
@@ -8848,7 +8848,7 @@ metadata/place = "porto_bruma"
 [node name="NPC_porto_ervanaria" parent="." instance=ExtResource("2_npc")]
 position = Vector2(19824, 3056)
 npc_id = "porto_ervanaria"
-npc_name = "Ervanária Salina"
+npc_name = "Ervanária Selina"
 dialogue_id = "porto_ervanaria_greet"
 shop_id = "porto_ervas"
 metadata/place = "porto_bruma"
@@ -8856,7 +8856,7 @@ metadata/place = "porto_bruma"
 [node name="NPC_porto_taverneiro" parent="." instance=ExtResource("2_npc")]
 position = Vector2(19792, 2896)
 npc_id = "porto_taverneiro"
-npc_name = "Taverneiro Gaivão"
+npc_name = "Taverneiro Gavin"
 dialogue_id = "porto_taverneiro_greet"
 metadata/place = "porto_bruma"
 
@@ -8897,14 +8897,14 @@ metadata/arrive_cell = Vector2i(639, 92)
 [node name="NPC_porto_rui" parent="." instance=ExtResource("2_npc")]
 position = Vector2(20144, 2832)
 npc_id = "porto_rui"
-npc_name = "Faroleiro Rui"
+npc_name = "Faroleiro Roy"
 dialogue_id = "porto_rui_greet"
 metadata/place = "porto_bruma"
 
 [node name="NPC_porto_alda" parent="." instance=ExtResource("2_npc")]
 position = Vector2(19664, 3152)
 npc_id = "porto_alda"
-npc_name = "Escrivã Alda"
+npc_name = "Escrivã Ada"
 dialogue_id = "porto_alda_greet"
 metadata/place = "porto_bruma"
 
@@ -9218,7 +9218,7 @@ metadata/place = "fortefrio"
 [node name="NPC_musgo_mercador" parent="." instance=ExtResource("2_npc")]
 position = Vector2(3312, -3344)
 npc_id = "musgo_mercador"
-npc_name = "Mascate Folhas"
+npc_name = "Mascate Foley"
 dialogue_id = "musgo_mercador_greet"
 shop_id = "vila_floresta"
 metadata/place = "musgo"
@@ -9226,14 +9226,14 @@ metadata/place = "musgo"
 [node name="NPC_musgo_ancia" parent="." instance=ExtResource("2_npc")]
 position = Vector2(3312, -3568)
 npc_id = "musgo_ancia"
-npc_name = "Anciã Raiz"
+npc_name = "Anciã Rowan"
 dialogue_id = "musgo_ancia_greet"
 metadata/place = "musgo"
 
 [node name="NPC_corvos_mercador" parent="." instance=ExtResource("2_npc")]
 position = Vector2(-3632, -2896)
 npc_id = "corvos_mercador"
-npc_name = "Mercador Gralho"
+npc_name = "Mercador Rook"
 dialogue_id = "corvos_mercador_greet"
 shop_id = "vila_floresta"
 metadata/place = "corvos"
@@ -9241,7 +9241,7 @@ metadata/place = "corvos"
 [node name="NPC_corvos_pescadora" parent="." instance=ExtResource("2_npc")]
 position = Vector2(-3632, -3120)
 npc_id = "corvos_pescadora"
-npc_name = "Pescadora Nena"
+npc_name = "Pescadora Nell"
 dialogue_id = "corvos_pescadora_greet"
 metadata/place = "corvos"
 
@@ -9255,7 +9255,7 @@ metadata/place = "corvos"
 [node name="NPC_lenhafria_mercador" parent="." instance=ExtResource("2_npc")]
 position = Vector2(-3408, 2864)
 npc_id = "lenhafria_mercador"
-npc_name = "Lenhador Bruno"
+npc_name = "Lenhador Bruce"
 dialogue_id = "lenhafria_mercador_greet"
 shop_id = "vila_floresta"
 metadata/place = "lenhafria"
@@ -9263,21 +9263,21 @@ metadata/place = "lenhafria"
 [node name="NPC_lenhafria_carreteira" parent="." instance=ExtResource("2_npc")]
 position = Vector2(-3280, 2992)
 npc_id = "lenhafria_carreteira"
-npc_name = "Carreteira Zulmira"
+npc_name = "Carreteira Zinnia"
 dialogue_id = "lenhafria_carreteira_greet"
 metadata/place = "lenhafria"
 
 [node name="NPC_lenhafria_moradora" parent="." instance=ExtResource("2_npc")]
 position = Vector2(-3408, 2640)
 npc_id = "lenhafria_moradora"
-npc_name = "Moradora Clara"
+npc_name = "Moradora Claire"
 dialogue_id = "lenhafria_moradora_greet"
 metadata/place = "lenhafria"
 
 [node name="NPC_trigal_mercador" parent="." instance=ExtResource("2_npc")]
 position = Vector2(6672, -3344)
 npc_id = "trigal_mercador"
-npc_name = "Mercador Joaquim"
+npc_name = "Mercador Jasper"
 dialogue_id = "trigal_mercador_greet"
 shop_id = "vila_planicies"
 metadata/place = "trigal"
@@ -9285,14 +9285,14 @@ metadata/place = "trigal"
 [node name="NPC_trigal_camponesa" parent="." instance=ExtResource("2_npc")]
 position = Vector2(6672, -3568)
 npc_id = "trigal_camponesa"
-npc_name = "Camponesa Rosa"
+npc_name = "Camponesa Rose"
 dialogue_id = "trigal_camponesa_greet"
 metadata/place = "trigal"
 
 [node name="NPC_vau_sereno_mercador" parent="." instance=ExtResource("2_npc")]
 position = Vector2(12208, -3344)
 npc_id = "vau_sereno_mercador"
-npc_name = "Mercadora Lia"
+npc_name = "Mercadora Leah"
 dialogue_id = "vau_sereno_mercador_greet"
 shop_id = "vila_planicies"
 metadata/place = "vau_sereno"
@@ -9307,7 +9307,7 @@ metadata/place = "vau_sereno"
 [node name="NPC_moinho_mercador" parent="." instance=ExtResource("2_npc")]
 position = Vector2(15792, -1200)
 npc_id = "moinho_mercador"
-npc_name = "Moleiro Anselmo"
+npc_name = "Moleiro Anselm"
 dialogue_id = "moinho_mercador_greet"
 shop_id = "vila_planicies"
 metadata/place = "moinho"
@@ -9315,7 +9315,7 @@ metadata/place = "moinho"
 [node name="NPC_moinho_moleira" parent="." instance=ExtResource("2_npc")]
 position = Vector2(15792, -1424)
 npc_id = "moinho_moleira"
-npc_name = "Moleira Dalva"
+npc_name = "Moleira Dawn"
 dialogue_id = "moinho_moleira_greet"
 metadata/place = "moinho"
 
@@ -9329,7 +9329,7 @@ metadata/place = "moinho"
 [node name="NPC_ponte_mercador" parent="." instance=ExtResource("2_npc")]
 position = Vector2(7408, 2640)
 npc_id = "ponte_mercador"
-npc_name = "Mercador Teodoro"
+npc_name = "Mercador Theodore"
 dialogue_id = "ponte_mercador_greet"
 shop_id = "vila_planicies"
 metadata/place = "ponte"
@@ -9344,7 +9344,7 @@ metadata/place = "ponte"
 [node name="NPC_cruz_mercador" parent="." instance=ExtResource("2_npc")]
 position = Vector2(14832, 2000)
 npc_id = "cruz_mercador"
-npc_name = "Mercadora Vânia"
+npc_name = "Mercadora Vanessa"
 dialogue_id = "cruz_mercador_greet"
 shop_id = "vila_planicies"
 metadata/place = "cruz"
@@ -9359,14 +9359,14 @@ metadata/place = "cruz"
 [node name="NPC_cruz_guarda" parent="." instance=ExtResource("2_npc")]
 position = Vector2(14960, 2096)
 npc_id = "cruz_guarda"
-npc_name = "Guarda Paulo"
+npc_name = "Guarda Paul"
 dialogue_id = "cruz_guarda_greet"
 metadata/place = "cruz"
 
 [node name="NPC_campo_ossos_mercador" parent="." instance=ExtResource("2_npc")]
 position = Vector2(17712, 6480)
 npc_id = "campo_ossos_mercador"
-npc_name = "Mercador Osvaldo"
+npc_name = "Mercador Oswald"
 dialogue_id = "campo_ossos_mercador_greet"
 shop_id = "vila_planicies"
 metadata/place = "campo_ossos"
@@ -9374,7 +9374,7 @@ metadata/place = "campo_ossos"
 [node name="NPC_campo_ossos_coveiro" parent="." instance=ExtResource("2_npc")]
 position = Vector2(17712, 6256)
 npc_id = "campo_ossos_coveiro"
-npc_name = "Coveira Ágata"
+npc_name = "Coveira Agatha"
 dialogue_id = "campo_ossos_coveiro_greet"
 metadata/place = "campo_ossos"
 
@@ -9441,7 +9441,7 @@ metadata/place = "escorpiao"
 [node name="NPC_escorpiao_cacadora" parent="." instance=ExtResource("2_npc")]
 position = Vector2(12432, 4976)
 npc_id = "escorpiao_cacadora"
-npc_name = "Caçadora Dália"
+npc_name = "Caçadora Dahlia"
 dialogue_id = "escorpiao_cacadora_greet"
 metadata/place = "escorpiao"
 
@@ -9522,21 +9522,21 @@ metadata/place = "lareira"
 [node name="NPC_stable_bastiao" parent="." instance=ExtResource("2_npc")]
 position = Vector2(-1520, -1104)
 npc_id = "stable_bastiao"
-npc_name = "Haras · Joca"
+npc_name = "Haras · Jock"
 dialogue_id = "stable_bastiao"
 metadata/place = "bastiao"
 
 [node name="NPC_stable_altarrubra" parent="." instance=ExtResource("2_npc")]
 position = Vector2(9072, -464)
 npc_id = "stable_altarrubra"
-npc_name = "Coudelaria · Dona Isaura"
+npc_name = "Coudelaria · Dona Isadora"
 dialogue_id = "stable_altarrubra"
 metadata/place = "altarrubra"
 
 [node name="NPC_stable_porto_bruma" parent="." instance=ExtResource("2_npc")]
 position = Vector2(18448, 2928)
 npc_id = "stable_porto_bruma"
-npc_name = "Estrebaria · Tadeu"
+npc_name = "Estrebaria · Thaddeus"
 dialogue_id = "stable_porto_bruma"
 metadata/place = "porto_bruma"
 
@@ -9557,7 +9557,7 @@ metadata/place = "fortefrio"
 [node name="NPC_stable_musgo" parent="." instance=ExtResource("2_npc")]
 position = Vector2(4240, -3536)
 npc_id = "stable_musgo"
-npc_name = "Haras · Benta"
+npc_name = "Haras · Bernice"
 dialogue_id = "stable_musgo"
 metadata/place = "musgo"
 
@@ -9571,14 +9571,14 @@ metadata/place = "lenhafria"
 [node name="NPC_stable_moinho" parent="." instance=ExtResource("2_npc")]
 position = Vector2(15824, -1808)
 npc_id = "stable_moinho"
-npc_name = "Haras · Zeferino"
+npc_name = "Haras · Zachary"
 dialogue_id = "stable_moinho"
 metadata/place = "moinho"
 
 [node name="NPC_stable_vau_sereno" parent="." instance=ExtResource("2_npc")]
 position = Vector2(12208, -3856)
 npc_id = "stable_vau_sereno"
-npc_name = "Coudelaria · Mirela"
+npc_name = "Coudelaria · Muriel"
 dialogue_id = "stable_vau_sereno"
 metadata/place = "vau_sereno"
 
@@ -9613,14 +9613,14 @@ metadata/place = "lareira"
 [node name="NPC_inn_keeper_musgo" parent="." instance=ExtResource("2_npc")]
 position = Vector2(3376, -3920)
 npc_id = "inn_keeper_musgo"
-npc_name = "Taverna · Iraci"
+npc_name = "Taverna · Irma"
 dialogue_id = "inn_keeper_musgo"
 metadata/place = "musgo"
 
 [node name="NPC_musgo_cocheiro" parent="." instance=ExtResource("2_npc")]
 position = Vector2(3472, -3824)
 npc_id = "musgo_cocheiro"
-npc_name = "Cocheiro Jacó"
+npc_name = "Cocheiro Jacob"
 dialogue_id = "musgo_cocheiro_greet"
 metadata/place = "musgo"
 metadata/travel_net = "cart"
@@ -9637,7 +9637,7 @@ metadata/place = "corvos"
 [node name="NPC_corvos_cocheiro" parent="." instance=ExtResource("2_npc")]
 position = Vector2(-3472, -2320)
 npc_id = "corvos_cocheiro"
-npc_name = "Cocheira Marta"
+npc_name = "Cocheira Martha"
 dialogue_id = "corvos_cocheiro_greet"
 metadata/place = "corvos"
 metadata/travel_net = "cart"
@@ -9647,14 +9647,14 @@ metadata/arrive_cell = Vector2i(-109, -72)
 [node name="NPC_inn_keeper_lenhafria" parent="." instance=ExtResource("2_npc")]
 position = Vector2(-2448, 2576)
 npc_id = "inn_keeper_lenhafria"
-npc_name = "Taverna · Amélia"
+npc_name = "Taverna · Amelia"
 dialogue_id = "inn_keeper_lenhafria"
 metadata/place = "lenhafria"
 
 [node name="NPC_lenhafria_cocheiro" parent="." instance=ExtResource("2_npc")]
 position = Vector2(-2352, 2672)
 npc_id = "lenhafria_cocheiro"
-npc_name = "Cocheiro Leôncio"
+npc_name = "Cocheiro Leon"
 dialogue_id = "lenhafria_cocheiro_greet"
 metadata/place = "lenhafria"
 metadata/travel_net = "cart"
@@ -9664,14 +9664,14 @@ metadata/arrive_cell = Vector2i(-74, 84)
 [node name="NPC_inn_keeper_trigal" parent="." instance=ExtResource("2_npc")]
 position = Vector2(6000, -3600)
 npc_id = "inn_keeper_trigal"
-npc_name = "Taverna · Adelina"
+npc_name = "Taverna · Adeline"
 dialogue_id = "inn_keeper_trigal"
 metadata/place = "trigal"
 
 [node name="NPC_trigal_cocheiro" parent="." instance=ExtResource("2_npc")]
 position = Vector2(6096, -3504)
 npc_id = "trigal_cocheiro"
-npc_name = "Cocheiro Firmino"
+npc_name = "Cocheiro Finley"
 dialogue_id = "trigal_cocheiro_greet"
 metadata/place = "trigal"
 metadata/travel_net = "cart"
@@ -9681,14 +9681,14 @@ metadata/arrive_cell = Vector2i(190, -109)
 [node name="NPC_inn_keeper_vau_sereno" parent="." instance=ExtResource("2_npc")]
 position = Vector2(11664, -3920)
 npc_id = "inn_keeper_vau_sereno"
-npc_name = "Taverna · Celina"
+npc_name = "Taverna · Celine"
 dialogue_id = "inn_keeper_vau_sereno"
 metadata/place = "vau_sereno"
 
 [node name="NPC_vau_sereno_cocheiro" parent="." instance=ExtResource("2_npc")]
 position = Vector2(11760, -3824)
 npc_id = "vau_sereno_cocheiro"
-npc_name = "Cocheiro Matias"
+npc_name = "Cocheiro Matthias"
 dialogue_id = "vau_sereno_cocheiro_greet"
 metadata/place = "vau_sereno"
 metadata/travel_net = "cart"
@@ -9698,14 +9698,14 @@ metadata/arrive_cell = Vector2i(367, -119)
 [node name="NPC_inn_keeper_moinho" parent="." instance=ExtResource("2_npc")]
 position = Vector2(15120, -1552)
 npc_id = "inn_keeper_moinho"
-npc_name = "Taverna · Eulália"
+npc_name = "Taverna · Eula"
 dialogue_id = "inn_keeper_moinho"
 metadata/place = "moinho"
 
 [node name="NPC_moinho_cocheiro" parent="." instance=ExtResource("2_npc")]
 position = Vector2(15216, -1456)
 npc_id = "moinho_cocheiro"
-npc_name = "Cocheiro Damião"
+npc_name = "Cocheiro Damian"
 dialogue_id = "moinho_cocheiro_greet"
 metadata/place = "moinho"
 metadata/travel_net = "cart"
@@ -9715,14 +9715,14 @@ metadata/arrive_cell = Vector2i(475, -45)
 [node name="NPC_inn_keeper_ponte" parent="." instance=ExtResource("2_npc")]
 position = Vector2(7248, 2064)
 npc_id = "inn_keeper_ponte"
-npc_name = "Taverna · Perpétua"
+npc_name = "Taverna · Penelope"
 dialogue_id = "inn_keeper_ponte"
 metadata/place = "ponte"
 
 [node name="NPC_ponte_cocheiro" parent="." instance=ExtResource("2_npc")]
 position = Vector2(7344, 2160)
 npc_id = "ponte_cocheiro"
-npc_name = "Cocheiro Zeca"
+npc_name = "Cocheiro Zeke"
 dialogue_id = "ponte_cocheiro_greet"
 metadata/place = "ponte"
 metadata/travel_net = "cart"
@@ -9732,14 +9732,14 @@ metadata/arrive_cell = Vector2i(229, 68)
 [node name="NPC_inn_keeper_cruz" parent="." instance=ExtResource("2_npc")]
 position = Vector2(14128, 1840)
 npc_id = "inn_keeper_cruz"
-npc_name = "Taverna · Valdemar"
+npc_name = "Taverna · Walter"
 dialogue_id = "inn_keeper_cruz"
 metadata/place = "cruz"
 
 [node name="NPC_cruz_cocheiro" parent="." instance=ExtResource("2_npc")]
 position = Vector2(14224, 1936)
 npc_id = "cruz_cocheiro"
-npc_name = "Cocheira Noêmia"
+npc_name = "Cocheira Naomi"
 dialogue_id = "cruz_cocheiro_greet"
 metadata/place = "cruz"
 metadata/travel_net = "cart"
@@ -9749,7 +9749,7 @@ metadata/arrive_cell = Vector2i(444, 61)
 [node name="NPC_inn_keeper_campo_ossos" parent="." instance=ExtResource("2_npc")]
 position = Vector2(17552, 5904)
 npc_id = "inn_keeper_campo_ossos"
-npc_name = "Taverna · Baltazar"
+npc_name = "Taverna · Barnaby"
 dialogue_id = "inn_keeper_campo_ossos"
 metadata/place = "campo_ossos"
 
@@ -9800,7 +9800,7 @@ metadata/arrive_cell = Vector2i(37, 221)
 [node name="NPC_inn_keeper_duna" parent="." instance=ExtResource("2_npc")]
 position = Vector2(9104, 6928)
 npc_id = "inn_keeper_duna"
-npc_name = "Taverna · Zuleica"
+npc_name = "Taverna · Zuleika"
 dialogue_id = "inn_keeper_duna"
 metadata/place = "duna"
 
@@ -9909,7 +9909,7 @@ metadata/place = "field"
 [node name="NPC_trilha_bia" parent="." instance=ExtResource("2_npc")]
 position = Vector2(-1296, -3376)
 npc_id = "trilha_bia"
-npc_name = "Batedora Bia"
+npc_name = "Batedora Bea"
 dialogue_id = "trilha_bia_greet"
 metadata/place = "field"
 
@@ -9923,7 +9923,7 @@ metadata/place = "field"
 [node name="NPC_estrada_raul" parent="." instance=ExtResource("2_npc")]
 position = Vector2(13936, 1008)
 npc_id = "estrada_raul"
-npc_name = "Tropeiro Raul"
+npc_name = "Tropeiro Ralph"
 dialogue_id = "estrada_raul_greet"
 metadata/place = "field"
 
@@ -9979,7 +9979,7 @@ metadata/place = "field"
 [node name="NPC_cratera_iris" parent="." instance=ExtResource("2_npc")]
 position = Vector2(18320, -6352)
 npc_id = "cratera_iris"
-npc_name = "Astrônoma Íris"
+npc_name = "Astrônoma Iris"
 dialogue_id = "cratera_iris_greet"
 metadata/place = "field"
 

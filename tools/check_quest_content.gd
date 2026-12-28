@@ -250,7 +250,7 @@ func _built(id: String, step: Dictionary) -> bool:
 	return is_same(_quest_world().state_of(id).get("step"), step)
 
 func _play(id: String) -> void:
-	# O trono vazio se passa na regência; a lembrança de Dália, só em save antigo.
+	# O trono vazio se passa na regência; a lembrança de Dahlia, só em save antigo.
 	if id.begins_with("trono_"):
 		root.get_node("Story").legacy_crown = id == "trono_memoria"
 		log_._state.erase("trono_8")  # outra missão pode tê-la dado como feita

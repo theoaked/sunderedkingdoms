@@ -19,7 +19,7 @@ static func cast(caster: Node, spell: Dictionary, stats: Node, _dir: Vector2, ta
 	var t := U.pick_target(caster as Node2D, target, float(spell.get("range", 240.0)))
 	if t == null:
 		U.refund(caster, stats, spell)
-		U.toast("Nenhum alvo ao alcance.")
+		U.toast(Lang.t("Nenhum alvo ao alcance."))
 		return
 	var col := U.color_of(d.get("color", []), Color(0.6, 0.2, 0.8))
 	var me := (caster as Node2D).global_position

@@ -1,6 +1,6 @@
 extends "res://tools/check_menu_v8.gd"
 ## Oficina de Duna Partida (docs/plano_expansao_mundo_e_cacadas.md, seção 8):
-##  - Baltar (market_couro_duna) atende em Duna; Davi assume o Bastião;
+##  - Baltar (market_couro_duna) atende em Duna; David assume o Bastião;
 ##  - 70, 80 e 100 espaços, com reforços comprados em cidades diferentes;
 ##  - com 80 espaços, os outros coureiros indicam Duna e só Baltar tem o contrato;
 ##  - saves antigos: missão aceita, bolsa na mochila, bolsa no banco e entrega feita.
@@ -95,7 +95,7 @@ func _check_place() -> void:
 		made.position = _npc("duna_pastora").position + Vector2(96, 0)
 		_wm.get_current_map().add_child(made)
 	_check(_npc(MASTER).npc_name == "Coureiro Baltar", "Baltar em Duna")
-	_check(_npc("market_couro_bastiao").npc_name.contains("Davi"), "Davi no Bastião")
+	_check(_npc("market_couro_bastiao").npc_name.contains("David"), "David no Bastião")
 	var layout: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/world_layout.json"))
 	var plaza := Vector2i.ZERO
 	for s: Dictionary in layout.settlements:
@@ -130,7 +130,7 @@ func _check_shop() -> void:
 	_check(inv.slots.size() == 70, "70 espaços somados em cinco cidades")
 	_check(not _log.is_available(QUEST) and not _log.start_quest(QUEST), "contrato fechado com 70")
 	_check(_choices()[0].contains("Ampliar mochila"), "Baltar vende o último reforço")
-	_check(_talk("market_couro_bastiao").contains("Baltar seguiu com as caravanas"), "Davi explica a mudança")
+	_check(_talk("market_couro_bastiao").contains("Baltar seguiu com as caravanas"), "David explica a mudança")
 	_check(_npc("market_couro_bastiao").get_interact_label() == "Ampliar mochila", "rótulo da compra")
 	_buy("market_couro_bastiao")
 	_check(inv.slots.size() == 80 and inv.gold == 2000 and not inv.expand_bag(), "limite de 80, seis compras")

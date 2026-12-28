@@ -177,7 +177,7 @@
 	},
 	"bastiao_rute_dentro": {
 		"lines": [
-			"Segui a voz da Bia por meia légua. No fim eu já sabia que não era ela. Ela nunca pede por favor."
+			"Segui a voz da Bea por meia légua. No fim eu já sabia que não era ela. Ela nunca pede por favor."
 		],
 		"choices": [
 			{
@@ -199,7 +199,7 @@
 	},
 	"bastiao_rute_guilda": {
 		"lines": [
-			"O Ivo está de pé no quarto da Berta e reclama da sopa. Os aprendizes já pediram para voltar à escala.",
+			"O Ivo está de pé no quarto da Bertha e reclama da sopa. Os aprendizes já pediram para voltar à escala.",
 			"Eu disse que sim, desde que respondam o que o cozinheiro queimou."
 		],
 		"choices": [
@@ -212,7 +212,7 @@
 	"bastiao_viuva": {
 		"lines": [
 			"Trouxe o meu banco. A fila é comprida e cada uma leva o tempo que quer.",
-			"Tião morreu em setembro. Recebi até março. Eu sabia, e comprei farinha. Pode escrever com essas palavras."
+			"Tim morreu em setembro. Recebi até março. Eu sabia, e comprei farinha. Pode escrever com essas palavras."
 		],
 		"choices": [
 			{
@@ -236,7 +236,7 @@
 	"bastiao_silvo_preso": {
 		"lines": [
 			"O juiz ainda não sabe para onde me mandar. Pedi este lugar. Os cães precisam de quem saiba o nome deles.",
-			"A Senhora comeu hoje. Conte para a Bia. Não, não conte. Diga só que ela comeu."
+			"A Senhora comeu hoje. Conte para a Bea. Não, não conte. Diga só que ela comeu."
 		],
 		"choices": [
 			{

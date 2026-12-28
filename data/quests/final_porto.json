@@ -3,14 +3,14 @@
 		"name": "O Tribunal da Baixa-Mar",
 		"description": "Sopre o apito do rei no velho pesqueiro, a nordeste do Porto, e desça com a maré até o tribunal onde três barcos ainda esperam resposta.",
 		"giver_npc_id": "court_porto_bruma",
-		"return_to": "Rainha Ondina, Porto da Bruma",
+		"return_to": "Rainha Ondine, Porto da Bruma",
 		"requires": "court_porto_bruma_6",
 		"offer": [
 			"Este apito é de piloto da casa. Meu pai o levava no pescoço quando ia pescar, e voltava com ele e sem peixe.",
-			"Sopre-o no velho pesqueiro. Se a água baixar, vai aparecer uma escada. Alda desce atrás de você: o que houver lá embaixo precisa ser escrito sem borrar."
+			"Sopre-o no velho pesqueiro. Se a água baixar, vai aparecer uma escada. Ada desce atrás de você: o que houver lá embaixo precisa ser escrito sem borrar."
 		],
 		"done": [
-			"Alda escreveu o nome do meu pai no segundo livro. Pedi que deixasse espaço para os outros.",
+			"Ada escreveu o nome do meu pai no segundo livro. Pedi que deixasse espaço para os outros.",
 			"A luz nova fica sobre a janela do meu quarto. Quando alguém precisar acendê-la, que me acorde. Já avisei os guardas, o cozinheiro e, agora, você."
 		],
 		"steps": [
@@ -68,7 +68,7 @@
 						],
 						"label": "Baú do Boa Esperança",
 						"lines": [
-							"Um lenço com dois nós. Na barra, bordado às pressas: “Nilda, já volto”."
+							"Um lenço com dois nós. Na barra, bordado às pressas: “Nelda, já volto”."
 						],
 						"ambush": {
 							"mob": "porto_naufrago",
@@ -81,9 +81,9 @@
 							54,
 							26
 						],
-						"label": "Armário do Dona Marta",
+						"label": "Armário do Dona Martha",
 						"lines": [
-							"Uma colher de pau com um nome queimado no cabo: Baltasar. A concha está gasta de um lado só."
+							"Uma colher de pau com um nome queimado no cabo: Balthazar. A concha está gasta de um lado só."
 						]
 					},
 					{
@@ -108,7 +108,7 @@
 				"map": "fin_baixa_mar",
 				"kind": "letters",
 				"verb": "Ler",
-				"text": "Leia na mesa de Alda os registros que Ágata mandou",
+				"text": "Leia na mesa de Ada os registros que Agatha mandou",
 				"if": "choice:court_porto_bruma_4:liberar",
 				"points": [
 					{
@@ -116,9 +116,9 @@
 							8,
 							17
 						],
-						"label": "Registros da Coveira Ágata",
+						"label": "Registros da Coveira Agatha",
 						"lines": [
-							"Ágata anotou, ao lado de cada doente, quem perguntou por ele: a irmã Nilda, a mulher Jacinta, uma menina com cinco irmãos atrás.",
+							"Agatha anotou, ao lado de cada doente, quem perguntou por ele: a irmã Nelda, a mulher Jocelyn, uma menina com cinco irmãos atrás.",
 							"“Piloto” aparece três vezes na mesma noite, com três idades. Não era um homem. Era um título, e passava adiante com o apito."
 						]
 					}
@@ -129,7 +129,7 @@
 				"map": "fin_baixa_mar",
 				"kind": "letters",
 				"verb": "Ler",
-				"text": "Leia na mesa de Alda o manifesto fiscal",
+				"text": "Leia na mesa de Ada o manifesto fiscal",
 				"if": "!choice:court_porto_bruma_4:liberar",
 				"points": [
 					{
@@ -139,7 +139,7 @@
 						],
 						"label": "Manifesto fiscal",
 						"lines": [
-							"O fiscal anotava tudo o que pagava cais, até gente. Beliche 3, no Boa Esperança. Beliche 7, no Dona Marta. Beliche 12, no Volto Já.",
+							"O fiscal anotava tudo o que pagava cais, até gente. Beliche 3, no Boa Esperança. Beliche 7, no Dona Martha. Beliche 12, no Volto Já.",
 							"“Piloto” aparece três vezes na mesma noite, com três idades. Não era um homem. Era um título, e passava adiante com o apito."
 						]
 					}
@@ -149,11 +149,11 @@
 				"type": "talk",
 				"map": "fin_baixa_mar",
 				"target": "porto_alda_tribunal",
-				"target_name": "Escrivã Alda (Banco das famílias)",
+				"target_name": "Escrivã Ada (Banco das famílias)",
 				"ask": "Entregar os pertences",
 				"lines": [
 					"Pus os bancos em fila. Vou ler um nome por vez, devagar. Quem ouve precisa de tempo para responder.",
-					"Inácio Severo, do Boa Esperança. Depois Baltasar Prado, do Dona Marta. Por último José, do Volto Já."
+					"Ignatius Severn, do Boa Esperança. Depois Balthazar Pryor, do Dona Martha. Por último Joseph, do Volto Já."
 				],
 				"reply": "Pode ler."
 			},
@@ -162,10 +162,10 @@
 				"map": "fin_baixa_mar",
 				"kind": "seat",
 				"verb": "Devolver",
-				"text": "Devolva cada pertence, na ordem em que Alda lê os nomes",
+				"text": "Devolva cada pertence, na ordem em que Ada lê os nomes",
 				"hold": 0.8,
 				"ordered": true,
-				"wrong": "Alda para de ler. “Esse nome ainda não chegou.” Ela volta à primeira linha.",
+				"wrong": "Ada para de ler. “Esse nome ainda não chegou.” Ela volta à primeira linha.",
 				"if": "choice:court_porto_bruma_4:liberar",
 				"points": [
 					{
@@ -173,9 +173,9 @@
 							24,
 							19
 						],
-						"label": "Nilda, irmã de Inácio",
+						"label": "Nelda, irmã de Ignatius",
 						"lines": [
-							"“Inácio Severo.” Nilda desfaz um dos dois nós do lenço. “O outro eu desfaço em casa.”"
+							"“Ignatius Severn.” Nelda desfaz um dos dois nós do lenço. “O outro eu desfaço em casa.”"
 						]
 					},
 					{
@@ -183,9 +183,9 @@
 							31,
 							20
 						],
-						"label": "Jacinta, mulher de Baltasar",
+						"label": "Jocelyn, mulher de Balthazar",
 						"lines": [
-							"“Baltasar Prado.” Jacinta segura a colher pelo lado gasto. “Canhoto. Nunca aprendeu a servir sem derramar.”"
+							"“Balthazar Pryor.” Jocelyn segura a colher pelo lado gasto. “Canhoto. Nunca aprendeu a servir sem derramar.”"
 						]
 					},
 					{
@@ -193,9 +193,9 @@
 							37,
 							19
 						],
-						"label": "A menina da casa verde, filha de José",
+						"label": "A menina da casa verde, filha de Joseph",
 						"lines": [
-							"“José.” A menina da casa verde conta os riscos do gancho com o dedo. Dá seis. Ela conta de novo, em voz alta, para o banco inteiro ouvir."
+							"“Joseph.” A menina da casa verde conta os riscos do gancho com o dedo. Dá seis. Ela conta de novo, em voz alta, para o banco inteiro ouvir."
 						]
 					}
 				]
@@ -205,10 +205,10 @@
 				"map": "fin_baixa_mar",
 				"kind": "seat",
 				"verb": "Devolver",
-				"text": "Devolva cada pertence, na ordem em que Alda lê os nomes",
+				"text": "Devolva cada pertence, na ordem em que Ada lê os nomes",
 				"hold": 0.8,
 				"ordered": true,
-				"wrong": "Alda para de ler. “Esse nome ainda não chegou.” Ela volta à primeira linha.",
+				"wrong": "Ada para de ler. “Esse nome ainda não chegou.” Ela volta à primeira linha.",
 				"if": "!choice:court_porto_bruma_4:liberar",
 				"points": [
 					{
@@ -218,7 +218,7 @@
 						],
 						"label": "Banco do beliche 3",
 						"lines": [
-							"“Inácio Severo.” Nilda desfaz um dos dois nós do lenço. “O outro eu desfaço em casa.”"
+							"“Ignatius Severn.” Nelda desfaz um dos dois nós do lenço. “O outro eu desfaço em casa.”"
 						]
 					},
 					{
@@ -228,7 +228,7 @@
 						],
 						"label": "Banco do beliche 7",
 						"lines": [
-							"“Baltasar Prado.” Jacinta segura a colher pelo lado gasto. “Canhoto. Nunca aprendeu a servir sem derramar.”"
+							"“Balthazar Pryor.” Jocelyn segura a colher pelo lado gasto. “Canhoto. Nunca aprendeu a servir sem derramar.”"
 						]
 					},
 					{
@@ -238,7 +238,7 @@
 						],
 						"label": "Banco do beliche 12",
 						"lines": [
-							"“José.” A menina da casa verde conta os riscos do gancho com o dedo. Dá seis. Ela conta de novo, em voz alta, para o banco inteiro ouvir."
+							"“Joseph.” A menina da casa verde conta os riscos do gancho com o dedo. Dá seis. Ela conta de novo, em voz alta, para o banco inteiro ouvir."
 						]
 					}
 				]
@@ -260,8 +260,8 @@
 				"type": "choice",
 				"map": "fin_baixa_mar",
 				"target": "porto_ondina_tribunal",
-				"target_name": "Rainha Ondina (Câmara da quarentena)",
-				"text": "Decida com Ondina o que fazer com o depoimento do rei",
+				"target_name": "Rainha Ondine (Câmara da quarentena)",
+				"text": "Decida com Ondine o que fazer com o depoimento do rei",
 				"ask": "Ler o depoimento do rei",
 				"lines": [
 					"Meu pai deixou tudo escrito. Os três barcos parados lá fora. A ordem de volta que ninguém ouviu. A luz da minha janela batendo no mar.",
@@ -279,7 +279,7 @@
 						"id": "familias",
 						"label": "Os nomes são das famílias.",
 						"reply": [
-							"Então Alda fecha essa página. Quem esperou lê primeiro, em casa, com a porta fechada se quiser."
+							"Então Ada fecha essa página. Quem esperou lê primeiro, em casa, com a porta fechada se quiser."
 						]
 					}
 				]
@@ -302,9 +302,9 @@
 	},
 	"final_guilda_porto_bruma": {
 		"name": "A Enfermaria à Deriva",
-		"description": "Siga com Marejada as boias sob o cais até o casco escondido, tire de lá os passageiros dados como mortos e descubra quem comprava a lista.",
+		"description": "Siga com Maren as boias sob o cais até o casco escondido, tire de lá os passageiros dados como mortos e descubra quem comprava a lista.",
 		"giver_npc_id": "porto_marejada",
-		"return_to": "Navegadora Marejada, cais do Porto da Bruma",
+		"return_to": "Navegadora Maren, cais do Porto da Bruma",
 		"requires": "market_guilda_porto_bruma_6",
 		"offer": [
 			"Três famílias pediram para abrir o mesmo nó. Lá dentro só tem uma estrela. O primeiro ponto dela é meu, de quando eu ainda furava o dedo.",
@@ -393,7 +393,7 @@
 						"ambush": {
 							"mob": "porto_cacador",
 							"count": 2,
-							"cry": "Os caçadores da Gancho acharam o porão!"
+							"cry": "Os caçadores da Hooke acharam o porão!"
 						}
 					},
 					{
@@ -430,7 +430,7 @@
 							"Nove andam. Quatro vão de maca."
 						],
 						"reply": [
-							"Marejada amarra o próprio casaco na primeira maca. “Para o vento não acordar ninguém.”"
+							"Maren amarra o próprio casaco na primeira maca. “Para o vento não acordar ninguém.”"
 						]
 					},
 					{
@@ -445,7 +445,7 @@
 							"Nove andam. Quatro vão de maca."
 						],
 						"reply": [
-							"Marejada tira as botas. “Se a bomba parar, a gente nada. Então ela não para.”"
+							"Maren tira as botas. “Se a bomba parar, a gente nada. Então ela não para.”"
 						]
 					}
 				]
@@ -575,10 +575,10 @@
 				"type": "talk",
 				"map": "fin_enfermaria",
 				"target": "porto_iara_bordo",
-				"target_name": "Iara (camarote da proa)",
+				"target_name": "Iona (camarote da proa)",
 				"ask": "Perguntar pelos nomes",
 				"lines": [
-					"O Corretor vendia a lista por três sacos de prata. Lídia quer o nome dela de volta, com sobrenome e tudo. Amaro prefere o novo: já se acostumou a ser Cosme.",
+					"O Corretor vendia a lista por três sacos de prata. Lydia quer o nome dela de volta, com sobrenome e tudo. Amory prefere o novo: já se acostumou a ser Cosmo.",
 					"Eu ainda não sei. Posso ficar um tempo sem nenhum? É a primeira vez que ninguém está comprando."
 				],
 				"reply": "Fique o tempo que quiser."
@@ -603,7 +603,7 @@
 		"name": "O registro das rotas",
 		"description": "Descubra de quem é a letra do registro achado no leme da Enfermaria e escolha quem vai guardá-lo.",
 		"giver_npc_id": "porto_marejada",
-		"return_to": "Navegadora Marejada, cais do Porto da Bruma",
+		"return_to": "Navegadora Maren, cais do Porto da Bruma",
 		"requires": "final_guilda_porto_bruma",
 		"offer": [
 			"Isto estava no forro do leme: o registro das rotas. Cada trecho, cada piloto, cada porta que abria de noite.",
@@ -636,7 +636,7 @@
 			{
 				"type": "talk",
 				"target": "porto_marejada",
-				"target_name": "Navegadora Marejada (cais)",
+				"target_name": "Navegadora Maren (cais)",
 				"ask": "Mostrar a letra",
 				"lines": [
 					"Conheço esse P. Ele fazia a perna torta em tudo, até no meu nome. É do meu pai.",
@@ -677,7 +677,7 @@
 						"kind": "letters",
 						"verb": "Repartir as páginas",
 						"lines": [
-							"Teles, Moura e Lemos esperam com três envelopes vazios. Quem guarda o registro decide quem atravessa."
+							"Telfer, Moore e Lowe esperam com três envelopes vazios. Quem guarda o registro decide quem atravessa."
 						],
 						"reply": [
 							"Nove páginas para cada casa. Nenhuma travessia sai sem as três na mesma mesa."

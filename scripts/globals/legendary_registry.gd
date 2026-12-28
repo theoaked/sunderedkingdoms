@@ -102,7 +102,7 @@ func deserialize(data) -> void:
 func _on_item_picked_up(item_id: String, _amount: int) -> void:
 	if ItemDB.is_legendary(item_id):
 		mark_found(item_id)
-		EventBus.toast_requested.emit("Item lendário: %s!" % String(ItemDB.get_item(item_id).get("name", item_id)))
+		EventBus.toast_requested.emit(Lang.t("Item lendário: %s!") % String(ItemDB.get_item(item_id).get("name", item_id)))
 
 func _on_equipment_changed(_slot: String, _item_id: String) -> void:
 	refresh_player_passives()

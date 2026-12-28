@@ -59,10 +59,10 @@ const LABEL_SCALE := 7.0
 const HOVER := 11.0
 ## Letra da legenda, que tem uma linha por ícone (MapIcons.NAMES).
 const LEGEND_FONT := 13
-const BIOME_NAMES := {
+static var BIOME_NAMES := Lang.dict({
 	"forest": "Floresta", "plains": "Planícies", "desert": "Deserto",
 	"snow": "Neve", "cataclysm": "Cataclismo",
-}
+})
 
 var zoom: float = 1.0
 ## Centro da vista em coordenadas da imagem (células a partir de `_origin`).
@@ -135,7 +135,7 @@ func attach_menu(menu: Node) -> void:
 	_menu = menu
 	_content.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_content.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	_hint.text = HINT
+	_hint.text = Lang.t(HINT)
 	if visible:
 		hide()
 		UIPause.release(self)
@@ -146,7 +146,7 @@ func can_show_tab() -> bool:
 	return g != null and g.tile_set != null
 
 func tab_unavailable_reason() -> String:
-	return "Sem mapa para mostrar aqui."
+	return Lang.t("Sem mapa para mostrar aqui.")
 
 func on_tab_shown() -> void:
 	_prepare()
@@ -234,7 +234,7 @@ func open() -> void:
 	if visible or UIPause.is_blocked(self):
 		return
 	if not _prepare():
-		EventBus.toast_requested.emit("Sem mapa para mostrar aqui.")
+		EventBus.toast_requested.emit(Lang.t("Sem mapa para mostrar aqui."))
 		return
 	show()
 	UIPause.acquire(self)
@@ -355,10 +355,10 @@ func _prepare() -> bool:
 	var map := tree.root.get_node_or_null("WorldManager")
 	var cur: Node = map.get_current_map() if map and map.has_method("get_current_map") else null
 	var title := String(cur.get("display_name")) if cur and cur.get("display_name") != null else _map_id
-	_title.text = "Mapa — %s" % title
-	_info.text = "Explorado: %d%%" % int(round(MapFog.revealed_ratio(_map_id) * 100.0))
+	_title.text = Lang.t("Mapa — %s") % title
+	_info.text = Lang.t("Explorado: %d%%") % int(round(MapFog.revealed_ratio(_map_id) * 100.0))
 	if DebugMode.reveal_map:
-		_info.text += " · Mapa revelado"
+		_info.text += Lang.t(" · Mapa revelado")
 	return true
 
 func _refresh_fog() -> void:
@@ -388,7 +388,7 @@ func _load_layout() -> Dictionary:
 	if _layout_cache == null:
 		_layout_cache = {}
 		if FileAccess.file_exists(LAYOUT_PATH):
-			var data: Variant = JSON.parse_string(FileAccess.get_file_as_string(LAYOUT_PATH))
+			var data: Variant = Lang.json(LAYOUT_PATH, false)
 			if data is Dictionary:
 				_layout_cache = data
 	return _layout_cache
@@ -555,7 +555,7 @@ func _debug_teleport(img: Vector2) -> void:
 	if DebugMode.teleport_player(get_tree(), cell):
 		close()
 	else:
-		EventBus.toast_requested.emit("Teleporte: sem chão livre ali.")
+		EventBus.toast_requested.emit(Lang.t("Teleporte: sem chão livre ali."))
 
 func _player() -> Node2D:
 	return get_tree().get_first_node_in_group("player") as Node2D
@@ -625,7 +625,7 @@ func _build() -> void:
 	_overlay.draw.connect(_draw_overlay)
 	_view.add_child(_overlay)
 	_hint = Label.new()
-	_hint.text = HINT
+	_hint.text = Lang.t(HINT)
 	_hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	vbox.add_child(_hint)
 
@@ -724,7 +724,7 @@ func _draw_pin(names: Array) -> void:
 ## Nome da masmorra ou do destino de uma saída.
 func _exit_name(ex: Node) -> String:
 	var text := String(ex.get("prompt"))
-	for lead in ["E: ", "E para descer à ", "E para entrar na ", "E para "]:
+	for lead in ["E: ", Lang.t("E para descer à "), Lang.t("E para entrar na "), Lang.t("E para ")]:
 		if text.begins_with(lead):
 			return text.trim_prefix(lead)
 	return text

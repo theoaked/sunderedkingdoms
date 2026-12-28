@@ -39,8 +39,8 @@ var _rng := RandomNumberGenerator.new()
 func _ready() -> void:
 	y_sort_enabled = true
 	texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-	var data: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(DATA_PATH))
-	var layout: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(LAYOUT_PATH))
+	var data: Dictionary = Lang.json(DATA_PATH, false)
+	var layout: Dictionary = Lang.json(LAYOUT_PATH, false)
 	stables = data.get("stables", {})
 	for s: Dictionary in layout.settlements:
 		if stables.has(s.id):

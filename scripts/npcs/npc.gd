@@ -17,6 +17,7 @@ class_name NPC
 @onready var name_label: Label = $NameLabel
 
 func _ready() -> void:
+	npc_name = Lang.t(npc_name)
 	add_to_group("npc")
 	add_to_group("interactable")
 	if has_meta("resident"):
@@ -69,13 +70,13 @@ func get_interact_label() -> String:
 			"couro":
 				var player := get_tree().get_first_node_in_group("player")
 				var inv := player.get_node_or_null("Inventory") as Inventory if player else null
-				return "Ampliar mochila" if inv and inv.expansion_price() else "Falar com %s" % npc_name
-			"banco": return "Acessar o banco"
-			"guilda": return "Consultar a guilda"
-		return "Ver %s" % npc_name.to_lower()
+				return Lang.t("Ampliar mochila") if inv and inv.expansion_price() else Lang.t("Falar com %s") % npc_name
+			"banco": return Lang.t("Acessar o banco")
+			"guilda": return Lang.t("Consultar a guilda")
+		return Lang.t("Ver %s") % npc_name.to_lower()
 	if npc_id.begins_with("stable_"):
-		return "Ver montarias · %s" % npc_name.get_slice(" · ", 1)
-	return "Falar com %s" % npc_name
+		return Lang.t("Ver montarias · %s") % npc_name.get_slice(" · ", 1)
+	return Lang.t("Falar com %s") % npc_name
 
 func interact(_player: Node = null) -> void:
 	if dialogue_id.is_empty():

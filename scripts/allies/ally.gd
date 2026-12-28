@@ -42,7 +42,7 @@ signal dismissed
 ## origem (MobDB) para efeitos que olham `enemy_id`.
 var enemy_id: String = ""
 var ally_kind: String = ""        # id da magia que invocou (limite por tipo)
-var display_name: String = "Aliado"
+var display_name: String = Lang.t("Aliado")
 var owner_player: Node2D
 var damage: int = 5
 var attack_cooldown: float = 1.2
@@ -83,7 +83,7 @@ func setup(def: Dictionary, player: Node2D) -> void:
 	owner_player = player
 	ally_kind = String(def.get("kind", ""))
 	enemy_id = String(def.get("mob", ""))
-	display_name = String(def.get("name", "Aliado"))
+	display_name = String(def.get("name", Lang.t("Aliado")))
 	damage = maxi(1, int(def.get("damage", 5)))
 	attack_cooldown = float(def.get("attack_cooldown", 1.2))
 	move_speed = float(def.get("speed", 120.0))

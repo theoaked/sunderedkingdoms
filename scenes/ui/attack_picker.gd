@@ -80,12 +80,12 @@ func _build() -> void:
 	vbox.add_theme_constant_override("separation", 6)
 	panel.add_child(vbox)
 	_title = Label.new()
-	_title.text = "Ataque padrão"
+	_title.text = Lang.t("Ataque padrão")
 	_title.theme_type_variation = &"TitleLabel"
 	_title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	vbox.add_child(_title)
 	var hint := Label.new()
-	hint.text = "Sai no clique esquerdo / RT (segure para repetir). Escolha um ataque básico ou uma magia que você conhece."
+	hint.text = Lang.t("Sai no clique esquerdo / RT (segure para repetir). Escolha um ataque básico ou uma magia que você conhece.")
 	hint.theme_type_variation = &"MutedLabel"
 	hint.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	hint.custom_minimum_size = Vector2(PANEL_WIDTH - 24, 0)
@@ -101,7 +101,7 @@ func _build() -> void:
 	_list.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_scroll.add_child(_list)
 	var close_b := Button.new()
-	close_b.text = "Fechar (Esc / B)"
+	close_b.text = Lang.t("Fechar (Esc / B)")
 	close_b.pressed.connect(close)
 	vbox.add_child(close_b)
 
@@ -121,7 +121,7 @@ func _refresh() -> void:
 		b.icon = SpriteLookup.for_spell(sid)
 		b.expand_icon = false
 		b.add_theme_constant_override("icon_max_width", 24)
-		b.text = "%s%s — %s" % [String(sp.get("name", sid)), "  (atual)" if sid == current else "", describe(sp, caster)]
+		b.text = "%s%s — %s" % [String(sp.get("name", sid)), Lang.t("  (atual)") if sid == current else "", describe(sp, caster)]
 		b.set_meta("spell_id", sid)
 		b.pressed.connect(_choose.bind(sid))
 		if sid == current:
@@ -135,7 +135,7 @@ func _refresh() -> void:
 		note.disabled = true
 		note.focus_mode = Control.FOCUS_NONE
 		note.alignment = HORIZONTAL_ALIGNMENT_LEFT
-		note.text = "%s (escolhido) — %s Até lá sai o %s." % [String(SpellDB.get_spell(chosen).get("name", chosen)),
+		note.text = Lang.t("%s (escolhido) — %s Até lá sai o %s.") % [String(SpellDB.get_spell(chosen).get("name", chosen)),
 			caster.weapon_block_reason(chosen), String(SpellDB.get_spell(current).get("name", current))]
 		note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		_list.add_child(note)
@@ -154,19 +154,19 @@ func _fit_scroll() -> void:
 
 ## Resumo curto: tipo, custo e recarga.
 static func describe(sp: Dictionary, caster: SpellCaster) -> String:
-	var kind: String = {"melee": "corpo a corpo", "projectile": "projétil", "area": "área",
-		"self_heal": "cura", "buff": "bônus", "ability": "habilidade"}.get(String(sp.get("type", "")), "?")
-	var res: String = {"mana": "mana", "stamina": "vigor"}.get(String(sp.get("resource", "")), "")
+	var kind: String = {"melee": Lang.t("corpo a corpo"), "projectile": Lang.t("projétil"), "area": Lang.t("área"),
+		"self_heal": Lang.t("cura"), "buff": Lang.t("bônus"), "ability": Lang.t("habilidade")}.get(String(sp.get("type", "")), "?")
+	var res: String = {"mana": "mana", "stamina": Lang.t("vigor")}.get(String(sp.get("resource", "")), "")
 	var cost := int(round(caster.effective_cost(sp))) if caster else int(sp.get("cost", 0))
-	var cost_txt := "sem custo" if cost <= 0 else "%d %s" % [cost, res]
+	var cost_txt := Lang.t("sem custo") if cost <= 0 else "%d %s" % [cost, res]
 	if String(sp.get("type", "")) == "melee":
-		cost_txt = "vigor da classe"
-	return "%s, %s, %s s" % [kind, cost_txt, String.num(float(sp.get("cooldown", 0.5)), 2)]
+		cost_txt = Lang.t("vigor da classe")
+	return Lang.t("%s, %s, %s s") % [kind, cost_txt, String.num(float(sp.get("cooldown", 0.5)), 2)]
 
 func _choose(spell_id: String) -> void:
 	var caster := _caster()
 	if caster and caster.set_primary(spell_id):
-		EventBus.toast_requested.emit("Ataque padrão: %s" % String(SpellDB.get_spell(spell_id).get("name", spell_id)))
+		EventBus.toast_requested.emit(Lang.t("Ataque padrão: %s") % String(SpellDB.get_spell(spell_id).get("name", spell_id)))
 	close()
 
 func _caster() -> SpellCaster:

@@ -50,18 +50,19 @@ var _pending_item := ""
 var _pending_price := 0
 
 func _ready() -> void:
+	Lang.scene(self)
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	hide()
 	EventBus.shop_requested.connect(_on_shop_requested)
 	EventBus.bank_requested.connect(_open.bind(true))
 	Housing.storage_requested.connect(_open_storage)
 	_sort_sell.name = "SellOrder"
-	for label in ["Tipo", "Nome", "Raridade", "Valor"]:
-		_sort_sell.add_item("Ordenar por " + label.to_lower())
+	for label in [Lang.t("Tipo"), Lang.t("Nome"), Lang.t("Raridade"), Lang.t("Valor")]:
+		_sort_sell.add_item(Lang.t("Ordenar por ") + label.to_lower())
 	_sort_sell.item_selected.connect(func(_index: int): _queue_refresh())
 	_cols.get_node("SellCol").add_child(_sort_sell)
 	_cols.get_node("SellCol").move_child(_sort_sell, 1)
-	_all_units.text = "Todas as unidades"
+	_all_units.text = Lang.t("Todas as unidades")
 	$Root/Margin/VBox/CloseRow.add_child(_all_units)
 	$Root/Margin/VBox/CloseRow.move_child(_all_units, 1)
 	close_button.pressed.connect(_close)
@@ -88,29 +89,29 @@ func _open(bank_mode: bool) -> void:
 	_bank_mode = bank_mode
 	_sort_sell.visible = not bank_mode
 	if not _piece.is_empty():
-		details.set_hint("O que fica aqui espera por você nesta casa. Uma pilha ocupa um espaço. Itens de missão não podem ser guardados.")
+		details.set_hint(Lang.t("O que fica aqui espera por você nesta casa. Uma pilha ocupa um espaço. Itens de missão não podem ser guardados."))
 	elif bank_mode:
-		details.set_hint("Guarde itens da mochila e retire em qualquer cidade. Marque Todas as unidades para transferir a quantidade inteira do item escolhido.")
+		details.set_hint(Lang.t("Guarde itens da mochila e retire em qualquer cidade. Marque Todas as unidades para transferir a quantidade inteira do item escolhido."))
 	else:
-		details.set_hint("Navegue pelos itens para ver detalhes, preço de venda e a comparação com o que você tem equipado.")
+		details.set_hint(Lang.t("Navegue pelos itens para ver detalhes, preço de venda e a comparação com o que você tem equipado."))
 	_all_units.visible = bank_mode
 	_all_units.button_pressed = false
-	_cols.get_node("BuyCol/BuyTitle").text = "Guardado" if not _piece.is_empty() else ("Cofre" if bank_mode else "Comprar")
-	_cols.get_node("SellCol/SellTitle").text = "Mochila" if bank_mode else "Vender"
-	$Root/Margin/VBox/CloseRow/Hint.text = "A / clique para transferir · B / Esc para fechar" if bank_mode else "A / clique: comprar ou vender 1 · B / Esc: fechar"
+	_cols.get_node("BuyCol/BuyTitle").text = Lang.t("Guardado") if not _piece.is_empty() else (Lang.t("Cofre") if bank_mode else Lang.t("Comprar"))
+	_cols.get_node("SellCol/SellTitle").text = Lang.t("Mochila") if bank_mode else Lang.t("Vender")
+	$Root/Margin/VBox/CloseRow/Hint.text = Lang.t("A / clique para transferir · B / Esc para fechar") if bank_mode else Lang.t("A / clique: comprar ou vender 1 · B / Esc: fechar")
 	_player_inventory = _find_player_inventory()
 	if _player_inventory == null:
 		push_error("ShopPanel: player.Inventory não encontrado")
 		return
 	if not _player_inventory.changed.is_connected(_queue_refresh):
 		_player_inventory.changed.connect(_queue_refresh)
-	shop_name_label.text = "Banco · Cofre compartilhado" if bank_mode else _shop_data.get("name", "Loja")
+	shop_name_label.text = Lang.t("Banco · Cofre compartilhado") if bank_mode else _shop_data.get("name", Lang.t("Loja"))
 	if not bank_mode and _shop_data.has("faction"):
 		var faction: String = _shop_data.faction
 		shop_name_label.text += "  ·  " + Reputation.rank_name(faction, Reputation.rank(faction))
-		details.set_hint("Entregue missões para subir de rank. Veja as missões e os itens na aba Ranks do personagem.")
+		details.set_hint(Lang.t("Entregue missões para subir de rank. Veja as missões e os itens na aba Ranks do personagem."))
 	if not bank_mode and _shop_data.has("discount"):
-		shop_name_label.text += "  ·  %d%% de desconto da corte" % roundi(float(_shop_data.discount) * 100)
+		shop_name_label.text += Lang.t("  ·  %d%% de desconto da corte") % roundi(float(_shop_data.discount) * 100)
 	show()
 	UIPause.acquire(self)
 	_refresh()
@@ -140,11 +141,11 @@ func _deferred_refresh() -> void:
 
 func _refresh() -> void:
 	var memo := UIFocus.remember($Root)
-	gold_label.text = "Ouro: %d" % _player_inventory.gold
+	gold_label.text = Lang.t("Ouro: %d") % _player_inventory.gold
 	if not _piece.is_empty():
 		var limit: int = Housing.storage_of(_piece.kind)
 		shop_name_label.text = Housing.name_of(_piece)
-		gold_label.text = "%d / %d espaços" % [Housing.used_slots(_piece), limit]
+		gold_label.text = Lang.t("%d / %d espaços") % [Housing.used_slots(_piece), limit]
 		_bank_list(buy_list, _piece.items, true)
 		var bag := _bag_totals()
 		for id: String in bag.keys():
@@ -178,7 +179,7 @@ func _rebuild_buy_list() -> void:
 		if ItemDB.get_item(item_id).get("type") == "furniture":
 			sub += "  ·  " + HousePiece.describe(ItemDB.get_item(item_id).kind)
 		var sub_color := ""
-		var btn := _make_button("Comprar", item_id)
+		var btn := _make_button(Lang.t("Comprar"), item_id)
 		btn.disabled = _player_inventory.gold < price
 		if not faction.is_empty() and Reputation.rank(faction) < int(entry.rank):
 			btn.disabled = true
@@ -189,7 +190,7 @@ func _rebuild_buy_list() -> void:
 			sub += "  ·  exige " + Reputation.rank_name(faction, int(entry.rank))
 			sub_color = ItemDB.COLOR_BAD
 		elif btn.disabled:
-			sub += "  ·  faltam %d g" % (price - _player_inventory.gold)
+			sub += Lang.t("  ·  faltam %d g") % (price - _player_inventory.gold)
 			sub_color = ItemDB.COLOR_BAD
 		UIFocus.set_key(btn, "buy:" + item_id)
 		btn.pressed.connect(_on_buy_pressed.bind(item_id, price))
@@ -200,14 +201,14 @@ func _bank_list(list: VBoxContainer, items: Dictionary, stored: bool) -> void:
 	if items.is_empty():
 		var empty := Label.new()
 		empty.theme_type_variation = &"MutedLabel"
-		empty.text = "Mochila vazia." if not stored else ("Cofre vazio." if _piece.is_empty() else "Nada guardado.")
+		empty.text = Lang.t("Mochila vazia.") if not stored else (Lang.t("Cofre vazio.") if _piece.is_empty() else Lang.t("Nada guardado."))
 		list.add_child(empty)
 	for id: String in items:
-		var btn := _make_button("Retirar" if stored else "Guardar", id)
+		var btn := _make_button(Lang.t("Retirar") if stored else Lang.t("Guardar"), id)
 		UIFocus.set_key(btn, ("bank:" if stored else "bag:") + id)
 		btn.pressed.connect(_transfer.bind(id, stored))
 		var title := String(ItemDB.get_item(id).get("name", id))
-		list.add_child(_make_row(id, title, "Quantidade: %d" % items[id], "", btn))
+		list.add_child(_make_row(id, title, Lang.t("Quantidade: %d") % items[id], "", btn))
 
 func _transfer(id: String, stored: bool) -> void:
 	var inv := _player_inventory
@@ -223,7 +224,7 @@ func _transfer(id: String, stored: bool) -> void:
 	if stored:
 		var amount := int(inv.bank.get(id, 0)) if _all_units.button_pressed else 1
 		if not inv.withdraw(id, amount):
-			EventBus.toast_requested.emit("Sem espaço na mochila para essa quantidade.")
+			EventBus.toast_requested.emit(Lang.t("Sem espaço na mochila para essa quantidade."))
 	else:
 		inv.deposit(id, inv.count_item(id) if _all_units.button_pressed else 1)
 
@@ -250,15 +251,15 @@ func _rebuild_sell_list() -> void:
 			continue
 		var unit_price: int = ItemDB.sell_price(item_id, ratio)
 		var count: int = totals[item_id]
-		var btn := _make_button("Vender 1", item_id)
+		var btn := _make_button(Lang.t("Vender 1"), item_id)
 		UIFocus.set_key(btn, "sell:" + item_id)
 		btn.pressed.connect(_on_sell_pressed.bind(item_id, unit_price))
 		var name_text := "%s  x%d" % [item.get("name", item_id), count] if count > 1 else String(item.get("name", item_id))
-		sell_list.add_child(_make_row(item_id, name_text, "%d g cada" % unit_price, "", btn))
+		sell_list.add_child(_make_row(item_id, name_text, Lang.t("%d g cada") % unit_price, "", btn))
 	if sell_list.get_child_count() == 0:
 		var empty := Label.new()
 		empty.theme_type_variation = &"MutedLabel"
-		empty.text = "Nada para vender."
+		empty.text = Lang.t("Nada para vender.")
 		sell_list.add_child(empty)
 
 func _make_button(text: String, item_id: String) -> ItemButton:
@@ -325,7 +326,7 @@ func _on_buy_pressed(item_id: String, price: int) -> void:
 		# Inventário cheio — devolve o ouro.
 		_player_inventory.add_item("gold_coin", price)
 		push_warning("Inventário cheio: compra cancelada.")
-		EventBus.toast_requested.emit("Inventário cheio — compra cancelada.")
+		EventBus.toast_requested.emit(Lang.t("Inventário cheio — compra cancelada."))
 		return
 	EventBus.world_event.emit("buy")
 
@@ -366,7 +367,7 @@ func _build_confirm() -> void:
 	box.add_child(v)
 	var title := Label.new()
 	title.theme_type_variation = &"HeaderLabel"
-	title.text = "Vender item lendário?"
+	title.text = Lang.t("Vender item lendário?")
 	v.add_child(title)
 	_confirm_label = Label.new()
 	_confirm_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -376,11 +377,11 @@ func _build_confirm() -> void:
 	row.add_theme_constant_override("separation", 8)
 	v.add_child(row)
 	_confirm_no = Button.new()
-	_confirm_no.text = "Cancelar"
+	_confirm_no.text = Lang.t("Cancelar")
 	_confirm_no.pressed.connect(confirm_legendary_sale.bind(false))
 	row.add_child(_confirm_no)
 	_confirm_yes = Button.new()
-	_confirm_yes.text = "Vender"
+	_confirm_yes.text = Lang.t("Vender")
 	_confirm_yes.pressed.connect(confirm_legendary_sale.bind(true))
 	row.add_child(_confirm_yes)
 
@@ -388,7 +389,7 @@ func _ask_legendary(item_id: String, unit_price: int) -> void:
 	_pending_item = item_id
 	_pending_price = unit_price
 	var item_name := String(ItemDB.get_item(item_id).get("name", item_id))
-	_confirm_label.text = "%s é único: depois de vendido, não volta a cair neste jogo.\nVender por %d de ouro?" % [item_name, unit_price]
+	_confirm_label.text = Lang.t("%s é único: depois de vendido, não volta a cair neste jogo.\nVender por %d de ouro?") % [item_name, unit_price]
 	_confirm.show()
 	_confirm_no.grab_focus()  # padrão seguro: Cancelar
 

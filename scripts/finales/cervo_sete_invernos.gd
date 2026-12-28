@@ -29,7 +29,7 @@ func on_start() -> void:
 	for at: Vector2i in MARCOS:
 		_marcos.append(_piece("b_marco", at))
 	_cart = _piece("b_cart", CURVES[0])
-	say("A galhada desvia tudo. Fique entre o cervo e um marco quando ele baixar a cabeça.")
+	say(Lang.t("A galhada desvia tudo. Fique entre o cervo e um marco quando ele baixar a cabeça."))
 
 ## Peça de cenário da luta: aparece, não se usa.
 func _piece(kind: String, at: Vector2i) -> QuestPoint:
@@ -45,7 +45,7 @@ func on_phase(n: int) -> void:
 
 func on_shielded() -> void:
 	if time > 0.5:
-		say("A galhada se fecha outra vez. Restam %d marcos de pé." % (3 - _broken))
+		say(Lang.t("A galhada se fecha outra vez. Restam %d marcos de pé.") % (3 - _broken))
 
 func on_tick(delta: float) -> void:
 	for s: Dictionary in _streaks.duplicate():
@@ -100,7 +100,7 @@ func _charge(_struck: bool, from: Vector2i, goal: Vector2i, hit: int) -> void:
 	if _broken >= 3:
 		shield(false)
 		boss.get_node("Visual")._set_base(LpcAppearance.mob_entry("cervo_sem_galhada"))
-		say("O terceiro marco parte e a galhada cai inteira no chão.")
+		say(Lang.t("O terceiro marco parte e a galhada cai inteira no chão."))
 	else:
 		expose(OPEN)
 	_age()
@@ -115,14 +115,14 @@ func _age() -> void:
 		for x in range(arena.position.x, arena.end.x):
 			if not Vector2i(x, y) in safe:
 				all.append(Vector2i(x, y))
-	say("O marco partiu! Recue até a carroça das famílias: a mata vai envelhecer o resto.")
+	say(Lang.t("O marco partiu! Recue até a carroça das famílias: a mata vai envelhecer o resto."))
 	warn(safe, SWEEP, 0.0, {"color": SAFE})
 	warn(all, SWEEP, 1.5, {"color": BARK, "landed": func(_hit: bool) -> void:
 		_refuge = false
 		_wait = 2.2})
 
 func on_end() -> void:
-	say("O cervo se deita. Em volta dele, a mata volta a ter uma idade só.")
+	say(Lang.t("O cervo se deita. Em volta dele, a mata volta a ter uma idade só."))
 
 func _draw() -> void:
 	for s: Dictionary in _streaks:

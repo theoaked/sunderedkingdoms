@@ -33,17 +33,17 @@ func on_start() -> void:
 	_art.draw.connect(_draw_art)
 	add_child(_art)
 	for at in CRADLES:
-		_cradles.append(add_point(center + at, "berco", "Cobrir", "Berço vazio", _cover))
+		_cradles.append(add_point(center + at, "berco", Lang.t("Cobrir"), Lang.t("Berço vazio"), _cover))
 	for at in CHESTS:
-		_chests.append(add_point(center + at, "mantas", "Pegar a manta", "Baú das mantas", _take))
+		_chests.append(add_point(center + at, "mantas", Lang.t("Pegar a manta"), Lang.t("Baú das mantas"), _take))
 	shield(true)
-	say("O relógio se levanta. As pegadas mostram onde ele vai pisar.")
+	say(Lang.t("O relógio se levanta. As pegadas mostram onde ele vai pisar."))
 
 func on_phase(n: int) -> void:
 	_lost = n + 1
-	say("O juramento recomeça. %d mantas caem dos berços." % _lost)
+	say(Lang.t("O juramento recomeça. %d mantas caem dos berços.") % _lost)
 	if alive() < 3:
-		summon("frost_skeleton", n, {"cell": center + Vector2i(0, 2), "level": boss.level - 6, "name": "Ponteiro partido"})
+		summon("frost_skeleton", n, {"cell": center + Vector2i(0, 2), "level": boss.level - 6, "name": Lang.t("Ponteiro partido")})
 	shield(true)
 
 func covered() -> int:
@@ -55,23 +55,23 @@ func _take(_p: QuestPoint) -> void:
 func _cover(p: QuestPoint) -> void:
 	if held == 0:
 		p.rearm()
-		say("Falta a manta. Os baús ficam na parede de baixo.")
+		say(Lang.t("Falta a manta. Os baús ficam na parede de baixo."))
 		return
 	held -= 1
 	if covered() == CRADLES.size():
-		say("A parteira segura o pêndulo. Quebre o elo de gelo!")
+		say(Lang.t("A parteira segura o pêndulo. Quebre o elo de gelo!"))
 		stun(2.5)
 		expose(HOLD_OPEN)
 
 func on_exposed() -> void:
 	if is_instance_valid(_link):
 		return
-	_link = add_point(center + LINK, "elo_gelo", "Quebrar", "Elo de gelo", _break, 1.2)
+	_link = add_point(center + LINK, "elo_gelo", Lang.t("Quebrar"), Lang.t("Elo de gelo"), _break, 1.2)
 
 func _break(_p: QuestPoint) -> void:
 	# Sem prazo: só um novo juramento (a próxima fase) fecha o relógio.
 	_exposed = 0.0
-	say("O elo se parte. O pêndulo não acha onde recomeçar.")
+	say(Lang.t("O elo se parte. O pêndulo não acha onde recomeçar."))
 
 func on_shielded() -> void:
 	if is_instance_valid(_link):
@@ -122,7 +122,7 @@ func on_end() -> void:
 	held = 0
 	_trail.clear()
 	_art.queue_redraw()
-	say("O pêndulo para. Na janela, a luz passa do peitoril.")
+	say(Lang.t("O pêndulo para. Na janela, a luz passa do peitoril."))
 
 ## Setas entre as pegadas (o sentido da trilha), mantas na mão e o tempo que
 ## o relógio ainda fica aberto.

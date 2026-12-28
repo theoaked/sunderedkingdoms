@@ -143,6 +143,7 @@ func _ready() -> void:
 	var visual := get_node_or_null("Visual")
 	if visual and visual.has_signal("gait_frame"):
 		visual.gait_frame.connect(Footsteps.on_frame.bind(self))
+	add_child(NameTag.new(self))
 	_spawn_position = Grid.snap(global_position)
 	EventBus.map_changed.connect(func(_id): grid_sync())
 	stats.damaged.connect(_on_damaged)

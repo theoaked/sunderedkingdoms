@@ -17,12 +17,12 @@ extends Node
 ##                                 (as antigas de data/dialogues.json)
 
 const LORE_DIR := "res://data/lore"
-## Entregar esta missão devolve o trono a Dália e dá o posto máximo da corte.
+## Entregar esta missão devolve o trono a Dahlia e dá o posto máximo da corte.
 const CROWN_QUEST := "trono_8"
-const CATEGORIES := {
+static var CATEGORIES := Lang.dict({
 	"historia": "História", "deuses": "Os oito deuses", "costumes": "Costumes",
 	"estrada": "Papéis da estrada", "tribos": "Tribos", "pista": "Pistas", "lembranca": "Lembranças",
-}
+})
 
 ## Algo mudou (missão, leitura, save): o mundo refaz elenco, portas e peças.
 signal changed
@@ -59,7 +59,7 @@ func mark_read(id: String) -> void:
 		return
 	read[id] = true
 	if not _silent:
-		EventBus.toast_requested.emit("Crônicas: %s" % _lore[id].title)
+		EventBus.toast_requested.emit(Lang.t("Crônicas: %s") % _lore[id].title)
 	touch()
 
 ## Refaz tudo uma vez por quadro, por mais sinais que cheguem.
@@ -81,7 +81,7 @@ func _refresh() -> void:
 			if e.get("show", true):
 				_notes.append(id)
 			else:
-				EventBus.toast_requested.emit("Crônicas: %s" % e.title)
+				EventBus.toast_requested.emit(Lang.t("Crônicas: %s") % e.title)
 	_silent = false
 	changed.emit()
 	# Entregue a missão, a conversa pode já ter fechado.

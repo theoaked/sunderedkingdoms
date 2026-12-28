@@ -49,7 +49,7 @@ func _refresh_look() -> void:
 	var tex := sprite.texture as AtlasTexture
 	var column := Art.ITEMS.find("chest_open" if opened else "chest")
 	tex.region.position.x = column * 64
-	label.text = "Vazio" if opened else "Abrir (E / A)"
+	label.text = Lang.t("Vazio") if opened else Lang.t("Abrir (E / A)")
 	label.visible = _player_near
 
 ## Interface `interactable`: o Player escolhe o alvo mais próximo e chama
@@ -63,7 +63,7 @@ func interact(_player: Node = null) -> void:
 ## (vazio se já estava aberto).
 func open() -> Array:
 	if is_opened():
-		EventBus.toast_requested.emit("O baú está vazio.")
+		EventBus.toast_requested.emit(Lang.t("O baú está vazio."))
 		return []
 	var player := get_tree().get_first_node_in_group("player")
 	var inv: Inventory = player.get_node_or_null("Inventory") as Inventory if player else null
@@ -71,7 +71,7 @@ func open() -> Array:
 		return []
 	var items := WorldManager.get_chest_items(chest_id, PlayerClassDB.chest_class(GameState.player_class))
 	if WorldManager.get_chest(chest_id).has("cell") and not inv.can_fit_all(items):
-		EventBus.toast_requested.emit("Mochila cheia. Libere espaço e volte para abrir o baú.")
+		EventBus.toast_requested.emit(Lang.t("Mochila cheia. Libere espaço e volte para abrir o baú."))
 		return []
 	var names: Array[String] = []
 	for entry: Dictionary in items:
@@ -86,7 +86,7 @@ func open() -> Array:
 		names.append(("%d %s" % [count, item_name]) if count > 1 else item_name)
 	WorldManager.mark_chest_opened(chest_id)
 	EventBus.chest_opened.emit(chest_id, items)
-	EventBus.toast_requested.emit("Baú aberto: %s" % ", ".join(names))
+	EventBus.toast_requested.emit(Lang.t("Baú aberto: %s") % ", ".join(names))
 	_refresh_look()
 	return items
 
@@ -96,4 +96,4 @@ func _drop(item_id: String, count: int) -> void:
 	pickup.count = count
 	pickup.position = position + Vector2(randf_range(-10, 10), 26)
 	get_parent().add_child.call_deferred(pickup)
-	EventBus.toast_requested.emit("Inventário cheio — item deixado no chão.")
+	EventBus.toast_requested.emit(Lang.t("Inventário cheio — item deixado no chão."))

@@ -50,7 +50,7 @@ static func cast(caster: Node, spell: Dictionary, stats: Node, _dir: Vector2, ta
 		U.spawn_fx(String(def.get("fx", "summon_rise")), ally.global_position)
 		spawned += 1
 	if spawned > 0:
-		U.toast("%s invocado%s" % [String(def.get("name", "Aliado")), "s" if spawned > 1 else ""])
+		U.toast(Lang.t("%s invocado%s") % [String(def.get("name", Lang.t("Aliado"))), "s" if spawned > 1 else ""])
 
 ## Números finais do aliado (ver topo). Público para testes/UI.
 static func build_def(caster: Node, spell: Dictionary, stats: Node) -> Dictionary:

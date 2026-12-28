@@ -1,29 +1,29 @@
 extends Node
 ## Cada sede usa o ID do responsável por suas missões. O diário é a fonte
 ## da reputação, inclusive ao carregar partidas anteriores ou trocar de slot.
-const CITIES := {
+static var CITIES := Lang.dict({
 	"bastiao": "Bastião do Carvalho",
 	"altarrubra": "Altarrubra",
 	"porto_bruma": "Porto da Bruma",
 	"solmorto": "Solmorto",
 	"fortefrio": "Fortefrio",
-}
-const COURT := ["Visitante", "Aliado", "Campeão", "Protetor", "Conselheiro", "Guardião", "Herói"]
-const GUILD := ["Aspirante", "Membro", "Veterano", "Batedor", "Capitão", "Mestre", "Grão-mestre"]
+})
+static var COURT := Lang.list(["Visitante", "Aliado", "Campeão", "Protetor", "Conselheiro", "Guardião", "Herói"])
+static var GUILD := Lang.list(["Aspirante", "Membro", "Veterano", "Batedor", "Capitão", "Mestre", "Grão-mestre"])
 ## Cada posto abre uma peça no intendente. Do terceiro em diante vem também um
 ## privilégio na cidade. Posto -> texto da aba Ranks.
-const COURT_PERKS := {
+static var COURT_PERKS := Lang.dict({
 	3: "5% de desconto na cidade, no tesouro e no arsenal",
 	4: "Quarto de graça na estalagem",
 	5: "10% de desconto na cidade, no tesouro e no arsenal",
 	6: "15% de desconto na cidade, no tesouro e no arsenal",
-}
-const GUILD_PERKS := {
+})
+static var GUILD_PERKS := Lang.dict({
 	3: "Contratos do dia pagam 15% a mais",
 	4: "Um quarto contrato por dia",
 	5: "Contratos do dia pagam 30% a mais",
 	6: "Um quinto contrato por dia, com 50% a mais em todos",
-}
+})
 const HERO_QUESTS := ["trono_8", "trono_memoria"]
 ## Lojas da praça antiga, sem o nome da cidade no id.
 const SHOP_CITIES := {"general_store": "bastiao", "blacksmith_shop": "bastiao", "healer_shop": "bastiao", "mage_shop": "bastiao"}
@@ -38,7 +38,7 @@ func factions() -> Array[String]:
 func title(id: String) -> String:
 	if id.begins_with("court_"):
 		return CITIES[id.trim_prefix("court_")]
-	return "Guilda · " + String(CITIES[id.trim_prefix("market_guilda_")])
+	return Lang.t("Guilda · ") + String(CITIES[id.trim_prefix("market_guilda_")])
 
 func quest_ids(id: String) -> Array[String]:
 	var ids: Array[String] = []
@@ -51,7 +51,7 @@ func faction_for_quest(quest_id: String) -> String:
 
 func rank(id: String) -> int:
 	# Herói de Altarrubra: devolver o trono vale o posto máximo. Em saves
-	# anteriores ao trono vazio, vale ouvir a história de Dália.
+	# anteriores ao trono vazio, vale ouvir a história de Dahlia.
 	if id == "court_altarrubra" and HERO_QUESTS.any(func(q: String) -> bool: return QuestLog.get_status(q) == QuestLog.Status.COMPLETED):
 		return 6
 	var level := 0
@@ -99,7 +99,7 @@ func promotion_text(id: String, level: int) -> String:
 	var lines: Array[String] = []
 	for entry: Dictionary in stock(id):
 		if int(entry.rank) == level:
-			lines.append("Peça nova: " + String(ItemDB.get_item(entry.item_id).name))
+			lines.append(Lang.t("Peça nova: ") + String(ItemDB.get_item(entry.item_id).name))
 	var perk := perk_text(id, level)
 	if not perk.is_empty():
 		lines.append(perk)

@@ -23,6 +23,7 @@ func _enter_tree() -> void:
 	# filhos evita carregar o progresso da última partida no mundo novo.
 	SaveSystem.active_slot = 0
 	GameState.player_class = ""
+	GameState.set_player_name("")
 	GameState.quest_flags.clear()
 	GameState.set_appearance({})
 	PerkSystem.reset_state()
@@ -43,7 +44,7 @@ func _enter_tree() -> void:
 func _opening() -> Dictionary:
 	if start_slot != 0:
 		return {}
-	return JSON.parse_string(FileAccess.get_file_as_string(Respawn.LAYOUT)).get("start", {})
+	return Lang.json(Respawn.LAYOUT, false).get("start", {})
 
 func _ready() -> void:
 	var opening := _opening()
@@ -116,14 +117,14 @@ func _unhandled_input(event: InputEvent) -> void:
 		elif SaveSystem.save_game(SaveSystem.active_slot):
 			EventBus.game_saved.emit()
 		else:
-			EventBus.toast_requested.emit("Não foi possível salvar o jogo.")
+			EventBus.toast_requested.emit(Lang.t("Não foi possível salvar o jogo."))
 	elif event.is_action_pressed("load_game"):
 		if SaveSystem.active_slot == 0:
 			_menu.open_slots(false)
 		elif SaveSystem.load_game(SaveSystem.active_slot):
 			EventBus.game_loaded.emit()
 		else:
-			EventBus.toast_requested.emit("Não foi possível carregar a partida.")
+			EventBus.toast_requested.emit(Lang.t("Não foi possível carregar a partida."))
 	elif event is InputEventKey and event.pressed and not event.echo \
 			and event.physical_keycode == KEY_F10:
 		var dbg := DebugMode.config()
@@ -132,7 +133,7 @@ func _unhandled_input(event: InputEvent) -> void:
 			var gold := int(dbg.get("f10_gold", 0))
 			var points := int(dbg.get("f10_perk_points", 0))
 			debug_grant(player, gold, points)
-			EventBus.toast_requested.emit("Modo de teste: +%d ouro, +%d pontos de talento" % [gold, points])
+			EventBus.toast_requested.emit(Lang.t("Modo de teste: +%d ouro, +%d pontos de talento") % [gold, points])
 	elif event is InputEventKey and event.pressed and not event.echo \
 			and event.physical_keycode == KEY_F11:
 		var dbg := DebugMode.config()
@@ -148,7 +149,7 @@ func _unhandled_input(event: InputEvent) -> void:
 			and event.physical_keycode == KEY_F12:
 		if DebugMode.enabled():
 			DebugMode.toggle_godmode()
-			EventBus.toast_requested.emit("Godmode %s" % ("LIGADO: imortal e mata com 1 golpe" if DebugMode.godmode else "desligado"))
+			EventBus.toast_requested.emit("Godmode %s" % (Lang.t("LIGADO: imortal e mata com 1 golpe") if DebugMode.godmode else Lang.t("desligado")))
 
 # --- Modo de teste (data/debug.json) ------------------------------------------
 
@@ -185,8 +186,8 @@ func debug_grant_legendaries(player: Node) -> int:
 				continue
 			given += 1
 		LegendaryRegistry.mark_found(id)
-	var msg := "Modo de teste: +%d lendários na mochila" % given if given > 0 else "Modo de teste: você já tem todos os lendários"
-	EventBus.toast_requested.emit(msg + (" (mochila cheia: faltou espaço)" if full else ""))
+	var msg := Lang.t("Modo de teste: +%d lendários na mochila") % given if given > 0 else Lang.t("Modo de teste: você já tem todos os lendários")
+	EventBus.toast_requested.emit(msg + (Lang.t(" (mochila cheia: faltou espaço)") if full else ""))
 	return given
 
 ## F11 (v7): sobe `n` níveis do player dando exatamente o XP que falta —
@@ -199,5 +200,5 @@ func debug_add_levels(player: Node, n: int) -> int:
 	for i in range(1, n):
 		need += Stats.xp_for_level(stats.level + i)
 	stats.add_xp(need)
-	EventBus.toast_requested.emit("Modo de teste: +%d níveis — agora você é nível %d" % [n, stats.level])
+	EventBus.toast_requested.emit(Lang.t("Modo de teste: +%d níveis — agora você é nível %d") % [n, stats.level])
 	return stats.level

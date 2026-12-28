@@ -6,7 +6,7 @@ extends FinaleFight
 
 const INK := Color(0.32, 0.36, 0.78)
 const WATER := Color(0.45, 0.85, 1.0)
-const DESKS := [["Cadastro", Vector2i(-5, -2)], ["Distribuição", Vector2i(0, 4)], ["Arquivo", Vector2i(5, -2)]]
+static var DESKS := Lang.list([["Cadastro", Vector2i(-5, -2)], ["Distribuição", Vector2i(0, 4)], ["Arquivo", Vector2i(5, -2)]])
 const BASINS := [Vector2i(-5, 4), Vector2i(5, 4)]
 const EXPOSED := 8.0
 const WET := 14.0
@@ -32,9 +32,9 @@ func on_start() -> void:
 	boss.modulate = Color(0.62, 0.66, 1.0)
 	for d: Array in DESKS:
 		var i := desks.size()
-		desks.append(add_point(center + d[1], "sol_desk", "Carimbar", "Mesa: " + d[0], func(_p: QuestPoint) -> void: _stamp(i)))
+		desks.append(add_point(center + d[1], "sol_desk", Lang.t("Carimbar"), Lang.t("Mesa: ") + d[0], func(_p: QuestPoint) -> void: _stamp(i)))
 	for b: Vector2i in BASINS:
-		basins.append(add_point(center + b, "basin", "Molhar o carimbo", "Água limpa", _dip))
+		basins.append(add_point(center + b, "basin", Lang.t("Molhar o carimbo"), Lang.t("Água limpa"), _dip))
 	_air.z_index = 3
 	_air.draw.connect(_draw_air)
 	add_child(_air)
@@ -51,11 +51,11 @@ func on_start() -> void:
 		_tags.append(tag)
 	_next_call = 2.0
 	shield(true)
-	say("O Escriba não levanta a cabeça. Atenda os pedidos: água limpa no carimbo, carimbo na mesa chamada.")
+	say(Lang.t("O Escriba não levanta a cabeça. Atenda os pedidos: água limpa no carimbo, carimbo na mesa chamada."))
 
 func on_phase(n: int) -> void:
 	hands = 3 - n
-	say(["Uma das mãos larga a pena.", "Resta uma mão. Ela escreve pelas três."][n - 1])
+	say([Lang.t("Uma das mãos larga a pena."), Lang.t("Resta uma mão. Ela escreve pelas três.")][n - 1])
 	shield(true)
 
 func on_shielded() -> void:
@@ -90,7 +90,7 @@ func _call() -> void:
 	order.shuffle()
 	calls.assign(order.slice(0, 2 if hands == 1 else 1))
 	_last = calls[-1]
-	say("“Sede. Sede. Sede.” Pedido para: %s." % " e depois ".join(calls.map(func(i: int) -> String: return DESKS[i][0])))
+	say(Lang.t("“Sede. Sede. Sede.” Pedido para: %s.") % Lang.t(" e depois ").join(calls.map(func(i: int) -> String: return DESKS[i][0])))
 	# A fileira espera diante da mesa chamada.
 	var room := 5 - hands - alive()
 	var desk: Vector2i = DESKS[calls[0]][1]
@@ -102,27 +102,27 @@ func _call() -> void:
 func _dip(p: QuestPoint) -> void:
 	p.rearm()
 	wet = WET
-	say("O carimbo está molhado de água limpa.")
+	say(Lang.t("O carimbo está molhado de água limpa."))
 
 func _stamp(i: int) -> void:
 	desks[i].rearm()
 	if calls.is_empty():
-		say("Ninguém foi chamado nesta mesa.")
+		say(Lang.t("Ninguém foi chamado nesta mesa."))
 		return
 	if wet <= 0.0:
-		say("O carimbo está seco. Há água limpa nas bacias.")
+		say(Lang.t("O carimbo está seco. Há água limpa nas bacias."))
 		return
 	wet = 0.0
 	if i != calls[0]:
-		say("Mesa errada. O tinteiro vira.")
+		say(Lang.t("Mesa errada. O tinteiro vira."))
 		warn(disc(center + DESKS[i][1], 2.3), 0.9, 0.9, {"color": INK})
 		return
 	calls.pop_front()
 	if not calls.is_empty():
-		say("Atendido. Falta: %s." % DESKS[calls[0]][0])
+		say(Lang.t("Atendido. Falta: %s.") % DESKS[calls[0]][0])
 		return
 	_dissolve()
-	say("Pedido atendido. A fileira se desfaz e a mão fica à mostra.")
+	say(Lang.t("Pedido atendido. A fileira se desfaz e a mão fica à mostra."))
 	expose(EXPOSED)
 
 func _dissolve() -> void:
@@ -175,9 +175,9 @@ func _draw_air() -> void:
 		var glow := 0.35 + 0.2 * sin(time * 5.0)
 		_air.draw_rect(Rect2(p + Vector2(-15, -58), Vector2(30, 72)), Color(WATER, glow * (0.6 if k == 0 else 0.25)))
 		_air.draw_rect(Rect2(p + Vector2(-15, -58), Vector2(30, 72)), Color(WATER, 0.9), false, 1.0)
-		_tag(k, p + Vector2(-40, -72), "%d · SEDE" % (k + 1) if calls.size() > 1 else "SEDE", WATER)
+		_tag(k, p + Vector2(-40, -72), Lang.t("%d · SEDE") % (k + 1) if calls.size() > 1 else "SEDE", WATER)
 	if not calls.is_empty():
-		_tag(2, boss.position + Vector2(-40, -92), "sede, sede, sede", Color(0.8, 0.84, 1.0))
+		_tag(2, boss.position + Vector2(-40, -92), Lang.t("sede, sede, sede"), Color(0.8, 0.84, 1.0))
 	# Carimbo molhado: gota sobre o jogador, com o tempo que resta.
 	if wet > 0.0:
 		var q := player().position + Vector2(0, -48)

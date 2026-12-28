@@ -2,9 +2,9 @@
 	"court_altarrubra_3": {
 		"when": "crown:rainha",
 		"name": "O imposto do sino",
-		"description": "Leve o decreto da Rainha Dália a Trigal Cinzento e ao Moinho do Enforcado e volte com as respostas.",
+		"description": "Leve o decreto da Rainha Dahlia a Trigal Cinzento e ao Moinho do Enforcado e volte com as respostas.",
 		"giver_npc_id": "court_altarrubra",
-		"return_to": "Rainha Dália, Altarrubra",
+		"return_to": "Rainha Dahlia, Altarrubra",
 		"requires": "court_altarrubra_2",
 		"offer": [
 			"O sino custa trigo, e trigo custa paciência. Preciso que as vilas mandem um décimo da colheita para o inverno da cidade.",
@@ -17,7 +17,7 @@
 			{
 				"type": "talk",
 				"target": "trigal_camponesa",
-				"target_name": "Camponesa Rosa (Trigal Cinzento)",
+				"target_name": "Camponesa Rose (Trigal Cinzento)",
 				"lines": [
 					"Um décimo? Ano passado os goblins levaram três. Pelo menos a rainha manda recado antes.",
 					"Diga que pagamos. Mas queremos ver esse trigo num celeiro, não numa festa."
@@ -28,7 +28,7 @@
 			{
 				"type": "talk",
 				"target": "moinho_moleira",
-				"target_name": "Moleira Dalva (Moinho do Enforcado)",
+				"target_name": "Moleira Dawn (Moinho do Enforcado)",
 				"lines": [
 					"Leia de novo a parte dos moinhos. Isentos? Isentos mesmo?",
 					"Então moo o trigo da cidade de graça até a primavera. Conte a ela antes que eu mude de ideia."
@@ -53,10 +53,10 @@
 		"name": "Duas viúvas, um campo",
 		"description": "Examine os marcos de um campo disputado ao norte da cidade e diga à rainha de quem é a terra.",
 		"giver_npc_id": "court_altarrubra",
-		"return_to": "Rainha Dália, Altarrubra",
+		"return_to": "Rainha Dahlia, Altarrubra",
 		"requires": "court_altarrubra_3",
 		"offer": [
-			"Duas famílias juram que o mesmo campo é delas. Os Falcão dizem que o marco sempre esteve no carvalho; os Pardal, que ele estava na vala.",
+			"Duas famílias juram que o mesmo campo é delas. Os Falcon dizem que o marco sempre esteve no carvalho; os Sparrow, que ele estava na vala.",
 			"Pedra não mente, mas gente muda pedra de lugar. Vá ver."
 		],
 		"done": [
@@ -104,21 +104,21 @@
 			{
 				"type": "choice",
 				"target": "court_altarrubra",
-				"target_name": "Rainha Dália (Altarrubra)",
+				"target_name": "Rainha Dahlia (Altarrubra)",
 				"lines": [
 					"De quem é o campo?"
 				],
 				"options": [
 					{
 						"id": "pardal",
-						"label": "Dos Pardal. O marco foi mudado da vala.",
+						"label": "Dos Sparrow. O marco foi mudado da vala.",
 						"reply": [
-							"Pano bordado e terra fofa. Os Falcão vão devolver o campo e pagar a cerca."
+							"Pano bordado e terra fofa. Os Falcon vão devolver o campo e pagar a cerca."
 						]
 					},
 					{
 						"id": "falcao",
-						"label": "Dos Falcão. O marco está no carvalho.",
+						"label": "Dos Falcon. O marco está no carvalho.",
 						"reply": [
 							"Está onde está, então. Espero que você tenha olhado bem o chão em volta dele."
 						]
@@ -162,7 +162,7 @@
 		"name": "Fogo no trigal",
 		"description": "Defenda o celeiro real a leste da cidade durante a noite e capture quem mandou queimá-lo.",
 		"giver_npc_id": "court_altarrubra",
-		"return_to": "Rainha Dália, Altarrubra",
+		"return_to": "Rainha Dahlia, Altarrubra",
 		"requires": "court_altarrubra_4",
 		"offer": [
 			"Um espião me vendeu uma data: esta noite. Vão pôr fogo no celeiro do leste com o décimo inteiro dentro.",
@@ -239,7 +239,7 @@
 		"name": "A missa sem nome",
 		"description": "Acenda os três altares das Catacumbas de Altarrubra e devolva o descanso aos reis antigos.",
 		"giver_npc_id": "court_altarrubra",
-		"return_to": "Rainha Dália, Altarrubra",
+		"return_to": "Rainha Dahlia, Altarrubra",
 		"requires": "court_altarrubra_5",
 		"offer": [
 			"O Bispo caiu, mas os túmulos dos primeiros reis continuam abertos. Sou descendente deles. Eles sabem disso e batem na tampa quando passo.",
@@ -400,23 +400,23 @@
 	},
 	"market_guilda_altarrubra_4": {
 		"name": "A carroça das sementes",
-		"description": "Escolte o carroceiro Anacleto e suas sementes pela estrada ao sul de Altarrubra.",
+		"description": "Escolte o carroceiro Alban e suas sementes pela estrada ao sul de Altarrubra.",
 		"giver_npc_id": "market_guilda_altarrubra",
 		"return_to": "Guilda, Altarrubra",
 		"requires": "market_guilda_altarrubra_3",
 		"offer": [
 			"Semente é a única carga que vale mais daqui a seis meses. Os bandoleiros não sabem disso, mas roubam assim mesmo.",
-			"O Anacleto anda devagar e fala depressa. Proteja os dois hábitos."
+			"O Alban anda devagar e fala depressa. Proteja os dois hábitos."
 		],
 		"done": [
-			"Chegou tudo, menos a voz do Anacleto. Dizem que foi um alívio."
+			"Chegou tudo, menos a voz do Alban. Dizem que foi um alívio."
 		],
 		"steps": [
 			{
 				"type": "escort",
 				"npc": "trigal_mercador",
-				"name": "Carroceiro Anacleto",
-				"text": "Escolte Anacleto até Altarrubra",
+				"name": "Carroceiro Alban",
+				"text": "Escolte Alban até Altarrubra",
 				"cell": [
 					335,
 					66
@@ -650,7 +650,7 @@
 		"name": "Água do rio certo",
 		"description": "Encha três cantis no rio do Vau Sereno e volte antes que a água esquente.",
 		"giver_npc_id": "altarrubra_ferreira",
-		"return_to": "Ferreira Brasa, Altarrubra",
+		"return_to": "Ferreira Ember, Altarrubra",
 		"again": [
 			"Morna. Dá para sopa. Vá outra vez, e venha direto."
 		],
@@ -695,7 +695,7 @@
 			{
 				"type": "talk",
 				"target": "altarrubra_ferreira",
-				"target_name": "Ferreira Brasa (Altarrubra)",
+				"target_name": "Ferreira Ember (Altarrubra)",
 				"lines": [
 					"Passe para cá. Depressa, depressa!"
 				],
@@ -703,7 +703,7 @@
 				"ask": "Entregar a água fria",
 				"limit": 220,
 				"late": "a água esquentou",
-				"text": "Leve a água fria a Brasa"
+				"text": "Leve a água fria a Ember"
 			}
 		],
 		"reward": {
@@ -797,11 +797,11 @@
 	},
 	"grey_bull_recipe": {
 		"name": "A receita do Touro",
-		"description": "Consiga ingredientes de três vilas para o ensopado de Mirta.",
+		"description": "Consiga ingredientes de três vilas para o ensopado de Myrtle.",
 		"giver_npc_id": "altarrubra_taverneira",
-		"return_to": "Taverneira Mirta, Altarrubra",
+		"return_to": "Taverneira Myrtle, Altarrubra",
 		"offer": [
-			"O ensopado do Touro Cinzento era famoso. Minha mãe morreu e levou a receita. Deixou três nomes: Rosa, Dalva e Nena.",
+			"O ensopado do Touro Cinzento era famoso. Minha mãe morreu e levou a receita. Deixou três nomes: Rose, Dawn e Nell.",
 			"Cada uma sabe um pedaço. Nenhuma sabe das outras. Típico da mamãe."
 		],
 		"done": [
@@ -811,9 +811,9 @@
 			{
 				"type": "talk",
 				"target": "trigal_camponesa",
-				"target_name": "Camponesa Rosa (Trigal Cinzento)",
+				"target_name": "Camponesa Rose (Trigal Cinzento)",
 				"lines": [
-					"A mãe da Mirta vinha aqui comprar cebola. E queimava! Dizia que cebola dourada é para gente sem coragem."
+					"A mãe da Myrtle vinha aqui comprar cebola. E queimava! Dizia que cebola dourada é para gente sem coragem."
 				],
 				"reply": "Cebola queimada. Certo.",
 				"ask": "Perguntar do ensopado"
@@ -821,7 +821,7 @@
 			{
 				"type": "talk",
 				"target": "moinho_moleira",
-				"target_name": "Moleira Dalva (Moinho do Enforcado)",
+				"target_name": "Moleira Dawn (Moinho do Enforcado)",
 				"lines": [
 					"Farinha tostada na panela seca, até cheirar a noz. Ela me pagou com uma canção para eu guardar segredo. Você não vai me fazer cantar."
 				],
@@ -831,7 +831,7 @@
 			{
 				"type": "talk",
 				"target": "corvos_pescadora",
-				"target_name": "Pescadora Nena (Vau dos Corvos)",
+				"target_name": "Pescadora Nell (Vau dos Corvos)",
 				"lines": [
 					"Do Touro Cinzento? Longe, hein? Ela levava as cabeças do peixe e largava o resto comigo.",
 					"Eu achava que era doida. Aí provei o ensopado."
@@ -857,9 +857,9 @@
 	},
 	"unread_letters": {
 		"name": "Cartas que ninguém leu",
-		"description": "Entregue as três cartas atrasadas do Mensageiro Joca.",
+		"description": "Entregue as três cartas atrasadas do Mensageiro Jock.",
 		"giver_npc_id": "altarrubra_joca",
-		"return_to": "Mensageiro Joca, Altarrubra",
+		"return_to": "Mensageiro Jock, Altarrubra",
 		"offer": [
 			"Achei três cartas no fundo da bolsa. A mais velha tem... um ano. Se meu chefe souber, eu viro cocheiro.",
 			"Entrega para mim? Se perguntarem, foi o clima."
@@ -928,7 +928,7 @@
 			{
 				"type": "talk",
 				"target": "altarrubra_taverneira",
-				"target_name": "Taverneira Mirta (Altarrubra)",
+				"target_name": "Taverneira Myrtle (Altarrubra)",
 				"lines": [
 					"Meu nome? Naquele livro? E você me conta isso agora que passou?",
 					"...Uma rodada para todos. Não perguntem!"
@@ -939,7 +939,7 @@
 			{
 				"type": "talk",
 				"target": "altarrubra_cocheiro",
-				"target_name": "Cocheiro Bento (Altarrubra)",
+				"target_name": "Cocheiro Bennett (Altarrubra)",
 				"lines": [
 					"Eu sabia. O cavalo andava me olhando com pena."
 				],
@@ -949,9 +949,9 @@
 			{
 				"type": "talk",
 				"target": "cruz_guarda",
-				"target_name": "Guarda Paulo (Cruz das Viúvas)",
+				"target_name": "Guarda Paul (Cruz das Viúvas)",
 				"lines": [
-					"Bispo Ossudo? Chamou o Paulo da Cruz? Era por isso que as viúvas andavam me trazendo sopa!"
+					"Bispo Ossudo? Chamou o Paul da Cruz? Era por isso que as viúvas andavam me trazendo sopa!"
 				],
 				"reply": "Aproveite a sopa.",
 				"ask": "Seu nome estava no livro"
@@ -1055,11 +1055,11 @@
 	},
 	"tasting_bill": {
 		"name": "A conta do hóspede",
-		"description": "Cobre a conta que o viajante Duarte deixou na estalagem de Dinis.",
+		"description": "Cobre a conta que o viajante Duncan deixou na estalagem de Dennis.",
 		"giver_npc_id": "inn_keeper_altarrubra",
-		"return_to": "Dinis, Altarrubra",
+		"return_to": "Dennis, Altarrubra",
 		"offer": [
-			"Um viajante chamado Duarte dormiu onze noites, bebeu por vinte e saiu pela janela. Do térreo, mas saiu.",
+			"Um viajante chamado Duncan dormiu onze noites, bebeu por vinte e saiu pela janela. Do térreo, mas saiu.",
 			"Está em Porto da Bruma. Não quero briga, quero o dinheiro. Ou, pelo menos, uma boa desculpa."
 		],
 		"done": [
@@ -1069,9 +1069,9 @@
 			{
 				"type": "choice",
 				"target": "inn_trader_porto_bruma",
-				"target_name": "Duarte (Porto da Bruma)",
+				"target_name": "Duncan (Porto da Bruma)",
 				"lines": [
-					"Dinis! Ele ainda lembra? A janela estava aberta, foi quase um convite.",
+					"Dennis! Ele ainda lembra? A janela estava aberta, foi quase um convite.",
 					"Tenho o dinheiro, ou tenho uma garrafa de vinho de naufrágio que vale o triplo. O que você leva?"
 				],
 				"options": [
@@ -1086,11 +1086,11 @@
 						"id": "garrafa",
 						"label": "A garrafa, com um pedido de desculpas.",
 						"reply": [
-							"Em verso! Deixe-me escrever. “Dinis, homem de fé, perdoe este que saiu de ré...”"
+							"Em verso! Deixe-me escrever. “Dennis, homem de fé, perdoe este que saiu de ré...”"
 						]
 					}
 				],
-				"ask": "Cobrar a conta de Dinis"
+				"ask": "Cobrar a conta de Dennis"
 			}
 		],
 		"reward": {
@@ -1113,9 +1113,9 @@
 	},
 	"coffin_table": {
 		"name": "Mesa para doze",
-		"description": "Recupere as tábuas de carvalho que os bandoleiros roubaram de Rufo.",
+		"description": "Recupere as tábuas de carvalho que os bandoleiros roubaram de Rufus.",
 		"giver_npc_id": "market_carpintaria_altarrubra",
-		"return_to": "Rufo, Altarrubra",
+		"return_to": "Rufus, Altarrubra",
 		"offer": [
 			"A corte encomendou uma mesa para doze e não disse quem vai sentar. Os bandoleiros levaram as tábuas. O que eles vão fazer com tábua de carvalho, um piquenique?",
 			"Estão largadas em algum lugar a sudeste. Quem rouba madeira descobre logo que ela pesa."

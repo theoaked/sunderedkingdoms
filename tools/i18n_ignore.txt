@@ -1,0 +1,170 @@
+\n%s · %s\n%s
+  (E / A)
+ % [String(SpellDB.get_spell(hidden_id).get(
+ % [srank, int(round(float(rm[
+ (rank %d)
+%d %s
+%d / %d
+%d HP
+%d XP
+%d g
+%d h
+%d h 30
+%d min
+%d pt
+%d pts
+%d s
+%d × %d · %s
+%d× %s
+%s\n%s (E / A)
+%s %d
+%s %d%%
+%s %s
+%s %s%s
+%s (%d%%)
+%s (%d)
+%s (%ds)
+%s (%ds)%s
+%s (%s)
+%s x%d
+%s · %d s
+%s · %s
+%s%d%% %s
+%s%s — %s
+%s%s%% %s
+%s: %s
+%s: [b]%d[/b]
+%s: [b]%s[/b]
+(E / A)
++%d %s
++%s %s
+: %d / %d
+Area2D
+Back
+BannerPanel
+Bravo!
+Buff
+Button
+CanvasLayer
+Dv
+E / RB ▶
+Entrance_
+Exit
+Extra_
+From_
+Godmode
+Godmode  (F12)
+Godmode %s
+HeaderLabel
+InsetPanel
+Interface
+Item
+Label
+LightLabel
+LootPanel
+MainGrip
+Material
+Menus
+Minimap
+Mouse
+MutedLabel
+PackedScene
+PerkTreePanel
+Portal: %s
+Primary
+Quest
+Rank %d
+Rank %d  ·  %s
+Rank %d/%d
+Rank %d: %s
+Ranks
+RevealMap
+RichTextLabel
+Skill
+Skills
+Slot %d (%s): %s
+Slot%d
+SlotButton
+Sprite2D
+Start
+StaticBody2D
+TileMapLayer
+TileStreamer
+TitleLabel
+TooltipLabel
+TooltipPanel
+V9Counter
+V9Flag_
+V9Stealth
+V9WeaponEnchant
+World
+[b]• %s[/b]
+[color=%s]%s · %s[/color]
+[color=%s]%s · [b][color=%s]%s[/color][/b] · %s[/color]
+[color=%s]%s · [color=%s]%s[/color] · %s[/color]
+[color=%s][b]%s %d[/b][/color]
+[color=%s]▲ +%d %s[/color]
+[color=%s]▲ +%s %s[/color]
+[color=%s]▼ -%d %s[/color]
+[color=%s]▼ -%s %s[/color]
+[color=%s]◆ %s[/color]
+[color=%s]✓ %s[/color]
+arrow_basic arrow_shot
+arrow_basic arrow_shot triple_shot arrow_rain archer_multishot archer_arrow_rain winter_fan burning_field holy_arrow splinter_arrow
+barbarian_whirl whirlwind blood_moon steel_orbit blade_circle lotus_kick
+bats fracture bats groan
+battle_cry barbarian_war_cry barbarian_blood_rage knight_taunt wyrm_form
+battle_cry barbarian_war_cry knight_taunt
+bramble_grove thorn_eruption root_circle venom_fan toxic_cloud
+cataclysm splinter_arrow shrapnel_bomb brimstone_rain dawn_hammers
+chain_lightning lightning_call static_storm thunder_stomp
+chain_lightning monk_thunder_fists lightning_call storm_totem static_storm thunder_stomp
+chains groan drops bats groan
+chains timber bats fracture
+crowd forge crowd horse crowd timber
+crowd timber crowd horse forge timber
+drops bats drops groan fracture
+earth_rift ground_slam rupture_ground raging_ground shrapnel_bomb archer_snare_trap thief_caltrops
+fire_bolt fire_form warrior_flame_blade hellhound_form ember_seal cinder_split forge_guard flame_wave sea_of_flames
+fire_bolt flame_wave sea_of_flames cinder_split meteor brimstone_rain ember_seal cataclysm
+fracture chains drops bats timber
+fracture drops fracture groan
+groan chains fracture groan bats
+groan fracture bats chains groan
+ground_slam barbarian_leap paladin_hammer treant_form elder_root_form rupture_ground root_circle shield_quake iron_march earth_rift raging_ground thorn_eruption bramble_grove
+heal_self great_heal healing_circle renew blessing paladin_consecrate oasis life_tree sanctum radiant_wave garden_of_light solar_pillar
+heal_self great_heal healing_circle renew blessing radiant_wave garden_of_light solar_pillar paladin_hammer sanctum oasis dawn_hammers star_light
+holy_arrow arcane_shield mana_shield guardian_aura paladin_divine_shield paladin_devotion_aura dawn_edge star_light
+horse forge crowd horse crowd forge
+ice_lance frost_nova archer_frost_arrows frost_slime_form prism_shards
+ice_lance frost_nova prism_shards
+iron_skin knight_shield_wall knight_shield_bash archer_snare_trap thief_caltrops steel_orbit iron_verdict bulwark_field
+iron_skin knight_shield_wall knight_shield_bash shield_quake iron_march bulwark_field arcane_shield mana_shield guardian_aura paladin_divine_shield paladin_devotion_aura
+magic_bolt arcane_strike spectral_blades spellblade mimic runic_forge astral_well arcane_burst rune_orbit star_shards
+melee_strike warrior_execution warrior_riposte split_edge pilfer_blade steel_gale dagger_fan assassin_backstab assassin_hemorrhage gloom_fangs axe_storm iron_verdict dawn_edge arcane_strike
+melee_strike warrior_riposte warrior_execution assassin_backstab assassin_hemorrhage split_edge axe_storm pilfer_blade gloom_fangs blood_moon steel_gale blade_circle dagger_fan
+post %s
+punch monk_flurry monk_counter_palm still_palm ki_wave fist_mandala
+punch monk_flurry monk_counter_palm still_palm lotus_kick ki_wave fist_mandala
+sign %s
+thief_poison_blade spider_form scorpion_form venom_fan toxic_cloud
+thief_vanish assassin_shadow_step assassin_shadow_blade shadow_form summon_spectre raven_form spirit_crows wraith_form grave_archon midnight_veil
+timber crowd timber forge crowd chains
+timber drops bats drops groan
+timber drops chains groan
+timber forge horse timber forge crowd
+town_portal astral_well rune_orbit runic_forge magic_bolt arcane_burst star_shards wind_spark ancestral_tornado
+triple_shot arrow_rain archer_multishot archer_arrow_rain winter_fan burning_field
+warrior_charge barbarian_leap warrior_roll archer_roll assassin_roll knight_dash barbarian_dash thief_dash monk_wind_step assassin_shadow_step
+weakness_curse slowing_hex life_drain mana_theft raise_skeleton ossuary bone_guard red_tithe bone_wave grasping_graves corruption_pool
+weakness_curse slowing_hex life_drain mana_theft thief_vanish midnight_veil bone_wave grasping_graves corruption_pool ossuary red_tithe
+wind_spark whirlwind warrior_charge barbarian_whirl monk_wind_step warrior_roll archer_roll assassin_roll knight_dash barbarian_dash thief_dash meteor ancestral_tornado
+wolf_form bear_form summon_bear summon_wolf gargoyle_form boar_form jackal_form snow_hunter pact_hound
+×%.2f
+◀ Q / LB
+Português
+English
+UVWXYZÇÁÃÂ
+ÉÊÍÓÕÔÚ'-.
+Aa
+Control

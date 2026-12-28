@@ -37,13 +37,13 @@ func get_tab_content() -> Control:
 func on_tab_shown() -> void:
 	if _buttons.is_empty():
 		for guild in [false, true]:
-			_label(_list, "Guildas" if guild else "Cidades", &"TitleLabel")
+			_label(_list, Lang.t("Guildas") if guild else Lang.t("Cidades"), &"TitleLabel")
 			for id in Reputation.factions():
 				if id.begins_with("market_guilda_") == guild:
 					_add_faction(id)
 	for id: String in _buttons:
 		var button: Button = _buttons[id]
-		button.text = Reputation.title(id).trim_prefix("Guilda · ")
+		button.text = Reputation.title(id).trim_prefix(Lang.t("Guilda · "))
 		button.get_node("Rank").text = "%d / %d" % [Reputation.rank(id), Reputation.quest_ids(id).size()]
 	if _selected.is_empty():
 		_selected = _buttons.keys()[0]
@@ -97,7 +97,7 @@ func _show_faction(id: String) -> void:
 	_label(title, "Rank %d  ·  %s" % [level, Reputation.rank_name(id, level)], &"HeaderLabel")
 	var giver := String(QuestDB.get_quest(quests[0]).get("return_to", ""))
 	if _no_crown(id):
-		giver = "O trono está vazio. O Conde Beltrão, regente, não abre folha de serviço."
+		giver = Lang.t("O trono está vazio. O Conde Bertram, regente, não abre folha de serviço.")
 	_label(_details, giver, &"MutedLabel")
 	_details.add_child(HSeparator.new())
 	var items := Reputation.stock(id)
@@ -109,13 +109,13 @@ func _show_faction(id: String) -> void:
 	for i in quests.size():
 		_card(grid, id, i, items, level)
 	if id == "court_altarrubra" and level == quests.size() and quests.any(func(q: String) -> bool: return QuestLog.get_status(q) != QuestLog.Status.COMPLETED):
-		_note("[b]Herói de Altarrubra[/b] por proclamação da rainha. Os casos que faltam são opcionais.")
+		_note(Lang.t("[b]Herói de Altarrubra[/b] por proclamação da rainha. Os casos que faltam são opcionais."))
 	if _no_crown(id):
-		_note("O tesouro da corte está sob o selo do regente. Os Ceifeiros de Cinza, ao norte, ainda recebem gente.")
+		_note(Lang.t("O tesouro da corte está sob o selo do regente. Os Ceifeiros de Cinza, ao norte, ainda recebem gente."))
 		return
-	var vendor := "Intendente da guilda" if guild else "Intendente da corte"
-	var room := "na sala da guilda" if guild else "no palácio"
-	_label(_details, "Cada missão entregue sobe um rank. Os itens ficam com o %s %s." % [vendor, room], &"MutedLabel")
+	var vendor := Lang.t("Intendente da guilda") if guild else Lang.t("Intendente da corte")
+	var room := Lang.t("na sala da guilda") if guild else Lang.t("no palácio")
+	_label(_details, Lang.t("Cada missão entregue sobe um rank. Os itens ficam com o %s %s.") % [vendor, room], &"MutedLabel")
 
 ## Altarrubra na regência: a corte não oferece missões nem vende.
 func _no_crown(id: String) -> bool:
@@ -131,15 +131,15 @@ func _note(text: String) -> void:
 
 func _caption(quest: String) -> String:
 	if _no_crown(Reputation.faction_for_quest(quest)):
-		return "Livro fechado"
+		return Lang.t("Livro fechado")
 	return "%s  ·  %s" % [QuestDB.get_quest(quest).name, _progress(quest)]
 
 func _progress(quest: String) -> String:
 	match QuestLog.get_status(quest):
-		QuestLog.Status.ACTIVE: return "Em andamento"
-		QuestLog.Status.COMPLETABLE: return "Volte para entregar"
-		QuestLog.Status.COMPLETED: return "Concluída"
-	return "Opcional" if Reputation.rank("court_altarrubra") == 6 and Reputation.faction_for_quest(quest) == "court_altarrubra" else "A iniciar"
+		QuestLog.Status.ACTIVE: return Lang.t("Em andamento")
+		QuestLog.Status.COMPLETABLE: return Lang.t("Volte para entregar")
+		QuestLog.Status.COMPLETED: return Lang.t("Concluída")
+	return Lang.t("Opcional") if Reputation.rank("court_altarrubra") == 6 and Reputation.faction_for_quest(quest) == "court_altarrubra" else Lang.t("A iniciar")
 
 ## Um posto: a missão que o dá, a peça que ele abre e, do terceiro em diante,
 ## o privilégio na cidade.
@@ -159,7 +159,7 @@ func _card(parent: Control, id: String, i: int, items: Array, level: int) -> voi
 	body.add_child(row)
 	var rank := _label(row, "Rank %d  ·  %s" % [i + 1, Reputation.rank_name(id, i + 1)], &"HeaderLabel")
 	rank.size_flags_horizontal = SIZE_EXPAND_FILL
-	var status := _label(row, "Liberado" if unlocked else "Bloqueado", &"MutedLabel")
+	var status := _label(row, Lang.t("Liberado") if unlocked else Lang.t("Bloqueado"), &"MutedLabel")
 	if unlocked:
 		status.add_theme_color_override("font_color", GREEN)
 	var quest: String = Reputation.quest_ids(id)[i]
@@ -169,7 +169,7 @@ func _card(parent: Control, id: String, i: int, items: Array, level: int) -> voi
 			_reward(body, entry)
 	var perk := Reputation.perk_text(id, i + 1)
 	if not perk.is_empty():
-		var label := _wrap(_label(body, "Privilégio: " + perk))
+		var label := _wrap(_label(body, Lang.t("Privilégio: ") + perk))
 		if unlocked:
 			label.add_theme_color_override("font_color", GREEN)
 
@@ -190,7 +190,7 @@ func _reward(parent: Control, entry: Dictionary) -> void:
 	description.add_child(top)
 	var title := _wrap(_label(top, ItemDB.get_item(item).name))
 	title.size_flags_horizontal = SIZE_EXPAND_FILL
-	_label(top, "%d ouro" % int(entry.price), &"HeaderLabel")
+	_label(top, Lang.t("%d ouro") % int(entry.price), &"HeaderLabel")
 	title.add_theme_color_override("font_color", Color(ItemDB.tier_color(item)))
 	var stats := ItemDB.equip_summary(item)
 	if not stats.is_empty():

@@ -34,28 +34,28 @@ func phases() -> Array:
 	return [0.66, 0.33]
 
 func on_start() -> void:
-	counter = add_point(center + COUNTER, "sol_counter", "Cobrar", "Balcão de cobrança", func(p: QuestPoint) -> void:
+	counter = add_point(center + COUNTER, "sol_counter", Lang.t("Cobrar"), Lang.t("Balcão de cobrança"), func(p: QuestPoint) -> void:
 		p.rearm()
-		say("Está escrito no tampo: “Pague aqui”. A guarda vem se a ficha cair perto."))
+		say(Lang.t("Está escrito no tampo: “Pague aqui”. A guarda vem se a ficha cair perto.")))
 	_air.z_index = 3
 	_air.draw.connect(_draw_air)
 	add_child(_air)
 	_muster()
 	shield(true)
-	say("A escolta fecha em volta do Tesoureiro. Leve a próxima ficha até o balcão de cobrança.")
+	say(Lang.t("A escolta fecha em volta do Tesoureiro. Leve a próxima ficha até o balcão de cobrança."))
 
 func on_phase(n: int) -> void:
 	if n == 1:
 		press_ok = false
-		press = add_point(center + PRESS, "sol_press", "Quebrar a prensa", "Prensa de fichas", _break_press, 1.0)
-		say("Ele puxa a alavanca da prensa. Quebre-a enquanto a guarda recolhe uma ficha.")
+		press = add_point(center + PRESS, "sol_press", Lang.t("Quebrar a prensa"), Lang.t("Prensa de fichas"), _break_press, 1.0)
+		say(Lang.t("Ele puxa a alavanca da prensa. Quebre-a enquanto a guarda recolhe uma ficha."))
 	else:
 		# Quem passa direto pela segunda parte já encontra a prensa parada.
 		if not press_ok and is_instance_valid(press):
 			press.spend()
 			press_ok = true
-		lever = add_point(center + LEVER, "lever", "Soltar a grade", "Grade de entrega", _drop_gate)
-		say("“Pago adiantado!” A guarda não fica mais na fila. Atraia-a ao balcão e solte a grade.")
+		lever = add_point(center + LEVER, "lever", Lang.t("Soltar a grade"), Lang.t("Grade de entrega"), _drop_gate)
+		say(Lang.t("“Pago adiantado!” A guarda não fica mais na fila. Atraia-a ao balcão e solte a grade."))
 	job = Job.FREE
 	_coin_in = 1.5
 	_free_guards()
@@ -68,7 +68,7 @@ func on_end() -> void:
 	_air.hide()
 	# Ele não morre: larga a bolsa e se rende (o elenco o traz de volta).
 	boss.enemy_id = "bolsa_fichas"
-	say("A bolsa arrebenta. Os mortos olham para as próprias mãos e param. Ele se rende.")
+	say(Lang.t("A bolsa arrebenta. Os mortos olham para as próprias mãos e param. Ele se rende."))
 
 func on_tick(delta: float) -> void:
 	_cage = maxf(0.0, _cage - delta)
@@ -76,12 +76,12 @@ func on_tick(delta: float) -> void:
 		_job_left -= delta
 		if _job_left <= 0.0:
 			if job == Job.CAGED:
-				say("A grade sobe.")
+				say(Lang.t("A grade sobe."))
 				lever.rearm()
 			job = Job.FREE
 			_free_guards()
 	elif is_shielded() and alive() == 0 and time > 1.0:
-		say("A escolta caiu. O Tesoureiro procura outra ficha no bolso.")
+		say(Lang.t("A escolta caiu. O Tesoureiro procura outra ficha no bolso."))
 		_coin_in = 6.0
 		expose(6.0)
 	_coin_in -= delta
@@ -142,26 +142,26 @@ func _landed(_hit: bool) -> void:
 	if _near_counter(_coin_at):
 		if phase == 2:
 			_send_guards(counter_cell(), Job.QUEUE, 4.5)
-			say("A guarda está no balcão. Solte a grade!")
+			say(Lang.t("A guarda está no balcão. Solte a grade!"))
 		elif press_ok:
 			_send_guards(counter_cell(), Job.QUEUE, 7.5)
-			say("A ficha caiu no balcão. A guarda faz fila e larga o patrão.")
+			say(Lang.t("A ficha caiu no balcão. A guarda faz fila e larga o patrão."))
 			expose(7.5)
 		else:
 			_send_guards(counter_cell(), Job.QUEUE, 5.5)
-			say("A guarda recolhe a ficha. A prensa está sozinha!")
+			say(Lang.t("A guarda recolhe a ficha. A prensa está sozinha!"))
 	else:
 		_send_guards(_coin_at, Job.FETCH, 4.5 if not press_ok else 2.0)
 		if not press_ok:
-			say("A guarda recolhe a ficha. A prensa está sozinha!")
+			say(Lang.t("A guarda recolhe a ficha. A prensa está sozinha!"))
 
 func _break_press(p: QuestPoint) -> void:
 	if job == Job.FREE:
 		p.rearm()
-		say("A guarda segura seu braço. Espere ela ir atrás de uma ficha.")
+		say(Lang.t("A guarda segura seu braço. Espere ela ir atrás de uma ficha."))
 		return
 	press_ok = true
-	say("A prensa se parte. Fichas novas rolam pelo chão e não valem nada.")
+	say(Lang.t("A prensa se parte. Fichas novas rolam pelo chão e não valem nada."))
 	if job != Job.QUEUE:
 		_send_guards(center + PRESS, Job.QUEUE, 8.0)
 	_job_left = 8.0
@@ -171,12 +171,12 @@ func _drop_gate(p: QuestPoint) -> void:
 	if job != Job.QUEUE:
 		_cage = 0.8
 		p.rearm()
-		say("A grade desce sobre ninguém e volta a subir.")
+		say(Lang.t("A grade desce sobre ninguém e volta a subir."))
 		return
 	job = Job.CAGED
 	_job_left = 11.0
 	_cage = 11.0
-	say("A grade desce entre o Tesoureiro e a escolta. Cabe uma mão. Não cabe a guarda.")
+	say(Lang.t("A grade desce entre o Tesoureiro e a escolta. Cabe uma mão. Não cabe a guarda."))
 	expose(11.0)
 
 # ------------------------------------------------------------------ desenho

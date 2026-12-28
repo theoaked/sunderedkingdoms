@@ -1,17 +1,17 @@
 {
 	"court_porto_bruma_3": {
 		"name": "Lista de naufrágios",
-		"description": "Examine os destroços espalhados pela costa e devolva à Escrivã Alda os nomes dos barcos.",
+		"description": "Examine os destroços espalhados pela costa e devolva à Escrivã Ada os nomes dos barcos.",
 		"giver_npc_id": "court_porto_bruma",
-		"return_to": "Rainha Ondina, Porto da Bruma",
+		"return_to": "Rainha Ondine, Porto da Bruma",
 		"requires": "court_porto_bruma_2",
 		"offer": [
 			"O farol voltou. Agora quero saber quantos barcos ele nos custou. Ninguém fez essa lista porque ninguém queria somar.",
-			"Leia os nomes nos cascos e leve-os à Alda. Ela escreve sem borrar."
+			"Leia os nomes nos cascos e leve-os à Ada. Ela escreve sem borrar."
 		],
 		"done": [
 			"Quatro nomes. Mandei gravá-los no cais, onde os aprendizes amarram as cordas. Vão ler antes de zarpar.",
-			"Alda achou o mesmo piloto em três deles, na mesma noite. A letra da anotação é do meu pai."
+			"Ada achou o mesmo piloto em três deles, na mesma noite. A letra da anotação é do meu pai."
 		],
 		"steps": [
 			{
@@ -37,7 +37,7 @@
 						],
 						"label": "Proa enterrada",
 						"lines": [
-							"“Dona Marta”, em letras azuis bem cuidadas."
+							"“Dona Martha”, em letras azuis bem cuidadas."
 						]
 					},
 					{
@@ -70,9 +70,9 @@
 			{
 				"type": "talk",
 				"target": "porto_alda",
-				"target_name": "Escrivã Alda (Porto da Bruma)",
+				"target_name": "Escrivã Ada (Porto da Bruma)",
 				"lines": [
-					"Esperança, Marta, Volto Já... e o do peixe era do filho do Rui. Eu mesma escrevo esse.",
+					"Esperança, Martha, Volto Já... e o do peixe era do filho do Roy. Eu mesma escrevo esse.",
 					"Diga à rainha que a lista está pronta. E que eu não borrei."
 				],
 				"reply": "Eu digo.",
@@ -92,12 +92,12 @@
 	},
 	"court_porto_bruma_4": {
 		"name": "O contrabandista honesto",
-		"description": "Procure o viajante Duarte, ouça o que ele sabe e decida o destino da carga.",
+		"description": "Procure o viajante Duncan, ouça o que ele sabe e decida o destino da carga.",
 		"giver_npc_id": "court_porto_bruma",
-		"return_to": "Rainha Ondina, Porto da Bruma",
+		"return_to": "Rainha Ondine, Porto da Bruma",
 		"requires": "court_porto_bruma_3",
 		"offer": [
-			"Uma carga sem imposto entrou pelo cais do sul. O Duarte sabe de quem é. Ele sabe de tudo, menos de onde deixou a vergonha.",
+			"Uma carga sem imposto entrou pelo cais do sul. O Duncan sabe de quem é. Ele sabe de tudo, menos de onde deixou a vergonha.",
 			"Descubra o que há nas caixas antes de me trazer uma opinião."
 		],
 		"done": [
@@ -107,7 +107,7 @@
 			{
 				"type": "talk",
 				"target": "inn_trader_porto_bruma",
-				"target_name": "Duarte (Porto da Bruma)",
+				"target_name": "Duncan (Porto da Bruma)",
 				"lines": [
 					"Imposto? Que palavra feia para uma manhã tão bonita.",
 					"As caixas estão na praia do sul. Abra uma. Depois venha me dizer que eu sou o bandido."
@@ -147,7 +147,7 @@
 			{
 				"type": "choice",
 				"target": "court_porto_bruma",
-				"target_name": "Rainha Ondina (Porto da Bruma)",
+				"target_name": "Rainha Ondine (Porto da Bruma)",
 				"lines": [
 					"Remédio para o Campo dos Ossos, sem pagar imposto. O que faço com isso?"
 				],
@@ -172,13 +172,13 @@
 			{
 				"type": "talk",
 				"target": "campo_ossos_coveiro",
-				"target_name": "Coveira Ágata (Campo dos Ossos)",
+				"target_name": "Coveira Agatha (Campo dos Ossos)",
 				"lines": [
 					"Ouvi dizer que a rainha andou mexendo com as nossas caixas. Pois chegaram. As feridas daqui não perguntam pelo selo."
 				],
 				"reply": "Que façam bom uso.",
 				"ask": "A carga de remédios",
-				"text": "Avise a Coveira Ágata, no Campo dos Ossos"
+				"text": "Avise a Coveira Agatha, no Campo dos Ossos"
 			}
 		],
 		"reward": {
@@ -203,7 +203,7 @@
 		"name": "Os três faroletes",
 		"description": "Acenda à noite os faroletes da costa e enfrente quem os apaga.",
 		"giver_npc_id": "court_porto_bruma",
-		"return_to": "Rainha Ondina, Porto da Bruma",
+		"return_to": "Rainha Ondine, Porto da Bruma",
 		"requires": "court_porto_bruma_4",
 		"offer": [
 			"Um farol só não basta. Meu pai tinha três faroletes na costa para os barcos pequenos. Alguém os apaga toda noite.",
@@ -276,7 +276,7 @@
 		"name": "A coroa afogada",
 		"description": "Recupere no Farol Afogado a coroa do pai da rainha e entregue-a ao mar.",
 		"giver_npc_id": "court_porto_bruma",
-		"return_to": "Rainha Ondina, Porto da Bruma",
+		"return_to": "Rainha Ondine, Porto da Bruma",
 		"requires": "court_porto_bruma_5",
 		"offer": [
 			"Todo mundo me pergunta da coroa do meu pai. Digo que o mar levou, e o assunto acaba.",
@@ -284,7 +284,7 @@
 		],
 		"done": [
 			"Você a jogou de onde ele pescava? Meu pai desceu àquele farol por vontade própria, para negociar com o Capitão. Nunca contei isso a ninguém. Não estou chorando, é maresia.",
-			"Alda levantou o livro com uma mão só. E, pela lente, vi a coroa no fundo da água. Está quieta.",
+			"Ada levantou o livro com uma mão só. E, pela lente, vi a coroa no fundo da água. Está quieta.",
 			"O Porto tem uma rainha, um farol e, agora, um amigo. Já é mais do que tinha."
 		],
 		"steps": [
@@ -328,12 +328,12 @@
 			{
 				"type": "talk",
 				"target": "porto_ervanaria",
-				"target_name": "Ervanária Salina (Porto da Bruma)",
+				"target_name": "Ervanária Selina (Porto da Bruma)",
 				"lines": [
-					"A coroa do velho Olavo... Lave com esta água de alga antes. Sal tira o que o Capitão deixou nela.",
+					"A coroa do velho Oliver... Lave com esta água de alga antes. Sal tira o que o Capitão deixou nela.",
 					"Leve-a ao rochedo, onde ele pescava. E não olhe para trás. Não por magia, por respeito."
 				],
-				"reply": "Obrigado, Salina.",
+				"reply": "Obrigado, Selina.",
 				"ask": "Preparar a coroa"
 			},
 			{
@@ -391,7 +391,7 @@
 			{
 				"type": "use",
 				"kind": "net",
-				"verb": "Soltar",
+				"verb": "Libertar",
 				"text": "Solte as redes presas",
 				"points": [
 					{
@@ -449,12 +449,12 @@
 	},
 	"market_guilda_porto_bruma_4": {
 		"name": "Carga viva",
-		"description": "Escolte Marejada, a navegadora, da estrada da Cruz até o porto.",
+		"description": "Escolte Maren, a navegadora, da estrada da Cruz até o porto.",
 		"giver_npc_id": "market_guilda_porto_bruma",
 		"return_to": "Guilda, Porto da Bruma",
 		"requires": "market_guilda_porto_bruma_3",
 		"offer": [
-			"A Marejada conhece os recifes de cor. Sem ela, nem com farol a gente sai para o norte. Vem a pé pela estrada da Cruz das Viúvas.",
+			"A Maren conhece os recifes de cor. Sem ela, nem com farol a gente sai para o norte. Vem a pé pela estrada da Cruz das Viúvas.",
 			"Alguém prometeu prata para que ela não chegue. Então faça-a chegar."
 		],
 		"done": [
@@ -465,8 +465,8 @@
 			{
 				"type": "escort",
 				"npc": "porto_cocheira",
-				"name": "Navegadora Marejada",
-				"text": "Leve Marejada até o porto",
+				"name": "Navegadora Maren",
+				"text": "Leve Maren até o porto",
 				"cell": [
 					560,
 					78
@@ -556,7 +556,7 @@
 		"return_to": "Guilda, Porto da Bruma",
 		"requires": "market_guilda_porto_bruma_5",
 		"offer": [
-			"A Capitã Gancho tem irmãs. Três, para ser exato, e vêm juntas buscar a parte da família.",
+			"A Capitã Hooke tem irmãs. Três, para ser exato, e vêm juntas buscar a parte da família.",
 			"A maré boa é a da noite. Segure a praia do sul. Se a maré virar com você de pé, vencemos."
 		],
 		"done": [
@@ -642,9 +642,9 @@
 	},
 	"rust_and_salt": {
 		"name": "Ferrugem e sal",
-		"description": "Entregue 3 Couros de Troll ao Armeiro Quilha.",
+		"description": "Entregue 3 Couros de Troll ao Armeiro Keeler.",
 		"giver_npc_id": "porto_armeiro",
-		"return_to": "Armeiro Quilha, Porto da Bruma",
+		"return_to": "Armeiro Keeler, Porto da Bruma",
 		"offer": [
 			"Maresia come aço em um mês. Untei com óleo de baleia, de peixe, de cozinha. Nada.",
 			"Couro de troll sua uma gordura que a ferrugem detesta. Eu também detesto, mas eu não sou o problema."
@@ -656,7 +656,7 @@
 			{
 				"type": "deliver",
 				"target": "porto_armeiro",
-				"target_name": "Armeiro Quilha (Porto da Bruma)",
+				"target_name": "Armeiro Keeler (Porto da Bruma)",
 				"lines": [
 					"Isso! Sinta esse cheiro! Não, espere, não sinta."
 				],
@@ -683,7 +683,7 @@
 		"name": "Maré verde",
 		"description": "Colha algas-de-lanterna na praia, à noite.",
 		"giver_npc_id": "porto_ervanaria",
-		"return_to": "Ervanária Salina, Porto da Bruma",
+		"return_to": "Ervanária Selina, Porto da Bruma",
 		"offer": [
 			"Tem uma alga que acende quando a maré sobe. Moída, cura febre de marinheiro. Sem moer, ilumina o banheiro.",
 			"Só aparece à noite. Se a alga piscar para você, essa não pegue."
@@ -747,9 +747,9 @@
 	},
 	"three_lies": {
 		"name": "Três histórias, uma verdade",
-		"description": "Confira as três histórias de marinheiro e diga a Gaivão qual é verdadeira.",
+		"description": "Confira as três histórias de marinheiro e diga a Gavin qual é verdadeira.",
 		"giver_npc_id": "porto_taverneiro",
-		"return_to": "Taverneiro Gaivão, Porto da Bruma",
+		"return_to": "Taverneiro Gavin, Porto da Bruma",
 		"offer": [
 			"Apostei um barril. Três marinheiros, três histórias, e só uma é verdade.",
 			"O primeiro jura que há uma âncora de ouro no norte. O segundo, um sino que toca sozinho no oeste. O terceiro, uma cova com o próprio nome, ao sul. Vá ver e me diga em quem acreditar."
@@ -791,7 +791,7 @@
 						],
 						"label": "A cova",
 						"lines": [
-							"A pedra diz “Bastos”. Embaixo, menor: “ainda não”. O musgo dentro das letras tem muitos anos."
+							"A pedra diz “Baxter”. Embaixo, menor: “ainda não”. O musgo dentro das letras tem muitos anos."
 						]
 					}
 				]
@@ -799,7 +799,7 @@
 			{
 				"type": "choice",
 				"target": "porto_taverneiro",
-				"target_name": "Taverneiro Gaivão (Porto da Bruma)",
+				"target_name": "Taverneiro Gavin (Porto da Bruma)",
 				"lines": [
 					"Então? Quem falou a verdade?"
 				],
@@ -808,7 +808,7 @@
 						"id": "ancora",
 						"label": "O da âncora de ouro.",
 						"reply": [
-							"Pintada! O Mota pintou ontem, eu vi a mão dele. Perdi o barril."
+							"Pintada! O Mott pintou ontem, eu vi a mão dele. Perdi o barril."
 						]
 					},
 					{
@@ -822,7 +822,7 @@
 						"id": "cova",
 						"label": "O da cova com o próprio nome.",
 						"reply": [
-							"O Bastos! Ele mesmo mandou fazer, por garantia. Ganhei! Ganhamos! Tome a sua parte."
+							"O Baxter! Ele mesmo mandou fazer, por garantia. Ganhei! Ganhamos! Tome a sua parte."
 						]
 					}
 				],
@@ -944,16 +944,16 @@
 	},
 	"lamp_oil": {
 		"name": "Óleo para o farol",
-		"description": "Compre óleo na Cruz das Viúvas e leve-o ao Faroleiro Rui antes que o farol se apague.",
+		"description": "Compre óleo na Cruz das Viúvas e leve-o ao Faroleiro Roy antes que o farol se apague.",
 		"giver_npc_id": "porto_rui",
-		"return_to": "Faroleiro Rui, Porto da Bruma",
+		"return_to": "Faroleiro Roy, Porto da Bruma",
 		"requires": "false_beacon",
 		"again": [
 			"Passamos a noite batendo panela na ponta do cais. Ainda preciso do óleo."
 		],
 		"offer": [
 			"Voltei ao posto e descobri que o óleo acabou no ano passado. Bem na minha vez.",
-			"A Vânia, da Cruz das Viúvas, vende óleo bom. Peça fiado em meu nome. Se ela rir, pague."
+			"A Vanessa, da Cruz das Viúvas, vende óleo bom. Peça fiado em meu nome. Se ela rir, pague."
 		],
 		"done": [
 			"Encha até a borda. Isso. Hoje ninguém bate em pedra nenhuma, nem que se esforce."
@@ -962,9 +962,9 @@
 			{
 				"type": "deliver",
 				"target": "cruz_mercador",
-				"target_name": "Mercadora Vânia (Cruz das Viúvas)",
+				"target_name": "Mercadora Vanessa (Cruz das Viúvas)",
 				"lines": [
-					"Fiado? O Rui? HA! Cento e cinquenta. Pronto, óleo do bom, queima até na chuva.",
+					"Fiado? O Roy? HA! Cento e cinquenta. Pronto, óleo do bom, queima até na chuva.",
 					"Diga a ele que a dívida do ano retrasado continua aqui."
 				],
 				"missing": [
@@ -976,7 +976,7 @@
 			{
 				"type": "talk",
 				"target": "porto_rui",
-				"target_name": "Faroleiro Rui (Porto da Bruma)",
+				"target_name": "Faroleiro Roy (Porto da Bruma)",
 				"lines": [
 					"Chegou! Passe o barril, devagar, longe da vela."
 				],
@@ -984,7 +984,7 @@
 				"ask": "Entregar o óleo",
 				"limit": 300,
 				"late": "o farol passou a noite apagado",
-				"text": "Leve o óleo a Rui antes da noite"
+				"text": "Leve o óleo a Roy antes da noite"
 			}
 		],
 		"reward": {
@@ -1004,16 +1004,16 @@
 	},
 	"ledger_ghost": {
 		"name": "O estivador que não existe",
-		"description": "Descubra quem recebe o salário do estivador “José Cais”.",
+		"description": "Descubra quem recebe o salário do estivador “Joseph Cais”.",
 		"giver_npc_id": "porto_alda",
-		"return_to": "Escrivã Alda, Porto da Bruma",
+		"return_to": "Escrivã Ada, Porto da Bruma",
 		"requires": "stolen_wages",
 		"offer": [
-			"Pago um tal José Cais há três anos. Hoje fui dar parabéns pelo aniversário dele. Ninguém conhece.",
+			"Pago um tal Joseph Cais há três anos. Hoje fui dar parabéns pelo aniversário dele. Ninguém conhece.",
 			"Alguém recebe por ele. Pergunte ao Gil e ao Tobias, que veem tudo, e me diga o que fazer."
 		],
 		"done": [
-			"Fechei o livro do José Cais. Na última linha escrevi “aposentado”. Ficou bonito."
+			"Fechei o livro do Joseph Cais. Na última linha escrevi “aposentado”. Ficou bonito."
 		],
 		"steps": [
 			{
@@ -1021,28 +1021,28 @@
 				"target": "porto_vigia",
 				"target_name": "Vigia Gil (Porto da Bruma)",
 				"lines": [
-					"José Cais? Quem busca essa paga é uma menina, toda sexta. Vai para a casa verde, a dos seis irmãos."
+					"Joseph Cais? Quem busca essa paga é uma menina, toda sexta. Vai para a casa verde, a dos seis irmãos."
 				],
 				"reply": "Seis irmãos...",
-				"ask": "Perguntar por José Cais"
+				"ask": "Perguntar por Joseph Cais"
 			},
 			{
 				"type": "talk",
 				"target": "porto_barqueiro",
 				"target_name": "Barqueiro Tobias (Porto da Bruma)",
 				"lines": [
-					"O pai deles era estivador. Morreu no “Volto Já”. Chamava-se José. O Cais fui eu que sugeri.",
+					"O pai deles era estivador. Morreu no “Volto Já”. Chamava-se Joseph. O Cais fui eu que sugeri.",
 					"Se tem culpado, sou eu. Mas os meninos comem."
 				],
 				"reply": "Vou pensar no que dizer.",
-				"ask": "Perguntar por José Cais"
+				"ask": "Perguntar por Joseph Cais"
 			},
 			{
 				"type": "choice",
 				"target": "porto_alda",
-				"target_name": "Escrivã Alda (Porto da Bruma)",
+				"target_name": "Escrivã Ada (Porto da Bruma)",
 				"lines": [
-					"Descobriu quem é José Cais?"
+					"Descobriu quem é Joseph Cais?"
 				],
 				"options": [
 					{
@@ -1060,7 +1060,7 @@
 						]
 					}
 				],
-				"ask": "Contar sobre José Cais"
+				"ask": "Contar sobre Joseph Cais"
 			}
 		],
 		"reward": {
@@ -1083,9 +1083,9 @@
 	},
 	"captains_chair": {
 		"name": "A cadeira do capitão",
-		"description": "Recolha madeira de naufrágio para Caio.",
+		"description": "Recolha madeira de naufrágio para Caleb.",
 		"giver_npc_id": "market_carpintaria_porto_bruma",
-		"return_to": "Caio, Porto da Bruma",
+		"return_to": "Caleb, Porto da Bruma",
 		"offer": [
 			"Madeira que afundou e voltou não racha nunca mais. Já passou pelo pior.",
 			"Tem pedaços bons na praia. Traga três e faço uma peça para mim e outra para você."

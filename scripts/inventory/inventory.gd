@@ -123,10 +123,10 @@ func quick_cooldown() -> float:
 func use_quick(i: int) -> bool:
 	var id := quick_item(i)
 	if id.is_empty() or quick_count(i) <= 0:
-		var what := "poção de vida" if QUICK_DEFAULT_EFFECT[i] == "heal" else "poção de mana"
+		var what := Lang.t("poção de vida") if QUICK_DEFAULT_EFFECT[i] == "heal" else Lang.t("poção de mana")
 		if not quick[i].is_empty():
 			what = String(ItemDB.get_item(quick[i]).get("name", what))
-		EventBus.toast_requested.emit("Sem %s na mochila." % what.to_lower())
+		EventBus.toast_requested.emit(Lang.t("Sem %s na mochila.") % what.to_lower())
 		return false
 	if quick_cooldown() > 0.0:
 		return false

@@ -8,7 +8,7 @@ func _run() -> void:
 	await _wait_frames()
 	current_scene.get_node("ClassSelect")._on_chosen("knight")
 	await _wait_frames()
-	# Altarrubra começa sem rainha (ver check_regencia.gd); aqui Dália já reina.
+	# Altarrubra começa sem rainha (ver check_regencia.gd); aqui Dahlia já reina.
 	root.get_node("Story").legacy_crown = true
 	root.get_node("Story").touch(true)
 	await _wait_frames()

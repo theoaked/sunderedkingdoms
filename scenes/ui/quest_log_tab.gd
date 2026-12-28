@@ -96,12 +96,12 @@ func quest_ids() -> Array[String]:
 ## Lugar de quem pediu, para agrupar as concluídas.
 func place_of(id: String) -> String:
 	if id.begins_with("star_"):
-		return "A estrela caída"
+		return Lang.t("A estrela caída")
 	var asked := String(QuestDB.get_quest(id).get("return_to", ""))
 	for city: String in Reputation.CITIES.values():
 		if asked.contains(city):
 			return city
-	return asked.get_slice(", ", asked.get_slice_count(", ") - 1) if asked.contains(", ") else "Bastião do Carvalho"
+	return asked.get_slice(", ", asked.get_slice_count(", ") - 1) if asked.contains(", ") else Lang.t("Bastião do Carvalho")
 
 func show_chronicles(on: bool) -> void:
 	_chronicles = on
@@ -126,7 +126,7 @@ func _refresh_chronicles() -> void:
 		var known := all.filter(Story.is_read)
 		if known.is_empty():
 			continue
-		_header("%s (%d de %d)" % [Story.CATEGORIES[category], known.size(), all.size()] if category not in ["pista", "lembranca"] else "%s (%d)" % [Story.CATEGORIES[category], known.size()])
+		_header(Lang.t("%s (%d de %d)") % [Story.CATEGORIES[category], known.size(), all.size()] if category not in ["pista", "lembranca"] else "%s (%d)" % [Story.CATEGORIES[category], known.size()])
 		for id: String in known:
 			if first.is_empty():
 				first = id
@@ -145,8 +145,8 @@ func _refresh_chronicles() -> void:
 func _show_lore(id: String) -> void:
 	_lore_id = id
 	if id.is_empty():
-		_title.text = "Crônicas"
-		_body.text = "[color=%s]Livros, placas, papéis e objetos com um losango azul contam a história do mundo. O que você ler fica guardado aqui.[/color]" % INK_MUTED
+		_title.text = Lang.t("Crônicas")
+		_body.text = Lang.t("[color=%s]Livros, placas, papéis e objetos com um losango azul contam a história do mundo. O que você ler fica guardado aqui.[/color]") % INK_MUTED
 		return
 	var e := Story.entry(id)
 	_title.text = String(e.title)
@@ -158,8 +158,8 @@ func refresh() -> void:
 	for c in _list.get_children():
 		_list.remove_child(c)
 		c.queue_free()
-	_pages[0].text = "Missões"
-	_pages[1].text = "Crônicas (%d)" % Story.read.size()
+	_pages[0].text = Lang.t("Missões")
+	_pages[1].text = Lang.t("Crônicas (%d)") % Story.read.size()
 	if _chronicles:
 		_refresh_chronicles()
 		return
@@ -169,7 +169,7 @@ func refresh() -> void:
 		var l := Label.new()
 		l.theme_type_variation = &"MutedLabel"
 		l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		l.text = "Nenhuma missão ainda. Procure pessoas com um ! nas cidades e pelas estradas."
+		l.text = Lang.t("Nenhuma missão ainda. Procure pessoas com um ! nas cidades e pelas estradas.")
 		_list.add_child(l)
 	var header_done := false
 	var place := ""
@@ -180,12 +180,12 @@ func refresh() -> void:
 			header_done = true
 			var h := Label.new()
 			h.theme_type_variation = &"HeaderLabel"
-			h.text = "Concluídas (%d)" % (ids.size() - active.size())
+			h.text = Lang.t("Concluídas (%d)") % (ids.size() - active.size())
 			_list.add_child(h)
 		elif i == 0:
 			var h := Label.new()
 			h.theme_type_variation = &"HeaderLabel"
-			h.text = "Em andamento"
+			h.text = Lang.t("Em andamento")
 			_list.add_child(h)
 		if done and place_of(id) != place:
 			place = place_of(id)
@@ -224,11 +224,11 @@ func _select_quest(id: String) -> void:
 func _show(quest_id: String) -> void:
 	_selected = quest_id
 	_sure = false
-	_abandon.text = "Abandonar contrato"
+	_abandon.text = Lang.t("Abandonar contrato")
 	_abandon.visible = QuestDB.has_quest(quest_id) and QuestDB.get_quest(quest_id).get("dynamic", false)
 	if quest_id.is_empty():
-		_title.text = "Missões"
-		_body.text = "[color=%s]As missões aceitas aparecem aqui, com o objetivo, o progresso e a recompensa.[/color]" % INK_MUTED
+		_title.text = Lang.t("Missões")
+		_body.text = Lang.t("[color=%s]As missões aceitas aparecem aqui, com o objetivo, o progresso e a recompensa.[/color]") % INK_MUTED
 		return
 	var q := QuestDB.get_quest(quest_id)
 	_title.text = String(q.get("name", quest_id))
@@ -238,28 +238,28 @@ func _show(quest_id: String) -> void:
 	var status := QuestLog.get_status_string(quest_id)
 	match status:
 		"completed":
-			lines.append("[color=%s][b]Concluída.[/b][/color]" % INK_GREEN)
+			lines.append(Lang.t("[color=%s][b]Concluída.[/b][/color]") % INK_GREEN)
 		"completable":
-			lines.append("[color=%s][b]Objetivo cumprido — volte para entregar![/b][/color]" % INK_GOLD)
+			lines.append(Lang.t("[color=%s][b]Objetivo cumprido — volte para entregar![/b][/color]") % INK_GOLD)
 		_:
 			if QuestDB.steps(quest_id).size() == 1:
-				lines.append("[b]Progresso:[/b] " + QuestLog.describe_progress(quest_id))
+				lines.append(Lang.t("[b]Progresso:[/b] ") + QuestLog.describe_progress(quest_id))
 	if QuestDB.steps(quest_id).size() > 1:
 		lines.append_array(_step_lines(quest_id, status == "active"))
 	var giver := String(q.get("return_to", ""))
 	if giver.is_empty():
 		giver = _npc_name(String(q.get("giver_npc_id", "")))
 	if not giver.is_empty():
-		lines.append("[b]Quem pediu:[/b] " + giver)
+		lines.append(Lang.t("[b]Quem pediu:[/b] ") + giver)
 	var reward := QuestDB.reward_text(quest_id, QuestLog.choice_of(quest_id))
 	if not reward.is_empty():
-		lines.append("[b]Recompensa:[/b] " + reward)
+		lines.append(Lang.t("[b]Recompensa:[/b] ") + reward)
 	if status != "completed":
 		lines.append("")
 		if quest_id == QuestLog.get_active_id():
-			lines.append("[color=%s]Em destaque no minimapa.[/color]" % INK_GREEN)
+			lines.append(Lang.t("[color=%s]Em destaque no minimapa.[/color]") % INK_GREEN)
 		else:
-			lines.append("Pressione A ou Enter ou clique na missão para destacá-la no minimapa.")
+			lines.append(Lang.t("Pressione A ou Enter ou clique na missão para destacá-la no minimapa."))
 	_body.text = "\n".join(lines)
 
 ## Etapas cumpridas e a atual. As próximas só contam no total.
@@ -268,7 +268,7 @@ func _step_lines(quest_id: String, active: bool) -> Array[String]:
 	var at := QuestLog.step_index(quest_id) if active else steps.size()
 	var out: Array[String] = []
 	if active:
-		out.append("[b]Etapa %d de %d[/b]" % [at + 1, steps.size()])
+		out.append(Lang.t("[b]Etapa %d de %d[/b]") % [at + 1, steps.size()])
 	for i in at:
 		if not QuestLog.step_applies(quest_id, steps[i]):
 			continue
@@ -277,13 +277,13 @@ func _step_lines(quest_id: String, active: bool) -> Array[String]:
 		out.append("[b]• %s[/b]" % QuestLog.describe_progress(quest_id))
 	var choice := QuestLog.choice_text(quest_id)
 	if not choice.is_empty():
-		out.append("[b]Sua decisão:[/b] " + choice)
+		out.append(Lang.t("[b]Sua decisão:[/b] ") + choice)
 	return out
 
 func _on_abandon() -> void:
 	if not _sure:
 		_sure = true
-		_abandon.text = "Abandonar mesmo?"
+		_abandon.text = Lang.t("Abandonar mesmo?")
 		return
 	QuestLog.abandon(_selected)
 	_selected = ""

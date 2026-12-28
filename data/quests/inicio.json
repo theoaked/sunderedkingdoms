@@ -1,9 +1,9 @@
 {
 	"inicio_eixo": {
 		"name": "O eixo partido",
-		"description": "A carroça que levava você ao Bastião do Carvalho quebrou na entrada de Lenhafria. Ajude a Carreteira Zulmira a juntar a carga.",
+		"description": "A carroça que levava você ao Bastião do Carvalho quebrou na entrada de Lenhafria. Ajude a Carreteira Zinnia a juntar a carga.",
 		"giver_npc_id": "lenhafria_carreteira",
-		"return_to": "Carreteira Zulmira, Lenhafria",
+		"return_to": "Carreteira Zinnia, Lenhafria",
 		"scenery": [
 			{
 				"kind": "wreck",
@@ -21,8 +21,8 @@
 			{
 				"type": "talk",
 				"target": "lenhafria_carreteira",
-				"target_name": "Carreteira Zulmira",
-				"text": "Fale com a Carreteira Zulmira ({key:interact})",
+				"target_name": "Carreteira Zinnia",
+				"text": "Fale com a Carreteira Zinnia ({key:interact})",
 				"ask": "A carroça quebrou",
 				"reply": "Eu junto a carga.",
 				"lines": [
@@ -59,12 +59,12 @@
 			{
 				"type": "talk",
 				"target": "lenhafria_mercador",
-				"target_name": "Lenhador Bruno",
+				"target_name": "Lenhador Bruce",
 				"ask": "Um eixo de carroça",
 				"reply": "Aviso a ela.",
 				"lines": [
 					"Eixo? Tenho um tronco de freixo que serve. Precisa secar, aparar e ouvir uns palavrões. Dois dias.",
-					"Diga à Zulmira que os palavrões são por conta da casa."
+					"Diga à Zinnia que os palavrões são por conta da casa."
 				]
 			}
 		],
@@ -87,7 +87,7 @@
 		"name": "Dentes na carga",
 		"description": "Os ratos que roeram a correia da carroça voltaram com amigos. Abata 3 no mato a sudoeste de Lenhafria.",
 		"giver_npc_id": "lenhafria_carreteira",
-		"return_to": "Carreteira Zulmira, Lenhafria",
+		"return_to": "Carreteira Zinnia, Lenhafria",
 		"requires": "inicio_eixo",
 		"offer": [
 			"Os ratos da correia voltaram, e não são ratos de celeiro. Andam em bando e vêm do lado do Bastião, como quem foge de alguma coisa.",
@@ -121,7 +121,7 @@
 		],
 		"done": [
 			"Agora a carga dorme sossegada. Eu também, que durmo em cima dela.",
-			"Olhe os dentes deste: isso aqui é pó de pedra. Que rato rói pedra? A Clara vai querer saber, e o Bruno paga por cauda."
+			"Olhe os dentes deste: isso aqui é pó de pedra. Que rato rói pedra? A Claire vai querer saber, e o Bruce paga por cauda."
 		],
 		"reward": {
 			"gold": 20,
@@ -136,9 +136,9 @@
 	},
 	"inicio_folego": {
 		"name": "Fôlego e juízo",
-		"description": "A Moradora Clara quer ver você cuidar dos arranhões e mostrar o que sabe fazer além de bater.",
+		"description": "A Moradora Claire quer ver você cuidar dos arranhões e mostrar o que sabe fazer além de bater.",
 		"giver_npc_id": "lenhafria_moradora",
-		"return_to": "Moradora Clara, Lenhafria",
+		"return_to": "Moradora Claire, Lenhafria",
 		"requires": "inicio_ratos",
 		"on_start": {
 			"give_items": [
@@ -186,9 +186,9 @@
 	},
 	"inicio_trocas": {
 		"name": "Cauda também é moeda",
-		"description": "Venda ao Lenhador Bruno as caudas da ratoeira e compre dele algo que sirva na estrada.",
+		"description": "Venda ao Lenhador Bruce as caudas da ratoeira e compre dele algo que sirva na estrada.",
 		"giver_npc_id": "lenhafria_mercador",
-		"return_to": "Lenhador Bruno, Lenhafria",
+		"return_to": "Lenhador Bruce, Lenhafria",
 		"requires": "inicio_ratos",
 		"on_start": {
 			"give_items": [
@@ -207,13 +207,13 @@
 				"type": "event",
 				"event": "sell",
 				"target": "lenhafria_mercador",
-				"text": "Venda algo na loja do Bruno"
+				"text": "Venda algo na loja do Bruce"
 			},
 			{
 				"type": "event",
 				"event": "buy",
 				"target": "lenhafria_mercador",
-				"text": "Compre algo na loja do Bruno"
+				"text": "Compre algo na loja do Bruce"
 			}
 		],
 		"done": [
@@ -227,7 +227,7 @@
 	},
 	"inicio_carta": {
 		"name": "A carta de Lenhafria",
-		"description": "Leve ao Guarda do Bastião do Carvalho a carta de Clara sobre os ratos. A estrada sai pelo norte da vila e segue para leste.",
+		"description": "Leve ao Guarda do Bastião do Carvalho a carta de Claire sobre os ratos. A estrada sai pelo norte da vila e segue para leste.",
 		"giver_npc_id": "lenhafria_carreteira",
 		"end_npc_id": "guard",
 		"return_to": "Guarda, Bastião do Carvalho",
@@ -242,7 +242,7 @@
 		},
 		"offer": [
 			"O eixo ainda leva dois dias, e trabalho no Bastião não espera por freixo. Vá na frente.",
-			"Clara escreveu ao Guarda de lá sobre os ratos. Três páginas. Carta na mão abre portão, e você já ia para aquele lado."
+			"Claire escreveu ao Guarda de lá sobre os ratos. Três páginas. Carta na mão abre portão, e você já ia para aquele lado."
 		],
 		"steps": [
 			{

@@ -20,8 +20,8 @@ var _by_quest: Dictionary = {}
 var _biomes: Dictionary = {}
 
 func _ready() -> void:
-	_data = JSON.parse_string(FileAccess.get_file_as_string(PATH))
-	_art = JSON.parse_string(FileAccess.get_file_as_string(ART + "mounts.json"))
+	_data = Lang.json(PATH)
+	_art = Lang.json(ART + "mounts.json")
 	for id: String in catalog():
 		var quest := String(info(id).get("quest", ""))
 		if not quest.is_empty():
@@ -47,7 +47,7 @@ func speed(id: String) -> float:
 	return float(info(id).get("speed", 0.0))
 
 func speed_text(id: String) -> String:
-	return "+%d%% de velocidade" % roundi(speed(id) * 100.0)
+	return Lang.t("+%d%% de velocidade") % roundi(speed(id) * 100.0)
 
 ## {cell, columns, ground, behind, flank, seats}
 func art(id: String) -> Dictionary:
@@ -71,7 +71,7 @@ func stock(biome: String) -> Array[String]:
 ## Bioma do assentamento onde fica o haras.
 func stable_biome(stable_id: String) -> String:
 	if _biomes.is_empty():
-		var layout: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/world_layout.json"))
+		var layout: Dictionary = Lang.json("res://data/world_layout.json", false)
 		for s: Dictionary in layout.settlements:
 			_biomes[s.id] = s.biome
 	return _biomes.get(stable_id, "")
@@ -116,7 +116,7 @@ func quest_mount(quest_id: String) -> String:
 func _on_quest_completed(quest_id: String) -> void:
 	var id := quest_mount(quest_id)
 	if not id.is_empty() and grant(id):
-		EventBus.toast_requested.emit("Nova montaria: %s (%s)" % [mount_name(id), InputHints.hint("mount")])
+		EventBus.toast_requested.emit(Lang.t("Nova montaria: %s (%s)") % [mount_name(id), InputHints.hint("mount")])
 
 ## Partida antiga: entrega as montarias das missões que já tinham acabado.
 func sync_rewards() -> Array[String]:

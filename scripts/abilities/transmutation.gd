@@ -59,7 +59,7 @@ static func cast(caster: Node, p_spell: Dictionary, stats: Node, _dir: Vector2, 
 		var t := U.pick_target(caster as Node2D, target, float(p_spell.get("range", 260.0)))
 		if t == null or String(t.get("enemy_id")).is_empty():
 			U.refund(caster, stats, p_spell)
-			U.toast("Nenhum inimigo para imitar.")
+			U.toast(Lang.t("Nenhum inimigo para imitar."))
 			return
 		f = inherit_from_mob(f, String(t.get("enemy_id")))
 	var node: Node = load(SELF_PATH).new()
@@ -74,7 +74,7 @@ static func toggle_off(caster: Node, spell: Dictionary) -> bool:
 	if n == null or not same_form(n, spell) or float(n.get("age")) < MIN_TOGGLE_AGE:
 		return false
 	n.call("end")
-	U.toast("Transformação desfeita.")
+	U.toast(Lang.t("Transformação desfeita."))
 	return true
 
 static func same_form(n: Node, spell: Dictionary) -> bool:
@@ -89,7 +89,7 @@ static func active_on(who: Node) -> Node:
 static func inherit_from_mob(f: Dictionary, mob: String) -> Dictionary:
 	var md: Dictionary = MobDB.get_mob(mob)
 	f["mob"] = mob
-	f["name"] = "Forma de %s" % String(md.get("name", mob))
+	f["name"] = Lang.t("Forma de %s") % String(md.get("name", mob))
 	var mods: Dictionary = f.get("mods", {}).duplicate()
 	var def := int(md.get("defense", 0))
 	if def > 0:
@@ -97,16 +97,16 @@ static func inherit_from_mob(f: Dictionary, mob: String) -> Dictionary:
 	var low := mob.to_lower()
 	if low.contains("golem") or low.contains("troll") or low.contains("yeti") or low.contains("treant"):
 		mods["damage_reduction_pct"] = float(mods.get("damage_reduction_pct", 0.0)) + 0.25
-		f["passive_name"] = "Pele de Pedra"
+		f["passive_name"] = Lang.t("Pele de Pedra")
 	elif low.contains("wraith") or low.contains("horror") or low.contains("bat"):
 		mods["dodge_chance"] = float(mods.get("dodge_chance", 0.0)) + 0.25
-		f["passive_name"] = "Corpo Etéreo"
+		f["passive_name"] = Lang.t("Corpo Etéreo")
 	elif low.contains("wolf") or low.contains("hound") or low.contains("jackal") or low.contains("boar"):
 		mods["move_speed_pct"] = float(mods.get("move_speed_pct", 0.0)) + 0.25
-		f["passive_name"] = "Pernas Ligeiras"
+		f["passive_name"] = Lang.t("Pernas Ligeiras")
 	else:
 		mods["max_hp"] = float(mods.get("max_hp", 0.0)) + 20.0
-		f["passive_name"] = "Vigor do Monstro"
+		f["passive_name"] = Lang.t("Vigor do Monstro")
 	if low.contains("lava") or low.contains("magma") or low.contains("ember") or low.contains("hellhound") or low.contains("ash"):
 		f["aura"] = {"every": 1.0, "radius": 64, "dps": 5, "element": "fire"}
 	f["mods"] = mods
@@ -136,7 +136,7 @@ func start(f: Dictionary, p_spell: Dictionary, stats: Node) -> void:
 		vis.call("morph", mob_id, U.color_of(f.get("tint", []), Color.WHITE), float(f.get("scale", 1.0)))
 	U.spawn_fx(String(f.get("fx", "transmute_burst")), (get_parent() as Node2D).global_position)
 	var extra := String(f.get("passive_name", ""))
-	U.toast("%s (%ds)%s" % [String(f.get("name", "Transmutação")), int(time_left), (" — " + extra) if not extra.is_empty() else ""])
+	U.toast("%s (%ds)%s" % [String(f.get("name", Lang.t("Transmutação"))), int(time_left), (" — " + extra) if not extra.is_empty() else ""])
 
 ## Mods da forma + o bônus que substitui o ataque/aura automáticos (ver topo).
 ## Força do ataque herdado: dano base 6..30 → +15%..+40%.

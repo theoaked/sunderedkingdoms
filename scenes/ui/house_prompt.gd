@@ -31,7 +31,7 @@ func _ready() -> void:
 
 ## `keys`: a tecla de interagir abre a decoração (nenhum móvel por perto).
 func show_home(keys: bool) -> void:
-	_button.text = "Decorar a casa" + ("  (E / A)" if keys else "")
+	_button.text = Lang.t("Decorar a casa") + ("  (E / A)" if keys else "")
 	_button.show()
 	_sign.hide()
 	show()

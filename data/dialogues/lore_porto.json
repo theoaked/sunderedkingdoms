@@ -146,7 +146,7 @@
 	},
 	"porto_nilda_banco": {
 		"lines": [
-			"Inácio dava dois nós em tudo. Um para segurar, outro para o caso de o primeiro mentir."
+			"Ignatius dava dois nós em tudo. Um para segurar, outro para o caso de o primeiro mentir."
 		],
 		"choices": [
 			{
@@ -190,7 +190,7 @@
 	},
 	"porto_jacinta_greet": {
 		"lines": [
-			"Baltasar cozinhava mal e servia muito. Fiz a sopa dele no domingo. Ficou ruim do jeito certo."
+			"Balthazar cozinhava mal e servia muito. Fiz a sopa dele no domingo. Ficou ruim do jeito certo."
 		],
 		"choices": [
 			{
@@ -269,7 +269,7 @@
 	},
 	"porto_amaro_bordo": {
 		"lines": [
-			"Cosme é nome de quem conserta coisa. Amaro só tinha visto coisa quebrar."
+			"Cosmo é nome de quem conserta coisa. Amory só tinha visto coisa quebrar."
 		],
 		"choices": [
 			{
@@ -292,7 +292,7 @@
 	},
 	"porto_lidia_greet": {
 		"lines": [
-			"Lídia Moura. Digo o nome inteiro para todo mundo, até para o peixeiro. Ele já pediu para parar.",
+			"Lydia Moore. Digo o nome inteiro para todo mundo, até para o peixeiro. Ele já pediu para parar.",
 			"Escrevi para o conde do moinho. Assinei grande."
 		],
 		"choices": [
@@ -304,8 +304,8 @@
 	},
 	"porto_cosme_greet": {
 		"lines": [
-			"O Caio me deu um banco para lixar. Ficou torto. Ele disse que torto vende também.",
-			"Se alguém chamar por Amaro, eu viro a cabeça. Ainda viro. Está diminuindo."
+			"O Caleb me deu um banco para lixar. Ficou torto. Ele disse que torto vende também.",
+			"Se alguém chamar por Amory, eu viro a cabeça. Ainda viro. Está diminuindo."
 		],
 		"choices": [
 			{
@@ -317,7 +317,7 @@
 	"porto_enfermeira_greet": {
 		"lines": [
 			"Vim do Campo dos Ossos com os remédios. A Coveira disse: “Há uma navegadora que esconde gente viva. Leve gaze.”",
-			"Treze pacientes, dois teimosos. A Marejada é um deles."
+			"Treze pacientes, dois teimosos. A Maren é um deles."
 		],
 		"choices": [
 			{
@@ -408,7 +408,7 @@
 	},
 	"porto_folk_recado_alda": {
 		"lines": [
-			"Levo e trago para a Escrivã Alda. O primeiro livro pesa pouco. O segundo ela não me deixa carregar."
+			"Levo e trago para a Escrivã Ada. O primeiro livro pesa pouco. O segundo ela não me deixa carregar."
 		],
 		"choices": [
 			{
@@ -430,7 +430,7 @@
 	},
 	"porto_folk_recado_nome": {
 		"lines": [
-			"Levo cartas sem remetente para três casas: Teles, Moura e Lemos. Todas cheiram a lona."
+			"Levo cartas sem remetente para três casas: Telfer, Moore e Lowe. Todas cheiram a lona."
 		],
 		"choices": [
 			{
@@ -474,7 +474,7 @@
 	},
 	"porto_folk_guarda_ganchos": {
 		"lines": [
-			"Capitã Gancho, irmã Gancho, prima Gancho. Família grande. Já pedi para numerarem."
+			"Capitã Hooke, irmã Hooke, prima Hooke. Família grande. Já pedi para numerarem."
 		],
 		"choices": [
 			{
@@ -587,7 +587,7 @@
 	},
 	"porto_alda_pai": {
 		"lines": [
-			"Olavo. Sem “rei” na frente. A rainha ditou assim.",
+			"Oliver. Sem “rei” na frente. A rainha ditou assim.",
 			"Deixei meia página. Ela pediu espaço para os outros."
 		],
 		"choices": [
@@ -648,7 +648,7 @@
 	"porto_taverneiro_chegada": {
 		"lines": [
 			"O homem do leme dá uma ponta de corda. Eu dou uma sopa. No fim do dia a pessoa já sabe reclamar do preço do peixe.",
-			"A Zulmira leva o resto por terra. Peça o lugar perto da roda e reze pelo eixo."
+			"A Zinnia leva o resto por terra. Peça o lugar perto da roda e reze pelo eixo."
 		],
 		"choices": [
 			{
@@ -696,7 +696,7 @@
 	"porto_marejada_pilotos": {
 		"lines": [
 			"Um piloto, três moços. Passavam o apito e o título, e o nome ficava no nó da corda.",
-			"Já entreguei as três tiras à Alda. Ela leu cada uma em voz alta, mesmo eu estando sozinha."
+			"Já entreguei as três tiras à Ada. Ela leu cada uma em voz alta, mesmo eu estando sozinha."
 		],
 		"choices": [
 			{

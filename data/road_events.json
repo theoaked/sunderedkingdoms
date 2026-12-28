@@ -127,7 +127,7 @@
 	"hunter": {
 		"place": "road", "name": "Caçador de recompensas", "hostile": true, "min_level": 8,
 		"weight": {"manha": 6, "tarde": 7, "noite": 7},
-		"names": ["Dente-de-Lata", "Mão Leve", "Nico Sem-Sono", "a Viúva Verde", "Zé das Sombras", "o Coveiro"],
+		"names": ["Dente-de-Lata", "Mão Leve", "Nico Sem-Sono", "a Viúva Verde", "Joe das Sombras", "o Coveiro"],
 		"text": {
 			"hail": ["Pegadas frescas.", "Está perto. Sinto o cheiro."],
 			"greet": "Persigo {name} há nove dias. Está acampado aqui perto com um capanga. Dois contra dois é mais justo. Meio a meio na recompensa?",
@@ -175,10 +175,10 @@
 				"[b]Inquisição dos Oito.[/b] Paga-se por livro sem autor. Quem souber o autor também será recebido.",
 				"[b]Cruz das Viúvas.[/b] Botão de cobre no forro, dois riscos de lima. Não viaje sem dizer quem deve buscar você.",
 				"[b]Kaelor.[/b] Os monges ainda recebem nomes de quem morreu em Pedrabrasa. Aceitam apelido.",
-				{"when": "crown:regencia", "text": "[b]Altarrubra.[/b] O conde Beltrão responde pela coroa até a escolha de um rei. A escolha foi adiada. De novo."},
-				{"when": "crown:rainha", "text": "[b]Altarrubra.[/b] A rainha Dália recebe às terças, no trono. Leve a conta feita: ela refaz na sua frente."},
+				{"when": "crown:regencia", "text": "[b]Altarrubra.[/b] O conde Bertram responde pela coroa até a escolha de um rei. A escolha foi adiada. De novo."},
+				{"when": "crown:rainha", "text": "[b]Altarrubra.[/b] A rainha Dahlia recebe às terças, no trono. Leve a conta feita: ela refaz na sua frente."},
 				{"when": "choice:star_9:dormir", "text": "[b]Céu.[/b] Procura-se gente de voz baixa para o turno da noite, na cratera. Paga-se em sopa e silêncio."},
-				{"when": "choice:star_9:partir", "text": "[b]Céu.[/b] Há uma estrela a mais perto do Arado. A Astrônoma Íris pede que ninguém lhe dê nome sem falar com ela."}
+				{"when": "choice:star_9:partir", "text": "[b]Céu.[/b] Há uma estrela a mais perto do Arado. A Astrônoma Iris pede que ninguém lhe dê nome sem falar com ela."}
 			]
 		}
 	},

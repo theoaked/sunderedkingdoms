@@ -28,7 +28,7 @@ func _ready() -> void:
 	if f == null:
 		push_error("SpellDB: não consegui abrir %s" % SPELLS_PATH)
 		return
-	var parsed = JSON.parse_string(f.get_as_text())
+	var parsed = Lang.json(SPELLS_PATH)
 	if typeof(parsed) != TYPE_DICTIONARY:
 		push_error("SpellDB: %s não é um JSON object válido" % SPELLS_PATH)
 		return
@@ -37,7 +37,7 @@ func _ready() -> void:
 		for fname in DirAccess.get_files_at(SPELLS_DIR):
 			if fname.get_extension() != "json":
 				continue
-			var extra = JSON.parse_string(FileAccess.get_file_as_string(SPELLS_DIR.path_join(fname)))
+			var extra = Lang.json(SPELLS_DIR.path_join(fname))
 			if typeof(extra) == TYPE_DICTIONARY:
 				_spells.merge(extra, true)
 			else:

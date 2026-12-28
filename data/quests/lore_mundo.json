@@ -6,13 +6,13 @@
 		"return_to": "Barqueiro Ivo, Vau Sereno",
 		"offer": [
 			"Uma vez por ano ponho quatro coisas numa mesa: balança, régua, ampulheta e jarro. Quem quiser traz as suas e compara. Já evitou três brigas e um casamento.",
-			"Emprestei a ampulheta à Celina e a régua à Mirela. As duas juram que devolveram. Busque e confira a Mesa comigo."
+			"Emprestei a ampulheta à Celine e a régua à Muriel. As duas juram que devolveram. Busque e confira a Mesa comigo."
 		],
 		"steps": [
 			{
 				"type": "talk",
 				"target": "inn_keeper_vau_sereno",
-				"target_name": "Celina (Taverna da Outra Margem)",
+				"target_name": "Celine (Taverna da Outra Margem)",
 				"ask": "A ampulheta do Ivo",
 				"lines": [
 					"Devolver? Eu cozinho ovo com ela! A areia cai, a gema não escorre, ninguém reclama.",
@@ -23,13 +23,13 @@
 			{
 				"type": "talk",
 				"target": "stable_vau_sereno",
-				"target_name": "Mirela (Coudelaria da Outra Margem)",
+				"target_name": "Muriel (Coudelaria da Outra Margem)",
 				"ask": "A régua do Ivo",
 				"lines": [
 					"Meço cavalo com isto. Vendedor mede com a mão, e mão de vendedor cresce na feira.",
 					"Pode levar. Já marquei a altura dela na porta. A porta eu não empresto."
 				],
-				"reply": "Obrigado, Mirela."
+				"reply": "Obrigado, Muriel."
 			},
 			{
 				"type": "use",
@@ -61,7 +61,7 @@
 					},
 					{
 						"cell": [386, -96],
-						"label": "Peso de sal da Mercadora Lia",
+						"label": "Peso de sal da Mercadora Leah",
 						"lines": [
 							"O prato dela sobe. Pouco. Falta ao peso uma lasca de chumbo do tamanho de um dente."
 						]
@@ -73,10 +73,10 @@
 				"cell": [386, -96],
 				"kind": "scale",
 				"verb": "Decidir",
-				"label": "O peso de Lia",
-				"text": "Decida o que fazer com o peso de Lia",
+				"label": "O peso de Leah",
+				"text": "Decida o que fazer com o peso de Leah",
 				"lines": [
-					"O peso da Mercadora Lia está leve. Num saco ninguém nota. Em mil sacos, dá uma mula.",
+					"O peso da Mercadora Leah está leve. Num saco ninguém nota. Em mil sacos, dá uma mula.",
 					"Ela ainda não viu. A fila já está olhando para você."
 				],
 				"options": [
@@ -84,12 +84,12 @@
 						"id": "publico",
 						"label": "Dizer em voz alta, como manda a Mesa.",
 						"reply": [
-							"Ninguém grita. A Devota Constança anota o peso, o erro e a hora. Lia pede o livro emprestado e refaz a conta sozinha."
+							"Ninguém grita. A Devota Constance anota o peso, o erro e a hora. Leah pede o livro emprestado e refaz a conta sozinha."
 						]
 					},
 					{
 						"id": "reservado",
-						"label": "Levar o peso a Lia antes de anotar.",
+						"label": "Levar o peso a Leah antes de anotar.",
 						"reply": [
 							"Você embrulha o peso no pano. A fila inteira passa a contar os patos do rio."
 						]
@@ -99,7 +99,7 @@
 			{
 				"type": "talk",
 				"target": "vau_sereno_mercador",
-				"target_name": "Mercadora Lia (Vau Sereno)",
+				"target_name": "Mercadora Leah (Vau Sereno)",
 				"ask": "O peso de sal",
 				"lines": [
 					"Vinte anos de feira, e foi hoje. O peso era do meu pai. Gastou de tanto trocar de mão.",
@@ -111,7 +111,7 @@
 			{
 				"type": "talk",
 				"target": "vau_sereno_mercador",
-				"target_name": "Mercadora Lia (Vau Sereno)",
+				"target_name": "Mercadora Leah (Vau Sereno)",
 				"ask": "O peso de sal",
 				"lines": [
 					"Era do meu pai. Até chumbo se gasta, quem diria.",
@@ -140,7 +140,7 @@
 		"name": "Vinte passos da cozinha",
 		"description": "Descubra de quem era o botão de cobre que chegou sem carta e resolva a conta com o banqueiro.",
 		"giver_npc_id": "cruz_mercador",
-		"return_to": "Mercadora Vânia, Cruz das Viúvas",
+		"return_to": "Mercadora Vanessa, Cruz das Viúvas",
 		"requires": "cruz_widows_fund",
 		"offer": [
 			"Chegou um botão sem carta. Dois riscos de lima. O de cima diz de onde a pessoa saiu: Ponte Quebrada. O de baixo diz quem deve amparo: nós.",
@@ -153,7 +153,7 @@
 				"target_name": "Pedreira Olga (Ponte Quebrada)",
 				"ask": "Um botão de Ponte Quebrada",
 				"lines": [
-					"É do Damásio. Carregava pedra para o meu arco. Caiu com a padiola a vinte passos da cozinha. A mulher ouviu da pia.",
+					"É do Dominic. Carregava pedra para o meu arco. Caiu com a padiola a vinte passos da cozinha. A mulher ouviu da pia.",
 					"O banco pede prova de viagem. Viagem! Ele estava FAZENDO a estrada. Vá lá e conte os passos."
 				],
 				"reply": "Vou contar."
@@ -162,7 +162,7 @@
 				"type": "use",
 				"kind": "clue",
 				"verb": "Contar",
-				"text": "Meça o último caminho de Damásio",
+				"text": "Meça o último caminho de Dominic",
 				"hold": 1.5,
 				"ordered": true,
 				"wrong": "Comece por onde ele caiu: a padiola, do lado da ponte.",
@@ -193,19 +193,19 @@
 			{
 				"type": "talk",
 				"target": "ponte_cocheiro",
-				"target_name": "Cocheiro Zeca (Ponte Quebrada)",
-				"ask": "Testemunhar por Damásio",
+				"target_name": "Cocheiro Zeke (Ponte Quebrada)",
+				"ask": "Testemunhar por Dominic",
 				"lines": [
 					"Vi, sim. Eu e o cavalo. O cavalo não assina, então sou eu duas vezes.",
-					"Escreva: “Zeca, cocheiro, parado na estrada por causa da ponte que ele estava consertando.”"
+					"Escreva: “Zeke, cocheiro, parado na estrada por causa da ponte que ele estava consertando.”"
 				],
 				"reply": "Está escrito."
 			},
 			{
 				"type": "choice",
 				"target": "ponte_venancio",
-				"target_name": "Banqueiro Venâncio (Ponte Quebrada)",
-				"ask": "A conta de Damásio",
+				"target_name": "Banqueiro Vincent (Ponte Quebrada)",
+				"ask": "A conta de Dominic",
 				"lines": [
 					"Testemunha, botão, vinte passos. Pela tabela, trazê-lo de volta custa menos de uma moeda. Eu não consigo escrever esse número.",
 					"Se Cruz das Viúvas mudar o acordo, eu mudo a tabela. Você fala por elas. Como fica?"
@@ -229,7 +229,7 @@
 			}
 		],
 		"done": [
-			"Damásio. Agora o botão tem nome. Mandei costurar no avental da viúva dele. Avental também viaja: da pia até a porta.",
+			"Dominic. Agora o botão tem nome. Mandei costurar no avental da viúva dele. Avental também viaja: da pia até a porta.",
 			"Aceite isto. Sai do cofre, e a Celeste já contou duas vezes."
 		],
 		"reward": {
@@ -257,7 +257,7 @@
 			{
 				"type": "talk",
 				"target": "vau_simao",
-				"target_name": "Papeleiro Simão (Vau Sereno)",
+				"target_name": "Papeleiro Simon (Vau Sereno)",
 				"ask": "Uma folha do Boticário Orlan",
 				"lines": [
 					"Compro por quilo, vendo por folha. Essa saiu daqui três vezes. Três cópias, três pessoas, e nenhuma conhecia a outra.",
@@ -339,9 +339,9 @@
 	},
 	"mundo_contas": {
 		"name": "A conta dos templos",
-		"description": "Decalque três pedras de fundação para o Monge Eusébio descobrir por que a conta dos Oito não fecha.",
+		"description": "Decalque três pedras de fundação para o Monge Eustace descobrir por que a conta dos Oito não fecha.",
 		"giver_npc_id": "kaelor_eusebio",
-		"return_to": "Monge Eusébio, santuário de Kaelor ao sul de Vau Sereno",
+		"return_to": "Monge Eustace, santuário de Kaelor ao sul de Vau Sereno",
 		"offer": [
 			"Copio despesa de templo. Oito deuses, oito colunas. A soma das oito nunca chega ao total, e a falta é sempre a mesma moeda.",
 			"Um copista erra. Quarenta copistas não erram igual. Decalque para mim três pedras de fundação aqui perto. Em pedra se erra menos."
@@ -384,7 +384,7 @@
 			{
 				"type": "talk",
 				"target": "vau_fausto",
-				"target_name": "Examinador Fausto (Vau Sereno)",
+				"target_name": "Examinador Foster (Vau Sereno)",
 				"ask": "Pedras raspadas",
 				"lines": [
 					"Quem pediu o decalque?",
@@ -395,7 +395,7 @@
 			{
 				"type": "choice",
 				"target": "kaelor_eusebio",
-				"target_name": "Monge Eusébio (santuário de Kaelor)",
+				"target_name": "Monge Eustace (santuário de Kaelor)",
 				"ask": "Os três decalques",
 				"lines": [
 					"Nove partes. Nove lâmpadas. Oito nomes. A falta paga, com exatidão, a manutenção de mais um templo.",
@@ -438,7 +438,7 @@
 		"name": "Falta um na chamada",
 		"description": "Siga o rastro de Jonas, que saiu da vala, e traga-o de volta antes da ronda.",
 		"giver_npc_id": "campo_ossos_coveiro",
-		"return_to": "Coveira Ágata, Campo dos Ossos",
+		"return_to": "Coveira Agatha, Campo dos Ossos",
 		"requires": "ossos_quiet_dead",
 		"offer": [
 			"Contei as valas hoje cedo e falta um. Jonas, vala do leste, segunda fila. Não é de sair sem avisar.",
@@ -491,7 +491,7 @@
 			{
 				"type": "talk",
 				"target": "ossos_plinio",
-				"target_name": "Escrivão Plínio (Campo dos Ossos)",
+				"target_name": "Escrivão Pliny (Campo dos Ossos)",
 				"ask": "A saída de Jonas",
 				"lines": [
 					"Jonas, vala do leste. Motivo da ausência: consertar uma cerca. A mãe dele morreu há quarenta anos. A cerca ficou boa?",
@@ -519,7 +519,7 @@
 		"name": "Três nomes na mata",
 		"description": "Pergunte no Presa-Rubra, no Toco Podre e no Totem dos Uivos quem recebe um emissário, e como.",
 		"giver_npc_id": "uivos_jurema",
-		"return_to": "Intérprete Jurema, estrada da Aldeia do Musgo",
+		"return_to": "Intérprete Juniper, estrada da Aldeia do Musgo",
 		"offer": [
 			"O rei Aldren vai mandar um emissário à mata. No mapa dos Vigias há três manchas da mesma tinta vermelha. Se ele der o mesmo presente nas três, volta sem cavalo.",
 			"Vá na frente. Presa-Rubra, Toco Podre, Totem dos Uivos. Pergunte em cada um quem recebe visita. Há gente avisada esperando por você."
@@ -528,7 +528,7 @@
 			{
 				"type": "talk",
 				"target": "presa_ruca",
-				"target_name": "Rucá (Acampamento Presa-Rubra)",
+				"target_name": "Ruka (Acampamento Presa-Rubra)",
 				"ask": "Quem recebe visita aqui?",
 				"lines": [
 					"Eu. A última caça foi minha. Amanhã é outro, se amanhã outro caçar.",
@@ -591,7 +591,7 @@
 			{
 				"type": "choice",
 				"target": "uivos_jurema",
-				"target_name": "Intérprete Jurema (estrada da Aldeia do Musgo)",
+				"target_name": "Intérprete Juniper (estrada da Aldeia do Musgo)",
 				"ask": "O que cada um disse",
 				"lines": [
 					"Sal, mel e mão vazia. Três portas, três donos. Falta o mapa dos Vigias.",
