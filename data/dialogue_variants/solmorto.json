@@ -1,0 +1,1117 @@
+{
+	"court_solmorto": [
+		{
+			"when": [
+				"done:final_court_solmorto",
+				"choice:final_court_solmorto:nomes"
+			],
+			"thanks": "Ouça. É a água correndo sob o salão. Ontem um homem veio trocar o emblema da porta dele. Eu disse que não precisava. Ele queria trocar mesmo assim, porque agora podia."
+		},
+		{
+			"when": [
+				"done:final_court_solmorto",
+				"choice:final_court_solmorto:direito"
+			],
+			"thanks": "Ouça. É a água correndo sob o salão. O escriba me perguntou quantas pessoas bebem na fonte nova. Respondi: as que chegam. Ele deixou a coluna em branco e foi beber."
+		},
+		{
+			"when": "active:final_court_solmorto",
+			"thanks": "A pedra dos selos ficou aberta. Mandei a guarda não descer. Se há uma fila lá embaixo, não quero que a minha gente passe na frente."
+		},
+		{
+			"when": "done:court_solmorto_6",
+			"thanks": "A água corre sob o salão. Ponha o ouvido no chão. Agora repare: em dois lugares o som é de água. Num terceiro, é de gente."
+		},
+		{
+			"when": [
+				"done:court_solmorto_4",
+				"choice:court_solmorto_4:igual"
+			],
+			"lines": [
+				"[b]Trono do Zênite[/b] · Lavei a caneca do Karim. Três copos iguais, na mesma pedra. A cidade reclamou dez vezes. Contei."
+			]
+		},
+		{
+			"when": [
+				"done:court_solmorto_4",
+				"choice:court_solmorto_4:sede"
+			],
+			"lines": [
+				"[b]Trono do Zênite[/b] · Fui ao oásis explicar por que a cidade bebe primeiro. Karim não disse nada. Mandou-me lavar a caneca dele duas vezes."
+			]
+		},
+		{
+			"when": "done:court_solmorto_2",
+			"lines": [
+				"[b]Trono do Zênite[/b] · A chave está comigo. Ao meio-dia pouso os selos sob o vão do teto, e quem quiser examina as marcas. Meu avô começou assim. O avô dele, com a espada."
+			]
+		},
+		{
+			"when": "done:court_solmorto_3",
+			"ask": [
+				{
+					"label": "Por que três copos?",
+					"action": "goto",
+					"next": "solmorto_nadir_copos"
+				}
+			]
+		},
+		{
+			"when": "done:court_solmorto_6",
+			"ask": [
+				{
+					"label": "Por que os selos só ao meio-dia?",
+					"action": "goto",
+					"next": "solmorto_nadir_selos"
+				}
+			]
+		}
+	],
+	"honor_guard_solmorto_w": [
+		{
+			"when": [
+				"done:final_court_solmorto",
+				"choice:final_court_solmorto:direito"
+			],
+			"lines": [
+				"O jarro da guarda agora fica cheio até a noite. Quem vem das dunas vai direto à fonte. Sinto um pouco de falta da conversa."
+			]
+		},
+		{
+			"when": [
+				"done:final_court_solmorto",
+				"choice:final_court_solmorto:nomes"
+			],
+			"lines": [
+				"Uma senhora me mostrou um emblema de porta e perguntou se eu sabia de quem era. Era um peixe. Na minha casa também tem um peixe. Fui falar com a minha mãe."
+			]
+		},
+		{
+			"when": "active:final_court_solmorto",
+			"lines": [
+				"Quem vem das dunas pode beber do jarro da guarda. Quem vem de baixo da pedra… Vou perguntar ao rei."
+			]
+		}
+	],
+	"honor_guard_solmorto_e": [
+		{
+			"when": "done:final_court_solmorto",
+			"lines": [
+				"O chão parou de murmurar. Doze anos de guarda e eu achava que era o meu estômago."
+			]
+		},
+		{
+			"when": "done:court_solmorto_6",
+			"lines": [
+				"De madrugada, encostado nesta parede, ouço passos por baixo. Param. Andam um passo. Param. Parece uma fila."
+			]
+		}
+	],
+	"solmorto_amin_leitor": [
+		{
+			"when": [
+				"done:final_court_solmorto",
+				"choice:court_solmorto_6:escrever"
+			],
+			"lines": [
+				"A menina voltou hoje para ver se o dedo dela continuava lá. Continuava. O de quem veio ontem, também.",
+				"Gravei “Azil, que teve sede” na tumba e ninguém mais bateu à porta dele. Na Rua da Vala é o contrário: agora batem o dia inteiro."
+			]
+		},
+		{
+			"when": "done:final_court_solmorto",
+			"lines": [
+				"A menina voltou hoje para ver se o dedo dela continuava lá. Continuava. O de quem veio ontem, também.",
+				"Quanto ao Rei Sem Nome, ele segue assim nos meus papéis. Promessa é promessa. Dorme bem, pelo que dizem."
+			]
+		},
+		{
+			"when": [
+				"done:court_solmorto_6",
+				"choice:court_solmorto_6:escrever"
+			],
+			"lines": [
+				"A pedra da tumba diz “Aqui dorme Azil, que teve sede”. Fui ver se a letra ficou reta. Ficou. Alguém já tinha deixado um copo d'água."
+			]
+		},
+		{
+			"when": [
+				"done:court_solmorto_6",
+				"choice:court_solmorto_6:guardar"
+			],
+			"lines": [
+				"O Rei Sem Nome continua sem nome. Ontem um estudante me ofereceu trinta moedas por ele. Ofereci um chá. Ficou com o chá."
+			]
+		},
+		{
+			"when": "done:court_solmorto_5",
+			"lines": [
+				"Tinta nos poços, e a mesma palavra dos jarros. Quem escreve “sede” com tanta calma escreveu isso muitas vezes, sentado, com carimbo do lado."
+			]
+		},
+		{
+			"when": "done:court_solmorto_4",
+			"lines": [
+				"Medi os três copos com a bacia embaixo. O que pinga eu sei para onde vai. O que falta, não."
+			]
+		}
+	],
+	"solmorto_daro_greet": [
+		{
+			"when": [
+				"done:final_court_solmorto",
+				"done:market_guilda_solmorto_3"
+			],
+			"lines": [
+				"A fornada de hoje saiu limpa. Olhei por dentro de cada um, com vela. Nada escrito, nada escondido.",
+				"Amin me encomendou uma tábua de barro. Tábua não, corrigiu ele: duas. Uma já está cheia."
+			]
+		},
+		{
+			"when": "done:final_court_solmorto",
+			"lines": [
+				"A fornada de hoje saiu limpa. Olhei por dentro de cada um, com vela. Nem uma letra.",
+				"Amin me encomendou uma tábua de barro. Tábua não, corrigiu ele: duas. Uma já está cheia."
+			]
+		},
+		{
+			"when": "done:market_guilda_solmorto_3",
+			"lines": [
+				"Peso todo jarro duas vezes agora: cheio e vazio. Fundo duplo, no meu barro! Quem fez aquilo tem mão boa e vergonha nenhuma."
+			]
+		},
+		{
+			"when": "done:court_solmorto_1",
+			"lines": [
+				"Tiro o jarro do forno e a palavra está lá dentro, como se tivesse nascido com ele. Meu forno não sabe ler. Eu também não muito. Chamei o Amin."
+			]
+		},
+		{
+			"when": "done:buried_jars",
+			"more": [
+				"Seus quatro potes continuam na rota. Um deles tem a boca torta. Eu deixo assim."
+			]
+		},
+		{
+			"when": "",
+			"ask": [
+				{
+					"label": "Para quem é aquele jarro grande?",
+					"action": "goto",
+					"next": "solmorto_daro_mesa"
+				}
+			]
+		}
+	],
+	"solmorto_nara_tear": [
+		{
+			"when": [
+				"done:final_court_solmorto",
+				"choice:final_court_solmorto:nomes"
+			],
+			"lines": [
+				"Trouxeram um emblema de três sementes para eu bordar num pano de porta. Perguntei a cor. A família passou a tarde discutindo. Nunca vi gente tão contente de brigar."
+			]
+		},
+		{
+			"when": [
+				"done:final_court_solmorto",
+				"choice:final_court_solmorto:direito"
+			],
+			"lines": [
+				"Fiz a cobertura da fonte nova. Deixei uma aba solta, na altura de criança. O rei perguntou se era defeito. Era a melhor parte."
+			]
+		},
+		{
+			"when": "done:final_guilda_solmorto",
+			"lines": [
+				"Os couros dos odres furados voltaram para mim. Remendo por dentro, com ponto de múmia. Agora o corte reto é a parte mais forte."
+			]
+		}
+	],
+	"solmorto_estalajadeira_greet": [
+		{
+			"when": [
+				"done:final_court_solmorto",
+				"choice:court_solmorto_6:escrever"
+			],
+			"lines": [
+				"A Estalagem do Sol Morto tem sombra, água fresca e camas sem escorpião. Quase sempre.",
+				"Os nômades agora brindam a Azil antes do primeiro copo. Dizem que é educação oferecer a quem teve sede. Eu sirvo um a mais e não cobro."
+			]
+		},
+		{
+			"when": [
+				"done:court_solmorto_6",
+				"choice:court_solmorto_6:guardar"
+			],
+			"lines": [
+				"A Estalagem do Sol Morto tem sombra, água fresca e camas sem escorpião. Quase sempre.",
+				"O Rei Sem Nome não anda mais. Os nômades juram que alguém finalmente parou de chamar por ele."
+			]
+		},
+		{
+			"when": "done:court_solmorto_6",
+			"lines": [
+				"A Estalagem do Sol Morto tem sombra, água fresca e camas sem escorpião. Quase sempre.",
+				"A tumba anda quieta. Os hóspedes reclamam. Vinham pelo susto."
+			]
+		},
+		{
+			"when": "done:court_solmorto_5",
+			"more": [
+				"Desde a história dos poços, provo a água na frente do hóspede. Já engordei dois quilos de água."
+			]
+		}
+	],
+	"solmorto_ferreiro_greet": [
+		{
+			"when": "done:final_guilda_solmorto",
+			"more": [
+				"O mestre da guilda me trouxe as matrizes velhas para derreter. Pedi que ele mesmo segurasse o malho. Bateu com gosto."
+			]
+		},
+		{
+			"when": [
+				"done:market_guilda_solmorto_2",
+				"!done:final_guilda_solmorto"
+			],
+			"more": [
+				"Trouxeram uma ficha de latão para eu dizer a idade. Aquela tinha uns duzentos anos. A que veio junto, uns quinze dias."
+			]
+		}
+	],
+	"solmorto_alquimista_greet": [
+		{
+			"when": "done:final_court_solmorto",
+			"more": [
+				"Tinta de escriba, bem coada, serve para marcar frasco. Ganhei três barris do rei. Ele não quis saber de onde vieram. Eu quis."
+			]
+		},
+		{
+			"when": [
+				"done:court_solmorto_5",
+				"!done:final_court_solmorto"
+			],
+			"more": [
+				"Provei a água negra dos poços. Ferro, goma e fuligem. É tinta boa! Quem estraga tinta boa num poço não está pensando em veneno."
+			]
+		}
+	],
+	"solmorto_cameleiro_greet": [
+		{
+			"when": "done:final_guilda_solmorto",
+			"more": [
+				"O Jafar voltou a tocar caravana. Pôs sino novo em todos, menos em três. Diz que esses três merecem silêncio."
+			]
+		},
+		{
+			"when": [
+				"done:market_guilda_solmorto_4",
+				"!done:final_guilda_solmorto"
+			],
+			"more": [
+				"Jafar dorme no meu estábulo, encostado no Rei. Não fala. Quando um sino toca, ele conta nos dedos até sete e para."
+			]
+		}
+	],
+	"solmorto_guarda_sul": [
+		{
+			"when": [
+				"done:final_guilda_solmorto",
+				"choice:final_guilda_solmorto:limite"
+			],
+			"lines": [
+				"Passou um do Crânio Branco com dois odres no ombro. O Tesoureiro vinha atrás com seis. Pediram água. Dei o copo separado aos dois. Só um agradeceu."
+			]
+		},
+		{
+			"when": [
+				"done:final_guilda_solmorto",
+				"choice:final_guilda_solmorto:nadir"
+			],
+			"lines": [
+				"Agora conto o copo separado num papel do trono. “Um, para quem vier.” O fiscal perguntou o nome de quem veio. Eu disse que não perguntei. Ele escreveu “não perguntou”."
+			]
+		},
+		{
+			"when": [
+				"done:market_guilda_solmorto_6",
+				"choice:market_guilda_solmorto_6:agua"
+			],
+			"lines": [
+				"Os da cisterna voltaram. Sem lança. Um menino pôs a mão na grade, viu que passava e riu. Bebeu e devolveu o copo lavado com areia."
+			]
+		},
+		{
+			"when": [
+				"done:market_guilda_solmorto_6",
+				"choice:market_guilda_solmorto_6:muro"
+			],
+			"lines": [
+				"O muro subiu três fiadas. Dentro, o copo continua cheio. Ontem de manhã estava vazio e lavado. Não vi ninguém. Não procurei muito."
+			]
+		}
+	],
+	"market_banco_solmorto": [
+		{
+			"when": "done:final_guilda_solmorto",
+			"more": [
+				"Chegaram fichas de latão falsas para trocar. Recebi todas. Vou fundir e fazer uma campainha."
+			]
+		}
+	],
+	"market_pocoes_solmorto": [
+		{
+			"when": [
+				"done:final_court_solmorto",
+				"choice:final_court_solmorto:direito"
+			],
+			"more": [
+				"Com a fonte aberta, vendo menos frasco e mais tampa. Todo mundo quer levar um pouco."
+			]
+		},
+		{
+			"when": [
+				"done:final_court_solmorto",
+				"choice:final_court_solmorto:nomes"
+			],
+			"more": [
+				"Um freguês me deu o sobrenome hoje. Compra aqui há dezoito anos. Eu nunca tinha perguntado."
+			]
+		}
+	],
+	"market_armaduras_solmorto": [
+		{
+			"when": "done:market_guilda_solmorto_5",
+			"more": [
+				"Braçadeira da guarda, só com distintivo na mão. Antes eu acreditava na palavra. A palavra andou fazendo cópia."
+			]
+		}
+	],
+	"market_carpintaria_solmorto": [
+		{
+			"when": [
+				"done:market_guilda_solmorto_6",
+				"choice:market_guilda_solmorto_6:muro"
+			],
+			"more": [
+				"A pedreira Dalila levou toda a minha viga boa para o muro. E três escoras curtas. Perguntei para quê. Mudou de assunto."
+			]
+		}
+	],
+	"inn_trader_solmorto": [
+		{
+			"when": "done:final_guilda_solmorto",
+			"more": [
+				"Paguei pedágio só uma vez na vinda. Fiquei tão desconfiado que voltei para perguntar."
+			]
+		}
+	],
+	"market_guilda_solmorto": [
+		{
+			"when": [
+				"done:final_guilda_solmorto",
+				"choice:final_guilda_solmorto:nadir"
+			],
+			"thanks": "A autorização está na parede, revogada. O fiscal do trono conta os meus jarros, e eu conto os dele. O balcão ficou grande sem a lança do menino."
+		},
+		{
+			"when": [
+				"done:final_guilda_solmorto",
+				"choice:final_guilda_solmorto:limite"
+			],
+			"thanks": "A autorização está na parede, revogada. O copeiro do clã vem de sete em sete dias. No começo ele provava a água antes de mim. Ontem bebemos juntos."
+		},
+		{
+			"when": "active:final_guilda_solmorto",
+			"thanks": "O portão do pátio abre com a mesma chave. Assinei muita coisa em trinta anos. Se achar a minha letra lá dentro, traga. Mesmo que seja ruim."
+		},
+		{
+			"when": [
+				"done:market_guilda_solmorto_6",
+				"choice:market_guilda_solmorto_6:agua"
+			],
+			"thanks": "Voltei da fronteira com os dois camelos e sem os odres. As crianças seguraram as minhas mãos para ver se tinham faca. Beba da cisterna quando quiser."
+		},
+		{
+			"when": [
+				"done:market_guilda_solmorto_6",
+				"choice:market_guilda_solmorto_6:muro"
+			],
+			"thanks": "O muro está pronto. É um bom muro. Quando a noite esfria, encosto o ouvido nele. Beba da cisterna quando quiser."
+		},
+		{
+			"when": "done:market_guilda_solmorto_4",
+			"lines": [
+				"[b]Guardiões da Cisterna[/b] · Jafar desenhou a nossa braçadeira na areia. Olhei a do meu melhor homem o dia inteiro. Depois olhei a minha."
+			]
+		},
+		{
+			"when": "done:market_guilda_solmorto_3",
+			"lines": [
+				"[b]Guardiões da Cisterna[/b] · O rapaz do turno da manhã não olha mais para o jarro. Olha para o fundo. Fui eu que mandei. Não gosto disso."
+			]
+		},
+		{
+			"when": "done:market_guilda_solmorto_1",
+			"lines": [
+				"[b]Guardiões da Cisterna[/b] · Corte reto no meio de dentada de chacal. O Kadir veio trocar a lança do filho por um jarro. Eu disse que não compramos arma. Ele disse que sabia e deixou aí."
+			]
+		},
+		{
+			"when": [
+				"done:market_guilda_solmorto_1",
+				"!done:final_guilda_solmorto"
+			],
+			"ask": [
+				{
+					"label": "E a lança no balcão?",
+					"action": "goto",
+					"next": "solmorto_mestre_lanca"
+				}
+			]
+		},
+		{
+			"when": "",
+			"ask": [
+				{
+					"label": "Para que servem os dois cofres?",
+					"action": "goto",
+					"next": "solmorto_mestre_cofres"
+				}
+			]
+		}
+	],
+	"solmorto_menina_fala": [
+		{
+			"when": "choice:final_court_solmorto:nomes",
+			"lines": [
+				"O meu é este aqui. O mais fundo.",
+				"A minha casa tinha uma mão na porta. Mão aberta! Eu ponho a minha em cima e quase dá."
+			]
+		},
+		{
+			"when": "choice:final_court_solmorto:direito",
+			"lines": [
+				"O meu é este aqui. O mais fundo.",
+				"Fui à fonte sem ninguém mandar. Bebi. Voltei. Fui de novo. Pode ir quantas vezes quiser. Eu perguntei."
+			]
+		}
+	],
+	"solmorto_copeiro_fala": [
+		{
+			"when": "choice:market_guilda_solmorto_6:agua",
+			"lines": [
+				"De sete em sete dias eu venho, provo e volto. A anciã pergunta que gosto tem. Digo: gosto de nada. Ela fica satisfeita.",
+				"Trago couro para os odres. Presente. O mestre anota “presente” e me mostra, para eu ver que escreveu certo."
+			]
+		},
+		{
+			"when": "!choice:market_guilda_solmorto_6:agua",
+			"lines": [
+				"Entro pela porta do muro. Uma pessoa por vez, sem lança. Provo a água, viro a caneca e saio.",
+				"Na semana passada a porta já estava aberta quando cheguei. Ninguém comentou."
+			]
+		}
+	],
+	"poco_aguadeira_jarro": [
+		{
+			"when": "done:final_court_solmorto",
+			"lines": [
+				"O jarro de hoje veio com um dedo a mais. Achei que era erro e fui devolver. O aguadeiro disse que é assim agora. Lavei as mãos com o dedo. As duas!"
+			]
+		},
+		{
+			"when": [
+				"done:court_solmorto_4",
+				"choice:court_solmorto_4:igual"
+			],
+			"lines": [
+				"O primeiro jarro chega quando a sombra do balde toca a terceira pedra. Todo dia. Já não olho. Só ouço a roda."
+			]
+		},
+		{
+			"when": [
+				"done:court_solmorto_4",
+				"choice:court_solmorto_4:sede"
+			],
+			"lines": [
+				"A cidade bebe primeiro. O primeiro jarro chega na quinta pedra. Chega cheio, isso eu digo. Mas chega na quinta pedra."
+			]
+		},
+		{
+			"when": "done:court_solmorto_3",
+			"lines": [
+				"Escute o canal! Sente aqui, na sombra. É a primeira vez que espero água sem raiva."
+			]
+		}
+	],
+	"poco_mercador_greet": [
+		{
+			"when": "done:final_court_solmorto",
+			"more": [
+				"Mudei a placa. Agora é “Poço Amargo, mas nem tanto”."
+			]
+		},
+		{
+			"when": [
+				"done:court_solmorto_5",
+				"!done:final_court_solmorto"
+			],
+			"more": [
+				"Se a água vier preta, não beba. Escreva para a família. Dizem que é tinta."
+			]
+		}
+	],
+	"poco_cocheiro_greet": [
+		{
+			"when": "done:court_solmorto_4",
+			"more": [
+				"Trago recado e trago jarro. O recado sacode menos."
+			]
+		}
+	],
+	"poco_plantador_fala": [
+		{
+			"when": "done:final_court_solmorto",
+			"lines": [
+				"A tamareira deu flor. Rego com água que ninguém usou antes. Peço desculpa a ela pelos outros anos."
+			]
+		},
+		{
+			"when": "done:court_solmorto_3",
+			"lines": [
+				"Com o canal aberto, reguei duas vezes na mesma semana. A planta estranhou."
+			]
+		}
+	],
+	"oasis_viuvo_greet": [
+		{
+			"when": [
+				"done:final_court_solmorto",
+				"choice:final_court_solmorto:direito"
+			],
+			"lines": [
+				"Abriram uma fonte sem lista na cidade. Minha mulher teria ido lá só para ver a cara do escriba.",
+				"O rei veio beber aqui, no dia combinado. Lavou a caneca. Esfregou até a asa."
+			]
+		},
+		{
+			"when": [
+				"done:final_court_solmorto",
+				"choice:final_court_solmorto:nomes"
+			],
+			"lines": [
+				"Uma família da Rua da Vala veio pedir um pouco de água da nascente, para lavar o emblema da porta. Minha mulher teria dado o balde inteiro. Dei o balde inteiro."
+			]
+		},
+		{
+			"when": [
+				"done:court_solmorto_4",
+				"choice:court_solmorto_4:igual"
+			],
+			"lines": [
+				"Partes iguais. O rei veio, bebeu e lavou a própria caneca. Lavou mal. Mostrei como se faz.",
+				"A nascente corre. Ela dizia que água parada apodrece."
+			]
+		},
+		{
+			"when": [
+				"done:court_solmorto_4",
+				"choice:court_solmorto_4:sede"
+			],
+			"lines": [
+				"A cidade bebe primeiro. O rei veio dizer isso na minha frente, com a caneca na mão. Foi honesto. Fiz lavar duas vezes."
+			]
+		},
+		{
+			"when": "done:court_solmorto_3",
+			"lines": [
+				"Ouvi a comporta da nascente abrir. Achei que era ela arrastando a cama de novo.",
+				"Se vão levar a água, que passem aqui e bebam primeiro. É o costume."
+			]
+		}
+	],
+	"oasis_mercador_greet": [
+		{
+			"when": "done:final_guilda_solmorto",
+			"more": [
+				"O odre baixou de preço pela metade. Alguém andava ganhando com cada furo, e não era eu. Estou ofendido."
+			]
+		},
+		{
+			"when": [
+				"done:market_guilda_solmorto_1",
+				"!done:final_guilda_solmorto"
+			],
+			"more": [
+				"Vendo odre como nunca. Todo mês a cidade perde os dela na fronteira. Azar de uns."
+			]
+		}
+	],
+	"oasis_corredor_fala": [
+		{
+			"when": "done:court_solmorto_4",
+			"lines": [
+				"O rei lavou a caneca dele aqui, ajoelhado na lama. O manto encolheu. Acho que foi a melhor visita que já tivemos."
+			]
+		}
+	],
+	"duna_pastora_canal": [
+		{
+			"when": "done:final_court_solmorto",
+			"lines": [
+				"A cidade achou uma rua inteira que tinha perdido. Aqui a gente nunca perde ninguém. Estão todos embaixo do canal, em ordem de teimosia.",
+				"A água passa devagar. As cabras bebem em cima do avô. Ele ia gostar."
+			]
+		},
+		{
+			"when": [
+				"done:court_solmorto_4",
+				"choice:court_solmorto_4:igual"
+			],
+			"lines": [
+				"Fizeram o bebedouro. A água entra, dá uma volta e sai devagar, como pedi. A terceira cabra caiu dentro no primeiro dia. Saiu achando que a ideia foi dela."
+			]
+		},
+		{
+			"when": [
+				"done:court_solmorto_4",
+				"choice:court_solmorto_4:sede"
+			],
+			"lines": [
+				"O bebedouro veio menor do que o prometido. Cabem duas cabras. Tenho três. Elas fizeram fila. Cabras, fazendo fila!"
+			]
+		}
+	],
+	"duna_mercador_greet": [
+		{
+			"when": "done:market_guilda_solmorto_4",
+			"more": [
+				"Sete camelos saíram daqui com sete sinos. Eu ouvi. O estranho é que voltei a ouvir os sinos três noites depois, para o lado errado."
+			]
+		}
+	],
+	"duna_cocheiro_greet": [
+		{
+			"when": "done:market_guilda_solmorto_4",
+			"more": [
+				"Depois do Jafar, só viajo em dois. Eu e o camelo não conta, já me explicaram."
+			]
+		}
+	],
+	"escorpiao_kadir_posto": [
+		{
+			"when": [
+				"done:final_guilda_solmorto",
+				"choice:final_guilda_solmorto:limite"
+			],
+			"lines": [
+				"Fui à pedra do limite sem lança. A anciã sem cajado. Ficamos os dois sem saber onde pôr as mãos. Ela me passou o copo de osso.",
+				"O menino? Foi buscar água. A caneca vai batendo na haste. Dá para saber onde ele está sem levantar da cadeira."
+			]
+		},
+		{
+			"when": [
+				"done:final_guilda_solmorto",
+				"choice:final_guilda_solmorto:nadir"
+			],
+			"lines": [
+				"Fui testemunha no trono, ao meio-dia. Ajoelhei para ver o selo. O banco do Crânio Branco ficou vazio até o fim. No fim, tinha um copo de osso em cima.",
+				"O menino? Foi buscar água. A caneca vai batendo na haste. Dá para saber onde ele está sem levantar da cadeira."
+			]
+		},
+		{
+			"when": "active:final_guilda_solmorto",
+			"lines": [
+				"Encostei meu distintivo naquele molde e coube. Desde então ando com ele no bolso. Não quero usar até saber quem mais usa."
+			]
+		},
+		{
+			"when": [
+				"done:market_guilda_solmorto_6",
+				"choice:market_guilda_solmorto_6:agua"
+			],
+			"lines": [
+				"Mandaram água. Passei a noite no muro esperando ataque. Veio um tambor. Não sei o que se faz contra tambor."
+			]
+		},
+		{
+			"when": [
+				"done:market_guilda_solmorto_6",
+				"choice:market_guilda_solmorto_6:muro"
+			],
+			"lines": [
+				"O muro ficou bom. Do outro lado, uma criança me perguntou, gritando, se tinha água. Eu gritei que tinha. Depois ficamos quietos."
+			]
+		},
+		{
+			"when": "done:market_guilda_solmorto_1",
+			"lines": [
+				"Deixei a lança do menino no balcão da guilda. O mestre mandou o jarro assim mesmo. Fico devendo um jarro ou ele me devendo uma lança. Não sei fazer essa conta."
+			]
+		}
+	],
+	"escorpiao_filho_fala": [
+		{
+			"when": [
+				"done:final_guilda_solmorto",
+				"choice:final_guilda_solmorto:limite"
+			],
+			"lines": [
+				"Minha lança carrega caneca! O menino do outro lado tem um copo num pau. A gente encosta um no outro e faz tim."
+			]
+		},
+		{
+			"when": [
+				"done:final_guilda_solmorto",
+				"choice:final_guilda_solmorto:nadir"
+			],
+			"lines": [
+				"Minha lança carrega caneca! Fui até o posto e voltei sem derramar. Só um pouco. Só metade."
+			]
+		},
+		{
+			"when": [
+				"done:escorpiao_white_skull"
+			],
+			"lines": [
+				"Ganhei uma lança do outro lado da areia. É menor. A minha era maior. Meu pai não gosta de lança, eu acho. Ele fica olhando."
+			]
+		}
+	],
+	"escorpiao_cacadora_vila": [
+		{
+			"when": [
+				"done:final_guilda_solmorto",
+				"choice:final_guilda_solmorto:limite"
+			],
+			"lines": [
+				"Trocamos: eu ensino a tirar ferrão, eles ensinam a achar água pelo voo da abelha. Já perdi dois dedos de orgulho."
+			]
+		},
+		{
+			"when": [
+				"done:market_guilda_solmorto_6",
+				"choice:market_guilda_solmorto_6:agua"
+			],
+			"lines": [
+				"Veio uma mulher do Crânio Branco com um menino picado. Dei a dose sem nome. Ela deixou um couro na porta e foi embora sem virar as costas."
+			]
+		}
+	],
+	"escorpiao_mercador_greet": [
+		{
+			"when": "done:final_guilda_solmorto",
+			"more": [
+				"Ninguém mais troca ficha de latão. Fiz com as minhas um móbile para espantar passarinho."
+			]
+		},
+		{
+			"when": [
+				"done:market_guilda_solmorto_2",
+				"!done:final_guilda_solmorto"
+			],
+			"more": [
+				"Aceito moeda, couro e ficha de latão. Ficha todo mundo aceita. Por quê? Porque todo mundo aceita."
+			]
+		}
+	],
+	"escorpiao_corredor_fala": [
+		{
+			"when": [
+				"done:final_guilda_solmorto"
+			],
+			"lines": [
+				"Corri até a pedra do limite para deixar um recado. Tinha um copo cheio me esperando. Bebi antes de lembrar de ter medo."
+			]
+		}
+	],
+	"pedra_sol_sacerdote_greet": [
+		{
+			"when": [
+				"done:final_court_solmorto",
+				"choice:final_court_solmorto:direito"
+			],
+			"lines": [
+				"Rezamos para o sol nascer de novo todo dia. Até agora funcionou.",
+				"Sólvia gosta de fogo aceso para quem chega. Fonte aberta é a mesma reza, só que molhada."
+			]
+		},
+		{
+			"when": [
+				"done:final_court_solmorto",
+				"choice:final_court_solmorto:nomes"
+			],
+			"lines": [
+				"Rezamos para o sol nascer de novo todo dia. Até agora funcionou.",
+				"Uma das seis famílias sem nome acendeu uma lamparina aqui. No gancho vazio. Deixei."
+			]
+		},
+		{
+			"when": "",
+			"ask": [
+				{
+					"label": "E se o senhor não tocar o primeiro gongo?",
+					"action": "goto",
+					"next": "pedra_sol_primeiro_gongo"
+				},
+				{
+					"label": "Quem guarda a segunda chave?",
+					"action": "goto",
+					"next": "pedra_sol_segunda_chave"
+				}
+			]
+		}
+	],
+	"pedra_sol_mercador_greet": [
+		{
+			"when": "done:pedra_sol_dawn",
+			"more": [
+				"O Omar toca três gongos. No primeiro eu acordo. No segundo eu xingo. No terceiro já estou vendendo."
+			]
+		}
+	],
+	"lua_zafir_tenda": [
+		{
+			"when": [
+				"done:final_guilda_solmorto",
+				"choice:final_guilda_solmorto:limite"
+			],
+			"lines": [
+				"A anciã do Crânio Branco mandou medir a tenda. Quer saber se cabem quarenta sem encostar. Cabem quarenta encostando. Mandei dizer que é esse o motivo da tenda."
+			]
+		},
+		{
+			"when": [
+				"done:final_guilda_solmorto",
+				"choice:final_guilda_solmorto:nadir"
+			],
+			"lines": [
+				"O rei julgou o ladrão no salão dele. Bonito, com selo. Mas salão tem dono. Tenda, eu desmonto e ponho no meio."
+			]
+		}
+	],
+	"tumba_salim_greet": [
+		{
+			"when": [
+				"done:court_solmorto_6",
+				"choice:court_solmorto_6:escrever"
+			],
+			"more": [
+				"Puseram um nome na pedra. Minha sombra leu antes de mim. Ficou mais educada."
+			]
+		},
+		{
+			"when": [
+				"done:court_solmorto_6",
+				"choice:court_solmorto_6:guardar"
+			],
+			"more": [
+				"Lá dentro ninguém mais chama ninguém. Dá para ouvir a areia assentar."
+			]
+		}
+	],
+	"solmorto_folk_carregador": [
+		{
+			"when": "done:final_guilda_solmorto",
+			"lines": [
+				"Hoje pesaram o meu jarro na porta da guilda. Um menino soltou uma caneca no outro prato e gritou por ela. A caneca perdeu. Ele pediu revanche."
+			]
+		},
+		{
+			"when": "done:market_guilda_solmorto_3",
+			"lines": [
+				"Agora pesam meu jarro cheio e depois vazio. Nunca fui tão acompanhado."
+			]
+		}
+	],
+	"solmorto_folk_recado": [
+		{
+			"when": [
+				"done:court_solmorto_4",
+				"choice:court_solmorto_4:igual"
+			],
+			"lines": [
+				"Trago recado do oásis, da duna e do poço. Os três começam com “diga ao rei”. Hoje um terminava com “obrigado”. Levei correndo, antes que mudassem de ideia."
+			]
+		},
+		{
+			"when": [
+				"done:court_solmorto_4",
+				"choice:court_solmorto_4:sede"
+			],
+			"lines": [
+				"Os recados das vilas ficaram curtos. O do poço hoje era só a hora em que o jarro chegou."
+			]
+		}
+	],
+	"solmorto_folk_audiencia": [
+		{
+			"when": "done:final_court_solmorto",
+			"lines": [
+				"Meu vizinho entrou na audiência sem sobrenome e saiu com água. Eu entrei com sobrenome e saí com sede. Fui à vala com ele."
+			]
+		}
+	],
+	"solmorto_folk_tamareira": [
+		{
+			"when": "done:final_court_solmorto",
+			"lines": [
+				"A bacia dos copos anda quase vazia. A tamareira reclamou uma folha. Agora trago água da vala."
+			]
+		}
+	],
+	"solmorto_folk_vala": [
+		{
+			"when": "done:final_court_solmorto",
+			"lines": [
+				"Eu disse que o burro sabia! Vinte e três casas embaixo do capim. O rei mandou dar a ele um saco de cevada. Ao burro. A mim, os parabéns."
+			]
+		}
+	],
+	"solmorto_folk_ronda": [
+		{
+			"when": [
+				"done:final_court_solmorto",
+				"choice:final_court_solmorto:direito"
+			],
+			"lines": [
+				"Mandaram eu vigiar a fonte nova. Perguntei contra quem. Pensaram um bocado. Agora só encho as canecas dos velhos."
+			]
+		},
+		{
+			"when": [
+				"done:final_court_solmorto",
+				"choice:final_court_solmorto:nomes"
+			],
+			"lines": [
+				"Já preguei onze emblemas de porta. No último, a dona chorou e eu bati no dedo. Ela riu. Ficou torto. Ela não deixou arrumar."
+			]
+		}
+	],
+	"solmorto_folk_patio": [
+		{
+			"when": "done:final_guilda_solmorto",
+			"lines": [
+				"Dez anos passando na frente daquele portão. Dez anos sentindo cheiro de couro molhado num pátio fechado. Pedi para prestar depoimento. Ninguém tinha chamado."
+			]
+		}
+	],
+	"solmorto_folk_pao": [
+		{
+			"when": [
+				"done:market_guilda_solmorto_6",
+				"choice:market_guilda_solmorto_6:agua"
+			],
+			"lines": [
+				"Mandei pão com os camelos do mestre. Voltaram as cestas, limpas, com um punhado de sal dentro. Lá, sal é visita."
+			]
+		},
+		{
+			"when": [
+				"done:market_guilda_solmorto_6",
+				"choice:market_guilda_solmorto_6:muro"
+			],
+			"lines": [
+				"Os pedreiros comem por dez. Sobra massa e eu asso assim mesmo. De manhã a cesta do muro está vazia. Deve ser passarinho."
+			]
+		}
+	],
+	"solmorto_folk_embrulho": [
+		{
+			"when": "done:final_court_solmorto",
+			"lines": [
+				"Acharam numa folha minha de embrulho o mesmo raspado das pedras do trono. Amin comprou o maço inteiro. Agora embrulho em pano. Sai caro ser culto."
+			]
+		}
+	],
+	"solmorto_folk_portao": [
+		{
+			"when": [
+				"done:market_guilda_solmorto_6"
+			],
+			"lines": [
+				"Ultimamente ouço o copo duas vezes: quando o guarda põe e quando alguém devolve."
+			]
+		}
+	],
+	"solmorto_testemunha_fala": [
+		{
+			"when": "past:final_court_solmorto:8",
+			"lines": [
+				"A tinta escorreu e a água ficou clara. Minha avó morava na terceira casa. Eu sei porque a porta é baixa e ela também era."
+			]
+		}
+	],
+	"solmorto_engenheiro_fala": [
+		{
+			"when": "past:final_court_solmorto:8",
+			"lines": [
+				"O dedo que faltava. Vinte anos medindo canal, e a conta estava certa. Errado estava o mapa."
+			]
+		}
+	],
+	"vala_moradora_fala": [
+		{
+			"when": "choice:final_court_solmorto:nomes",
+			"lines": [
+				"Preguei o emblema antes de varrer. Varrer a gente varre todo dia. Isto eu só vou fazer uma vez."
+			]
+		},
+		{
+			"when": "choice:final_court_solmorto:direito",
+			"lines": [
+				"Cheguei com um colchão e nenhum papel. Um vizinho perguntou se eu ia ficar. Fiquei. Foi essa a papelada."
+			]
+		}
+	],
+	"solmorto_jafar_fala": [
+		{
+			"when": "done:final_guilda_solmorto",
+			"lines": [
+				"Achei cinco dos sete. Os outros dois acharam dono melhor. O Rei-Pequeno me reconheceu e cuspiu. Está ótimo."
+			]
+		},
+		{
+			"when": "past:final_guilda_solmorto:7",
+			"lines": [
+				"A porta do norte destrancou. É lá que ele guarda. Eu fico com os sinos. Alguém tem que tirar a cera."
+			]
+		}
+	],
+	"solmorto_tesoureiro_fala": [
+		{
+			"when": "choice:final_guilda_solmorto:limite",
+			"lines": [
+				"Na pedra do limite não tem cadeira, sabia? Fiquei sabendo que lá se fica de pé até acabar."
+			]
+		},
+		{
+			"when": "choice:final_guilda_solmorto:nadir",
+			"lines": [
+				"Só peço que não mexam na ordem dos recibos. Primeiro a cidade, depois o clã. Alfabética."
+			]
+		}
+	],
+	"cranio_ancia_fala": [
+		{
+			"when": [
+				"done:final_guilda_solmorto",
+				"choice:market_guilda_solmorto_6:agua"
+			],
+			"lines": [
+				"O ladrão levou hoje o décimo odre. Derramou um. O menino do Kadir encheu de novo com a caneca, de caneca em caneca. Ninguém mandou. Ficamos todos olhando."
+			]
+		},
+		{
+			"when": [
+				"done:final_guilda_solmorto"
+			],
+			"lines": [
+				"O seu muro continua lá. Eu também. Mas agora há uma porta nele, e a porta tem o tamanho de alguém carregando água."
+			]
+		}
+	]
+}

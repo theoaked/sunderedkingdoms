@@ -1,0 +1,415 @@
+{
+	"name": "A Chancelaria Submersa",
+	"level": [
+		49,
+		53
+	],
+	"tier": 4,
+	"loot_biome": "desert",
+	"material": "dg_tumba",
+	"ambience": "tomb",
+	"legend": {
+		"#": [
+			"sandstone_wall_0",
+			"sandstone_wall_1"
+		],
+		".": [
+			"sandstone_floor",
+			"sandstone_floor",
+			"paving_0"
+		],
+		"~": [
+			"sea_deep_0",
+			"sea_deep_1"
+		],
+		"w": "oasis_water",
+		"-": "shallow_water",
+		"=": [
+			"dock_wood_0",
+			"dock_wood_1"
+		]
+	},
+	"objects": {
+		"T": "torch",
+		"E": "statue",
+		"B": "barrel"
+	},
+	"rows": [
+		"##############################################",
+		"##############################################",
+		"##############################################",
+		"#######################T..................####",
+		"#####T...........T#####.................Z.####",
+		"#####.............#####...................####",
+		"#####.............#####....###.....###....####",
+		"#####.............#####....###.....###....####",
+		"#####.....................................####",
+		"#####.....................................####",
+		"#####.............#####...................####",
+		"#####.............#####...................####",
+		"#####.............#####wwwwwwww==wwwwwwwww####",
+		"#####.............#####wwwwwwww==wwwwwwwww####",
+		"#####.............#####T.................T####",
+		"##########..##################################",
+		"##########..##################################",
+		"##########..##################################",
+		"##########..###T.BB.......T###T..........T####",
+		"###T.......T###............###............####",
+		"###.........###............###............####",
+		"###.........###............###............####",
+		"###.......................................####",
+		"###.......................................####",
+		"###.........###............###............####",
+		"###.........###............###............####",
+		"###BB.......###............###............####",
+		"###############E..........T###E..........B####",
+		"##############################~~-~~~~~~=~~####",
+		"##############################~~-~~~~~~=~~####",
+		"##############################~~-~~~~~~=~~####",
+		"##############################~~-~~~~~~=~~####",
+		"##############################............####",
+		"##############################............####",
+		"###############T....E...BBT###............####",
+		"###############............###............####",
+		"###T.......T###............###............####",
+		"###.........###...........................####",
+		"###.......................................####",
+		"###.X...S..................###............####",
+		"###.........###............###............####",
+		"###.........###T....E......###T....BB....T####",
+		"##############################################",
+		"##############################################"
+	],
+	"boss_room": [
+		4,
+		3,
+		15,
+		13
+	],
+	"spawners": [
+		{
+			"at": [
+				18,
+				37
+			],
+			"mob": "mummy",
+			"level": 49
+		},
+		{
+			"at": [
+				23,
+				36
+			],
+			"mob": "mummy",
+			"level": 50
+		},
+		{
+			"at": [
+				24,
+				40
+			],
+			"mob": "mummy",
+			"level": 50
+		},
+		{
+			"at": [
+				36,
+				37
+			],
+			"mob": "sand_skeleton",
+			"level": 50
+		},
+		{
+			"at": [
+				40,
+				38
+			],
+			"mob": "mummy",
+			"level": 50
+		},
+		{
+			"at": [
+				35,
+				23
+			],
+			"mob": "sand_spider",
+			"level": 51
+		},
+		{
+			"at": [
+				38,
+				21
+			],
+			"mob": "sand_spider",
+			"level": 51
+		},
+		{
+			"at": [
+				33,
+				20
+			],
+			"mob": "sand_spider",
+			"level": 51
+		},
+		{
+			"at": [
+				20,
+				21
+			],
+			"mob": "mummy",
+			"level": 51
+		},
+		{
+			"at": [
+				23,
+				25
+			],
+			"mob": "mummy",
+			"level": 52
+		},
+		{
+			"at": [
+				18,
+				24
+			],
+			"mob": "sand_skeleton",
+			"level": 52
+		}
+	],
+	"gates": [
+		{
+			"cells": [
+				[
+					32,
+					31
+				]
+			],
+			"kind": "gate",
+			"when": [
+				"past:final_court_solmorto:5",
+				"!choice:court_solmorto_4:sede"
+			]
+		},
+		{
+			"cells": [
+				[
+					39,
+					31
+				]
+			],
+			"kind": "gate",
+			"when": [
+				"past:final_court_solmorto:5",
+				"choice:court_solmorto_4:sede"
+			]
+		},
+		{
+			"cells": [
+				[
+					28,
+					22
+				],
+				[
+					28,
+					23
+				]
+			],
+			"kind": "door",
+			"when": "past:final_court_solmorto:6"
+		},
+		{
+			"cells": [
+				[
+					13,
+					22
+				],
+				[
+					13,
+					23
+				]
+			],
+			"kind": "door",
+			"when": "past:final_court_solmorto:7"
+		},
+		{
+			"cells": [
+				[
+					20,
+					8
+				],
+				[
+					20,
+					9
+				]
+			],
+			"kind": "gate",
+			"when": "past:final_court_solmorto:8"
+		}
+	],
+	"props": [
+		{
+			"cell": [
+				6,
+				37
+			],
+			"kind": "idol"
+		},
+		{
+			"cell": [
+				10,
+				37
+			],
+			"kind": "idol"
+		},
+		{
+			"cell": [
+				17,
+				35
+			],
+			"kind": "seat"
+		},
+		{
+			"cell": [
+				19,
+				35
+			],
+			"kind": "seat"
+		},
+		{
+			"cell": [
+				22,
+				35
+			],
+			"kind": "seat"
+		},
+		{
+			"cell": [
+				33,
+				33
+			],
+			"kind": "sol_desk",
+			"done": "past:final_court_solmorto:3"
+		},
+		{
+			"cell": [
+				38,
+				33
+			],
+			"kind": "sol_desk",
+			"done": "past:final_court_solmorto:3"
+		},
+		{
+			"cell": [
+				31,
+				24
+			],
+			"kind": "sol_jars",
+			"done": "past:final_court_solmorto:6"
+		},
+		{
+			"cell": [
+				40,
+				20
+			],
+			"kind": "scale",
+			"done": "past:final_court_solmorto:6"
+		},
+		{
+			"cell": [
+				24,
+				19
+			],
+			"kind": "letters"
+		},
+		{
+			"cell": [
+				6,
+				24
+			],
+			"kind": "campfire",
+			"done": "past:final_court_solmorto:7"
+		},
+		{
+			"cell": [
+				4,
+				22
+			],
+			"kind": "basin",
+			"done": "past:final_court_solmorto:7"
+		},
+		{
+			"cell": [
+				8,
+				24
+			],
+			"kind": "satchel"
+		},
+		{
+			"cell": [
+				25,
+				3
+			],
+			"kind": "sol_house",
+			"when": "past:final_court_solmorto:8",
+			"done": "past:final_court_solmorto:8"
+		},
+		{
+			"cell": [
+				28,
+				8
+			],
+			"kind": "sol_house",
+			"when": "past:final_court_solmorto:8",
+			"done": "past:final_court_solmorto:8"
+		},
+		{
+			"cell": [
+				31,
+				3
+			],
+			"kind": "sol_house",
+			"when": "past:final_court_solmorto:8",
+			"done": "past:final_court_solmorto:8"
+		},
+		{
+			"cell": [
+				34,
+				3
+			],
+			"kind": "sol_house",
+			"when": "past:final_court_solmorto:8",
+			"done": "past:final_court_solmorto:8"
+		},
+		{
+			"cell": [
+				36,
+				8
+			],
+			"kind": "sol_house",
+			"when": "past:final_court_solmorto:8",
+			"done": "past:final_court_solmorto:8"
+		},
+		{
+			"cell": [
+				38,
+				3
+			],
+			"kind": "sol_house",
+			"when": "past:final_court_solmorto:8",
+			"done": "past:final_court_solmorto:8"
+		}
+	],
+	"entrance": {
+		"cell": [
+			128,
+			190
+		],
+		"back": [
+			129,
+			190
+		],
+		"gate": "past:final_court_solmorto:2",
+		"prompt": "E para descer à Chancelaria",
+		"locked": "A pedra dos selos não se mexe. Nas fendas falta alguma coisa com dentes, e quem sabe girá-la ainda não pediu que você descesse."
+	}
+}
