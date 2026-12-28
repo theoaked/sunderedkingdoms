@@ -183,7 +183,7 @@
 		{
 			"when": "crown:rainha",
 			"lines": [
-				"Tenho três nobres e uma reclamação sobre o travesseiro. A Inês mandou o lençol dela. Bem passado."
+				"Tenho três nobres e uma reclamação sobre o travesseiro. A Agnes mandou o lençol dela. Bem passado."
 			]
 		}
 	],
@@ -273,7 +273,7 @@
 				"crown:regencia"
 			],
 			"lines": [
-				"Aqui eu continuo sendo Lia. O velho responde a esse nome, e as cartas também."
+				"Aqui eu continuo sendo Leah. O velho responde a esse nome, e as cartas também."
 			]
 		}
 	],
@@ -281,13 +281,13 @@
 		{
 			"when": "done:final_court_altarrubra",
 			"lines": [
-				"Hoje vieram duas tigelas para esta escada. Perguntei quem vem jantar. A Lia disse que sou eu."
+				"Hoje vieram duas tigelas para esta escada. Perguntei quem vem jantar. A Leah disse que sou eu."
 			]
 		},
 		{
 			"when": "crown:rainha",
 			"lines": [
-				"Dizem que a Lia virou rainha. Pois ela já mandava em mim antes.",
+				"Dizem que a Leah virou rainha. Pois ela já mandava em mim antes.",
 				"Outra moça amassa o meu caldo agora. Ainda está aprendendo o lado da colher."
 			]
 		}
@@ -297,7 +297,7 @@
 			"when": "crown:rainha",
 			"lines": [
 				"Ele chega com luz. Antes das galinhas subirem no poleiro, imagine.",
-				"Guardei a carta. A Lia leu até a metade e nunca me disse o que vinha depois."
+				"Guardei a carta. A Leah leu até a metade e nunca me disse o que vinha depois."
 			]
 		}
 	],
@@ -434,7 +434,7 @@
 			"more": [
 				"Rezam por um rei que ninguém sabe onde está. Eu mantenho o nome dele no livro dos vivos, por teimosia."
 			],
-			"thanks": "A capela está silenciosa. Risquei os três nomes do livro dos mortos. O do rei Estêvão eu mantenho no dos vivos, por teimosia."
+			"thanks": "A capela está silenciosa. Risquei os três nomes do livro dos mortos. O do rei Stephen eu mantenho no dos vivos, por teimosia."
 		},
 		{
 			"when": [
@@ -442,9 +442,9 @@
 				"done:court_altarrubra_6"
 			],
 			"more": [
-				"Li o nome da padeirinha na missa. Era curto. Doroteia. A rainha deixou para ela o primeiro lugar."
+				"Li o nome da padeirinha na missa. Era curto. Dorothy. A rainha deixou para ela o primeiro lugar."
 			],
-			"thanks": "A capela está silenciosa. Risquei os três nomes do livro dos mortos. E li o da padeirinha, Doroteia, antes do nome de qualquer rei."
+			"thanks": "A capela está silenciosa. Risquei os três nomes do livro dos mortos. E li o da padeirinha, Dorothy, antes do nome de qualquer rei."
 		},
 		{
 			"when": [

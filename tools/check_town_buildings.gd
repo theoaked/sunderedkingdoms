@@ -27,7 +27,7 @@ func _run() -> void:
 	_grid = _g("Grid")
 	_art = load("res://scripts/world/furniture_art.gd")
 	await _new_game("knight")
-	# Sem a regência: Inês passa por ela sentada no banquinho da cela.
+	# Sem a regência: Agnes passa por ela sentada no banquinho da cela.
 	_g("Story").legacy_crown = true
 	_g("Story").touch(true)
 	await _wait(3)

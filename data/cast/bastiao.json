@@ -1,7 +1,7 @@
 {
 	"bastiao_quiteria_dentro": {
 		"npc": "bastiao_quiteria",
-		"name": "Dona Quitéria",
+		"name": "Dona Quinn",
 		"look": "villager",
 		"dialogue": "bastiao_quiteria_dentro",
 		"cell": [
@@ -25,7 +25,7 @@
 	},
 	"bastiao_duarte_dentro": {
 		"npc": "bastiao_duarte",
-		"name": "Carreteiro Duarte",
+		"name": "Carreteiro Duncan",
 		"look": "bastiao_cocheiro",
 		"dialogue": "bastiao_duarte_dentro",
 		"cell": [
@@ -37,7 +37,7 @@
 	},
 	"bastiao_bruno_dentro": {
 		"npc": "bastiao_bruno_dentro",
-		"name": "Lenhador Bruno",
+		"name": "Lenhador Bruce",
 		"look": "lenhafria_mercador",
 		"dialogue": "bastiao_bruno_dentro",
 		"cell": [
@@ -52,7 +52,7 @@
 	},
 	"bastiao_ancia_dentro": {
 		"npc": "bastiao_ancia_dentro",
-		"name": "Anciã Raiz",
+		"name": "Anciã Rowan",
 		"look": "musgo_ancia",
 		"dialogue": "bastiao_ancia_dentro",
 		"cell": [
@@ -67,7 +67,7 @@
 	},
 	"bastiao_ancia_vigia": {
 		"npc": "bastiao_ancia_dentro",
-		"name": "Anciã Raiz",
+		"name": "Anciã Rowan",
 		"look": "musgo_ancia",
 		"dialogue": "bastiao_ancia_vigilia",
 		"cell": [
@@ -82,7 +82,7 @@
 	},
 	"bastiao_zeca": {
 		"npc": "bastiao_zeca",
-		"name": "Menino Zeca",
+		"name": "Menino Zeke",
 		"look": "folk_runner_bastiao",
 		"dialogue": "bastiao_zeca",
 		"cell": [
@@ -99,7 +99,7 @@
 	},
 	"bastiao_duarte_sala": {
 		"npc": "bastiao_duarte_sala",
-		"name": "Carreteiro Duarte",
+		"name": "Carreteiro Duncan",
 		"look": "bastiao_cocheiro",
 		"dialogue": "bastiao_duarte_sala",
 		"cell": [
@@ -110,7 +110,7 @@
 	},
 	"bastiao_quiteria_estrada": {
 		"npc": "bastiao_quiteria_estrada",
-		"name": "Dona Quitéria",
+		"name": "Dona Quinn",
 		"look": "villager",
 		"dialogue": "bastiao_quiteria_estrada",
 		"cell": [
@@ -138,7 +138,7 @@
 	},
 	"bastiao_quiteria_patio": {
 		"npc": "bastiao_quiteria_patio",
-		"name": "Dona Quitéria",
+		"name": "Dona Quinn",
 		"look": "villager",
 		"dialogue": "bastiao_quiteria_patio",
 		"cell": [
@@ -174,7 +174,7 @@
 	},
 	"bastiao_bia_portao": {
 		"npc": "trilha_bia",
-		"name": "Batedora Bia",
+		"name": "Batedora Bea",
 		"look": "trilha_bia",
 		"dialogue": "bastiao_bia_portao",
 		"cell": [
@@ -188,7 +188,7 @@
 	},
 	"bastiao_bia_corredor": {
 		"npc": "trilha_bia",
-		"name": "Batedora Bia",
+		"name": "Batedora Bea",
 		"look": "trilha_bia",
 		"dialogue": "bastiao_bia_dentro",
 		"cell": [
@@ -209,7 +209,7 @@
 	},
 	"bastiao_bia_abrigo": {
 		"npc": "trilha_bia",
-		"name": "Batedora Bia",
+		"name": "Batedora Bea",
 		"look": "trilha_bia",
 		"dialogue": "bastiao_bia_abrigo",
 		"cell": [
@@ -225,7 +225,7 @@
 	},
 	"bastiao_rute_dentro": {
 		"npc": "bastiao_rute",
-		"name": "Batedora Rute",
+		"name": "Batedora Ruth",
 		"look": "folk_patrol_bastiao",
 		"dialogue": "bastiao_rute_dentro",
 		"cell": [
@@ -257,7 +257,7 @@
 	},
 	"bastiao_rute_guilda": {
 		"npc": "bastiao_rute_guilda",
-		"name": "Batedora Rute",
+		"name": "Batedora Ruth",
 		"look": "folk_patrol_bastiao",
 		"dialogue": "bastiao_rute_guilda",
 		"cell": [
@@ -268,7 +268,7 @@
 	},
 	"bastiao_viuva": {
 		"npc": "bastiao_viuva",
-		"name": "Viúva Amparo",
+		"name": "Viúva Amity",
 		"look": "folk_baker_bastiao",
 		"dialogue": "bastiao_viuva",
 		"cell": [
@@ -296,7 +296,7 @@
 	},
 	"bastiao_silvo_preso": {
 		"npc": "bastiao_silvo",
-		"name": "Silvo",
+		"name": "Whistler",
 		"look": "guard",
 		"dialogue": "bastiao_silvo_preso",
 		"cell": [

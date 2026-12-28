@@ -82,7 +82,7 @@ func _run() -> void:
 	_layout = JSON.parse_string(FileAccess.get_file_as_string(LAYOUT))
 	_g("EventBus").toast_requested.connect(func(m: String) -> void: _toasts.append(m))
 	await _new_game()
-	# Altarrubra começa sem rainha (ver check_regencia.gd); aqui Dália já reina.
+	# Altarrubra começa sem rainha (ver check_regencia.gd); aqui Dahlia já reina.
 	_g("Story").legacy_crown = true
 	_g("Story").touch(true)
 	await _wait(3)

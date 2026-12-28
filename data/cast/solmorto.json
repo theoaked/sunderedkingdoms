@@ -292,7 +292,7 @@
 	},
 	"solmorto_pedreira": {
 		"npc": "solmorto_pedreira",
-		"name": "Mestra Dalila, pedreira",
+		"name": "Mestra Delilah, pedreira",
 		"look": "solmorto_pedreira",
 		"dialogue": "solmorto_pedreira_fala",
 		"cell": [

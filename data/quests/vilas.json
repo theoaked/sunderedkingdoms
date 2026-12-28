@@ -1,9 +1,9 @@
 {
 	"musgo_seven_years": {
 		"name": "O broto de sete anos",
-		"description": "Proteja o broto da Anciã Raiz e espalhe seu pólen em três clareiras.",
+		"description": "Proteja o broto da Anciã Rowan e espalhe seu pólen em três clareiras.",
 		"giver_npc_id": "musgo_ancia",
-		"return_to": "Anciã Raiz, Aldeia do Musgo",
+		"return_to": "Anciã Rowan, Aldeia do Musgo",
 		"requires": "sick_roots",
 		"offer": [
 			"O broto do quintal cresceu um palmo desde ontem. A floresta percebeu. Os famintos também.",
@@ -84,9 +84,9 @@
 	},
 	"musgo_boots": {
 		"name": "Botas de quem fica",
-		"description": "Recolha musgo-de-sola em volta da aldeia para o Mascate Folhas.",
+		"description": "Recolha musgo-de-sola em volta da aldeia para o Mascate Foley.",
 		"giver_npc_id": "musgo_mercador",
-		"return_to": "Mascate Folhas, Aldeia do Musgo",
+		"return_to": "Mascate Foley, Aldeia do Musgo",
 		"offer": [
 			"Vendi botas para três viajantes. Voltaram os três: escorrega! Claro que escorrega, isto é a Aldeia do Musgo.",
 			"Há um musgo que gruda em vez de escorregar. Forro as solas e ninguém mais cai na minha porta."
@@ -143,9 +143,9 @@
 	},
 	"corvos_silver_fish": {
 		"name": "O peixe que fala",
-		"description": "Procure à tarde, no vau, o peixe prateado que Nena jura ter ouvido falar.",
+		"description": "Procure à tarde, no vau, o peixe prateado que Nell jura ter ouvido falar.",
 		"giver_npc_id": "corvos_pescadora",
-		"return_to": "Pescadora Nena, Vau dos Corvos",
+		"return_to": "Pescadora Nell, Vau dos Corvos",
 		"requires": "rubra_fangs",
 		"offer": [
 			"Um peixe me disse “bom dia”. Eu não bebo. Bebo pouco. Naquele dia, não.",
@@ -276,10 +276,10 @@
 	},
 	"lenhafria_dry_wood": {
 		"name": "Lenha que pega fogo",
-		"description": "Marque as árvores secas para o corte do Lenhador Bruno.",
+		"description": "Marque as árvores secas para o corte do Lenhador Bruce.",
 		"min_level": 2,
 		"giver_npc_id": "lenhafria_mercador",
-		"return_to": "Lenhador Bruno, Lenhafria",
+		"return_to": "Lenhador Bruce, Lenhafria",
 		"offer": [
 			"Todo mundo compra lenha minha uma vez. Depois compra casaco.",
 			"Tem árvore boa, sim, seca em pé, a leste. Marque três e eu corto antes da chuva."
@@ -343,24 +343,24 @@
 		}
 	},
 	"lenhafria_lullaby": {
-		"name": "A canção de Clara",
-		"description": "Encontre a filha de Clara, perdida na mata, e traga-a de volta.",
+		"name": "A canção de Claire",
+		"description": "Encontre a filha de Claire, perdida na mata, e traga-a de volta.",
 		"min_level": 3,
 		"giver_npc_id": "lenhafria_moradora",
-		"return_to": "Moradora Clara, Lenhafria",
+		"return_to": "Moradora Claire, Lenhafria",
 		"offer": [
-			"Minha menina foi atrás de um vaga-lume e o dia já virou. Ela se chama Bel e canta quando está com medo.",
+			"Minha menina foi atrás de um vaga-lume e o dia já virou. Ela se chama Belle e canta quando está com medo.",
 			"Se ouvir cantoria desafinada na mata, é ela. Por favor."
 		],
 		"done": [
-			"Bel! Você está de castigo até casar! ...Venha cá. Mais perto. Mais."
+			"Belle! Você está de castigo até casar! ...Venha cá. Mais perto. Mais."
 		],
 		"steps": [
 			{
 				"type": "escort",
 				"npc": "folk_runner_bastiao",
-				"name": "Menina Bel",
-				"text": "Traga Bel para casa",
+				"name": "Menina Belle",
+				"text": "Traga Belle para casa",
 				"cell": [
 					-75,
 					71
@@ -378,7 +378,7 @@
 					}
 				],
 				"verb": "Cantar junto",
-				"start": "Bel segura a sua mão. “Você também canta mal”, ela diz, aliviada."
+				"start": "Belle segura a sua mão. “Você também canta mal”, ela diz, aliviada."
 			}
 		],
 		"reward": {
@@ -400,7 +400,7 @@
 		"name": "A galinha de chapéu",
 		"description": "Siga as penas até o acampamento dos goblins e resgate a galinha de chapéu.",
 		"giver_npc_id": "trigal_camponesa",
-		"return_to": "Camponesa Rosa, Trigal Cinzento",
+		"return_to": "Camponesa Rose, Trigal Cinzento",
 		"requires": "grain_thieves",
 		"offer": [
 			"A Generala sumiu. É a galinha de chapéu. Sim, o chapéu era dos goblins. Agora é dela.",
@@ -483,29 +483,29 @@
 	},
 	"trigal_flour_debt": {
 		"name": "A dívida do trigo",
-		"description": "Leve 150 moedas de Joaquim ao Moleiro Anselmo e traga o recibo.",
+		"description": "Leve 150 moedas de Jasper ao Moleiro Anselm e traga o recibo.",
 		"giver_npc_id": "trigal_mercador",
-		"return_to": "Mercador Joaquim, Trigal Cinzento",
+		"return_to": "Mercador Jasper, Trigal Cinzento",
 		"offer": [
-			"Devo farinha ao Anselmo desde a cheia. Ele nunca cobrou. É isso que me tira o sono.",
-			"Adiante cento e cinquenta para mim? Devolvo com juros quando você voltar. Joaquim não esquece."
+			"Devo farinha ao Anselm desde a cheia. Ele nunca cobrou. É isso que me tira o sono.",
+			"Adiante cento e cinquenta para mim? Devolvo com juros quando você voltar. Jasper não esquece."
 		],
 		"done": [
-			"Um recibo com um coração desenhado. Anselmo, seu velho mole. Aqui está o seu dinheiro, e mais o meu sossego."
+			"Um recibo com um coração desenhado. Anselm, seu velho mole. Aqui está o seu dinheiro, e mais o meu sossego."
 		],
 		"steps": [
 			{
 				"type": "deliver",
 				"target": "moinho_mercador",
-				"target_name": "Moleiro Anselmo (Moinho do Enforcado)",
+				"target_name": "Moleiro Anselm (Moinho do Enforcado)",
 				"lines": [
-					"Do Joaquim? Eu tinha perdoado essa dívida no mesmo dia. Mas não contei, porque ele ia ficar ofendido. Leve o recibo."
+					"Do Jasper? Eu tinha perdoado essa dívida no mesmo dia. Mas não contei, porque ele ia ficar ofendido. Leve o recibo."
 				],
 				"missing": [
 					"São cento e cinquenta. Se não tiver, diga que esqueci. Esqueci mesmo."
 				],
 				"gold": 150,
-				"ask": "Pagar a dívida de Joaquim"
+				"ask": "Pagar a dívida de Jasper"
 			}
 		],
 		"reward": {
@@ -597,9 +597,9 @@
 	},
 	"vau_north_coat": {
 		"name": "Casaco para o norte",
-		"description": "Reúna 4 Peles de Lobo Pardo para os casacos de Lia do Vau.",
+		"description": "Reúna 4 Peles de Lobo Pardo para os casacos de Leah do Vau.",
 		"giver_npc_id": "vau_sereno_mercador",
-		"return_to": "Mercadora Lia, Vau Sereno",
+		"return_to": "Mercadora Leah, Vau Sereno",
 		"offer": [
 			"Todo dia um herói passa aqui de camisa, a caminho da neve. Todo mês um volta de camisa, só que azul.",
 			"Traga peles de lobo pardo. Faço casacos e empurro no próximo teimoso."
@@ -630,9 +630,9 @@
 		"name": "A corda que range",
 		"description": "Passe a noite no moinho e descubra o que faz a corda ranger.",
 		"giver_npc_id": "moinho_moleira",
-		"return_to": "Moleira Dalva, Moinho do Enforcado",
+		"return_to": "Moleira Dawn, Moinho do Enforcado",
 		"offer": [
-			"A corda range toda noite, à mesma hora. O Anselmo diz que é o vento. O Anselmo dorme de vela acesa.",
+			"A corda range toda noite, à mesma hora. O Anselm diz que é o vento. O Anselm dorme de vela acesa.",
 			"Fique lá quando escurecer. Olhe a corda, olhe embaixo da corda e olhe para cima. Nessa ordem."
 		],
 		"done": [
@@ -678,7 +678,7 @@
 				],
 				"period": "noite",
 				"ordered": true,
-				"wrong": "Primeiro a corda, depois o chão, por fim a viga. Foi o que Dalva pediu."
+				"wrong": "Primeiro a corda, depois o chão, por fim a viga. Foi o que Dawn pediu."
 			}
 		],
 		"reward": {
@@ -746,7 +746,7 @@
 			{
 				"type": "bounty",
 				"mob": "bandit",
-				"name": "Zeca Balanço",
+				"name": "Zeke Balanço",
 				"cell": [
 					539,
 					2
@@ -774,7 +774,7 @@
 		"name": "Vento emprestado",
 		"description": "Conserte as três velas do moinho antes que o vento mude.",
 		"giver_npc_id": "moinho_mercador",
-		"return_to": "Moleiro Anselmo, Moinho do Enforcado",
+		"return_to": "Moleiro Anselm, Moinho do Enforcado",
 		"again": [
 			"Rasgou outra vez. Costurei remendos novos. Agora vai."
 		],
@@ -910,15 +910,15 @@
 	},
 	"ponte_smuggled_bell": {
 		"name": "Coisas do outro lado",
-		"description": "Leve a encomenda de Teodoro à Mercadora Amira, na Pedra do Sol.",
+		"description": "Leve a encomenda de Theodore à Mercadora Amira, na Pedra do Sol.",
 		"giver_npc_id": "ponte_mercador",
-		"return_to": "Mercador Teodoro, Ponte Quebrada",
+		"return_to": "Mercador Theodore, Ponte Quebrada",
 		"offer": [
 			"Vendo para os dois lados do rio. Metade não atravessa mais, então atravesse você.",
 			"São óculos escuros para a Amira. Ela diz que não vende óculos. Vai vender."
 		],
 		"done": [
-			"Vendeu todos no mesmo dia? Eu falei! Ninguém escuta o Teodoro até ficar rico."
+			"Vendeu todos no mesmo dia? Eu falei! Ninguém escuta o Theodore até ficar rico."
 		],
 		"steps": [
 			{
@@ -927,7 +927,7 @@
 				"target_name": "Mercadora Amira (Pedra do Sol)",
 				"lines": [
 					"Óculos? Eu não... Espere. Posso olhar a pedra com isto? POSSO OLHAR A PEDRA!",
-					"Diga ao Teodoro que quero mais trinta. E que ele tinha razão. Não, só os trinta."
+					"Diga ao Theodore que quero mais trinta. E que ele tinha razão. Não, só os trinta."
 				],
 				"reply": "Trinta, então.",
 				"ask": "Entregar os óculos"
@@ -952,7 +952,7 @@
 		"requires": "raven_debt",
 		"offer": [
 			"Um corvo me trouxe o botão. Se o botão voltou, talvez o resto também queira voltar.",
-			"Ele se chamava Álvaro. Procure por ele no forte. Traga o que couber na mão."
+			"Ele se chamava Alaric. Procure por ele no forte. Traga o que couber na mão."
 		],
 		"done": [
 			"A aliança, a pena e o caderno. “Celeste, a conta fechou, volto amanhã.” ...Então ele vinha. Ele vinha para casa."
@@ -962,7 +962,7 @@
 				"type": "use",
 				"kind": "satchel",
 				"verb": "Procurar",
-				"text": "Procure sinais de Álvaro no Forte dos Bandidos",
+				"text": "Procure sinais de Alaric no Forte dos Bandidos",
 				"points": [
 					{
 						"cell": [
@@ -1018,7 +1018,7 @@
 		"name": "A estrada de noite",
 		"description": "Acenda as lanternas da estrada do porto, à noite.",
 		"giver_npc_id": "cruz_guarda",
-		"return_to": "Guarda Paulo, Cruz das Viúvas",
+		"return_to": "Guarda Paul, Cruz das Viúvas",
 		"offer": [
 			"De dia a estrada é segura. De noite, nem tanto. Sempre digo isso, e ninguém pergunta por que não acendo as lanternas.",
 			"Porque tenho medo. Pronto. Você vai?"
@@ -1090,7 +1090,7 @@
 		"name": "O cofre das viúvas",
 		"description": "Recupere 5 Bolsas Roubadas para o cofre das viúvas.",
 		"giver_npc_id": "cruz_mercador",
-		"return_to": "Mercadora Vânia, Cruz das Viúvas",
+		"return_to": "Mercadora Vanessa, Cruz das Viúvas",
 		"offer": [
 			"Temos um cofre. Cada viúva põe o que pode e tira o que precisa. Mês passado alguém tirou tudo e não precisava.",
 			"Os bandoleiros dividiram em bolsas. Traga cinco e fecha a conta."
@@ -1121,7 +1121,7 @@
 		"name": "Conversa com os mortos",
 		"description": "Deixe uma oferenda em cada vala do Campo dos Ossos e ouça os mortos.",
 		"giver_npc_id": "campo_ossos_coveiro",
-		"return_to": "Coveira Ágata, Campo dos Ossos",
+		"return_to": "Coveira Agatha, Campo dos Ossos",
 		"offer": [
 			"Os mortos daqui não ficaram satisfeitos com o resultado da batalha. Quarenta anos ouvindo reclamação.",
 			"Leve pão, vinho e sal às três valas. E escute. Eles só querem que alguém escute."
@@ -1185,9 +1185,9 @@
 	},
 	"ossos_bone_meal": {
 		"name": "Adubo de primeira",
-		"description": "Reúna 8 Ossos Ressecados para o adubo de Osvaldo.",
+		"description": "Reúna 8 Ossos Ressecados para o adubo de Oswald.",
 		"giver_npc_id": "campo_ossos_mercador",
-		"return_to": "Mercador Osvaldo, Campo dos Ossos",
+		"return_to": "Mercador Oswald, Campo dos Ossos",
 		"offer": [
 			"Osso do deserto dá um adubo que faz abóbora do tamanho de um bezerro. A Coveira não precisa saber.",
 			"Oito. Do deserto, hein? Os daqui têm dono."
@@ -1220,9 +1220,9 @@
 	},
 	"raul_stubborn_mare": {
 		"name": "A égua mais velha",
-		"description": "Encontre três fontes limpas para os cavalos de Raul e leve a tropa em segurança.",
+		"description": "Encontre três fontes limpas para os cavalos de Ralph e leve a tropa em segurança.",
 		"giver_npc_id": "estrada_raul",
-		"return_to": "Tropeiro Raul, estrada do porto",
+		"return_to": "Tropeiro Ralph, estrada do porto",
 		"requires": "road_pack",
 		"offer": [
 			"A égua mais velha não bebe água ruim. Se ela não bebe, ninguém bebe. É uma democracia.",
@@ -1765,9 +1765,9 @@
 	},
 	"escorpiao_first_hunt": {
 		"name": "A primeira caçada",
-		"description": "Cace o escorpião Mil-Agulhas com o método da Caçadora Dália.",
+		"description": "Cace o escorpião Mil-Agulhas com o método da Caçadora Dahlia.",
 		"giver_npc_id": "escorpiao_cacadora",
-		"return_to": "Caçadora Dália, Vila Escorpião",
+		"return_to": "Caçadora Dahlia, Vila Escorpião",
 		"requires": "desert_antidote",
 		"offer": [
 			"Força não caça escorpião. Barulho caça. Bata no chão três vezes, em três lugares, e ele vem achando que é comida.",
@@ -2686,9 +2686,9 @@
 	},
 	"bia_quiver": {
 		"name": "Aljava vazia",
-		"description": "Recupere as flechas de Bia e explore o acampamento Presa-Rubra.",
+		"description": "Recupere as flechas de Bea e explore o acampamento Presa-Rubra.",
 		"giver_npc_id": "trilha_bia",
-		"return_to": "Batedora Bia, trilha do Vau dos Corvos",
+		"return_to": "Batedora Bea, trilha do Vau dos Corvos",
 		"requires": "lost_patrol",
 		"offer": [
 			"Tenho duas flechas e uma péssima ideia. Minhas outras flechas ficaram fincadas em árvores, em volta do acampamento.",
@@ -2702,7 +2702,7 @@
 				"type": "use",
 				"kind": "satchel",
 				"verb": "Puxar",
-				"text": "Recolha as flechas de Bia",
+				"text": "Recolha as flechas de Bea",
 				"points": [
 					{
 						"cell": [
@@ -2736,7 +2736,7 @@
 						],
 						"label": "Flecha na pedra",
 						"lines": [
-							"Partiu a pedra ao meio. Bia não mencionou isso."
+							"Partiu a pedra ao meio. Bea não mencionou isso."
 						]
 					}
 				],
@@ -2760,7 +2760,7 @@
 	},
 	"mila_leaves": {
 		"name": "Verdes por cima",
-		"description": "Colha folhas doentes para a Botânica Mila e leve o estudo à Anciã Raiz.",
+		"description": "Colha folhas doentes para a Botânica Mila e leve o estudo à Anciã Rowan.",
 		"giver_npc_id": "toca_mila",
 		"return_to": "Botânica Mila, Toca das Raízes",
 		"offer": [
@@ -2818,7 +2818,7 @@
 			{
 				"type": "talk",
 				"target": "musgo_ancia",
-				"target_name": "Anciã Raiz (Aldeia do Musgo)",
+				"target_name": "Anciã Rowan (Aldeia do Musgo)",
 				"lines": [
 					"Desenha bem, a menina. Aqui errou, a doença não sobe, ela desce. Mas errou por pouco.",
 					"Devolva o caderno. Escrevi uma palavra só, que é para ela não se acostumar."
@@ -2844,12 +2844,12 @@
 	},
 	"cora_message": {
 		"name": "O recado de Cora",
-		"description": "Leve o recado da Náufraga Cora ao Faroleiro Rui e volte com a resposta.",
+		"description": "Leve o recado da Náufraga Cora ao Faroleiro Roy e volte com a resposta.",
 		"giver_npc_id": "farol_cora",
 		"return_to": "Náufraga Cora, Farol Afogado",
 		"offer": [
 			"Fiquei com raiva daquela luz por um ano. Agora ela voltou e aponta para o lugar certo.",
-			"Diga ao Rui que não foi culpa dele. Preciso que alguém diga em voz alta."
+			"Diga ao Roy que não foi culpa dele. Preciso que alguém diga em voz alta."
 		],
 		"done": [
 			"Ele acendeu duas vezes seguidas. Eu vi! Significa “obrigado”, na língua dos faróis. Ou “pedra”. Vou ficar com obrigado."
@@ -2858,7 +2858,7 @@
 			{
 				"type": "talk",
 				"target": "porto_rui",
-				"target_name": "Faroleiro Rui (Porto da Bruma)",
+				"target_name": "Faroleiro Roy (Porto da Bruma)",
 				"lines": [
 					"Ela está viva? A moça do segundo barco está viva?",
 					"...Diga que hoje, quando escurecer, eu pisco o farol duas vezes. Só para ela."
@@ -3094,7 +3094,7 @@
 		"name": "Os troncos marcados",
 		"description": "Derrube, com a bênção da Anciã, as três árvores podres que ela marcou.",
 		"giver_npc_id": "lenhafria_mercador",
-		"return_to": "Lenhador Bruno, Lenhafria",
+		"return_to": "Lenhador Bruce, Lenhafria",
 		"requires": "court_bastiao_4",
 		"requires_choice": {
 			"quest": "court_bastiao_4",
@@ -3158,7 +3158,7 @@
 		"name": "Carvão para Lenhafria",
 		"description": "Leve o carvão da mina a Lenhafria, como o rei prometeu.",
 		"giver_npc_id": "musgo_ancia",
-		"return_to": "Anciã Raiz, Aldeia do Musgo",
+		"return_to": "Anciã Rowan, Aldeia do Musgo",
 		"requires": "court_bastiao_4",
 		"requires_choice": {
 			"quest": "court_bastiao_4",
@@ -3166,10 +3166,10 @@
 		},
 		"offer": [
 			"O rei poupou a mata por um ano. Agora alguém precisa impedir que Lenhafria congele por causa disso. Seria feio.",
-			"O carvão está na boca da mina de Oslo. Leve à Clara. Diga que fui eu que mandei. Ela vai estranhar."
+			"O carvão está na boca da mina de Oslo. Leve à Claire. Diga que fui eu que mandei. Ela vai estranhar."
 		],
 		"done": [
-			"Ela mandou um bolo? A Clara? Para mim? ...Está meio cru. Comi inteiro."
+			"Ela mandou um bolo? A Claire? Para mim? ...Está meio cru. Comi inteiro."
 		],
 		"steps": [
 			{
@@ -3202,7 +3202,7 @@
 			{
 				"type": "talk",
 				"target": "lenhafria_moradora",
-				"target_name": "Moradora Clara (Lenhafria)",
+				"target_name": "Moradora Claire (Lenhafria)",
 				"lines": [
 					"Da Anciã? Aquela que me chamou de assassina de árvore na feira?",
 					"Espere aqui. Tenho um bolo no forno."

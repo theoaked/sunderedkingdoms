@@ -97,7 +97,7 @@ func _show_faction(id: String) -> void:
 	_label(title, "Rank %d  ·  %s" % [level, Reputation.rank_name(id, level)], &"HeaderLabel")
 	var giver := String(QuestDB.get_quest(quests[0]).get("return_to", ""))
 	if _no_crown(id):
-		giver = "O trono está vazio. O Conde Beltrão, regente, não abre folha de serviço."
+		giver = "O trono está vazio. O Conde Bertram, regente, não abre folha de serviço."
 	_label(_details, giver, &"MutedLabel")
 	_details.add_child(HSeparator.new())
 	var items := Reputation.stock(id)

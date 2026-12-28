@@ -51,7 +51,7 @@ func faction_for_quest(quest_id: String) -> String:
 
 func rank(id: String) -> int:
 	# Herói de Altarrubra: devolver o trono vale o posto máximo. Em saves
-	# anteriores ao trono vazio, vale ouvir a história de Dália.
+	# anteriores ao trono vazio, vale ouvir a história de Dahlia.
 	if id == "court_altarrubra" and HERO_QUESTS.any(func(q: String) -> bool: return QuestLog.get_status(q) == QuestLog.Status.COMPLETED):
 		return 6
 	var level := 0

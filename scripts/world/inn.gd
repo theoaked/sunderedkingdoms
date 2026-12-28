@@ -16,7 +16,7 @@ const WELCOME := {
 	"corvos": "Se algum corvo pedir o seu pão, não dê. Ele volta com a família.",
 	"lenhafria": "Senta perto do toco. É o único móvel da casa que já veio pronto.",
 	"trigal": "Tem pão, tem caldo e tem cama. Do trigo ninguém reclama enquanto a boca está cheia.",
-	"vau_sereno": "Do rio para cá é tudo mais calmo. Pelo menos até o tio Osório pedir a segunda caneca.",
+	"vau_sereno": "Do rio para cá é tudo mais calmo. Pelo menos até o tio Osborne pedir a segunda caneca.",
 	"moinho": "A corda solta é só o nome da casa. A outra continua lá em cima, e ninguém mexe.",
 	"ponte": "Metade dos fregueses ia para o outro lado. A ponte fez a minha freguesia.",
 	"cruz": "Aqui se fala baixo e se bebe devagar. A cama é boa e ninguém pergunta por quem você está de luto.",

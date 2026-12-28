@@ -2014,7 +2014,7 @@ de nada em `dialogues.json`. As antigas, de um objetivo só, ficam em
   "name": "A escala da manhã",
   "description": "Resumo que aparece na oferta e no diário.",
   "giver_npc_id": "bastiao_nilo",
-  "return_to": "Sineiro Nilo, Bastião do Carvalho",
+  "return_to": "Sineiro Niles, Bastião do Carvalho",
   "requires": "bell_bats",
   "offer": ["Fala de quem pede."],
   "done": ["Fala ao entregar."],
@@ -2652,7 +2652,7 @@ nova, ex. `gruta` na Floresta:
 1. `data/world_layout.json` → `npcs` → lista do assentamento (chave = id
    do `settlements`):
    ```json
-   {"id": "trigal_padeira", "name": "Padeira Rosa", "at": [3, -2],
+   {"id": "trigal_padeira", "name": "Padeira Rose", "at": [3, -2],
     "dialogue": "trigal_padeira_greet", "shop": "trigal_padaria"}
    ```
    `at` = célula relativa ao centro do lugar (se não for andável, o

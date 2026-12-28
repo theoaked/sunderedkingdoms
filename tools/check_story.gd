@@ -30,7 +30,7 @@ const TEST_QUESTS := {
 			{"type": "decide", "map": "fin_prova", "cell": [15, 2], "label": "Mesa", "lines": ["E agora?"], "options": [
 				{"id": "sim", "label": "Guardar.", "reply": ["Guardado."]}, {"id": "nao", "label": "Soltar."}]},
 			{"type": "visit", "if": "choice:prova:nao", "cell": [0, 0]},
-			{"type": "talk", "if": "sim", "target": "bastiao_nilo", "target_name": "Nilo", "lines": ["Fim."]}],
+			{"type": "talk", "if": "sim", "target": "bastiao_nilo", "target_name": "Niles", "lines": ["Fim."]}],
 		"reward": {"gold": 5}},
 }
 var ok := 0
@@ -64,7 +64,7 @@ func _run() -> void:
 	root.get_node("WorldRegions").reload()
 	for id: String in TEST_QUESTS:
 		db._quests[id] = TEST_QUESTS[id].duplicate(true)  # como se viesse de arquivo
-	casting.cast()["prova_dalia"] = {"over": "bastiao_nilo", "npc": "prova_nilo", "name": "Outro Nilo", "look": "trigal_camponesa", "dialogue": "bastiao_nilo", "when": "at:prova:2"}
+	casting.cast()["prova_dalia"] = {"over": "bastiao_nilo", "npc": "prova_nilo", "name": "Outro Niles", "look": "trigal_camponesa", "dialogue": "bastiao_nilo", "when": "at:prova:2"}
 	casting.cast()["prova_extra"] = {"npc": "prova_extra", "name": "Extra", "look": "trigal_camponesa", "dialogue": "folk_baker", "cell": [0, 7], "when": "active:prova"}
 	story.lore()["prova_placa"] = {"title": "Placa de prova", "lines": ["Linha."], "category": "historia", "cell": [0, 4]}
 	story.lore()["prova_pista"] = {"title": "Pista de prova", "lines": ["Pista."], "category": "pista", "when": "done:prova_antes"}
@@ -173,7 +173,7 @@ func _save() -> void:
 	_expect(not story.has_queen(), "save antigo sem serviços: trono vazio")
 	log_._state["court_altarrubra_1"] = {"status": 3, "progress": 0, "step": 0}
 	story.deserialize(null)
-	_expect(story.has_queen() and root.get_node("Reputation").rank("court_altarrubra") == 1, "save antigo com serviços: Dália reina")
+	_expect(story.has_queen() and root.get_node("Reputation").rank("court_altarrubra") == 1, "save antigo com serviços: Dahlia reina")
 	story.reset()
 	log_._state.erase("court_altarrubra_1")
 	log_._state["trono_8"] = {"status": 3, "progress": 0, "step": 0}
@@ -183,7 +183,7 @@ func _save() -> void:
 		story.legacy_crown = state
 		story.touch(true)
 		await _wait_frames()
-		_expect((_npc("court_altarrubra") != null) == state or not FileAccess.file_exists("res://data/cast/altarrubra.json"), "trono %s" % ("com Dália" if state else "vazio"))
+		_expect((_npc("court_altarrubra") != null) == state or not FileAccess.file_exists("res://data/cast/altarrubra.json"), "trono %s" % ("com Dahlia" if state else "vazio"))
 
 ## Peças e elenco pisam em chão alcançável e não se amontoam.
 func _pieces_in_world() -> void:

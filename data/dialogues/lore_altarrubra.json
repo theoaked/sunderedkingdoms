@@ -25,7 +25,7 @@
 	"trigal_velho_greet": {
 		"lines": [
 			"Durmo debaixo da escada. Quem sobe ao celeiro pisa em cima do meu teto, e eu fico sabendo quanto trigo entra.",
-			"A Lia divide a tigela comigo. Ela come depois. Sempre depois."
+			"A Leah divide a tigela comigo. Ela come depois. Sempre depois."
 		],
 		"choices": [
 			{
@@ -37,7 +37,7 @@
 	"trigal_mae_greet": {
 		"lines": [
 			"Meu filho vinha recolher as galinhas antes de escurecer. Agora escurece antes dele.",
-			"Sei escrever o nome dele e o meu. O resto a Lia lê para mim."
+			"Sei escrever o nome dele e o meu. O resto a Leah lê para mim."
 		],
 		"choices": [
 			{
@@ -113,7 +113,7 @@
 	},
 	"beltrao_trono": {
 		"lines": [
-			"O rei Estêvão foi deposto por culto ao Proibido. A rainha fugiu. As casas nomearão um novo rei assim que terminarem de examinar as candidaturas.",
+			"O rei Stephen foi deposto por culto ao Proibido. A rainha fugiu. As casas nomearão um novo rei assim que terminarem de examinar as candidaturas.",
 			"Toda semana um dos senhores pede mais tempo. É gente cuidadosa."
 		],
 		"choices": [
@@ -459,7 +459,7 @@
 	},
 	"folk_baker_moinho": {
 		"lines": [
-			"Farinha da Dalva não tem caruncho. Caruncho tem medo dela."
+			"Farinha da Dawn não tem caruncho. Caruncho tem medo dela."
 		],
 		"choices": [
 			{

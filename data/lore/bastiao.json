@@ -11,7 +11,7 @@
 		"verb": "Observar",
 		"lines": [
 			"O rei Aldren recebe os pedidos de corte com um galho verde sobre a mesa. Quando decide, quebra o galho. O estalo avisa aos que esperam do lado de fora que a audiência terminou.",
-			"Este está inteiro há tanto tempo que criou folhas novas dentro da jarra. Foi o conselho entre Lenhafria e a Anciã Raiz."
+			"Este está inteiro há tanto tempo que criou folhas novas dentro da jarra. Foi o conselho entre Lenhafria e a Anciã Rowan."
 		]
 	},
 	"bastiao_carroca": {
@@ -86,7 +86,7 @@
 		"verb": "Examinar",
 		"lines": [
 			"São as metades que voltaram sem o companheiro. Cada uma traz um nome e o dia da saída. O dia da volta foi riscado antes de escrito.",
-			"Bia tirou uma da caixa na semana passada. Tinha o nome dela, e ela estava ali, de pé, lendo."
+			"Bea tirou uma da caixa na semana passada. Tinha o nome dela, e ela estava ali, de pé, lendo."
 		]
 	},
 	"bastiao_lousa": {
@@ -101,7 +101,7 @@
 		"verb": "Ler",
 		"lines": [
 			"Queimado, por dia da semana. Domingo: o arroz. Segunda: nada, milagre. Terça: o feijão, por conversa. Quarta: as cebolas, de propósito. Quinta: as maçãs. Sexta: a sopa. Sábado: a panela.",
-			"Embaixo, a letra de Bia: “Não apaguem antes da troca da ronda. Tem gente que depende disto.”"
+			"Embaixo, a letra de Bea: “Não apaguem antes da troca da ronda. Tem gente que depende disto.”"
 		]
 	},
 	"bastiao_carvalhos": {
@@ -205,7 +205,7 @@
 		"kind": "b_slate",
 		"verb": "Ler",
 		"lines": [
-			"Antes bastava imitar uma ave. Desde que um peixe desejou bom dia à Pescadora Nena, a Batedora Bia não confia em voz nenhuma.",
+			"Antes bastava imitar uma ave. Desde que um peixe desejou bom dia à Pescadora Nell, a Batedora Bea não confia em voz nenhuma.",
 			"“Combinem uma pergunta cuja resposta mude a cada manhã. Quem decorou a de ontem erra a de hoje.” A favorita dela é o que o cozinheiro queimou."
 		]
 	},
@@ -235,8 +235,8 @@
 		"kind": "notice",
 		"verb": "Ler",
 		"lines": [
-			"“Duarte, carroça coberta, rodas vermelhas. Saiu para o norte com sal, duas tábuas e um pão para o filho. Deveria ter voltado anteontem.”",
-			"Zulmira escreveu ao lado: “Roda boa, freixo com freixo. Se acharem só a carroça, não mexam no eixo. Me chamem.”"
+			"“Duncan, carroça coberta, rodas vermelhas. Saiu para o norte com sal, duas tábuas e um pão para o filho. Deveria ter voltado anteontem.”",
+			"Zinnia escreveu ao lado: “Roda boa, freixo com freixo. Se acharem só a carroça, não mexam no eixo. Me chamem.”"
 		]
 	},
 	"lenhafria_ventania": {
@@ -251,7 +251,7 @@
 		"verb": "Ler",
 		"lines": [
 			"Aqui se escrevem os troncos que podem cair sobre as casas, na ordem em que os lenhadores acham que caem. Acertaram onze de doze.",
-			"O décimo segundo está de pé ao lado da casa de Clara. Todo inverno alguém risca o nome dele e todo inverno alguém escreve de novo."
+			"O décimo segundo está de pé ao lado da casa de Claire. Todo inverno alguém risca o nome dele e todo inverno alguém escreve de novo."
 		]
 	},
 	"mata_carvalho": {
@@ -340,7 +340,7 @@
 		"kind": "b_deitado",
 		"verb": "Examinar",
 		"lines": [
-			"Duas pedras, uma panela e um marco deitado, com a carroça desenhada virada para baixo. É a vigília da Anciã Raiz.",
+			"Duas pedras, uma panela e um marco deitado, com a carroça desenhada virada para baixo. É a vigília da Anciã Rowan.",
 			"Quem chega de lá pergunta primeiro que ano é. O combinado é responder depois da sopa."
 		],
 		"when": [
@@ -398,7 +398,7 @@
 		"verb": "Ler",
 		"lines": [
 			"“Nenhuma ronda se dá por encerrada sem os dois Vigias diante do balcão. Metade de madeira não conta como pessoa.” Assina o intendente.",
-			"Na linha de amanhã, a letra de Bia escreveu o próprio nome. Ao lado, o seu. A coluna da trilha está vazia, com uma seta: “Você escolhe.”"
+			"Na linha de amanhã, a letra de Bea escreveu o próprio nome. Ao lado, o seu. A coluna da trilha está vazia, com uma seta: “Você escolhe.”"
 		],
 		"when": "done:final_guilda_bastiao"
 	},
@@ -433,7 +433,7 @@
 		"verb": "Ler",
 		"lines": [
 			"Os valores e as datas estão à vista. Sobre cada nome de viúva há uma tira de pano, costurada dos dois lados.",
-			"O juiz mandou tirar. O intendente respondeu que a guilda só tem uma tesoura e que ela está com a Batedora Bia."
+			"O juiz mandou tirar. O intendente respondeu que a guilda só tem uma tesoura e que ela está com a Batedora Bea."
 		],
 		"when": [
 			"done:final_guilda_bastiao",
@@ -516,7 +516,7 @@
 		"verb": "Ler",
 		"lines": [
 			"Nomes de família e, ao lado, o lugar para onde iam. Quase todos escreveram “casa de um primo”.",
-			"Três linhas foram riscadas por mãos diferentes, com a mesma palavra: “cansou”. Na última página, letra nova: “Duarte, carreteiro. Volto logo. Tenho pão no carro.”"
+			"Três linhas foram riscadas por mãos diferentes, com a mesma palavra: “cansou”. Na última página, letra nova: “Duncan, carreteiro. Volto logo. Tenho pão no carro.”"
 		],
 		"map": "fin_estrada_dentro"
 	},
@@ -563,7 +563,7 @@
 		"kind": "letters",
 		"verb": "Ler",
 		"lines": [
-			"“Seu Silvo, o dinheiro chegou de novo e eu sei que não devia. A guilda disse que cancelava em abril. Se é o senhor, pare. Se não é, agradeça a quem for.”",
+			"“Seu Whistler, o dinheiro chegou de novo e eu sei que não devia. A guilda disse que cancelava em abril. Se é o senhor, pare. Se não é, agradeça a quem for.”",
 			"“Vamos embora na quinta, para a casa da minha irmã. Não precisa mandar mais. Ele ficaria com vergonha. Eu fiquei, mas comi.”"
 		],
 		"map": "fin_canil_vozes"
@@ -579,7 +579,7 @@
 		"kind": "book",
 		"verb": "Folhear",
 		"lines": [
-			"“A família do Tião partiu. Era a última. O soldo dele continua vindo. Escrevi pedindo que parassem e não mandei a carta.”",
+			"“A família do Tim partiu. Era a última. O soldo dele continua vindo. Escrevi pedindo que parassem e não mandei a carta.”",
 			"Páginas adiante, a letra ficou menor: “B. confere as contas na próxima ronda. Dupla dela sai na terça. Falar com os de fora. Só a dupla dela. Ela era boa aluna.”"
 		],
 		"map": "fin_canil_vozes"

@@ -173,10 +173,10 @@
 	"npcs": {
 		"_doc": "NPCs das cidades/vilarejos novos (v7 parte 5), colocados pelo gerador tools/build_overworld.gd. Chave = id do assentamento; cada NPC: id (npc_id: aparência em data/appearance.json npcs.<id>; quests), name (rótulo), at (célula relativa ao centro do assentamento; se não for andável o gerador usa a célula livre mais próxima DENTRO da zona segura e avisa no log), dialogue (data/dialogues.json), shop (data/shops.json, opcional), travel (cart|boat, opcional: cocheiro/barqueiro; a parada é o próprio assentamento). O Bastião tem os NPCs da v6 no TOWN_NODES do gerador; aqui entram o cocheiro e os novos moradores. A Ruína de Valgelo não tem NPCs.",
 		"bastiao": [
-			{"id": "market_carpintaria_bastiao", "name": "Carpintaria · Tonho", "at": [14, 13], "dialogue": "market_carpintaria_bastiao", "shop": "market_carpintaria_bastiao"},
-			{"id": "inn_keeper_bastiao", "name": "Estalagem · Berta", "at": [-7, 18], "dialogue": "inn_keeper_bastiao"},
+			{"id": "market_carpintaria_bastiao", "name": "Carpintaria · Tony", "at": [14, 13], "dialogue": "market_carpintaria_bastiao", "shop": "market_carpintaria_bastiao"},
+			{"id": "inn_keeper_bastiao", "name": "Estalagem · Bertha", "at": [-7, 18], "dialogue": "inn_keeper_bastiao"},
 			{"id": "inn_trader_bastiao", "name": "Viajante · Corin", "at": [-12, 18], "dialogue": "inn_trader_bastiao"},
-			{"id": "market_couro_bastiao", "name": "Couros · Davi", "at": [-13, -20], "dialogue": "market_couro_bastiao"},
+			{"id": "market_couro_bastiao", "name": "Couros · David", "at": [-13, -20], "dialogue": "market_couro_bastiao"},
 			{"id": "court_bastiao", "name": "Rei Aldren", "at": [-28, -14], "dialogue": "court_bastiao"},
 			{"id": "market_armas_bastiao", "name": "Armas", "at": [-13, -15], "dialogue": "market_armas_bastiao", "shop": "market_armas_bastiao"},
 			{"id": "market_pocoes_bastiao", "name": "Poções", "at": [5, -15], "dialogue": "market_pocoes_bastiao", "shop": "market_pocoes_bastiao"},
@@ -184,39 +184,39 @@
 			{"id": "market_magia_bastiao", "name": "Itens mágicos", "at": [12, -15], "dialogue": "market_magia_bastiao", "shop": "market_magia_bastiao"},
 			{"id": "market_guilda_bastiao", "name": "Guilda", "at": [-6, -20], "dialogue": "market_guilda_bastiao"},
 			{"id": "market_banco_bastiao", "name": "Banco", "at": [5, -20], "dialogue": "market_banco_bastiao"},
-			{"id": "bastiao_cocheiro", "name": "Cocheiro Tomé", "at": [14, 1], "dialogue": "bastiao_cocheiro_greet", "travel": "cart"},
-			{"id": "bastiao_lia", "name": "Costureira Lia", "at": [8, -5], "dialogue": "bastiao_lia_greet"},
-			{"id": "bastiao_nilo", "name": "Sineiro Nilo", "at": [-10, 6], "dialogue": "bastiao_nilo_greet"},
-			{"id": "bastiao_tito", "name": "Aprendiz Tito", "at": [15, 7], "dialogue": "bastiao_tito_greet"}
+			{"id": "bastiao_cocheiro", "name": "Cocheiro Thomas", "at": [14, 1], "dialogue": "bastiao_cocheiro_greet", "travel": "cart"},
+			{"id": "bastiao_lia", "name": "Costureira Leah", "at": [8, -5], "dialogue": "bastiao_lia_greet"},
+			{"id": "bastiao_nilo", "name": "Sineiro Niles", "at": [-10, 6], "dialogue": "bastiao_nilo_greet"},
+			{"id": "bastiao_tito", "name": "Aprendiz Titus", "at": [15, 7], "dialogue": "bastiao_tito_greet"}
 		],
 		"altarrubra": [
-			{"id": "market_carpintaria_altarrubra", "name": "Carpintaria · Rufo", "at": [14, 17], "dialogue": "market_carpintaria_altarrubra", "shop": "market_carpintaria_altarrubra"},
-			{"id": "inn_keeper_altarrubra", "name": "Estalagem · Dinis", "at": [-7, 22], "dialogue": "inn_keeper_altarrubra"},
+			{"id": "market_carpintaria_altarrubra", "name": "Carpintaria · Rufus", "at": [14, 17], "dialogue": "market_carpintaria_altarrubra", "shop": "market_carpintaria_altarrubra"},
+			{"id": "inn_keeper_altarrubra", "name": "Estalagem · Dennis", "at": [-7, 22], "dialogue": "inn_keeper_altarrubra"},
 			{"id": "inn_trader_altarrubra", "name": "Viajante · Selma", "at": [-12, 22], "dialogue": "inn_trader_altarrubra"},
-			{"id": "market_couro_altarrubra", "name": "Couros · Íria", "at": [-13, -23], "dialogue": "market_couro_altarrubra"},
-			{"id": "court_altarrubra", "name": "Rainha Dália", "at": [-26, -14], "dialogue": "court_altarrubra"},
+			{"id": "market_couro_altarrubra", "name": "Couros · Irene", "at": [-13, -23], "dialogue": "market_couro_altarrubra"},
+			{"id": "court_altarrubra", "name": "Rainha Dahlia", "at": [-26, -14], "dialogue": "court_altarrubra"},
 			{"id": "market_armas_altarrubra", "name": "Armas", "at": [-13, -18], "dialogue": "market_armas_altarrubra", "shop": "market_armas_altarrubra"},
 			{"id": "market_pocoes_altarrubra", "name": "Poções", "at": [5, -18], "dialogue": "market_pocoes_altarrubra", "shop": "market_pocoes_altarrubra"},
 			{"id": "market_armaduras_altarrubra", "name": "Armaduras", "at": [-6, -18], "dialogue": "market_armaduras_altarrubra", "shop": "market_armaduras_altarrubra"},
 			{"id": "market_magia_altarrubra", "name": "Itens mágicos", "at": [12, -18], "dialogue": "market_magia_altarrubra", "shop": "market_magia_altarrubra"},
 			{"id": "market_guilda_altarrubra", "name": "Guilda", "at": [-6, -23], "dialogue": "market_guilda_altarrubra"},
 			{"id": "market_banco_altarrubra", "name": "Banco", "at": [5, -23], "dialogue": "market_banco_altarrubra"},
-			{"id": "altarrubra_ferreira", "name": "Ferreira Brasa", "at": [4, 2], "dialogue": "altarrubra_ferreira_greet", "shop": "altarrubra_forja"},
+			{"id": "altarrubra_ferreira", "name": "Ferreira Ember", "at": [4, 2], "dialogue": "altarrubra_ferreira_greet", "shop": "altarrubra_forja"},
 			{"id": "altarrubra_boticario", "name": "Boticário Orlan", "at": [-4, 2], "dialogue": "altarrubra_boticario_greet", "shop": "altarrubra_botica"},
-			{"id": "altarrubra_taverneira", "name": "Taverneira Mirta", "at": [-5, -3], "dialogue": "altarrubra_taverneira_greet"},
+			{"id": "altarrubra_taverneira", "name": "Taverneira Myrtle", "at": [-5, -3], "dialogue": "altarrubra_taverneira_greet"},
 			{"id": "altarrubra_guarda_n", "name": "Guarda", "at": [-2, -13], "dialogue": "altarrubra_guarda"},
 			{"id": "altarrubra_guarda_s", "name": "Guarda", "at": [2, 13], "dialogue": "altarrubra_guarda"},
-			{"id": "altarrubra_cocheiro", "name": "Cocheiro Bento", "at": [-16, 2], "dialogue": "altarrubra_cocheiro_greet", "travel": "cart"},
+			{"id": "altarrubra_cocheiro", "name": "Cocheiro Bennett", "at": [-16, 2], "dialogue": "altarrubra_cocheiro_greet", "travel": "cart"},
 			{"id": "altarrubra_irma", "name": "Irmã Cora", "at": [6, -5], "dialogue": "altarrubra_irma_greet"},
 			{"id": "altarrubra_ivo", "name": "Entalhador Ivo", "at": [-9, 5], "dialogue": "altarrubra_ivo_greet"},
-			{"id": "altarrubra_joca", "name": "Mensageiro Joca", "at": [9, 5], "dialogue": "altarrubra_joca_greet"}
+			{"id": "altarrubra_joca", "name": "Mensageiro Jock", "at": [9, 5], "dialogue": "altarrubra_joca_greet"}
 		],
 		"porto_bruma": [
-			{"id": "market_carpintaria_porto_bruma", "name": "Carpintaria · Caio", "at": [14, 17], "dialogue": "market_carpintaria_porto_bruma", "shop": "market_carpintaria_porto_bruma"},
-			{"id": "inn_keeper_porto_bruma", "name": "Estalagem · Marisol", "at": [-7, 22], "dialogue": "inn_keeper_porto_bruma"},
-			{"id": "inn_trader_porto_bruma", "name": "Viajante · Duarte", "at": [-12, 22], "dialogue": "inn_trader_porto_bruma"},
-			{"id": "market_couro_porto_bruma", "name": "Couros · Téo", "at": [-13, -23], "dialogue": "market_couro_porto_bruma"},
-			{"id": "court_porto_bruma", "name": "Rainha Ondina", "at": [-26, -14], "dialogue": "court_porto_bruma"},
+			{"id": "market_carpintaria_porto_bruma", "name": "Carpintaria · Caleb", "at": [14, 17], "dialogue": "market_carpintaria_porto_bruma", "shop": "market_carpintaria_porto_bruma"},
+			{"id": "inn_keeper_porto_bruma", "name": "Estalagem · Marigold", "at": [-7, 22], "dialogue": "inn_keeper_porto_bruma"},
+			{"id": "inn_trader_porto_bruma", "name": "Viajante · Duncan", "at": [-12, 22], "dialogue": "inn_trader_porto_bruma"},
+			{"id": "market_couro_porto_bruma", "name": "Couros · Theo", "at": [-13, -23], "dialogue": "market_couro_porto_bruma"},
+			{"id": "court_porto_bruma", "name": "Rainha Ondine", "at": [-26, -14], "dialogue": "court_porto_bruma"},
 			{"id": "market_armas_porto_bruma", "name": "Armas", "at": [-13, -18], "dialogue": "market_armas_porto_bruma", "shop": "market_armas_porto_bruma"},
 			{"id": "market_pocoes_porto_bruma", "name": "Poções", "at": [5, -18], "dialogue": "market_pocoes_porto_bruma", "shop": "market_pocoes_porto_bruma"},
 			{"id": "market_armaduras_porto_bruma", "name": "Armaduras", "at": [-6, -18], "dialogue": "market_armaduras_porto_bruma", "shop": "market_armaduras_porto_bruma"},
@@ -224,14 +224,14 @@
 			{"id": "market_guilda_porto_bruma", "name": "Guilda", "at": [-6, -23], "dialogue": "market_guilda_porto_bruma"},
 			{"id": "market_banco_porto_bruma", "name": "Banco", "at": [5, -23], "dialogue": "market_banco_porto_bruma"},
 			{"id": "porto_armeiro", "name": "Armeiro Quilha", "at": [4, 2], "dialogue": "porto_armeiro_greet", "shop": "porto_armas"},
-			{"id": "porto_ervanaria", "name": "Ervanária Salina", "at": [-4, 2], "dialogue": "porto_ervanaria_greet", "shop": "porto_ervas"},
-			{"id": "porto_taverneiro", "name": "Taverneiro Gaivão", "at": [-5, -3], "dialogue": "porto_taverneiro_greet"},
+			{"id": "porto_ervanaria", "name": "Ervanária Selina", "at": [-4, 2], "dialogue": "porto_ervanaria_greet", "shop": "porto_ervas"},
+			{"id": "porto_taverneiro", "name": "Taverneiro Gavin", "at": [-5, -3], "dialogue": "porto_taverneiro_greet"},
 			{"id": "porto_guarda_n", "name": "Guarda do Porto", "at": [-2, -13], "dialogue": "porto_guarda"},
 			{"id": "porto_guarda_s", "name": "Guarda do Porto", "at": [2, 13], "dialogue": "porto_guarda"},
 			{"id": "porto_cocheira", "name": "Cocheira Ilsa", "at": [-16, 2], "dialogue": "porto_cocheira_greet", "travel": "cart"},
 			{"id": "porto_barqueiro", "name": "Barqueiro Tobias", "at": [16, -2], "dialogue": "porto_barqueiro_greet", "travel": "boat"},
-			{"id": "porto_rui", "name": "Faroleiro Rui", "at": [6, -5], "dialogue": "porto_rui_greet"},
-			{"id": "porto_alda", "name": "Escrivã Alda", "at": [-9, 5], "dialogue": "porto_alda_greet"},
+			{"id": "porto_rui", "name": "Faroleiro Roy", "at": [6, -5], "dialogue": "porto_rui_greet"},
+			{"id": "porto_alda", "name": "Escrivã Ada", "at": [-9, 5], "dialogue": "porto_alda_greet"},
 			{"id": "porto_vigia", "name": "Vigia Gil", "at": [9, 5], "dialogue": "porto_vigia_greet"}
 		],
 		"solmorto": [
@@ -279,44 +279,44 @@
 			{"id": "fortefrio_brum", "name": "Fundidor Brum", "at": [9, 5], "dialogue": "fortefrio_brum_greet"}
 		],
 		"musgo": [
-			{"id": "musgo_mercador", "name": "Mascate Folhas", "at": [-2, 2], "dialogue": "musgo_mercador_greet", "shop": "vila_floresta"},
-			{"id": "musgo_ancia", "name": "Anciã Raiz", "at": [-2, -5], "dialogue": "musgo_ancia_greet"}
+			{"id": "musgo_mercador", "name": "Mascate Foley", "at": [-2, 2], "dialogue": "musgo_mercador_greet", "shop": "vila_floresta"},
+			{"id": "musgo_ancia", "name": "Anciã Rowan", "at": [-2, -5], "dialogue": "musgo_ancia_greet"}
 		],
 		"corvos": [
-			{"id": "corvos_mercador", "name": "Mercador Gralho", "at": [-2, 2], "dialogue": "corvos_mercador_greet", "shop": "vila_floresta"},
-			{"id": "corvos_pescadora", "name": "Pescadora Nena", "at": [-2, -5], "dialogue": "corvos_pescadora_greet"},
+			{"id": "corvos_mercador", "name": "Mercador Rook", "at": [-2, 2], "dialogue": "corvos_mercador_greet", "shop": "vila_floresta"},
+			{"id": "corvos_pescadora", "name": "Pescadora Nell", "at": [-2, -5], "dialogue": "corvos_pescadora_greet"},
 			{"id": "corvos_guarda", "name": "Vigia Odo", "at": [2, 5], "dialogue": "corvos_guarda_greet"}
 		],
 		"lenhafria": [
-			{"id": "lenhafria_mercador", "name": "Lenhador Bruno", "at": [-2, 2], "dialogue": "lenhafria_mercador_greet", "shop": "vila_floresta"},
-			{"id": "lenhafria_carreteira", "name": "Carreteira Zulmira", "at": [2, 6], "dialogue": "lenhafria_carreteira_greet"},
-			{"id": "lenhafria_moradora", "name": "Moradora Clara", "at": [-2, -5], "dialogue": "lenhafria_moradora_greet"}
+			{"id": "lenhafria_mercador", "name": "Lenhador Bruce", "at": [-2, 2], "dialogue": "lenhafria_mercador_greet", "shop": "vila_floresta"},
+			{"id": "lenhafria_carreteira", "name": "Carreteira Zinnia", "at": [2, 6], "dialogue": "lenhafria_carreteira_greet"},
+			{"id": "lenhafria_moradora", "name": "Moradora Claire", "at": [-2, -5], "dialogue": "lenhafria_moradora_greet"}
 		],
 		"trigal": [
-			{"id": "trigal_mercador", "name": "Mercador Joaquim", "at": [-2, 2], "dialogue": "trigal_mercador_greet", "shop": "vila_planicies"},
-			{"id": "trigal_camponesa", "name": "Camponesa Rosa", "at": [-2, -5], "dialogue": "trigal_camponesa_greet"}
+			{"id": "trigal_mercador", "name": "Mercador Jasper", "at": [-2, 2], "dialogue": "trigal_mercador_greet", "shop": "vila_planicies"},
+			{"id": "trigal_camponesa", "name": "Camponesa Rose", "at": [-2, -5], "dialogue": "trigal_camponesa_greet"}
 		],
 		"vau_sereno": [
-			{"id": "vau_sereno_mercador", "name": "Mercadora Lia", "at": [-2, 2], "dialogue": "vau_sereno_mercador_greet", "shop": "vila_planicies"},
+			{"id": "vau_sereno_mercador", "name": "Mercadora Leah", "at": [-2, 2], "dialogue": "vau_sereno_mercador_greet", "shop": "vila_planicies"},
 			{"id": "vau_sereno_barqueiro", "name": "Barqueiro Ivo", "at": [-2, -5], "dialogue": "vau_sereno_barqueiro_greet"}
 		],
 		"moinho": [
-			{"id": "moinho_mercador", "name": "Moleiro Anselmo", "at": [-2, 2], "dialogue": "moinho_mercador_greet", "shop": "vila_planicies"},
-			{"id": "moinho_moleira", "name": "Moleira Dalva", "at": [-2, -5], "dialogue": "moinho_moleira_greet"},
+			{"id": "moinho_mercador", "name": "Moleiro Anselm", "at": [-2, 2], "dialogue": "moinho_mercador_greet", "shop": "vila_planicies"},
+			{"id": "moinho_moleira", "name": "Moleira Dawn", "at": [-2, -5], "dialogue": "moinho_moleira_greet"},
 			{"id": "moinho_guarda", "name": "Guarda Silas", "at": [2, 5], "dialogue": "moinho_guarda_greet"}
 		],
 		"ponte": [
-			{"id": "ponte_mercador", "name": "Mercador Teodoro", "at": [-2, 2], "dialogue": "ponte_mercador_greet", "shop": "vila_planicies"},
+			{"id": "ponte_mercador", "name": "Mercador Theodore", "at": [-2, 2], "dialogue": "ponte_mercador_greet", "shop": "vila_planicies"},
 			{"id": "ponte_pedreiro", "name": "Pedreira Olga", "at": [-2, -5], "dialogue": "ponte_pedreiro_greet"}
 		],
 		"cruz": [
-			{"id": "cruz_mercador", "name": "Mercadora Vânia", "at": [-2, 2], "dialogue": "cruz_mercador_greet", "shop": "vila_planicies"},
+			{"id": "cruz_mercador", "name": "Mercadora Vanessa", "at": [-2, 2], "dialogue": "cruz_mercador_greet", "shop": "vila_planicies"},
 			{"id": "cruz_viuva", "name": "Viúva Celeste", "at": [-2, -5], "dialogue": "cruz_viuva_greet"},
-			{"id": "cruz_guarda", "name": "Guarda Paulo", "at": [2, 5], "dialogue": "cruz_guarda_greet"}
+			{"id": "cruz_guarda", "name": "Guarda Paul", "at": [2, 5], "dialogue": "cruz_guarda_greet"}
 		],
 		"campo_ossos": [
-			{"id": "campo_ossos_mercador", "name": "Mercador Osvaldo", "at": [-2, 2], "dialogue": "campo_ossos_mercador_greet", "shop": "vila_planicies"},
-			{"id": "campo_ossos_coveiro", "name": "Coveira Ágata", "at": [-2, -5], "dialogue": "campo_ossos_coveiro_greet"}
+			{"id": "campo_ossos_mercador", "name": "Mercador Oswald", "at": [-2, 2], "dialogue": "campo_ossos_mercador_greet", "shop": "vila_planicies"},
+			{"id": "campo_ossos_coveiro", "name": "Coveira Agatha", "at": [-2, -5], "dialogue": "campo_ossos_coveiro_greet"}
 		],
 		"poco": [
 			{"id": "poco_mercador", "name": "Mercador Hamid", "at": [-2, 2], "dialogue": "poco_mercador_greet", "shop": "vila_deserto"},
@@ -333,7 +333,7 @@
 		],
 		"escorpiao": [
 			{"id": "escorpiao_mercador", "name": "Mercador Selim", "at": [-2, 2], "dialogue": "escorpiao_mercador_greet", "shop": "vila_deserto"},
-			{"id": "escorpiao_cacadora", "name": "Caçadora Dália", "at": [-2, -5], "dialogue": "escorpiao_cacadora_greet"},
+			{"id": "escorpiao_cacadora", "name": "Caçadora Dahlia", "at": [-2, -5], "dialogue": "escorpiao_cacadora_greet"},
 			{"id": "escorpiao_guarda", "name": "Vigia Kadir", "at": [2, 5], "dialogue": "escorpiao_guarda_greet"}
 		],
 		"pedra_sol": [
@@ -356,15 +356,15 @@
 	},
 	"stables": {
 		"_doc": "Haras (rodada das montarias): um por lugar listado, posto pelo gerador no lote livre mais perto de um portão ou da abertura da vila. name = placa; npc = tratador, cujo diálogo fica em data/dialogues/haras.json. As células finais saem em data/house_furniture.json (stables).",
-		"bastiao": {"name": "Haras do Carvalho", "npc": {"id": "stable_bastiao", "name": "Haras · Joca", "dialogue": "stable_bastiao"}},
-		"altarrubra": {"name": "Coudelaria Real", "npc": {"id": "stable_altarrubra", "name": "Coudelaria · Dona Isaura", "dialogue": "stable_altarrubra"}},
-		"porto_bruma": {"name": "Estrebaria do Cais", "npc": {"id": "stable_porto_bruma", "name": "Estrebaria · Tadeu", "dialogue": "stable_porto_bruma"}},
+		"bastiao": {"name": "Haras do Carvalho", "npc": {"id": "stable_bastiao", "name": "Haras · Jock", "dialogue": "stable_bastiao"}},
+		"altarrubra": {"name": "Coudelaria Real", "npc": {"id": "stable_altarrubra", "name": "Coudelaria · Dona Isadora", "dialogue": "stable_altarrubra"}},
+		"porto_bruma": {"name": "Estrebaria do Cais", "npc": {"id": "stable_porto_bruma", "name": "Estrebaria · Thaddeus", "dialogue": "stable_porto_bruma"}},
 		"solmorto": {"name": "Caravançará das Dunas", "npc": {"id": "stable_solmorto", "name": "Caravançará · Zahra", "dialogue": "stable_solmorto"}},
 		"fortefrio": {"name": "Canil dos Lobos Brancos", "npc": {"id": "stable_fortefrio", "name": "Canil · Sigrid", "dialogue": "stable_fortefrio"}},
-		"musgo": {"name": "Haras da Raiz Torta", "npc": {"id": "stable_musgo", "name": "Haras · Benta", "dialogue": "stable_musgo"}},
+		"musgo": {"name": "Haras da Raiz Torta", "npc": {"id": "stable_musgo", "name": "Haras · Bernice", "dialogue": "stable_musgo"}},
 		"lenhafria": {"name": "Estábulo do Toco", "npc": {"id": "stable_lenhafria", "name": "Estábulo · Nico", "dialogue": "stable_lenhafria"}},
-		"moinho": {"name": "Haras do Vento Parado", "npc": {"id": "stable_moinho", "name": "Haras · Zeferino", "dialogue": "stable_moinho"}},
-		"vau_sereno": {"name": "Coudelaria da Outra Margem", "npc": {"id": "stable_vau_sereno", "name": "Coudelaria · Mirela", "dialogue": "stable_vau_sereno"}},
+		"moinho": {"name": "Haras do Vento Parado", "npc": {"id": "stable_moinho", "name": "Haras · Zachary", "dialogue": "stable_moinho"}},
+		"vau_sereno": {"name": "Coudelaria da Outra Margem", "npc": {"id": "stable_vau_sereno", "name": "Coudelaria · Muriel", "dialogue": "stable_vau_sereno"}},
 		"oasis": {"name": "Pouso dos Camelos", "npc": {"id": "stable_oasis", "name": "Pouso · Nadir", "dialogue": "stable_oasis"}},
 		"escorpiao": {"name": "Curral do Ferrão", "npc": {"id": "stable_escorpiao", "name": "Curral · Rashid", "dialogue": "stable_escorpiao"}},
 		"pinhal": {"name": "Toca das Patas Brancas", "npc": {"id": "stable_pinhal", "name": "Canil · Yrsa", "dialogue": "stable_pinhal"}},
@@ -372,9 +372,9 @@
 	},
 	"field_npcs": [
 		{"id": "mina_oslo", "name": "Mineiro Oslo", "cell": [107, 56], "dialogue": "mina_oslo_greet"},
-		{"id": "trilha_bia", "name": "Batedora Bia", "cell": [-41, -106], "dialogue": "trilha_bia_greet"},
+		{"id": "trilha_bia", "name": "Batedora Bea", "cell": [-41, -106], "dialogue": "trilha_bia_greet"},
 		{"id": "toca_mila", "name": "Botânica Mila", "cell": [-130, -47], "dialogue": "toca_mila_greet"},
-		{"id": "estrada_raul", "name": "Tropeiro Raul", "cell": [435, 31], "dialogue": "estrada_raul_greet"},
+		{"id": "estrada_raul", "name": "Tropeiro Ralph", "cell": [435, 31], "dialogue": "estrada_raul_greet"},
 		{"id": "farol_cora", "name": "Náufraga Cora", "cell": [643, 7], "dialogue": "farol_cora_greet"},
 		{"id": "lua_zafir", "name": "Alfaiate Zafir", "cell": [260, 157], "dialogue": "lua_zafir_greet"},
 		{"id": "tumba_salim", "name": "Vigia Salim", "cell": [210, 227], "dialogue": "tumba_salim_greet"},
@@ -382,22 +382,22 @@
 		{"id": "cinzas_otto", "name": "Sentinela Otto", "cell": [504, -200], "dialogue": "cinzas_otto_greet"},
 		{"id": "borda_runa", "name": "Artífice Runa", "cell": [525, -172], "dialogue": "borda_runa_greet"},
 		{"id": "abismo_noa", "name": "Oráculo Noa", "cell": [536, -234], "dialogue": "abismo_noa_greet"},
-		{"id": "cratera_iris", "name": "Astrônoma Íris", "cell": [572, -199], "dialogue": "cratera_iris_greet"}
+		{"id": "cratera_iris", "name": "Astrônoma Iris", "cell": [572, -199], "dialogue": "cratera_iris_greet"}
 	],
 	"taverns": {
 		"_doc": "Tavernas dos vilarejos (as cidades têm a estalagem do bairro do sul): uma por vila, posta pelo gerador no lote livre mais perto de uma abertura, com a parada da carroça na frente. name = placa; keeper = estalajadeiro (diálogo em data/dialogues/estalagens.json); coach = cocheiro (data/dialogues/cocheiros.json); rent = diária. As células finais saem em data/house_furniture.json (inns).",
-		"musgo": {"name": "Taverna da Raiz Funda", "rent": 20, "keeper": {"id": "inn_keeper_musgo", "name": "Taverna · Iraci", "dialogue": "inn_keeper_musgo"}, "coach": {"id": "musgo_cocheiro", "name": "Cocheiro Jacó", "dialogue": "musgo_cocheiro_greet", "travel": "cart"}},
-		"corvos": {"name": "Taverna do Corvo Manco", "rent": 20, "keeper": {"id": "inn_keeper_corvos", "name": "Taverna · Edgar", "dialogue": "inn_keeper_corvos"}, "coach": {"id": "corvos_cocheiro", "name": "Cocheira Marta", "dialogue": "corvos_cocheiro_greet", "travel": "cart"}},
-		"lenhafria": {"name": "Taverna do Toco Quente", "rent": 15, "keeper": {"id": "inn_keeper_lenhafria", "name": "Taverna · Amélia", "dialogue": "inn_keeper_lenhafria"}, "coach": {"id": "lenhafria_cocheiro", "name": "Cocheiro Leôncio", "dialogue": "lenhafria_cocheiro_greet", "travel": "cart"}},
-		"trigal": {"name": "Taverna da Última Espiga", "rent": 35, "keeper": {"id": "inn_keeper_trigal", "name": "Taverna · Adelina", "dialogue": "inn_keeper_trigal"}, "coach": {"id": "trigal_cocheiro", "name": "Cocheiro Firmino", "dialogue": "trigal_cocheiro_greet", "travel": "cart"}},
-		"vau_sereno": {"name": "Taverna da Outra Margem", "rent": 35, "keeper": {"id": "inn_keeper_vau_sereno", "name": "Taverna · Celina", "dialogue": "inn_keeper_vau_sereno"}, "coach": {"id": "vau_sereno_cocheiro", "name": "Cocheiro Matias", "dialogue": "vau_sereno_cocheiro_greet", "travel": "cart"}},
-		"moinho": {"name": "Taverna da Corda Solta", "rent": 35, "keeper": {"id": "inn_keeper_moinho", "name": "Taverna · Eulália", "dialogue": "inn_keeper_moinho"}, "coach": {"id": "moinho_cocheiro", "name": "Cocheiro Damião", "dialogue": "moinho_cocheiro_greet", "travel": "cart"}},
-		"ponte": {"name": "Taverna do Meio Arco", "rent": 35, "keeper": {"id": "inn_keeper_ponte", "name": "Taverna · Perpétua", "dialogue": "inn_keeper_ponte"}, "coach": {"id": "ponte_cocheiro", "name": "Cocheiro Zeca", "dialogue": "ponte_cocheiro_greet", "travel": "cart"}},
-		"cruz": {"name": "Taverna do Lenço Preto", "rent": 45, "keeper": {"id": "inn_keeper_cruz", "name": "Taverna · Valdemar", "dialogue": "inn_keeper_cruz"}, "coach": {"id": "cruz_cocheiro", "name": "Cocheira Noêmia", "dialogue": "cruz_cocheiro_greet", "travel": "cart"}},
-		"campo_ossos": {"name": "Taverna do Descanso", "rent": 45, "keeper": {"id": "inn_keeper_campo_ossos", "name": "Taverna · Baltazar", "dialogue": "inn_keeper_campo_ossos"}, "coach": {"id": "campo_ossos_cocheiro", "name": "Cocheiro Abel", "dialogue": "campo_ossos_cocheiro_greet", "travel": "cart"}},
+		"musgo": {"name": "Taverna da Raiz Funda", "rent": 20, "keeper": {"id": "inn_keeper_musgo", "name": "Taverna · Irma", "dialogue": "inn_keeper_musgo"}, "coach": {"id": "musgo_cocheiro", "name": "Cocheiro Jacob", "dialogue": "musgo_cocheiro_greet", "travel": "cart"}},
+		"corvos": {"name": "Taverna do Corvo Manco", "rent": 20, "keeper": {"id": "inn_keeper_corvos", "name": "Taverna · Edgar", "dialogue": "inn_keeper_corvos"}, "coach": {"id": "corvos_cocheiro", "name": "Cocheira Martha", "dialogue": "corvos_cocheiro_greet", "travel": "cart"}},
+		"lenhafria": {"name": "Taverna do Toco Quente", "rent": 15, "keeper": {"id": "inn_keeper_lenhafria", "name": "Taverna · Amelia", "dialogue": "inn_keeper_lenhafria"}, "coach": {"id": "lenhafria_cocheiro", "name": "Cocheiro Leon", "dialogue": "lenhafria_cocheiro_greet", "travel": "cart"}},
+		"trigal": {"name": "Taverna da Última Espiga", "rent": 35, "keeper": {"id": "inn_keeper_trigal", "name": "Taverna · Adeline", "dialogue": "inn_keeper_trigal"}, "coach": {"id": "trigal_cocheiro", "name": "Cocheiro Finley", "dialogue": "trigal_cocheiro_greet", "travel": "cart"}},
+		"vau_sereno": {"name": "Taverna da Outra Margem", "rent": 35, "keeper": {"id": "inn_keeper_vau_sereno", "name": "Taverna · Celine", "dialogue": "inn_keeper_vau_sereno"}, "coach": {"id": "vau_sereno_cocheiro", "name": "Cocheiro Matthias", "dialogue": "vau_sereno_cocheiro_greet", "travel": "cart"}},
+		"moinho": {"name": "Taverna da Corda Solta", "rent": 35, "keeper": {"id": "inn_keeper_moinho", "name": "Taverna · Eula", "dialogue": "inn_keeper_moinho"}, "coach": {"id": "moinho_cocheiro", "name": "Cocheiro Damian", "dialogue": "moinho_cocheiro_greet", "travel": "cart"}},
+		"ponte": {"name": "Taverna do Meio Arco", "rent": 35, "keeper": {"id": "inn_keeper_ponte", "name": "Taverna · Penelope", "dialogue": "inn_keeper_ponte"}, "coach": {"id": "ponte_cocheiro", "name": "Cocheiro Zeke", "dialogue": "ponte_cocheiro_greet", "travel": "cart"}},
+		"cruz": {"name": "Taverna do Lenço Preto", "rent": 45, "keeper": {"id": "inn_keeper_cruz", "name": "Taverna · Walter", "dialogue": "inn_keeper_cruz"}, "coach": {"id": "cruz_cocheiro", "name": "Cocheira Naomi", "dialogue": "cruz_cocheiro_greet", "travel": "cart"}},
+		"campo_ossos": {"name": "Taverna do Descanso", "rent": 45, "keeper": {"id": "inn_keeper_campo_ossos", "name": "Taverna · Barnaby", "dialogue": "inn_keeper_campo_ossos"}, "coach": {"id": "campo_ossos_cocheiro", "name": "Cocheiro Abel", "dialogue": "campo_ossos_cocheiro_greet", "travel": "cart"}},
 		"poco": {"name": "Taverna da Água Doce", "rent": 60, "keeper": {"id": "inn_keeper_poco", "name": "Taverna · Farida", "dialogue": "inn_keeper_poco"}, "coach": {"id": "poco_cocheiro", "name": "Cocheiro Nasser", "dialogue": "poco_cocheiro_greet", "travel": "cart"}},
 		"oasis": {"name": "Taverna da Tamareira", "rent": 60, "keeper": {"id": "inn_keeper_oasis", "name": "Taverna · Salma", "dialogue": "inn_keeper_oasis"}, "coach": {"id": "oasis_cocheiro", "name": "Cocheiro Jamil", "dialogue": "oasis_cocheiro_greet", "travel": "cart"}},
-		"duna": {"name": "Taverna do Vento Partido", "rent": 60, "keeper": {"id": "inn_keeper_duna", "name": "Taverna · Zuleica", "dialogue": "inn_keeper_duna"}, "coach": {"id": "duna_cocheiro", "name": "Cocheiro Yusuf", "dialogue": "duna_cocheiro_greet", "travel": "cart"}},
+		"duna": {"name": "Taverna do Vento Partido", "rent": 60, "keeper": {"id": "inn_keeper_duna", "name": "Taverna · Zuleika", "dialogue": "inn_keeper_duna"}, "coach": {"id": "duna_cocheiro", "name": "Cocheiro Yusuf", "dialogue": "duna_cocheiro_greet", "travel": "cart"}},
 		"escorpiao": {"name": "Taverna do Ferrão Seco", "rent": 60, "keeper": {"id": "inn_keeper_escorpiao", "name": "Taverna · Leila", "dialogue": "inn_keeper_escorpiao"}, "coach": {"id": "escorpiao_cocheiro", "name": "Cocheira Aisha", "dialogue": "escorpiao_cocheiro_greet", "travel": "cart"}},
 		"pedra_sol": {"name": "Taverna do Meio-Dia", "rent": 60, "keeper": {"id": "inn_keeper_pedra_sol", "name": "Taverna · Nura", "dialogue": "inn_keeper_pedra_sol"}, "coach": {"id": "pedra_sol_cocheiro", "name": "Cocheiro Malik", "dialogue": "pedra_sol_cocheiro_greet", "travel": "cart"}},
 		"pinhal": {"name": "Taverna do Pinho Branco", "rent": 80, "keeper": {"id": "inn_keeper_pinhal", "name": "Taverna · Torsten", "dialogue": "inn_keeper_pinhal"}, "coach": {"id": "pinhal_cocheiro", "name": "Cocheira Solveig", "dialogue": "pinhal_cocheiro_greet", "travel": "cart"}},
@@ -428,7 +428,7 @@
 		"title": "A estrada para o Bastião",
 		"lines": [
 			"No cais do Porto da Bruma, antes de perguntarem seu nome, já lhe atiraram uma ponta de corda. Depois foram três dias de carroça, com a promessa de trabalho no Bastião do Carvalho. No terceiro, à vista dos telhados de Lenhafria, o eixo partiu.",
-			"Ninguém se machucou. A carga rolou para o mato e a Carreteira Zulmira já está xingando a estrada em voz alta. ({key:move})"
+			"Ninguém se machucou. A carga rolou para o mato e a Carreteira Zinnia já está xingando a estrada em voz alta. ({key:move})"
 		]
 	},
 	"hunt_sites_doc": "Grupos de caça das missões de abate no mundo aberto. A espécie e a quantidade vêm de data/quests.json (campo quests): comum = maior quantidade pedida + 1, elite = quantidade pedida, com os pontos bem separados. cell/radius: referência e raio em células; bands: faixas do bioma em que os pontos podem cair (road, wild, deep, pass, rim, core; ruin e tribe = dentro da ruína ou do acampamento; town = arredores do Bastião, entre a muralha e a borda do bloco da cidade). nodes: pontos antigos da cidade que passam a fazer parte do grupo (mantêm o nome do nó). Reservados antes da fauna sorteada. Saída: metadata/hunt_site nos pontos e data/hunt_sites.json; cobertura no console do gerador e em tools/check_hunt_sites.gd.",
@@ -444,7 +444,7 @@
 		{ "id": "campos_revirados", "name": "Campos Revirados", "biome": "plains", "bands": ["road", "wild"], "cell": [355, 15], "radius": 15, "quests": ["market_guilda_altarrubra_1"] },
 		{ "id": "rota_trigo", "name": "Rota do Trigo", "biome": "plains", "bands": ["road", "wild"], "cell": [365, -60], "radius": 16, "quests": ["market_guilda_altarrubra_2"] },
 		{ "id": "campos_recolher", "name": "Campos do Recolher", "biome": "plains", "bands": ["wild", "deep"], "cell": [302, 20], "radius": 17, "quests": ["court_altarrubra_1"] },
-		{ "id": "capinzal_raul", "name": "Capinzal de Raul", "biome": "plains", "bands": ["road", "wild"], "cell": [452, 30], "radius": 16, "quests": ["road_pack"] },
+		{ "id": "capinzal_raul", "name": "Capinzal de Ralph", "biome": "plains", "bands": ["road", "wild"], "cell": [452, 30], "radius": 16, "quests": ["road_pack"] },
 		{ "id": "margem_redes", "name": "Margem das Redes", "biome": "plains", "bands": ["road", "wild"], "cell": [670, 120], "radius": 18, "quests": ["court_porto_bruma_1", "market_guilda_porto_bruma_1"] },
 		{ "id": "ermo_bandoleiros", "name": "Ermo dos Bandoleiros", "biome": "plains", "bands": ["wild", "deep"], "cell": [605, 48], "radius": 17, "quests": ["market_guilda_porto_bruma_2"] },
 		{ "id": "canais_seda", "name": "Canais de Seda", "biome": "desert", "bands": ["road", "wild"], "cell": [128, 218], "radius": 17, "quests": ["court_solmorto_1"] },

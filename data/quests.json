@@ -56,7 +56,7 @@
 	"court_altarrubra_1": {
 		"when": "crown:rainha",
 		"giver_npc_id": "court_altarrubra",
-		"return_to": "Rainha Dália — Corte das Espigas, a oeste de Altarrubra",
+		"return_to": "Rainha Dahlia — Corte das Espigas, a oeste de Altarrubra",
 		"name": "O toque de recolher",
 		"description": "Derrote 5 Bandoleiros nos campos afastados das Planícies de Cinza.",
 		"objective": {
@@ -72,7 +72,7 @@
 	"court_altarrubra_2": {
 		"when": "crown:rainha",
 		"giver_npc_id": "court_altarrubra",
-		"return_to": "Rainha Dália — Corte das Espigas, a oeste de Altarrubra",
+		"return_to": "Rainha Dahlia — Corte das Espigas, a oeste de Altarrubra",
 		"name": "O sino mudo",
 		"description": "Retire o Badalo de Bronze dos restos do Bispo Ossudo nas Catacumbas de Altarrubra, a sudoeste.",
 		"requires": "court_altarrubra_1",
@@ -95,7 +95,7 @@
 	},
 	"court_porto_bruma_1": {
 		"giver_npc_id": "court_porto_bruma",
-		"return_to": "Rainha Ondina — Paço das Marés, a oeste de Porto da Bruma",
+		"return_to": "Rainha Ondine — Paço das Marés, a oeste de Porto da Bruma",
 		"name": "Os falsos práticos",
 		"description": "Derrote 6 Goblins Pardos nas planícies para impedir o saque das cargas.",
 		"objective": {
@@ -110,7 +110,7 @@
 	},
 	"court_porto_bruma_2": {
 		"giver_npc_id": "court_porto_bruma",
-		"return_to": "Rainha Ondina — Paço das Marés, a oeste de Porto da Bruma",
+		"return_to": "Rainha Ondine — Paço das Marés, a oeste de Porto da Bruma",
 		"name": "A luz de regresso",
 		"description": "Traga a Lente de Maré que o Capitão Afogado carrega no Farol Afogado, ao norte do porto.",
 		"requires": "court_porto_bruma_1",
@@ -475,7 +475,7 @@
 		"name": "Fio para a estrada",
 		"description": "Reúna 4 Sedas de Aranha das aranhas da floresta.",
 		"giver_npc_id": "bastiao_lia",
-		"return_to": "Costureira Lia — Bastião do Carvalho",
+		"return_to": "Costureira Leah — Bastião do Carvalho",
 		"objective": {"type": "collect", "target": "spider_silk", "count": 4},
 		"reward": {"gold": 90, "xp": 180}
 	},
@@ -483,7 +483,7 @@
 		"name": "O sino da manhã",
 		"description": "Derrote 4 morcegos nos arredores de Bastião do Carvalho.",
 		"giver_npc_id": "bastiao_nilo",
-		"return_to": "Sineiro Nilo — Bastião do Carvalho",
+		"return_to": "Sineiro Niles — Bastião do Carvalho",
 		"objective": {"type": "kill", "target": "bat", "count": 4},
 		"reward": {"gold": 85, "xp": 180}
 	},
@@ -491,7 +491,7 @@
 		"name": "Dentes na rede",
 		"description": "Reúna 4 Presas Rubras dos guerreiros do acampamento Presa-Rubra, a nordeste do Vau dos Corvos.",
 		"giver_npc_id": "corvos_pescadora",
-		"return_to": "Pescadora Nena — Vau dos Corvos",
+		"return_to": "Pescadora Nell — Vau dos Corvos",
 		"objective": {"type": "collect", "target": "red_fang", "count": 4},
 		"reward": {"gold": 220, "xp": 540}
 	},
@@ -499,7 +499,7 @@
 		"name": "A última patrulha",
 		"description": "Derrote 4 Guerreiros Presa-Rubra no acampamento a noroeste da batedora.",
 		"giver_npc_id": "trilha_bia",
-		"return_to": "Batedora Bia — a sudeste do acampamento Presa-Rubra",
+		"return_to": "Batedora Bea — a sudeste do acampamento Presa-Rubra",
 		"objective": {"type": "kill", "target": "tribal_warrior", "count": 4},
 		"reward": {"gold": 240, "xp": 650}
 	},
@@ -507,7 +507,7 @@
 		"name": "Lenha que não arde",
 		"description": "Reúna 4 Cascas Apodrecidas das Árvores Apodrecidas nas profundezas da floresta.",
 		"giver_npc_id": "lenhafria_moradora",
-		"return_to": "Moradora Clara — Lenhafria",
+		"return_to": "Moradora Claire — Lenhafria",
 		"objective": {"type": "collect", "target": "rotten_bark", "count": 4},
 		"reward": {"gold": 300, "xp": 720}
 	},
@@ -515,7 +515,7 @@
 		"name": "Seiva amarga",
 		"description": "Derrote a Raiz-Mãe Apodrecida na Toca das Raízes, no oeste da floresta.",
 		"giver_npc_id": "musgo_ancia",
-		"return_to": "Anciã Raiz — Aldeia do Musgo",
+		"return_to": "Anciã Rowan — Aldeia do Musgo",
 		"marker_map": "dg_raizes",
 		"objective": {"type": "kill", "target": "raiz_mae", "count": 1},
 		"reward": {"gold": 520, "xp": 1500}
@@ -533,7 +533,7 @@
 		"name": "Ladrões de galinhas",
 		"description": "Derrote 5 Goblins Pardos nas planícies ao redor de Trigal Cinzento.",
 		"giver_npc_id": "trigal_camponesa",
-		"return_to": "Camponesa Rosa — Trigal Cinzento",
+		"return_to": "Camponesa Rose — Trigal Cinzento",
 		"objective": {"type": "kill", "target": "plains_goblin", "count": 5},
 		"reward": {"gold": 300, "xp": 750}
 	},
@@ -549,7 +549,7 @@
 		"name": "Capim contra o vento",
 		"description": "Derrote 5 Lobos Pardos nas planícies entre Altarrubra e o porto.",
 		"giver_npc_id": "estrada_raul",
-		"return_to": "Tropeiro Raul — a noroeste da Cruz das Viúvas",
+		"return_to": "Tropeiro Ralph — a noroeste da Cruz das Viúvas",
 		"objective": {"type": "kill", "target": "plains_wolf", "count": 5},
 		"reward": {"gold": 380, "xp": 950}
 	},
@@ -557,7 +557,7 @@
 		"name": "A paga do cais",
 		"description": "Recupere 4 Bolsas Roubadas dos Bandoleiros que rondam as planícies.",
 		"giver_npc_id": "porto_alda",
-		"return_to": "Escrivã Alda — Porto da Bruma",
+		"return_to": "Escrivã Ada — Porto da Bruma",
 		"objective": {"type": "collect", "target": "stolen_pouch", "count": 4},
 		"reward": {"gold": 520, "xp": 1250}
 	},
@@ -583,7 +583,7 @@
 		"name": "Luz nos recifes",
 		"description": "Derrote o Capitão Afogado no Farol Afogado, ao norte do Porto da Bruma.",
 		"giver_npc_id": "porto_rui",
-		"return_to": "Faroleiro Rui — Porto da Bruma",
+		"return_to": "Faroleiro Roy — Porto da Bruma",
 		"marker_map": "dg_farol",
 		"objective": {"type": "kill", "target": "capitao_afogado", "count": 1},
 		"reward": {"gold": 1200, "xp": 3200}
@@ -616,7 +616,7 @@
 		"name": "Dose de veneno",
 		"description": "Reúna 2 Ferrões de Escorpião dos Escorpiões Gigantes no extremo sul do deserto.",
 		"giver_npc_id": "escorpiao_cacadora",
-		"return_to": "Caçadora Dália — Vila Escorpião",
+		"return_to": "Caçadora Dahlia — Vila Escorpião",
 		"objective": {"type": "collect", "target": "scorpion_stinger", "count": 2},
 		"reward": {"gold": 840, "xp": 2000}
 	},
@@ -715,9 +715,9 @@
 	},
 	"star_beat": {
 		"name": "Pulso da estrela",
-		"description": "Derrote o Coração da Estrela Caída no Coração da Cratera, a leste de Íris.",
+		"description": "Derrote o Coração da Estrela Caída no Coração da Cratera, a leste de Iris.",
 		"giver_npc_id": "cratera_iris",
-		"return_to": "Astrônoma Íris — a oeste do Coração da Cratera",
+		"return_to": "Astrônoma Iris — a oeste do Coração da Cratera",
 		"marker_map": "dg_coracao",
 		"objective": {"type": "kill", "target": "coracao_estrela", "count": 1},
 		"reward": {"gold": 3500, "xp": 9000}

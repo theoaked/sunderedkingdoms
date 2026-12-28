@@ -378,7 +378,7 @@
 				"if": "!choice:market_guilda_solmorto_6:agua",
 				"map": "fin_odres",
 				"target": "solmorto_pedreira",
-				"target_name": "Mestra Dalila, pedreira do muro",
+				"target_name": "Mestra Delilah, pedreira do muro",
 				"ask": "A passagem",
 				"lines": [
 					"Quando reforçamos o muro, sobrou um buraco que não estava na conta. É um túnel de manutenção. Dá para o curral, do outro lado.",

@@ -296,7 +296,7 @@ def broker(r, g, b, x, y):
 
 
 def sailor(r, g, b, x, y):
-    """Marejada: azul da casa trocado por ferrugem e vela crua."""
+    """Maren: azul da casa trocado por ferrugem e vela crua."""
     if is_skin(r, g, b) or luma(r, g, b) < .12:
         return (r, g, b)
     l = luma(r, g, b)

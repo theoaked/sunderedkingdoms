@@ -55,7 +55,7 @@
 		{
 			"when": "choice:porto_registro:familias",
 			"lines": [
-				"Os Teles, os Moura e os Lemos na mesma mesa. Em trinta anos só vi isso em casamento, e acabou em sopa no teto."
+				"Os Telfer, os Moore e os Lowe na mesma mesa. Em trinta anos só vi isso em casamento, e acabou em sopa no teto."
 			]
 		}
 	],
@@ -79,7 +79,7 @@
 		{
 			"when": "done:final_guilda_porto_bruma",
 			"lines": [
-				"As cartas dos Moura agora têm remetente. Letra grande. Dá para ler do outro lado da rua."
+				"As cartas dos Moore agora têm remetente. Letra grande. Dá para ler do outro lado da rua."
 			]
 		}
 	],
@@ -111,7 +111,7 @@
 		{
 			"when": "done:final_guilda_porto_bruma",
 			"lines": [
-				"Achamos um casaco cor de vinho boiando no cais. Nos bolsos só havia nomes. Entreguei à Marejada, que fez fogo com ele."
+				"Achamos um casaco cor de vinho boiando no cais. Nos bolsos só havia nomes. Entreguei à Maren, que fez fogo com ele."
 			]
 		}
 	],
@@ -119,7 +119,7 @@
 		{
 			"when": "done:final_guilda_porto_bruma",
 			"lines": [
-				"Faltou um nó. Fui tocar o sino e a Marejada segurou o badalo. “Esse a gente abriu.”"
+				"Faltou um nó. Fui tocar o sino e a Maren segurou o badalo. “Esse a gente abriu.”"
 			]
 		}
 	],
@@ -175,7 +175,7 @@
 				"!choice:final_court_porto_bruma:publicar"
 			],
 			"lines": [
-				"Nilda leu para mim só o que ela quis. O resto vi na cara dela. Hoje limpei o vidro duas vezes."
+				"Nelda leu para mim só o que ela quis. O resto vi na cara dela. Hoje limpei o vidro duas vezes."
 			]
 		},
 		{
@@ -252,7 +252,7 @@
 		{
 			"when": "done:final_guilda_porto_bruma",
 			"lines": [
-				"Emprestei minha rota do sul à Marejada. Ela devolveu com duas correções e um bolo.",
+				"Emprestei minha rota do sul à Maren. Ela devolveu com duas correções e um bolo.",
 				"Vai embarcar?"
 			]
 		},
@@ -327,7 +327,7 @@
 			"when": "done:porto_registro",
 			"lines": [
 				"A vela do meu barco tinha uma estrela no canto. Comprei usada, de um homem que escrevia recibo com o P torto.",
-				"A Marejada pediu para ver a costura. Olhou muito tempo e disse que podia ser. Ou podia ser só uma estrela."
+				"A Maren pediu para ver a costura. Olhou muito tempo e disse que podia ser. Ou podia ser só uma estrela."
 			]
 		},
 		{
@@ -392,7 +392,7 @@
 				"choice:court_porto_bruma_4:liberar"
 			],
 			"lines": [
-				"Remédio não paga cais, e a Dirce compra de mim às caixas. Pela primeira vez faltou alga e sobrou freguês."
+				"Remédio não paga cais, e a Dorcas compra de mim às caixas. Pela primeira vez faltou alga e sobrou freguês."
 			]
 		},
 		{
@@ -446,7 +446,7 @@
 			"when": "",
 			"ask": [
 				{
-					"label": "A Zulmira ainda faz a rota?",
+					"label": "A Zinnia ainda faz a rota?",
 					"action": "goto",
 					"next": "porto_cocheira_zulmira"
 				}
@@ -516,7 +516,7 @@
 				"!choice:court_porto_bruma_4:liberar"
 			],
 			"more": [
-				"Pago imposto de tudo agora. O fiscal me deu um carimbo com o meu nome. Escreveu Duarte com dois erres. Não reclamei."
+				"Pago imposto de tudo agora. O fiscal me deu um carimbo com o meu nome. Escreveu Duncan com dois erres. Não reclamei."
 			]
 		}
 	],
@@ -524,7 +524,7 @@
 		{
 			"when": "done:final_guilda_porto_bruma",
 			"more": [
-				"O Cosme lixa bem. Conta que já foi outra coisa. Aqui todo móvel também já foi."
+				"O Cosmo lixa bem. Conta que já foi outra coisa. Aqui todo móvel também já foi."
 			]
 		},
 		{
@@ -562,7 +562,7 @@
 		{
 			"when": "done:final_guilda_porto_bruma",
 			"more": [
-				"A Marejada comprou uma agulha de vela. Disse que era a arma mais comprida que ela precisava."
+				"A Maren comprou uma agulha de vela. Disse que era a arma mais comprida que ela precisava."
 			]
 		}
 	],
@@ -578,7 +578,7 @@
 		{
 			"when": "done:final_guilda_porto_bruma",
 			"greet": [
-				"Um dos passageiros da Marejada vem escovar os cavalos. Não diz de onde é. Os cavalos também não.",
+				"Um dos passageiros da Maren vem escovar os cavalos. Não diz de onde é. Os cavalos também não.",
 				"Se quiser montar, escolha um que ele já tenha escovado."
 			]
 		}
@@ -596,7 +596,7 @@
 				"done:final_court_porto_bruma",
 				"!choice:final_court_porto_bruma:publicar"
 			],
-			"thanks": "As famílias leem no pátio. Fico na janela, com a luz baixa. Na última noite Jacinta apontou para uma cadeira vazia e eu desci."
+			"thanks": "As famílias leem no pátio. Fico na janela, com a luz baixa. Na última noite Jocelyn apontou para uma cadeira vazia e eu desci."
 		}
 	],
 	"market_guilda_porto_bruma": [
@@ -614,7 +614,7 @@
 			"when": "choice:porto_registro:irmandade",
 			"lines": [
 				"O registro está no cofre. Escolho a rota de manhã e esqueço à tarde. É assim que deve ser.",
-				"Os Teles ainda não falam comigo. O pão que deixam no bote está cada vez melhor."
+				"Os Telfer ainda não falam comigo. O pão que deixam no bote está cada vez melhor."
 			],
 			"choices": [
 				{
@@ -632,7 +632,7 @@
 			"when": "choice:porto_registro:familias",
 			"lines": [
 				"Três famílias, uma mesa, nenhuma pressa. O bote atrasa e chega.",
-				"Ontem a dona Moura corrigiu a minha rota. Tinha razão. Não gostei."
+				"Ontem a dona Moore corrigiu a minha rota. Tinha razão. Não gostei."
 			],
 			"choices": [
 				{
@@ -725,7 +725,7 @@
 				"choice:final_court_porto_bruma:publicar"
 			],
 			"lines": [
-				"O nome do Inácio está pregado no cais. Um menino perguntou quem era. Contei do lenço, e ele foi embora dando nós na camisa."
+				"O nome do Ignatius está pregado no cais. Um menino perguntou quem era. Contei do lenço, e ele foi embora dando nós na camisa."
 			]
 		},
 		{
@@ -770,7 +770,7 @@
 		{
 			"when": "done:porto_registro",
 			"lines": [
-				"Esta semana sou Marta. Semana que vem, não sei. A Marejada disse que o banco do remo tem espaço para escrever e lixar."
+				"Esta semana sou Martha. Semana que vem, não sei. A Maren disse que o banco do remo tem espaço para escrever e lixar."
 			]
 		}
 	]

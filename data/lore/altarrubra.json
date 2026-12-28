@@ -128,7 +128,7 @@
 		"kind": "knots",
 		"verb": "Contar",
 		"lines": [
-			"A corda do sino tem um nó para cada hora. O décimo está liso de tanto a mão parar nele. Era ali que terminava a jornada, no tempo do rei Estêvão, do pai dele e de quem quer que tenha feito a corda.",
+			"A corda do sino tem um nó para cada hora. O décimo está liso de tanto a mão parar nele. Era ali que terminava a jornada, no tempo do rei Stephen, do pai dele e de quem quer que tenha feito a corda.",
 			"O décimo segundo ainda solta fiapo."
 		]
 	},
@@ -179,7 +179,7 @@
 		"kind": "notice",
 		"when": "done:trono_8",
 		"lines": [
-			"“Anula-se a deposição de Estêvão, por falso testemunho. As quatro linhas chamadas de oração tratam de dois oleiros e três lâmpadas quebradas.”",
+			"“Anula-se a deposição de Stephen, por falso testemunho. As quatro linhas chamadas de oração tratam de dois oleiros e três lâmpadas quebradas.”",
 			"Embaixo, uma conta a lápis: preço de dois oleiros, menos três lâmpadas. O total confere. Alguém pôs uma flor de nabo no prego."
 		]
 	},
@@ -224,7 +224,7 @@
 		"kind": "scale",
 		"verb": "Examinar",
 		"lines": [
-			"Na balança do feirante, uma moeda de Altarrubra serve de peso. A rainha Dália aparece de perfil, com tranças até a cintura.",
+			"Na balança do feirante, uma moeda de Altarrubra serve de peso. A rainha Dahlia aparece de perfil, com tranças até a cintura.",
 			"“Quem quer saber se é falsa conta as tranças”, diz o risco na madeira. “Sete voltas. Rosto, ninguém confere.”"
 		]
 	},
@@ -311,7 +311,7 @@
 		"kind": "sacks",
 		"verb": "Examinar",
 		"lines": [
-			"Dalva mede imposto em semanas de pão. Num saco, a colheita inteira. No outro, a colheita sem a semente que volta à terra.",
+			"Dawn mede imposto em semanas de pão. Num saco, a colheita inteira. No outro, a colheita sem a semente que volta à terra.",
 			"“Um décimo daqui e um décimo dali parecem irmãos. A diferença são cinco semanas de pão. Em Trigal, enche um celeiro.”"
 		]
 	},
@@ -326,7 +326,7 @@
 		"kind": "knots",
 		"verb": "Examinar",
 		"lines": [
-			"A corda do moinho range sem vento. Dalva anotou as horas a carvão, durante um mês: sempre a mesma, quando as famílias se sentam para comer.",
+			"A corda do moinho range sem vento. Dawn anotou as horas a carvão, durante um mês: sempre a mesma, quando as famílias se sentam para comer.",
 			"“Na mesma hora a tina baixa um dedo. Rato não tem hora certa. Corte tem.”"
 		]
 	},
@@ -388,7 +388,7 @@
 		"verb": "Examinar",
 		"map": "fin_segundo_prato",
 		"lines": [
-			"Uma cadeira moderna no meio das antigas, com um toco de vela e migalhas. Estêvão desceu aqui mais de uma vez. Sentava encostado à parede, de frente para a mesa, sem tocar em nada.",
+			"Uma cadeira moderna no meio das antigas, com um toco de vela e migalhas. Stephen desceu aqui mais de uma vez. Sentava encostado à parede, de frente para a mesa, sem tocar em nada.",
 			"Na poeira do encosto, uma soma feita com o dedo: travessas, farinha, casas. O total está sublinhado duas vezes."
 		]
 	},
@@ -439,7 +439,7 @@
 		"map": "fin_fornos_fome",
 		"lines": [
 			"Uma família vendia cinza de forno para adubar as primeiras lavouras depois da queda. Levava em caixas de tampa dupla, que não queimam.",
-			"Na etiqueta da caixa que falta, o sobrenome de Anacleto e um peso de pão: “Para uma, mais duas, se vierem.”"
+			"Na etiqueta da caixa que falta, o sobrenome de Alban e um peso de pão: “Para uma, mais duas, se vierem.”"
 		]
 	},
 	"fornos_brinquedo": {
@@ -461,11 +461,11 @@
 			"done:trono_8"
 		],
 		"lines": [
-			"Um pedaço de arame de espantalho, dobrado duas vezes, com a ponta batida até não arranhar. Dália guardou o balde. O resto do rolo ela mandou para você."
+			"Um pedaço de arame de espantalho, dobrado duas vezes, com a ponta batida até não arranhar. Dahlia guardou o balde. O resto do rolo ela mandou para você."
 		]
 	},
 	"lembranca_trono_memoria": {
-		"title": "O relato de Lia",
+		"title": "O relato de Leah",
 		"category": "lembranca",
 		"when": [
 			"done:trono_memoria"
@@ -482,8 +482,8 @@
 			"choice:final_court_altarrubra:so"
 		],
 		"lines": [
-			"O prato de Estêvão, colado com grude de farinha. Dália assinou a paz sozinha, em nome de quem começou a guerra.",
-			"À noite, Lia volta ao forno de Trigal sem escolta. O velho da escada olha para as duas tigelas e pergunta quem vem jantar."
+			"O prato de Stephen, colado com grude de farinha. Dahlia assinou a paz sozinha, em nome de quem começou a guerra.",
+			"À noite, Leah volta ao forno de Trigal sem escolta. O velho da escada olha para as duas tigelas e pergunta quem vem jantar."
 		]
 	},
 	"lembranca_segundo_prato_familias": {
@@ -494,8 +494,8 @@
 			"choice:final_court_altarrubra:familias"
 		],
 		"lines": [
-			"O prato de Estêvão, colado com grude de farinha. No fundo, as famílias dos sitiantes assinaram com carvão enquanto esperavam na fila. Foram três dias.",
-			"À noite, Lia volta ao forno de Trigal sem escolta. O velho da escada olha para as duas tigelas e pergunta quem vem jantar."
+			"O prato de Stephen, colado com grude de farinha. No fundo, as famílias dos sitiantes assinaram com carvão enquanto esperavam na fila. Foram três dias.",
+			"À noite, Leah volta ao forno de Trigal sem escolta. O velho da escada olha para as duas tigelas e pergunta quem vem jantar."
 		]
 	},
 	"lembranca_etiqueta_guilda": {
@@ -506,7 +506,7 @@
 			"choice:final_guilda_altarrubra:guilda"
 		],
 		"lines": [
-			"Bronze gasto, um nome e um peso de pão. É a cópia que Anacleto mandou bater para você. A original fica na caixa da guilda e é lida em voz alta na festa.",
+			"Bronze gasto, um nome e um peso de pão. É a cópia que Alban mandou bater para você. A original fica na caixa da guilda e é lida em voz alta na festa.",
 			"No verso, a avó dele riscou a receita de um pão para três pessoas."
 		]
 	},
@@ -518,7 +518,7 @@
 			"choice:final_guilda_altarrubra:familias"
 		],
 		"lines": [
-			"Bronze gasto, um nome e um peso de pão. Anacleto não a pôs em caixa nenhuma. “Fica com quem conta a história em casa. Conte na sua.”",
+			"Bronze gasto, um nome e um peso de pão. Alban não a pôs em caixa nenhuma. “Fica com quem conta a história em casa. Conte na sua.”",
 			"No verso, a avó dele riscou a receita de um pão para três pessoas."
 		]
 	}

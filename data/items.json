@@ -37,7 +37,7 @@
 	},
 	"relic_altarrubra": {
 		"name": "Badalo de Bronze",
-		"description": "Entregue à rainha Dália no palácio de Altarrubra.",
+		"description": "Entregue à rainha Dahlia no palácio de Altarrubra.",
 		"type": "quest",
 		"value": 0,
 		"stack": false,
@@ -65,7 +65,7 @@
 	},
 	"relic_porto_bruma": {
 		"name": "Lente de Maré",
-		"description": "Entregue à rainha Ondina no palácio de Porto da Bruma.",
+		"description": "Entregue à rainha Ondine no palácio de Porto da Bruma.",
 		"type": "quest",
 		"value": 0,
 		"stack": false,

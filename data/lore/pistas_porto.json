@@ -15,7 +15,7 @@
 		"place": "Porto da Bruma",
 		"when": "done:court_porto_bruma_2",
 		"lines": [
-			"O livro de Alda tem oitenta páginas, está seco e pesa como a âncora de uma barca. Uma das páginas pinga água salgada.",
+			"O livro de Ada tem oitenta páginas, está seco e pesa como a âncora de uma barca. Uma das páginas pinga água salgada.",
 			"Vista pela Lente de Maré, ela mostra uma coluna de nomes debaixo da lista de navios. São nomes de gente."
 		]
 	},
@@ -25,12 +25,12 @@
 		"place": "Porto da Bruma",
 		"when": "done:court_porto_bruma_3",
 		"lines": [
-			"Boa Esperança, Dona Marta e Volto Já se perderam na mesma noite. Os três tinham o mesmo piloto a bordo.",
-			"A anotação é da mão do pai de Ondina."
+			"Boa Esperança, Dona Martha e Volto Já se perderam na mesma noite. Os três tinham o mesmo piloto a bordo.",
+			"A anotação é da mão do pai de Ondine."
 		]
 	},
 	"porto_pista_registros": {
-		"title": "Os salvos de Ágata",
+		"title": "Os salvos de Agatha",
 		"category": "pista",
 		"place": "Porto da Bruma",
 		"when": [
@@ -38,7 +38,7 @@
 			"choice:court_porto_bruma_4:liberar"
 		],
 		"lines": [
-			"Com o remédio livre de taxa, a Coveira Ágata mandou os registros dos doentes que se salvaram. Ao lado de cada nome, o parente que veio buscar.",
+			"Com o remédio livre de taxa, a Coveira Agatha mandou os registros dos doentes que se salvaram. Ao lado de cada nome, o parente que veio buscar.",
 			"O piloto dos três barcos aparece com idades diferentes. “Piloto” era um título. Passava adiante junto com o apito."
 		]
 	},
@@ -51,7 +51,7 @@
 			"!choice:court_porto_bruma_4:liberar"
 		],
 		"lines": [
-			"O imposto pago abriu a Alda o manifesto do cais. Cada doente embarcado tem o número do beliche.",
+			"O imposto pago abriu a Ada o manifesto do cais. Cada doente embarcado tem o número do beliche.",
 			"O piloto dos três barcos assina com letras diferentes. “Piloto” era um título. Passava adiante junto com o apito."
 		]
 	},
@@ -71,8 +71,8 @@
 		"place": "Porto da Bruma",
 		"when": "done:court_porto_bruma_6",
 		"lines": [
-			"O pai de Ondina foi negociar com o Capitão por vontade própria. Ela contou isso uma vez, olhando para a água.",
-			"O livro de Alda ficou leve. Pela lente, a coroa descansa no fundo, com uma safira partida e nenhum limo."
+			"O pai de Ondine foi negociar com o Capitão por vontade própria. Ela contou isso uma vez, olhando para a água.",
+			"O livro de Ada ficou leve. Pela lente, a coroa descansa no fundo, com uma safira partida e nenhum limo."
 		]
 	},
 	"porto_pista_largura": {
@@ -82,7 +82,7 @@
 		"when": "done:market_guilda_porto_bruma_1",
 		"lines": [
 			"As redes foram cortadas por mão cuidadosa. De cada uma falta um pedaço do tamanho de uma pessoa deitada.",
-			"Na Irmandade, só Marejada sabe fazer maca com rede."
+			"Na Irmandade, só Maren sabe fazer maca com rede."
 		]
 	},
 	"porto_pista_botao": {
@@ -111,7 +111,7 @@
 		"place": "Porto da Bruma",
 		"when": "done:market_guilda_porto_bruma_4",
 		"lines": [
-			"Depois da segunda emboscada, Marejada reconheceu a estrela de lona. O primeiro ponto é dela, de quando era aprendiz.",
+			"Depois da segunda emboscada, Maren reconheceu a estrela de lona. O primeiro ponto é dela, de quando era aprendiz.",
 			"Não disse quem costurou os outros. Só fala depois de achar os passageiros."
 		]
 	},
@@ -131,7 +131,7 @@
 		"place": "Porto da Bruma",
 		"when": "done:market_guilda_porto_bruma_6",
 		"lines": [
-			"Três botes das irmãs Gancho tinham ferros de abordagem. O quarto tem suportes para macas.",
+			"Três botes das irmãs Hooke tinham ferros de abordagem. O quarto tem suportes para macas.",
 			"O remendo do casco usa a mesma costura do nó que ninguém desata. A Irmandade pintou esse bote de azul."
 		]
 	}

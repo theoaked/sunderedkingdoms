@@ -5,7 +5,7 @@ extends FinaleFight
 ## estica um cabo: a linha range no chão e depois puxa quem estiver nela. O cabo
 ## fica tenso até a volta seguinte: cortá-lo no meio ou soltar a trava do rolo
 ## inutiliza aquele rolo e derruba a guarda dele por alguns segundos.
-## Sem rolos, ele corre para o bote azul. Marejada segura o leme, e o resto é
+## Sem rolos, ele corre para o bote azul. Maren segura o leme, e o resto é
 ## duelo: sem escudo, com investidas avisadas em linha.
 
 const ROLLS := [Vector2i(68, 13), Vector2i(74, 12), Vector2i(80, 13)]
@@ -138,9 +138,9 @@ func _start_duel() -> void:
 	helm.settle()
 	points.append(helm)
 	_kitchen(false)
-	say("Ele corre para o bote azul. Marejada já está no leme: “Este passageiro desce aqui.”")
+	say("Ele corre para o bote azul. Maren já está no leme: “Este passageiro desce aqui.”")
 
-## Marejada não fica em dois lugares: some da cozinha enquanto segura o leme.
+## Maren não fica em dois lugares: some da cozinha enquanto segura o leme.
 func _kitchen(there: bool) -> void:
 	for n: Node in get_tree().get_nodes_in_group("npc"):
 		if String(n.npc_id) == "porto_marejada_cozinha":

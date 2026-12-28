@@ -17,7 +17,7 @@ extends Node
 ##                                 (as antigas de data/dialogues.json)
 
 const LORE_DIR := "res://data/lore"
-## Entregar esta missão devolve o trono a Dália e dá o posto máximo da corte.
+## Entregar esta missão devolve o trono a Dahlia e dá o posto máximo da corte.
 const CROWN_QUEST := "trono_8"
 const CATEGORIES := {
 	"historia": "História", "deuses": "Os oito deuses", "costumes": "Costumes",

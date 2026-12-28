@@ -1,6 +1,6 @@
 {
 	"porto_livro_ordens": {
-		"title": "O primeiro livro de Alda",
+		"title": "O primeiro livro de Ada",
 		"category": "costumes",
 		"place": "Porto da Bruma",
 		"cell": [
@@ -10,12 +10,12 @@
 		"kind": "book",
 		"verb": "Ler",
 		"lines": [
-			"Barcos que entram e saem por ordem da rainha Ondina. Uma linha por barco: nome, carga, quem levava o leme.",
+			"Barcos que entram e saem por ordem da rainha Ondine. Uma linha por barco: nome, carga, quem levava o leme.",
 			"Na margem, um risco azul para cada um que voltou. A escrivã não usa borracha. Quando erra, escreve “errei” e continua."
 		]
 	},
 	"porto_livro_esperas": {
-		"title": "O segundo livro de Alda",
+		"title": "O segundo livro de Ada",
 		"category": "costumes",
 		"place": "Porto da Bruma",
 		"cell": [
@@ -56,7 +56,7 @@
 		"kind": "knots",
 		"verb": "Olhar a tira",
 		"lines": [
-			"Se um barco se perde, a família pode pedir que desatem o nó diante de Alda. Só então o nome entra no livro.",
+			"Se um barco se perde, a família pode pedir que desatem o nó diante de Ada. Só então o nome entra no livro.",
 			"Este, perto da ponta, foi pedido por três famílias. A tira de lona não traz nome nenhum. Traz uma estrela."
 		]
 	},
@@ -86,7 +86,7 @@
 		"kind": "notice",
 		"verb": "Ler",
 		"lines": [
-			"“Toda correção de carta trará o nome de quem viu o perigo.” Ondina, Paço das Marés.",
+			"“Toda correção de carta trará o nome de quem viu o perigo.” Ondine, Paço das Marés.",
 			"Embaixo, em outra letra: “Quem denuncia um falso prático precisa poder voltar para casa vivo.” Ninguém assinou. Alguém respondeu: “Então dê o nome à corda.”"
 		]
 	},
@@ -137,7 +137,7 @@
 		]
 	},
 	"porto_zulmira": {
-		"title": "O frete da Carreteira Zulmira",
+		"title": "O frete da Carreteira Zinnia",
 		"category": "estrada",
 		"place": "Porto da Bruma",
 		"cell": [
@@ -148,7 +148,7 @@
 		"verb": "Ler",
 		"lines": [
 			"“Levo passageiro que ajude a descarregar. Porto, Lenhafria, Bastião. Lugar perto da roda sacoleja menos.”",
-			"Outra mão acrescentou: “Zulmira, mande ver esse eixo.” A data é do outono passado."
+			"Outra mão acrescentou: “Zinnia, mande ver esse eixo.” A data é do outono passado."
 		]
 	},
 	"porto_casa_verde": {
@@ -178,7 +178,7 @@
 		"verb": "Examinar",
 		"lines": [
 			"Tábuas de navio aposentado, prontas para virar armário. Cada uma guarda a marca do estaleiro, do dono e do ano.",
-			"Uma delas tem três donos, todos riscados, e uma estrela pequena feita a faca. Caio não vende essa."
+			"Uma delas tem três donos, todos riscados, e uma estrela pequena feita a faca. Caleb não vende essa."
 		]
 	},
 	"porto_horas_gil": {
@@ -253,7 +253,7 @@
 		"verb": "Examinar",
 		"when": "done:market_guilda_porto_bruma_6",
 		"lines": [
-			"Um remo partido com três nomes riscados: Gancho, Gancho, Gancho. As irmãs não perdiam tempo inventando apelido.",
+			"Um remo partido com três nomes riscados: Hooke, Hooke, Hooke. As irmãs não perdiam tempo inventando apelido.",
 			"Na areia, marcas de quatro quilhas. A quarta quase não afundou: era um bote leve, de fundo raso."
 		]
 	},
@@ -346,7 +346,7 @@
 		"when": "done:final_court_porto_bruma",
 		"lines": [
 			"A luz nova fica sobre a janela do quarto da rainha. Aponta para a barra, nunca para as pedras.",
-			"Um cordão desce do suporte até a cabeceira da cama. Quem precisar acendê-la puxa, e Ondina levanta."
+			"Um cordão desce do suporte até a cabeceira da cama. Quem precisar acendê-la puxa, e Ondine levanta."
 		]
 	},
 	"porto_ordem_quarentena": {
@@ -416,8 +416,8 @@
 		"verb": "Ler",
 		"when": "done:final_court_porto_bruma",
 		"lines": [
-			"Na última página do segundo livro há um nome escrito sem título: Olavo. Ofício: pai de Ondina.",
-			"Abaixo dele, Alda deixou meia página em branco. A rainha pediu espaço para os outros."
+			"Na última página do segundo livro há um nome escrito sem título: Oliver. Ofício: pai de Ondine.",
+			"Abaixo dele, Ada deixou meia página em branco. A rainha pediu espaço para os outros."
 		]
 	},
 	"porto_estrela_linha": {
@@ -464,7 +464,7 @@
 		"verb": "Examinar",
 		"when": "choice:porto_registro:familias",
 		"lines": [
-			"Nove páginas com os Teles, nove com os Moura, nove com os Lemos. Um terço de rota não leva a lugar nenhum.",
+			"Nove páginas com os Telfer, nove com os Moore, nove com os Lowe. Um terço de rota não leva a lugar nenhum.",
 			"A mesa tem três cadeiras. Na semana passada, uma ficou vazia, e o bote azul não saiu."
 		]
 	},
@@ -640,7 +640,7 @@
 		"kind": "scale",
 		"verb": "Examinar",
 		"lines": [
-			"Uma balança com fichas de nomes num prato e prata no outro. O recibo diz: “Vendido à Capitã Gancho. Comissão da sociedade, um terço.”",
+			"Uma balança com fichas de nomes num prato e prata no outro. O recibo diz: “Vendido à Capitã Hooke. Comissão da sociedade, um terço.”",
 			"No verso, a tinta roxa de Noctis e nenhum endereço."
 		]
 	},
@@ -669,8 +669,8 @@
 			"choice:final_court_porto_bruma:publicar"
 		],
 		"lines": [
-			"Ondina devolveu o apito sem a peça de dentro. Já não chama ninguém.",
-			"Alda escreveu o nome do pai dela no segundo livro. A rainha pediu que deixasse espaço para os outros.",
+			"Ondine devolveu o apito sem a peça de dentro. Já não chama ninguém.",
+			"Ada escreveu o nome do pai dela no segundo livro. A rainha pediu que deixasse espaço para os outros.",
 			"No cais, a primeira pessoa a ler o depoimento leu até o fim, de pé. Depois voltou à primeira folha."
 		]
 	},
@@ -683,9 +683,9 @@
 			"!choice:final_court_porto_bruma:publicar"
 		],
 		"lines": [
-			"Ondina devolveu o apito sem a peça de dentro. Já não chama ninguém.",
-			"Alda escreveu o nome do pai dela no segundo livro. A rainha pediu que deixasse espaço para os outros.",
-			"Na mesma noite, Jacinta levou uma cadeira de casa para o Paço. Disse que os bancos eram duros para quem tinha muito a ler."
+			"Ondine devolveu o apito sem a peça de dentro. Já não chama ninguém.",
+			"Ada escreveu o nome do pai dela no segundo livro. A rainha pediu que deixasse espaço para os outros.",
+			"Na mesma noite, Jocelyn levou uma cadeira de casa para o Paço. Disse que os bancos eram duros para quem tinha muito a ler."
 		]
 	},
 	"porto_lem_estrela_conves": {
@@ -697,7 +697,7 @@
 			"!choice:final_guilda_porto_bruma:remos"
 		],
 		"lines": [
-			"Marejada abre a mão para mostrar uma agulha. “Quer aprender o primeiro ponto?”",
+			"Maren abre a mão para mostrar uma agulha. “Quer aprender o primeiro ponto?”",
 			"A lona ainda tem um furo de flecha, do convés. Ela pede que você comece por ali."
 		]
 	},
@@ -710,7 +710,7 @@
 			"choice:final_guilda_porto_bruma:remos"
 		],
 		"lines": [
-			"Marejada abre a mão para mostrar uma agulha. “Quer aprender o primeiro ponto?”",
+			"Maren abre a mão para mostrar uma agulha. “Quer aprender o primeiro ponto?”",
 			"A lona ainda está úmida da passagem dos remos. Ela torce a ponta, estica no joelho e espera."
 		]
 	},
@@ -724,7 +724,7 @@
 		],
 		"lines": [
 			"A Irmandade deu a você uma cópia da chave do cofre. Não abre nada: é só para saber que existe.",
-			"Os Teles pararam de cumprimentar Marejada. Na terceira noite deixaram pão no bote."
+			"Os Telfer pararam de cumprimentar Maren. Na terceira noite deixaram pão no bote."
 		]
 	},
 	"porto_lem_registro_familias": {

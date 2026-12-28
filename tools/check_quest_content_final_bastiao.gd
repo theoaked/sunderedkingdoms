@@ -1,6 +1,6 @@
 extends "res://tools/check_quest_content.gd"
 ## Só data/quests/final_bastiao.json, uma vez por caminho: as duas decisões de
-## cada final e as rotas que dependem do conselho da madeira e de Bia.
+## cada final e as rotas que dependem do conselho da madeira e de Bea.
 
 ## [missão, decisões antigas, opção da etapa de escolha ou decisão]
 const RUNS := [

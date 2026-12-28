@@ -34,7 +34,7 @@
 	"options": {
 		"skin": [
 			{"id": "palida", "name": "Pálida", "swatch": "#e4bcb0", "ramps": {"plb_base": ["#4a3440", "#7a5560", "#a87a7e", "#d6aaa0", "#f0d2c4", "#fbe6da"]}},
-			{"id": "clara", "name": "Clara", "swatch": "#deaa9a", "ramps": {}},
+			{"id": "clara", "name": "Claire", "swatch": "#deaa9a", "ramps": {}},
 			{"id": "oliva", "name": "Oliva", "swatch": "#c09a74", "ramps": {"plb_base": ["#3a2a22", "#5c4232", "#7a5a40", "#a07a58", "#c09a74", "#d4b08a"]}},
 			{"id": "bronzeada", "name": "Bronzeada", "swatch": "#c88e6c", "ramps": {"plb_base": ["#3a2228", "#5e3530", "#7e4a3c", "#a66a50", "#c88e6c", "#dcaa84"]}},
 			{"id": "morena", "name": "Morena", "swatch": "#a87452", "ramps": {"plb_base": ["#2e1a1e", "#4a2a26", "#643a30", "#87553e", "#a87452", "#c08c66"]}},

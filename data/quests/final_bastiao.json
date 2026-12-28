@@ -53,7 +53,7 @@
 						"label": "Marco do pátio",
 						"lines": [
 							"A carroça gravada estava de costas para o caminho. Virada, a mata ao norte afrouxa.",
-							"Atrás de você, Dona Quitéria larga as rédeas pela primeira vez em muito tempo."
+							"Atrás de você, Dona Quinn larga as rédeas pela primeira vez em muito tempo."
 						]
 					}
 				],
@@ -125,7 +125,7 @@
 						"label": "Carroça vazia",
 						"lines": [
 							"A última pedra resiste. Por baixo dela há terra fresca de quatro dias e um botão de casaco.",
-							"O carreteiro Duarte passou por aqui há uma tarde. Ou há sete anos."
+							"O carreteiro Duncan passou por aqui há uma tarde. Ou há sete anos."
 						]
 					}
 				],
@@ -138,7 +138,7 @@
 			{
 				"type": "talk",
 				"target": "bastiao_bruno_dentro",
-				"target_name": "Lenhador Bruno",
+				"target_name": "Lenhador Bruce",
 				"lines": [
 					"Vim pela roda, com o salvo-conduto do rei e dois machados. Estes troncos eu conheço: são os doentes que a Anciã marcou de vermelho.",
 					"Podre por dentro. Cai para onde a gente mandar. Fique atrás de mim e não ajude, que ajuda é o que mais machuca lenhador."
@@ -151,7 +151,7 @@
 			{
 				"type": "talk",
 				"target": "bastiao_ancia_dentro",
-				"target_name": "Anciã Raiz",
+				"target_name": "Anciã Rowan",
 				"lines": [
 					"Um ano sem machado, você pediu. Olhe para cima: os galhos deram as mãos. Por ali se atravessa sem pisar na pista.",
 					"Pé no nó, não no meio. E peça licença. Não por educação. É que alguns galhos estão dormindo."
@@ -196,7 +196,7 @@
 			{
 				"type": "talk",
 				"target": "bastiao_duarte",
-				"target_name": "Carreteiro Duarte",
+				"target_name": "Carreteiro Duncan",
 				"lines": [
 					"Quatro dias? Comprei este pão agora à tarde. Ponha a mão, ainda está quente. É para o meu menino.",
 					"Tem um cervo na clareira. Carrega sete invernos na cabeça e, quando baixa a galhada, a mata envelhece e fecha. Já vi a pedra dos marcos rachar uma ponta dela.",
@@ -241,7 +241,7 @@
 						"kind": "b_marco",
 						"verb": "Erguer o marco",
 						"lines": [
-							"De pé, este marco mantém o desvio aberto. A Anciã Raiz já disse que fica de vigília, se alguém lhe levar sopa.",
+							"De pé, este marco mantém o desvio aberto. A Anciã Rowan já disse que fica de vigília, se alguém lhe levar sopa.",
 							"Quem ainda estiver fugindo terá por onde vir. Quem estiver só passando também pode se perder."
 						],
 						"reply": [
@@ -264,7 +264,7 @@
 						],
 						"reply": [
 							"Você encosta a galhada na testa do cervo. Ela pega, como enxerto. Ele olha para as famílias, uma por uma, e espera passar a última.",
-							"Atrás de Duarte, a mata se fecha sem barulho."
+							"Atrás de Duncan, a mata se fecha sem barulho."
 						]
 					}
 				]
@@ -311,12 +311,12 @@
 	},
 	"canil_apitos": {
 		"name": "O quinto fogo",
-		"description": "Junte as duas metades da talha no portão do velho canil e solte os batedores que Silvo prendeu.",
+		"description": "Junte as duas metades da talha no portão do velho canil e solte os batedores que Whistler prendeu.",
 		"giver_npc_id": "trilha_bia",
-		"return_to": "Batedora Bia, no portão do canil",
+		"return_to": "Batedora Bea, no portão do canil",
 		"requires": "market_guilda_bastiao_6",
 		"offer": [
-			"Sua metade e a minha. Silvo me ensinou a ronda e assinou a outra ponta no dia em que constou como morto.",
+			"Sua metade e a minha. Whistler me ensinou a ronda e assinou a outra ponta no dia em que constou como morto.",
 			"O ferrolho deste portão tem o feitio de uma talha inteira. O caminho desce por baixo do pátio de treino. Passei anos correndo em cima dele.",
 			"Faltam duas duplas desde ontem. Se ouvir minha voz lá dentro, não abra nada antes de perguntar."
 		],
@@ -325,7 +325,7 @@
 		],
 		"done": [
 			"Quatro de pé. Dois mancam, e um quer voltar para buscar a bota. É bom sinal.",
-			"Silvo está mais para dentro. Ele sabe a minha voz de cor. Aprendeu quando eu ainda gaguejava."
+			"Whistler está mais para dentro. Ele sabe a minha voz de cor. Aprendeu quando eu ainda gaguejava."
 		],
 		"steps": [
 			{
@@ -391,7 +391,7 @@
 							18,
 							42
 						],
-						"label": "Batedora Rute",
+						"label": "Batedora Ruth",
 						"lines": [
 							"“A senha é maçã. Não é? Diga que é maçã.”"
 						]
@@ -403,7 +403,7 @@
 						],
 						"label": "Batedor Ivo",
 						"lines": [
-							"“Ouvi a Bia nos chamar para cá. Era a Bia. Eu juro que era a Bia.”"
+							"“Ouvi a Bea nos chamar para cá. Era a Bea. Eu juro que era a Bea.”"
 						]
 					},
 					{
@@ -449,7 +449,7 @@
 				"type": "choice",
 				"map": "fin_canil_vozes",
 				"target": "trilha_bia",
-				"target_name": "Batedora Bia (O Canil das Vozes)",
+				"target_name": "Batedora Bea (O Canil das Vozes)",
 				"ask": "Os batedores estão soltos",
 				"lines": [
 					"Dois não andam sem apoio. Posso levá-los para cima agora. Ou fico e ajudo você a separar a minha voz da voz dele.",
@@ -468,7 +468,7 @@
 						"id": "ficar",
 						"label": "Fique comigo.",
 						"reply": [
-							"Rute, você manda. Encoste na parede da direita e suba devagar.",
+							"Ruth, você manda. Encoste na parede da direita e suba devagar.",
 							"Fico. Quando ele usar a minha voz, eu grito mais alto."
 						]
 					}
@@ -488,14 +488,14 @@
 	},
 	"final_guilda_bastiao": {
 		"name": "O Canil das Vozes",
-		"description": "Encontre o cofre dos soldos e pare Silvo, o Mestre dos Cães.",
+		"description": "Encontre o cofre dos soldos e pare Whistler, o Mestre dos Cães.",
 		"giver_npc_id": "trilha_bia",
-		"return_to": "Batedora Bia, no portão do canil",
+		"return_to": "Batedora Bea, no portão do canil",
 		"requires": "canil_apitos",
 		"offer": [
-			"Silvo treinou os lobos para trazer as talhas de quem morria na mata. Dava a paga às famílias antes que o intendente cortasse o soldo. Isso era bondade.",
+			"Whistler treinou os lobos para trazer as talhas de quem morria na mata. Dava a paga às famílias antes que o intendente cortasse o soldo. Isso era bondade.",
 			"Depois a última família foi embora, e o dinheiro continuou vindo. Agora ele paga para que certas duplas não voltem. A minha ia conferir as contas.",
-			"Ache o livro de soldos. E ache Silvo."
+			"Ache o livro de soldos. E ache Whistler."
 		],
 		"again": [
 			"A cozinha, a sala dos soldos, o pátio. Nessa ordem. Ele sempre comia antes de fazer conta."
@@ -508,7 +508,7 @@
 			{
 				"type": "talk",
 				"target": "trilha_bia",
-				"target_name": "Batedora Bia (O Canil das Vozes)",
+				"target_name": "Batedora Bea (O Canil das Vozes)",
 				"lines": [
 					"Ele vai pedir para abrir, com a minha voz. Pergunte o que o cozinheiro queimou ontem. Hoje a resposta é: as maçãs.",
 					"Quem errar, feche o postigo na cara. Eu aponto, se der tempo. A porta dos soldos é esta aqui, eu tenho a chave de quem limpava."
@@ -531,7 +531,7 @@
 						],
 						"label": "Lousa da cozinha",
 						"lines": [
-							"“Queimado ontem: as maçãs.” Embaixo, em letra de homem velho: “Bia ia rir.”",
+							"“Queimado ontem: as maçãs.” Embaixo, em letra de homem velho: “Bea ia rir.”",
 							"Atrás da lousa está pendurada a chave da sala dos soldos."
 						]
 					}
@@ -541,7 +541,7 @@
 			},
 			{
 				"type": "use",
-				"text": "Procure os papéis de Silvo na sala dos soldos",
+				"text": "Procure os papéis de Whistler na sala dos soldos",
 				"verb": "Examinar",
 				"kind": "letters",
 				"points": [
@@ -569,10 +569,10 @@
 					10
 				],
 				"mob": "silvo_mestre_caes",
-				"name": "Silvo, o Mestre dos Cães",
+				"name": "Whistler, o Mestre dos Cães",
 				"level": 23,
 				"fight": "res://scripts/finales/silvo_mestre_caes.gd",
-				"text": "Feche o postigo que mente e desarme Silvo"
+				"text": "Feche o postigo que mente e desarme Whistler"
 			},
 			{
 				"type": "decide",
@@ -600,7 +600,7 @@
 							"Algumas não pediram para contar."
 						],
 						"reply": [
-							"Você fecha o livro sem arrancar nada. Silvo olha para a capa. “A letra dela é bonita, a da mulher do Tião. Leiam direito.”"
+							"Você fecha o livro sem arrancar nada. Whistler olha para a capa. “A letra dela é bonita, a da mulher do Tim. Leiam direito.”"
 						]
 					},
 					{
@@ -617,7 +617,7 @@
 							"Alguém terá de responder por elas, e o juiz não gosta de pano."
 						],
 						"reply": [
-							"Você costura as tiras com a linha dos arreios. Silvo segura a lamparina, sem que ninguém peça.",
+							"Você costura as tiras com a linha dos arreios. Whistler segura a lamparina, sem que ninguém peça.",
 							"“Isso eu devia ter feito”, ele diz. “Antes de fazer o resto.”"
 						]
 					}
@@ -628,10 +628,10 @@
 				"target": "market_guilda_bastiao",
 				"target_name": "Mestre da ronda (Bastião do Carvalho)",
 				"lines": [
-					"Pus o livro no balcão, aberto. A primeira a chegar foi a viúva do Tião. Leu o nome dela em voz alta antes que outro lesse.",
+					"Pus o livro no balcão, aberto. A primeira a chegar foi a viúva do Tim. Leu o nome dela em voz alta antes que outro lesse.",
 					"Agora há fila. Trouxeram banco de casa. E ronda, daqui em diante, só se dá baixa com os dois Vigias na minha frente."
 				],
-				"ask": "Trouxe o livro de Silvo",
+				"ask": "Trouxe o livro de Whistler",
 				"reply": "Deixe que falem.",
 				"if": "inteiro"
 			},
@@ -640,11 +640,11 @@
 				"target": "market_guilda_bastiao",
 				"target_name": "Mestre da ronda (Bastião do Carvalho)",
 				"lines": [
-					"O juiz perguntou os nomes quatro vezes. Bia respondeu quatro vezes o que o cozinheiro queimou naqueles dias. Constou em ata.",
+					"O juiz perguntou os nomes quatro vezes. Bea respondeu quatro vezes o que o cozinheiro queimou naqueles dias. Constou em ata.",
 					"Valeu o depoimento dela. E ronda, daqui em diante, só se dá baixa com os dois Vigias na minha frente."
 				],
-				"ask": "Trouxe as contas de Silvo",
-				"reply": "Bia sabe o que faz.",
+				"ask": "Trouxe as contas de Whistler",
+				"reply": "Bea sabe o que faz.",
 				"if": "coberto"
 			}
 		],

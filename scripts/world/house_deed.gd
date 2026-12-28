@@ -4,7 +4,7 @@ extends RefCounted
 ## página de compra (ver "Página por código" em dialogue_panel.gd) e o
 ## texto da placa. As falas ficam em data/dialogues/casas.json.
 
-const LEADERS := {"bastiao": "Rei Aldren", "altarrubra": "Rainha Dália", "porto_bruma": "Rainha Ondina", "solmorto": "Rei Nadir", "fortefrio": "Rainha Astrid"}
+const LEADERS := {"bastiao": "Rei Aldren", "altarrubra": "Rainha Dahlia", "porto_bruma": "Rainha Ondine", "solmorto": "Rei Nadir", "fortefrio": "Rainha Astrid"}
 const CITY_NAMES := {"bastiao": "Bastião do Carvalho", "altarrubra": "Altarrubra", "porto_bruma": "Porto da Bruma", "solmorto": "Solmorto", "fortefrio": "Fortefrio"}
 const COMPASS := ["a leste", "a sudeste", "ao sul", "a sudoeste", "a oeste", "a noroeste", "ao norte", "a nordeste"]
 

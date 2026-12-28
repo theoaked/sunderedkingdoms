@@ -3,7 +3,7 @@
 		"name": "A Sala do Segundo Prato",
 		"description": "Descubra para quem o palácio de Altarrubra manda jantar toda noite pela escada atrás do forno real.",
 		"giver_npc_id": "court_altarrubra",
-		"return_to": "Rainha Dália, Corte das Espigas",
+		"return_to": "Rainha Dahlia, Corte das Espigas",
 		"when": {"any": ["done:trono_8", "done:court_altarrubra_6", "done:trono_memoria"]},
 		"offer": [
 			"Mandei contar o trigo que as três casas devem devolver. A conta não fecha. Toda noite, na hora da ceia, some a mesma medida das despensas das aldeias.",
@@ -42,9 +42,9 @@
 			},
 			{
 				"type": "use", "map": "fin_segundo_prato", "kind": "plates", "verb": "Examinar",
-				"text": "Examine o lugar de Estêvão",
+				"text": "Examine o lugar de Stephen",
 				"points": [
-					{"cell": [25, 19], "label": "Prato com o nome de Estêvão", "lines": ["O nome é novo, riscado há poucas semanas. Puseram a mesa para ele antes que alguém o declarasse morto."]},
+					{"cell": [25, 19], "label": "Prato com o nome de Stephen", "lines": ["O nome é novo, riscado há poucas semanas. Puseram a mesa para ele antes que alguém o declarasse morto."]},
 					{"cell": [27, 19], "kind": "letters", "label": "Pedido debaixo do prato", "lines": [
 						"“A quem ainda serve nesta sala: peço dispensa. O cerco acabou. Os que cercavam morreram, e os que foram cercados também. Digam-me quem precisa assinar.”",
 						"A data é de três dias antes da deposição. Foi procurando a resposta que ele achou o pergaminho do nono templo."]}
@@ -65,8 +65,8 @@
 				]
 			},
 			{
-				"type": "choice", "target": "court_altarrubra", "target_name": "Rainha Dália (Altarrubra)",
-				"text": "Leve o termo do cerco a Dália",
+				"type": "choice", "target": "court_altarrubra", "target_name": "Rainha Dahlia (Altarrubra)",
+				"text": "Leve o termo do cerco a Dahlia",
 				"ask": "O termo do cerco",
 				"lines": [
 					"Então a guerra não acabou porque ninguém assinou o fim. (Ela molha a pena e para.)",
@@ -82,9 +82,9 @@
 	},
 	"final_guilda_altarrubra": {
 		"name": "Os Fornos da Fome",
-		"description": "Desça com Anacleto à cozinha soterrada sob a lavoura do sul e descubra quem pediu um lugar à mesa.",
+		"description": "Desça com Alban à cozinha soterrada sob a lavoura do sul e descubra quem pediu um lugar à mesa.",
 		"giver_npc_id": "anacleto",
-		"return_to": "Anacleto, campo ao sul de Altarrubra",
+		"return_to": "Alban, campo ao sul de Altarrubra",
 		"requires": "market_guilda_altarrubra_6",
 		"offer": [
 			"Ouvi a voz no saco dizer a idade. Seis anos. Minha avó tinha seis anos quando chegou aqui, e contava de uma cozinha debaixo da terra. A gente achava que era febre.",
@@ -108,7 +108,7 @@
 				"points": [
 					{"cell": [22, 6], "kind": "basin", "verb": "Girar a mó", "label": "Moinho de mão", "lines": ["A mó anda leve. Alguém a untou. O trigo-de-cinza que você trouxe vira farinha cinzenta."]},
 					{"cell": [25, 5], "label": "Balança das etiquetas", "lines": ["Em vez de pesos, etiquetas de bronze. Cada nome equilibra um punhado. São quarenta e uma, e a última é a da menina."]},
-					{"cell": [28, 6], "kind": "crate", "verb": "Guardar a massa", "label": "Caixa vazia de Anacleto", "lines": ["Tampa dupla, forrada de cinza. É para isto que servia: a massa atravessa o fogo lá dentro sem queimar."]}
+					{"cell": [28, 6], "kind": "crate", "verb": "Guardar a massa", "label": "Caixa vazia de Alban", "lines": ["Tampa dupla, forrada de cinza. É para isto que servia: a massa atravessa o fogo lá dentro sem queimar."]}
 				]
 			},
 			{
@@ -135,8 +135,8 @@
 				"fight": "res://scripts/finales/padeira_palha.gd", "text": "Enfrente quem guarda as migalhas"
 			},
 			{
-				"type": "choice", "map": "fin_fornos_fome", "target": "anacleto_cozinha", "target_name": "Anacleto (Os Fornos da Fome)",
-				"text": "Fale com Anacleto na cozinha",
+				"type": "choice", "map": "fin_fornos_fome", "target": "anacleto_cozinha", "target_name": "Alban (Os Fornos da Fome)",
+				"text": "Fale com Alban na cozinha",
 				"ask": "O que fazer com as etiquetas?",
 				"lines": [
 					"São quarenta e uma. Cabem todas na caixa. Meu avô dizia que ela esperava uma carga, e eu achei que era semente.",

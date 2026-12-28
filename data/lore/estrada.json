@@ -101,7 +101,7 @@
 		"lines": [
 			"“Botão de cobre no forro do casaco, dois riscos de lima. O de cima diz de onde você saiu. O de baixo diz qual casa lhe deve amparo.”",
 			"“Com o botão e o testemunho de dois companheiros de estrada, qualquer banco das cinco cidades adianta o preço da volta. A conferência é na feira seguinte, diante de uma devota de Aurelia.”",
-			"“Não venda o botão. Não troque. Não jogue dados com ele, Horácio.”"
+			"“Não venda o botão. Não troque. Não jogue dados com ele, Horace.”"
 		]
 	},
 	"botao_cavalos": {
@@ -126,7 +126,7 @@
 		"verb": "Ler",
 		"lines": [
 			"Livro do banco. Ao lado da data da morte há uma segunda data, em letra menor.",
-			"Um morto da batalha se levantou, voltou para casa e achou a mulher vivendo da renda do cofre. Um funcionário quis o dinheiro de volta. A Coveira Ágata levou o morto à audiência. Ele reconheceu a mulher, os filhos, a assinatura e o botão do casaco.",
+			"Um morto da batalha se levantou, voltou para casa e achou a mulher vivendo da renda do cofre. Um funcionário quis o dinheiro de volta. A Coveira Agatha levou o morto à audiência. Ele reconheceu a mulher, os filhos, a assinatura e o botão do casaco.",
 			"De que ia viver? Voltaria à vala, disse, assim que alguém ouvisse sua versão da batalha. O funcionário ouviu. Levou a tarde inteira.",
 			"A família conserva a renda. A coluna ganhou título: “Último comparecimento”."
 		]
@@ -141,7 +141,7 @@
 		"lines": [
 			"Uma lista a cinzel, de baixo para cima, com a letra da Pedreira Olga.",
 			"“Primeira: cheia. Segunda: troll. Terceira: troll. Quarta: troll, com desculpas. Quinta: eu mesma, medi errado. Sexta: troll. Sétima: o filho do troll, a primeira dele.”",
-			"Há espaço até a trigésima. Perto do chão, em letra pequena: “Damásio carregou a pedra-chave de todas. Vinte passos da cozinha.”"
+			"Há espaço até a trigésima. Perto do chão, em letra pequena: “Dominic carregou a pedra-chave de todas. Vinte passos da cozinha.”"
 		]
 	},
 	"pregao_regencia": {
@@ -153,7 +153,7 @@
 		"verb": "Ler",
 		"when": "crown:regencia",
 		"lines": [
-			"“A rainha Dália abandonou Altarrubra. O conde Beltrão de Vilar responde pela coroa até que as casas nomeiem um rei. Quem disser o contrário será ouvido.”",
+			"“A rainha Dahlia abandonou Altarrubra. O conde Bertram de Vilar responde pela coroa até que as casas nomeiem um rei. Quem disser o contrário será ouvido.”",
 			"Um carreteiro respondeu a carvão: “Vi a comitiva passar por aqui. As cortinas estavam abertas. Os assentos, vazios.”",
 			"Outro: “Então quem fugiu?” Ninguém respondeu. A tábua está raspada em volta, de tanto encostarem o ombro para ler."
 		]
@@ -167,7 +167,7 @@
 		"verb": "Ler",
 		"when": "crown:rainha",
 		"lines": [
-			"“Dália, rainha de Altarrubra, pede um décimo da colheita para atravessar o inverno.”",
+			"“Dahlia, rainha de Altarrubra, pede um décimo da colheita para atravessar o inverno.”",
 			"Entre as linhas, com outra pena: “medido depois de separar o grão que volta à terra”.",
 			"O escrivão quis passar a limpo. Ela mandou pregar assim, com a emenda à vista. Embaixo, um carreteiro escreveu a carvão: “Esta tem gente dentro.”"
 		]
@@ -181,7 +181,7 @@
 		"verb": "Ler a tabuleta",
 		"lines": [
 			"Uma roda velha encostada numa pedra, com uma tabuleta.",
-			"“Carreteira Zulmira. Do cais do Porto da Bruma ao Bastião, por Lenhafria. Leva passageiro que ajude a descarregar. Lugar perto da roda, onde sacoleja menos. O eixo está ótimo.”",
+			"“Carreteira Zinnia. Do cais do Porto da Bruma ao Bastião, por Lenhafria. Leva passageiro que ajude a descarregar. Lugar perto da roda, onde sacoleja menos. O eixo está ótimo.”",
 			"Outra letra: “Não está.” Outra: “Faz tempo.” E a dela, por cima das duas: “Quem reclama vai a pé.”"
 		]
 	}

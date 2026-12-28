@@ -1,5 +1,5 @@
 extends "res://tools/check_quest_content.gd"
-## Quem governa Altarrubra: na regência Beltrão ocupa a cadeira do degrau, a
+## Quem governa Altarrubra: na regência Bertram ocupa a cadeira do degrau, a
 ## corte não oferece missões, não vende e não assina escritura; restaurado o
 ## trono, tudo abre no posto 6. E os dois tipos de save antigo.
 ## Godot --headless --path . --script res://tools/check_regencia.gd -- --save-path=<pasta temporária>/ [--shots=<pasta>]
@@ -56,13 +56,13 @@ func _ranks_text() -> String:
 func _regency() -> void:
 	_expect(not story.has_queen() and rep.rank(COURT) == 0, "partida nova: trono vazio, posto 0")
 	var count := _npc("beltrao")
-	_expect(count != null and _npc(COURT) == null, "Beltrão no lugar da rainha")
+	_expect(count != null and _npc(COURT) == null, "Bertram no lugar da rainha")
 	var seat := Vector2i(304, -20)
 	_expect(count != null and grid.world_to_cell(count.position) == seat and not grid.is_walkable(seat), "um degrau abaixo do trono, e a cadeira ocupa a célula")
 	for id: String in CASES:
 		_expect(not log_.is_available(id) and not log_.start_quest(id), "%s fechada" % id)
 	var text := await _page("beltrao")
-	_expect(not _labels().any(func(l: String) -> bool: return l.contains("missão") or l.contains("Missão") or l.contains("Comprar a casa")), "Beltrão não oferece serviço nem casa (%s)" % str(_labels()))
+	_expect(not _labels().any(func(l: String) -> bool: return l.contains("missão") or l.contains("Missão") or l.contains("Comprar a casa")), "Bertram não oferece serviço nem casa (%s)" % str(_labels()))
 	await _press("Quero servir")
 	_expect(panel.lines_label.text.contains("Estamos sem espaços para meros mercenários"), "a recusa do livro")
 	await _shot("regencia_corte")
@@ -72,12 +72,12 @@ func _regency() -> void:
 	_expect(not homes.can_buy("altarrubra") and deed.sign_text("altarrubra").contains("regente"), "escritura fechada, com placa")
 	_expect(not homes.can_buy("bastiao") and deed.sign_text("bastiao").contains("Aldren"), "outras cidades não mudam")
 	text = _ranks_text()
-	_expect(text.contains("Beltrão") and text.contains("Livro fechado") and not text.contains("Dália"), "aba Ranks sem a rainha")
+	_expect(text.contains("Bertram") and text.contains("Livro fechado") and not text.contains("Dahlia"), "aba Ranks sem a rainha")
 	for n in get_nodes_in_group("npc"):
 		if String(n.get_meta("place", "")) == "altarrubra":
 			var page: Dictionary = root.get_node("DialogueDB").get_dialogue(n.dialogue_id)
 			_expect(not " ".join(page.get("lines", [])).to_lower().contains("rainha mandou"), "%s não fala de rainha no trono" % n.npc_id)
-	_expect(log_.is_available("trono_1") and _npc("lia") != null, "Lia espera no forno")
+	_expect(log_.is_available("trono_1") and _npc("lia") != null, "Leah espera no forno")
 	_expect(log_.is_available("market_guilda_altarrubra_1"), "a guilda recebe gente")
 	await _close()
 
@@ -91,26 +91,26 @@ func _stages() -> void:
 	await _shot("regencia_audiencia")
 	log_._state["trono_7"].step = 7
 	await _sync()
-	_expect(_npc("beltrao") != null and _npc("beltrao").dialogue_id == "beltrao_caido_greet", "Beltrão no chão")
+	_expect(_npc("beltrao") != null and _npc("beltrao").dialogue_id == "beltrao_caido_greet", "Bertram no chão")
 	log_._state["trono_7"].step = 9
 	await _sync()
 	_expect(_npc("beltrao") == null and _npc(COURT) == null and grid.is_walkable(Vector2i(304, -20)), "salão sem ninguém")
 	_mark_done("trono_7")
 	log_._state["trono_8"] = {"status": 1, "progress": 0, "step": 5}
 	await _sync()
-	_expect(_npc("lia") == null and not story.has_queen(), "Lia saiu de Trigal; ainda não jurou")
+	_expect(_npc("lia") == null and not story.has_queen(), "Leah saiu de Trigal; ainda não jurou")
 
 func _crowned() -> void:
 	log_._state["trono_8"] = {"status": 2, "progress": 0, "step": 5}
 	await _sync()
-	_expect(_npc(COURT) != null and _npc("beltrao") == null, "Dália no trono")
+	_expect(_npc(COURT) != null and _npc("beltrao") == null, "Dahlia no trono")
 	_expect(not homes.can_buy("altarrubra"), "a casa espera o juramento")
 	_mark_done("trono_8")
 	await _sync()
 	_expect(rep.rank(COURT) == 6 and rep.rank_name(COURT, 6) == "Herói" and is_equal_approx(rep.discount("altarrubra"), 0.15), "Herói, posto 6, com os privilégios")
 	_expect(rep.free_room("altarrubra") and root.get_node("ShopDB").get_shop("rank_" + COURT).stock.size() == rep.stock(COURT).size(), "quarto de graça e tesouro inteiro")
 	_expect(_shops("rank_" + COURT), "o intendente vende")
-	_expect(homes.can_buy("altarrubra") and deed.sign_text("altarrubra").contains("Rainha Dália"), "a casa está à venda, sem exigir os casos")
+	_expect(homes.can_buy("altarrubra") and deed.sign_text("altarrubra").contains("Rainha Dahlia"), "a casa está à venda, sem exigir os casos")
 	_expect(log_.is_available(CASES[0]) and not log_.is_available(CASES[1]), "os casos abrem em ordem")
 	await _page(COURT)
 	_expect(_labels().any(func(l: String) -> bool: return l.contains("Comprar a casa")) and _labels().any(func(l: String) -> bool: return l.contains("Segundo Prato")), "casa e convite na conversa (%s)" % str(_labels()))
@@ -123,7 +123,7 @@ func _crowned() -> void:
 	await _close()
 
 func _old_saves() -> void:
-	# Save anterior, com serviços: Dália reina, posto preservado, lembrança opcional.
+	# Save anterior, com serviços: Dahlia reina, posto preservado, lembrança opcional.
 	log_.deserialize({})
 	_mark_done(CASES[0])
 	_mark_done(CASES[1])
@@ -132,7 +132,7 @@ func _old_saves() -> void:
 	_expect(story.has_queen() and rep.rank(COURT) == 2 and homes.can_buy("altarrubra"), "save antigo com serviços: tudo como estava")
 	_expect(log_.is_available(CASES[2]) and not log_.is_available("trono_1"), "os casos seguem; o trono vazio não volta")
 	await _page(COURT)
-	_expect(_labels().any(func(l: String) -> bool: return l.contains("O tempo em que fui Lia")), "Dália oferece a lembrança (%s)" % str(_labels()))
+	_expect(_labels().any(func(l: String) -> bool: return l.contains("O tempo em que fui Leah")), "Dahlia oferece a lembrança (%s)" % str(_labels()))
 	_mark_done("trono_memoria")
 	_expect(rep.rank(COURT) == 6, "ouvir a história reconhece o Herói")
 	# Save anterior, sem serviços: começa vazio.

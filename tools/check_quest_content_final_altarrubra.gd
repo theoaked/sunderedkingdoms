@@ -12,7 +12,7 @@ func _play(id: String) -> void:
 				_mark_done("court_altarrubra_6")
 			else:
 				log_._state.erase("court_altarrubra_6")
-		# Marcadas à mão, sem sinal: o elenco precisa saber que Dália voltou.
+		# Marcadas à mão, sem sinal: o elenco precisa saber que Dahlia voltou.
 		_open_condition(db.get_quest(id).get("when", ""), id)
 		for r: String in _reqs(id):
 			_mark_done(r)

@@ -31,7 +31,7 @@
 		{
 			"when": "done:court_bastiao_4",
 			"lines": [
-				"[b]Salão das Folhas[/b] · Está escrito: a lei da madeira. Bruno reclamou às nove. A Anciã, às nove e cinco. Sinal de que acertamos ou de que erramos com justiça."
+				"[b]Salão das Folhas[/b] · Está escrito: a lei da madeira. Bruce reclamou às nove. A Anciã, às nove e cinco. Sinal de que acertamos ou de que erramos com justiça."
 			]
 		},
 		{
@@ -74,12 +74,12 @@
 		},
 		{
 			"when": "done:market_guilda_bastiao_6",
-			"thanks": "A caixa está de volta e falta uma metade. Bia levou a dela para o portão velho, acima da estrada do norte. Vá com ela."
+			"thanks": "A caixa está de volta e falta uma metade. Bea levou a dela para o portão velho, acima da estrada do norte. Vá com ela."
 		},
 		{
 			"when": "done:market_guilda_bastiao_5",
 			"lines": [
-				"[b]Vigias do Carvalho[/b] · Um lobo que puxa correia aprendeu com alguém que tem mão. Bia achou os desenhos no canil. Não me pergunte da escala de pagamentos. Ainda."
+				"[b]Vigias do Carvalho[/b] · Um lobo que puxa correia aprendeu com alguém que tem mão. Bea achou os desenhos no canil. Não me pergunte da escala de pagamentos. Ainda."
 			]
 		},
 		{
@@ -189,7 +189,7 @@
 		{
 			"when": "past:canil_apitos:3",
 			"lines": [
-				"Rute e Ivo estão inteiros, ou quase. Diga o que faço com eles."
+				"Ruth e Ivo estão inteiros, ou quase. Diga o que faço com eles."
 			]
 		}
 	],
@@ -346,7 +346,7 @@
 				"!done:court_bastiao_5"
 			],
 			"more": [
-				"Duarte, o das rodas vermelhas, saiu antes de mim. Não o alcancei. Eu sempre alcanço o Duarte."
+				"Duncan, o das rodas vermelhas, saiu antes de mim. Não o alcancei. Eu sempre alcanço o Duncan."
 			]
 		}
 	],
@@ -363,14 +363,14 @@
 				"done:final_court_bastiao",
 				"choice:final_court_bastiao:fechar"
 			],
-			"thanks": "As camisas do pátio têm punho duplo. Ninguém corta assim há séculos. Estou copiando o molde, com licença da Quitéria."
+			"thanks": "As camisas do pátio têm punho duplo. Ninguém corta assim há séculos. Estou copiando o molde, com licença da Quinn."
 		},
 		{
 			"when": [
 				"done:final_guilda_bastiao",
 				"choice:final_guilda_bastiao:coberto"
 			],
-			"thanks": "Bia veio me pedir uma tira de pano que não desbotasse. Não disse para quê. Dei da boa."
+			"thanks": "Bea veio me pedir uma tira de pano que não desbotasse. Não disse para quê. Dei da boa."
 		}
 	],
 	"bastiao_nilo_greet": [
@@ -391,7 +391,7 @@
 		{
 			"when": "done:final_court_bastiao",
 			"more": [
-				"O ferreiro me deixou fazer os pregos da carroça do Zeca. Doze pregos, um torto. Ele quis o torto."
+				"O ferreiro me deixou fazer os pregos da carroça do Zeke. Doze pregos, um torto. Ele quis o torto."
 			]
 		},
 		{
@@ -417,7 +417,7 @@
 				"!done:final_guilda_bastiao"
 			],
 			"more": [
-				"Se ouvir a Batedora Bia chamar do lado de fora, pergunte pela cozinha antes de abrir. Ordem dela."
+				"Se ouvir a Batedora Bea chamar do lado de fora, pergunte pela cozinha antes de abrir. Ordem dela."
 			]
 		}
 	],
@@ -622,7 +622,7 @@
 				"choice:court_bastiao_4:cortar",
 				"!done:final_court_bastiao"
 			],
-			"thanks": "Marquei de vermelho os que podem cair. Bruno respeitou todos e pediu desculpa a um que nem era doente."
+			"thanks": "Marquei de vermelho os que podem cair. Bruce respeitou todos e pediu desculpa a um que nem era doente."
 		},
 		{
 			"when": [
@@ -695,7 +695,7 @@
 	"corvos_pescadora_greet": [
 		{
 			"when": "done:final_guilda_bastiao",
-			"thanks": "Bia passou e perguntou o que o cozinheiro queimou. Respondi: “Pergunte ao peixe.” Ela riu. Era ela."
+			"thanks": "Bea passou e perguntou o que o cozinheiro queimou. Respondi: “Pergunte ao peixe.” Ela riu. Era ela."
 		},
 		{
 			"when": "done:market_guilda_bastiao_3",
@@ -713,7 +713,7 @@
 			"when": "done:market_guilda_bastiao_3",
 			"lines": [
 				"Contei cinco fogos no Bastião, na noite da sua ronda. O rei paga lenha para quatro. Escrevi no livro, a tinta.",
-				"Se quem chama não souber o que o cozinheiro queimou, não abra. Regra da Bia."
+				"Se quem chama não souber o que o cozinheiro queimou, não abra. Regra da Bea."
 			]
 		}
 	],
@@ -746,7 +746,7 @@
 		{
 			"when": "done:final_court_bastiao",
 			"more": [
-				"Duarte veio buscar as duas tábuas que faltaram na conta. Cobrei o preço de quatro dias atrás. Ou de sete anos. Ficou por um pão."
+				"Duncan veio buscar as duas tábuas que faltaram na conta. Cobrei o preço de quatro dias atrás. Ou de sete anos. Ficou por um pão."
 			]
 		},
 		{
@@ -779,7 +779,7 @@
 			"when": [
 				"choice:court_bastiao_4:cortar"
 			],
-			"thanks": "O tronco oco ao lado da casa foi abaixo, com licença assinada. Dormi a noite inteira. As abelhas foram para o telhado do Bruno."
+			"thanks": "O tronco oco ao lado da casa foi abaixo, com licença assinada. Dormi a noite inteira. As abelhas foram para o telhado do Bruce."
 		},
 		{
 			"when": [
@@ -792,7 +792,7 @@
 		{
 			"when": "done:final_court_bastiao",
 			"lines": [
-				"Olhei a carroça do Duarte por baixo. A roda está nova e o eixo tem sete anos de musgo. Trinta anos de estrada e nunca vi isso.",
+				"Olhei a carroça do Duncan por baixo. A roda está nova e o eixo tem sete anos de musgo. Trinta anos de estrada e nunca vi isso.",
 				"Cobrei só a graxa."
 			]
 		},
@@ -802,7 +802,7 @@
 				"!done:final_court_bastiao"
 			],
 			"lines": [
-				"Duarte saiu para o norte com roda minha. Freixo com freixo, tinta vermelha. Se a roda aparecer sem ele, traga para mim. Quero perguntar a ela."
+				"Duncan saiu para o norte com roda minha. Freixo com freixo, tinta vermelha. Se a roda aparecer sem ele, traga para mim. Quero perguntar a ela."
 			]
 		}
 	],
@@ -816,7 +816,7 @@
 		{
 			"when": "choice:court_bastiao_4:cortar",
 			"more": [
-				"Só carrego tronco com marca vermelha da Anciã. Se não tem marca, não sobe. Nem se for o Bruno pedindo."
+				"Só carrego tronco com marca vermelha da Anciã. Se não tem marca, não sobe. Nem se for o Bruce pedindo."
 			]
 		}
 	],

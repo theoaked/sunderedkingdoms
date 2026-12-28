@@ -16,7 +16,7 @@
 		"choices": [{"label": "Até logo.", "action": "close"}]
 	},
 	"honor_guard_porto_bruma_w": {
-		"lines": ["A rainha Ondina conhece cada barco pelo som do casco no cais. Até com essa bruma toda."],
+		"lines": ["A rainha Ondine conhece cada barco pelo som do casco no cais. Até com essa bruma toda."],
 		"choices": [{"label": "Até logo.", "action": "close"}]
 	},
 	"honor_guard_porto_bruma_e": {

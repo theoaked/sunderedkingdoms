@@ -26,7 +26,7 @@
 		"when": "done:court_bastiao_3",
 		"lines": [
 			"Ao pôr do sol, a sombra de cada muda apontou para o mesmo trecho da estrada do norte. As quatro, de quatro portões diferentes.",
-			"A Anciã Raiz ensinou a tirar a direção com uma estaca: finque, risque a sombra, ande para onde ela não deveria ir."
+			"A Anciã Rowan ensinou a tirar a direção com uma estaca: finque, risque a sombra, ande para onde ela não deveria ir."
 		]
 	},
 	"bastiao_pista_corte_4": {
@@ -35,7 +35,7 @@
 		"place": "Bastião do Carvalho",
 		"when": "done:court_bastiao_4",
 		"lines": [
-			"Clara e a Anciã contaram a mesma coisa, cada uma para acusar a outra: no meio da mata há árvores que envelhecem de um dia para o outro.",
+			"Claire e a Anciã contaram a mesma coisa, cada uma para acusar a outra: no meio da mata há árvores que envelhecem de um dia para o outro.",
 			"Aldren mandou escrever a decisão e guardar uma cópia. “Quem for lá dentro vai precisar de quem conhece os troncos. Ou de quem conhece as copas.”"
 		]
 	},
@@ -86,7 +86,7 @@
 		"when": "done:market_guilda_bastiao_3",
 		"lines": [
 			"De cada um dos quatro braseiros se via um quinto clarão, além da paliçada do norte.",
-			"Bia reconheceu o sinal. Era assim que uma patrulha extinta avisava que tinha voltado inteira."
+			"Bea reconheceu o sinal. Era assim que uma patrulha extinta avisava que tinha voltado inteira."
 		]
 	},
 	"bastiao_pista_guilda_4": {
@@ -96,7 +96,7 @@
 		"when": "done:market_guilda_bastiao_4",
 		"lines": [
 			"Os cinco gatilhos das armadilhas são metades de talhas verdadeiras. Você guardou todos.",
-			"No último, o nome de Bia encaixa. A outra metade foi assinada por Silvo, o instrutor que lhe ensinou a ronda. Silvo consta como morto."
+			"No último, o nome de Bea encaixa. A outra metade foi assinada por Whistler, o instrutor que lhe ensinou a ronda. Whistler consta como morto."
 		]
 	},
 	"bastiao_pista_guilda_5": {
@@ -115,7 +115,7 @@
 		"place": "Bastião do Carvalho",
 		"when": "done:market_guilda_bastiao_6",
 		"lines": [
-			"A caixa de talhas voltou ao balcão com tudo dentro. Menos uma: Bia já tinha tirado a dela. “Esta metade fica com quem conhece a trilha. A outra é sua.”",
+			"A caixa de talhas voltou ao balcão com tudo dentro. Menos uma: Bea já tinha tirado a dela. “Esta metade fica com quem conhece a trilha. A outra é sua.”",
 			"Ela espera no portão de treino, do lado de fora da paliçada, logo acima da estrada do norte. As duas metades juntas devem servir no ferrolho."
 		]
 	},
@@ -154,7 +154,7 @@
 			"choice:final_guilda_bastiao:inteiro"
 		],
 		"lines": [
-			"Um pedaço de madeira partido ao comprido. Uma metade traz o nome de Bia. A outra, o seu. Falta o entalhe da volta, porque ainda não saíram.",
+			"Um pedaço de madeira partido ao comprido. Uma metade traz o nome de Bea. A outra, o seu. Falta o entalhe da volta, porque ainda não saíram.",
 			"O livro de soldos ficou uma semana aberto no balcão. As famílias vieram ler o próprio nome em voz alta antes que outro o lesse por elas."
 		]
 	},
@@ -167,8 +167,8 @@
 			"choice:final_guilda_bastiao:coberto"
 		],
 		"lines": [
-			"Um pedaço de madeira partido ao comprido. Uma metade traz o nome de Bia. A outra, o seu. Falta o entalhe da volta, porque ainda não saíram.",
-			"Bia depôs no lugar das viúvas. O juiz perguntou os nomes quatro vezes. Ela respondeu o que o cozinheiro tinha queimado em cada um daqueles dias."
+			"Um pedaço de madeira partido ao comprido. Uma metade traz o nome de Bea. A outra, o seu. Falta o entalhe da volta, porque ainda não saíram.",
+			"Bea depôs no lugar das viúvas. O juiz perguntou os nomes quatro vezes. Ela respondeu o que o cozinheiro tinha queimado em cada um daqueles dias."
 		]
 	}
 }

@@ -145,12 +145,12 @@ Funciona com **teclado + mouse** ou **controle (gamepad)**.
    skills mais altas (ex.: Lâminas → espada enferrujada e armadura de
    couro; Arquearia → arco curto e o Disparo; magia → cajado de carvalho,
    gorro de couro e a Faísca do Vento no clique).
-3. Fale com a **Carreteira Zulmira**, ao lado da estrada. As
+3. Fale com a **Carreteira Zinnia**, ao lado da estrada. As
    [missões do vilarejo](#primeiras-missões-lenhafria) apresentam o jogo e
    terminam com uma carta para o Guarda do Bastião. Nenhuma é obrigatória:
    a estrada sai pelo norte e segue para leste. No Bastião ficam os NPCs da
    cidade (Vendedor, Aldeã, Ferreiro, Curandeira, Guarda,
-   Mestre Arcano e, desde a v7 parte 5, o **Cocheiro Tomé**, da carroça).
+   Mestre Arcano e, desde a v7 parte 5, o **Cocheiro Thomas**, da carroça).
 4. Saindo pelos portões (nas clareiras em volta do Bastião e, mais
    longe, pelo mundo todo): ratos, aranhas, lobos, morcegos, slimes, goblins,
    orcs e trolls animados (andar, atacar, morrer) e, nas dungeons, os
@@ -191,7 +191,7 @@ A tela (só em partida nova) tem três colunas:
 
 | Linha | Opções | Muda |
 |---|---|---|
-| Pele | 6 (Pálida, Clara, Oliva, Bronzeada, Morena, Escura) | o corpo |
+| Pele | 6 (Pálida, Claire, Oliva, Bronzeada, Morena, Escura) | o corpo |
 | Cabelo | 6 (Castanho, Preto, Loiro, Ruivo, Castanho-claro, Grisalho) | o cabelo (aparece quando não há elmo) |
 | Roupa | 5 (Linho, Vermelha, Azul, Verde, Preta) | a túnica e a calça iniciais |
 
@@ -199,7 +199,7 @@ A tela (só em partida nova) tem três colunas:
   inicial"** para ver o boneco com o kit que sai das suas skills.
 - **Teclado/controle**: setas, d-pad ou analógico movem o foco entre os
   quadradinhos; **Enter/Espaço/A** escolhe a cor.
-- A cor padrão de cada linha (Clara, Castanho, Linho) é a arte original.
+- A cor padrão de cada linha (Claire, Castanho, Linho) é a arte original.
 - Itens equipados **não mudam de cor** — só o corpo, o cabelo e a
   túnica/calça. No início a armadura inicial cobre a túnica e o gorro do
   Mago cobre o cabelo, então as cores aparecem pouco até você trocar o
@@ -522,7 +522,7 @@ chefes](#dungeons-e-chefes) e use **F11** até perto da faixa (ou **F12**).
 3. **Vender lendário**: aperte **F8** (15 lendários na mochila), abra uma
    loja e tente vender um: aparece a caixa **"Vender X?"** — `Esc`/`B`
    cancela.
-4. **Carroça**: fale com o **Cocheiro Tomé** (Bastião, perto do portão
+4. **Carroça**: fale com o **Cocheiro Thomas** (Bastião, perto do portão
    leste) → "Quero viajar de carroça." → lista de cidades com o preço (por
    distância). Só aparecem cidades **já visitadas** (a névoa do mapa
    conta). Escolha, a tela escurece e você chega ao cocheiro de lá.
@@ -1580,7 +1580,7 @@ entrando por escada). Visão geral (norte em cima):
 
 ### Lenhafria (onde o jogo começa)
 
-Vilarejo da Floresta com a barraca do Lenhador Bruno, a Moradora Clara e o
+Vilarejo da Floresta com a barraca do Lenhador Bruce, a Moradora Claire e o
 Estábulo do Toco. Os arredores e a estrada até o Bastião têm criaturas de
 nível 1–2, e o **Mato dos Ratos** fica a sudoeste. Quem cai antes de conhecer
 o Bastião renasce aqui. Partidas salvas continuam onde estavam.
@@ -1849,7 +1849,7 @@ você tem algo para entregar a ele.
 | **Curandeira** | Ervas e Poções (todas as poções). Quests "Remédio de ervas", "O amuleto roubado" e "A sombra na caverna" |
 | **Guarda** | Quests "Carta urgente", "Caçada de lobos" e "O Guerreiro da Cripta" |
 | **Mestre Arcano** | Torre Arcana: poções de mana e itens de magia (Cajado de Carvalho, Cajado Arcano, Manto, Chapéu). Explica a árvore de talentos e faz o **reset** dela por ouro |
-| **Cocheiro Tomé** (v7 parte 5) | Carroça para as outras cidades grandes |
+| **Cocheiro Thomas** (v7 parte 5) | Carroça para as outras cidades grandes |
 
 **Há 100 NPCs no mundo.** Além dos moradores das cidades, vilarejos e
 desembarques, você encontra 12 viajantes perto de estradas, acampamentos
@@ -1859,7 +1859,7 @@ em `data/appearance.json`.
 
 | Lugar | Lojas (`data/shops.json`) | Viagem |
 |---|---|---|
-| Altarrubra | Forja Rubra (armas/armaduras de ferro, arcos), Botica do Altar (poções, cajados, mantos) | Cocheiro Bento |
+| Altarrubra | Forja Rubra (armas/armaduras de ferro, arcos), Botica do Altar (poções, cajados, mantos) | Cocheiro Bennett |
 | Porto da Bruma | Arsenal do Cais, Ervas da Maré | Cocheira Ilsa; **Barqueiro Tobias** (barco) |
 | Solmorto | Bigorna do Sol (até Montante de Obsidiana e Arco Longo), Alquimia das Dunas (até Cajado do Necromante e Manto Sombrio) | Cameleiro Rashid |
 | Fortefrio | Forja do Gelo Eterno (Couraça de Obsidiana, Cota do Patrulheiro…), Runas de Fortefrio | Trenzeira Inga |
@@ -1896,11 +1896,11 @@ primeiro lugar. O destaque dourado fica salvo com a partida.
 
 | Missão | Com quem | O que apresenta |
 |---|---|---|
-| O eixo partido | Carreteira Zulmira | Andar, conversar e interagir |
-| Dentes na carga | Carreteira Zulmira | Equipar, travar a mira, atacar e saquear |
-| Fôlego e juízo | Moradora Clara | Poção, habilidade e talento |
-| Cauda também é moeda | Lenhador Bruno | Vender e comprar |
-| A carta de Lenhafria | Carreteira Zulmira | Haras, mapa e a viagem até o Guarda do Bastião |
+| O eixo partido | Carreteira Zinnia | Andar, conversar e interagir |
+| Dentes na carga | Carreteira Zinnia | Equipar, travar a mira, atacar e saquear |
+| Fôlego e juízo | Moradora Claire | Poção, habilidade e talento |
+| Cauda também é moeda | Lenhador Bruce | Vender e comprar |
+| A carta de Lenhafria | Carreteira Zinnia | Haras, mapa e a viagem até o Guarda do Bastião |
 
 O objetivo mostra o botão do teclado e o do controle. O que você já fez conta
 na hora.
@@ -1945,21 +1945,21 @@ pedida. O diário indica a quem entregar e onde encontrar essa pessoa.
 
 | Onde procurar | Quem procurar | Objetivo |
 |---|---|---|
-| Bastião do Carvalho, a nordeste da praça | Costureira Lia | Reunir 4 Sedas de Aranha |
-| Trigal Cinzento | Camponesa Rosa | Derrotar 5 Goblins Pardos |
-| Porto da Bruma | Escrivã Alda | Recuperar 4 Bolsas Roubadas dos Bandoleiros |
+| Bastião do Carvalho, a nordeste da praça | Costureira Leah | Reunir 4 Sedas de Aranha |
+| Trigal Cinzento | Camponesa Rose | Derrotar 5 Goblins Pardos |
+| Porto da Bruma | Escrivã Ada | Recuperar 4 Bolsas Roubadas dos Bandoleiros |
 | Solmorto | Tecelã Nara | Reunir 4 Bandagens de Múmia |
 | Fortefrio | Boticária Saga | Reunir 3 porções de Gel Congelado |
-| A oeste do Coração da Cratera | Astrônoma Íris | Derrotar o Coração da Estrela Caída |
+| A oeste do Coração da Cratera | Astrônoma Iris | Derrotar o Coração da Estrela Caída |
 
 ### A lore no mundo: trono vazio, dez finais e crônicas
 
-- **Altarrubra começa sem rainha.** O Conde Beltrão governa, e a corte não abre
-  missões nem tesouro. A história começa com **Lia**, na fila do caldo de
+- **Altarrubra começa sem rainha.** O Conde Bertram governa, e a corte não abre
+  missões nem tesouro. A história começa com **Leah**, na fila do caldo de
   **Trigal Cinzento**, e tem oito partes. No fim dela, a rainha volta e você já
   recebe o posto máximo da corte. A guilda de Altarrubra funciona desde o início.
-- **Saves antigos** que já serviram a rainha continuam com ela no trono; Dália
-  conta a história de Lia numa missão opcional.
+- **Saves antigos** que já serviram a rainha continuam com ela no trono; Dahlia
+  conta a história de Leah numa missão opcional.
 - **Dez finais**: entregue a sexta missão de uma corte ou guilda e fale de novo com
   quem a deu. Cada final tem masmorra própria, um chefe que se vence com a mecânica
   da sala, e uma decisão que muda pessoas e falas da cidade.
@@ -2187,7 +2187,7 @@ corrigido na v7 parte 2).
 - **Veículos**: toda parada de viagem tem carroça, trenó ou barco; os das cidades e
   dos portos têm desenho próprio.
 - **Oficina de Duna Partida**: o Coureiro Baltar atende em Duna Partida, a
-  leste de Solmorto; Davi assumiu o balcão do Bastião. As seis ampliações de
+  leste de Solmorto; David assumiu o balcão do Bastião. As seis ampliações de
   dez espaços (até 80) valem em qualquer oficina. Com 80 espaços, Baltar
   oferece *O bolso que engoliu a estrada*: a Bolsa das Mil Dobras, saque
   garantido do Barão Corvo, rende +20 espaços permanentes uma única vez.
