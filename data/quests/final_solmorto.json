@@ -233,6 +233,10 @@
 			{
 				"type": "decide",
 				"map": "fin_chancelaria",
+				"cell": [
+					32,
+					10
+				],
 				"label": "O direito à vala",
 				"text": "Decida com Nadir de quem é a água da vala",
 				"lines": [
@@ -577,6 +581,10 @@
 			{
 				"type": "decide",
 				"map": "fin_odres",
+				"cell": [
+					28,
+					7
+				],
 				"label": "O julgamento do Tesoureiro",
 				"text": "Decida quem julga o Tesoureiro",
 				"lines": [
