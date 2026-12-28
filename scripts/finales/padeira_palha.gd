@@ -33,7 +33,6 @@ func shelters() -> Array:
 func on_start() -> void:
 	for i in TABLES.size():
 		var p := add_point(center + TABLES[i], "cups", "Liberar uma porção", "Mesa baixa", _on_table.bind(i))
-		p.hide()
 		_tables.append(p)
 	_close(3)
 	say("Ela varre tudo para o cofre. Abrigue-se atrás das mesas baixas!")
@@ -50,7 +49,7 @@ func _close(portions: int) -> void:
 	_served.clear()
 	_back = 0.0
 	_next = 1.5
-	_hide_tables()
+	_clear_tables()
 	_drop_ember()
 
 func _drop_ember() -> void:
@@ -59,9 +58,10 @@ func _drop_ember() -> void:
 		_ember.queue_free()
 	_ember = null
 
-func _hide_tables() -> void:
+## Vazias até a próxima varrida: as mesas ficam à vista, são o abrigo.
+func _clear_tables() -> void:
 	for p: QuestPoint in _tables:
-		p.hide()
+		p.spend()
 
 func on_tick(delta: float) -> void:
 	if is_shielded():
@@ -85,7 +85,7 @@ func on_tick(delta: float) -> void:
 ## A vassoura varre a sala inteira, menos atrás das mesas.
 func _sweep() -> void:
 	_sweeping = true
-	_hide_tables()
+	_clear_tables()
 	var safe := shelters()
 	var cells: Array = []
 	for y in range(arena.position.y, arena.end.y):
@@ -103,7 +103,6 @@ func _swept() -> void:
 	for i in _tables.size():
 		if not i in _served:
 			_tables[i].rearm()
-			_tables[i].show()
 	say("A vassoura passou. Libere uma porção!")
 
 func _on_table(_p: QuestPoint, i: int) -> void:
@@ -112,7 +111,7 @@ func _on_table(_p: QuestPoint, i: int) -> void:
 	_served.append(i)
 	_fed += 1
 	# Uma porção por varrida: a próxima vem logo.
-	_hide_tables()
+	_clear_tables()
 	_next = minf(_next, 1.0)
 	if _fed < _need:
 		say("Ouve-se mastigar. Faltam %d." % (_need - _fed))

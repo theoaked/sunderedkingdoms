@@ -203,6 +203,188 @@
 		},
 		{
 			"cell": [
+				14,
+				18
+			],
+			"kind": "cups"
+		},
+		{
+			"cell": [
+				14,
+				23
+			],
+			"kind": "cups"
+		},
+		{
+			"cell": [
+				19,
+				18
+			],
+			"kind": "cups"
+		},
+		{
+			"cell": [
+				19,
+				23
+			],
+			"kind": "cups"
+		},
+		{
+			"cell": [
+				24,
+				18
+			],
+			"kind": "cups"
+		},
+		{
+			"cell": [
+				24,
+				23
+			],
+			"kind": "cups"
+		},
+		{
+			"cell": [
+				13,
+				20
+			],
+			"kind": "seat"
+		},
+		{
+			"cell": [
+				17,
+				22
+			],
+			"kind": "seat"
+		},
+		{
+			"cell": [
+				21,
+				22
+			],
+			"kind": "seat"
+		},
+		{
+			"cell": [
+				25,
+				20
+			],
+			"kind": "seat"
+		},
+		{
+			"cell": [
+				9,
+				34
+			],
+			"kind": "seat"
+		},
+		{
+			"cell": [
+				12,
+				34
+			],
+			"kind": "seat"
+		},
+		{
+			"cell": [
+				40,
+				4
+			],
+			"kind": "oven"
+		},
+		{
+			"cell": [
+				46,
+				4
+			],
+			"kind": "oven"
+		},
+		{
+			"cell": [
+				39,
+				17
+			],
+			"kind": "oven"
+		},
+		{
+			"cell": [
+				46,
+				17
+			],
+			"kind": "oven"
+		},
+		{
+			"cell": [
+				20,
+				8
+			],
+			"kind": "sacks"
+		},
+		{
+			"cell": [
+				23,
+				9
+			],
+			"kind": "sacks"
+		},
+		{
+			"cell": [
+				34,
+				23
+			],
+			"kind": "sacks"
+		},
+		{
+			"cell": [
+				41,
+				23
+			],
+			"kind": "sacks"
+		},
+		{
+			"cell": [
+				26,
+				30
+			],
+			"kind": "sacks"
+		},
+		{
+			"cell": [
+				43,
+				30
+			],
+			"kind": "sacks"
+		},
+		{
+			"cell": [
+				18,
+				36
+			],
+			"kind": "sacks"
+		},
+		{
+			"cell": [
+				5,
+				8
+			],
+			"kind": "sacks"
+		},
+		{
+			"cell": [
+				27,
+				40
+			],
+			"kind": "candles"
+		},
+		{
+			"cell": [
+				41,
+				40
+			],
+			"kind": "candles"
+		},
+		{
+			"cell": [
 				34,
 				38
 			],

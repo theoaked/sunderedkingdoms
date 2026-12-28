@@ -3,7 +3,7 @@
 		"altarrubra_lia": {"native": true, "layers": ["pl_npc_villager_plains"]},
 		"altarrubra_beltrao": {"native": true, "layers": ["pl_npc_leather_altarrubra"]},
 		"altarrubra_velho": {"native": true, "layers": ["pl_npc_merchant_snow"]},
-		"altarrubra_quiteria": {"native": true, "layers": ["pl_npc_villager_snow"]},
+		"altarrubra_quiteria": {"native": true, "layers": ["pl_npc_healer_plains"]},
 		"altarrubra_filho": {"native": true, "layers": ["pl_npc_merchant_plains"]},
 		"altarrubra_juiz": {"native": true, "layers": ["pl_npc_mage_trainer"]},
 		"altarrubra_capelao": {"native": true, "layers": ["pl_npc_healer"]},

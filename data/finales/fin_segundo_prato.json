@@ -282,6 +282,146 @@
 			],
 			"kind": "sacks",
 			"when": "done:final_court_altarrubra"
+		},
+		{
+			"cell": [
+				20,
+				29
+			],
+			"kind": "cups"
+		},
+		{
+			"cell": [
+				22,
+				29
+			],
+			"kind": "plates"
+		},
+		{
+			"cell": [
+				24,
+				29
+			],
+			"kind": "cups"
+		},
+		{
+			"cell": [
+				28,
+				29
+			],
+			"kind": "cups"
+		},
+		{
+			"cell": [
+				30,
+				29
+			],
+			"kind": "plates"
+		},
+		{
+			"cell": [
+				32,
+				29
+			],
+			"kind": "cups"
+		},
+		{
+			"cell": [
+				21,
+				27
+			],
+			"kind": "seat"
+		},
+		{
+			"cell": [
+				24,
+				27
+			],
+			"kind": "seat"
+		},
+		{
+			"cell": [
+				28,
+				27
+			],
+			"kind": "seat"
+		},
+		{
+			"cell": [
+				31,
+				27
+			],
+			"kind": "seat"
+		},
+		{
+			"cell": [
+				17,
+				5
+			],
+			"kind": "candles"
+		},
+		{
+			"cell": [
+				17,
+				11
+			],
+			"kind": "candles"
+		},
+		{
+			"cell": [
+				34,
+				5
+			],
+			"kind": "candles"
+		},
+		{
+			"cell": [
+				34,
+				11
+			],
+			"kind": "candles"
+		},
+		{
+			"cell": [
+				40,
+				40
+			],
+			"kind": "sacks"
+		},
+		{
+			"cell": [
+				41,
+				40
+			],
+			"kind": "sacks"
+		},
+		{
+			"cell": [
+				21,
+				42
+			],
+			"kind": "basin"
+		},
+		{
+			"cell": [
+				4,
+				38
+			],
+			"kind": "sacks"
+		},
+		{
+			"cell": [
+				41,
+				30
+			],
+			"kind": "sacks"
+		},
+		{
+			"cell": [
+				30,
+				18
+			],
+			"kind": "seat"
 		}
 	],
 	"entrance": {
