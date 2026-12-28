@@ -211,7 +211,8 @@ func _talk(npc_id: String, map := "overworld") -> bool:
 
 ## Fecha a conversa e as pistas que vierem atrás dela.
 func _close() -> void:
-	for i in 12:
+	# Missões prévias dadas como feitas trazem várias pistas de uma vez.
+	for i in 80:
 		if panel.visible:
 			panel._close()
 		await process_frame

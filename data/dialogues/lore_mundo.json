@@ -833,61 +833,6 @@
 			}
 		]
 	},
-	"folk_runner_altarrubra": {
-		"lines": [
-			"Cera vermelha é da corte, barbante é da guilda. Carta com os dois eu entrego correndo e não fico para ver."
-		],
-		"choices": [
-			{
-				"label": "Até logo.",
-				"action": "close"
-			}
-		]
-	},
-	"folk_grower_altarrubra": {
-		"lines": [
-			"Na última ceifa os de Sólvia levam pão e os de Maelgoth queimam a palha. Encontram-se na frente da guilda e ninguém dá passagem."
-		],
-		"choices": [
-			{
-				"label": "Até logo.",
-				"action": "close"
-			}
-		]
-	},
-	"folk_baker_altarrubra": {
-		"lines": [
-			"O primeiro pão da colheita é de quem estiver passando. Já dei a um cobrador de impostos. Ele chorou, o que é bom para a massa."
-		],
-		"choices": [
-			{
-				"label": "Até logo.",
-				"action": "close"
-			}
-		]
-	},
-	"folk_watch_altarrubra": {
-		"lines": [
-			"A corte fica no lado oeste. Aqui se jura diante de Aurelia. Diga o seu nome devagar, que alguém vai ter de decorar."
-		],
-		"choices": [
-			{
-				"label": "Até logo.",
-				"action": "close"
-			}
-		]
-	},
-	"folk_patrol_altarrubra": {
-		"lines": [
-			"Das catacumbas vem batida de noite. Batemos de volta duas vezes, por educação. Três é provocação."
-		],
-		"choices": [
-			{
-				"label": "Até logo.",
-				"action": "close"
-			}
-		]
-	},
 	"folk_runner_porto_bruma": {
 		"lines": [
 			"Dois livros no Paço: os barcos que chegaram e os que deviam ter chegado. O segundo já calçou a mesa. Hoje a mesa é que calça o livro."
