@@ -1,5 +1,5 @@
 {
-	"_doc": "Encontros ao acaso nas estradas e cidades (scripts/world/road_events.gd). place: road | city. weight: chance por período. min_level: nível do jogador. hostile: não acontece com pouca vida nem em terras muito acima do jogador. bed: precisa de beira de estrada livre. text: falas; lista = sorteia uma. {gold}, {name}, {place}, {low} e {high} são trocados na hora.",
+	"_doc": "Encontros ao acaso nas estradas e cidades (scripts/world/road_events.gd). place: road | city. weight: chance por período. min_level: nível do jogador. hostile: não acontece com pouca vida nem em terras muito acima do jogador. bed: precisa de beira de estrada livre. text: falas; lista = sorteia uma. Na lista, {when, text} só vale com a condição (ver scripts/globals/story.gd). {gold}, {name}, {place}, {low} e {high} são trocados na hora.",
 	"patrol": {
 		"place": "road", "name": "Patrulha",
 		"weight": {"manha": 10, "tarde": 10, "noite": 8},
@@ -46,7 +46,15 @@
 		"text": {
 			"hail": ["Mercadoria de longe! Preço de perto!", "Panela, poção e pano, freguês!"],
 			"greet": ["Parei só para a mula descansar. Aproveite, que amanhã já estou noutro reino.", "O que falta na sua mochila sobra na minha carroça."],
-			"news": "Na estrada se ouve de tudo. Dizem que de noite uma luz azul chama os andarilhos para fora do caminho. Uns voltam ricos. Outros não voltam."
+			"news": [
+				"Na estrada se ouve de tudo. Dizem que de noite uma luz azul chama os andarilhos para fora do caminho. Uns voltam ricos. Outros não voltam.",
+				"Em Vau Sereno há uma mesa onde qualquer um confere os próprios pesos. Passei longe. Meus pesos são tímidos.",
+				"Uma banca em Vau Sereno compra papel usado a preço de embrulho. Vendi uma carta de amor. Voltou com a gramática corrigida.",
+				"Costure um botão de cobre no casaco. Em Cruz das Viúvas fazem os riscos. Se a estrada ganhar, alguém paga a sua volta.",
+				"Se precisa de razão, a porta do oeste. Se precisa de companhia, a do norte. Vale nas cinco cidades. Se precisa de panela, a minha.",
+				{"when": "crown:regencia", "text": "Em Altarrubra dizem que a rainha fugiu. Vendi fita a um cocheiro da comitiva. Ele jura que levou uma carruagem vazia."},
+				{"when": "crown:rainha", "text": "Altarrubra tem rainha de novo. O tapete do trono ficou com a marca de uma cadeira. Ela não deixa trocar."}
+			]
 		}
 	},
 	"wounded": {
@@ -67,8 +75,15 @@
 		"place": "road", "name": "Peregrinos",
 		"weight": {"manha": 9, "tarde": 6, "noite": 1},
 		"text": {
-			"hail": ["Que a estrela caia longe de você.", "Um passo, uma prece."],
-			"greet": "Vamos de santuário em santuário pedindo que nenhuma outra estrela caia. Uma esmola ajuda a encher a panela, e a prece é de graça.",
+			"hail": ["Que a estrela caia longe de você.", "Um passo, uma prece.", "Oito deuses, oito santuários. O resto é bolha."],
+			"greet": [
+				"Vamos de santuário em santuário pedindo que nenhuma outra estrela caia. Uma esmola ajuda a encher a panela, e a prece é de graça.",
+				"Levamos a Sólvia o pão da primeira fornada. Já demos metade pelo caminho. Ela vai entender, foi ela que mandou.",
+				"Prometi a Vaelen ir a pé até o mar se o meu irmão voltasse. Voltou de carroça, o desgraçado. E eu a pé.",
+				"Somos de Maelgoth. Acompanhamos a fumaça de quem não tem parente. Alguém precisa dizer “podem ir”.",
+				"Vamos jurar diante de Aurelia. Eu, ele e a sogra. A sogra é a testemunha. Decora tudo.",
+				"Os monges de Kaelor pagam por nome de quem morreu em Pedrabrasa. Pagam com sopa. Minha avó lembrava de três."
+			],
 			"alms": "Que suas feridas fechem e seu passo seja leve.",
 			"bye": "Rezaremos por você do mesmo jeito."
 		}
@@ -153,7 +168,17 @@
 			"contracts": "[b]Guilda.[/b] No quadro de hoje: {name}.",
 			"quest": "[b]Recado.[/b] {name} procura quem resolva um assunto: “{quest}”.",
 			"boss": "[b]Feito.[/b] {name} não assombra mais ninguém. Quem conta diz que foi obra de uma pessoa só.",
-			"star": "[b]Céu.[/b] Os sábios seguem de olho na cratera do nordeste. Ninguém deve chegar perto sem preparo."
+			"star": "[b]Céu.[/b] Os sábios seguem de olho na cratera do nordeste. Ninguém deve chegar perto sem preparo.",
+			"talk": [
+				"[b]Feira.[/b] A Mesa das Medidas está posta em Vau Sereno. Traga o seu peso, a sua régua e a sua coragem.",
+				"[b]Inquisição dos Oito.[/b] Paga-se por livro sem autor. Quem souber o autor também será recebido.",
+				"[b]Cruz das Viúvas.[/b] Botão de cobre no forro, dois riscos de lima. Não viaje sem dizer quem deve buscar você.",
+				"[b]Kaelor.[/b] Os monges ainda recebem nomes de quem morreu em Pedrabrasa. Aceitam apelido.",
+				{"when": "crown:regencia", "text": "[b]Altarrubra.[/b] O conde Beltrão responde pela coroa até a escolha de um rei. A escolha foi adiada. De novo."},
+				{"when": "crown:rainha", "text": "[b]Altarrubra.[/b] A rainha Dália recebe às terças, no trono. Leve a conta feita: ela refaz na sua frente."},
+				{"when": "choice:star_9:dormir", "text": "[b]Céu.[/b] Procura-se gente de voz baixa para o turno da noite, na cratera. Paga-se em sopa e silêncio."},
+				{"when": "choice:star_9:partir", "text": "[b]Céu.[/b] Há uma estrela a mais perto do Arado. A Astrônoma Íris pede que ninguém lhe dê nome sem falar com ela."}
+			]
 		}
 	},
 	"musician": {

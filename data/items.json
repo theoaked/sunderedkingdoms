@@ -697,7 +697,7 @@
 	"legend_starfall": {
 		"name": "Espadão da Queda Estelar",
 		"description": "Forjado do ferro do próprio meteoro. Cada golpe cai como uma estrela: fogo, cinza e a vida do inimigo passando para você.",
-		"lore": "A cratera ainda está quente mil anos depois. Algo lá embaixo quer esta espada de volta.",
+		"lore": "A cratera ainda está quente, centenas de anos depois. Algo lá embaixo quer esta espada de volta.",
 		"type": "weapon",
 		"rarity": "legendary",
 		"biome": "cataclysm",
@@ -1142,7 +1142,7 @@
 	},
 	"sun_relic": {
 		"name": "Relíquia Solar",
-		"description": "Disco dourado de um templo esquecido, morno como o sol do meio-dia. Na mão oposta, dá Grande Cura, Bênção e Círculo de Cura enquanto estiver equipada.",
+		"description": "Disco dourado de um templo antigo de Sólvia, morno como o sol do meio-dia. Na mão oposta, dá Grande Cura, Bênção e Círculo de Cura enquanto estiver equipada.",
 		"type": "focus",
 		"value": 650,
 		"stack": false,

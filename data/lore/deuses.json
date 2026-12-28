@@ -1,0 +1,315 @@
+{
+	"vulkor_tenaz": {
+		"title": "A tenaz do cego",
+		"category": "deuses",
+		"place": "Estrada da Mina dos Anões",
+		"cell": [102, 57],
+		"kind": "anvil",
+		"verb": "Examinar",
+		"lines": [
+			"Uma bigorna gasta, com uma venda de pano pendurada no chifre. Está escrito: “Para Vulkor, que não precisa dela.”",
+			"Um aprendiz perguntou como um deus cego examina a cor do ferro. O mestre mandou que ele fechasse os olhos, segurasse a peça com a tenaz e esperasse. Na terceira martelada, o rapaz sentiu pelo cabo que o metal cedia.",
+			"Quem passa põe a venda e bate três vezes. O meio da bigorna está fundo como um prato."
+		]
+	},
+	"vulkor_martelo": {
+		"title": "O martelo na soleira",
+		"category": "deuses",
+		"place": "Estrada de Fortefrio",
+		"cell": [73, -196],
+		"kind": "ore",
+		"verb": "Examinar",
+		"lines": [
+			"Um martelo deitado sobre três pedras, o cabo virado para o sul.",
+			"Quando a terra treme, a gente do norte diz que Vulkor errou a bigorna. Quem tem martelo em casa deita-o na soleira naquela noite. É para o Ferreiro Cego achar o caminho de volta tateando.",
+			"Nenhuma casa daqui caiu num tremor. Os pedreiros dizem que é por causa dos pedreiros."
+		]
+	},
+	"vulkor_erros": {
+		"title": "A pedra dos erros",
+		"category": "deuses",
+		"place": "Borda da cratera",
+		"cell": [530, -168],
+		"kind": "tablet",
+		"verb": "Ler",
+		"lines": [
+			"Quando as primeiras lascas de metal estelar chegaram às forjas, os mestres pediram aos aprendizes que ficassem na sala enquanto eles erravam. Fazia gerações que ninguém via um mestre errar.",
+			"“Água: rachou. Óleo: rachou e cheirou mal. Urina de bode: não conte à minha mulher. Areia: quase.” Uma linha por erro, com a data e o dedo perdido.",
+			"A última é nova, com a letra da Artífice Runa: “Café: rachou. O café também.”"
+		]
+	},
+	"solvia_fornada": {
+		"title": "A primeira fornada",
+		"category": "deuses",
+		"place": "Estrada de Trigal Cinzento",
+		"cell": [241, -70],
+		"kind": "oven",
+		"verb": "Olhar dentro",
+		"lines": [
+			"Forno de beira de estrada, com o nome de Sólvia riscado numa telha. A primeira fornada depois da colheita é de quem estiver passando.",
+			"“Pegue. Se o seu filho estiver longe, alguém está fazendo o mesmo por ele.”",
+			"Há meio pão embrulhado num pano. Junto, um bilhete de outra letra: “O meu voltou. Deixei a massa pronta para o próximo.”"
+		]
+	},
+	"solvia_oferenda": {
+		"title": "De quem é a oferenda",
+		"category": "deuses",
+		"place": "Estrada de Solmorto",
+		"cell": [79, 99],
+		"kind": "basin",
+		"verb": "Examinar",
+		"lines": [
+			"Uma bacia de cobre com moedas, um colar de criança e um dente de leite. Sobre ela, uma chama de Sólvia que alguém protege do vento com três tijolos.",
+			"Uma curandeira de outra fé entrou no templo e fechou a ferida de um menino com a mão. A mãe deixou o colar junto ao leito. O templo não soube se podia guardar. A curandeira não quis levar.",
+			"Faz onze anos. A bacia mudou de lugar quatro vezes. Ninguém tirou nada."
+		]
+	},
+	"solvia_leitos": {
+		"title": "Regra dos leitos",
+		"category": "deuses",
+		"place": "Estrada de Ponte Quebrada",
+		"cell": [267, 30],
+		"kind": "tablet",
+		"verb": "Ler",
+		"lines": [
+			"“Febris do lado da janela. Tosse do lado da porta. Troque o lençol antes de rezar, porque Sólvia espera e o lençol não.”",
+			"“Ferva a água. Se perguntarem por quê, diga que a Chama Serena gosta.”",
+			"A tábua é de antes da magia. As irmãs ainda a copiam sem mudar uma palavra. Uma delas acrescentou embaixo: “Mão que brilha também se lava.”"
+		]
+	},
+	"maelgoth_licenca": {
+		"title": "Licença para voltar",
+		"category": "deuses",
+		"place": "Campo dos Ossos",
+		"cell": [542, 189],
+		"kind": "brazier",
+		"verb": "Examinar",
+		"lines": [
+			"Na cremação de Maelgoth os parentes acompanham a fumaça com os olhos. Quando o vento a desfaz, a pessoa mais velha da família diz: “Podem ir.” Antes disso ninguém vai embora, nem com chuva.",
+			"Neste braseiro ardeu um capitão. O vento parou três dias. A tia dele tinha noventa anos e uma cadeira.",
+			"Riscado na borda: “Podem ir. E tragam sopa da próxima vez.”"
+		]
+	},
+	"maelgoth_poco": {
+		"title": "As piras longe do poço",
+		"category": "deuses",
+		"place": "Estrada de Poço Amargo",
+		"cell": [-31, 161],
+		"kind": "tablet",
+		"verb": "Ler",
+		"lines": [
+			"“Pira a duzentos passos da água. Duzentos do coveiro, que é baixo. Nunca do lado de onde vem o vento.”",
+			"Os sacerdotes de Maelgoth mediam isso com corda, muito antes de alguém saber por que a praga gostava de poço. Os padres dos outros deuses achavam que era superstição. Bebiam do mesmo poço e achavam baixo.",
+			"A corda ainda está aqui, enrolada. Tem duzentos nós."
+		]
+	},
+	"maelgoth_voz": {
+		"title": "Quem está chamando",
+		"category": "deuses",
+		"place": "Entrada das Catacumbas",
+		"cell": [298, 46],
+		"kind": "candles",
+		"verb": "Examinar",
+		"lines": [
+			"Velas grossas, de promessa. Cada uma tem um nome riscado e, embaixo, uma palavra que o morto costumava dizer.",
+			"Os fiéis de Maelgoth sabem que a alma sobe com a fumaça. Então vieram as noites em que alguém chamava do outro lado da pedra, com a voz certa e o apelido certo.",
+			"Se a alma já tinha partido, quem estava chamando? O sacerdote daqui dá sempre a mesma resposta: “Não abra para descobrir. Pergunte uma coisa que só vocês dois sabiam.”"
+		]
+	},
+	"aurelia_nomes": {
+		"title": "O marco das testemunhas",
+		"category": "deuses",
+		"place": "Estrada da Cruz das Viúvas",
+		"cell": [420, 48],
+		"kind": "tablet",
+		"verb": "Ler",
+		"lines": [
+			"Onze nomes em pedra. O tratado que eles ouviram já ninguém sabe qual era.",
+			"O sacerdote de Aurelia que presidia um acordo decorava o nome de cada testemunha. Se um rei faltasse à palavra, elas eram chamadas a repetir em praça pública o que tinham ouvido.",
+			"O sétimo nome é “Bento, que estava só passando”. O sacerdote anotou assim mesmo. Quem ouviu, ouviu."
+		]
+	},
+	"aurelia_elmos": {
+		"title": "Elmos no chão",
+		"category": "deuses",
+		"place": "Estrada do Forte",
+		"cell": [528, 112],
+		"kind": "banner",
+		"verb": "Examinar",
+		"lines": [
+			"Uma bandeira de rendição e nove elmos enfileirados, com as viseiras abertas.",
+			"Descobriu-se um dia que um morto pode levar uma mensagem, reconhecer o soberano e repetir com perfeição um juramento que alguém o obrigou a fazer. Desde então, antes de aceitar uma rendição, alguns comandantes mandam os emissários tirarem o elmo.",
+			"Aurelia não tem nada contra os mortos. Só quer saber quem está dando a palavra."
+		]
+	},
+	"vaelen_consulta": {
+		"title": "O preço de uma manhã",
+		"category": "deuses",
+		"place": "Estrada do Porto",
+		"cell": [546, 17],
+		"kind": "book",
+		"verb": "Ler",
+		"lines": [
+			"Livro de consultas de um sacerdote de Vaelen, preso por uma corrente.",
+			"“Mercador de lã: quando parto? Resposta: depois de amanhã. Cobrei doze.” “Mercador de sal: quando parto? Resposta: ontem. Cobrei vinte.” “Noivo: quando parto? Não cobrei.”",
+			"As páginas de baixo são só vento, onda e voo de ave, gerações de letra miúda. Era isso que se pagava: alguém ter olhado para o mar todos os dias, mesmo nos dias sem pergunta."
+		]
+	},
+	"vaelen_sinal": {
+		"title": "O sinal sem legenda",
+		"category": "deuses",
+		"place": "Costa da bruma",
+		"cell": [628, 45],
+		"kind": "notice",
+		"verb": "Ler",
+		"lines": [
+			"Carta costeira pregada numa tábua. Três trechos de mar têm um sinal que não está na legenda.",
+			"Antes, um vento contrário durava até o cair da tarde. Agora pode durar até o navio rival sair do porto. O sinal quer dizer: “Aqui a previsão falha, e não é culpa de Vaelen.”",
+			"Alguém escreveu a lápis: “De quem é?” Embaixo, seis letras diferentes responderam: “Você sabe.” Nenhuma assinou."
+		]
+	},
+	"sylvara_voz": {
+		"title": "A voz dos lenhadores",
+		"category": "deuses",
+		"place": "Trilha dos Corvos",
+		"cell": [-72, -66],
+		"kind": "totem",
+		"verb": "Examinar",
+		"lines": [
+			"Um rosto talhado num toco, a boca aberta. Dentro dela alguém pôs terra e um dente de machado.",
+			"Nas cidades muradas dizem que Sylvara rouba a voz dos lenhadores e chama os companheiros mata adentro. Na mata dizem outra coisa: quem se perde grita, quem procura grita, e a floresta só devolve.",
+			"Todo mundo concorda numa regra. Se ouvir seu nome depois do escuro, responda com o nome de outra pessoa."
+		]
+	},
+	"sylvara_mapa": {
+		"title": "De próprio punho",
+		"category": "deuses",
+		"place": "Estrada da Aldeia do Musgo",
+		"cell": [48, -48],
+		"kind": "tablet",
+		"verb": "Ler",
+		"lines": [
+			"Quando os goblins vieram, os senhores que cortavam árvore alheia precisaram pedir ajuda aos caçadores da mata.",
+			"O primeiro guia cobrou uma moeda de prata e o direito de desenhar, de próprio punho, a fronteira no mapa do senhor. Desenhou devagar. Quando chegou ao rio, o senhor já tinha perdido duas serrarias.",
+			"Conta-se que ele devolveu a prata. “Isso era para a tinta.”"
+		]
+	},
+	"noctis_sentenca": {
+		"title": "O espaço raspado",
+		"category": "deuses",
+		"place": "Estrada de Altarrubra",
+		"cell": [294, 5],
+		"kind": "letters",
+		"verb": "Ler",
+		"lines": [
+			"Maço de sentenças antigas, embrulhado em lona. Boticários, observadores do céu, um homem que fazia pólvora. Todos condenados por feitiçaria, séculos antes de existir feitiço.",
+			"Em cada folha há uma linha igual: “Culpado de dar ouvidos a ______”. O nome foi raspado com lâmina. A mesma mão cansada raspou todas.",
+			"Os devotos de Noctis deixam as folhas onde alguém possa achá-las. Uma neta escreveu na última: “Ele só fazia remédio para tosse.”"
+		]
+	},
+	"noctis_segredo": {
+		"title": "Três maneiras de guardar",
+		"category": "deuses",
+		"place": "Estrada de Duna Partida",
+		"cell": [220, 214],
+		"kind": "idol",
+		"verb": "Examinar",
+		"lines": [
+			"Um ídolo com um véu de vidro diante do rosto. De frente, vê-se você. De lado, vê-se ele.",
+			"“Guarda-se um segredo por lealdade. Guarda-se por medo. E guarda-se por não saber quanto vale.” Os espiões de Noctis tinham carinho especial pelo terceiro tipo. Pagavam o jantar dessa gente.",
+			"Na base há moedas, um botão e a conta de uma taverna. Dois jantares, sobremesa e uma pergunta: “O que é que a senhora viu, mesmo?”"
+		]
+	},
+	"noctis_ceu": {
+		"title": "Um lugar para deitar",
+		"category": "deuses",
+		"place": "Estrada de Lareira Velha",
+		"cell": [219, -193],
+		"kind": "bench",
+		"verb": "Deitar",
+		"lines": [
+			"Um banco comprido, de deitar, com a cabeceira para o norte. Quem se deita vê um pedaço certo do céu.",
+			"Os observadores de Noctis vinham aqui no escuro, um por noite, e contavam as mesmas estrelas. Quando dois davam números diferentes, voltavam os dois.",
+			"No encosto há marcas de contagem de gente que nunca se encontrou. A última diz: “Uma a mais do que ontem. Confira.”"
+		]
+	},
+	"kaelor_soma": {
+		"title": "A soma dos Oito",
+		"category": "deuses",
+		"place": "Santuário de Kaelor",
+		"cell": [356, -67],
+		"kind": "book",
+		"verb": "Ler",
+		"lines": [
+			"Despesas dos templos, copiadas de um livro que se perdeu em Pedrabrasa. Oito colunas, oito deuses. Azeite, telha, vela, vinho para o vigia.",
+			"Vulkor gastou mais em carvão. Sólvia, em lençol. Noctis deixou a coluna em branco e pagou assim mesmo.",
+			"Embaixo está o total. A soma das oito colunas não chega a ele. A falta se repete em todas as páginas e paga, com exatidão, a manutenção de mais um templo.",
+			"Na margem, quarenta copistas escreveram a mesma coisa: “Conferir.”"
+		]
+	},
+	"kaelor_dividas": {
+		"title": "Estimado e temido",
+		"category": "deuses",
+		"place": "Estrada de Trigal Cinzento",
+		"cell": [287, -29],
+		"kind": "tablet",
+		"verb": "Ler",
+		"lines": [
+			"“Da lua nova conte onze dias e semeie. Da assinatura conte noventa e pague.”",
+			"Os monges de Kaelor sabiam as duas contas. Os camponeses os estimavam pela primeira. Os nobres os temiam pela segunda. Na feira, davam-lhes nabo de graça e lugar ruim à mesa.",
+			"Embaixo há um calendário de pedra. Alguém marcou um dia de colheita com três riscos e a palavra “casou”."
+		]
+	},
+	"kaelor_norte": {
+		"title": "Antes que a noite acabe",
+		"category": "deuses",
+		"place": "Estrada da Aldeia da Nevasca",
+		"cell": [5, -147],
+		"kind": "candles",
+		"verb": "Examinar",
+		"lines": [
+			"Uma prateleira de osso com doze velas curtas e uma comprida.",
+			"No norte, o Relojoeiro de Osso não conta horas, conta quem falta chegar. Quem sai com neve acende uma das curtas. Quem volta apaga. A comprida fica para a noite mais longa do ano, quando se leem os nomes.",
+			"Uma das curtas foi acesa tantas vezes que virou um toco, do mesmo dono. Está apagada. Ele sempre volta."
+		]
+	},
+	"deuses_nove_pedras": {
+		"title": "O altar de nove lados",
+		"category": "deuses",
+		"place": "Planície ao sul de Trigal",
+		"cell": [232, -38],
+		"kind": "nine_altar",
+		"verb": "Examinar",
+		"lines": [
+			"Um altar redondo no meio do campo. Cada lado tem um sinal: martelo, chama, cinza, laço, onda, folha, véu, ampulheta.",
+			"Você dá a volta contando e chega a nove. O último lado não tem sinal. Foi picado, lixado e picado de novo.",
+			"Nos outros cresce musgo. Neste, não. Alguém ainda vem limpar, e deixa o pano dobrado em cima."
+		]
+	},
+	"deuses_rima": {
+		"title": "A conta das crianças",
+		"category": "deuses",
+		"place": "Estrada do Moinho do Enforcado",
+		"cell": [464, -44],
+		"kind": "hopscotch",
+		"verb": "Examinar",
+		"lines": [
+			"Pedras de amarelinha pintadas na laje e um boneco de pano esquecido no céu.",
+			"“Ferro, pão, cinza e mão dada, / maré, mata e noite calada, / conta o osso, conta bem: / sai do jogo quem não vem.”",
+			"É assim que se tira a sorte por aqui: um verso para cada deus. A roda tem nove casas. Quando se pergunta para que serve a última, as crianças dizem que ali não se pisa. A avó delas dizia o mesmo."
+		]
+	},
+	"inquisicao_edital": {
+		"title": "Edital da Inquisição dos Oito",
+		"category": "deuses",
+		"place": "Estrada de Vau Sereno",
+		"cell": [353, -77],
+		"kind": "notice",
+		"verb": "Ler",
+		"lines": [
+			"“Entreguem-se: livro sem autor, instrumento sem ofício, altar sem nome. Paga-se por folha. O portador não precisa explicar.”",
+			"“O portador que explicar receberá visita.”",
+			"Embaixo há dois carimbos e um rabisco de criança. Alguém acrescentou, com boa letra: “E se o livro tiver razão?” Já tentaram arrancar essa parte. Saiu um pedaço da tábua."
+		]
+	}
+}

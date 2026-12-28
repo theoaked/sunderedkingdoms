@@ -1,0 +1,106 @@
+{
+	"dois_sinos": {
+		"title": "Dois sinos",
+		"category": "costumes",
+		"place": "Moinho do Enforcado",
+		"cell": [519, -23],
+		"kind": "bell",
+		"verb": "Examinar",
+		"lines": [
+			"Dois sinos na mesma trave, um claro e um rouco.",
+			"Toda criança dos Reinos aprende a diferença cedo. O claro chama para a feira. O rouco avisa que alguma coisa saiu da mata.",
+			"Uma tábua embaixo explica a quem é de fora: “Se tocarem os dois, é o Tião que bebeu.”"
+		]
+	},
+	"quem_ergue": {
+		"title": "Quem ergue a carroça",
+		"category": "costumes",
+		"place": "Estrada do Porto",
+		"cell": [505, 61],
+		"kind": "wreck",
+		"verb": "Examinar",
+		"lines": [
+			"Uma carroça tombada e desvirada tantas vezes que alguém já deixou aqui a alavanca.",
+			"Costume da estrada: se a carroça tombar, pergunte primeiro aos passageiros. Vale a pena. Às vezes há entre eles alguém capaz de erguê-la com uma mão.",
+			"Também é costume não perguntar onde a pessoa aprendeu, nem oferecer dinheiro. Oferece-se o lugar perto da roda."
+		]
+	},
+	"fogo_de_mao": {
+		"title": "Fogo de mão, só lá fora",
+		"category": "costumes",
+		"place": "Estrada de Trigal Cinzento",
+		"cell": [210, -97],
+		"kind": "sacks",
+		"verb": "Ler o aviso",
+		"lines": [
+			"Aviso pintado em sacos de palha, repetido em três línguas e um desenho:",
+			"“Quem acende fogo sem pederneira, faça o favor de não gesticular dentro do celeiro.”",
+			"Os velhos ofícios encontraram lugar ao lado da magia. A magia ainda está procurando lugar ao lado da palha."
+		]
+	},
+	"vento_vela": {
+		"title": "O vento não costura",
+		"category": "costumes",
+		"place": "Costa do Porto da Bruma",
+		"cell": [585, 79],
+		"kind": "net",
+		"verb": "Examinar",
+		"lines": [
+			"Uma vela esticada para remendo, com três agulhas espetadas e um dedal de osso.",
+			"Mesmo um homem capaz de chamar o vento precisa de quem saiba remendar o pano. As remendeiras da costa sabem disso e cobram dobrado dele.",
+			"Numa ponta há um remendo em forma de peixe. É para o vento rir e errar a força, dizem. Funciona com capitães também."
+		]
+	},
+	"pergunta_do_dia": {
+		"title": "O que o cozinheiro queimou",
+		"category": "costumes",
+		"place": "Trilha dos Corvos",
+		"cell": [-93, -77],
+		"kind": "campfire",
+		"verb": "Examinar",
+		"lines": [
+			"Uma panela de fundo preto pendurada num galho, à vista de quem vem do Vau dos Corvos.",
+			"Desde que uma pescadora ouviu um peixe lhe desejar bom dia, os batedores não confiam mais em chamado de ave. Quem chega à noite responde a uma pergunta que muda a cada manhã.",
+			"A de hoje está na panela. Feijão. Parece que era feijão."
+		]
+	},
+	"brasa_no_bolso": {
+		"title": "Brasa no bolso",
+		"category": "costumes",
+		"place": "Estrada de Lareira Velha",
+		"cell": [257, -179],
+		"kind": "brazier",
+		"verb": "Examinar",
+		"lines": [
+			"Um pote de barro forrado de cinza, com uma brasa viva dentro e uma pinça ao lado.",
+			"Quem sai de Lareira Velha leva uma brasa. Quem chega a este marco troca a sua, que já esfria, por uma nova. A de lá vem dormir aqui e acorda amanhã no bolso de outro.",
+			"Ninguém sabe dizer qual brasa saiu de qual casa. A Velha Ingrid sabe. Ela pergunta por elas pelo nome."
+		]
+	},
+	"primeiro_gole": {
+		"title": "O primeiro gole",
+		"category": "costumes",
+		"place": "Estrada de Solmorto",
+		"cell": [116, 178],
+		"kind": "cups",
+		"verb": "Examinar",
+		"lines": [
+			"Três copos emborcados sobre um pano. O quarto está de pé, com dois dedos de água.",
+			"No deserto o primeiro gole do odre é de quem vier depois. Bebe-se do segundo em diante. Quem encontra o copo cheio bebe e enche de novo, nem que seja com o que sobrar.",
+			"Na borda do copo há marca de muitas bocas e nenhum trinco."
+		]
+	},
+	"tire_o_chapeu": {
+		"title": "Tire o chapéu",
+		"category": "costumes",
+		"place": "Mata do Musgo",
+		"cell": [93, -92],
+		"kind": "hat_tree",
+		"verb": "Examinar",
+		"lines": [
+			"Uma muda amarrada a uma vara. Na vara, um chapéu de palha.",
+			"Na Aldeia do Musgo planta-se uma árvore pela pessoa que não vai vê-la crescer. Quem passa anos depois, e a encontra grande, tira o chapéu. Não é reza. É educação.",
+			"O chapéu da vara é da plantadora. Ela tirou primeiro."
+		]
+	}
+}

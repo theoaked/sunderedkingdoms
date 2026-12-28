@@ -903,6 +903,8 @@ class Herald extends Street:
 			lines.append(text("star"))
 		else:
 			lines.append(text("boss", {"name": MobDB.get_mob(fallen[GameClock.day() % fallen.size()]).name}))
+		var talk := tellings("talk")
+		lines.append(talk[GameClock.day() % talk.size()])
 		return {"lines": lines, "choices": [{"label": "Obrigado pelas notícias.", "action": "close"}]}
 
 	func _from_here(quest: String) -> bool:

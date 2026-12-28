@@ -42,7 +42,7 @@
 			}
 		},
 		"cataclysm": {
-			"name": "Cratera da Estrela Caída",
+			"name": "Cratera do Cataclismo",
 			"level": [70, 100],
 			"bands": {
 				"pass": { "level": [70, 76], "tier": 5 },
@@ -160,7 +160,7 @@
 		{ "cell": [-75, 207], "r": 4, "kind": "oasis" }
 	],
 	"crater": {
-		"name": "Cratera da Estrela Caída",
+		"name": "Cratera do Cataclismo",
 		"center": [585, -200],
 		"radius": 79,
 		"ring": 11,
@@ -427,7 +427,7 @@
 		"quest": "inicio_eixo",
 		"title": "A estrada para o Bastião",
 		"lines": [
-			"Três dias de carroça desde o sul, com a promessa de trabalho no Bastião do Carvalho. No terceiro, à vista dos telhados de Lenhafria, o eixo partiu.",
+			"No cais do Porto da Bruma, antes de perguntarem seu nome, já lhe atiraram uma ponta de corda. Depois foram três dias de carroça, com a promessa de trabalho no Bastião do Carvalho. No terceiro, à vista dos telhados de Lenhafria, o eixo partiu.",
 			"Ninguém se machucou. A carga rolou para o mato e a Carreteira Zulmira já está xingando a estrada em voz alta. ({key:move})"
 		]
 	},

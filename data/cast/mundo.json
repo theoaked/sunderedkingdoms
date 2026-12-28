@@ -1,0 +1,126 @@
+{
+	"vau_constanca": {
+		"npc": "vau_constanca",
+		"name": "Devota Constança",
+		"look": "mundo_devota",
+		"dialogue": "vau_constanca_greet",
+		"cell": [384, -112]
+	},
+	"vau_fausto": {
+		"npc": "vau_fausto",
+		"name": "Examinador Fausto",
+		"look": "mundo_examinador",
+		"dialogue": "vau_fausto_greet",
+		"cell": [376, -100]
+	},
+	"vau_brites": {
+		"npc": "vau_brites",
+		"name": "Examinadora Brites",
+		"look": "mundo_examinadora",
+		"dialogue": "vau_brites_greet",
+		"cell": [382, -101]
+	},
+	"vau_simao": {
+		"npc": "vau_simao",
+		"name": "Papeleiro Simão",
+		"look": "mundo_papeleiro",
+		"dialogue": "vau_simao_greet",
+		"cell": [370, -108]
+	},
+	"vau_teofilo": {
+		"npc": "vau_teofilo",
+		"name": "Teófilo da Caixa",
+		"look": "mundo_caixa",
+		"dialogue": "vau_teofilo_greet",
+		"cell": [396, -108]
+	},
+	"ponte_venancio": {
+		"npc": "ponte_venancio",
+		"name": "Banqueiro Venâncio",
+		"look": "mundo_banqueiro",
+		"dialogue": "ponte_venancio_greet",
+		"cell": [237, 81]
+	},
+	"cruz_emerencia": {
+		"npc": "cruz_emerencia",
+		"name": "Costureira Emerência",
+		"look": "mundo_costureira",
+		"dialogue": "cruz_emerencia_greet",
+		"cell": [469, 61]
+	},
+	"ossos_plinio": {
+		"npc": "ossos_plinio",
+		"name": "Escrivão Plínio",
+		"look": "mundo_escrivao",
+		"dialogue": "ossos_plinio_greet",
+		"cell": [562, 201]
+	},
+	"kaelor_eusebio": {
+		"npc": "kaelor_eusebio",
+		"name": "Monge Eusébio",
+		"look": "mundo_monge",
+		"dialogue": "kaelor_eusebio_greet",
+		"cell": [353, -63]
+	},
+	"cinzas_baldo": {
+		"npc": "cinzas_baldo",
+		"name": "Guia Baldo",
+		"look": "mundo_guia",
+		"dialogue": "cinzas_baldo_greet",
+		"cell": [511, -202]
+	},
+	"uivos_jurema": {
+		"npc": "uivos_jurema",
+		"name": "Intérprete Jurema",
+		"look": "mundo_interprete",
+		"dialogue": "uivos_jurema_greet",
+		"cell": [88, -74]
+	},
+	"presa_ruca": {
+		"npc": "presa_ruca",
+		"name": "Rucá",
+		"look": "mundo_presa",
+		"dialogue": "presa_ruca_greet",
+		"cell": [-47, -98],
+		"when": {
+			"any": [
+				"active:mundo_tres_nomes",
+				"done:mundo_tres_nomes"
+			]
+		}
+	},
+	"toco_casca": {
+		"npc": "toco_casca",
+		"name": "Vó Casca",
+		"look": "mundo_toco",
+		"dialogue": "toco_casca_greet",
+		"cell": [79, 78],
+		"when": {
+			"any": [
+				"active:mundo_tres_nomes",
+				"done:mundo_tres_nomes"
+			]
+		}
+	},
+	"uivos_acertador": {
+		"npc": "uivos_acertador",
+		"name": "Três-Dedos",
+		"look": "mundo_uivos",
+		"dialogue": "uivos_acertador_greet",
+		"cell": [104, -49],
+		"when": {
+			"any": [
+				"active:mundo_tres_nomes",
+				"done:mundo_tres_nomes"
+			]
+		}
+	},
+	"cranio_ancia": {
+		"npc": "cranio_ancia",
+		"name": "Anciã do Crânio Branco",
+		"look": "mundo_ancia",
+		"dialogue": "cranio_ancia_greet",
+		"cell": [406, 205],
+		"when": "done:escorpiao_white_skull"
+	}
+}

@@ -1,0 +1,12 @@
+{
+	"mundo_recibo_moldes": {
+		"title": "Recibo dos moldes",
+		"category": "pista",
+		"when": "done:mundo_contas",
+		"lines": [
+			"O Monge Eusébio dobrou um papel dentro da sua recompensa. É cópia de um recibo de fundição, mais velha que o mosteiro.",
+			"“Recebi dos templos o pagamento por nove moldes de medalha, entregues e conferidos.” Seguem os nomes, um por linha. Oito se leem. Na outra linha a faca passou tantas vezes que furou o papel.",
+			"Embaixo, a letra de Eusébio: “O ferreiro não era copista. E recebeu pelos nove.”"
+		]
+	}
+}

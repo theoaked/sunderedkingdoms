@@ -1,0 +1,138 @@
+{
+	"presa_cacada": {
+		"title": "Quem caçou por último",
+		"category": "tribos",
+		"place": "Acampamento Presa-Rubra",
+		"cell": [-37, -94],
+		"kind": "spear",
+		"verb": "Examinar",
+		"lines": [
+			"Uma lança fincada, com uma fita vermelha ainda úmida.",
+			"No Presa-Rubra, quem recebe um emissário é o responsável pela última caçada. A fita diz quem é. Muda de mão toda semana, às vezes duas vezes no mesmo dia.",
+			"Um embaixador do Bastião veio três vezes conversar com o chefe. Falou com três pessoas diferentes. Voltou dizendo que o chefe mudava de rosto."
+		]
+	},
+	"toco_ocas": {
+		"title": "As famílias das árvores ocas",
+		"category": "tribos",
+		"place": "Clã do Toco Podre",
+		"cell": [75, 81],
+		"kind": "hollow",
+		"verb": "Examinar",
+		"lines": [
+			"Uma árvore oca com a entrada varrida. Dentro, uma fileira de potes de barro tampados com cera e uma cadeira do tamanho de uma criança.",
+			"No Toco Podre a passagem não se pede ao mais forte. Pede-se às famílias que guardam as árvores ocas. São elas que sabem qual vai cair, qual tem abelha e em qual nasceu alguém.",
+			"O tronco está gasto na altura da mão. É onde se bate antes de entrar."
+		]
+	},
+	"uivos_cortes": {
+		"title": "Contas de sangue",
+		"category": "tribos",
+		"place": "Totem dos Uivos",
+		"cell": [108, -53],
+		"kind": "tally",
+		"verb": "Examinar",
+		"lines": [
+			"Um tronco coberto de cortes aos pares. De um lado, o nome de quem devia. Do outro, o de quem recebeu.",
+			"O Totem dos Uivos não é aldeia de ninguém. É onde grupos diferentes se juntam para acertar reparações de sangue. Enquanto a conta está aberta, os dois lados comem da mesma panela.",
+			"O último par é de ontem. Embaixo, alguém pendurou duas facas amarradas uma na outra."
+		]
+	},
+	"musgo_avo": {
+		"title": "A avó da caçadora",
+		"category": "tribos",
+		"place": "Estrada da Aldeia do Musgo",
+		"cell": [85, -82],
+		"kind": "tablet",
+		"verb": "Ler",
+		"lines": [
+			"Regra dos intérpretes da Aldeia do Musgo, riscada em casca:",
+			"“Não traduza toda senhora da mata por Sylvara.”",
+			"Fizeram isso uma vez, diante de uma velha caçadora. Ela passou o resto da visita perguntando por que o rei da floresta prestava culto à avó dela.",
+			"Outra mão acrescentou: “A avó gostou. Mandou perguntar quando é a festa.”"
+		]
+	},
+	"mapa_vigias": {
+		"title": "A mesma tinta vermelha",
+		"category": "tribos",
+		"place": "Estrada do Bastião",
+		"cell": [28, -31],
+		"kind": "notice",
+		"verb": "Ler",
+		"lines": [
+			"Cópia do mapa dos Vigias do Carvalho. Três manchas da mesma tinta: Presa-Rubra, Toco Podre, Totem dos Uivos.",
+			"Para um carroceiro que escolhe onde passar a noite, basta. Para um enviado do rei Aldren, é uma péssima carta de apresentação.",
+			"Na margem: “Ofereci sal no segundo, porque deu certo no primeiro. Estou escrevendo de cima de uma árvore.”"
+		]
+	},
+	"mapa_tres_nomes": {
+		"title": "Um mapa com três nomes",
+		"category": "tribos",
+		"place": "Estrada do Bastião",
+		"cell": [23, -29],
+		"kind": "notice",
+		"verb": "Ler",
+		"when": [
+			"done:mundo_tres_nomes",
+			"choice:mundo_tres_nomes:nomes"
+		],
+		"lines": [
+			"Mapa novo dos Vigias, com a letra da Intérprete Jurema. No lugar das manchas vermelhas há três nomes e três desenhos pequenos: um saco de sal, um pote de mel, uma mão aberta.",
+			"Um carroceiro escreveu: “E onde é que eu durmo?”",
+			"Ela respondeu no mesmo dia: “Pergunte. É o que eles também fazem.”"
+		]
+	},
+	"chacais_aviso": {
+		"title": "Onde não acampar",
+		"category": "tribos",
+		"place": "Estrada do Oásis da Viúva",
+		"cell": [40, 223],
+		"kind": "notice",
+		"verb": "Ler",
+		"lines": [
+			"Tábua de caravana, atualizada a cada viagem.",
+			"“Chacais: levantaram o acampamento para o oeste. Atacam quem dorme em roda, porque a roda não vê as próprias costas. Durmam em fila, encostados numa pedra.”",
+			"“Não perseguem quem deixa um odre para trás. Não é tributo. Eles também atravessam.”",
+			"Embaixo, a conta de odres deixados este mês. São onze. E a de caravanas que chegaram: doze."
+		]
+	},
+	"lua_estacas": {
+		"title": "Onze pessoas, cem lugares",
+		"category": "tribos",
+		"place": "Tendas da Lua Seca",
+		"cell": [255, 152],
+		"kind": "banner",
+		"verb": "Examinar",
+		"lines": [
+			"Uma estaca com o fio de Zafir ainda enrolado. A tenda cobre metade da duna.",
+			"Eram onze quando ele fincou as estacas e cortou pano para cem. Segundo Zafir, é o tamanho certo para uma casa onde se pretende discutir a paz. Os dois lados sempre trazem parentes.",
+			"As caravanas perguntam quem conduz a vigília antes de entrar. Hoje é uma menina de doze anos. Ela leva muito a sério."
+		]
+	},
+	"cranio_limite": {
+		"title": "A pedra do limite",
+		"category": "tribos",
+		"place": "Terras do Crânio Branco",
+		"cell": [402, 203],
+		"kind": "altar",
+		"verb": "Examinar",
+		"lines": [
+			"Uma pedra chata, da altura de um banco. De um lado, a areia tem marca de bota. Do outro, de pé descalço. Em cima cabem presentes, e nunca mais de um.",
+			"A anciã do Crânio Branco prefere conversar aqui. Dali se veem os homens dos dois lados e se escuta a água chacoalhar nos odres.",
+			"Quem vai discutir a posse de um poço deve saber quanta água o outro ainda tem para voltar."
+		]
+	},
+	"cranio_copo": {
+		"title": "A abertura da grade",
+		"category": "tribos",
+		"place": "Estrada da Vila Escorpião",
+		"cell": [390, 170],
+		"kind": "cups",
+		"verb": "Examinar",
+		"lines": [
+			"Um copo de barro da cisterna de Solmorto, com um crânio branco pintado no fundo. Só se vê quando se bebe tudo.",
+			"Um vigia perguntou se a primeira água do turno valia também para gente do clã. Na manhã seguinte alargaram a abertura da grade por onde se passa o copo. Cabia uma mão adulta. O trinco continuou fora do alcance.",
+			"O clã devolveu o copo assim. Ninguém decidiu ainda se é agradecimento."
+		]
+	}
+}

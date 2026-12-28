@@ -1,0 +1,100 @@
+{
+	"npcs": {
+		"mundo_devota": {
+			"native": true,
+			"layers": [
+				"pl_npc_healer_plains"
+			]
+		},
+		"mundo_examinador": {
+			"native": true,
+			"layers": [
+				"pl_npc_mage_trainer_altarrubra"
+			]
+		},
+		"mundo_examinadora": {
+			"native": true,
+			"layers": [
+				"pl_npc_traveler_altarrubra"
+			]
+		},
+		"mundo_papeleiro": {
+			"native": true,
+			"layers": [
+				"pl_npc_traveler_porto_bruma"
+			]
+		},
+		"mundo_caixa": {
+			"native": true,
+			"layers": [
+				"pl_npc_traveler_fortefrio"
+			]
+		},
+		"mundo_banqueiro": {
+			"native": true,
+			"layers": [
+				"pl_npc_innkeeper_altarrubra"
+			]
+		},
+		"mundo_costureira": {
+			"native": true,
+			"layers": [
+				"pl_npc_grower_altarrubra"
+			]
+		},
+		"mundo_escrivao": {
+			"native": true,
+			"layers": [
+				"pl_npc_innkeeper_porto_bruma"
+			]
+		},
+		"mundo_monge": {
+			"native": true,
+			"layers": [
+				"pl_npc_mage_trainer_plains"
+			]
+		},
+		"mundo_guia": {
+			"native": true,
+			"layers": [
+				"pl_npc_traveler_solmorto"
+			]
+		},
+		"mundo_interprete": {
+			"native": true,
+			"layers": [
+				"pl_npc_traveler_bastiao"
+			]
+		},
+		"mundo_ancia": {
+			"native": true,
+			"layers": [
+				"pl_npc_healer_desert"
+			]
+		},
+		"mundo_presa": {
+			"native": true,
+			"layers": [
+				"pl_mob_tribal_warrior"
+			]
+		},
+		"mundo_toco": {
+			"native": true,
+			"layers": [
+				"pl_mob_goblin"
+			]
+		},
+		"mundo_uivos": {
+			"native": true,
+			"layers": [
+				"pl_mob_tribal_shaman"
+			]
+		},
+		"mundo_jonas": {
+			"native": true,
+			"layers": [
+				"pl_mob_skeleton"
+			]
+		}
+	}
+}

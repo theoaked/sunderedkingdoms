@@ -7,7 +7,7 @@
 		"requires": "three_mute_runes",
 		"offer": [
 			"O zumbido das runas não parou. Olhe esta taça: a água treme no mesmo ritmo, dia e noite. Como um coração.",
-			"Caíram lascas da estrela na floresta. Junte três e durma com elas debaixo do travesseiro, numa cama de verdade. Depois me conte."
+			"Há lascas da estrela na floresta, mudas há centenas de anos. Mudas até agora. Junte três e durma com elas debaixo do travesseiro, numa cama de verdade. Depois me conte."
 		],
 		"done": [
 			"Cinco vozes e um coração. Escrevi tudo. Os antigos chamavam isso de Batida.",
@@ -408,6 +408,7 @@
 		"giver_npc_id": "cratera_iris",
 		"return_to": "Astrônoma Íris, cratera",
 		"requires": "star_5",
+		"when": "crown:rainha",
 		"offer": [
 			"Medi. A cada noite a batida encurta um sopro. Ela acorda no próximo inverno, ou no próximo mês. Meu instrumento discorda de si mesmo.",
 			"Preciso de cinco reinos segurando o céu. Só você entrou nos cinco salões. Peça."
