@@ -159,7 +159,7 @@ func _mill() -> void:
 	var step: Dictionary = log_.objective("trono_4")
 	_expect(step.type == "defend", "ataque ao moinho")
 	var c := Vector2i(int(step.cell[0]), int(step.cell[1]))
-	await _goto(c + Vector2i(0, 1))
+	await _goto(c)
 	await _wait_until(func() -> bool: return _built("trono_4", step))
 	await _shot("moinho_antes")
 	var live: Dictionary = _quest_world().state_of("trono_4")
