@@ -4,7 +4,7 @@ extends FinaleFight
 ## verdadeira sabe o que o cozinheiro queimou ontem (as maçãs). Fechar o que
 ## mente corta o reforço e obriga Silvo a descer para assobiar ele mesmo.
 
-const HATCHES := [Vector2i(12, 7), Vector2i(18, 7), Vector2i(24, 7)]
+const HATCHES := [Vector2i(13, 7), Vector2i(18, 7), Vector2i(23, 7)]
 const WHERE := ["da esquerda", "do meio", "da direita"]
 const STAGE := Vector2i(18, 14)
 const TRUTH := ["As maçãs!", "Queimou as maçãs."]
@@ -162,6 +162,13 @@ func on_end() -> void:
 	say("Silvo larga o apito. Os cães sentam, esperando a próxima ordem. Ela não vem.")
 
 func _draw() -> void:
+	# O estrado de onde ele manda, em tábuas.
+	var deck := Rect2(Grid.cell_to_world(STAGE) - Vector2(80, 14), Vector2(160, 40))
+	draw_rect(Rect2(deck.position + Vector2(0, 6), deck.size), Color(0.13, 0.08, 0.07, 0.8))
+	draw_rect(deck, Color(0.42, 0.27, 0.17))
+	for k in 5:
+		draw_line(deck.position + Vector2(0, k * 8), deck.position + Vector2(deck.size.x, k * 8), Color(0.24, 0.15, 0.11), 1.0)
+	draw_rect(deck, Color(0.16, 0.1, 0.09), false, 2.0)
 	var sheet: Texture2D = load("res://assets/chars/pl_mob_wolf.png")
 	for r: Dictionary in _runs:
 		var from := float(arena.position.x * Grid.TILE)

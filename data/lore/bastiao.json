@@ -337,7 +337,7 @@
 			-6,
 			-88
 		],
-		"kind": "campfire",
+		"kind": "b_deitado",
 		"verb": "Examinar",
 		"lines": [
 			"Duas pedras, uma panela e um marco deitado, com a carroça desenhada virada para baixo. É a vigília da Anciã Raiz.",
@@ -348,6 +348,25 @@
 			"choice:final_court_bastiao:vigilia"
 		]
 	},
+	"mata_marco_deitado": {
+		"title": "O marco deitado",
+		"category": "estrada",
+		"place": "Floresta Sombria",
+		"cell": [
+			-5,
+			-87
+		],
+		"kind": "b_deitado",
+		"verb": "Ler",
+		"lines": [
+			"Um marco deitado de propósito, com a carroça desenhada virada para baixo. Ao lado, uma tábua: “Ordem do rei. Não levantar.”",
+			"Outra letra: “Por quê?” E a do rei, de novo: “Pergunte no pátio do salão. Eles gostam de contar.”"
+		],
+		"when": [
+			"done:final_court_bastiao",
+			"choice:final_court_bastiao:fechar"
+		]
+	},
 	"bastiao_varal": {
 		"title": "Varal no pátio do rei",
 		"category": "costumes",
@@ -356,7 +375,7 @@
 			-32,
 			-6
 		],
-		"kind": "satchel",
+		"kind": "b_varal",
 		"verb": "Observar",
 		"lines": [
 			"Uma corda vai da coluna do salão à estátua do avô de Aldren. Nela secam camisas de um corte que ninguém usa há centenas de anos.",

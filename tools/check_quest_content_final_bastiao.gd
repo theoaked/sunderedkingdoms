@@ -15,6 +15,8 @@ const RUNS := [
 var _last := false
 
 func _play(id: String) -> void:
+	if id == "final_guilda_bastiao":
+		_question()
 	for run: Array in RUNS:
 		if run[0] != id:
 			continue
@@ -44,6 +46,19 @@ func _play_once(id: String) -> void:
 
 func q_has_reward_for(_id: String, _step: Dictionary) -> bool:
 	return _last
+
+## A pergunta do dia: uma resposta certa por dia, e só uma tentativa.
+func _question() -> void:
+	var ask: Script = load("res://scripts/finales/bia_pergunta.gd")
+	var before: float = clock.minutes
+	for d in 7:
+		clock.minutes = (100 + d) * 1440.0 + 600.0
+		var right: int = (clock.day() + 6) % 7
+		var args: Array = ask.page(null).choices.filter(func(c: Dictionary) -> bool: return c.has("arg")).map(func(c: Dictionary) -> int: return c.arg)
+		_expect(args.size() == 3 and args.count(right) == 1, "pergunta do dia %d: %s" % [d, args])
+		ask.choose(null, right if d % 2 == 0 else (right + 1) % 7)
+		_expect(ask.page(null).choices.size() == 1 and String(ask.page(null).lines[0]).begins_with("É você" if d % 2 == 0 else "Errou"), "resposta do dia %d" % d)
+	clock.minutes = before
 
 ## O mundo muda conforme a decisão: elenco e lembrança.
 func _after(id: String, option: String) -> void:

@@ -108,7 +108,7 @@
 		"look": "villager",
 		"dialogue": "bastiao_quiteria_estrada",
 		"cell": [
-			-7,
+			-9,
 			-89
 		],
 		"when": [

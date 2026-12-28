@@ -217,8 +217,25 @@ def b_thicket(v, on):
             v.front_at(x, z + (x // 3) % 3, "bark", 1)
 
 
+def b_deitado(v, on):
+    """Marco que o rei mandou deixar no chão."""
+    b_marco(v, True)
+
+
+def b_varal(v, on):
+    """Corda com camisas de corte antigo."""
+    for x in (4, 35):
+        v.box(x, 17, 0, x + 1, 18, 27, "bark", 0, "z")
+    for x in range(6, 35):
+        v.box(x, 17, round(25 - 2.5 * (1 - ((x - 20) / 15) ** 2)), x, 17, round(25 - 2.5 * (1 - ((x - 20) / 15) ** 2)), "rope", 0)
+    for x, mat in ((8, "white"), (18, "paper"), (27, "cloth")):
+        v.box(x, 18, 11, x + 5, 18, 22, mat, 0)
+        v.box(x - 1, 18, 18, x + 6, 18, 22, mat, -1 if mat != "cloth" else 0)
+        v.box(x + 2, 19, 21, x + 3, 19, 22, "ink", 0)
+
+
 KINDS = {f.__name__: f for f in (
-    b_cart, b_marco, b_turn, b_wheel, b_whistle, b_hatch, b_slate, b_talhas, b_stump, b_branch, b_antlers, b_strap, b_thicket)}
+    b_cart, b_marco, b_turn, b_wheel, b_whistle, b_hatch, b_slate, b_talhas, b_stump, b_branch, b_antlers, b_strap, b_thicket, b_deitado, b_varal)}
 
 if __name__ == "__main__":
     build(KINDS, ROOT / "assets/tiles/quest_props_bastiao", "build_quest_props_bastiao.py")
