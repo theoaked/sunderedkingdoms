@@ -525,7 +525,7 @@
 		"giver_npc_id": "vau_sereno_barqueiro",
 		"return_to": "Barqueiro Ivo, Vau Sereno",
 		"offer": [
-			"O rio está escuro desde que a estrela caiu. A gente se acostuma, e é isso que me assusta.",
+			"O rio está escuro de um ano para cá. A gente se acostuma, e é isso que me assusta.",
 			"Encha três frascos, cada um mais ao norte. O Orlan, de Altarrubra, sabe ler água."
 		],
 		"done": [

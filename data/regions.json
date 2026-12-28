@@ -565,7 +565,7 @@
 		},
 		{
 			"id": "ow_cataclysm_rim",
-			"name": "Cratera da Estrela Caída — bordas",
+			"name": "Cratera do Cataclismo — bordas",
 			"map": "overworld",
 			"biome": "cataclysm",
 			"level": [74.0,88.0],
@@ -575,7 +575,7 @@
 		},
 		{
 			"id": "ow_cataclysm_core",
-			"name": "Cratera da Estrela Caída — coração",
+			"name": "Cratera do Cataclismo — coração",
 			"map": "overworld",
 			"biome": "cataclysm",
 			"level": [86.0,100.0],

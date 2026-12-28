@@ -1511,7 +1511,7 @@
 	"vau_sereno_barqueiro_greet": {
 		"lines": [
 			"Atravesso gente pelo rio desde menino.",
-			"Nunca vi o rio tão escuro quanto depois que a estrela caiu."
+			"Nunca vi o rio tão escuro quanto neste último ano. Dizem que a cratera voltou a pulsar."
 		],
 		"choices": [
 			{ "label": "Obrigado.", "action": "close" }
@@ -1954,7 +1954,7 @@
 	"cratera_iris_greet": {
 		"quest": "star_beat",
 		"thanks": "A agulha do meu instrumento parou. Fiquei um tempo ouvindo, até perceber que o pulso agora era o meu.",
-		"lines": ["Vim medir a estrela que caiu. Agora ela pulsa mais depressa a cada noite. A próxima batida pode partir a cratera."],
+		"lines": ["Vim medir a estrela que caiu aqui há séculos. Agora ela pulsa mais depressa a cada noite. A próxima batida pode partir a cratera."],
 		"choices": [{"label": "Até logo.", "action": "close"}]
 	}
 }
