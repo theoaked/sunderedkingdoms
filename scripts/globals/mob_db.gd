@@ -30,3 +30,13 @@ func get_mob(mob_id: String) -> Dictionary:
 func get_loot(mob_id: String) -> Array:
 	var mob := get_mob(mob_id)
 	return mob.get("loot", [])
+
+## Mesma regra para o impacto e o cadáver.
+func bleeds(mob_id: String) -> bool:
+	return mob_id not in [
+		"", "skeleton", "skeleton_warrior", "frost_skeleton", "sand_skeleton",
+		"ash_skeleton", "slime", "lava_slime", "ice_slime", "mummy",
+		"frost_wraith", "magma_golem", "blighted_treant", "raiz_mae",
+		"bispo_ossudo", "arquilich_gelido", "coracao_estrela", "vigilia_osso",
+		"final_padeira_palha", "final_palha_solta", "bolsa_fichas",
+	]

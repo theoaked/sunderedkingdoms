@@ -494,6 +494,7 @@ func _on_stats_damaged(amount: int, source: Node, st: Stats) -> void:
 			return
 		damage_number(_number_pos(who), amount, "player_hit")
 		spawn("hit_player", pos, {"dir": away})
+		_blood_hit(pos, away, st.hp == 0)
 		_knock(who, away)
 		return
 	var element := ""
@@ -524,9 +525,17 @@ func _on_stats_damaged(amount: int, source: Node, st: Stats) -> void:
 			if crit:
 				spawn("hit_crit", pos, {"dir": away})
 	spawn(hit_id, pos, {"dir": away})
+	if who is Enemy and MobDB.bleeds(who.enemy_id):
+		_blood_hit(pos, away, crit or st.hp == 0)
 	_knock(who, away)
 	if crit:
 		screen_shake(1.5, 0.12)
+
+func _blood_hit(pos: Vector2, away: Vector2, heavy: bool) -> void:
+	var dir := (away + Vector2.UP * 0.45).normalized()
+	spawn("blood_hit", pos, {"dir": dir})
+	if heavy:
+		spawn("blood_splash", pos, {"dir": dir})
 
 func _on_stats_healed(amount: int, st: Stats) -> void:
 	if not is_instance_valid(st):

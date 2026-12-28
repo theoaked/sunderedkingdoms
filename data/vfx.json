@@ -2783,6 +2783,28 @@
 				]
 			}
 		},
+		"blood_hit": {
+			"parts": [
+				{
+					"kind": "particles", "texture": "spark", "align": true,
+					"amount": 8, "life": 0.29, "direction": "param", "spread": 52,
+					"speed": [42, 98], "gravity": [0, 190], "damping": 65,
+					"scale": [0.28, 0.46], "scale_end": 0.35,
+					"color": [0.96, 0.06, 0.11, 1], "color_end": [0.34, 0.01, 0.05, 0]
+				}
+			]
+		},
+		"blood_splash": {
+			"parts": [
+				{
+					"kind": "particles", "texture": "soft",
+					"amount": 12, "life": 0.41, "direction": "param", "spread": 105,
+					"speed": [35, 105], "gravity": [0, 175], "damping": 80,
+					"scale": [0.23, 0.45], "scale_end": 0.38,
+					"color": [0.79, 0.02, 0.07, 1], "color_end": [0.29, 0, 0.04, 0]
+				}
+			]
+		},
 		"hit_spark": {
 			"parts": [
 				{

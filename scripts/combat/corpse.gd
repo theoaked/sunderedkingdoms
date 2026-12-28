@@ -12,6 +12,7 @@ class_name Corpse
 
 signal changed
 
+const BloodPool := preload("res://scripts/vfx/blood_pool.gd")
 const LIFETIME := 60.0
 ## v7: corpo com item lendário dura mais (o lendário é único por save).
 const LEGENDARY_LIFETIME := 300.0
@@ -25,6 +26,8 @@ const EMPTY_MODULATE := Color(0.3, 0.3, 0.3, 0.6)
 var loot: Array = []
 
 var _time_left: float = LIFETIME
+var _pool_frame := -1
+var _pool_center := Vector2(0, 3)
 
 @onready var sprite: Sprite2D = $Sprite
 
@@ -39,6 +42,9 @@ func _ready() -> void:
 	# z_index 0 (o chão do mapa também é 0; com -1 o corpo sumiria atrás
 	# dos tiles). O player fica fora do mapa, na Main, e é desenhado depois.
 	_apply_visual()
+	if MobDB.bleeds(mob_id):
+		var spread := create_tween().set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+		spread.tween_method(_spread_blood, 0, BloodPool.RADII.size() - 1, 0.85)
 	_update_empty_visual()
 	if not legendary_ids().is_empty():
 		_time_left = LEGENDARY_LIFETIME
@@ -149,6 +155,7 @@ func _apply_visual() -> void:
 	sprite.texture = tex
 	var lpc := LpcAppearance.mob_entry(mob_id)
 	if is_corpse_art and not lpc.is_empty():
+		_pool_center.y = CharacterVisual.FOOT_Y - 2
 		# Quadro LPC da morte: já vem na escala da aparência (appearance.json).
 		# Aplicar _scale_for_mob de novo deixava o corpo (ex: chefe) ~2x maior
 		# que o mob vivo. Alinha o pé como o CharacterVisual faz (o mob caído
@@ -177,7 +184,19 @@ func _sprite_lookup_has(method: String) -> bool:
 			return true
 	return false
 
+func _spread_blood(frame: int) -> void:
+	if _pool_frame != frame:
+		_pool_frame = frame
+		queue_redraw()
+
 func _draw() -> void:
+	if _pool_frame >= 0:
+		# O desenho do pai fica sob o Sprite e herda o fade do corpo.
+		var pool := BloodPool.frame(_pool_frame)
+		var rect := Rect2(_pool_center - pool.get_size() / 2, pool.get_size())
+		if get_instance_id() % 2 == 0:
+			rect.size.x *= -1
+		draw_texture_rect(pool, rect, false)
 	if sprite == null or not sprite.visible:
 		# Placeholder: retângulo deitado na cor do mob, escurecido.
 		var visual: Dictionary = MobDB.get_mob(mob_id).get("visual", {}) if not mob_id.is_empty() else {}
