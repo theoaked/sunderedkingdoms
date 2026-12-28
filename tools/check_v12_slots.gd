@@ -1,5 +1,5 @@
 extends SceneTree
-## Checagem da v12, parte R (docs/roadmap_v12.md, Agente R):
+## Checagem da v12, parte R (docs/historico/roadmaps/v12.md, Agente R):
 ##  - ARCO: magias com `requires_weapon: ["bow"]` (lista exata abaixo) só
 ##    ficam disponíveis com arco na mão principal — somem da barra (o slot
 ##    é lembrado e a magia volta ao reequipar), do seletor de ataque padrão

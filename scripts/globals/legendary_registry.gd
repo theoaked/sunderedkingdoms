@@ -3,7 +3,7 @@ extends Node
 ## quais já caíram/foram pegos. Vai no save (`"legendaries": [ids]`); save
 ## antigo sem o campo = nenhum encontrado.
 ##
-## Contrato A ↔ L (docs/roadmap_v7.md):
+## Contrato A ↔ L (docs/historico/roadmaps/v7.md):
 ##  - `ItemDB.legendaries(biome)` lista os lendários do bioma;
 ##  - `available(biome)` = os do bioma que ainda não caíram (o loot sorteia daqui);
 ##  - `is_found(id)` / `mark_found(id)` — o loot chama `mark_found` ao pôr o

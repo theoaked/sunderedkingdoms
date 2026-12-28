@@ -1,7 +1,7 @@
 extends Node
 ## Autoload `Story`: o que a lore muda no mundo. Guarda as crônicas lidas,
 ## responde às condições usadas por conversas, missões, elenco e portas, e
-## sabe quem governa Altarrubra. Ver docs/roadmap_lore.md.
+## sabe quem governa Altarrubra. Ver docs/historico/roadmaps/lore.md.
 ##
 ## Condição (`check`): "" vale sempre; lista = todas; {"any": [...]} = uma
 ## delas; "!x" nega. Textos aceitos:

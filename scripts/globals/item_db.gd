@@ -34,7 +34,7 @@ func all_ids() -> Array:
 
 # --- Lendários (v7) ------------------------------------------------------------
 # Item com `"rarity": "legendary"`, `"biome"` e `"effects"` (ver
-# scripts/combat/item_effects.gd e docs/adding_content.md). Únicos por save:
+# scripts/combat/item_effects.gd e docs/desenvolvimento/conteudo/itens.md). Únicos por save:
 # quem já caiu fica no LegendaryRegistry.
 
 const BIOMES: Array[String] = ["forest", "desert", "plains", "snow", "cataclysm"]

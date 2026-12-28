@@ -7,7 +7,7 @@ class_name Corpse
 ## Some `LIFETIME` s depois da morte, ou `EMPTY_LINGER` s depois de esvaziado
 ## (o que vier primeiro). Vazio fica com visual mais apagado.
 ##
-## Interface `interactable` (ver docs/architecture.md): grupo
+## Interface `interactable` (ver docs/desenvolvimento/arquitetura/README.md): grupo
 ## "interactable" + `interact(player)` + `get_interact_label()`.
 
 signal changed

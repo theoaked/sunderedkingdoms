@@ -1,0 +1,185 @@
+# Testes
+
+As checagens ficam em `tools/` e rodam o jogo pelo terminal, sem abrir janela. Saem com código **0**
+se tudo passou e **1** se algo falhou, com uma linha `FALHOU: <o quê>` por problema.
+
+## Antes de rodar
+
+> ⚠️ **Proteja o seu save.** O Godot usa a mesma pasta de saves para o jogo e para os testes. Em
+> todo terminal de teste, aponte o `APPDATA` para uma pasta descartável **antes** de rodar o Godot.
+> Vale só para aquele terminal.
+
+```powershell
+# Na pasta do projeto. Ajuste o caminho do Godot.
+$godot = "C:\caminho\Godot_v4.6.2-stable_win64_console.exe"
+
+$appdataReal = $env:APPDATA
+$env:APPDATA = "$env:TEMP\tibialike_test_appdata"
+$qa = "$env:TEMP\tibialike_qa"
+New-Item -ItemType Directory -Force $env:APPDATA, $qa | Out-Null
+```
+
+Para voltar ao normal sem fechar o terminal: `$env:APPDATA = $appdataReal`.
+
+## Rodar
+
+```powershell
+# Uma checagem: troque o nome do arquivo
+& $godot --headless --path . --script res://tools/check_skills_v9.gd -- --save-path=$qa/
+"código de saída: $LASTEXITCODE"
+
+# Importar PNGs e sons novos, ou depois de clonar (na 1ª vez, rode duas vezes)
+& $godot --headless --path . --import
+
+# O jogo abre sem erro de script ou de JSON? Procure por ERROR na saída
+& $godot --headless --path . --quit-after 120
+```
+
+- **Capturas de tela**: as checagens de interface e de mundo aceitam `--shots=<pasta>/` depois do
+  `--`. Nesse caso, rode **sem** `--headless`.
+- **`check_perf_v7`** exige `--fixed-fps 60` antes do `--script`. Em `check_pending_v9` e
+  `check_spell_release` a opção é recomendada.
+- As checagens que jogam se recusam a rodar no save padrão.
+
+## Qual rodar
+
+Rode as da área que você mudou. Antes de dar uma rodada por terminada, acrescente
+`check_tile_collisions`, `check_journey_v5` e `check_v9_integration`.
+
+### Personagem, skills e talentos
+
+| Checagem | Confere |
+|---|---|
+| `check_skills_v9` | Skills, fórmulas, criação, arquétipo, kit e migração do save com classe |
+| `check_progression` | Progressão de nível e pontos |
+| `check_v14_trees`, `check_v14_talents_ui` | Dados e tela das árvores |
+| `check_ui_v9` | Busca, filtro e compra na árvore; aba Skills; selo |
+| `check_abilities_v9_t1`, `check_abilities_v9_t2` | Habilidades dos ramos físicos e mágicos |
+| `check_specializations`, `check_druid_forms` | Especializações e formas do Druida |
+| `check_area_skills` | As 32 habilidades de área |
+| `check_v10` | Transformações, dash e rolamento |
+| `check_v14_punch` | Soco, martelo de uma mão e paladino |
+| `check_spell_release` | Momento em que a magia sai na animação |
+| `check_v9_integration` | Cinco personagens jogando de verdade, com qualquer erro de script contando como falha |
+
+### Itens e equipamento
+
+| Checagem | Confere |
+|---|---|
+| `check_weapons_v11` | Tipos de arma, duas mãos, duas facas, focos e peso |
+| `check_v12_slots`, `check_v12_items` | Os 11 espaços, magias de arco e itens por bioma |
+| `check_rings` | Anéis, bônus e magias concedidas |
+| `check_legendaries_v7`, `check_v7_integration` | Lendários: efeitos, sorteio, corpo, save e venda |
+| `check_rank_effects` | As 40 peças dos postos 3 a 6 |
+| `check_v13_potions` | Poções rápidas e barra de ação |
+
+### Visual e áudio
+
+| Checagem | Confere |
+|---|---|
+| `check_paperdoll`, `check_equipped_designs` | Camadas e modelos das peças equipadas |
+| `check_weapons_art_v11`, `check_v12_art` | Ícones e sheets de armas e peças |
+| `check_appearance_v6` | Criador de personagem |
+| `check_player_motion`, `check_v14_dualwield` | Animações de movimento e de duas facas |
+| `check_audio`, `check_footsteps`, `check_enemy_sounds` | Sons do jogo, passos e criaturas |
+
+### Interface e controles
+
+| Checagem | Confere |
+|---|---|
+| `check_hud_v8` | Orbes, barra, selo e sobreposições |
+| `check_menu_v8` | Menu com abas, inventário, loja e saque |
+| `check_controls_v8` | Ataque padrão, mira travada e teclas repetidas |
+| `check_save_menu`, `check_options` | Menu inicial, espaços de save e preferências |
+| `check_i18n` | Sobras em português no jogo em inglês. Rode também `python tools/i18n.py check` |
+
+### Mundo e criaturas
+
+| Checagem | Confere |
+|---|---|
+| `check_tile_collisions` | Tudo no centro de um tile livre, em todos os mapas. Não usa `--save-path` |
+| `check_overworld_v7`, `check_expansion` | Mundo gerado, acessos a pé e migração |
+| `check_regions_v7` | Regiões, nível das criaturas, saque por tier e aviso |
+| `check_city_roads` | Portões, estradas e salas de chefe |
+| `check_houses`, `check_town_models`, `check_town_buildings`, `check_architecture` | Casas, cidades e bairro do sul |
+| `check_dungeons_v7` | As 11 masmorras de bioma |
+| `check_mobs_v7_n1`, `check_mobs_v7_n2`, `check_mobs_v7_v` | Criaturas de bioma e variantes |
+| `check_hunt_sites`, `check_quest_areas` | Grupos e áreas de caça |
+| `check_travel_vehicles` | Carroças, trenós e barcos |
+| `check_perf_v7`, `check_pending_v9` | Desempenho, carga, cache e placas |
+| `check_world_baseline` | Diagnóstico do mundo, sem alterá-lo. Pede `--baseline` |
+
+### Cidades e vida no mundo
+
+| Checagem | Confere |
+|---|---|
+| `check_cities_v7`, `check_markets` | NPCs, lojas e viagem |
+| `check_reputation`, `check_regencia` | Ranks e o governo de Altarrubra |
+| `check_clock`, `check_death` | Relógio, descanso e tela de morte |
+| `check_housing`, `check_furniture`, `check_inns`, `check_homes` | Casas, móveis, estalagens, tavernas e Retorno |
+| `check_mounts`, `check_stables` | Montarias e haras |
+| `check_road_events` | Os 16 encontros ao acaso |
+| `check_duna_workshop` | Oficina de Duna Partida e ampliação da mochila |
+
+### Missões e história
+
+| Checagem | Confere |
+|---|---|
+| `check_quests`, `check_quest_steps` | Missões simples e casos difíceis das etapas |
+| `check_quest_content` | Joga todas as missões por etapas. `--only=<parte do id>` filtra |
+| `check_quest_content_<arquivo>` | O mesmo, só para um arquivo de `data/quests/` |
+| `check_contracts` | Todas as fichas de contratos |
+| `check_story` | Condições, elenco, crônicas, variantes e finais |
+| `check_opening` | O começo do jogo. `_mage`, `_monk` e `_archer` trocam o personagem; `_direto` vai à cidade sem missões |
+| `check_journey_v5` | Cidade, Cripta e Caverna, com chefes e save |
+
+### Balanceamento
+
+`sim_balance_v7` (criaturas) e `sim_balance_v9` (9 builds contra criaturas e chefes) imprimem uma
+tabela para você ler e só saem com 1 se um limite de sanidade falhar. Como interpretar:
+[Rodar a simulação](conteudo/mundo.md#rodar-a-simulação-de-balanceamento-sim_balance_v7gd).
+
+### Dados e geradores
+
+```powershell
+python -B tools/build_perks_v14.py --check
+python -B tools/build_unique_models.py --check
+python tools/i18n.py check
+```
+
+## Testar jogando
+
+Ligue o [modo de teste](ambiente.md#modo-de-teste) e use um
+[save alternativo](ambiente.md#jogar-sem-mexer-no-seu-save).
+
+| Área | Roteiro |
+|---|---|
+| Criação | Distribua os pontos e veja o arquétipo mudar. Teste **Sugestão** e **Limpar**. Confira o kit no inventário |
+| Talentos | `F11` e `F10` dão pontos. Compre Sumir, Chamar Lobo, Mimetismo e Portal e use fora da cidade |
+| Regiões | Com nível 1, entre na Câmara do Guardião, na Cripta: o aviso vermelho aparece. Suba com `F11` e volte: não aparece mais |
+| Lendários | `F8` põe os 15 na mochila. Confira a cor do golpe e tente vender um |
+| Mundo | Teleporte pelo mapa-múndi para cada bioma e passe o mouse nas criaturas |
+| Masmorras | Teleporte para perto da [célula da entrada](../manual/mundo.md#masmorras), entre, vença o chefe, abra o baú e saia |
+| Viagem | Visite duas cidades e use a carroça. No Porto da Bruma, use o barco |
+| Arte | Equipe peças misturadas e ande perto de portas e árvores; ataque, conjure e atire |
+
+## Escrever uma checagem nova
+
+O arquivo (`extends SceneTree`) compila **antes** dos autoloads existirem. Citar uma classe com
+`class_name` que usa autoloads, como `Stats` ou `Enemy`, dá erro de parse. Carregue em tempo de
+execução:
+
+```gdscript
+var IE: Script = load("res://scripts/combat/item_effects.gd")
+```
+
+- Aborte se `SaveSystem.is_default_path()` for `true`.
+- Se o teste mata o jogador, chame `get_first_node_in_group("death_screen").revive()`.
+- Encontros ao acaso ficam desligados com `--script`. Chame `start(id)` para testar um.
+
+## Avisos
+
+- O import pode marcar `*.png.import` como modificados só por fim de linha. Confira com `git diff`
+  antes de commitar.
+- Problemas de `check_tile_collisions` no mundo se corrigem no gerador ou em
+  `data/world_layout.json`, não na cena.

@@ -2,7 +2,7 @@ extends Node
 ## Carrega data/quests.json e data/quests/*.json no boot. Cada missão tem
 ## `name`, `description`, `giver_npc_id`, `reward` (`gold`, `xp`, `items`,
 ## `by_choice`) e um `objective` único ou uma lista de `steps`. Tipos e campos
-## das etapas: docs/adding_content.md ("Missões"). Aqui todas ganham `steps`,
+## das etapas: docs/desenvolvimento/conteudo/npcs-e-missoes.md ("Missões"). Aqui todas ganham `steps`,
 ## e `objective` é sempre a primeira. O estado fica no QuestLog.
 
 const QUESTS_PATH := "res://data/quests.json"

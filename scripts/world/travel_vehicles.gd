@@ -1,5 +1,5 @@
 extends Node2D
-## Veículos das paradas de viagem (docs/plano_expansao_mundo_e_cacadas.md, §7).
+## Veículos das paradas de viagem (docs/historico/planos/expansao-mundo-e-cacadas.md, §7).
 ##
 ## Nascem quando o overworld entra na árvore, a partir dos metadados
 ## `travel_net`, `travel_stop` e `arrive_cell` do NPC de cada parada. O

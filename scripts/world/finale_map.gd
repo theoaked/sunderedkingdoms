@@ -1,7 +1,7 @@
 class_name FinaleMap
 extends RefCounted
 ## Mapas dos finais: `data/finales/<map_id>.json`, desenhados em texto e
-## montados na hora, sem cena gravada. Formato em docs/roadmap_lore.md.
+## montados na hora, sem cena gravada. Formato em docs/historico/roadmaps/lore.md.
 
 const DIR := "res://data/finales"
 const TILESET := "res://assets/tiles/world_tileset.tres"

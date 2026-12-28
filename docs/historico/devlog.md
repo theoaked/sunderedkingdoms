@@ -2689,3 +2689,15 @@ Regras, arte e cavaleiro em uma frente; construções e tratadores em um agente.
   para os saves antigos.
 - **O livro da lore não mudou**: a ligação entre os nomes está em
   `nomes_personagens.md`.
+
+## Documentação reorganizada
+
+- **Um assunto por página**: o README misturava apresentação, manual, histórico de
+  rodadas e roteiros de teste. Agora ele só apresenta o jogo e aponta para o manual,
+  o desenvolvimento, a lore e o histórico.
+- **Páginas técnicas descrevem o estado atual**: o "desde a v8" ficou neste devlog e
+  nos roadmaps, que guardam os caminhos da época em que foram escritos.
+- **Números conferidos com os dados**: vários eram de antes da expansão do mundo,
+  como as células das masmorras e as faixas de distância da estrada.
+- **Tabelas de itens saíram do texto**: o `catalogo.html` é gerado dos dados e não
+  envelhece.

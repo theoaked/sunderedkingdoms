@@ -35,7 +35,7 @@ O jogador deve encontrar mais território selvagem entre as cidades, reconhecer 
 - [x] Criar saves de teste na praça, em uma oficina, em terreno selvagem, dentro de uma masmorra e com viagens desbloqueadas. Guardar cópias com 60, 80 e 100 espaços e com a missão da bolsa em estados diferentes.
 - [x] Medir tempo de entrada no mundo, memória, tempo por quadro e abertura do mapa grande na mesma máquina e resolução. Usar pastas temporárias de save em todas as verificações.
 
-**Resultados** — [Relatório do passo 1](../evidencias/expansao_mundo/passo_1/README.md) · [Coordenadas e contagens](../evidencias/expansao_mundo/passo_1/baseline.json) · [Cinco saves de teste](../evidencias/expansao_mundo/passo_1/saves/) · [Ferramenta de medição](../tools/check_world_baseline.gd)
+**Resultados** — [Relatório do passo 1](../../../evidencias/expansao_mundo/passo_1/README.md) · [Coordenadas e contagens](../../../evidencias/expansao_mundo/passo_1/baseline.json) · [Cinco saves de teste](../../../evidencias/expansao_mundo/passo_1/saves) · [Ferramenta de medição](../../../tools/check_world_baseline.gd)
 
 - Três execuções renderizadas a 1280 × 720, com 97 verificações aprovadas em cada uma. Entrada mediana de 2,934 s e primeira abertura mediana do mapa de 17,976 ms.
 - Das 270.000 células atuais, 197.922 são caminháveis fora das zonas seguras. Foram encontrados 526 pontos de surgimento de 38 espécies. As 29 amostras locais registraram entre 5 e 25 inimigos ativos.
@@ -46,7 +46,7 @@ O jogador deve encontrar mais território selvagem entre as cidades, reconhecer 
 ### Passos 2 a 4 concluídos em 26/12/2026
 
 - Mundo de 900 × 600, renascimento por tempo, criaturas neutras, grupos de caça, áreas nos mapas, veículos, oficina de Duna Partida e migração dos saves (formato 6).
-- [Medições e comparação](../evidencias/expansao_mundo/passo_2/README.md) · [Capturas dos mapas](../evidencias/expansao_mundo/passo_3/) · [Capturas dos veículos e da oficina](../evidencias/expansao_mundo/passo_4/)
+- [Medições e comparação](../../../evidencias/expansao_mundo/passo_2/README.md) · [Capturas dos mapas](../../../evidencias/expansao_mundo/passo_3) · [Capturas dos veículos e da oficina](../../../evidencias/expansao_mundo/passo_4)
 - Decisões tomadas na execução: as espécies neutras continuam agressivas em masmorras; as entradas da Mina, das Catacumbas e da Tumba foram aproximadas da estrada para manter o nível do entorno.
 
 **Próxima etapa** — jogar as rotas críticas e ajustar o balanceamento (passo 5).

@@ -1,5 +1,5 @@
 extends "res://tools/check_menu_v8.gd"
-## Áreas de caça nos mapas (docs/plano_expansao_mundo_e_cacadas.md, seção 6).
+## Áreas de caça nos mapas (docs/historico/planos/expansao-mundo-e-cacadas.md, seção 6).
 ## Roteiro de "Seiva escura": aceite, 1/3, 2/3, 3/3, entrega, salvar e
 ## recarregar, grupo esgotado e reposição; mais estabilidade do destino, duas
 ## missões no mesmo grupo, névoa, troca de mapa e custo da consulta.

@@ -1,5 +1,5 @@
 extends "res://tools/check_menu_v8.gd"
-## Oficina de Duna Partida (docs/plano_expansao_mundo_e_cacadas.md, seção 8):
+## Oficina de Duna Partida (docs/historico/planos/expansao-mundo-e-cacadas.md, seção 8):
 ##  - Baltar (market_couro_duna) atende em Duna; David assume o Bastião;
 ##  - 70, 80 e 100 espaços, com reforços comprados em cidades diferentes;
 ##  - com 80 espaços, os outros coureiros indicam Duna e só Baltar tem o contrato;

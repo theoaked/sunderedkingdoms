@@ -1,5 +1,5 @@
 {
-	"_doc": "Aparência dos personagens (arte própria PixelLab, rodada v5). Cada entrada com \"native\": true lista em layers ids de sheets de assets/chars/<id>.json (geradas por tools/build_pixellab.py), desenhadas em escala 1:1. Player (paper doll): layers fixas da classe + para cada slot o campo pl do item equipado, ou slot_defaults[slot] da classe se o slot estiver vazio. Sheet inexistente é ignorada; mob/NPC sem entrada usa o sprite estático (SpriteLookup). Ver docs/adding_content.md.",
+	"_doc": "Aparência dos personagens (arte própria PixelLab, rodada v5). Cada entrada com \"native\": true lista em layers ids de sheets de assets/chars/<id>.json (geradas por tools/build_pixellab.py), desenhadas em escala 1:1. Player (paper doll): layers fixas da classe + para cada slot o campo pl do item equipado, ou slot_defaults[slot] da classe se o slot estiver vazio. Sheet inexistente é ignorada; mob/NPC sem entrada usa o sprite estático (SpriteLookup). Ver docs/desenvolvimento/conteudo/arte.md.",
 	"defaults": {
 		"scale": {"_doc": "v4 (grade de tiles): personagem cabe ~1 tile. lpc = escala base de todo personagem LPC (multiplica o 'scale' de cada entrada; troll/chefes <= ~1,5 tile). static_div = sprite DCSS de mob: escala = maior lado do body_size (mobs.json) / static_div, entre 0,7 e 1,4.", "lpc": 0.7, "static_div": 28.0}
 	},

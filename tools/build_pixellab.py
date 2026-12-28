@@ -34,7 +34,7 @@ O oeste é sempre o espelho do leste (rotação e animações), para a pose
 parada casar com as animações. Animação com número ímpar de quadros (o
 PixelLab guarda o quadro de referência como quadro 0) perde o primeiro.
 
-Depois, no data/appearance.json (ver docs/adding_content.md):
+Depois, no data/appearance.json (ver docs/desenvolvimento/conteudo/arte.md):
   "goblin": {"native": true, "layers": ["pl_mob_goblin"]}          (sheet inteira)
   "iron_helmet": {"pl": ["plb_iron_helmet"]}                       (item do paper doll)
 Requer Pillow.

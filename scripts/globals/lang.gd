@@ -8,7 +8,7 @@ extends RefCounted
 ##  - dados: `Lang.json(caminho)` lê o arquivo já no idioma atual;
 ##  - tabelas do código: `static var X := Lang.dict({...})` ou `Lang.list([...])`;
 ##  - frases soltas: `Lang.t("texto")`, antes do `%` quando houver.
-## `python tools/i18n.py check` aponta o que falta. Ver docs/adding_content.md.
+## `python tools/i18n.py check` aponta o que falta. Ver docs/desenvolvimento/conteudo/interface.md.
 
 const DEFAULT := "pt"
 const NAMES := {"pt": "Português", "en": "English"}

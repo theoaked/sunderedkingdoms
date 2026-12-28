@@ -1,6 +1,6 @@
 # Referência do mundo antes da expansão
 
-Medição de 26/12/2026 referente ao [passo 1 do plano](../../../docs/plano_expansao_mundo_e_cacadas.md). A cena medida ainda tem as dimensões originais. Guardar esta pasta para comparar com a futura geração.
+Medição de 26/12/2026 referente ao [passo 1 do plano](../../../docs/historico/planos/expansao-mundo-e-cacadas.md). A cena medida ainda tem as dimensões originais. Guardar esta pasta para comparar com a futura geração.
 
 - O [inventário do mundo](baseline.json) registra a semente, as coordenadas por ID, as tarifas, os grupos de inimigos, os percursos e o resultado da primeira execução.
 - As [medições de desempenho](desempenho.json) guardam as três execuções independentes.

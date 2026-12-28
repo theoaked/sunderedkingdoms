@@ -1,5 +1,5 @@
 extends "res://tools/check_menu_v8.gd"
-## Expansão do mundo (docs/plano_expansao_mundo_e_cacadas.md, passo 2):
+## Expansão do mundo (docs/historico/planos/expansao-mundo-e-cacadas.md, passo 2):
 ##  - 900 × 600; cidades, entradas, baús (célula ao sul), NPCs de campo e
 ##    paradas de viagem ligados a pé, só com passos ortogonais;
 ##  - migração dos cinco saves de referência (formato 5): posição, missão,
