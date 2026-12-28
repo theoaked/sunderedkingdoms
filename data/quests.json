@@ -54,6 +54,7 @@
 		}
 	},
 	"court_altarrubra_1": {
+		"when": "crown:rainha",
 		"giver_npc_id": "court_altarrubra",
 		"return_to": "Rainha Dália — Corte das Espigas, a oeste de Altarrubra",
 		"name": "O toque de recolher",
@@ -69,6 +70,7 @@
 		}
 	},
 	"court_altarrubra_2": {
+		"when": "crown:rainha",
 		"giver_npc_id": "court_altarrubra",
 		"return_to": "Rainha Dália — Corte das Espigas, a oeste de Altarrubra",
 		"name": "O sino mudo",

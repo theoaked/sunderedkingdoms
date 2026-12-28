@@ -34,6 +34,10 @@ func _run() -> void:
 	_h = _g("Housing")
 	_grid = _g("Grid")
 	await _new_game("knight")
+	# Altarrubra começa sem rainha (ver check_regencia.gd); aqui Dália já reina.
+	_g("Story").legacy_crown = true
+	_g("Story").touch(true)
+	await _wait(3)
 	_bind()
 	_make_lots()
 	for city: String in CITIES:

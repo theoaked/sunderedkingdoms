@@ -104,7 +104,9 @@ func _add(place: Dictionary, role: String, points: Array) -> NPC:
 	var npc := PERSON.instantiate() as NPC
 	npc.npc_id = "%s_%s_%d" % [place.id,role,_people.size()]
 	npc.npc_name = TITLES[role]
-	npc.dialogue_id = "folk_" + role
+	# Cidade com falas próprias (folk_<papel>_<lugar>) ou as gerais.
+	var own: String = "folk_%s_%s" % [role, place.id]
+	npc.dialogue_id = own if DialogueDB.has_dialogue(own) else "folk_" + role
 	npc.set_meta("appearance_id", "folk_" + role + "_" + style)
 	npc.set_meta("resident", role)
 	npc.set_meta("place", place.id)

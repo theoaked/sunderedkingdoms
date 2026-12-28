@@ -1,0 +1,656 @@
+{
+	"trono_1": {
+		"name": "Uma tigela para dois",
+		"description": "Conserte o balde de Lia, a pedinte que lê cartas na fila do caldo de Trigal Cinzento.",
+		"giver_npc_id": "lia",
+		"return_to": "Lia, Trigal Cinzento",
+		"when": "crown:regencia",
+		"offer": [
+			"Você tem cara de quem sabe dobrar arame. A alça do meu balde soltou e a fila do caldo já dobra a esquina. Se eu perder a vez, só amanhã.",
+			"Arranja um pedaço de arame para mim? Pago com leitura. Leio carta em troca de cebola, e você nem precisa trazer a cebola."
+		],
+		"done": [
+			"Agora não arranha mais. Você voltou só para dobrar a ponta?",
+			"Então vá, e pergunte aos dois. O homem da foice e o homem do sino. Quero saber se contam a mesma hora."
+		],
+		"steps": [
+			{
+				"type": "talk", "target": "trigal_camponesa", "target_name": "Camponesa Rosa (Trigal Cinzento)",
+				"ask": "Pedir um pedaço de arame",
+				"lines": [
+					"Arame? Tire do espantalho que caiu, do lado de fora do portão do norte. Ele já espantou o que tinha de espantar.",
+					"É para o balde da Lia? Então tire um pedaço bom."
+				],
+				"reply": "Vou tirar um pedaço bom."
+			},
+			{
+				"type": "use", "kind": "totem", "verb": "Tirar o arame", "hold": 1.5,
+				"text": "Tire arame do espantalho caído",
+				"points": [
+					{"cell": [213, -119], "label": "Espantalho caído", "lines": ["O arame sai inteiro. O espantalho fica com um braço a menos e a mesma cara."]}
+				]
+			},
+			{
+				"type": "use", "kind": "basin", "verb": "Encher o balde", "hold": 1.5,
+				"text": "Conserte a alça e prove o peso no poço",
+				"points": [
+					{"cell": [216, -109], "label": "Poço da vila", "lines": ["Pontas para dentro, duas voltas em cada orelha do balde. A alça segura. Lia grita da fila que é para encher até a boca."]}
+				]
+			},
+			{
+				"type": "talk", "target": "lia", "target_name": "Lia (Trigal Cinzento)",
+				"ask": "É caldo para quantos?",
+				"lines": [
+					"Para mim e para um sujeito muito exigente. Está ali, debaixo da escada do celeiro.",
+					"Ele não tem dentes, então eu amasso a parte dele com as costas da colher. Leve a tigela inteira. Eu como quando ele terminar, a louça é uma só."
+				],
+				"reply": "Eu levo a tigela."
+			},
+			{
+				"type": "talk", "target": "trigal_velho", "target_name": "Velho da escada (Trigal Cinzento)",
+				"ask": "Levar a tigela de Lia",
+				"lines": [
+					"Hum. Amassado como eu gosto. Essa Lia tem mão de quem já cuidou de doente.",
+					"Diga que chegou uma carta para ela ler. A mãe do rapaz está esperando com a carta no avental."
+				],
+				"reply": "Eu digo."
+			},
+			{
+				"type": "talk", "target": "lia", "target_name": "Lia (Trigal Cinzento)",
+				"ask": "Há uma carta à sua espera",
+				"lines": [
+					"É do rapaz que trabalha nas terras do conde Beltrão de Vilar. A mãe quer saber por que ele deixou de vir recolher as galinhas antes de escurecer.",
+					"Você vai a Altarrubra? Descubra a que horas os homens estão largando a foice. Pergunte a um deles. Depois pergunte ao homem que toca o sino."
+				],
+				"reply": "Levo a carta comigo?"
+			},
+			{
+				"type": "talk", "target": "lia", "target_name": "Lia (Trigal Cinzento)",
+				"ask": "Levo a carta comigo?",
+				"lines": [
+					"(Ela aperta o papel contra o peito.)",
+					"Se o conde vir o nome do rapaz, a mãe vai esperar muito tempo por outra. Tome o balde de volta, segure um instante. Ai! Uma das pontas ainda arranha o dedo."
+				],
+				"reply": "Me dê aqui. Já volto."
+			},
+			{
+				"type": "use", "kind": "ore", "verb": "Bater a ponta", "hold": 1.5,
+				"text": "Bata a ponta do arame com uma pedra",
+				"points": [
+					{"cell": [215, -120], "label": "Pedra ao lado do espantalho", "lines": ["Você bate até a ponta ficar rente à alça. Passa o dedo. Não arranha."]}
+				]
+			}
+		],
+		"reward": {"gold": 260, "xp": 640, "items": [{"item_id": "health_potion", "count": 3}]}
+	},
+	"trono_2": {
+		"name": "A cadeira no degrau",
+		"description": "Descubra em Altarrubra a que horas o sino solta os homens do campo, e quem mandou.",
+		"giver_npc_id": "lia",
+		"return_to": "Lia, Trigal Cinzento",
+		"requires": "trono_1",
+		"when": "crown:regencia",
+		"offer": [
+			"A mãe do rapaz perguntou de novo hoje cedo. As galinhas ela já recolhe sozinha. O que ela quer é saber se ele está vivo.",
+			"Pergunte a um ceifeiro a que horas ele larga a foice. Pergunte ao sineiro a que horas ele toca. E leia o que estiver pregado na porta da Corte. Papel de porta sempre diz mais do que queria."
+		],
+		"done": [
+			"Repita a parte das nove velas. ...A essa hora eu estava naquele quarto. Havia uma lamparina. Segurei a luz enquanto ele lia.",
+			"Meu nome é Dália. Sou rainha de Altarrubra, esposa do homem que ninguém viu sair do palácio.",
+			"Preciso provar que meu marido é inocente. E preciso descobrir onde o puseram."
+		],
+		"steps": [
+			{
+				"type": "talk", "target": "altarrubra_ceifeiro", "target_name": "Ceifeiro Lourenço (norte de Altarrubra)",
+				"ask": "A que horas você larga a foice?",
+				"lines": [
+					"Quando o sino deixa. Hoje deixou agora. Doze horas de foice, e ainda tenho a minha roça para olhar com lamparina.",
+					"Antes do conde eram dez. O trigo é o mesmo, a paga também."
+				],
+				"reply": "Doze horas. Certo."
+			},
+			{
+				"type": "talk", "target": "altarrubra_sineiro", "target_name": "Sineiro Honório (Altarrubra)",
+				"ask": "A que horas toca o fim da jornada?",
+				"lines": [
+					"Conte os nós da corda: um para cada hora. O décimo está gasto de tanto a minha mão parar nele. Desde que depuseram o rei Estêvão, a ordem é parar no décimo segundo.",
+					"Duas horas mais tarde. Os homens ainda voltam a pé e cuidam da própria roça. Eu só puxo a corda. É o que digo a mim mesmo."
+				],
+				"reply": "Quem mandou está escrito em algum lugar?"
+			},
+			{
+				"type": "use", "kind": "notice", "verb": "Ler",
+				"text": "Leia o que está pregado na Corte das Espigas",
+				"points": [
+					{"cell": [301, -14], "label": "Edital da regência", "lines": [
+						"“A coroa passa a recolher um quinto da colheita, em lugar de um décimo. As casas cobradoras prestarão contas ao regente.”",
+						"Embaixo, a carvão, alguém escreveu: e o regente, a quem?"]},
+					{"cell": [308, -14], "label": "Proclamação da queda", "lines": [
+						"“Estêvão, deposto por culto ao Proibido. Nove velas acesas nos aposentos reais. Uma oração copiada de próprio punho. Três testemunhas sob juramento.”",
+						"“O destino do rei será decidido em audiência reservada.” Faz seis semanas que famílias se revezam no portão à espera da carruagem que o levará a julgamento."]}
+				]
+			},
+			{
+				"type": "talk", "target": "beltrao", "target_name": "Conde Beltrão (Corte das Espigas)",
+				"ask": "Quero abrir uma folha de serviço",
+				"lines": [
+					"(Ele está sentado um degrau abaixo do trono vazio, numa cadeira de espaldar baixo. Nem chama o escrivão.)",
+					"Agradeço o interesse. Estamos sem espaços para meros mercenários."
+				],
+				"reply": "O livro permanece fechado, então."
+			},
+			{
+				"type": "talk", "target": "altarrubra_porteiro", "target_name": "Guarda Telmo (porta da Corte)",
+				"ask": "Ele recusou",
+				"lines": [
+					"Recusa todo mundo. Quem quer servir vai aos Ceifeiros de Cinza, ao norte. A guilda ainda recebe gente.",
+					"Quer saber quanto tempo dura a regência? Olhe os pés da cadeira dele. Já afundaram o tapete."
+				],
+				"reply": "Obrigado, Telmo."
+			}
+		],
+		"reward": {"gold": 320, "xp": 780, "items": [{"item_id": "stamina_potion", "count": 3}]}
+	},
+	"trono_3": {
+		"name": "A pergunta do rei",
+		"description": "Pergunte à Irmã Cora pelo livro que o rei Estêvão deixou de devolver.",
+		"giver_npc_id": "lia",
+		"return_to": "Lia, Trigal Cinzento",
+		"requires": "trono_2",
+		"when": "crown:regencia",
+		"offer": [
+			"Saí pela porta das lavadeiras, de cabeça raspada. Nas moedas estou de perfil, com tranças até a cintura. Ninguém me reconhece ao lado do meu próprio retrato.",
+			"Estêvão achou um pergaminho num livro de despesas. Falava de um nono deus, com o nome incompleto. Ele queria saber por que os antigos pagavam a manutenção de nove templos. Fez essa pergunta à Irmã Cora."
+		],
+		"done": [
+			"É a letra dele. E somou os preços no canto da folha! Ele fazia isso até nas contas das refeições.",
+			"(Ela ri, dobra a consulta em quatro e fica um tempo sem falar.)",
+			"O original estava na gaveta, no quarto dele. Quem o tirou de lá?"
+		],
+		"steps": [
+			{
+				"type": "talk", "target": "altarrubra_irma", "target_name": "Irmã Cora (Altarrubra)",
+				"ask": "O livro que o rei não devolveu",
+				"lines": [
+					"Quem mandou você perguntar isso? ...Não responda. Está viva, é o que importa.",
+					"O caderno de empréstimos está ali, junto da mesa das certidões. Separe as duas metades. Entre as folhas há uma consulta de Estêvão e uma resposta que eu nunca consegui entregar."
+				],
+				"reply": "Vou separar com cuidado."
+			},
+			{
+				"type": "use", "kind": "book", "verb": "Abrir",
+				"text": "Leia a consulta entre as folhas",
+				"points": [
+					{"cell": [338, -14], "label": "Caderno de empréstimos", "lines": [
+						"“Irmã, o trecho diz que o nono recebia a mesma porção que os demais. Era um deus daqui? Saberia me dizer como se lia o nome dele? Até ontem eu teria jurado que sempre foram oito.”",
+						"Abaixo, quatro linhas copiadas. A primeira registra o pagamento de dois oleiros. A última desconta do preço três lâmpadas que chegaram quebradas. São as mesmas quatro linhas que a proclamação chama de oração."]}
+				]
+			},
+			{
+				"type": "talk", "target": "altarrubra_irma", "target_name": "Irmã Cora (Altarrubra)",
+				"ask": "Posso levar a consulta?",
+				"lines": [
+					"Leve a consulta. A resposta fica comigo.",
+					"Se o encontrar, diga que eu também não consegui ler o nome."
+				],
+				"reply": "Eu digo."
+			}
+		],
+		"reward": {"gold": 360, "xp": 880, "items": [{"item_id": "mana_potion", "count": 3}]}
+	},
+	"trono_4": {
+		"name": "O custo de duas horas",
+		"description": "Descubra com o despenseiro quem ceou no quarto do rei e pergunte a Dalva o que os nobres queriam.",
+		"giver_npc_id": "lia",
+		"return_to": "Lia, Trigal Cinzento",
+		"requires": "trono_3",
+		"when": "crown:regencia",
+		"offer": [
+			"O inventário do quarto está sob o selo do regente. Mas conheço outro jeito de saber quem entrou.",
+			"Toda vez que alguém da corte pede comida depois de fechada a cozinha, o despenseiro anota onde buscar a louça de manhã. Ele fica nos fundos do salão. Pergunte pela noite do conselho."
+		],
+		"done": [
+			"Beltrão, Leonor de Figueiral, Martim do Vale. Os três cearam no quarto dele, e os três tinham uma proposta recusada na gaveta.",
+			"“Quando algum dos senhores se dispuser a cumprir a jornada.” Ele me leu essa frase em voz alta antes de assinar. Achou que estava sendo gentil."
+		],
+		"steps": [
+			{
+				"type": "talk", "target": "altarrubra_despenseiro", "target_name": "Despenseiro Belmiro (fundos da Corte)",
+				"ask": "A louça da noite do conselho",
+				"lines": [
+					"Ceia para três nos aposentos do rei. O conde Beltrão, que era camareiro e tinha a chave de serviço. A baronesa Leonor de Figueiral. O visconde Martim do Vale.",
+					"Lembro porque tive de cobrar do visconde uma travessa de prata. Usou para carregar um pergaminho tão quebradiço que a borda se desfazia na mão."
+				],
+				"reply": "Os três. E a travessa."
+			},
+			{
+				"type": "talk", "target": "moinho_moleira", "target_name": "Moleira Dalva (Moinho do Enforcado)",
+				"ask": "O que os nobres queriam do rei?",
+				"lines": [
+					"(Dez punhados de farinha sobre o balcão. Ela afasta um com a mão esquerda.) Este sempre foi para o celeiro da cidade.",
+					"(Com a direita, afasta outro.) Este vai ficar com quem leva os sacos até lá. Agora me diga quem vai limpar o campo da mãe daquele rapaz.",
+					"Guardei a proposta deles e a resposta do rei. Estão ali, debaixo do peso da balança."
+				],
+				"reply": "Vou ler."
+			},
+			{
+				"type": "use", "kind": "letters", "verb": "Ler",
+				"text": "Leia a proposta e a resposta do rei",
+				"points": [
+					{"cell": [490, -47], "label": "Proposta das três casas", "lines": [
+						"Duas horas a mais nos campos senhoriais, sem aumento da paga. Um quinto da colheita, em lugar de um décimo. Durante cinco anos, as casas que cobram reteriam metade do arrecadado. Três selos de cera."]},
+					{"cell": [488, -47], "label": "Resposta de Estêvão", "lines": [
+						"“Recuso os dois artigos. A cidade receberá o mesmo trigo. Os senhores ficarão com um décimo do grão e com as duas horas que um homem tem para lavrar a própria terra. Devolvam-me esta proposta quando algum dos senhores se dispuser a cumprir a jornada.”",
+						"A data é de oito dias antes da deposição."]}
+				]
+			}
+		],
+		"reward": {"gold": 440, "xp": 1080, "items": [{"item_id": "health_potion", "count": 4}]}
+	},
+	"trono_5": {
+		"name": "As três testemunhas",
+		"description": "Confira onde estavam as três pessoas que juraram ter visto o rei acender nove velas.",
+		"giver_npc_id": "lia",
+		"return_to": "Lia, Trigal Cinzento",
+		"requires": "trono_4",
+		"when": "crown:regencia",
+		"offer": [
+			"Provamos que eles queriam a queda dele. Ainda há três pessoas que juram ter visto o rito. Dois guardas de celeiro e Inês, minha ajudante de quarto. Foi ela quem me emprestou o vestido de lavadeira.",
+			"Leve a data e a hora aos Ceifeiros. E passe antes na Rosa: Inês está presa por furto de roupa branca, e roupa entra em cadeia mais fácil que gente."
+		],
+		"done": [
+			"Ela assinou para que eu atravessasse a fronteira. E eu estava aqui, lendo carta de galinha.",
+			"Despesas com cera. O arquivo da capela abre uma manhã por mês. Faltam três dias."
+		],
+		"steps": [
+			{
+				"type": "talk", "target": "trigal_camponesa", "target_name": "Camponesa Rosa (Trigal Cinzento)",
+				"ask": "Uma muda de roupa para uma presa",
+				"lines": [
+					"Leve a de domingo. Se ela for solta, quero que saia com a cabeça erguida e a barra feita.",
+					"E não me conte de quem é a ideia. Eu sei contar tranças em moeda."
+				],
+				"reply": "Não conto."
+			},
+			{
+				"type": "talk", "target": "market_guilda_altarrubra", "target_name": "Ceifeiros de Cinza (Altarrubra)",
+				"if": "!rank:market_guilda_altarrubra:6",
+				"ask": "Onde estavam os guardas do celeiro?",
+				"lines": [
+					"A casa não pergunta quem quer saber. Nessa noite os dois faziam a escolta de uma carroça de sementes. Nossa escolta.",
+					"O livro de rondas e os recibos estão na mesa da frente. Leia você. Papel lido por outro vira conversa."
+				],
+				"reply": "Eu leio."
+			},
+			{
+				"type": "talk", "target": "market_guilda_altarrubra", "target_name": "Ceifeiros de Cinza (Altarrubra)",
+				"if": "rank:market_guilda_altarrubra:6",
+				"ask": "Onde estavam os guardas do celeiro?",
+				"lines": [
+					"Você preside a mesa desta casa. Se for você a ler, vão dizer que o Grão-mestre escreveu o que queria achar.",
+					"Então quem lê é outro. (Uma ceifeira abre o livro e lê em voz alta, com a mesa inteira ouvindo: os dois guardas, a carroça de sementes, a data.) Agora confira os recibos."
+				],
+				"reply": "Que a mesa toda escute."
+			},
+			{
+				"type": "use", "kind": "book", "verb": "Conferir",
+				"text": "Confira o livro de rondas e os recibos",
+				"points": [
+					{"cell": [321, -27], "label": "Livro de rondas", "lines": ["Os dois guardas de celeiro, na escolta de uma carroça de sementes. A mesma noite das nove velas."]},
+					{"cell": [327, -27], "label": "Recibos da carroça", "kind": "letters", "lines": ["Um recibo de cada ponta da viagem. Na hora em que juram ter visto o rei acender as velas, os dois assinavam a entrega em Trigal Cinzento, a horas do palácio."]}
+				]
+			},
+			{
+				"type": "talk", "target": "altarrubra_irma", "target_name": "Irmã Cora (Altarrubra)",
+				"ask": "Levar roupa a uma presa",
+				"lines": [
+					"Eu carrego o embrulho, você carrega a mim. É assim que se entra: devota idosa com carregador.",
+					"A cadeia fica na torre do portão da Corte, a do oeste. Deixe o carcereiro contar as mangas. Ele gosta de contar."
+				],
+				"reply": "Vamos."
+			},
+			{
+				"type": "talk", "target": "ines", "target_name": "Inês (cadeia da Corte)",
+				"ask": "O depoimento das nove velas",
+				"lines": [
+					"Deixe eu ver a assinatura. ...Fui eu. Disseram que tinham achado a rainha. Se eu assinasse, deixavam ela atravessar a fronteira.",
+					"Você a viu? Como eu sei que não é outra mentira?"
+				],
+				"reply": "Ela amassa a comida do velho com as costas da colher."
+			},
+			{
+				"type": "talk", "target": "ines", "target_name": "Inês (cadeia da Corte)",
+				"ask": "Ela amassa a comida com a colher",
+				"lines": [
+					"Foi assim que ela cuidou da minha mãe, no fim. Papel. Irmã, escreva. O carcereiro assina embaixo, e a senhora também.",
+					"Quando recolhi a travessa do visconde, os três ensaiavam. Martim sugeriu as velas. A baronesa escolheu quantas. O conde guardou as instruções como garantia, no arquivo da capela de Aurelia. Procure em despesas com cera."
+				],
+				"reply": "Despesas com cera. Aguente mais um pouco."
+			}
+		],
+		"reward": {"gold": 520, "xp": 1260, "items": [{"item_id": "stamina_potion", "count": 4}]}
+	},
+	"trono_6": {
+		"name": "Despesas com cera",
+		"description": "Examine as contas da capela de Aurelia e espalhe três cópias antes que alguém feche a porta.",
+		"giver_npc_id": "lia",
+		"return_to": "Lia, Trigal Cinzento",
+		"requires": "trono_5",
+		"when": "crown:regencia",
+		"offer": [
+			"A capela cobra por cópia, e qualquer morador pode examinar as contas de manhã. É regra antiga, para ninguém acusar os sacerdotes de vender a mesma vela a dois defuntos.",
+			"Tome, é o dinheiro das cópias. (São moedas de cobre. As que ela recebeu para ler cartas na feira, três dias seguidos.) Vá na carroça da Rosa. Ela já atrelou o burro."
+		],
+		"done": [
+			"Inês está na enfermaria de Sólvia, com a guilda na porta? Então posso assinar.",
+			"(É a declaração dela. A primeira vez em seis semanas que escreve o próprio nome.)",
+			"Dália, rainha de Altarrubra. A letra saiu torta. Deixe assim."
+		],
+		"steps": [
+			{
+				"type": "talk", "target": "altarrubra_capelao", "target_name": "Capelão Evaristo (capela de Aurelia)", "period": "manha",
+				"ask": "Quero examinar as contas",
+				"lines": [
+					"É seu direito, até o meio da manhã. Uma moeda de cobre por folha copiada. O livro está na mesa ao lado.",
+					"Funeral, azeite, conserto de sino, cera. Ninguém nunca pede a cera."
+				],
+				"reply": "Hoje eu peço."
+			},
+			{
+				"type": "use", "kind": "candles", "verb": "Examinar",
+				"text": "Procure as despesas com cera",
+				"points": [
+					{"cell": [340, -14], "label": "Conta do funeral de um barão", "lines": [
+						"Dobrado dentro da conta, um maço de instruções. Três versões da história das velas, com pausas marcadas onde o depoente deve parecer constrangido.",
+						"A cera no pé de cada folha tem a marca de uma das três casas. Dalva guarda a impressão dos mesmos selos."]},
+					{"cell": [337, -14], "label": "Ordem de pagamento", "kind": "letters", "lines": [
+						"Aos dois guardas, o perdão das dívidas de família.",
+						"Na margem, na letra de Beltrão: “À criada basta dizer que temos a mulher dele. Mande que anunciem a prisão da rainha antes de a moça entrar.”"]}
+				]
+			},
+			{
+				"type": "talk", "target": "altarrubra_capelao", "target_name": "Capelão Evaristo (capela de Aurelia)",
+				"ask": "Certificar a cópia",
+				"lines": [
+					"Não certifico o que não li. (Ele lê o maço inteiro. Depois fecha a porta, e o ferrolho corre.)",
+					"Se saírem daqui com uma via só, vocês não chegam à esquina. Levem três. A primeira para a guilda, a segunda para o moinho, a terceira para o juiz."
+				],
+				"reply": "Três, então."
+			},
+			{
+				"type": "talk", "target": "market_guilda_altarrubra", "target_name": "Ceifeiros de Cinza (Altarrubra)",
+				"ask": "Guardar a primeira cópia",
+				"lines": [
+					"Vai para o meio do saco de semente. Ninguém abre aquele saco antes do plantio, nem com fome.",
+					"Se tentarem calar a audiência, um dos nossos lê isto na praça. Em voz alta e devagar."
+				],
+				"reply": "Bem devagar."
+			},
+			{
+				"type": "talk", "target": "altarrubra_juiz", "target_name": "Juiz Leopoldo (Altarrubra)",
+				"ask": "Entregar a terceira cópia",
+				"lines": [
+					"Fui eu que recebi os três juramentos. (Ele confere os selos com a unha.) Então sou eu que tenho de desfazê-los.",
+					"A Irmã Cora já me pediu uma coisa em nome de alguém que ela não disse. Inês sai da cadeia do palácio hoje e vai para a enfermaria, com a guilda na porta. Só depois eu marco a audiência."
+				],
+				"reply": "É tudo o que ela pede."
+			},
+			{
+				"type": "talk", "target": "moinho_moleira", "target_name": "Moleira Dalva (Moinho do Enforcado)",
+				"ask": "Guardar a segunda cópia",
+				"lines": [
+					"Os mesmos três selos. Já vi essa cera pingada na minha farinha.",
+					"Se precisar de gente, junto em cinco minutos todo mundo que tem grão na fila. E diga ao juiz que levo a proposta recusada eu mesma. Não empresto."
+				],
+				"reply": "Eu digo."
+			}
+		],
+		"reward": {"gold": 600, "xp": 1480, "items": [{"item_id": "health_potion", "count": 4}, {"item_id": "altar_elixir", "count": 1}]}
+	},
+	"trono_7": {
+		"name": "A ordem da guarda",
+		"description": "Leve as provas à audiência pública na Corte das Espigas.",
+		"giver_npc_id": "lia",
+		"end_npc_id": "altarrubra_juiz",
+		"return_to": "Juiz Leopoldo, Altarrubra",
+		"requires": "trono_6",
+		"when": "crown:regencia",
+		"offer": [
+			"O juiz marcou audiência pública. Eu não posso ir. Enquanto a acusação atingir a casa real, Beltrão manda me prender assim que eu atravesse o portão.",
+			"Vai você. Entregue a minha declaração ao juiz e fique perto da porta. Ele não vai perder sentado."
+		],
+		"done": [
+			"Está escrito e assinado. Os três ficam sob custódia até o julgamento.",
+			"Amanhã levo a sentença a Trigal. A notícia não. Notícia assim não se manda por um juiz."
+		],
+		"steps": [
+			{
+				"type": "talk", "target": "altarrubra_juiz", "target_name": "Juiz Leopoldo (Altarrubra)",
+				"ask": "Entregar a declaração da rainha",
+				"lines": [
+					"Assinada. (Ele passa o dedo pelo nome, sem encostar na tinta.) Então está tudo aqui.",
+					"A audiência é agora, no salão, de portas abertas. O escrivão vai anunciar você. Fale primeiro com o conde. É a casa dele, por enquanto."
+				],
+				"reply": "Por enquanto."
+			},
+			{
+				"type": "talk", "target": "beltrao", "target_name": "Conde Beltrão (Corte das Espigas)",
+				"ask": "Vim à audiência",
+				"lines": ["(A mesma cadeira de espaldar baixo. Ele reconhece você antes que o escrivão diga o nome.)", "Ainda atrás de serviço?"],
+				"reply": "Vim entregar o que me pediram."
+			},
+			{
+				"type": "talk", "target": "audiencia_juiz", "target_name": "Juiz Leopoldo (salão da Corte)",
+				"ask": "Começar a audiência",
+				"lines": [
+					"Leio a consulta do rei Estêvão à Irmã Cora. As quatro linhas da suposta oração tratam de dois oleiros e três lâmpadas quebradas.",
+					"Leio o depoimento de Inês, ajudante de quarto. Ela não viu vela nenhuma. Viu três senhores escolhendo quantas seriam. Moleira Dalva, a sua vez."
+				],
+				"reply": "Ouvir a moleira."
+			},
+			{
+				"type": "talk", "target": "audiencia_dalva", "target_name": "Moleira Dalva (salão da Corte)",
+				"ask": "A proposta recusada",
+				"lines": [
+					"Esta é a proposta das três casas. Esta é a recusa do rei, oito dias antes de cair. E estes são os dois decretos da regência.",
+					"É a mesma proposta. Só mudaram o papel. Até a mancha de farinha é minha."
+				],
+				"reply": "Ouvir os Ceifeiros."
+			},
+			{
+				"type": "talk", "target": "audiencia_ceifeiro", "target_name": "Ceifeira do livro (salão da Corte)",
+				"ask": "O livro da escolta",
+				"lines": [
+					"Dois dos que juraram estavam comigo. Carroça de sementes, saída ao anoitecer. Aqui, a letra deles na entrega em Trigal.",
+					"Um homem não vê o rei acender vela a nove horas de estrada. Nem com fé."
+				],
+				"reply": "Ouvir o capelão."
+			},
+			{
+				"type": "talk", "target": "audiencia_capelao", "target_name": "Capelão Evaristo (salão da Corte)",
+				"ask": "As despesas com cera",
+				"lines": [
+					"“À criada basta dizer que temos a mulher dele...” (A baronesa Leonor se levanta para sair. Encontra a porta ocupada pelos próprios credores.)",
+					"(Beltrão arranca do pescoço a corrente de regente e mostra o selo aos guardas.) Aquele homem trouxe escritos do Proibido a esta corte. Prendam-no. Se resistir, matem-no."
+				],
+				"reply": "Resistir."
+			},
+			{
+				"type": "boss", "mob": "final_escudo_palacio", "name": "Primeiro-escudo do Palácio", "level": 24,
+				"cell": [304, -17], "radius": 7, "memory": false, "fight": "res://scripts/finales/guarda_palacio.gd",
+				"text": "Resista à guarda. Recue até os degraus do trono"
+			},
+			{
+				"type": "talk", "target": "beltrao", "target_name": "Conde Beltrão (Corte das Espigas)",
+				"ask": "Acabou, conde",
+				"lines": [
+					"(A cadeira tombou. A corrente caiu entre as tábuas do estrado, e ele a procura de joelhos. O juiz espera que termine. Lá fora, um Ceifeiro lê a segunda cópia para a praça. Beltrão senta-se no chão.)",
+					"Fomos nós três. Achamos a folha no quarto e inventamos o culto. Estêvão nunca assinaria aquelas leis."
+				],
+				"reply": "Para onde levaram Estêvão?"
+			},
+			{
+				"type": "talk", "target": "beltrao", "target_name": "Conde Beltrão (Corte das Espigas)",
+				"ask": "Para onde levaram Estêvão?",
+				"lines": [
+					"Até a sacristia. Ele pediu que chamassem a mulher. Eu disse que ia mandar buscá-la.",
+					"(Ele olha para o escriba.) Escreva que fui eu quem deu a ordem. O capitão o matou ali mesmo. Ainda estavam lendo a sentença de deposição na praça."
+				],
+				"reply": "Onde está o corpo?"
+			},
+			{
+				"type": "talk", "target": "altarrubra_capitao", "target_name": "Capitão Vasco (Corte das Espigas)",
+				"ask": "Onde o enterrou?",
+				"lines": [
+					"(Está sem a espada, com as mãos à vista.) Sob as lajes da antiga carvoaria, no canto nordeste, atrás do salão. Ninguém entra lá desde que mudaram o forno.",
+					"Ele não gritou. Eu queria que constasse."
+				],
+				"reply": "Vai constar."
+			},
+			{
+				"type": "use", "kind": "grave", "verb": "Erguer a laje", "hold": 2,
+				"text": "Procure sob as lajes da antiga carvoaria",
+				"points": [
+					{"cell": [310, -25], "label": "Lajes da carvoaria", "lines": ["Debaixo da terceira laje, carvão miúdo e um manto. No indicador, um anel largo demais, apertado com duas voltas de linha azul."]}
+				]
+			},
+			{
+				"type": "talk", "target": "altarrubra_irma", "target_name": "Irmã Cora (Altarrubra)",
+				"ask": "Reconhece este anel?",
+				"lines": [
+					"Duas voltas de linha azul. O anel vivia caindo. Ela apertou na minha frente, na sala das certidões, e ele reclamou que a cor não combinava.",
+					"É ele. Eu fico aqui com o rei. Vá encerrar isso com o juiz."
+				],
+				"reply": "Vou agora."
+			}
+		],
+		"reward": {"gold": 950, "xp": 2300, "items": [{"item_id": "health_potion", "count": 5}, {"item_id": "bronze_cuirass", "count": 1}]}
+	},
+	"trono_8": {
+		"name": "A última viagem de Lia",
+		"description": "Leve a notícia a Dália e acompanhe-a até o trono.",
+		"giver_npc_id": "altarrubra_juiz",
+		"end_npc_id": "court_altarrubra",
+		"return_to": "Rainha Dália, Corte das Espigas",
+		"requires": "trono_7",
+		"when": "crown:regencia",
+		"offer": [
+			"Ela está esperando em Trigal. Alguém tem de chegar antes de mim.",
+			"Conte com as suas palavras. Eu passo a noite copiando a sentença e chego de manhã."
+		],
+		"done": [
+			"Primeiro: o sino volta a tocar o fim da jornada na décima hora. Segundo: o imposto volta a um décimo, e as três casas devolvem às famílias o trigo cobrado a mais.",
+			"Agora abra o livro na página em que você deveria ter escrito este nome, escrivão. [b]Herói de Altarrubra[/b], a maior honra da cidade. Por qual serviço começar? Pelo balde.",
+			"E faça constar que voltou para dobrar a ponta do arame."
+		],
+		"steps": [
+			{
+				"type": "talk", "target": "lia", "target_name": "Lia (Trigal Cinzento)",
+				"ask": "Sentar ao lado dela",
+				"lines": [
+					"(Ela vê que você veio só e abre espaço na escada do celeiro.)",
+					"Conte na ordem em que aconteceu com ele. Eu já sei o que aconteceu comigo."
+				],
+				"reply": "A sacristia. O pedido. A carvoaria. O anel."
+			},
+			{
+				"type": "talk", "target": "lia", "target_name": "Lia (Trigal Cinzento)",
+				"ask": "Contar até o fim",
+				"lines": [
+					"Duas voltas de linha azul. Era a que eu tinha na mão.",
+					"Ele soube que eu escapei?"
+				],
+				"reply": "Não sei."
+			},
+			{
+				"type": "use", "kind": "oven", "verb": "Cuidar do jantar", "hold": 1.5,
+				"text": "Cuide do jantar no lugar de Lia",
+				"points": [
+					{"cell": [216, -115], "label": "Forno de Trigal", "lines": ["O velho bate com a colher na tigela. Dália se levanta por hábito, anda até o meio do caminho e volta. Pede que hoje você cuide do jantar."]},
+					{"cell": [219, -115], "label": "Tigela do velho", "kind": "plates", "lines": ["Você amassa a parte dele com as costas da colher. Ele prova. “Falta sal”, diz, e come tudo."]}
+				]
+			},
+			{
+				"type": "talk", "target": "trigal_juiz", "target_name": "Juiz Leopoldo (Trigal Cinzento)", "period": "manha",
+				"text": "Espere o juiz de manhã, em Trigal",
+				"ask": "A sentença",
+				"lines": [
+					"“Anula-se a deposição de Estêvão, por falso testemunho. Restaura-se a honra da casa.” Cabe a Dália, herdeira de sangue dos primeiros reis de Altarrubra, prestar o juramento em nome próprio.",
+					"Trouxe também uma carruagem, majestade. ...Majestade?"
+				],
+				"reply": "Ela está dobrando um vestido."
+			},
+			{
+				"type": "talk", "target": "lia", "target_name": "Lia (Trigal Cinzento)",
+				"ask": "A carruagem está pronta",
+				"lines": [
+					"Que vá na frente, vazia. Eu entro com quem entra para o primeiro turno.",
+					"Venha comigo. Tenho um vestido de lavadeira para devolver a Inês. Encontre-me na estrada do oeste, antes das casas."
+				],
+				"reply": "Vou com a senhora."
+			},
+			{
+				"type": "escort", "npc": "altarrubra_lia", "name": "Dália",
+				"text": "Entre com Dália na cidade, a pé",
+				"cell": [288, -7], "to": [304, -13], "radius": 3,
+				"verb": "Caminhar com ela",
+				"start": "O povo abre caminho para uma carruagem vazia. Dália já passou, a pé, entre os que entram para o primeiro turno."
+			}
+		],
+		"reward": {"gold": 1500, "xp": 3600, "items": [{"item_id": "altar_elixir", "count": 3}, {"item_id": "health_potion", "count": 5}]}
+	},
+	"trono_memoria": {
+		"name": "O tempo em que fui Lia",
+		"description": "Ouça da rainha a história do balde, da carta e das duas horas. É uma lembrança: nada precisa ser feito.",
+		"giver_npc_id": "court_altarrubra",
+		"return_to": "Rainha Dália, Corte das Espigas",
+		"when": ["crown:rainha", "!past:trono_8:1"],
+		"offer": [
+			"Você serve a esta corte há tempo e nunca perguntou por que há um balde ao lado do trono.",
+			"Tenho uma hora antes da próxima petição. Quer ouvir? Não é ordem. É a história de como voltei para esta cadeira."
+		],
+		"done": [
+			"Foi assim. O viajante que me ajudou não quis ficar no quadro. Eu olho para quem serviu depois e às vezes me confundo de rosto.",
+			"Escrivão, a primeira folha. [b]Herói de Altarrubra[/b]. Comece pelo balde. Quem ouviu até o fim também carregou."
+		],
+		"steps": [
+			{
+				"type": "talk", "target": "court_altarrubra", "target_name": "Rainha Dália (Corte das Espigas)",
+				"ask": "O balde",
+				"lines": [
+					"Quando depuseram Estêvão, meu marido, saí pela porta das lavadeiras, de cabeça raspada. Fui Lia, em Trigal. Lia cartas em troca de cebola e dividia uma tigela com um velho sem dentes.",
+					"Alguém consertou meu balde com arame de espantalho. E voltou para dobrar a ponta, porque arranhava."
+				],
+				"reply": "E a carta?"
+			},
+			{
+				"type": "talk", "target": "court_altarrubra", "target_name": "Rainha Dália (Corte das Espigas)",
+				"ask": "A carta",
+				"lines": [
+					"Uma mãe queria saber por que o filho não vinha recolher as galinhas. O conde Beltrão, regente, tinha atrasado o sino em duas horas e dobrado o imposto. Estêvão havia recusado as duas coisas por escrito.",
+					"Então inventaram nove velas e uma oração. A oração era uma conta de oleiro."
+				],
+				"reply": "Quem provou?"
+			},
+			{
+				"type": "talk", "target": "court_altarrubra", "target_name": "Rainha Dália (Corte das Espigas)",
+				"ask": "As provas",
+				"lines": [
+					"Dalva, com uma proposta suja de farinha. Os Ceifeiros, com um livro de rondas. Inês, que mentiu para me salvar e desmentiu presa. E um maço de instruções guardado como despesa com cera.",
+					"Beltrão confessou sentado no chão. Estêvão estava morto desde a primeira tarde."
+				],
+				"reply": "Sinto muito."
+			},
+			{
+				"type": "talk", "target": "court_altarrubra", "target_name": "Rainha Dália (Corte das Espigas)",
+				"ask": "A volta",
+				"lines": [
+					"Entrei na cidade a pé, com os do primeiro turno. A carruagem foi na frente, vazia, e o povo tirou o chapéu para ela.",
+					"Mandei tocar o sino na décima hora antes de mandar limpar o trono."
+				],
+				"reply": "Por isso o balde."
+			}
+		],
+		"reward": {"gold": 300, "xp": 1200}
+	}
+}

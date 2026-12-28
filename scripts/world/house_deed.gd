@@ -72,6 +72,8 @@ static func sign_text(city: String) -> String:
 	if Housing.owns(city):
 		return "Sua casa em %s\nDono: %s" % [CITY_NAMES[city], PlayerClassDB.archetype_name(GameState.player_class)]
 	var text := "Casa à venda · %s de ouro\n" % money(Housing.price(city))
+	if city == "altarrubra" and not Story.has_queen():
+		return text + "O regente não assina escrituras.\nVolte quando houver quem jure pela cidade."
 	var missing := missing_quests(city)
 	if missing.is_empty():
 		return text + "Escritura com %s, na corte" % LEADERS[city]

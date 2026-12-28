@@ -1,0 +1,110 @@
+{
+	"pista_court_altarrubra_1": {
+		"title": "Portas marcadas",
+		"category": "pista",
+		"when": "done:court_altarrubra_1",
+		"lines": [
+			"No bolso de um dos bandoleiros, um pedaço de carvão e uma lista. Eles marcam as portas onde ainda se cobra um quinto da colheita.",
+			"Os editais do conde continuam pregados nas aldeias pequenas. Dália mandou recolher um por um, e trazer os pregos."
+		]
+	},
+	"pista_court_altarrubra_2": {
+		"title": "Três grãos queimados",
+		"category": "pista",
+		"when": "done:court_altarrubra_2",
+		"lines": [
+			"O primeiro toque na décima hora fez cair do sino uma chuva de grãos carbonizados. Estavam lá dentro desde antes do badalo sumir.",
+			"A Irmã Cora separou três, embrulhou em pano e escreveu: “para os altares”. Não disse quais."
+		]
+	},
+	"pista_court_altarrubra_3": {
+		"title": "Dois sacos iguais",
+		"category": "pista",
+		"when": "done:court_altarrubra_3",
+		"lines": [
+			"O decreto diz um décimo da colheita. Não diz quando se mede: antes ou depois de separar o grão que volta à terra.",
+			"Dalva pôs dois sacos lado a lado. Pareciam iguais. Tirou a semente de um e ele caiu sobre o outro."
+		]
+	},
+	"pista_court_altarrubra_4": {
+		"title": "O próximo registro",
+		"category": "pista",
+		"when": "done:court_altarrubra_4",
+		"lines": [
+			"A disputa era por um campo. O que ficou escrito foi outra coisa: quem guarda o registro da próxima colheita.",
+			"Quem guarda o livro diz quanto se colheu. Dália mandou que seja lido em voz alta, na porta, antes de ser fechado."
+		]
+	},
+	"pista_court_altarrubra_5": {
+		"title": "Pago por um morto",
+		"category": "pista",
+		"when": "done:court_altarrubra_5",
+		"lines": [
+			"No esconderijo de Cinza-Fria, o pagamento: uma dispensa de imposto, com selo e assinatura. O rei que assinou morreu há séculos.",
+			"O texto é igual ao das casas de Beltrão, vírgula por vírgula. O conde não inventou a fórmula. Copiou de um privilégio muito mais antigo, feito para uma mesa que devia ser servida primeiro."
+		]
+	},
+	"pista_court_altarrubra_6": {
+		"title": "A padeirinha",
+		"category": "pista",
+		"when": "done:court_altarrubra_6",
+		"lines": [
+			"Os reis se calaram. No verso da oração, a Irmã Cora achou uma linha que ninguém lia: o nome de uma padeirinha, obrigada a alimentar a corte durante a primeira fome.",
+			"Foice, chave, pão partido. Semear, guardar, repartir. Dália reservou à menina o primeiro lugar da próxima missa."
+		]
+	},
+	"pista_market_guilda_altarrubra_1": {
+		"title": "Telhas sob o sulco",
+		"category": "pista",
+		"when": "done:market_guilda_altarrubra_1",
+		"lines": [
+			"Os javalis cavaram a planície inteira e pararam sempre na mesma faixa de terra. O focinho deles bateu em alguma coisa.",
+			"Abaixo da faixa há telhas. São de forno, e muito velhas."
+		]
+	},
+	"pista_market_guilda_altarrubra_2": {
+		"title": "Farinha na estrada",
+		"category": "pista",
+		"when": "done:market_guilda_altarrubra_2",
+		"lines": [
+			"Os lobos vinham atrás das carroças por causa de uma farinha fina que cai dos eixos.",
+			"O trigo que a guilda transporta ainda está em espiga. Ninguém ali carregava farinha."
+		]
+	},
+	"pista_market_guilda_altarrubra_3": {
+		"title": "Três espantalhos com corvos",
+		"category": "pista",
+		"when": "done:market_guilda_altarrubra_3",
+		"lines": [
+			"Ao anoitecer, os corvos pousaram em três dos quatro espantalhos. No campo do sul, nenhum chegou perto.",
+			"Sob ele há uma pedra de forno com o sinal de Maelgoth. O mestre pediu uma impressão em argila e não quis dizer por quê."
+		]
+	},
+	"pista_market_guilda_altarrubra_4": {
+		"title": "A caixa vazia",
+		"category": "pista",
+		"when": "done:market_guilda_altarrubra_4",
+		"lines": [
+			"A cada emboscada, Anacleto protegeu primeiro uma caixa vazia. Depois as sementes. Depois a si mesmo.",
+			"Ele reconheceu o sinal da argila. A caixa era da família que fornecia cinza às primeiras lavouras, depois da queda de Pedrabrasa. A dele."
+		]
+	},
+	"pista_market_guilda_altarrubra_5": {
+		"title": "O nome na presa",
+		"category": "pista",
+		"when": "done:market_guilda_altarrubra_5",
+		"lines": [
+			"Encravada na presa partida havia uma etiqueta de bronze: o nome de uma menina e o peso do pão a que tinha direito.",
+			"Anacleto leu o sobrenome, virou a etiqueta, leu de novo. É o seu."
+		]
+	},
+	"pista_market_guilda_altarrubra_6": {
+		"title": "Um lugar à mesa",
+		"category": "pista",
+		"when": "done:market_guilda_altarrubra_6",
+		"lines": [
+			"Quando o mestre cortou a primeira fatia, o bebê que chorava dentro do saco voltou a chorar. Você levou a fatia à pedra sob o espantalho do sul.",
+			"Uma voz pequena pediu que guardassem um lugar à mesa. O mestre deu a ceifa por encerrada. Anacleto foi para o campo com a caixa e está esperando você."
+		]
+	}
+}

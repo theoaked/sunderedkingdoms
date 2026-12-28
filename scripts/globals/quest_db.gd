@@ -107,6 +107,8 @@ func reward_text(quest_id: String, option := "") -> String:
 	if option.is_empty() and get_quest(quest_id).get("reward", {}).has("by_choice"):
 		parts.append("um extra conforme a sua decisão")
 	var faction := Reputation.faction_for_quest(quest_id)
-	if not faction.is_empty():
+	if quest_id in Reputation.HERO_QUESTS:
+		parts.append("título Herói de Altarrubra (posto máximo na corte)")
+	if not faction.is_empty() and Reputation.rank(faction) < Reputation.quest_ids(faction).size():
 		parts.append("+1 de reputação em " + Reputation.title(faction))
 	return ", ".join(parts)

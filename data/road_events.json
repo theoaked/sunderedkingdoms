@@ -100,6 +100,7 @@
 		"text": {
 			"hail": ["Pedágio! Pedágio da coroa!", "Fila única, moeda na mão!"],
 			"greet": "Novo imposto da estrada: {gold} de ouro por par de botas. Ordem do trono de {place}. Não me olhe assim, eu só cumpro.",
+			"greet_regencia": "Novo imposto da estrada: {gold} de ouro por par de botas. Ordem do regente de {place}. O trono está vazio, então quem assina sou eu mesmo.",
 			"paid": "A coroa agradece. O recibo? O recibo é minha palavra.",
 			"seal": "O selo? Bem... o selo está sendo lavado.",
 			"unmasked": "Você é da corte?! Ninguém disse que viria alguém da corte! Fique com a caixa, eu nem gosto de dinheiro!",

@@ -1,0 +1,27 @@
+{
+	"npcs": {
+		"altarrubra_lia": {"native": true, "layers": ["pl_npc_villager_plains"]},
+		"altarrubra_beltrao": {"native": true, "layers": ["pl_npc_leather_altarrubra"]},
+		"altarrubra_velho": {"native": true, "layers": ["pl_npc_merchant_snow"]},
+		"altarrubra_quiteria": {"native": true, "layers": ["pl_npc_villager_snow"]},
+		"altarrubra_filho": {"native": true, "layers": ["pl_npc_merchant_plains"]},
+		"altarrubra_juiz": {"native": true, "layers": ["pl_npc_mage_trainer"]},
+		"altarrubra_capelao": {"native": true, "layers": ["pl_npc_healer"]},
+		"altarrubra_sineiro": {"native": true, "layers": ["pl_npc_blacksmith_plains"]},
+		"altarrubra_ceifeiro": {"native": true, "layers": ["pl_npc_merchant"]},
+		"altarrubra_despenseiro": {"native": true, "layers": ["pl_npc_innkeeper_altarrubra"]},
+		"altarrubra_capitao": {"native": true, "layers": ["pl_npc_patrol_altarrubra"]},
+		"altarrubra_ines": {"native": true, "layers": ["pl_npc_villager_desert"]},
+		"altarrubra_baronesa": {"native": true, "layers": ["pl_npc_healer_altarrubra"]},
+		"altarrubra_visconde": {"native": true, "layers": ["pl_npc_runner_altarrubra"]}
+	},
+	"mobs": {
+		"final_escudo_palacio": {"native": true, "layers": ["pl_npc_patrol_altarrubra"], "scale": 1.25},
+		"final_guarda_palacio": {"native": true, "layers": ["pl_npc_watch_altarrubra"]},
+		"final_trinchante": {"native": true, "layers": ["pl_mob_frost_skeleton"], "scale": 1.7},
+		"final_louca_viva": {"native": true, "layers": ["pl_mob_frost_skeleton"], "scale": 0.8},
+		"final_padeira_palha": {"native": true, "layers": ["pl_mob_mummy"], "scale": 1.7},
+		"final_cao_cinza": {"native": true, "layers": ["pl_mob_hellhound"]},
+		"final_palha_solta": {"native": true, "layers": ["pl_mob_mummy"], "scale": 0.9}
+	}
+}

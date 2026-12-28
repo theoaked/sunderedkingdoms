@@ -1,0 +1,153 @@
+{
+	"final_court_altarrubra": {
+		"name": "A Sala do Segundo Prato",
+		"description": "Descubra para quem o palácio de Altarrubra manda jantar toda noite pela escada atrás do forno real.",
+		"giver_npc_id": "court_altarrubra",
+		"return_to": "Rainha Dália, Corte das Espigas",
+		"when": {"any": ["done:trono_8", "done:court_altarrubra_6", "done:trono_memoria"]},
+		"offer": [
+			"Mandei contar o trigo que as três casas devem devolver. A conta não fecha. Toda noite, na hora da ceia, some a mesma medida das despensas das aldeias.",
+			"E toda noite descem doze travessas vazias pela escada atrás do forno real. Voltam com farelo. Tome a ordem de entrada. Desenhei um balde nela, para o guarda não discutir."
+		],
+		"done": [
+			"(Ela põe o prato sobre a mesa e vira para o lado remendado.) Três dias antes, ele ainda pedia dispensa do jantar. Pedia por escrito, com licença e por favor.",
+			"A partir de hoje não desce mais nada por aquela escada. A mesa vai subir para a cozinha pública. Quem tiver fome que sente."
+		],
+		"steps": [
+			{
+				"type": "use", "if": "!done:court_altarrubra_6", "map": "fin_segundo_prato", "kind": "tablet", "verb": "Observar o relevo",
+				"text": "Observe os relevos dos três fornos",
+				"points": [
+					{"cell": [7, 38], "label": "Relevo da foice", "lines": ["Uma foice, e ao lado o número um. A mão que a segura está descalça na terra. É quem semeou."]},
+					{"cell": [24, 38], "label": "Relevo da chave", "lines": ["Uma chave, e ao lado o número dois. Atrás dela há um celeiro com a porta fechada e gente do lado de fora. É quem guardou."]},
+					{"cell": [44, 38], "label": "Relevo do pão partido", "lines": ["Um pão partido, e ao lado o número três. As duas metades têm o mesmo tamanho. Alguém mediu. É quem repartiu."]}
+				]
+			},
+			{
+				"type": "use", "if": "done:court_altarrubra_6", "map": "fin_segundo_prato", "kind": "tablet", "verb": "Reconhecer",
+				"text": "Reconheça os símbolos do forno",
+				"points": [
+					{"cell": [7, 38], "label": "Símbolos do forno", "lines": ["Foice, chave, pão partido. São os três fogos da missa: o primeiro para quem semeou, o segundo para quem guardou, o terceiro para quem repartiu. Os reis pediam a ordem certa por um motivo."]}
+				]
+			},
+			{
+				"type": "use", "map": "fin_segundo_prato", "kind": "plates", "verb": "Retirar a travessa", "ordered": true, "hold": 1.0,
+				"text": "Retire as travessas: semear, guardar, repartir",
+				"wrong": "Fora da ordem, a travessa volta sozinha para a mesa. Semear, guardar, repartir.",
+				"points": [
+					{"cell": [8, 28], "label": "Travessa da foice", "lines": ["Você a tira da mesa. Num canto escuro, alguém solta a respiração que prendia há muito tempo."]},
+					{"cell": [43, 28], "label": "Travessa da chave", "lines": ["Está fria e pesada, embora vazia. O fundo tem farinha fresca, de hoje."]},
+					{"cell": [26, 31], "label": "Travessa do pão partido", "lines": ["Farelo ainda morno. Do lado do refeitório, uma grade sobe devagar."]}
+				]
+			},
+			{
+				"type": "use", "map": "fin_segundo_prato", "kind": "plates", "verb": "Examinar",
+				"text": "Examine o lugar de Estêvão",
+				"points": [
+					{"cell": [25, 19], "label": "Prato com o nome de Estêvão", "lines": ["O nome é novo, riscado há poucas semanas. Puseram a mesa para ele antes que alguém o declarasse morto."]},
+					{"cell": [27, 19], "kind": "letters", "label": "Pedido debaixo do prato", "lines": [
+						"“A quem ainda serve nesta sala: peço dispensa. O cerco acabou. Os que cercavam morreram, e os que foram cercados também. Digam-me quem precisa assinar.”",
+						"A data é de três dias antes da deposição. Foi procurando a resposta que ele achou o pergaminho do nono templo."]}
+				]
+			},
+			{
+				"type": "boss", "map": "fin_segundo_prato", "cell": [26, 8], "mob": "final_trinchante", "name": "O Trinchante de Porcelana", "level": 36,
+				"fight": "res://scripts/finales/trinchante_porcelana.gd", "text": "Enfrente quem serve a mesa"
+			},
+			{
+				"type": "use", "map": "fin_segundo_prato", "kind": "clue", "verb": "Quebrar", "hold": 1.0,
+				"text": "Quebre o cutelo e recolha o termo do cerco",
+				"points": [
+					{"cell": [24, 6], "label": "Cutelo do Trinchante", "verb": "Quebrar", "lines": ["A lâmina é de louça. Parte-se com um som de prato caindo, e desta vez ninguém vem varrer."]},
+					{"cell": [28, 6], "kind": "letters", "label": "Termo do cerco", "verb": "Recolher", "lines": [
+						"“Servir primeiro a mesa real, enquanto durar o cerco.” Embaixo, duas linhas para as assinaturas da paz. Nenhuma foi preenchida.",
+						"Uma testemunha assinou com a mão suja de farinha: “a pequena do forno”."]}
+				]
+			},
+			{
+				"type": "choice", "target": "court_altarrubra", "target_name": "Rainha Dália (Altarrubra)",
+				"text": "Leve o termo do cerco a Dália",
+				"ask": "O termo do cerco",
+				"lines": [
+					"Então a guerra não acabou porque ninguém assinou o fim. (Ela molha a pena e para.)",
+					"Posso assinar em nome dos meus antepassados. É meu direito, e acaba hoje. Ou chamo as famílias dos que passaram fome dos dois lados. O que você faria?"
+				],
+				"options": [
+					{"id": "so", "label": "Assine a senhora. Que acabe hoje.", "reply": ["(Ela assina devagar, com o nome inteiro.) Pronto. Quem começou foi gente minha. Quem termina também.", "Lá embaixo, uma porta se fecha sozinha. Ninguém pede o próximo prato."]},
+					{"id": "familias", "label": "Chame as famílias para assinarem.", "reply": ["Vai dar fila. (Ela puxa a cadeira do conde para o lado do trono e põe em cima dela um tinteiro.)", "Que entrem por ordem de chegada. Eu assino por último."]}
+				]
+			}
+		],
+		"reward": {"gold": 1900, "xp": 4600, "items": [{"item_id": "altar_elixir", "count": 3}, {"item_id": "health_potion", "count": 5}]}
+	},
+	"final_guilda_altarrubra": {
+		"name": "Os Fornos da Fome",
+		"description": "Desça com Anacleto à cozinha soterrada sob a lavoura do sul e descubra quem pediu um lugar à mesa.",
+		"giver_npc_id": "anacleto",
+		"return_to": "Anacleto, campo ao sul de Altarrubra",
+		"requires": "market_guilda_altarrubra_6",
+		"offer": [
+			"Ouvi a voz no saco dizer a idade. Seis anos. Minha avó tinha seis anos quando chegou aqui, e contava de uma cozinha debaixo da terra. A gente achava que era febre.",
+			"A pedra tem um encaixe. Acho que a etiqueta da menina serve de puxador. Eu não consigo descer sozinho. Vá na frente? Eu levo a caixa."
+		],
+		"done": [
+			"Ela sobreviveu, sabe? Foi embora daqui andando e viveu até os noventa. As outras ficaram esperando a vez.",
+			"Virei a etiqueta para limpar e tinha coisa escrita atrás. É uma receita. Pão para três pessoas. Tome, quero que fique com você."
+		],
+		"steps": [
+			{
+				"type": "use", "kind": "rune", "verb": "Encaixar a etiqueta", "hold": 1.5,
+				"text": "Use a etiqueta de bronze na pedra do forno",
+				"points": [
+					{"cell": [318, 32], "label": "Pedra do forno", "lines": ["A etiqueta entra até o nome da menina e gira. A tampa sobe com um bafo de cinza fria e fermento."]}
+				]
+			},
+			{
+				"type": "use", "map": "fin_fornos_fome", "kind": "scale", "verb": "Pesar", "hold": 1.0,
+				"text": "Moa e pese a farinha com as etiquetas",
+				"points": [
+					{"cell": [22, 6], "kind": "basin", "verb": "Girar a mó", "label": "Moinho de mão", "lines": ["A mó anda leve. Alguém a untou. O trigo-de-cinza que você trouxe vira farinha cinzenta."]},
+					{"cell": [25, 5], "label": "Balança das etiquetas", "lines": ["Em vez de pesos, etiquetas de bronze. Cada nome equilibra um punhado. São quarenta e uma, e a última é a da menina."]},
+					{"cell": [28, 6], "kind": "crate", "verb": "Guardar a massa", "label": "Caixa vazia de Anacleto", "lines": ["Tampa dupla, forrada de cinza. É para isto que servia: a massa atravessa o fogo lá dentro sem queimar."]}
+				]
+			},
+			{
+				"type": "use", "map": "fin_fornos_fome", "kind": "oven", "verb": "Levar o calor", "ordered": true, "hold": 1.5,
+				"text": "Leve o calor de uma fornalha à outra",
+				"wrong": "Sem o calor da anterior, a massa queima por fora e fica crua por dentro. Comece pela fornalha do norte.",
+				"points": [
+					{"cell": [44, 5], "label": "Primeira fornalha, ao norte", "lines": ["O fogo pega de um lado só. Você enche a pá de brasa e segue."]},
+					{"cell": [44, 19], "label": "Segunda fornalha, no corredor", "lines": ["A brasa passa. Do cinzeiro saltam cães feitos do que sobrou de outra fornada."], "ambush": {"mob": "final_cao_cinza", "count": 2, "level": 34}},
+					{"cell": [36, 21], "label": "Terceira fornalha, junto às mesas", "lines": ["A massa cresce até a borda. O cheiro atravessa a parede, e do outro lado alguém arrasta um banco."], "ambush": {"mob": "final_cao_cinza", "count": 2, "level": 34}}
+				]
+			},
+			{
+				"type": "use", "map": "fin_fornos_fome", "kind": "cups", "verb": "Servir os pães", "hold": 1.0,
+				"text": "Distribua os pães pelas mesas baixas",
+				"points": [
+					{"cell": [15, 20], "label": "Mesa baixa dos menores", "lines": ["Você põe os pães. Quando olha de novo, há marcas de dedo na farinha."]},
+					{"cell": [19, 22], "label": "Mesa baixa do meio", "lines": ["Um pão some inteiro. O do lado foi partido em dois, com cuidado, e a metade maior empurrada para o vizinho."]},
+					{"cell": [23, 20], "label": "Mesa baixa da porta", "lines": ["Sobra um lugar. Você deixa o pão. A porta da despensa se abre, e lá dentro alguém varre."]}
+				]
+			},
+			{
+				"type": "boss", "map": "fin_fornos_fome", "cell": [35, 35], "mob": "final_padeira_palha", "name": "A Padeira de Palha", "level": 36,
+				"fight": "res://scripts/finales/padeira_palha.gd", "text": "Enfrente quem guarda as migalhas"
+			},
+			{
+				"type": "choice", "map": "fin_fornos_fome", "target": "anacleto_cozinha", "target_name": "Anacleto (Os Fornos da Fome)",
+				"text": "Fale com Anacleto na cozinha",
+				"ask": "O que fazer com as etiquetas?",
+				"lines": [
+					"São quarenta e uma. Cabem todas na caixa. Meu avô dizia que ela esperava uma carga, e eu achei que era semente.",
+					"Posso dar a caixa à guilda, para lerem os nomes na festa. Ou bato de porta em porta e devolvo cada uma à família dela."
+				],
+				"options": [
+					{"id": "guilda", "label": "Guarde na guilda. Leiam os nomes na festa.", "reply": ["Em voz alta, então. Todos, todo ano, antes da primeira fatia.", "Eu leio o primeiro. O dela."]},
+					{"id": "familias", "label": "Devolva às famílias.", "reply": ["Vai levar o inverno inteiro. Melhor. História contada no escuro pega mais.", "Vou começar pela casa mais longe, para ir treinando."]}
+				]
+			}
+		],
+		"reward": {"gold": 1800, "xp": 4400, "items": [{"item_id": "altar_elixir", "count": 3}, {"item_id": "health_potion", "count": 5}]}
+	}
+}

@@ -87,6 +87,8 @@ func _show_faction(id: String) -> void:
 	_label(title, Reputation.title(id), &"TitleLabel")
 	_label(title, "Rank %d  ·  %s" % [level, Reputation.rank_name(id, level)], &"HeaderLabel")
 	var giver := String(QuestDB.get_quest(quests[0]).get("return_to", ""))
+	if _no_crown(id):
+		giver = "O trono está vazio. O Conde Beltrão, regente, não abre folha de serviço."
 	_label(_details, giver, &"MutedLabel")
 	_details.add_child(HSeparator.new())
 	var items := Reputation.stock(id)
@@ -116,20 +118,42 @@ func _show_faction(id: String) -> void:
 		if unlocked:
 			status.add_theme_color_override("font_color", GREEN)
 		var quest := quests[i]
-		_label(body, "%s  ·  %s" % [QuestDB.get_quest(quest).name, _progress(quest)])
+		_label(body, _caption(quest))
 		for entry: Dictionary in items:
 			if int(entry.rank) == i + 1:
 				_reward(body, entry)
+	if id == "court_altarrubra" and level == quests.size() and quests.any(func(q: String) -> bool: return QuestLog.get_status(q) != QuestLog.Status.COMPLETED):
+		_note("[b]Herói de Altarrubra[/b] por proclamação da rainha. Os casos que faltam são opcionais.")
+	if _no_crown(id):
+		_note("O tesouro da corte está sob o selo do regente. Os Ceifeiros de Cinza, ao norte, ainda recebem gente.")
+		return
 	var vendor := "Intendente da guilda" if guild else "Intendente da corte"
 	var room := "na sala da guilda" if guild else "no palácio"
 	_label(_details, "Cada missão entregue sobe um rank. Os itens ficam com o %s %s." % [vendor, room], &"MutedLabel")
+
+## Altarrubra na regência: a corte não oferece missões nem vende.
+func _no_crown(id: String) -> bool:
+	return id == "court_altarrubra" and not Story.has_queen()
+
+func _note(text: String) -> void:
+	var note := RichTextLabel.new()
+	note.bbcode_enabled = true
+	note.fit_content = true
+	note.scroll_active = false
+	note.text = text
+	_details.add_child(note)
+
+func _caption(quest: String) -> String:
+	if _no_crown(Reputation.faction_for_quest(quest)):
+		return "Livro fechado"
+	return "%s  ·  %s" % [QuestDB.get_quest(quest).name, _progress(quest)]
 
 func _progress(quest: String) -> String:
 	match QuestLog.get_status(quest):
 		QuestLog.Status.ACTIVE: return "Em andamento"
 		QuestLog.Status.COMPLETABLE: return "Volte para entregar"
 		QuestLog.Status.COMPLETED: return "Concluída"
-	return "A iniciar"
+	return "Opcional" if Reputation.rank("court_altarrubra") == 6 and Reputation.faction_for_quest(quest) == "court_altarrubra" else "A iniciar"
 
 ## Posto que dá um privilégio na cidade, em vez de um item.
 func _perk(parent: Control, id: String, i: int, perk: String, level: int) -> void:
@@ -142,7 +166,7 @@ func _perk(parent: Control, id: String, i: int, perk: String, level: int) -> voi
 	card.add_child(body)
 	_label(body, "Rank %d  ·  %s" % [i + 1, Reputation.rank_name(id, i + 1)], &"HeaderLabel")
 	var quest: String = Reputation.quest_ids(id)[i]
-	for line: String in ["%s  ·  %s" % [QuestDB.get_quest(quest).name, _progress(quest)], perk]:
+	for line: String in [_caption(quest), perk]:
 		var label := _label(body, line, &"MutedLabel" if line != perk else &"")
 		label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		if line == perk and level >= i + 1:

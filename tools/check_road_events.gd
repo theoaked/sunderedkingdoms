@@ -356,6 +356,7 @@ func _ev_toll() -> void:
 	var e: Object = await _start("toll")
 	await _goto(e.people[0].get_cell() + Vector2i(1, 1))
 	_expect(await _wait_until(func() -> bool: return panel.visible), "pedágio: param o jogador")
+	_expect(panel.lines_label.text.contains("regente") == (e.town.id == "altarrubra"), "pedágio: em Altarrubra cobra em nome do regente")
 	await _shot("pedagio")
 	await _press_ok(e, "selo")
 	_expect(e.phase == "bluff" and panel.lines_label.text.contains("lavado"), "pedágio: insiste com desconhecido")

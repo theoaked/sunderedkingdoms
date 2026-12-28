@@ -24,6 +24,7 @@ const GUILD_PERKS := {
 	5: "Contratos do dia pagam 30% a mais",
 	6: "Um quinto contrato por dia, com 50% a mais em todos",
 }
+const HERO_QUESTS := ["trono_8", "trono_memoria"]
 ## Lojas da praça antiga, sem o nome da cidade no id.
 const SHOP_CITIES := {"general_store": "bastiao", "blacksmith_shop": "bastiao", "healer_shop": "bastiao", "mage_shop": "bastiao"}
 
@@ -49,8 +50,9 @@ func faction_for_quest(quest_id: String) -> String:
 	return giver if giver in factions() and quest_id in quest_ids(giver) else ""
 
 func rank(id: String) -> int:
-	# Herói de Altarrubra: devolver o trono vale o posto máximo.
-	if id == "court_altarrubra" and QuestLog.get_status(Story.CROWN_QUEST) == QuestLog.Status.COMPLETED:
+	# Herói de Altarrubra: devolver o trono vale o posto máximo. Em saves
+	# anteriores ao trono vazio, vale ouvir a história de Dália.
+	if id == "court_altarrubra" and HERO_QUESTS.any(func(q: String) -> bool: return QuestLog.get_status(q) == QuestLog.Status.COMPLETED):
 		return 6
 	var level := 0
 	for quest in quest_ids(id):

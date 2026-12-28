@@ -574,7 +574,8 @@ class Toll extends Base:
 			"bluff":
 				return {"lines": [text("seal"), text("bluff")], "choices": _choices(false)}
 		_toll = mini(inventory().gold, coin(1.0))
-		return {"lines": [text("greet", {"gold": coin(1.0), "place": town.name})], "choices": _choices(true)}
+		var greet := "greet_regencia" if town.id == "altarrubra" and not Story.has_queen() else "greet"
+		return {"lines": [text(greet, {"gold": coin(1.0), "place": town.name})], "choices": _choices(true)}
 
 	func _choices(ask: bool) -> Array:
 		var out: Array = []

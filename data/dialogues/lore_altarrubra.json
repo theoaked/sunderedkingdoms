@@ -1,0 +1,509 @@
+{
+	"lia_greet": {
+		"lines": [
+			"Leio cartas. Uma cebola por carta curta, um lugar perto do fogo por carta comprida. Notícia ruim eu leio de graça."
+		],
+		"choices": [
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"lia_volta_greet": {
+		"lines": [
+			"Hoje a petição pode esperar. Vim sem escolta, e o velho já reclamou do sal.",
+			"Ele olhou para as duas tigelas e perguntou quem vem jantar."
+		],
+		"choices": [
+			{
+				"label": "Eu fico para o caldo.",
+				"action": "close"
+			}
+		]
+	},
+	"trigal_velho_greet": {
+		"lines": [
+			"Durmo debaixo da escada. Quem sobe ao celeiro pisa em cima do meu teto, e eu fico sabendo quanto trigo entra.",
+			"A Lia divide a tigela comigo. Ela come depois. Sempre depois."
+		],
+		"choices": [
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"trigal_mae_greet": {
+		"lines": [
+			"Meu filho vinha recolher as galinhas antes de escurecer. Agora escurece antes dele.",
+			"Sei escrever o nome dele e o meu. O resto a Lia lê para mim."
+		],
+		"choices": [
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"trigal_filho_greet": {
+		"lines": [
+			"Largo a foice no décimo toque e chego com luz. As galinhas já sabem a hora melhor que o sineiro."
+		],
+		"choices": [
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"juiz_trigal_greet": {
+		"lines": [
+			"Li esta sentença em voz alta a noite inteira, para não gaguejar diante dela."
+		],
+		"choices": [
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"beltrao_greet": {
+		"lines": [
+			"(Um homem de corrente no pescoço, sentado um degrau abaixo do trono vazio. Os pés da cadeira já marcaram o tapete.)",
+			"A regência ouve petições das casas nobres. As outras, ela anota."
+		],
+		"choices": [
+			{
+				"label": "Quero servir à corte.",
+				"action": "goto",
+				"next": "beltrao_livro"
+			},
+			{
+				"label": "Por que o trono está vazio?",
+				"action": "goto",
+				"next": "beltrao_trono"
+			},
+			{
+				"label": "E a casa à venda, na rua do sul?",
+				"action": "goto",
+				"next": "beltrao_casa"
+			},
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"beltrao_livro": {
+		"lines": [
+			"Agradeço o interesse. Estamos sem espaços para meros mercenários."
+		],
+		"choices": [
+			{
+				"label": "Voltar.",
+				"action": "goto",
+				"next": "beltrao_greet"
+			},
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"beltrao_trono": {
+		"lines": [
+			"O rei Estêvão foi deposto por culto ao Proibido. A rainha fugiu. As casas nomearão um novo rei assim que terminarem de examinar as candidaturas.",
+			"Toda semana um dos senhores pede mais tempo. É gente cuidadosa."
+		],
+		"choices": [
+			{
+				"label": "Voltar.",
+				"action": "goto",
+				"next": "beltrao_greet"
+			},
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"beltrao_casa": {
+		"lines": [
+			"Escritura leva o selo da coroa, e o selo está comigo. Não o gasto com quem chegou ontem.",
+			"Terra, em Altarrubra, é de quem já tem terra. Volte quando houver rei."
+		],
+		"choices": [
+			{
+				"label": "Voltar.",
+				"action": "goto",
+				"next": "beltrao_greet"
+			},
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"beltrao_caido_greet": {
+		"lines": [
+			"(Ele está sentado no chão, ao lado da cadeira tombada. A corrente sumiu entre as tábuas do estrado.)"
+		],
+		"choices": [
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"capitao_greet": {
+		"lines": [
+			"A guarda obedece ao selo. Quem segura o selo não é assunto da guarda."
+		],
+		"choices": [
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"porteiro_greet": {
+		"lines": [
+			"A petição entra por aqui. Sai pelo mesmo lugar, sem assinatura.",
+			"Se quer servir, vá aos Ceifeiros de Cinza, ao norte. A guilda ainda recebe gente."
+		],
+		"choices": [
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"carcereiro_greet": {
+		"lines": [
+			"Visita só com embrulho, e embrulho só depois de contado. Tenho uma presa, duas chaves e três cadeados. Não me pergunte."
+		],
+		"choices": [
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"ines_presa_greet": {
+		"lines": [
+			"Furto de roupa branca, foi o que escreveram. Eu era ajudante de quarto. A roupa branca era o meu trabalho."
+		],
+		"choices": [
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"ines_greet": {
+		"lines": [
+			"A Irmã Cora me deu os lençóis para dobrar. Lençol de enfermaria é igual ao do palácio, só que agradecem."
+		],
+		"choices": [
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"despenseiro_greet": {
+		"lines": [
+			"Anoto quem pede comida depois de fechada a cozinha, e onde buscar a louça de manhã. É o único livro desta casa que ninguém quis selar."
+		],
+		"choices": [
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"sineiro_greet": {
+		"lines": [
+			"Um nó na corda para cada hora. Em Altarrubra, quem quer saber quem manda conta os nós."
+		],
+		"choices": [
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"ceifeiro_greet": {
+		"lines": [
+			"Foice boa corta na volta também. O mestre de obras do conde queria que a gente voltasse correndo para dar mais voltas."
+		],
+		"choices": [
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"juiz_greet": {
+		"lines": [
+			"Aurelia manda decorar o nome das testemunhas. Decorei três há seis semanas, e um deles não me deixa dormir."
+		],
+		"choices": [
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"capelao_greet": {
+		"lines": [
+			"Capela de Aurelia. As contas podem ser examinadas de manhã, por qualquer morador. É regra velha, e ninguém a usa."
+		],
+		"choices": [
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"audiencia_greet": {
+		"lines": [
+			"(A sala está cheia e quieta. Cada um espera a sua vez de falar.)"
+		],
+		"choices": [
+			{
+				"label": "Esperar.",
+				"action": "close"
+			}
+		]
+	},
+	"baronesa_greet": {
+		"lines": [
+			"Vim por curiosidade. Tenho outro compromisso, e a porta parece mais cheia do que quando entrei."
+		],
+		"choices": [
+			{
+				"label": "Fique, baronesa.",
+				"action": "close"
+			}
+		]
+	},
+	"visconde_greet": {
+		"lines": [
+			"Nove velas? Quem disse nove? Eu nunca falei em número."
+		],
+		"choices": [
+			{
+				"label": "Ninguém perguntou, visconde.",
+				"action": "close"
+			}
+		]
+	},
+	"povo_entrada_greet": {
+		"lines": [
+			"Tirei o chapéu para a carruagem e não tinha ninguém dentro. Então quem é aquela do seu lado?"
+		],
+		"choices": [
+			{
+				"label": "Olhe de novo.",
+				"action": "close"
+			}
+		]
+	},
+	"fila_sitiados_greet": {
+		"lines": [
+			"Terceiro dia de fila. Minha bisavó cercou esta cidade e morreu sem ver o portão aberto. Vim assinar por ela.",
+			"Trouxe pão. De casa. Achei justo."
+		],
+		"choices": [
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"fila_sitiados_2_greet": {
+		"lines": [
+			"Assinei com o polegar. A rainha pôs o dela ao lado e disse que assim ninguém confere qual é o maior."
+		],
+		"choices": [
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"cozinha_publica_greet": {
+		"lines": [
+			"Esta mesa ficava lá embaixo, e lá embaixo ninguém comia. Agora fica na cozinha, de porta aberta.",
+			"Sente. Aqui só se serve o segundo prato a quem trouxe alguém."
+		],
+		"choices": [
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"anacleto_greet": {
+		"lines": [
+			"Trouxe a caixa vazia. Meu avô não deixava ninguém guardar nada nela, nem prego.",
+			"A pedra do forno fica logo ali, sob o espantalho. Eu nunca quis erguer sozinho."
+		],
+		"choices": [
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"anacleto_cozinha_greet": {
+		"lines": [
+			"Fala baixo. Elas estão comendo."
+		],
+		"choices": [
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"folk_watch_altarrubra": {
+		"lines": [
+			"Troca de guarda na sexta hora. Do resto, pergunte ao capitão."
+		],
+		"choices": [
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"folk_patrol_altarrubra": {
+		"lines": [
+			"Conferi o portão do norte. Continua sendo um portão."
+		],
+		"choices": [
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"folk_baker_altarrubra": {
+		"lines": [
+			"A primeira fornada depois da colheita é dos viajantes. É costume de Sólvia, e eu não discuto com costume quente."
+		],
+		"choices": [
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"folk_grower_altarrubra": {
+		"lines": [
+			"Vim vender cebola e volto com notícia. A cebola rende mais."
+		],
+		"choices": [
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"folk_runner_altarrubra": {
+		"lines": [
+			"A oeste se pede razão. Ao norte se pede companhia. Eu entrego nas duas portas."
+		],
+		"choices": [
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"folk_baker_trigal": {
+		"lines": [
+			"O pão sai cinzento por causa da terra. Quem é daqui estranha é o branco."
+		],
+		"choices": [
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"folk_grower_trigal": {
+		"lines": [
+			"Um saco para o celeiro, nove para casa. Meu avô contava assim, nos dedos."
+		],
+		"choices": [
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"folk_runner_trigal": {
+		"lines": [
+			"Levo recado até Altarrubra e trago preço. O preço sempre pesa mais na volta."
+		],
+		"choices": [
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"folk_baker_moinho": {
+		"lines": [
+			"Farinha da Dalva não tem caruncho. Caruncho tem medo dela."
+		],
+		"choices": [
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"folk_grower_moinho": {
+		"lines": [
+			"A fila do grão é a melhor praça da vila. Aqui se casa, se briga e se empresta burro."
+		],
+		"choices": [
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"folk_runner_moinho": {
+		"lines": [
+			"Quando a corda do moinho range, vem vento. Quando não range, venho eu, contar que não tem vento."
+		],
+		"choices": [
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"dalia_trigal": {
+		"lines": [
+			"Às vezes ponho um lenço na cabeça e volto ao forno. O velho me serve primeiro agora. Diz que rainha come fria a comida e isso é desperdício."
+		],
+		"choices": [
+			{
+				"label": "Voltar.",
+				"action": "goto",
+				"next": "court_altarrubra"
+			},
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	}
+}
