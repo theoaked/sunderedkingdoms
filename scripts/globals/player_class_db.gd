@@ -169,10 +169,10 @@ static func top_skills(skills: Dictionary, n: int = 2) -> Array[String]:
 ## v14 — KIT DO ARQUÉTIPO: se o arquétipo mais parecido (`closest_archetype`)
 ## tem `kit` em data/archetypes.json ({weapon, primary, spells, equipment}),
 ## ele substitui o `main` da skill mais alta e as peças de `kit.equipment`
-## entram antes das de `extra`. Hoje só o paladino tem (martelo de uma mão +
-## escudo + Golpe, em vez do cajado da skill Sagrada); os outros arquétipos
-## seguem só o kit da skill. Vale para o preset e para qualquer
-## distribuição cujo arquétipo mostrado seja o paladino.
+## entram antes das de `extra`. Têm kit próprio o paladino (martelo, escudo e
+## Golpe), o mago de batalha (espada e Golpe) e o feiticeiro e o bruxo
+## (varinha); os outros seguem só o kit da skill. Vale para o preset e para
+## qualquer distribuição cujo arquétipo mostrado seja um desses.
 func starting_kit(skills: Dictionary) -> Dictionary:
 	var base := base_def()
 	var kits: Dictionary = base.get("skill_kits", {})

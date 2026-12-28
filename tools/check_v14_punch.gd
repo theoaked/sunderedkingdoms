@@ -179,13 +179,17 @@ func _check_kits() -> void:
 	for id in db.archetype_ids():
 		if id == "paladin":
 			continue
+		var own: Dictionary = db.get_archetype(id).get("kit", {})
 		var skills: Dictionary = db.archetype_profile(id)
 		var k: Dictionary = db.starting_kit(skills)
 		var top: String = db.top_skills(skills, 1)[0]
-		var main: Dictionary = kits[top]["main"]
+		var main: Dictionary = kits[top]["main"] if own.is_empty() else own
 		var want_w := String(main.get("weapon", ""))
 		_check(String(k["equipment"].get("weapon", "")) == want_w and String(k["primary"]) == String(main["primary"]),
 			"%s: kit da skill %s (%s / %s)" % [id, top, want_w, main["primary"]])
+	for want: Array in [["battlemage", "rusty_sword", "melee_strike"], ["sorcerer", "apprentice_wand", "wind_spark"], ["warlock", "apprentice_wand", "wind_spark"]]:
+		var kit: Dictionary = db.starting_kit(db.archetype_profile(want[0]))
+		_check(kit["equipment"].get("weapon") == want[1] and kit["primary"] == want[2] and kit["loadout"][0] == "magic_bolt", "%s começa com %s e %s" % want)
 	var arc: Dictionary = db.starting_kit(db.archetype_profile("archer"))
 	_check(WT.of_item(String(arc["equipment"].get("weapon", ""))) == "bow" and String(arc["primary"]) == "arrow_basic", "arqueiro continua com arco")
 	var monk: Dictionary = db.starting_kit(db.archetype_profile("monk"))

@@ -187,10 +187,14 @@ A tela (só em partida nova) tem três colunas:
   armadura/escudo/elmo e itens. Todo personagem também começa com a
   **Cura** na barra e 2 Poções de Cura Pequenas.
 - **Kit do arquétipo** (v14, `kit` em `data/archetypes.json`): quando o
-  arquétipo mostrado é o **Paladino**, ele começa com **Martelo de Ferro**
-  (martelo de uma mão) + **Escudo de Madeira** e o **Golpe** como ataque
-  padrão, em vez do cajado da skill Sagrada. Os outros arquétipos seguem só
-  o kit da skill.
+  arquétipo mostrado é um destes, a arma e o ataque padrão são os dele, em
+  vez dos da skill mais alta. Os outros seguem só o kit da skill.
+
+  | Arquétipo | Arma | Ataque padrão |
+  |---|---|---|
+  | Paladino | Martelo de Ferro + Escudo de Madeira | Golpe |
+  | Mago de Batalha | Espada Enferrujada | Golpe |
+  | Feiticeiro, Bruxo | Varinha de Aprendiz | Faísca do Vento |
 - **Teclado/controle**: setas/d-pad movem o foco entre os botões; Enter/A
   aperta.
 
@@ -1260,7 +1264,7 @@ de Seiva com a Curandeira.
 
 | Item | Slot | Bônus | Escala com (v9) | Onde conseguir |
 |---|---|---|---|---|
-| Espada Enferrujada | Arma | Ataque 3 | Lâminas | Ferreiro (40 g); kit de Lâminas, Defesa ou Furtividade |
+| Espada Enferrujada | Arma | Ataque 3 | Lâminas | Ferreiro (40 g); kit de Lâminas, Defesa ou Furtividade; kit do Mago de Batalha |
 | Espada de Ferro | Arma | Ataque 7 | Lâminas | Ferreiro (300 g) |
 | Machado de Batalha (2 mãos) | Arma | Ataque 12 | Armas Pesadas | Ferreiro (800 g); Orc (2%); kit de Armas Pesadas |
 | Lâmina da Cripta | Arma | Ataque 10 | Lâminas | Baú da Cripta |
@@ -1439,7 +1443,7 @@ das regiões pelo tier (Katana do Luar só no loot e em baús):
 | Katana do Luar (épica) | Katana | Ataque 12 | loot tier 4–5; Tesouro do Wyrm, Tesouro do Abismo |
 | Lança de Caça / de Ferro / do Dragão | Lança | Ataque 4 / 8 / 12 | ferreiros (60 / 340 / 960 g); loot tier 1 / 2 / 4 |
 | Machadinha / Machado Barbado / Machado Rúnico | Machado | Ataque 4 / 8 / 12 | ferreiros (60 / 340 / 960 g); loot tier 1 / 2 / 4 |
-| Varinha de Aprendiz / de Brasa / do Vazio | Varinha | Poder mágico 2 / 5 / 8 | lojas de magia (60 / 360 / 1000 g); loot tier 1 / 2 / 4 |
+| Varinha de Aprendiz / de Brasa / do Vazio | Varinha | Poder mágico 2 / 5 / 8 | lojas de magia (60 / 360 / 1000 g); loot tier 1 / 2 / 4; a de Aprendiz: kit do Feiticeiro e do Bruxo |
 | Espada Longa do Cavaleiro | Espada longa | Ataque 10 | Ferreiro (720 g); loot tier 3 |
 | Marreta / Martelo de Guerra / Martelo do Trovão | Martelo de batalha | Ataque 4 / 10 / 15 | ferreiros (90 / 760 / 1800 g); loot tier 1 / 3 / 5 |
 | Martelo de Ferro (v14) | Martelo | Ataque 4 | Forja do Ferreiro, Barraca do Vilarejo (70 g); loot tier 1; kit do Paladino |

@@ -27,7 +27,8 @@
 		"name": "Mago de Batalha",
 		"description": "Luta na linha de frente com espada e magia elemental.",
 		"profile": {"elemental": 4, "blades": 3, "defense": 3},
-		"chest_class": "mage"
+		"chest_class": "mage",
+		"kit": {"weapon": "rusty_sword", "primary": "melee_strike", "spells": ["magic_bolt"]}
 	},
 	"necromancer": {
 		"name": "Necromante",
@@ -39,13 +40,15 @@
 		"name": "Bruxo",
 		"description": "Pactos sombrios, maldições e fogo profano.",
 		"profile": {"shadow": 5, "elemental": 3, "stealth": 2},
-		"chest_class": "mage"
+		"chest_class": "mage",
+		"kit": {"weapon": "apprentice_wand", "primary": "wind_spark", "spells": ["magic_bolt"]}
 	},
 	"sorcerer": {
 		"name": "Feiticeiro",
 		"description": "Poder arcano bruto, misturando elementos e sombra.",
 		"profile": {"elemental": 5, "shadow": 3, "nature": 2},
-		"chest_class": "mage"
+		"chest_class": "mage",
+		"kit": {"weapon": "apprentice_wand", "primary": "wind_spark", "spells": ["magic_bolt"]}
 	},
 	"warrior": {
 		"name": "Guerreiro",
