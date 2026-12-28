@@ -156,6 +156,15 @@ static func _place(tree: SceneTree, quest_id: String, step: Dictionary, from: Ve
 		"bounty", "boss":
 			cell = QuestWorld.cell_of(step)
 			radius = 8.0
+		"decide" when not step.has("cell"):
+			# Um objeto por opção: aponta o mais perto.
+			var near := INF
+			for o: Dictionary in step.options:
+				var c := QuestWorld.cell_of(o)
+				var d := from.distance_squared_to(Grid.cell_to_world(c))
+				if d < near:
+					near = d
+					cell = c
 		_:
 			cell = QuestWorld.cell_of(step)
 			radius = float(step.get("radius", 4)) if step.type == "defend" or int(step.get("radius", 4)) > 5 else 0.0
