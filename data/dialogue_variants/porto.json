@@ -1,0 +1,777 @@
+{
+	"porto_folk_padeira_cais": [
+		{
+			"when": "done:final_court_porto_bruma",
+			"lines": [
+				"No dia da ordem no cais, vendi tudo antes das nove. Ninguém levou para comer. Levaram para ter o que segurar."
+			]
+		}
+	],
+	"porto_folk_padeiro_banco": [
+		{
+			"when": [
+				"done:final_court_porto_bruma",
+				"choice:final_court_porto_bruma:publicar"
+			],
+			"lines": [
+				"Um homem leu o depoimento inteiro aqui na fila. Quando terminou, já não havia fila."
+			]
+		},
+		{
+			"when": [
+				"done:final_court_porto_bruma",
+				"!choice:final_court_porto_bruma:publicar"
+			],
+			"lines": [
+				"Toda sétima noite levo três pães ao Paço. Ninguém me convidou a ficar. Ninguém me pediu para sair."
+			]
+		}
+	],
+	"porto_folk_padeira_barra": [
+		{
+			"when": "done:final_guilda_porto_bruma",
+			"lines": [
+				"Treze pães a mais por dia, e a conta vai para a Irmandade. Não pergunto. Um deles já engordou."
+			]
+		}
+	],
+	"porto_folk_horta_sal": [
+		{
+			"when": "done:final_court_porto_bruma",
+			"lines": [
+				"Plantei girassol onde dava para ver a luz do Paço. Agora eles não sabem para que lado virar."
+			]
+		}
+	],
+	"porto_folk_horta_nuvem": [
+		{
+			"when": "done:final_guilda_porto_bruma",
+			"lines": [
+				"Uma moça veio me ajudar com o canteiro. Perguntei o nome. Ela pediu até quinta para responder."
+			]
+		}
+	],
+	"porto_folk_horta_corda": [
+		{
+			"when": "choice:porto_registro:familias",
+			"lines": [
+				"Os Teles, os Moura e os Lemos na mesma mesa. Em trinta anos só vi isso em casamento, e acabou em sopa no teto."
+			]
+		}
+	],
+	"porto_folk_recado_alda": [
+		{
+			"when": "done:court_porto_bruma_6",
+			"lines": [
+				"A escrivã me deixou carregar o segundo livro. Está leve. Fui devagar assim mesmo."
+			]
+		}
+	],
+	"porto_folk_recado_vaelen": [
+		{
+			"when": "done:final_court_porto_bruma",
+			"lines": [
+				"O mercador agora vai até a janela do Paço e olha a luz. É de graça. Os sacerdotes não gostaram."
+			]
+		}
+	],
+	"porto_folk_recado_nome": [
+		{
+			"when": "done:final_guilda_porto_bruma",
+			"lines": [
+				"As cartas dos Moura agora têm remetente. Letra grande. Dá para ler do outro lado da rua."
+			]
+		}
+	],
+	"porto_folk_recado_troll": [
+		{
+			"when": "done:porto_registro",
+			"lines": [
+				"Dizem que o professor do troll era daqui. Escrevia bem, o homem. Menos o P."
+			]
+		}
+	],
+	"porto_folk_guarda_barra": [
+		{
+			"when": "done:final_court_porto_bruma",
+			"lines": [
+				"Queimaram a haste da bandeira amarela? Não. A rainha mandou deixar, com a data embaixo."
+			]
+		}
+	],
+	"porto_folk_guarda_apito": [
+		{
+			"when": "done:final_court_porto_bruma",
+			"lines": [
+				"Aquela nota comprida parou. A primeira noite sem ela, ninguém da guarda dormiu."
+			]
+		}
+	],
+	"porto_folk_guarda_ganchos": [
+		{
+			"when": "done:final_guilda_porto_bruma",
+			"lines": [
+				"Achamos um casaco cor de vinho boiando no cais. Nos bolsos só havia nomes. Entreguei à Marejada, que fez fogo com ele."
+			]
+		}
+	],
+	"porto_folk_ronda_corda": [
+		{
+			"when": "done:final_guilda_porto_bruma",
+			"lines": [
+				"Faltou um nó. Fui tocar o sino e a Marejada segurou o badalo. “Esse a gente abriu.”"
+			]
+		}
+	],
+	"porto_folk_ronda_praia": [
+		{
+			"when": "done:market_guilda_porto_bruma_6",
+			"lines": [
+				"Três botes viraram lenha. O quarto está lá no cais, azul, com um nome escrito errado."
+			]
+		}
+	],
+	"porto_alda_mesa": [
+		{
+			"when": "done:final_court_porto_bruma",
+			"lines": [
+				"O segundo livro ganhou um nome e meia página em branco. Fechei com cuidado, para não borrar o espaço."
+			]
+		},
+		{
+			"when": "done:court_porto_bruma_6",
+			"lines": [
+				"Peguei o livro com uma mão só hoje de manhã. Não sabia o que fazer com a outra."
+			]
+		}
+	],
+	"porto_alda_livros": [
+		{
+			"when": "done:final_court_porto_bruma",
+			"more": [
+				"O segundo tem um nome novo. Chegou tarde, mas chegou."
+			]
+		},
+		{
+			"when": "done:final_guilda_porto_bruma",
+			"more": [
+				"Treze pessoas pediram para sair do livro dos enterros. Tive de abrir um terceiro."
+			]
+		}
+	],
+	"porto_rui_posto": [
+		{
+			"when": [
+				"done:final_court_porto_bruma",
+				"choice:final_court_porto_bruma:publicar"
+			],
+			"lines": [
+				"Li o depoimento inteiro, com a parte do sinal. Eu acendia o farol e outra luz respondia da cidade. Achei que fosse festa."
+			]
+		},
+		{
+			"when": [
+				"done:final_court_porto_bruma",
+				"!choice:final_court_porto_bruma:publicar"
+			],
+			"lines": [
+				"Nilda leu para mim só o que ela quis. O resto vi na cara dela. Hoje limpei o vidro duas vezes."
+			]
+		},
+		{
+			"when": "done:final_guilda_porto_bruma",
+			"lines": [
+				"Passou um bote azul sem lanterna. Contei as cabeças e não anotei. Faroleiro também sabe ficar quieto."
+			]
+		},
+		{
+			"when": "done:court_porto_bruma_5",
+			"lines": [
+				"Três faroletes e um farol. Os camaroneiros reclamam que agora dá para ver a cara uns dos outros."
+			]
+		}
+	],
+	"porto_rui_luzes": [
+		{
+			"when": "done:final_court_porto_bruma",
+			"lines": [
+				"Agora são cinco, e a quinta tem dona. Quando ela acende, eu apago e acendo uma vez. É bom-dia."
+			]
+		}
+	],
+	"porto_vigia_greet": [
+		{
+			"when": [
+				"done:final_court_porto_bruma",
+				"choice:final_court_porto_bruma:publicar"
+			],
+			"lines": [
+				"Pedi que lessem o depoimento para mim, no cais. Leram três pessoas, uma continuando a outra. Ninguém combinou nada."
+			]
+		},
+		{
+			"when": [
+				"done:final_court_porto_bruma",
+				"!choice:final_court_porto_bruma:publicar"
+			],
+			"lines": [
+				"Do mirante dá para ver as velas no pátio do Paço. Contei três. A minha vista já não serve para nomes, então está tudo certo."
+			]
+		},
+		{
+			"when": "done:final_guilda_porto_bruma",
+			"lines": [
+				"O bote azul sai sem luz. Escrevo “nada a declarar”. É a frase mais bonita do caderno."
+			]
+		},
+		{
+			"when": "done:watch_for_gil",
+			"lines": [
+				"O pessoal elogiou meu último relatório. Disseram que eu nunca enxerguei tão longe."
+			]
+		},
+		{
+			"when": "",
+			"ask": [
+				{
+					"label": "O que diz a corda do cais?",
+					"action": "goto",
+					"next": "porto_vigia_corda"
+				}
+			]
+		}
+	],
+	"porto_barqueiro_greet": [
+		{
+			"when": "done:final_court_porto_bruma",
+			"lines": [
+				"Conheço a barra há vinte anos. Três noites atrás passei por cima do tribunal e tirei o chapéu. O barco inteiro tirou.",
+				"Para onde vamos?"
+			]
+		},
+		{
+			"when": "done:final_guilda_porto_bruma",
+			"lines": [
+				"Emprestei minha rota do sul à Marejada. Ela devolveu com duas correções e um bolo.",
+				"Vai embarcar?"
+			]
+		},
+		{
+			"when": "",
+			"ask": [
+				{
+					"label": "Como você lê o tempo?",
+					"action": "goto",
+					"next": "porto_barqueiro_tempo"
+				}
+			]
+		}
+	],
+	"enseada_barqueira_greet": [
+		{
+			"when": "done:final_court_porto_bruma",
+			"lines": [
+				"O Porto acendeu uma luz nova. Daqui não se vê, mas os barcos chegam com menos pressa.",
+				"O Tobias contou tudo no jantar. Levou só uma hora. Está melhorando."
+			]
+		},
+		{
+			"when": "done:final_guilda_porto_bruma",
+			"lines": [
+				"Um bote azul encostou aqui de madrugada. Deixou uma senhora com um baú e um nome novo. Dei água e não perguntei nada."
+			]
+		},
+		{
+			"when": "done:ferry_song",
+			"lines": [
+				"Jantar às sete. Ele chegou às seis e ficou no barco até a hora, fingindo que consertava o remo."
+			]
+		},
+		{
+			"when": "",
+			"ask": [
+				{
+					"label": "Quem empilhou as pedras na areia?",
+					"action": "goto",
+					"next": "enseada_barqueira_pedras"
+				}
+			]
+		}
+	],
+	"cabo_barqueiro_greet": [
+		{
+			"when": "done:final_court_porto_bruma",
+			"lines": [
+				"Lá no Porto trocaram a luz, não foi? O último piloto chegou aqui sem xingar ninguém. Estranhei."
+			]
+		},
+		{
+			"when": "done:final_guilda_porto_bruma",
+			"lines": [
+				"Veio um passageiro sem sobrenome. No Cabo ninguém usa. Aqui se diz “você” e “cuidado”."
+			]
+		},
+		{
+			"when": "",
+			"ask": [
+				{
+					"label": "O que se espera por aqui?",
+					"action": "goto",
+					"next": "cabo_barqueiro_mare"
+				}
+			]
+		}
+	],
+	"farol_cora_greet": [
+		{
+			"when": "done:porto_registro",
+			"lines": [
+				"A vela do meu barco tinha uma estrela no canto. Comprei usada, de um homem que escrevia recibo com o P torto.",
+				"A Marejada pediu para ver a costura. Olhou muito tempo e disse que podia ser. Ou podia ser só uma estrela."
+			]
+		},
+		{
+			"when": "done:final_guilda_porto_bruma",
+			"lines": [
+				"Uma moça do cais me perguntou da estrela na minha vela. A vela afundou. Desenhei de memória e errei uma ponta."
+			]
+		},
+		{
+			"when": "done:final_court_porto_bruma",
+			"lines": [
+				"Então o quarto sinal vinha do palácio. Eu remei para ele a noite inteira, achando que era o farol pedindo desculpa."
+			]
+		},
+		{
+			"when": "done:false_beacon",
+			"lines": [
+				"Voltei a ouvir os sinos sem me levantar. Pendurei o do meu barco no fim da corrente. É o que desafina."
+			]
+		}
+	],
+	"porto_taverneiro_greet": [
+		{
+			"when": "done:final_guilda_porto_bruma",
+			"lines": [
+				"Apareceu um homem querendo comprar nomes. Vendi três. Eram dos meus gatos."
+			]
+		},
+		{
+			"when": [
+				"done:final_court_porto_bruma",
+				"choice:final_court_porto_bruma:publicar"
+			],
+			"lines": [
+				"Li o depoimento em voz alta, uma vez, com o balcão fechado. Ninguém pediu a segunda rodada. Ninguém foi embora."
+			]
+		},
+		{
+			"when": [
+				"done:final_court_porto_bruma",
+				"!choice:final_court_porto_bruma:publicar"
+			],
+			"lines": [
+				"Às sétimas noites fecho cedo. O pessoal passa em silêncio para o Paço, e copo batendo atrapalha."
+			]
+		},
+		{
+			"when": "",
+			"ask": [
+				{
+					"label": "E quem chega sem conhecer ninguém?",
+					"action": "goto",
+					"next": "porto_taverneiro_chegada"
+				}
+			]
+		}
+	],
+	"porto_ervanaria_greet": [
+		{
+			"when": [
+				"done:final_guilda_porto_bruma",
+				"choice:court_porto_bruma_4:liberar"
+			],
+			"lines": [
+				"Remédio não paga cais, e a Dirce compra de mim às caixas. Pela primeira vez faltou alga e sobrou freguês."
+			]
+		},
+		{
+			"when": [
+				"done:final_guilda_porto_bruma",
+				"!choice:court_porto_bruma_4:liberar"
+			],
+			"lines": [
+				"O fiscal veio cobrar a gaze e acabou enrolando atadura até de noite. Mão boa. Desperdiçada em carimbo."
+			]
+		},
+		{
+			"when": "done:final_court_porto_bruma",
+			"lines": [
+				"Alga ferve, sal assenta. A rainha me pediu um chá para dormir com luz acesa. Mandei camomila e uma cortina."
+			]
+		},
+		{
+			"when": "",
+			"ask": [
+				{
+					"label": "O que fazia a bandeira amarela?",
+					"action": "goto",
+					"next": "porto_ervanaria_amarela"
+				}
+			]
+		}
+	],
+	"porto_armeiro_greet": [
+		{
+			"when": "done:final_guilda_porto_bruma",
+			"lines": [
+				"Três ganchos de abordagem, ferro bom. Viraram âncora de bote pequeno. Os aprendizes já perderam uma."
+			]
+		},
+		{
+			"when": "done:final_court_porto_bruma",
+			"lines": [
+				"Me trouxeram os botões de uma farda para limpar. O sal saiu. Por dentro não tinha nome de ninguém."
+			]
+		}
+	],
+	"porto_cocheira_greet": [
+		{
+			"when": "done:market_guilda_porto_bruma_5",
+			"lines": [
+				"Dois cavalos do curral do troll são meus fregueses antigos. O terceiro só obedece se a gente soletra."
+			]
+		},
+		{
+			"when": "",
+			"ask": [
+				{
+					"label": "A Zulmira ainda faz a rota?",
+					"action": "goto",
+					"next": "porto_cocheira_zulmira"
+				}
+			]
+		}
+	],
+	"porto_guarda": [
+		{
+			"when": "done:final_guilda_porto_bruma",
+			"lines": [
+				"Ordem nova: se o bote azul encostar, a gente olha para as gaivotas.",
+				"Já sei o nome de quase todas."
+			]
+		},
+		{
+			"when": "done:final_court_porto_bruma",
+			"lines": [
+				"A ordem de quarentena está no cais, com selo. Fique o tempo que quiser. Só não encoste no papel."
+			]
+		}
+	],
+	"honor_guard_porto_bruma_w": [
+		{
+			"when": "done:final_court_porto_bruma",
+			"lines": [
+				"A rainha dorme com o cordão da luz na mão. Ontem puxaram às três. Ela desceu descalça e chegou antes de mim."
+			]
+		}
+	],
+	"honor_guard_porto_bruma_e": [
+		{
+			"when": "done:final_court_porto_bruma",
+			"lines": [
+				"Guardamos a farda do prático num baú, sem tranca. Às vezes ela precisa de óleo. Eu passo."
+			]
+		}
+	],
+	"rank_court_porto_bruma": [
+		{
+			"when": "done:final_court_porto_bruma",
+			"more": [
+				"Seu nome saiu da lista de serviços. A escrivã quis pôr na folha da frente, sozinho, com a data da baixa-mar."
+			]
+		}
+	],
+	"rank_market_guilda_porto_bruma": [
+		{
+			"when": "done:final_guilda_porto_bruma",
+			"more": [
+				"O nó da Enfermaria não valia peça nenhuma. Fizemos assim mesmo. Está perto da ponta, do lado do que abrimos."
+			]
+		}
+	],
+	"inn_trader_porto_bruma": [
+		{
+			"when": [
+				"done:final_court_porto_bruma",
+				"choice:court_porto_bruma_4:liberar"
+			],
+			"more": [
+				"Remédio passa de graça e eu continuo honesto. A segunda parte está me custando caro."
+			]
+		},
+		{
+			"when": [
+				"done:court_porto_bruma_4",
+				"!choice:court_porto_bruma_4:liberar"
+			],
+			"more": [
+				"Pago imposto de tudo agora. O fiscal me deu um carimbo com o meu nome. Escreveu Duarte com dois erres. Não reclamei."
+			]
+		}
+	],
+	"market_carpintaria_porto_bruma": [
+		{
+			"when": "done:final_guilda_porto_bruma",
+			"more": [
+				"O Cosme lixa bem. Conta que já foi outra coisa. Aqui todo móvel também já foi."
+			]
+		},
+		{
+			"when": "done:final_court_porto_bruma",
+			"more": [
+				"Fiz três bancos por encomenda da rainha. Ela pediu sem braço, para caber mais gente."
+			]
+		}
+	],
+	"market_banco_porto_bruma": [
+		{
+			"when": "done:final_guilda_porto_bruma",
+			"more": [
+				"Uma freguesa declarada morta veio sacar o que guardou. O juro correu esse tempo todo. Ela riu, eu não."
+			]
+		}
+	],
+	"market_pocoes_porto_bruma": [
+		{
+			"when": "done:final_guilda_porto_bruma",
+			"more": [
+				"A Irmandade levou treze frascos para enjoo. O bote azul não anda tão reto quanto ela diz."
+			]
+		}
+	],
+	"market_magia_porto_bruma": [
+		{
+			"when": "done:final_court_porto_bruma",
+			"more": [
+				"Pediram um encanto para a luz do Paço não refletir no mar. Vendi um pano preto. Funciona melhor."
+			]
+		}
+	],
+	"market_armas_porto_bruma": [
+		{
+			"when": "done:final_guilda_porto_bruma",
+			"more": [
+				"A Marejada comprou uma agulha de vela. Disse que era a arma mais comprida que ela precisava."
+			]
+		}
+	],
+	"market_armaduras_porto_bruma": [
+		{
+			"when": "done:final_court_porto_bruma",
+			"more": [
+				"Tirei sal das juntas de uma cota inteira. O dono jurou que nunca entrou no mar."
+			]
+		}
+	],
+	"stable_porto_bruma": [
+		{
+			"when": "done:final_guilda_porto_bruma",
+			"greet": [
+				"Um dos passageiros da Marejada vem escovar os cavalos. Não diz de onde é. Os cavalos também não.",
+				"Se quiser montar, escolha um que ele já tenha escovado."
+			]
+		}
+	],
+	"court_porto_bruma": [
+		{
+			"when": [
+				"done:final_court_porto_bruma",
+				"choice:final_court_porto_bruma:publicar"
+			],
+			"thanks": "O depoimento está no cais. Hoje um menino me perguntou se eu dormia bem com aquela luz. Eu disse que agora sim, porque ela me acorda."
+		},
+		{
+			"when": [
+				"done:final_court_porto_bruma",
+				"!choice:final_court_porto_bruma:publicar"
+			],
+			"thanks": "As famílias leem no pátio. Fico na janela, com a luz baixa. Na última noite Jacinta apontou para uma cadeira vazia e eu desci."
+		}
+	],
+	"market_guilda_porto_bruma": [
+		{
+			"when": "done:porto_registro",
+			"thanks": "Já são tantos nós que emendamos a corda. O seu fica na emenda, que é a parte que mais aguenta."
+		},
+		{
+			"when": "done:final_guilda_porto_bruma",
+			"thanks": "Treze pessoas desceram do bote azul e a corda ganhou um nó que ninguém pagou. Sente à mesa. Hoje tem lugar para todo mundo."
+		}
+	],
+	"porto_marejada_greet": [
+		{
+			"when": "choice:porto_registro:irmandade",
+			"lines": [
+				"O registro está no cofre. Escolho a rota de manhã e esqueço à tarde. É assim que deve ser.",
+				"Os Teles ainda não falam comigo. O pão que deixam no bote está cada vez melhor."
+			],
+			"choices": [
+				{
+					"label": "Me ensina um ponto?",
+					"action": "goto",
+					"next": "porto_marejada_ponto"
+				},
+				{
+					"label": "Até logo.",
+					"action": "close"
+				}
+			]
+		},
+		{
+			"when": "choice:porto_registro:familias",
+			"lines": [
+				"Três famílias, uma mesa, nenhuma pressa. O bote atrasa e chega.",
+				"Ontem a dona Moura corrigiu a minha rota. Tinha razão. Não gostei."
+			],
+			"choices": [
+				{
+					"label": "Me ensina um ponto?",
+					"action": "goto",
+					"next": "porto_marejada_ponto"
+				},
+				{
+					"label": "Até logo.",
+					"action": "close"
+				}
+			]
+		},
+		{
+			"when": "done:final_guilda_porto_bruma",
+			"lines": [
+				"O bote azul já fez duas viagens. Numa delas alguém cantou.",
+				"Trouxe a agulha. A linha é por sua conta."
+			],
+			"choices": [
+				{
+					"label": "Me ensina um ponto?",
+					"action": "goto",
+					"next": "porto_marejada_ponto"
+				},
+				{
+					"label": "Até logo.",
+					"action": "close"
+				}
+			]
+		},
+		{
+			"when": "done:final_court_porto_bruma",
+			"ask": [
+				{
+					"label": "Você conhecia os três pilotos?",
+					"action": "goto",
+					"next": "porto_marejada_pilotos"
+				}
+			]
+		}
+	],
+	"porto_marejada_estrela": [
+		{
+			"when": "done:final_guilda_porto_bruma",
+			"lines": [
+				"Três tripulações, cada uma com a sua linha. Quem via a estrela sabia que o casco era seguro.",
+				"Continua sem nome. Se eu disser um, os outros vão achar que foi esquecimento."
+			]
+		}
+	],
+	"porto_leme_greet": [
+		{
+			"when": "done:final_guilda_porto_bruma",
+			"lines": [
+				"Desceu gente hoje sem bagagem e com treze pessoas à espera. Guardei a ponta de corda. Não precisou."
+			]
+		},
+		{
+			"when": "done:final_court_porto_bruma",
+			"lines": [
+				"Agora, quando chega barco, a rainha acende a luz ela mesma. Faço a pergunta de sempre: há alguém à espera? E olho para a janela."
+			]
+		}
+	],
+	"porto_piloto_greet": [
+		{
+			"when": [
+				"done:final_court_porto_bruma",
+				"choice:final_court_porto_bruma:publicar"
+			],
+			"lines": [
+				"Assinei minha primeira correção. Nome inteiro. Se o rei pôde assinar aquilo, eu posso assinar um banco de areia."
+			]
+		},
+		{
+			"when": [
+				"done:final_court_porto_bruma",
+				"!choice:final_court_porto_bruma:publicar"
+			],
+			"lines": [
+				"Continuo sem assinar as cartas. A escrivã aceita um nó na corda no lugar do nome. É justo: quem precisar, desata."
+			]
+		}
+	],
+	"porto_nilda_greet": [
+		{
+			"when": [
+				"done:final_court_porto_bruma",
+				"choice:final_court_porto_bruma:publicar"
+			],
+			"lines": [
+				"O nome do Inácio está pregado no cais. Um menino perguntou quem era. Contei do lenço, e ele foi embora dando nós na camisa."
+			]
+		},
+		{
+			"when": [
+				"done:final_court_porto_bruma",
+				"!choice:final_court_porto_bruma:publicar"
+			],
+			"lines": [
+				"Leio o nome dele em voz baixa, e as outras duas respondem. No começo eu achava pouco."
+			]
+		}
+	],
+	"porto_jacinta_greet": [
+		{
+			"when": [
+				"done:final_court_porto_bruma",
+				"choice:final_court_porto_bruma:publicar"
+			],
+			"lines": [
+				"Li tudo. A parte do rei também. Tive raiva até a metade. Na outra metade tive frio."
+			]
+		},
+		{
+			"when": [
+				"done:final_court_porto_bruma",
+				"!choice:final_court_porto_bruma:publicar"
+			],
+			"lines": [
+				"Levo uma cadeira de casa, porque aqueles bancos são duros. Ontem sobrou lugar e a rainha sentou. Ninguém levantou."
+			]
+		}
+	],
+	"porto_menina_greet": [
+		{
+			"when": "done:final_court_porto_bruma",
+			"lines": [
+				"O gancho do meu pai fica atrás da porta. O menor já alcança. Medi hoje no batente: passei do J por um dedo."
+			]
+		}
+	],
+	"porto_iara_greet": [
+		{
+			"when": "done:porto_registro",
+			"lines": [
+				"Esta semana sou Marta. Semana que vem, não sei. A Marejada disse que o banco do remo tem espaço para escrever e lixar."
+			]
+		}
+	]
+}

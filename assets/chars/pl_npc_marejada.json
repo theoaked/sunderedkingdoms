@@ -1,0 +1,19 @@
+{
+	"foot": 16.0,
+	"layers": [
+		{
+			"anims": {
+				"walk": [
+					0,
+					0,
+					48,
+					9,
+					4
+				]
+			},
+			"texture": "res://assets/chars/pl_npc_marejada.png",
+			"z": 0
+		}
+	],
+	"porto": "Gerado por tools/build_quest_props_porto.py a partir de pl_npc_villager_porto_bruma"
+}

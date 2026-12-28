@@ -10,7 +10,8 @@
 			"Leia os nomes nos cascos e leve-os à Alda. Ela escreve sem borrar."
 		],
 		"done": [
-			"Quatro nomes. Mandei gravá-los no cais, onde os aprendizes amarram as cordas. Vão ler antes de zarpar."
+			"Quatro nomes. Mandei gravá-los no cais, onde os aprendizes amarram as cordas. Vão ler antes de zarpar.",
+			"Alda achou o mesmo piloto em três deles, na mesma noite. A letra da anotação é do meu pai."
 		],
 		"steps": [
 			{
@@ -209,7 +210,8 @@
 			"Acenda-os no escuro e espere no último. Quem apaga luz costuma voltar para conferir."
 		],
 		"done": [
-			"Vi os três da minha janela. O barco dos camaroneiros entrou cantando."
+			"Vi os três da minha janela. O barco dos camaroneiros entrou cantando.",
+			"Esse mapa do apagador marca quatro sinais. Eu só mandei acender três."
 		],
 		"steps": [
 			{
@@ -277,11 +279,12 @@
 		"return_to": "Rainha Ondina, Porto da Bruma",
 		"requires": "court_porto_bruma_5",
 		"offer": [
-			"Meu pai não morreu no farol. Ele entrou lá por vontade própria, para negociar com o Capitão. Nunca contei isso a ninguém.",
-			"A coroa dele está em pedaços, lá embaixo. Não a quero na cabeça. Quero que descanse."
+			"Todo mundo me pergunta da coroa do meu pai. Digo que o mar levou, e o assunto acaba.",
+			"Ela está em pedaços, no fundo do Farol Afogado. Não a quero na cabeça. Quero que descanse onde ele pescava."
 		],
 		"done": [
-			"Você a jogou de onde ele gostava de pescar? Não respondi, estou só molhada de maresia.",
+			"Você a jogou de onde ele pescava? Meu pai desceu àquele farol por vontade própria, para negociar com o Capitão. Nunca contei isso a ninguém. Não estou chorando, é maresia.",
+			"Alda levantou o livro com uma mão só. E, pela lente, vi a coroa no fundo da água. Está quieta.",
 			"O Porto tem uma rainha, um farol e, agora, um amigo. Já é mais do que tinha."
 		],
 		"steps": [
@@ -341,7 +344,7 @@
 				"points": [
 					{
 						"cell": [
-							652,
+							694,
 							62
 						],
 						"label": "Rochedo do velho rei",
@@ -381,7 +384,8 @@
 			"Solte sem cortar. Rede leva um inverno para fazer."
 		],
 		"done": [
-			"Cinco inteiras! E numa delas veio um peixe com um anel. O anel é seu, o peixe já virou almoço."
+			"Cinco! E numa delas veio um peixe com um anel. O anel é seu, o peixe já virou almoço.",
+			"Esticamos todas no cais, borda com borda. As boias desenham um caminho entre os baixios. Só passa barco de fundo raso."
 		],
 		"steps": [
 			{
@@ -454,7 +458,8 @@
 			"Alguém prometeu prata para que ela não chegue. Então faça-a chegar."
 		],
 		"done": [
-			"Ela já está no cais xingando o nó dos aprendizes. Tudo voltou ao normal."
+			"Ela já está no cais xingando o nó dos aprendizes. Tudo voltou ao normal.",
+			"Mostrei a estrela de lona. O primeiro ponto é dela, ela disse. Os outros, só conta quando acharem os passageiros."
 		],
 		"steps": [
 			{
@@ -513,7 +518,8 @@
 			"Cobra um cavalo por carroça. Só que cada carroça só tem um cavalo."
 		],
 		"done": [
-			"Morto? E a plaquinha de “PEGADIO”? Você trouxe a plaquinha? Que pena."
+			"Morto? E a plaquinha de “PEGADIO”? Você trouxe a plaquinha? Que pena.",
+			"No curral havia cavalos de três casas e uma tábua de lições. Alguém ensinou esse troll com paciência."
 		],
 		"steps": [
 			{
@@ -554,7 +560,8 @@
 			"A maré boa é a da noite. Segure a praia do sul. Se a maré virar com você de pé, vencemos."
 		],
 		"done": [
-			"Contamos quatro botes vazios na maré baixa. Vamos pintar de azul e pôr o seu nome num deles.",
+			"Quatro botes vazios na maré baixa. Três com ganchos de abordagem. O quarto tem suportes para maca e o mesmo remendo da estrela.",
+			"Esse a gente pinta de azul e entrega à tripulação. Seu nome vai no banco do remo.",
 			"A Irmandade é feita de gente que volta. Você sempre volta. Sente à mesa."
 		],
 		"steps": [
