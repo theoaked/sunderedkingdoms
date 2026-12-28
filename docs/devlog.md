@@ -2672,3 +2672,20 @@ Regras, arte e cavaleiro em uma frente; construções e tratadores em um agente.
 - **Morador que passeia não ocupa célula**: ao trocar de papel, ele era marcado como
   parede onde estava, e cinco portas ficaram fechadas. Só quem tem colisão conta.
 - **Agradecimento próprio substitui o acréscimo** da variante, para não repetir a fala.
+
+## Inglês, nome do jogador e nomes dos personagens
+
+- **O português é a chave da tradução**, sem ids de texto: quem escreve conteúdo
+  continua escrevendo a frase no lugar dela, e o que falta traduzir aparece em
+  português em vez de quebrar.
+- **Sem o `TranslationServer` do Godot**: ele traduz o que está na tela, mas aqui
+  quase todo texto é montado com `%` e juntado antes de chegar nela.
+- **Idioma só no menu inicial**: trocar no meio da partida exigiria refazer todas
+  as telas e placas abertas.
+- **O teste acha o que a busca não acha**: `i18n.py` só vê se a frase tem
+  tradução; `check_i18n` abre as telas e viu nomes de região copiados e dicas com
+  quebra de linha real dentro das aspas.
+- **Nome opcional**: vazio vira "Viajante", para não travar quem quer só jogar e
+  para os saves antigos.
+- **O livro da lore não mudou**: a ligação entre os nomes está em
+  `nomes_personagens.md`.

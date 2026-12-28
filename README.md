@@ -126,6 +126,9 @@ Funciona com **teclado + mouse** ou **controle (gamepad)**.
   aparência à esquerda, distribuição de skills no meio
   e o resultado (arquétipo, vida/mana/vigor e kit inicial) à direita — ver
   [Criação de personagem](#criação-de-personagem-v9).
+- **Idioma: Português** troca o jogo para inglês, e **Language: English** volta.
+  A escolha fica gravada e vale para qualquer save. Só dá para trocar aqui, no
+  menu inicial.
 - Em **Carregar**, escolha uma partida para voltar ao mapa onde você
   salvou (mundo ou qualquer dungeon). Save antigo **com
   classe** (antes da v9) é **convertido sozinho**: a classe vira pontos de
@@ -162,7 +165,11 @@ Funciona com **teclado + mouse** ou **controle (gamepad)**.
 
 A tela (só em partida nova) tem três colunas:
 
-1. **Aparência** (criador da v6, abaixo).
+1. **Nome** (até 16 letras; vazio = "Viajante") e **aparência** (criador da v6,
+   abaixo). No controle, `A` no campo abre um quadro de letras. O nome aparece
+   sobre a cabeça, na aba Skills, na lista de saves, na placa da casa e em
+   algumas falas. Para mudar depois, ou dar nome a um save antigo: `Esc` →
+   **Mudar o nome**.
 2. **Skills**: as 10 skills com `−`/`+`. São **10 pontos**, no máximo **5
    numa skill**. Passe o mouse no nome para ver o que ela faz. A lista
    **Sugestão** preenche com o perfil de um arquétipo (bom para começar) e
