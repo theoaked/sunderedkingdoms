@@ -6,7 +6,7 @@ extends FinaleFight
 
 const INK := Color(0.32, 0.36, 0.78)
 const WATER := Color(0.45, 0.85, 1.0)
-const DESKS := [["Cadastro", Vector2i(-4, -3)], ["Distribuição", Vector2i(0, -4)], ["Arquivo", Vector2i(4, -3)]]
+const DESKS := [["Cadastro", Vector2i(-5, -2)], ["Distribuição", Vector2i(0, 4)], ["Arquivo", Vector2i(5, -2)]]
 const BASINS := [Vector2i(-5, 4), Vector2i(5, 4)]
 const EXPOSED := 8.0
 const WET := 14.0
@@ -93,8 +93,10 @@ func _call() -> void:
 	say("“Sede. Sede. Sede.” Pedido para: %s." % " e depois ".join(calls.map(func(i: int) -> String: return DESKS[i][0])))
 	# A fileira espera diante da mesa chamada.
 	var room := 5 - hands - alive()
+	var desk: Vector2i = DESKS[calls[0]][1]
+	var away := 1 if desk.y < 0 else -1
 	for k in maxi(0, room):
-		for e: Node2D in summon("copia_fila", 1, {"cell": center + DESKS[calls[0]][1] + Vector2i(k % 3 - 1, 2 + floori(k / 3.0))}):
+		for e: Node2D in summon("copia_fila", 1, {"cell": center + desk + Vector2i(k % 3 - 1, away * (2 + floori(k / 3.0)))}):
 			e.modulate = Color(0.42, 0.46, 0.95, 0.88)
 
 func _dip(p: QuestPoint) -> void:
@@ -175,7 +177,7 @@ func _draw_air() -> void:
 		_air.draw_rect(Rect2(p + Vector2(-15, -58), Vector2(30, 72)), Color(WATER, 0.9), false, 1.0)
 		_tag(k, p + Vector2(-40, -72), "%d · SEDE" % (k + 1) if calls.size() > 1 else "SEDE", WATER)
 	if not calls.is_empty():
-		_tag(2, boss.position + Vector2(-40, -78), "sede, sede, sede", Color(0.8, 0.84, 1.0))
+		_tag(2, boss.position + Vector2(-40, -92), "sede, sede, sede", Color(0.8, 0.84, 1.0))
 	# Carimbo molhado: gota sobre o jogador, com o tempo que resta.
 	if wet > 0.0:
 		var q := player().position + Vector2(0, -48)
