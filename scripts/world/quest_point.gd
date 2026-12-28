@@ -10,7 +10,7 @@ const SHEET_DATA := "res://assets/tiles/quest_props.json"
 const VisualScript := preload("res://scripts/visual/character_visual.gd")
 const FONT_COLOR := Color(0.953, 0.902, 0.769)
 static var _atlas: Dictionary = {}
-static var _sheet: Texture2D
+static var _sheets: Array = []
 
 var quest_id := ""
 var index := -1
@@ -20,6 +20,8 @@ var interact_range := 60.0
 var _busy := false
 var _done := false
 var _settled := false
+var _fresh := true
+var _spent := false
 var _progress := -1.0
 var _from := Vector2i.ZERO
 var _label := Label.new()
@@ -28,8 +30,20 @@ var _t := 0.0
 
 static func art() -> Dictionary:
 	if _atlas.is_empty():
-		_atlas = JSON.parse_string(FileAccess.get_file_as_string(SHEET_DATA))
-		_sheet = load("res://assets/tiles/quest_props.png")
+		# quest_props.json e as folhas extras (quest_props_<nome>.json).
+		_atlas = {"kinds": {}}
+		for file in DirAccess.get_files_at(SHEET_DATA.get_base_dir()):
+			if not file.begins_with("quest_props") or file.get_extension() != "json":
+				continue
+			var path := SHEET_DATA.get_base_dir().path_join(file)
+			var kinds: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(path)).kinds
+			for kind: String in kinds:
+				if _atlas.kinds.has(kind):
+					push_error("%s repete a peça %s" % [file, kind])
+					continue
+				kinds[kind]["sheet"] = _sheets.size()
+				_atlas.kinds[kind] = kinds[kind]
+			_sheets.append(load(path.get_basename() + ".png"))
 	return _atlas
 
 func setup(id: String, at: int, data: Dictionary) -> void:
@@ -66,26 +80,35 @@ func _ready() -> void:
 func refresh() -> void:
 	if _settled:
 		return
-	_done = index >= 0 and index in QuestLog.used_points(quest_id)
+	_done = _spent or not quest_id.is_empty() and index >= 0 and index in QuestLog.used_points(quest_id)
 	_label.text = "%s\n%s (E / A)" % [info.get("label", ""), info.get("verb", "Usar")]
 	_update_light()
 	queue_redraw()
 
-## Fica no mundo já pronto, sem interação.
-func settle() -> void:
+## Fica no mundo já pronto (ou como estava, com `on` falso), sem interação.
+func settle(on := true) -> void:
 	_settled = true
-	_done = true
+	_done = on
 	remove_from_group("interactable")
 	set_process(false)
 	_update_light()
 	queue_redraw()
+
+## Usado agora, pronto para voltar com `rearm` (lutas dos finais).
+func spend() -> void:
+	_spent = true
+	refresh()
+
+func rearm() -> void:
+	_spent = false
+	refresh()
 
 func hide_prompt(hidden_now: bool) -> void:
 	_busy = hidden_now
 	queue_redraw()
 
 func can_interact(_player: Node = null) -> bool:
-	return visible and not _done and not _busy
+	return visible and not _done and not _busy and not _settled
 
 func get_interact_label() -> String:
 	return String(info.get("verb", "Usar"))
@@ -126,6 +149,13 @@ func _frame() -> Dictionary:
 	var kind: Dictionary = kinds.get(info.get("kind", "clue"), kinds.clue)
 	return kind.frames[mini(1 if _done else 0, kind.frames.size() - 1)]
 
+func _texture() -> Texture2D:
+	var kinds: Dictionary = art().kinds
+	return _sheets[int(kinds.get(info.get("kind", "clue"), kinds.clue).sheet)]
+
+func _marker_color() -> Color:
+	return Color(1.0, 0.84, 0.3)
+
 func _top() -> float:
 	return -34.0 if info.has("npc") else 16.0 - float(_frame().rect[3])
 
@@ -148,12 +178,12 @@ func _draw() -> void:
 	else:
 		var f := _frame()
 		var r := Rect2(f.rect[0], f.rect[1], f.rect[2], f.rect[3])
-		draw_texture_rect_region(_sheet, Rect2(Vector2(-float(f.anchor[0]), 15.0 - float(f.anchor[1])), r.size), r)
-	if can_interact() and not _label.visible:
+		draw_texture_rect_region(_texture(), Rect2(Vector2(-float(f.anchor[0]), 15.0 - float(f.anchor[1])), r.size), r)
+	if can_interact() and _fresh and not _label.visible:
 		# Losango dourado: é aqui.
 		var y := _top() - 9.0 + sin(_t * 3.0) * 2.0
 		var pts := PackedVector2Array([Vector2(0, y - 6), Vector2(4, y), Vector2(0, y + 6), Vector2(-4, y)])
-		draw_colored_polygon(pts, Color(1.0, 0.84, 0.3))
+		draw_colored_polygon(pts, _marker_color())
 		pts.append(pts[0])
 		draw_polyline(pts, Color(0.16, 0.09, 0.03), 1.0)
 	if _progress >= 0.0:

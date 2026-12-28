@@ -25,7 +25,7 @@ func _ready() -> void:
 	collision_layer = 1
 	collision_mask = 0
 	var tex := AtlasTexture.new()
-	var style := Art.MATERIALS.find(str(get_parent().get("map_id")))
+	var style := Art.MATERIALS.find(FinaleMap.material(str(get_parent().get("map_id"))))
 	if style < 0:
 		style = Art.style_for(Grid.world_to_cell(global_position))
 	tex.atlas = Art.PROPS

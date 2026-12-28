@@ -411,6 +411,8 @@ func _load_places() -> void:
 		for key in ["dungeon_entrances", "entrances"]:
 			for s in layout.get(key, []):
 				_add_place(s, "dungeon")
+		for id: String in FinaleMap.all():
+			_add_place(FinaleMap.def(id).get("entrance", {}).merged({"name": FinaleMap.def(id).name}), "dungeon")
 		for b in layout.get("biomes", []):
 			if not (b is Dictionary):
 				continue

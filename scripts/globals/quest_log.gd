@@ -13,7 +13,8 @@ extends Node
 ##               remove.
 ##  - "talk", "deliver", "choice": conversa (scripts/npcs/quest_talk.gd e as
 ##               páginas antigas com `talk_quest_target`).
-##  - "visit", "use", "defend", "escort", "bounty": scripts/world/quest_world.gd.
+##  - "visit", "use", "defend", "escort", "bounty", "boss", "decide":
+##               scripts/world/quest_world.gd.
 ##  - "event":   algo que o jogador fez (`EVENT_TEXT`): dormir, viajar, abrir
 ##               baú ou mapa, travar a mira, equipar, usar poção ou habilidade,
 ##               gastar talento, comprar, vender, revistar um corpo. `detail`
@@ -93,7 +94,7 @@ static func total_of(step: Dictionary) -> int:
 	match String(step.get("type", "")):
 		"use": return int(step.get("count", step.points.size()))
 		"defend": return step.waves.size()
-		"deliver", "talk", "choice", "visit", "escort", "bounty": return 1
+		"deliver", "talk", "choice", "visit", "escort", "bounty", "boss", "decide": return 1
 	return int(step.get("count", 1))
 
 ## Etapa atual (a última, depois de cumprida).
@@ -166,6 +167,8 @@ func requirements_met(quest_id: String) -> bool:
 		var stats := player.get_node_or_null("Stats") as Stats if player else null
 		if stats == null or stats.level < int(quest.min_level):
 			return false
+	if quest.has("when") and not Story.check(quest.when):
+		return false
 	var past: Dictionary = quest.get("requires_choice", {})
 	if not past.is_empty() and choice_of(past.quest) != String(past.option):
 		return false
@@ -197,11 +200,19 @@ func start_quest(quest_id: String) -> bool:
 	markers_changed.emit()
 	return true
 
+## A etapa vale para este jogador? `if` traz o id de uma decisão da própria
+## missão ou uma condição do Story (com ":", lista ou {"any"}).
+func step_applies(quest_id: String, step: Dictionary) -> bool:
+	var cond: Variant = step.get("if", "")
+	if cond is String and not cond.contains(":"):
+		return cond.is_empty() or cond == choice_of(quest_id)
+	return Story.check(cond)
+
 ## Começa a etapa `index`, ou a próxima que valha para a decisão tomada.
 func _enter_step(quest_id: String, index: int) -> void:
 	var steps := QuestDB.steps(quest_id)
 	var entry: Dictionary = _state[quest_id]
-	while index < steps.size() and steps[index].has("if") and String(steps[index]["if"]) != choice_of(quest_id):
+	while index < steps.size() and not step_applies(quest_id, steps[index]):
 		index += 1
 	if index >= steps.size():
 		entry["status"] = Status.COMPLETABLE
@@ -325,7 +336,7 @@ func deliver(quest_id: String) -> bool:
 	return finish_step(quest_id)
 
 func choose(quest_id: String, option: String) -> bool:
-	if not is_live(quest_id) or objective(quest_id).get("type") != "choice":
+	if not is_live(quest_id) or objective(quest_id).get("type") not in ["choice", "decide"]:
 		return false
 	_state[quest_id]["choice"] = option
 	return finish_step(quest_id)
@@ -504,7 +515,7 @@ func _default_text(step: Dictionary) -> String:
 		"deliver":
 			var what := "ouro" if step.has("gold") else String(ItemDB.get_item(String(step.item)).get("name", step.item))
 			return "Levar %s a %s" % [what, step.get("target_name", target)]
-		"bounty": return "Derrotar %s" % step.get("name", "a criatura")
+		"bounty", "boss": return "Derrotar %s" % step.get("name", "a criatura")
 		"event": return EVENT_TEXT.get(step.event, "")
 	return ""
 

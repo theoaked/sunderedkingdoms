@@ -295,9 +295,11 @@ KINDS = {f.__name__: f for f in (
     herbs, bell, cairn, totem, cage, ore, net, snare, crystal, altar)}
 
 
-def main():
+def build(kinds, out, source):
+    """Desenha `kinds` (nome -> função) em `out`.png/.json. Usado também pelas
+    folhas extras (build_quest_props_lore.py e outras)."""
     drawn, x, y, tall, pos = [], 0, 0, 0, {}
-    for name, fn in KINDS.items():
+    for name, fn in kinds.items():
         for on in (False, True):
             v = volume()
             light = fn(v, on)
@@ -309,18 +311,18 @@ def main():
         pos[i] = (x, y)
         x, tall = x + im.width + 1, max(tall, im.height)
     sheet = Image.new("RGBA", (512, y + tall))
-    data = {"_doc": "Gerado por tools/build_quest_props.py. Não edite.", "kinds": {}}
+    data = {"_doc": f"Gerado por tools/{source}. Não edite.", "kinds": {}}
     for i, (name, im, left, top, light) in enumerate(drawn):
         sheet.paste(im, pos[i])
         frame = {"rect": [*pos[i], im.width, im.height], "anchor": [20 - left, 28 - top]}
         if light:
             frame["light"] = light
         data["kinds"].setdefault(name, {"frames": []})["frames"].append(frame)
-    sheet.save(OUT.with_suffix(".png"))
-    OUT.with_suffix(".json").write_text(json.dumps(data, ensure_ascii=False, indent="\t") + "\n", encoding="utf-8")
+    sheet.save(out.with_suffix(".png"))
+    out.with_suffix(".json").write_text(json.dumps(data, ensure_ascii=False, indent="\t") + "\n", encoding="utf-8")
     for arg in sys.argv[1:]:
         if arg.startswith("--preview="):
-            big = Image.new("RGBA", (10 * 100, 4 * 120), (104, 132, 84, 255))
+            big = Image.new("RGBA", (10 * 100, -(-len(drawn) // 10) * 120), (104, 132, 84, 255))
             for i, (name, im, *_rest) in enumerate(drawn):
                 k = im.resize((im.width * 2, im.height * 2), 0)
                 big.alpha_composite(k, (i % 10 * 100 + 50 - k.width // 2, i // 10 * 120 + 112 - k.height))
@@ -328,4 +330,4 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    build(KINDS, OUT, "build_quest_props.py")

@@ -15,6 +15,10 @@ var _selected := ""
 ## Só para contratos do dia; pede um segundo toque.
 var _abandon := Button.new()
 var _sure := false
+## A mesma lista mostra as missões ou as crônicas lidas (Story).
+var _chronicles := false
+var _pages: Array[Button] = []
+var _lore_id := ""
 
 func _init() -> void:
 	name = "QuestsTab"
@@ -24,10 +28,19 @@ func _init() -> void:
 	var left := VBoxContainer.new()
 	left.custom_minimum_size = Vector2(420, 0)
 	add_child(left)
-	var lt := Label.new()
-	lt.theme_type_variation = &"TitleLabel"
-	lt.text = "Diário de missões"
-	left.add_child(lt)
+	var pages := HBoxContainer.new()
+	pages.add_theme_constant_override("separation", 6)
+	left.add_child(pages)
+	var group := ButtonGroup.new()
+	for i in 2:
+		var b := Button.new()
+		b.toggle_mode = true
+		b.button_group = group
+		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		b.button_pressed = i == 0
+		b.pressed.connect(show_chronicles.bind(i == 1))
+		pages.add_child(b)
+		_pages.append(b)
 	var frame := PanelContainer.new()
 	frame.theme_type_variation = &"InsetPanel"
 	frame.size_flags_vertical = Control.SIZE_EXPAND_FILL
@@ -90,10 +103,66 @@ func place_of(id: String) -> String:
 			return city
 	return asked.get_slice(", ", asked.get_slice_count(", ") - 1) if asked.contains(", ") else "Bastião do Carvalho"
 
+func show_chronicles(on: bool) -> void:
+	_chronicles = on
+	_pages[1 if on else 0].set_pressed_no_signal(true)
+	refresh()
+
+func _header(text: String, kind := &"HeaderLabel") -> void:
+	var l := Label.new()
+	l.theme_type_variation = kind
+	l.text = text
+	_list.add_child(l)
+
+## Crônicas lidas, por assunto, na ordem de Story.CATEGORIES.
+func _refresh_chronicles() -> void:
+	_abandon.hide()
+	var by := {}
+	for id: String in Story.lore():
+		by.get_or_add(Story.entry(id).category, []).append(id)
+	var first := ""
+	for category: String in Story.CATEGORIES:
+		var all: Array = by.get(category, [])
+		var known := all.filter(Story.is_read)
+		if known.is_empty():
+			continue
+		_header("%s (%d de %d)" % [Story.CATEGORIES[category], known.size(), all.size()] if category not in ["pista", "lembranca"] else "%s (%d)" % [Story.CATEGORIES[category], known.size()])
+		for id: String in known:
+			if first.is_empty():
+				first = id
+			var b := Button.new()
+			b.theme_type_variation = &"SlotButton"
+			b.alignment = HORIZONTAL_ALIGNMENT_LEFT
+			b.clip_text = true
+			b.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+			b.text = String(Story.entry(id).title)
+			b.focus_entered.connect(_show_lore.bind(id))
+			b.mouse_entered.connect(_show_lore.bind(id))
+			b.pressed.connect(_show_lore.bind(id))
+			_list.add_child(b)
+	_show_lore(_lore_id if Story.is_read(_lore_id) else first)
+
+func _show_lore(id: String) -> void:
+	_lore_id = id
+	if id.is_empty():
+		_title.text = "Crônicas"
+		_body.text = "[color=%s]Livros, placas, papéis e objetos com um losango azul contam a história do mundo. O que você ler fica guardado aqui.[/color]" % INK_MUTED
+		return
+	var e := Story.entry(id)
+	_title.text = String(e.title)
+	_body.text = "\n\n".join(e.lines)
+	if e.has("place"):
+		_body.text += "\n\n[color=%s]%s[/color]" % [INK_MUTED, e.place]
+
 func refresh() -> void:
 	for c in _list.get_children():
 		_list.remove_child(c)
 		c.queue_free()
+	_pages[0].text = "Missões"
+	_pages[1].text = "Crônicas (%d)" % Story.read.size()
+	if _chronicles:
+		_refresh_chronicles()
+		return
 	var active := QuestLog.get_active_ids()
 	var ids := quest_ids()
 	if ids.is_empty():
@@ -201,7 +270,7 @@ func _step_lines(quest_id: String, active: bool) -> Array[String]:
 	if active:
 		out.append("[b]Etapa %d de %d[/b]" % [at + 1, steps.size()])
 	for i in at:
-		if steps[i].has("if") and String(steps[i]["if"]) != QuestLog.choice_of(quest_id):
+		if not QuestLog.step_applies(quest_id, steps[i]):
 			continue
 		out.append("[color=%s]✓ %s[/color]" % [INK_MUTED, QuestLog.step_name(steps[i])])
 	if active:

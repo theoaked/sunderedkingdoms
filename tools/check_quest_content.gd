@@ -101,6 +101,11 @@ func _check_data(ids: Array) -> void:
 	var npcs := {}
 	for n in get_nodes_in_group("npc"):
 		npcs[String(n.npc_id)] = n
+	# Elenco da história (data/cast), que entra e sai conforme a missão.
+	for c: Dictionary in load("res://scripts/world/story_world.gd").cast().values():
+		if c.has("npc"):
+			npcs[c.npc] = c
+	var story := root.get_node("Story")
 	for id: String in ids:
 		var q: Dictionary = db.get_quest(id)
 		for key in ["name", "description", "giver_npc_id", "return_to", "offer", "done", "steps", "reward"]:
@@ -112,6 +117,8 @@ func _check_data(ids: Array) -> void:
 		_expect(" ".join(q.offer).length() <= 420, "%s: oferta longa (%d)" % [id, " ".join(q.offer).length()])
 		for r: String in _reqs(id):
 			_expect(db.has_quest(r), "%s: requisito %s" % [id, r])
+		for r: String in story.quests_in(q.get("when", "")):
+			_expect(db.has_quest(r), "%s: condição cita %s" % [id, r])
 		var rewards: Array = q.reward.get("items", []).duplicate()
 		var options: Array = []
 		for s: Dictionary in q.steps:
@@ -126,7 +133,17 @@ func _check_data(ids: Array) -> void:
 			var s: Dictionary = q.steps[i]
 			var at := "%s etapa %d" % [id, i + 1]
 			if s.has("if"):
-				_expect(s["if"] in options, at + ": decisão")
+				if s["if"] is String and not s["if"].contains(":"):
+					_expect(s["if"] in options, at + ": decisão")
+				for r: String in story.quests_in(s["if"]):
+					_expect(db.has_quest(r), at + ": condição cita %s" % r)
+			_expect(world.has_map(String(s.get("map", "overworld"))), at + ": mapa %s" % s.get("map"))
+			if s.type == "boss":
+				_expect(s.has("name") and s.has("cell"), at + ": chefe sem nome ou lugar")
+				_expect(not s.has("fight") or ResourceLoader.exists(s.fight), at + ": luta %s" % s.get("fight"))
+			if s.type == "decide":
+				_expect(s.has("cell") or s.options.all(func(o: Dictionary) -> bool: return o.has("cell")), at + ": decisão sem lugar")
+				_expect(" ".join(s.lines).length() <= 420, at + ": fala longa")
 			_expect(s.type != "collect" or i == q.steps.size() - 1, at + ": coleta no meio")
 			for key in ["lines", "missing"]:
 				_expect(s.get(key, []) is Array, at + ": %s deve ser lista" % key)
@@ -141,7 +158,7 @@ func _check_data(ids: Array) -> void:
 				_expect(items.has_item(s.item), at + ": item")
 			if s.type == "collect":
 				_expect(items.has_item(s.target), at + ": item")
-			if s.type in ["kill", "bounty"]:
+			if s.type in ["kill", "bounty", "boss"]:
 				_expect(not mobs.get_mob(s.get("mob", s.get("target"))).is_empty(), at + ": criatura")
 			for w: Array in s.get("waves", []):
 				for m: Dictionary in w:
@@ -176,12 +193,13 @@ func _press(part: String) -> bool:
 func _labels() -> Array:
 	return panel.choices_box.get_children().map(func(b: Button) -> String: return b.text)
 
-func _talk(npc_id: String) -> bool:
-	if world.current_map_id != "overworld":
-		world.load_map_now("overworld")
+func _talk(npc_id: String, map := "overworld") -> bool:
+	await _close()
+	if world.current_map_id != map:
+		world.load_map_now(map)
 		await _wait_frames(4)
-	if panel.visible:
-		panel._close()
+	# O elenco acompanha a missão no quadro seguinte.
+	await _wait_until(func() -> bool: return _npc(npc_id) != null, 2.0)
 	var npc := _npc(npc_id)
 	if npc == null:
 		return false
@@ -189,10 +207,15 @@ func _talk(npc_id: String) -> bool:
 	await process_frame
 	return true
 
+## Fecha a conversa e as pistas que vierem atrás dela.
 func _close() -> void:
-	if panel.visible:
-		panel._close()
-	await process_frame
+	for i in 12:
+		if panel.visible:
+			panel._close()
+		await process_frame
+		await process_frame
+		if not panel.visible and root.get_node("Story").pending_notes() == 0:
+			return
 
 func _goto(cell: Vector2i) -> void:
 	player._mover.teleport(grid.cell_to_world(grid.nearest_free(cell, player)))
@@ -233,6 +256,7 @@ func _play(id: String) -> void:
 		if log_.get_status(r) != 3:
 			_mark_done(r)
 	log_._state.erase(id)
+	_open_condition(q.get("when", ""), id)
 	if q.has("requires_choice"):
 		log_._state[q.requires_choice.quest]["choice"] = q.requires_choice.option
 	stats.level = 100
@@ -271,7 +295,7 @@ func _step(id: String, step: Dictionary, at: String) -> void:
 	var inv := player.get_node("Inventory")
 	var map := String(step.get("map", "overworld"))
 	var target: Script = load("res://scenes/ui/quest_target.gd")
-	if step.type in ["visit", "use", "defend", "escort", "bounty"]:
+	if step.type in ["visit", "use", "defend", "escort", "bounty", "boss", "decide"]:
 		await _close()
 		if world.current_map_id != map:
 			if world.current_map_id != "overworld":
@@ -297,7 +321,7 @@ func _step(id: String, step: Dictionary, at: String) -> void:
 				key = String(step.options[-1].label)
 			if panel.visible and await _press(key):
 				return
-			await _talk(step.target)
+			await _talk(step.target, map)
 			_expect(await _press(String(step.get("ask", db.get_quest(id).name))), at + ": assunto (%s)" % str(_labels()))
 			_expect(await _press(key), at + ": resposta (%s)" % str(_labels()))
 		"visit":
@@ -349,6 +373,23 @@ func _step(id: String, step: Dictionary, at: String) -> void:
 				_expect(String(live.prey.get_meta("title")) == step.name, at + ": nome")
 				_slay([live.prey])
 				await _wait_until(func() -> bool: return log_.objective(id) != step or log_.get_status(id) != 1)
+		"decide":
+			var o: Dictionary = step.options[-1] if q_has_reward_for(id, step) else step.options[0]
+			if DECISIONS.has(id):
+				o = step.options.filter(func(e: Dictionary) -> bool: return e.id == DECISIONS[id])[0]
+			var place: Dictionary = o if o.has("cell") else step
+			var c := Vector2i(int(place.cell[0]), int(place.cell[1]))
+			_reachable(c, at)
+			await _goto(c)
+			await _wait_until(func() -> bool: return _built(id, step))
+			for n: Node in _quest_world().state_of(id).nodes:
+				if n.position == grid.cell_to_world(c):
+					n.interact(player)
+					break
+			_expect(await _press(o.label), at + ": opção (%s)" % str(_labels()))
+			await _close()
+		"boss":
+			await _boss(id, step, at)
 		"escort":
 			var c := Vector2i(int(step.cell[0]), int(step.cell[1]))
 			var goal := Vector2i(int(step.to[0]), int(step.to[1]))
@@ -386,3 +427,59 @@ func _step(id: String, step: Dictionary, at: String) -> void:
 ## Decisão: joga a última opção quando só ela tem recompensa própria.
 func q_has_reward_for(id: String, step: Dictionary) -> bool:
 	return db.get_quest(id).reward.get("by_choice", {}).has(step.options[-1].id)
+
+## Decisão a jogar em cada missão (as variantes do script mudam).
+var DECISIONS := {}
+
+## Deixa valer a condição `when` da missão: conclui as citadas e aplica a
+## decisão ou o governo pedidos.
+func _open_condition(cond: Variant, id: String) -> void:
+	if cond is Array:
+		for c: Variant in cond:
+			_open_condition(c, id)
+		return
+	if cond is Dictionary:
+		_open_condition(cond.any[0], id)
+		return
+	var p := String(cond).split(":")
+	match p[0]:
+		"done":
+			if log_.get_status(p[1]) != 3:
+				_mark_done(p[1])
+		"choice":
+			_mark_done(p[1])
+			log_._state[p[1]]["choice"] = p[2]
+		"past":
+			log_._state[p[1]] = {"status": 1, "progress": 0, "step": int(p[2])}
+		"crown":
+			root.get_node("Story").legacy_crown = p[1] == "rainha"
+			root.get_node("Story").touch(true)
+
+## Joga a luta: usa a mecânica (`auto_play`) e bate só quando dá.
+func _boss(id: String, step: Dictionary, at: String) -> void:
+	var c := Vector2i(int(step.cell[0]), int(step.cell[1]))
+	_reachable(c, at)
+	await _goto(c + Vector2i(2, 2))
+	await _wait_until(func() -> bool: return is_instance_valid(_quest_world().state_of(id).get("battle")))
+	var fight: Node = _quest_world().state_of(id).get("battle")
+	if not _expect(is_instance_valid(fight), at + ": a luta começou"):
+		return
+	_expect(String(fight.boss.get_meta("title", "")) == step.name, at + ": nome")
+	var blows := 0
+	var t := 0.0
+	while t < 90.0 and is_instance_valid(fight) and is_instance_valid(fight.boss) and not fight.boss._dying:
+		fight.auto_play(player)
+		await create_timer(0.1).timeout
+		t += 0.1
+		if is_instance_valid(fight) and is_instance_valid(fight.boss) and not fight.boss.stats.invulnerable and not fight.boss._dying:
+			# Sem o modo de teste: um vigésimo da vida por golpe, para passar por todas as fases.
+			var st: Node = fight.boss.stats
+			st.hp = maxi(0, st.hp - maxi(1, st.max_hp / 20))
+			st.hp_changed.emit(st.hp, st.max_hp)
+			blows += 1
+			if st.hp == 0:
+				st.is_dead = true
+				st.died.emit()
+	_expect(blows >= 20, at + ": chefe caiu depois de %d golpes em %d s" % [blows, t])
+	await _wait_until(func() -> bool: return log_.objective(id) != step or log_.get_status(id) != 1)
+	await _close()

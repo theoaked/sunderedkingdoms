@@ -13,12 +13,7 @@ extends CanvasLayer
 ##  - quest_id (str) usado por `start_quest` / `turn_in_quest` /
 ##                  `talk_quest_target` (este avisa o QuestLog que o player
 ##                  falou com ESTE NPC — objetivo `talk`)
-##  - condition (str ou array de str — array = todas precisam bater):
-##      "quest_status:<id>:<status>"  status: not_started | active | completable | completed
-##      "quest_available:<id>"        not_started E requisitos (`requires`) cumpridos
-##      "quest_locked:<id>"           not_started mas requisitos NÃO cumpridos
-##      "has_item:<item_id>[:<n>]"    player tem pelo menos n (default 1)
-##      "perks_spent"                 player tem algum talento comprado
+##  - condition (str ou array): ver `Story.check`, em scripts/globals/story.gd
 ##  - `reset_perks` (Mestre Arcano): cobra PerkSystem.reset_cost() em ouro e
 ##    devolve todos os pontos da árvore; sucesso segue pra `next`, falha
 ##    (sem ouro/sem talentos) fecha com toast.
@@ -53,6 +48,7 @@ func _ready() -> void:
 	hide()
 	EventBus.dialogue_requested.connect(_on_dialogue_requested)
 	EventBus.note_requested.connect(_show_note)
+	EventBus.decision_requested.connect(_show_decision)
 
 func _on_dialogue_requested(npc: NPC) -> void:
 	if not is_instance_valid(npc) or npc.dialogue_id.is_empty():
@@ -99,6 +95,21 @@ func _show_note(title: String, lines: Array) -> void:
 	_shown_id = ""
 	name_label.text = title
 	_render({"lines": lines, "choices": [{"label": "Continuar.", "action": "close"}]})
+
+## Etapa `decide`: as opções, ou a confirmação da que está neste objeto.
+func _show_decision(quest_id: String, option: int) -> void:
+	var step := QuestLog.objective(quest_id)
+	if step.get("type") != "decide" or not QuestLog.is_live(quest_id):
+		return
+	_current_npc = null
+	_shown_id = ""
+	name_label.text = String(step.get("label", QuestDB.get_quest(quest_id).name))
+	var choices: Array = []
+	for i: int in (range(step.options.size()) if option < 0 else [option]):
+		var o: Dictionary = step.options[i]
+		choices.append({"label": o.label, "action": "decide", "quest_id": quest_id, "option": o.id})
+	choices.append({"label": "Preciso pensar.", "action": "close"})
+	_render({"lines": step.lines if option < 0 else step.options[option].get("lines", step.lines), "choices": choices})
 
 func _render(data: Dictionary) -> void:
 	var lines: Array = data.get("lines", [])
@@ -196,36 +207,9 @@ func _format(text: String) -> String:
 		return text
 	return InputHints.fill(text).replace("{reset_cost}", str(PerkSystem.reset_cost())).replace("{perk_points}", str(PerkSystem.points))
 
+## Condições em scripts/globals/story.gd.
 func _check_condition(cond: Variant) -> bool:
-	# Array = AND de várias condições.
-	if cond is Array:
-		for c in cond:
-			if not _check_condition(c):
-				return false
-		return true
-	var text := String(cond)
-	if text.is_empty():
-		return true
-	var parts := text.split(":")
-	match parts[0]:
-		"quest_status":
-			if parts.size() == 3:
-				return QuestLog.get_status_string(parts[1]) == parts[2]
-		"quest_available":
-			if parts.size() == 2:
-				return QuestLog.is_available(parts[1])
-		"quest_locked":
-			if parts.size() == 2:
-				return QuestLog.get_status(parts[1]) == QuestLog.Status.NOT_STARTED and not QuestLog.requirements_met(parts[1])
-		"has_item":
-			if parts.size() >= 2:
-				var inv := _player_inventory()
-				var n := int(parts[2]) if parts.size() >= 3 else 1
-				return inv != null and inv.has_item(parts[1], n)
-		"perks_spent":
-			return not PerkSystem.ranks.is_empty()
-	push_warning("DialoguePanel: condition desconhecida: %s" % text)
-	return true
+	return Story.check(cond)
 
 func _player_inventory() -> Inventory:
 	var player := get_tree().get_first_node_in_group("player")
@@ -296,6 +280,15 @@ func _on_choice_pressed(choice: Dictionary) -> void:
 				_show_dialogue(id)
 			else:
 				_close()
+		"decide":
+			var reply: Array = []
+			for o: Dictionary in QuestLog.objective(choice.quest_id).get("options", []):
+				if o.id == choice.option:
+					reply = o.get("reply", [])
+			if not QuestLog.choose(choice.quest_id, choice.option) or reply.is_empty():
+				_close()
+			else:
+				_render({"lines": reply, "choices": [{"label": "Continuar.", "action": "close"}]})
 		"quest":
 			var page := QuestTalk.act(choice, _current_npc.npc_id) if _current_npc else {}
 			if page.has("root"):

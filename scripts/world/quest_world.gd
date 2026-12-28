@@ -57,9 +57,10 @@ func _tick() -> void:
 	if _dirty:
 		_sync()
 	var player := get_tree().get_first_node_in_group("player") as Node2D
-	if player == null or _live.is_empty():
+	if player == null:
 		return
 	var cell := Grid.cell_of(player)
+	_tick_memory(cell)
 	for id: String in _live.keys():
 		if not _live.has(id):
 			continue
@@ -69,13 +70,14 @@ func _tick() -> void:
 			"defend": _tick_defend(id, live, cell)
 			"bounty": _tick_bounty(id, live, cell)
 			"escort": _tick_escort(id, live)
+			"boss": _tick_boss(id, live, cell)
 
 func _sync() -> void:
 	_dirty = false
 	var wanted := {}
 	for id in QuestLog.get_active_ids():
 		var step := QuestLog.objective(id)
-		if QuestLog.is_live(id) and here(step) and step.get("type") in ["visit", "use", "defend", "bounty", "escort"]:
+		if QuestLog.is_live(id) and here(step) and step.get("type") in ["visit", "use", "defend", "bounty", "escort", "boss", "decide"]:
 			wanted[id] = step
 	for id: String in _live.keys():
 		if not wanted.has(id) or not is_same(wanted[id], _live[id].step):
@@ -88,6 +90,7 @@ func _sync() -> void:
 			n.refresh()
 	_sync_kept()
 	_sync_scenery()
+	_sync_memories()
 
 func _build(id: String, live: Dictionary) -> void:
 	var step: Dictionary = live.step
@@ -101,6 +104,14 @@ func _build(id: String, live: Dictionary) -> void:
 		"defend":
 			live.nodes.append(_point(id, -1, cell_of(step), {"kind": step.get("kind", "banner"),
 				"label": step.get("label", ""), "verb": step.get("verb", "Começar a defesa")}))
+		"decide":
+			var own: Array = step.options.filter(func(o: Dictionary) -> bool: return o.has("cell"))
+			if own.is_empty():
+				live.nodes.append(_point(id, -1, cell_of(step), {"kind": step.get("kind", "altar"),
+					"label": step.get("label", ""), "verb": step.get("verb", "Decidir")}))
+			for o: Dictionary in own:
+				live.nodes.append(_point(id, step.options.find(o), cell_of(o), {"kind": o.get("kind", step.get("kind", "altar")),
+					"label": o.label, "verb": o.get("verb", step.get("verb", "Decidir"))}))
 		"escort":
 			live.nodes.append(_point(id, -1, cell_of(step), {"npc": step.npc, "label": step.name, "verb": "Acompanhar"}))
 
@@ -139,6 +150,8 @@ func _on_point_used(index: int, id: String) -> void:
 				live.wave = 0
 				live.nodes[0].hide_prompt(true)
 				_next_wave(id, live)
+		"decide":
+			EventBus.decision_requested.emit(id, index)
 		"escort":
 			_start_escort(id, live)
 
@@ -169,7 +182,7 @@ func _sync_kept() -> void:
 			var step: Dictionary = steps[i]
 			if not step.get("keep", false) or not here(step):
 				continue
-			if step.has("if") and String(step["if"]) != QuestLog.choice_of(id):
+			if not QuestLog.step_applies(id, step):
 				continue
 			for info: Dictionary in step.points:
 				var p := _point(id, -1, cell_of(info), {"kind": info.get("kind", step.get("kind", "clue")), "label": "", "verb": ""})
@@ -184,6 +197,8 @@ func _drop(id: String) -> void:
 	_clear_mobs(live)
 	if is_instance_valid(live.escort):
 		live.escort.dismiss()
+	if is_instance_valid(live.get("battle")):
+		live.battle.cancel()
 
 func _clear_mobs(live: Dictionary) -> void:
 	for m: Variant in live.mobs:
@@ -264,6 +279,11 @@ func _on_player_died() -> void:
 		elif live.step.type == "bounty":
 			_clear_mobs(live)
 			live.erase("prey")
+		elif is_instance_valid(live.get("battle")):
+			live.battle.cancel()
+			live.battle = null
+	if is_instance_valid(_memory):
+		_memory.cancel()
 
 # ------------------------------------------------------------------ etapas
 
@@ -381,3 +401,75 @@ func _tick_escort(id: String, live: Dictionary) -> void:
 static func escort_running(tree: SceneTree, quest_id: String) -> bool:
 	var world := tree.get_first_node_in_group("quest_world") as QuestWorld
 	return world != null and is_instance_valid(world.state_of(quest_id).get("escort"))
+
+# ------------------------------------------------------------------ finais
+
+## Sala da luta: a do mapa do final, ou o raio da etapa.
+func _arena(step: Dictionary) -> Rect2i:
+	var room: Array = FinaleMap.def(map_id).get("boss_room", [])
+	if not room.is_empty():
+		return Rect2i(int(room[0]), int(room[1]), int(room[2]), int(room[3]))
+	var r := int(step.get("radius", 7))
+	return Rect2i(cell_of(step) - Vector2i(r, r), Vector2i(r * 2 + 1, r * 2 + 1))
+
+func start_fight(step: Dictionary, memory := false) -> FinaleFight:
+	var enemy := _spawn(cell_of(step), {"mob": step.mob, "name": step.name, "level": step.get("level", 0)})
+	enemy.aggro_range = maxf(enemy.aggro_range, 900.0)
+	if memory:
+		enemy.set_meta("no_loot", true)
+		enemy.xp_reward = 0
+	var fight: FinaleFight = load(step.fight).new() if step.has("fight") else FinaleFight.new()
+	fight.memory = memory
+	fight.setup(cell_of(step), step, _arena(step), enemy)
+	add_child(fight)
+	return fight
+
+func _tick_boss(id: String, live: Dictionary, cell: Vector2i) -> void:
+	var room := _arena(live.step)
+	if is_instance_valid(live.get("battle")):
+		if not room.grow(3).has_point(cell):
+			live.battle.cancel()
+			live.battle = null
+			EventBus.toast_requested.emit("Você deixou a sala. A luta recomeça quando voltar.")
+		return
+	if not room.has_point(cell):
+		return
+	live["battle"] = start_fight(live.step)
+	live.battle.won.connect(func() -> void:
+		live.battle.queue_free()
+		live.battle = null
+		WorldManager.register_boss_kill(live.step.mob)
+		QuestLog.finish_step(id))
+
+## Lutas já vencidas podem ser revividas na mesma sala, sem prêmio.
+var _memory: FinaleFight
+var _memory_points: Dictionary = {}
+
+func _sync_memories() -> void:
+	for id: String in QuestDB.all_ids():
+		if _memory_points.has(id) or QuestLog.get_status(id) != QuestLog.Status.COMPLETED:
+			continue
+		for step: Dictionary in QuestDB.steps(id):
+			if step.get("type") == "boss" and here(step) and step.get("memory", true):
+				var p := QuestPoint.new()
+				p.setup("", -1, {"kind": "altar", "label": String(step.name), "verb": "Relembrar a luta"})
+				p.position = Grid.cell_to_world(cell_of(step))
+				p.used.connect(func(_i: int) -> void: _relive(step))
+				add_child(p)
+				_memory_points[id] = p
+				break
+
+func _relive(step: Dictionary) -> void:
+	if is_instance_valid(_memory):
+		return
+	_memory = start_fight(step, true)
+	for p: QuestPoint in _memory_points.values():
+		p.hide()
+	_memory.won.connect(_memory.queue_free)
+	_memory.tree_exited.connect(func() -> void:
+		for p: QuestPoint in _memory_points.values():
+			p.show())
+
+func _tick_memory(cell: Vector2i) -> void:
+	if is_instance_valid(_memory) and not _memory.arena.grow(3).has_point(cell):
+		_memory.cancel()

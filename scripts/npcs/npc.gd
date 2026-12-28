@@ -27,7 +27,8 @@ func _ready() -> void:
 	# Layer 1 (World) pra bloquear o player como qualquer obstáculo. A
 	# descoberta de NPC pra interagir é via grupo `"npc"`, não por física,
 	# então não precisamos do layer Interactable aqui.
-	collision_layer = 1
+	# O elenco da história entra e sai: quem o bloqueia é Grid.set_story_solids.
+	collision_layer = 0 if has_meta("cast") else 1
 	collision_mask = 0
 	# Grade (v4): NPC fica no centro do tile (bloqueia o tile inteiro na
 	# walkability do Grid, calculada a partir dos corpos estáticos do mapa).

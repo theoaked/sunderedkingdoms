@@ -7,7 +7,11 @@ extends Node
 const DIALOGUES_PATH := "res://data/dialogues.json"
 const DIALOGUES_DIR := "res://data/dialogues"
 
+const VARIANTS_DIR := "res://data/dialogue_variants"
+
 var _dialogues: Dictionary = {}
+## id -> [{when, lines, more, choices, add…}], na ordem dos arquivos
+var _variants: Dictionary = {}
 
 func _ready() -> void:
 	var f := FileAccess.open(DIALOGUES_PATH, FileAccess.READ)
@@ -20,12 +24,51 @@ func _ready() -> void:
 		return
 	_dialogues = parsed
 	JsonDir.merge_into(_dialogues, DIALOGUES_DIR)
+	_load_variants()
+
+func _load_variants() -> void:
+	if not DirAccess.dir_exists_absolute(VARIANTS_DIR):
+		return
+	for file in DirAccess.get_files_at(VARIANTS_DIR):
+		if file.get_extension() != "json":
+			continue
+		var data: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(VARIANTS_DIR.path_join(file)))
+		for id: String in data:
+			_variants.get_or_add(id, []).append_array(data[id])
+
+func variants() -> Dictionary:
+	return _variants
 
 func get_dialogue(id: String) -> Dictionary:
 	if not _dialogues.has(id):
 		push_warning("DialogueDB: dialogue_id desconhecido: %s" % id)
 		return {}
-	return _dialogues[id]
+	var page: Dictionary = _dialogues[id]
+	if not _variants.has(id):
+		return page
+	page = page.duplicate()
+	var replaced := false
+	for v: Dictionary in _variants[id]:
+		if not Story.check(v.get("when", "")):
+			continue
+		# A primeira variante com campos próprios troca a página; `more` e
+		# `ask` de todas as que valem se somam.
+		if not replaced:
+			for key: String in v:
+				if not key in ["when", "more", "ask"]:
+					page[key] = v[key]
+					replaced = true
+		if v.has("more"):
+			page["lines"] = page.get("lines", []) + v.more
+		if v.has("ask"):
+			var own: Array = page.get("choices", [])
+			var cut := maxi(0, own.size() - 1)
+			page["choices"] = own.slice(0, cut) + v.ask + own.slice(cut)
+	return page
+
+## A página como está no arquivo, sem variantes.
+func base(id: String) -> Dictionary:
+	return _dialogues.get(id, {})
 
 func has_dialogue(id: String) -> bool:
 	return _dialogues.has(id)

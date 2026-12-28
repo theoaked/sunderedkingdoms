@@ -151,6 +151,7 @@ func save_game(slot := 1) -> bool:
 		"road_events": RoadEvents.serialize(),
 		"map_pin": MapPin.serialize(),
 		"mounts": Mounts.serialize(),
+		"story": Story.serialize(),
 	}
 	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(path).get_base_dir())
 	# Só substitui a partida anterior depois de escrever o arquivo inteiro.
@@ -211,6 +212,7 @@ func restore_game(parsed: Dictionary, slot: int) -> bool:
 	elif int(parsed.get("version", 1)) < SAVE_VERSION:
 		_unstick(player)
 	QuestLog.deserialize(data.get("quests", {}))
+	Story.deserialize(data.get("story"))
 	for id in Mounts.sync_rewards():
 		last_load_notices.append("%s agora é sua montaria, pela missão que você já tinha concluído." % Mounts.mount_name(id))
 	if int(parsed.get("version", 1)) < 6 and QuestLog.get_status_string("crow_satchel") in ["active", "completable"]:

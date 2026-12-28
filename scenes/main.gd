@@ -35,6 +35,7 @@ func _enter_tree() -> void:
 	RoadEvents.reset()
 	MapPin.reset()
 	Mounts.reset()
+	Story.reset()
 
 ## Partida nova do menu: começa em `start` de data/world_layout.json (célula,
 ## bilhete de abertura e missão), não no PlayerSpawn. A cena aberta direto,

@@ -73,6 +73,7 @@ func _load() -> void:
 		for r in data.get("regions", []):
 			if r is Dictionary and r.has("id"):
 				regions.append(r)
+	regions.append_array(FinaleMap.regions())
 	# Ordem estável por prioridade (maior primeiro; empate = ordem do arquivo).
 	var indexed: Array = []
 	for i in regions.size():

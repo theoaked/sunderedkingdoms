@@ -131,7 +131,12 @@ func is_changing() -> bool:
 	return _changing
 
 func has_map(map_id: String) -> bool:
-	return MAPS.has(resolve_map_id(map_id))
+	map_id = resolve_map_id(map_id)
+	return MAPS.has(map_id) or FinaleMap.has(map_id)
+
+## Nome do mapa mostrado ao jogador.
+func map_title(map_id: String) -> String:
+	return String(FinaleMap.def(map_id).get("name", map_id))
 
 ## Id atual de um mapa (aplica MAP_ALIASES: "town" -> "overworld").
 func resolve_map_id(map_id: String) -> String:
@@ -148,7 +153,7 @@ func change_map(map_id: String, spawn_point_name: String = DEFAULT_SPAWN) -> voi
 	if _changing:
 		return
 	map_id = resolve_map_id(map_id)
-	if not MAPS.has(map_id):
+	if not has_map(map_id):
 		push_error("WorldManager.change_map: mapa desconhecido '%s'." % map_id)
 		return
 	_changing = true
@@ -185,7 +190,7 @@ func fade_through(action: Callable) -> void:
 ## corpos e itens de chão voltam ao estado salvo).
 func load_map_now(map_id: String, spawn_point_name: String = DEFAULT_SPAWN, force: bool = false) -> void:
 	map_id = resolve_map_id(map_id)
-	if not MAPS.has(map_id):
+	if not has_map(map_id):
 		push_warning("WorldManager: mapa '%s' desconhecido — usando %s." % [map_id, DEFAULT_MAP])
 		map_id = DEFAULT_MAP
 	_swap_serial += 1
@@ -234,9 +239,9 @@ func _swap_map(map_id: String, spawn_point_name: String, force: bool = false) ->
 			main.remove_child(old)
 			old.queue_free()
 		var t0 := Time.get_ticks_usec()
-		var scene := _get_scene(map_id)
+		var scene := null if FinaleMap.has(map_id) else _get_scene(map_id)
 		var t1 := Time.get_ticks_usec()
-		var world := scene.instantiate()
+		var world: Node = FinaleMap.build(map_id) if scene == null else scene.instantiate()
 		var t2 := Time.get_ticks_usec()
 		world.name = "World"
 		main.add_child(world)

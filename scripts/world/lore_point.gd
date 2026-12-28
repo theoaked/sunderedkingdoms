@@ -1,0 +1,27 @@
+class_name LorePoint
+extends QuestPoint
+## Pedaço de lore no mundo: livro, placa, papel ou objeto que se examina. Fica
+## no lugar depois de lido; só o losango some.
+
+const FRESH := Color(0.55, 0.85, 1.0)
+var lore_id := ""
+
+func setup_lore(id: String) -> void:
+	lore_id = id
+	var e := Story.entry(id)
+	setup("", -1, {"kind": e.get("kind", "tablet"), "verb": e.get("verb", "Ler"), "label": e.title})
+
+func refresh() -> void:
+	_fresh = not Story.is_read(lore_id)
+	_done = false
+	_label.text = "%s\n%s (E / A)" % [info.label, info.verb]
+	_update_light()
+	queue_redraw()
+
+func interact(_player: Node = null) -> void:
+	EventBus.note_requested.emit(String(info.label), Story.entry(lore_id).lines)
+	Story.mark_read(lore_id)
+	refresh()
+
+func _marker_color() -> Color:
+	return FRESH

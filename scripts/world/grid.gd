@@ -189,16 +189,30 @@ func _ensure() -> void:
 	_cache_key = key
 	_has_map = true
 	refresh_furniture()
+	_apply_solids("story", _story_cells if is_instance_valid(_story_map) and _story_map == _map else [])
 
 ## Aplica no mapa aberto os móveis sólidos das casas do jogador, mexendo só
 ## nas células que mudaram. Vale também para o mapa que veio do cache.
 func refresh_furniture() -> void:
 	if not _has_map or not is_instance_valid(_map) or _map.get("map_id") != "overworld":
 		return
+	_apply_solids("furniture", Housing.solid_cells())
+
+var _story_map: Node
+var _story_cells: Array[Vector2i] = []
+
+## Células ocupadas pelo elenco e pelas portas da história no mapa atual.
+func set_story_solids(map: Node, cells: Array[Vector2i]) -> void:
+	_story_map = map
+	_story_cells = cells
+	if _has_map and is_instance_valid(_map) and _map == map:
+		_apply_solids("story", cells)
+
+func _apply_solids(group: String, cells: Array) -> void:
 	var c: Dictionary = _cache[_cache_key]
-	var placed: Dictionary = c.get_or_add("furniture", {})
+	var placed: Dictionary = c.get_or_add(group, {})
 	var wanted := {}
-	for cell in Housing.solid_cells():
+	for cell: Vector2i in cells:
 		if _rect.has_point(cell):
 			wanted[cell] = true
 	for cell: Vector2i in placed.keys():

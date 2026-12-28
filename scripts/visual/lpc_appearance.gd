@@ -30,6 +30,14 @@ static func _ensure() -> void:
 		if f.get_extension() == "json":
 			_parts[f.get_basename()] = _read_json(SHEETS_DIR.path_join(f))
 	_app = _read_json(APPEARANCE_PATH)
+	# Aparências por frente: data/appearance/*.json, com as mesmas seções.
+	var dir := APPEARANCE_PATH.get_basename()
+	if DirAccess.dir_exists_absolute(dir):
+		for f in DirAccess.get_files_at(dir):
+			if f.get_extension() == "json":
+				var extra := _read_json(dir.path_join(f))
+				for section: String in extra:
+					_app.get_or_add(section, {}).merge(extra[section])
 
 static func _read_json(path: String) -> Dictionary:
 	if not FileAccess.file_exists(path):

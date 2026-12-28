@@ -19,6 +19,7 @@ func _ready() -> void:
 		push_error("MobDB: %s não é um JSON object válido" % MOBS_PATH)
 		return
 	_mobs = parsed
+	JsonDir.merge_into(_mobs, "res://data/mobs")
 
 func get_mob(mob_id: String) -> Dictionary:
 	if not _mobs.has(mob_id):

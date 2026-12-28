@@ -241,7 +241,7 @@ func _refresh_region() -> void:
 func environment(region: Dictionary) -> String:
 	var map_id := String(region.get("map", "overworld"))
 	if map_id != "overworld":
-		return DUNGEONS.get(map_id, "cave")
+		return DUNGEONS.get(map_id, FinaleMap.ambience(map_id))
 	if region.get("id", "") == "ow_safe_porto_bruma":
 		return "harbor"
 	if region.get("safe", false):

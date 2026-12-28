@@ -650,6 +650,8 @@ func _finish_death(loot: Array) -> void:
 ## `only_during_quest`, mais o loot do tier da região (v7). Entradas iguais
 ## são somadas.
 func roll_loot() -> Array:
+	if has_meta("no_loot"):
+		return []
 	var out: Array = []
 	for entry: Dictionary in MobDB.get_loot(enemy_id):
 		# `chance` opcional (0.0-1.0, default 1.0 = sempre dropa).

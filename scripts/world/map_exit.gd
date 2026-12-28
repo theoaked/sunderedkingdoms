@@ -21,6 +21,10 @@ class_name MapExit
 @export_enum("down", "up", "none") var stairs_style: String = "down"
 @export var area_size: Vector2 = Vector2(32, 32)
 
+## Final trancado: abre quando a condição (Story.check) vale.
+var gate: Variant = ""
+var gate_text := ""
+
 const Art := preload("res://scripts/world/architecture.gd")
 var _player_inside: bool = false
 var _label: Label
@@ -50,6 +54,8 @@ func _ready() -> void:
 	_label.z_index = 3
 	add_child(_label)
 	queue_redraw()
+	if gate is not String or not gate.is_empty():
+		Story.changed.connect(queue_redraw)
 
 func _draw() -> void:
 	if stairs_style == "none":
@@ -59,7 +65,7 @@ func _draw() -> void:
 	var r := Rect2(-w / 2.0, -h / 2.0, w, h)
 	var up := stairs_style == "up"
 	var destination := str(get_parent().get("map_id")) if up else target_map
-	var style := Art.MATERIALS.find(destination)
+	var style := Art.MATERIALS.find(FinaleMap.material(destination))
 	Art.draw_item(self, Vector2(-16,-16), "stairs" if up else "entry", style if style >= 5 else 6)
 	if not is_open():
 		# Grades de ferro: entrada reservada (ainda sem mapa).
@@ -71,7 +77,7 @@ func _draw() -> void:
 ## O mapa de destino existe? (false = entrada reservada, "Em breve".)
 func is_open() -> bool:
 	var wm := get_node_or_null("/root/WorldManager")
-	return wm == null or not wm.has_method("has_map") or wm.has_map(target_map)
+	return (wm == null or not wm.has_method("has_map") or wm.has_map(target_map)) and Story.check(gate)
 
 func _on_body_entered(body: Node) -> void:
 	if not body.is_in_group("player"):
@@ -100,6 +106,9 @@ func interact(_player: Node = null) -> void:
 ## Dispara a troca de mapa (também usado pelos testes).
 func activate() -> void:
 	if WorldManager.is_changing():
+		return
+	if not is_open() and not gate_text.is_empty():
+		EventBus.note_requested.emit(WorldManager.map_title(target_map), [gate_text])
 		return
 	if not is_open():
 		EventBus.toast_requested.emit("Em breve: %s" % prompt.trim_prefix("E: "))

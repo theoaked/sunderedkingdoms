@@ -34,6 +34,9 @@ signal quest_completed(quest_id: String)
 signal world_event(event: String)
 # Texto para ler (pista, carta, placa). O DialoguePanel mostra.
 signal note_requested(title: String, lines: Array)
+## Etapa `decide`: a missão pede uma decisão diante de um objeto. `option` = -1
+## mostra todas; senão, só a daquele objeto.
+signal decision_requested(quest_id: String, option: int)
 
 # Magias. SpellCaster emite spell_cast quando consegue lançar. (v9: o antigo
 # skill_changed saiu — skills mudam por pontos, ver Stats.skills_changed.)

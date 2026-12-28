@@ -24,6 +24,9 @@ static func _load() -> void:
 	_entrances = OLD_ENTRANCES.duplicate()
 	for d: Dictionary in layout.dungeons:
 		_entrances[d.map_id] = Vector2i(d.cell[0], d.cell[1])
+	for id: String in FinaleMap.all():
+		if FinaleMap.def(id).has("entrance"):
+			_entrances[id] = FinaleMap.to_cell(FinaleMap.def(id).entrance.cell)
 
 ## Célula do mundo aberto que representa `cell` do mapa `map_id`: numa
 ## masmorra, a entrada dela.

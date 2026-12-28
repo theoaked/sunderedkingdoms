@@ -133,7 +133,7 @@ static func find_target(tree: SceneTree, quest_id: String, from: Vector2) -> Dic
 	return found
 
 ## Etapas com lugar marcado: `pos` no centro e `radius` quando é uma área.
-const PLACE_STEPS := ["visit", "use", "defend", "escort", "bounty"]
+const PLACE_STEPS := ["visit", "use", "defend", "escort", "bounty", "boss", "decide"]
 
 static func _place(tree: SceneTree, quest_id: String, step: Dictionary, from: Vector2) -> Dictionary:
 	var cell := Vector2i.ZERO
@@ -153,7 +153,7 @@ static func _place(tree: SceneTree, quest_id: String, step: Dictionary, from: Ve
 				radius = 9.0
 		"escort":
 			cell = QuestWorld.cell_of(step, "to" if QuestWorld.escort_running(tree, quest_id) else "cell")
-		"bounty":
+		"bounty", "boss":
 			cell = QuestWorld.cell_of(step)
 			radius = 8.0
 		_:

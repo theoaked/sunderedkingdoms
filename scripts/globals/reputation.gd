@@ -41,7 +41,7 @@ func title(id: String) -> String:
 
 func quest_ids(id: String) -> Array[String]:
 	var ids: Array[String] = []
-	ids.assign(DialogueDB.get_dialogue(id).contracts)
+	ids.assign(DialogueDB.base(id).contracts)
 	return ids
 
 func faction_for_quest(quest_id: String) -> String:
@@ -49,6 +49,9 @@ func faction_for_quest(quest_id: String) -> String:
 	return giver if giver in factions() and quest_id in quest_ids(giver) else ""
 
 func rank(id: String) -> int:
+	# Herói de Altarrubra: devolver o trono vale o posto máximo.
+	if id == "court_altarrubra" and QuestLog.get_status(Story.CROWN_QUEST) == QuestLog.Status.COMPLETED:
+		return 6
 	var level := 0
 	for quest in quest_ids(id):
 		if QuestLog.get_status(quest) == QuestLog.Status.COMPLETED:

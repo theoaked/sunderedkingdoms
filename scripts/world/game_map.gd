@@ -23,6 +23,7 @@ func _ready() -> void:
 	var quests := QuestWorld.new()
 	quests.name = "QuestWorld"
 	add_child(quests)
+	FinaleMap.add_entrances(self)
 	var tiles := get_node_or_null("OverworldTiles")
 	if tiles and tiles.has_node("Ground") and tiles.has_node("Objects"):
 		# As fileiras do cenário e os NPCs compartilham a ordenação por Y.
@@ -58,11 +59,15 @@ func _ready() -> void:
 		add_child(framing)
 		var architecture := preload("res://scripts/world/architecture.gd")
 		var ground := get_ground()
-		if ground and ground.has_node("../Objects") and architecture.MATERIALS.has(map_id):
+		if ground and ground.has_node("../Objects") and architecture.MATERIALS.has(FinaleMap.material(map_id)):
 			var relief := architecture.new()
 			relief.name = "DungeonRelief"
 			add_child(relief)
-			relief.setup(ground, map_id)
+			relief.setup(ground, FinaleMap.material(map_id))
+	# Por último: o relevo e os moradores já leram a cena como ela é.
+	var story := StoryWorld.new()
+	story.name = "StoryWorld"
+	add_child(story)
 
 ## TileMapLayer de chão (primeiro do grupo `minimap_ground` dentro do mapa).
 func get_ground() -> TileMapLayer:
