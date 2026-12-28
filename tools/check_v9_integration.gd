@@ -152,6 +152,8 @@ func _full() -> void:
 	s.hp = s.max_hp
 	s.mana = s.max_mana
 	s.stamina = s.max_stamina
+	# O troll pode atordoar: aqui o que se mede é a habilidade.
+	_player().get_node("Ailments").clear()
 
 func _unpause() -> void:
 	# Comprar ativo com a barra cheia abre a árvore pedindo o slot: fecha.
@@ -237,7 +239,10 @@ func _mob(mob_id: String, offset: Vector2, lv: int) -> Node2D:
 	var cell: Vector2i = _g("Grid").nearest_free(_g("Grid").world_to_cell(_player().global_position + offset), e, 6)
 	e.position = _map().to_local(_g("Grid").cell_to_world(cell))
 	_map().add_child(e)
-	await _wait(2)
+	# O mob só ocupa o tile no primeiro quadro de física.
+	for i in 2:
+		await physics_frame
+	await _wait(1)
 	return e
 
 func _alive(e: Variant) -> bool:
