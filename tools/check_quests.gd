@@ -16,11 +16,13 @@ func _run() -> void:
 	var panel := _main.get_node("DialoguePanel")
 	var target = load("res://scenes/ui/quest_target.gd")
 	var seen := {}
+	var cast := 0  # gente que entra e sai com a história (data/cast)
 	var bosses := {}
 	for npc in get_nodes_in_group("npc"):
 		var page: Dictionary = _g("DialogueDB").get_dialogue(npc.dialogue_id)
 		_check(not page.is_empty() and not seen.has(npc.npc_id), "NPC com diálogo e id único: " + npc.npc_id)
 		seen[npc.npc_id] = true
+		cast += int(npc.has_meta("cast"))
 		if not page.has("quest"):
 			continue
 		var id: String = page.quest
@@ -45,7 +47,7 @@ func _run() -> void:
 	# e há um tratador em cada um dos 13 haras, a carreteira do começo do jogo
 	# e, em cada um dos 17 vilarejos, quem cuida da taverna e o cocheiro.
 	var expected := 141 + 5 * (14 + 9 + 2 + 2) + 17 * 3 + 13 + 1 + 17 * 2
-	_check(seen.size() == expected, "NPCs únicos: %d de %d" % [seen.size(), expected])
+	_check(seen.size() - cast == expected, "NPCs únicos: %d de %d" % [seen.size() - cast, expected])
 	_check(journal.get_active_ids().size() == 30 and bosses.size() == 11, "totais de missões e chefes")
 	await _wait(3)
 	_menu().open_tab("quests")

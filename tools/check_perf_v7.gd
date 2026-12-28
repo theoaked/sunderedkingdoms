@@ -518,7 +518,9 @@ func _check_world_map_synthetic() -> void:
 	wm.open()
 	await _wait(2)
 	_check(wm.is_open() and paused, "mapa-múndi abre no mapa grande")
-	_check(wm._places.size() == 6, "6 lugares lidos do layout (%d)" % wm._places.size())
+	# As entradas dos finais (data/finales) somam-se às do layout.
+	var expected: int = 6 + load("res://scripts/world/finale_map.gd").all().size()
+	_check(wm._places.size() == expected, "%d lugares lidos do layout (%d)" % [expected, wm._places.size()])
 	_check(wm._biomes.size() == 5, "5 biomas pelas regiões (%d)" % wm._biomes.size())
 	_check(wm._tex != null and Vector2i(wm._tex.get_size()) == Vector2i(W, H), "mapa-múndi usa o pré-render")
 	var t0 := Time.get_ticks_usec()
