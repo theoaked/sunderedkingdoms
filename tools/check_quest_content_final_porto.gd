@@ -18,6 +18,34 @@ const RUNS := {
 }
 var _types := {}
 
+## Quem muda de papel existe na cena, com a conversa que o elenco manda.
+func _check_data(ids: Array) -> void:
+	super(ids)
+	var cast: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/cast/porto.json"))
+	for id: String in cast:
+		var c: Dictionary = cast[id]
+		if c.has("over"):
+			var npc := _npc(c.over)
+			_expect(npc != null, "%s: %s não está na cena" % [id, c.over])
+			if npc != null and not c.has("when"):
+				_expect(npc.dialogue_id == c.dialogue, "%s: conversa %s" % [id, npc.dialogue_id])
+
+## Com os finais entregues, toda conversa com variante abre e tem o que dizer.
+func _talk_around(what: String) -> void:
+	var changed: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/dialogue_variants/porto.json"))
+	var opened := 0
+	for npc: Node in get_nodes_in_group("npc"):
+		if not changed.has(String(npc.dialogue_id)):
+			continue
+		await _close()
+		bus.dialogue_requested.emit(npc)
+		await process_frame
+		opened += 1
+		_expect(panel.visible and not panel.lines_label.text.is_empty(), "%s: conversa vazia com %s" % [what, npc.npc_id])
+	await _close()
+	_expect(opened >= 40, "%s: só %d conversas mudadas na cena" % [what, opened])
+	print("%s: %d conversas mudadas" % [what, opened])
+
 func _play(id: String) -> void:
 	var story := root.get_node("Story")
 	for run: Dictionary in RUNS.get(id, [{}]):
@@ -47,6 +75,8 @@ func _play(id: String) -> void:
 		var npc := _npc(run.npc)
 		_expect(npc != null and grid.world_to_cell(npc.global_position) == Vector2i(run.at[0], run.at[1]), what + ": elenco com " + run.npc)
 		print("%s: etapas %s" % [what, " ".join(_types.keys())])
+		if id == "porto_registro":
+			await _talk_around(what)
 
 func _step(id: String, step: Dictionary, at: String) -> void:
 	_types["%d-%s" % [log_.step_index(id) + 1, step.type]] = true
