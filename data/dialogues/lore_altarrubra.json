@@ -239,7 +239,7 @@
 			"Foice boa corta na volta também. O mestre de obras do conde queria que a gente voltasse correndo para dar mais voltas."
 		],
 		"choices": [
-			{"label": "Ir a Trigal na carroça da Rose.", "action": "ride", "to": "trigal", "cell": [212, -112], "condition": ["done:trono_2", "crown:regencia"]},
+			{"label": "Ir a Trigal na carroça da Rose.", "action": "ride", "to": "trigal", "cell": [231, -127], "condition": ["done:trono_2", "crown:regencia"]},
 			{
 				"label": "Até logo.",
 				"action": "close"
@@ -262,7 +262,7 @@
 			"Aurelia manda decorar o nome das testemunhas. Decorei três há seis semanas, e um deles não me deixa dormir."
 		],
 		"choices": [
-			{"label": "Ir a Trigal na carroça do tribunal.", "action": "ride", "to": "trigal", "cell": [212, -112], "condition": ["active:trono_8", "crown:regencia"]},
+			{"label": "Ir a Trigal na carroça do tribunal.", "action": "ride", "to": "trigal", "cell": [231, -127], "condition": ["active:trono_8", "crown:regencia"]},
 			{
 				"label": "Até logo.",
 				"action": "close"

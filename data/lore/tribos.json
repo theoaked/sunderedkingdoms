@@ -3,7 +3,7 @@
 		"title": "Quem caçou por último",
 		"category": "tribos",
 		"place": "Acampamento Presa-Rubra",
-		"cell": [-37, -94],
+		"cell": [-47, -109],
 		"kind": "spear",
 		"verb": "Examinar",
 		"lines": [
@@ -16,7 +16,7 @@
 		"title": "As famílias das árvores ocas",
 		"category": "tribos",
 		"place": "Clã do Toco Podre",
-		"cell": [75, 81],
+		"cell": [94, 91],
 		"kind": "hollow",
 		"verb": "Examinar",
 		"lines": [
@@ -29,7 +29,7 @@
 		"title": "Contas de sangue",
 		"category": "tribos",
 		"place": "Totem dos Uivos",
-		"cell": [108, -53],
+		"cell": [127, -68],
 		"kind": "tally",
 		"verb": "Examinar",
 		"lines": [
@@ -42,7 +42,7 @@
 		"title": "A avó da caçadora",
 		"category": "tribos",
 		"place": "Estrada da Aldeia do Musgo",
-		"cell": [85, -82],
+		"cell": [104, -97],
 		"kind": "tablet",
 		"verb": "Ler",
 		"lines": [
@@ -56,7 +56,7 @@
 		"title": "A mesma tinta vermelha",
 		"category": "tribos",
 		"place": "Estrada do Bastião",
-		"cell": [28, -31],
+		"cell": [51, -46],
 		"kind": "notice",
 		"verb": "Ler",
 		"lines": [
@@ -69,7 +69,7 @@
 		"title": "Um mapa com três nomes",
 		"category": "tribos",
 		"place": "Estrada do Bastião",
-		"cell": [23, -29],
+		"cell": [46, -44],
 		"kind": "notice",
 		"verb": "Ler",
 		"when": [
@@ -86,7 +86,7 @@
 		"title": "Onde não acampar",
 		"category": "tribos",
 		"place": "Estrada do Oásis da Viúva",
-		"cell": [40, 223],
+		"cell": [59, 251],
 		"kind": "notice",
 		"verb": "Ler",
 		"lines": [
@@ -100,7 +100,7 @@
 		"title": "Onze pessoas, cem lugares",
 		"category": "tribos",
 		"place": "Tendas da Lua Seca",
-		"cell": [255, 152],
+		"cell": [306, 162],
 		"kind": "banner",
 		"verb": "Examinar",
 		"lines": [
@@ -113,7 +113,7 @@
 		"title": "A pedra do limite",
 		"category": "tribos",
 		"place": "Terras do Crânio Branco",
-		"cell": [402, 203],
+		"cell": [485, 226],
 		"kind": "altar",
 		"verb": "Examinar",
 		"lines": [
@@ -126,7 +126,7 @@
 		"title": "A abertura da grade",
 		"category": "tribos",
 		"place": "Estrada da Vila Escorpião",
-		"cell": [390, 170],
+		"cell": [473, 180],
 		"kind": "cups",
 		"verb": "Examinar",
 		"lines": [

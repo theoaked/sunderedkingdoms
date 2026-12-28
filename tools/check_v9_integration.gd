@@ -46,7 +46,7 @@ const BUILDS := [
 	{"id": "healer", "name": "curandeiro", "main": "holy", "branches": ["healer", "paladin"]},
 ]
 const TARGET_LEVEL := 21
-const SPOT := Vector2(12 * 32 + 16, 42 * 32 + 16)
+const SPOT := Vector2(31 * 32 + 16, 52 * 32 + 16)
 const DUNGEON := "dg_raizes"
 
 var _fails: Array[String] = []

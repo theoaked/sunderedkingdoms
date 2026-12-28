@@ -272,22 +272,34 @@ assets/tiles/biome_tiles.json ────┤
                                          ou com --tileset)
 ```
 
-- **Mapa**: id `overworld`, 900 × 600 células (32 px), origem na célula
-  `(-165, -307)` (`size`/`origin` do layout). Até a versão 5 do save eram
-  600 × 450; `scripts/world/geography.gd` + `data/geography_v5.json`
-  convertem posição e névoa (`SaveSystem._migrate_v6`). As fronteiras de
-  bioma e costa são calculadas na grade `REF_SIZE` e escaladas. Cripta e Caverna continuam mapas à parte.
+- **Mapa**: id `overworld`, 993 × 661 células (32 px), origem na célula
+  `(-175, -340)` (`size`/`origin` do layout). Já foi 600 × 450 (saves até a
+  versão 5) e 900 × 600 (até a 7): `scripts/world/geography.gd`, com
+  `data/geography_v5.json` e `data/geography_v7.json`, converte posição e
+  névoa (`SaveSystem._move_world`). As fronteiras de bioma e costa são
+  calculadas na grade `REF_SIZE` e escaladas.
+- **`stretch`** (layout): quanto cada faixa do mapa de 900 × 600 foi esticada
+  para as cidades crescerem sem se aproximarem. `WorldStretch`
+  (`scripts/world/world_stretch.gd`) converte nos dois sentidos. O terreno é
+  sorteado nas coordenadas antigas, então rios, costa e biomas são os mesmos.
+  A migração do save também usa: não mude os valores.
+- Cripta e Caverna continuam mapas à parte.
 - **Determinístico**: o mesmo `world_layout.json` gera exatamente o mesmo
   mapa (`seed` do layout alimenta o `RandomNumberGenerator` e 4
   `FastNoiseLite`). Mudar a entrada pode mudar sorteios seguintes
   (decoração, spawners) — confira o diff.
-- **Bastião copiado sem deslocamento**: as células de `town_tiles.tscn`
-  (bloco −50..49 × −40..39) são copiadas para as **mesmas** células
-  globais (centro em 0,0), menos uma borda de 3 células que vira floresta
-  do overworld; 4 corredores (`TOWN_CORRIDORS` N/S/L/O) ligam a estrada em
-  anel às estradas novas. Os nós da antiga `world_town.tscn` (NPCs,
-  ervas, escadas, spawn points, `SafeZone`) estão nas constantes
-  `TOWN_NODES` e `TOWN_SPAWNERS` do gerador, nas mesmas posições. A placa do Bastião fica num poste na praça (`TOWN_SIGN_CELL`).
+- **Cidades** (`_plan_town`): as cinco usam a mesma planta, relativa ao centro da
+  praça. `CITY_RECT` é a muralha, `PALACE` a corte, `LOTS` um prédio por uso,
+  `PLANS` as plantas, `PAVED` as ruas. O que sobra é jardim. Os prédios saem em
+  `data/house_furniture.json` (`buildings`, com `use` e `stand`), e
+  `overworld_relief.gd` os desenha com `houses_civic.png`.
+- **Arredores do Bastião**: cemitério, brejo, acampamentos e clareiras vêm de
+  `town_tiles.tscn` em pedaços (`TOWN_PATCHES`), afastados da muralha nova. Os
+  nós da cidade (ervas, escadas, `SafeZone`) estão em `TOWN_NODES` e
+  `TOWN_SPAWNERS` do gerador.
+- **Pontos das histórias** (`_index_story_cells`): o gerador lê as células de
+  missões, lore, elenco, contratos e finais e não põe árvore, móvel nem haras
+  em cima delas.
 - **Portões e anel** (`_ring_roads`, no fim de `_expand_south`): cada cidade
   murada ganha os portões de `GATES` além dos centrais, e uma estrada em anel
   (faixas 2 e 3 a partir do muro) liga todos eles às estradas que chegam.

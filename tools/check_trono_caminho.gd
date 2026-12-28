@@ -5,7 +5,7 @@ extends "res://tools/check_quest_content.gd"
 ## Godot --headless --path . --script res://tools/check_trono_caminho.gd -- --save-path=<pasta temporária>/ [--shots=<pasta>]
 
 const LAWRENCE := "altarrubra_ceifeiro"
-const TOWNS := {"trigal": Vector2i(210, -107), "altarrubra": Vector2i(330, -7), "moinho": Vector2i(495, -40)}
+const TOWNS := {"trigal": Vector2i(229, -122), "altarrubra": Vector2i(361, -10), "moinho": Vector2i(546, -55)}
 var shot_dir := ""
 
 func _file() -> String:
@@ -102,16 +102,16 @@ func _rides() -> void:
 	_expect(not await _offers("trigal_camponesa", "Uma carona"), "sem carona antes da revelação (Rose)")
 	_expect(not await _offers(LAWRENCE, "carroça da Rose"), "sem carona antes da revelação (Lawrence)")
 	await _stage(2)
-	await _ride("trigal_camponesa", "Uma carona", Vector2i(323, -36))
-	await _ride(LAWRENCE, "carroça da Rose", Vector2i(212, -112))
+	await _ride("trigal_camponesa", "Uma carona", Vector2i(351, -53))
+	await _ride(LAWRENCE, "carroça da Rose", Vector2i(231, -127))
 	await _stage(3, 4, 4)
 	_expect(not await _offers("moinho_moleira", "carroça da farinha"), "a Dawn só leva depois do ataque")
 	await _stage(3, 4, 4, 2)
-	await _ride("moinho_moleira", "carroça da farinha", Vector2i(323, -36))
+	await _ride("moinho_moleira", "carroça da farinha", Vector2i(351, -53))
 	await _stage(7)
 	_expect(not await _offers("altarrubra_juiz", "carroça do tribunal"), "o juiz só leva na última viagem")
 	await _stage(7, 8)
-	await _ride("altarrubra_juiz", "carroça do tribunal", Vector2i(212, -112))
+	await _ride("altarrubra_juiz", "carroça do tribunal", Vector2i(231, -127))
 	root.get_node("Story").legacy_crown = true
 	await _stage(8)
 	_expect(not await _offers("trigal_camponesa", "Uma carona"), "coroada a rainha, a Rose volta à roça")

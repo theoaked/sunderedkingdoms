@@ -22,8 +22,8 @@
 				"points": [
 					{
 						"cell": [
-							44,
-							-52
+							63,
+							-67
 						],
 						"label": "Lasca na clareira",
 						"lines": [
@@ -32,8 +32,8 @@
 					},
 					{
 						"cell": [
-							-54,
-							-42
+							-64,
+							-57
 						],
 						"label": "Lasca no tronco",
 						"ambush": {
@@ -43,8 +43,8 @@
 					},
 					{
 						"cell": [
-							-52,
-							34
+							-62,
+							44
 						],
 						"label": "Lasca na lama",
 						"lines": [
@@ -170,8 +170,8 @@
 				"points": [
 					{
 						"cell": [
-							640,
-							24
+							722,
+							33
 						],
 						"label": "Baú de marujo",
 						"lines": [
@@ -180,8 +180,8 @@
 					},
 					{
 						"cell": [
-							646,
-							34
+							729,
+							44
 						],
 						"label": "Cabine partida",
 						"lines": [
@@ -245,8 +245,8 @@
 				"points": [
 					{
 						"cell": [
-							228,
-							171
+							279,
+							181
 						],
 						"label": "Pedra negra ao norte",
 						"lines": [
@@ -255,8 +255,8 @@
 					},
 					{
 						"cell": [
-							242,
-							207
+							293,
+							230
 						],
 						"label": "Pedra negra na duna",
 						"lines": [
@@ -265,8 +265,8 @@
 					},
 					{
 						"cell": [
-							205,
-							244
+							256,
+							272
 						],
 						"label": "Pedra negra da tumba",
 						"lines": [
@@ -282,8 +282,8 @@
 				"type": "defend",
 				"text": "Proteja a última pedra",
 				"cell": [
-					204,
-					240
+					255,
+					268
 				],
 				"radius": 9,
 				"waves": [
@@ -589,8 +589,8 @@
 				"type": "defend",
 				"text": "Proteja a fundição do sino",
 				"cell": [
-					530,
-					-182
+					581,
+					-197
 				],
 				"radius": 9,
 				"waves": [
@@ -869,8 +869,8 @@
 				"points": [
 					{
 						"cell": [
-							10,
-							-50
+							20,
+							-65
 						],
 						"label": "Vigília do Bastião",
 						"lines": [
@@ -879,8 +879,8 @@
 					},
 					{
 						"cell": [
-							343,
-							-52
+							388,
+							-67
 						],
 						"label": "Vigília de Altarrubra",
 						"lines": [
@@ -889,8 +889,8 @@
 					},
 					{
 						"cell": [
-							648,
-							67
+							731,
+							77
 						],
 						"label": "Vigília do Porto",
 						"lines": [
@@ -899,8 +899,8 @@
 					},
 					{
 						"cell": [
-							178,
-							226
+							232,
+							253
 						],
 						"label": "Vigília de Solmorto",
 						"lines": [
@@ -909,8 +909,8 @@
 					},
 					{
 						"cell": [
-							192,
-							-240
+							243,
+							-267
 						],
 						"label": "Vigília de Fortefrio",
 						"lines": [

@@ -1003,7 +1003,6 @@
 	"Um quinto contrato por dia, com 50% a mais em todos": "A fifth contract each day, and 50% more on all of them",
 	"Peça nova: ": "New piece: ",
 	"O Coureiro Baltar mudou a oficina para Duna Partida, a leste de Solmorto.": "Baltar the leatherworker moved his workshop to Split Dune, east of Deadsun.",
-	"Os reinos cresceram: há mais território entre as cidades.": "The realms have grown: there is more land between the cities.",
 	"As árvores de talentos foram refeitas: seus pontos foram devolvidos.": "The talent trees were remade: your points have been returned.",
 	"%s agora é sua montaria, pela missão que você já tinha concluído.": "%s is now your mount, for the quest you had already completed.",
 	"O lugar onde você estava mudou. Você foi levado para %s.": "The place where you were has changed. You were taken to %s.",
@@ -1354,5 +1353,13 @@
 	"\n(magia guardada: %s; %s)": "\n(stored spell: %s; %s)",
 	"\n(clique para trocar)": "\n(click to change)",
 	"\nTecla: %s": "\nKey: %s",
-	"\nRank %d: poder %d%%, recarga %s s": "\nRank %d: power %d%%, cooldown %s s"
+	"\nRank %d: poder %d%%, recarga %s s": "\nRank %d: power %d%%, cooldown %s s",
+	"Os reinos cresceram: as cidades estão maiores e têm prédios novos.": "The realms have grown: the cities are larger and have new buildings.",
+	"Forja": "Forge",
+	"Botica": "Apothecary",
+	"Casa de Magia": "House of Magic",
+	"Templo": "Temple",
+	"Tribunal": "Courthouse",
+	"Quartel": "Barracks",
+	"Cadeia": "Jail"
 }

@@ -10,12 +10,12 @@
 	"ambience": "roots",
 	"entrance": {
 		"cell": [
-			-3,
-			-94
+			-4,
+			-109
 		],
 		"back": [
-			-3,
-			-93
+			-4,
+			-108
 		],
 		"gate": "past:final_court_bastiao:1",
 		"prompt": "E para seguir a roda",

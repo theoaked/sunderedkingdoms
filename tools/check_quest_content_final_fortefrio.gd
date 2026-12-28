@@ -10,14 +10,14 @@ const GUILD := "final_guilda_fortefrio"
 const RUNS := {
 	COURT: [
 		{"pick": "parteira", "home": "voltar", "other": false, "memory": "fortefrio_lembranca_certidao_a",
-			"people": {"parteira_valgelo": Vector2i(134, -237), "filha_valgelo": Vector2i(130, -237)}},
+			"people": {"parteira_valgelo": Vector2i(161, -271), "filha_valgelo": Vector2i(153, -271)}},
 		{"pick": "filha", "home": "memorial", "other": true, "memory": "fortefrio_lembranca_certidao_b",
-			"people": {"parteira_valgelo": Vector2i(284, -171), "filha_valgelo": Vector2i(388, -228)}}],
+			"people": {"parteira_valgelo": Vector2i(335, -186), "filha_valgelo": Vector2i(471, -255)}}],
 	GUILD: [
 		{"pick": "preservar", "home": "", "other": false, "memory": "fortefrio_lembranca_dado_a",
-			"people": {"leif_sentinela": Vector2i(154, -247)}, "piece": "fortefrio_ausentes", "gone": "fortefrio_terceira_caneca"},
+			"people": {"leif_sentinela": Vector2i(215, -267)}, "piece": "fortefrio_ausentes", "gone": "fortefrio_terceira_caneca"},
 		{"pick": "desfazer", "home": "voltar", "other": true, "memory": "fortefrio_lembranca_dado_b",
-			"people": {"leif_sentinela": Vector2i(154, -247)}, "piece": "fortefrio_terceira_caneca", "gone": "fortefrio_ausentes"}]}
+			"people": {"leif_sentinela": Vector2i(215, -267)}, "piece": "fortefrio_terceira_caneca", "gone": "fortefrio_ausentes"}]}
 const SEATS := {COURT: "court_fortefrio", GUILD: "market_guilda_fortefrio"}
 const MAPS := {COURT: "fin_hora_valgelo", GUILD: "fin_garganta_eco"}
 

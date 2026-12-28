@@ -419,7 +419,8 @@
 					"next": "porto_ervanaria_amarela"
 				}
 			]
-		}
+		},
+		{"when": "done:final_guilda_porto_bruma", "more": ["A Irmandade levou treze frascos para enjoo. O bote azul não anda tão reto quanto ela diz."]}
 	],
 	"porto_armeiro_greet": [
 		{
@@ -433,7 +434,8 @@
 			"lines": [
 				"Me trouxeram os botões de uma farda para limpar. O sal saiu. Por dentro não tinha nome de ninguém."
 			]
-		}
+		},
+		{"when": "done:final_guilda_porto_bruma", "more": ["A Maren comprou uma agulha de vela. Disse que era a arma mais comprida que ela precisava."]}
 	],
 	"porto_cocheira_greet": [
 		{
@@ -542,27 +544,11 @@
 			]
 		}
 	],
-	"market_pocoes_porto_bruma": [
-		{
-			"when": "done:final_guilda_porto_bruma",
-			"more": [
-				"A Irmandade levou treze frascos para enjoo. O bote azul não anda tão reto quanto ela diz."
-			]
-		}
-	],
 	"market_magia_porto_bruma": [
 		{
 			"when": "done:final_court_porto_bruma",
 			"more": [
 				"Pediram um encanto para a luz do Paço não refletir no mar. Vendi um pano preto. Funciona melhor."
-			]
-		}
-	],
-	"market_armas_porto_bruma": [
-		{
-			"when": "done:final_guilda_porto_bruma",
-			"more": [
-				"A Maren comprou uma agulha de vela. Disse que era a arma mais comprida que ela precisava."
 			]
 		}
 	],

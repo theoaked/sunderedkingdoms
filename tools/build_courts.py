@@ -194,6 +194,32 @@ def court(n,place,colors):
     return im
 
 
+def halls(atlas):
+    """Piso do salão de 21 x 14 células, montado com as peças do salão de
+    11 x 6: o trono e a passadeira no centro, tapetes dos dois lados."""
+    out = Image.new('RGBA',(672,448*(atlas.height//256)))
+    for n in range(atlas.height//256):
+        src = atlas.crop((0,n*256,352,n*256+192))
+        hall = Image.new('RGBA',(672,448))
+        # Lajes: a faixa livre entre a passadeira e os tapetes.
+        slab = src.crop((224,96,256,192))
+        for y in range(0,448,96):
+            for x in range(0,672,32):
+                hall.paste(slab,(x,y))
+        hall.paste(src.crop((96,0,256,192)),(256,0))
+        lane = src.crop((136,96,216,192))
+        for y in range(192,448,96):
+            hall.paste(lane,(296,y))
+        rug = src.crop((0,0,96,96))
+        mask = Image.new('L',(96,96))
+        ImageDraw.Draw(mask).polygon([(48,1),(94,47),(48,94),(1,47)],fill=255)
+        for x in (64,512):
+            for y in (32,176,320):
+                hall.paste(rug,(x,y),mask)
+        out.paste(hall,(0,n*448))
+    out.save(ASSETS/'tiles/courts_hall.png')
+
+
 def build():
     atlas=Image.new('RGBA',(384,256*len(PALETTES)))
     for i,(place,colors) in enumerate(PALETTES.items()):
@@ -215,6 +241,7 @@ def build():
             insignia(d,16,9 if kind=='regalia' else 16,i,jewel)
             im.save(ITEMS/f'{kind}_{place}.png')
     atlas.save(ASSETS/'tiles/courts.png')
+    halls(atlas)
     im=Image.new('RGBA',(32,32))
     bag(im,16,16,'#593477','#59ebd3')
     im.save(ITEMS/'folded_satchel.png')

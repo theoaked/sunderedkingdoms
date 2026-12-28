@@ -91,7 +91,7 @@ func _caster() -> Node:
 func _map() -> Node2D:
 	return _g("WorldManager").get_current_map()
 
-const SPOT := Vector2(12 * 32 + 16, 42 * 32 + 16)
+const SPOT := Vector2(31 * 32 + 16, 52 * 32 + 16)
 
 func _go_clear_spot() -> void:
 	if _g("WorldManager").current_map_id != "overworld":

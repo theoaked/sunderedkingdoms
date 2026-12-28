@@ -37,7 +37,7 @@ const WORLDS := [
 ]
 const MARGIN := 14.0  # px de folga em volta do ponto (≈ meio corpo)
 const TILE := 32
-const INDOOR := ["NPC_market_", "NPC_inn_"]
+const INDOOR := ["NPC_", "Merchant", "Villager", "Blacksmith", "Healer", "MageTrainer"]
 const INTERESTING_PROPS := [&"npc_id", &"mob_id", &"item_id", &"chest_id", &"target_map"]
 
 var _done := false

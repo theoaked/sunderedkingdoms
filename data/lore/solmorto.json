@@ -4,8 +4,8 @@
 		"category": "costumes",
 		"place": "Trono do Zênite",
 		"cell": [
-			134,
-			190
+			161,
+			198
 		],
 		"kind": "tablet",
 		"lines": [
@@ -19,8 +19,8 @@
 		"category": "historia",
 		"place": "Trono do Zênite",
 		"cell": [
-			136,
-			190
+			153,
+			198
 		],
 		"kind": "tablet",
 		"lines": [
@@ -33,8 +33,8 @@
 		"category": "costumes",
 		"place": "Solmorto",
 		"cell": [
-			129,
-			195
+			152,
+			208
 		],
 		"kind": "cups",
 		"lines": [
@@ -47,8 +47,8 @@
 		"category": "historia",
 		"place": "Solmorto",
 		"cell": [
-			126,
-			199
+			147,
+			214
 		],
 		"kind": "tablet",
 		"lines": [
@@ -61,8 +61,8 @@
 		"category": "costumes",
 		"place": "Guardiões da Cisterna",
 		"cell": [
-			151,
-			178
+			206,
+			199
 		],
 		"kind": "scale",
 		"lines": [
@@ -75,8 +75,8 @@
 		"category": "costumes",
 		"place": "Guardiões da Cisterna",
 		"cell": [
-			149,
-			180
+			215,
+			198
 		],
 		"kind": "tablet",
 		"lines": [
@@ -90,8 +90,8 @@
 		"category": "costumes",
 		"place": "Pátio da guilda",
 		"cell": [
-			154,
-			175
+			199,
+			199
 		],
 		"kind": "sol_skins",
 		"verb": "Examinar",
@@ -105,8 +105,8 @@
 		"category": "costumes",
 		"place": "Oficina do Daro",
 		"cell": [
-			166,
-			206
+			220,
+			229
 		],
 		"kind": "sol_jars",
 		"verb": "Ler etiqueta",
@@ -120,8 +120,8 @@
 		"category": "estrada",
 		"place": "Solmorto",
 		"cell": [
-			160,
-			202
+			199,
+			190
 		],
 		"kind": "letters",
 		"lines": [
@@ -134,8 +134,8 @@
 		"category": "estrada",
 		"place": "Banco de Solmorto",
 		"cell": [
-			161,
-			180
+			221,
+			187
 		],
 		"kind": "notice",
 		"lines": [
@@ -148,8 +148,8 @@
 		"category": "costumes",
 		"place": "Portão sul",
 		"cell": [
-			157,
-			212
+			155,
+			244
 		],
 		"kind": "cage",
 		"verb": "Examinar",
@@ -163,8 +163,8 @@
 		"category": "costumes",
 		"place": "Poço Amargo",
 		"cell": [
-			-73,
-			159
+			-83,
+			169
 		],
 		"kind": "notice",
 		"lines": [
@@ -177,8 +177,8 @@
 		"category": "costumes",
 		"place": "Oásis da Viúva",
 		"cell": [
-			25,
-			232
+			44,
+			260
 		],
 		"kind": "cups",
 		"verb": "Examinar",
@@ -192,8 +192,8 @@
 		"category": "historia",
 		"place": "Duna Partida",
 		"cell": [
-			288,
-			231
+			339,
+			259
 		],
 		"kind": "cairn",
 		"lines": [
@@ -206,8 +206,8 @@
 		"category": "costumes",
 		"place": "Vila Escorpião",
 		"cell": [
-			393,
-			159
+			476,
+			169
 		],
 		"kind": "tablet",
 		"lines": [
@@ -220,8 +220,8 @@
 		"category": "deuses",
 		"place": "Pedra do Sol",
 		"cell": [
-			62,
-			159
+			81,
+			169
 		],
 		"kind": "book",
 		"lines": [
@@ -234,8 +234,8 @@
 		"category": "deuses",
 		"place": "Pedra do Sol",
 		"cell": [
-			56,
-			159
+			75,
+			169
 		],
 		"kind": "tablet",
 		"lines": [
@@ -248,8 +248,8 @@
 		"category": "tribos",
 		"place": "Tendas da Lua Seca",
 		"cell": [
-			263,
-			159
+			314,
+			169
 		],
 		"kind": "notice",
 		"lines": [
@@ -263,8 +263,8 @@
 		"category": "tribos",
 		"place": "Terras do Crânio Branco",
 		"cell": [
-			406,
-			202
+			489,
+			224
 		],
 		"kind": "totem",
 		"verb": "Examinar",
@@ -278,8 +278,8 @@
 		"category": "tribos",
 		"place": "Acampamento dos Chacais",
 		"cell": [
-			-104,
-			226
+			-114,
+			254
 		],
 		"kind": "bones",
 		"verb": "Decifrar",
@@ -293,8 +293,8 @@
 		"category": "estrada",
 		"place": "Rota das caravanas",
 		"cell": [
-			225,
-			221
+			276,
+			247
 		],
 		"kind": "sol_jars",
 		"verb": "Examinar",
@@ -308,8 +308,8 @@
 		"category": "historia",
 		"place": "Caminho da tumba",
 		"cell": [
-			202,
-			226
+			253,
+			254
 		],
 		"kind": "tablet",
 		"lines": [
@@ -322,8 +322,8 @@
 		"category": "historia",
 		"place": "Deserto ao sul de Solmorto",
 		"cell": [
-			155,
-			240
+			185,
+			268
 		],
 		"kind": "tablet",
 		"lines": [
@@ -336,8 +336,8 @@
 		"category": "estrada",
 		"place": "Trilha de Duna Partida",
 		"cell": [
-			244,
-			209
+			295,
+			233
 		],
 		"kind": "letters",
 		"lines": [
@@ -350,8 +350,8 @@
 		"category": "estrada",
 		"place": "Deserto Rubro",
 		"cell": [
-			184,
-			152
+			235,
+			162
 		],
 		"kind": "letters",
 		"lines": [
@@ -364,8 +364,8 @@
 		"category": "historia",
 		"place": "Mesa do Leitor Amin",
 		"cell": [
-			166,
-			196
+			204,
+			229
 		],
 		"kind": "sol_clay_done",
 		"verb": "Examinar",
@@ -380,8 +380,8 @@
 		"category": "historia",
 		"place": "Solmorto",
 		"cell": [
-			131,
-			195
+			155,
+			208
 		],
 		"kind": "notice",
 		"when": "choice:final_court_solmorto:nomes",
@@ -395,8 +395,8 @@
 		"category": "costumes",
 		"place": "Solmorto",
 		"cell": [
-			135,
-			199
+			162,
+			214
 		],
 		"kind": "sol_font_done",
 		"verb": "Examinar",
@@ -411,8 +411,8 @@
 		"category": "costumes",
 		"place": "Guardiões da Cisterna",
 		"cell": [
-			150,
-			180
+			206,
+			204
 		],
 		"kind": "scale",
 		"verb": "Examinar",
@@ -427,8 +427,8 @@
 		"category": "costumes",
 		"place": "Vila Escorpião",
 		"cell": [
-			391,
-			164
+			474,
+			174
 		],
 		"kind": "sol_lance_done",
 		"verb": "Examinar",

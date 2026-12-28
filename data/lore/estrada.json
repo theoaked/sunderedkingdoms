@@ -3,7 +3,7 @@
 		"title": "Oeste ou norte",
 		"category": "estrada",
 		"place": "Estrada do Bastião",
-		"cell": [-26, 28],
+		"cell": [-56, 31],
 		"kind": "notice",
 		"verb": "Ler",
 		"lines": [
@@ -16,7 +16,7 @@
 		"title": "Vinte e oito anos de escalas",
 		"category": "estrada",
 		"place": "Estrada de Trigal Cinzento",
-		"cell": [267, -63],
+		"cell": [286, -78],
 		"kind": "letters",
 		"verb": "Ler",
 		"lines": [
@@ -30,7 +30,7 @@
 		"title": "Olhe para os pés",
 		"category": "estrada",
 		"place": "Estrada do Porto",
-		"cell": [541, 74],
+		"cell": [592, 87],
 		"kind": "satchel",
 		"verb": "Examinar",
 		"lines": [
@@ -43,7 +43,7 @@
 		"title": "A Mesa das Medidas",
 		"category": "estrada",
 		"place": "Vau Sereno",
-		"cell": [387, -106],
+		"cell": [438, -121],
 		"kind": "scale",
 		"verb": "Examinar",
 		"lines": [
@@ -56,7 +56,7 @@
 		"title": "A briga do sal",
 		"category": "estrada",
 		"place": "Vau Sereno",
-		"cell": [390, -106],
+		"cell": [441, -121],
 		"kind": "sacks",
 		"verb": "Examinar",
 		"lines": [
@@ -69,7 +69,7 @@
 		"title": "A agulha sem par",
 		"category": "estrada",
 		"place": "Vau Sereno",
-		"cell": [393, -108],
+		"cell": [444, -123],
 		"kind": "needle",
 		"verb": "Examinar",
 		"lines": [
@@ -82,7 +82,7 @@
 		"title": "Folhas a preço de embrulho",
 		"category": "estrada",
 		"place": "Vau Sereno",
-		"cell": [373, -106],
+		"cell": [424, -121],
 		"kind": "letters",
 		"verb": "Ler",
 		"lines": [
@@ -95,7 +95,7 @@
 		"title": "Como se lê um botão",
 		"category": "estrada",
 		"place": "Cruz das Viúvas",
-		"cell": [457, 60],
+		"cell": [508, 70],
 		"kind": "tablet",
 		"verb": "Ler",
 		"lines": [
@@ -108,7 +108,7 @@
 		"title": "Os cavalos sem dono",
 		"category": "estrada",
 		"place": "Estrada da Cruz das Viúvas",
-		"cell": [447, 52],
+		"cell": [498, 62],
 		"kind": "cairn",
 		"verb": "Examinar",
 		"lines": [
@@ -121,7 +121,7 @@
 		"title": "Último comparecimento",
 		"category": "estrada",
 		"place": "Campo dos Ossos",
-		"cell": [556, 200],
+		"cell": [607, 240],
 		"kind": "book",
 		"verb": "Ler",
 		"lines": [
@@ -135,7 +135,7 @@
 		"title": "Doze pontes",
 		"category": "estrada",
 		"place": "Ponte Quebrada",
-		"cell": [232, 69],
+		"cell": [251, 79],
 		"kind": "tablet",
 		"verb": "Ler",
 		"lines": [
@@ -148,7 +148,7 @@
 		"title": "Pregão da estrada",
 		"category": "estrada",
 		"place": "Estrada de Altarrubra",
-		"cell": [365, 9],
+		"cell": [416, 12],
 		"kind": "notice",
 		"verb": "Ler",
 		"when": "crown:regencia",
@@ -162,7 +162,7 @@
 		"title": "Pregão com emenda",
 		"category": "estrada",
 		"place": "Estrada de Altarrubra",
-		"cell": [368, 7],
+		"cell": [419, 10],
 		"kind": "notice",
 		"verb": "Ler",
 		"when": "crown:rainha",
@@ -176,7 +176,7 @@
 		"title": "Lugar perto da roda",
 		"category": "estrada",
 		"place": "Estrada de Lenhafria",
-		"cell": [-84, 60],
+		"cell": [-94, 70],
 		"kind": "toy",
 		"verb": "Ler a tabuleta",
 		"lines": [

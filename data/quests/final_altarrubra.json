@@ -99,7 +99,7 @@
 				"type": "use", "kind": "rune", "verb": "Encaixar a etiqueta", "hold": 1.5,
 				"text": "Use a etiqueta de bronze na pedra do forno",
 				"points": [
-					{"cell": [318, 32], "label": "Pedra do forno", "lines": ["A etiqueta entra até o nome da menina e gira. A tampa sobe com um bafo de cinza fria e fermento."]}
+					{"cell": [345, 42], "label": "Pedra do forno", "lines": ["A etiqueta entra até o nome da menina e gira. A tampa sobe com um bafo de cinza fria e fermento."]}
 				]
 			},
 			{

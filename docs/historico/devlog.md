@@ -2701,3 +2701,21 @@ Regras, arte e cavaleiro em uma frente; construções e tratadores em um agente.
   como as células das masmorras e as faixas de distância da estrada.
 - **Tabelas de itens saíram do texto**: o `catalogo.html` é gerado dos dados e não
   envelhece.
+
+## Cidades maiores
+
+- **Mapa esticado em vez de refeito** (900 × 600 → 993 × 661): só as faixas das
+  cidades cresceram. Entre os muros, as distâncias ficaram as de antes, e rios,
+  costa e biomas são os mesmos.
+- **Uma planta para as cinco cidades**: quem aprende uma acha tudo nas outras. O
+  bioma muda a arte, o jardim e a mobília.
+- **Um vendedor por ofício**: saíram as barracas e onze vendedores repetidos. O
+  que só eles vendiam e diziam passou para o ferreiro, o boticário e o mago que
+  já tinham nome.
+- **Taverna na estalagem**: quem servia na rua ganhou uma ala do mesmo prédio.
+- **Templo, tribunal, quartel e cadeia**: receberam sacerdotes, juízes, guardas e
+  presos que ficavam ao relento. Usam a arte que já existia.
+- **Palácio de 21 × 14 sem pilastras** (era 11 × 6): cabem o júri, o público e a luta.
+- **O gerador respeita as histórias**: antes, cada ponto de missão era conferido à
+  mão depois de sortear as árvores.
+- **Save 8**: posição, névoa e móveis da casa própria acompanham a cidade.

@@ -67,30 +67,28 @@ func _honor_guard(place: Dictionary, throne: Array) -> void:
 		guard.npc_name = Lang.t("Guarda da corte")
 		guard.dialogue_id = "honor_guard_" + place.id + ("_w" if side < 0 else "_e")
 
+## Rondas a partir do centro da praça (planta em build_overworld.gd). A ordem
+## e os papéis dão o id de cada morador, citado no elenco e nas falas.
 func _city(place: Dictionary) -> void:
-	var west := -28 if place.id == "bastiao" else -26
-	var gate := -11 if place.id == "bastiao" else -14
 	for side in [-1,1]:
-		_add(place,"watch",[[west+side*2,-8]])
-		_add(place,"watch",[[side,gate-10]])
-	_add(place,"patrol",[[west-6,-7],[west+6,-7],[west+6,1],[west-6,1]])
-	_add(place,"patrol",[[-10,gate-11],[15,gate-11],[15,gate-6],[-10,gate-6]])
-	_add(place,"patrol",[[8,0],[0,0],[0,gate-1],[-10,gate-1],[west,0]])
-	_add(place,"baker",[[west-4,2],[west-3,-6],[west+4,2]])
-	_add(place,"grower",[[west+4,-3],[west+6,0],[-3,0]])
-	_add(place,"runner",[[0,gate-5],[5,gate-6],[-6,gate-6],[0,gate-1]])
-	_add(place,"grower",[[12,gate-1],[5,gate-1],[5,gate-6],[12,gate-6]])
-	_add(place,"runner",[[-12,gate-6],[-13,gate-1],[-6,gate-1],[-6,gate-6]])
-	_add(place,"baker",[[0,4],[6,0],[0,gate-1],[5,gate-1]])
-	_add(place,"runner",[[0,gate+3],[0,0],[0,7],[-8,0]])
-	# Bairro do sul, contado a partir da antiga muralha.
-	var south := 10 if place.id == "bastiao" else 14
+		_add(place,"watch",[[-32+side*3,-18]])
+		_add(place,"watch",[[side*2,-36]])
+	_add(place,"patrol",[[-42,-18],[-20,-18],[-20,-3],[-42,-3]])
+	_add(place,"patrol",[[-17,-27],[35,-27],[35,-14],[-17,-17]])
+	_add(place,"patrol",[[16,0],[0,0],[0,-26],[-17,-27],[-32,0]])
+	_add(place,"baker",[[-38,-3],[-35,-15],[-26,-3]])
+	_add(place,"grower",[[-26,-9],[-20,0],[-5,0]])
+	_add(place,"runner",[[0,-24],[8,-17],[-11,-17],[0,-10]])
+	_add(place,"grower",[[18,-27],[8,-27],[9,-17],[21,-14]])
+	_add(place,"runner",[[-11,-27],[-18,-22],[-11,-17],[-1,-27]])
+	_add(place,"baker",[[0,6],[10,0],[2,-17],[8,-26]])
+	_add(place,"runner",[[0,-12],[-2,0],[0,12],[-14,0]])
 	for side in [-1,1]:
-		_add(place,"watch",[[side,south+14]])
-	_add(place,"patrol",[[-15,south+13],[15,south+13],[0,south+13],[0,south-2]])
-	_add(place,"baker",[[-11,south+10],[-11,south+13],[0,south+12],[0,south-2]])
-	_add(place,"grower",[[14,south+8],[6,south+13],[0,south+4],[7,south+3]])
-	_add(place,"runner",[[0,south+10],[-9,south+1],[-6,south+13],[12,south+13]])
+		_add(place,"watch",[[side*2,32]])
+	_add(place,"patrol",[[-37,31],[34,31],[0,31],[0,12]])
+	_add(place,"baker",[[-18,31],[-28,16],[0,31],[0,12]])
+	_add(place,"grower",[[33,12],[8,20],[1,14],[17,11]])
+	_add(place,"runner",[[0,24],[-20,16],[-12,31],[20,30]])
 
 func _add(place: Dictionary, role: String, points: Array) -> NPC:
 	var home := Vector2i(place.cell[0],place.cell[1])

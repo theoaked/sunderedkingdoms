@@ -6,15 +6,15 @@ extends "res://tools/check_quest_content.gd"
 
 const RUNS := {
 	"final_court_porto_bruma": [
-		{"pick": "publicar", "old": "liberar", "note": "porto_lem_apito_publicar", "piece": "porto_depoimento", "gone": "porto_leitura", "npc": "porto_nilda", "at": [648, 97]},
-		{"pick": "familias", "old": "taxar", "note": "porto_lem_apito_familias", "piece": "porto_leitura", "gone": "porto_depoimento", "npc": "porto_nilda", "at": [595, 90]},
-		{"pick": "familias", "old": "", "note": "porto_lem_apito_familias", "piece": "porto_luz_janela", "gone": "porto_depoimento", "npc": "porto_jacinta", "at": [598, 91]}],
+		{"pick": "publicar", "old": "liberar", "note": "porto_lem_apito_publicar", "piece": "porto_depoimento", "gone": "porto_leitura", "npc": "porto_nilda", "at": [731, 120]},
+		{"pick": "familias", "old": "taxar", "note": "porto_lem_apito_familias", "piece": "porto_leitura", "gone": "porto_depoimento", "npc": "porto_nilda", "at": [651, 104]},
+		{"pick": "familias", "old": "", "note": "porto_lem_apito_familias", "piece": "porto_luz_janela", "gone": "porto_depoimento", "npc": "porto_jacinta", "at": [656, 106]}],
 	"final_guilda_porto_bruma": [
-		{"pick": "conves", "old": "liberar", "note": "porto_lem_estrela_conves", "piece": "porto_estrela_linha", "gone": "porto_cofre_rotas", "npc": "porto_enfermeira", "at": [650, 89]},
-		{"pick": "remos", "old": "taxar", "note": "porto_lem_estrela_remos", "piece": "porto_estrela_linha", "gone": "porto_cofre_rotas", "npc": "porto_fiscal", "at": [650, 89]}],
+		{"pick": "conves", "old": "liberar", "note": "porto_lem_estrela_conves", "piece": "porto_estrela_linha", "gone": "porto_cofre_rotas", "npc": "porto_enfermeira", "at": [733, 109]},
+		{"pick": "remos", "old": "taxar", "note": "porto_lem_estrela_remos", "piece": "porto_estrela_linha", "gone": "porto_cofre_rotas", "npc": "porto_fiscal", "at": [733, 109]}],
 	"porto_registro": [
-		{"pick": "irmandade", "old": "", "note": "porto_lem_registro_irmandade", "piece": "porto_cofre_rotas", "gone": "porto_tres_envelopes", "npc": "porto_marejada", "at": [648, 91]},
-		{"pick": "familias", "old": "", "note": "porto_lem_registro_familias", "piece": "porto_tres_envelopes", "gone": "porto_cofre_rotas", "npc": "porto_marejada", "at": [648, 91]}],
+		{"pick": "irmandade", "old": "", "note": "porto_lem_registro_irmandade", "piece": "porto_cofre_rotas", "gone": "porto_tres_envelopes", "npc": "porto_marejada", "at": [731, 112]},
+		{"pick": "familias", "old": "", "note": "porto_lem_registro_familias", "piece": "porto_tres_envelopes", "gone": "porto_cofre_rotas", "npc": "porto_marejada", "at": [731, 112]}],
 }
 var _types := {}
 

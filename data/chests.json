@@ -149,128 +149,128 @@
 		}
 	},
 	"ow_picada": {
-		"cell": [-93, -48],
+		"cell": [-103, -63],
 		"gold": 35,
 		"items": [{"item_id": "small_health_potion", "count": 3}, {"item_id": "leather_gloves", "count": 1}, {"item_id": "ring_copper", "count": 1}, {"item_id": "craft_forest_w_dagger", "count": 1}]
 	},
 	"ow_riacho": {
-		"cell": [30, 61],
+		"cell": [49, 71],
 		"gold": 40,
 		"items": [{"item_id": "small_mana_potion", "count": 3}, {"item_id": "leather_boots", "count": 1}, {"item_id": "ring_elm", "count": 1}]
 	},
 	"ow_presa_rubra": {
-		"cell": [-54, -121],
+		"cell": [-64, -136],
 		"gold": 100,
 		"items": [{"item_id": "warden_sword", "count": 1}, {"item_id": "health_potion", "count": 2}, {"item_id": "craft_forest_w_axe", "count": 1}]
 	},
 	"ow_toco_podre": {
-		"cell": [88, 85],
+		"cell": [107, 95],
 		"gold": 115,
 		"items": [{"item_id": "grove_totem", "count": 1}, {"item_id": "craft_forest_w_staff", "count": 1}]
 	},
 	"ow_uivos": {
-		"cell": [118, -55],
+		"cell": [137, -70],
 		"gold": 90,
 		"items": [{"item_id": "wolf_pelt_mantle", "count": 1}, {"item_id": "ring_pine", "count": 1}, {"item_id": "craft_forest_sh_shield", "count": 1}]
 	},
 	"ow_caravana": {
-		"cell": [171, 10],
+		"cell": [190, 14],
 		"gold": 95,
 		"items": [{"item_id": "militia_belt", "count": 1}, {"item_id": "craft_plains_w_sword", "count": 1}]
 	},
 	"ow_vigia": {
-		"cell": [292, 76],
+		"cell": [311, 86],
 		"gold": 145,
 		"items": [{"item_id": "bronze_tower_shield", "count": 1}, {"item_id": "craft_plains_armor_heavy", "count": 1}]
 	},
 	"ow_celeiro": {
-		"cell": [429, -97],
+		"cell": [480, -112],
 		"gold": 135,
 		"items": [{"item_id": "ash_wanderer_coat", "count": 1}, {"item_id": "ring_clay", "count": 1}]
 	},
 	"ow_estuario": {
-		"cell": [555, -28],
+		"cell": [606, -41],
 		"gold": 110,
 		"items": [{"item_id": "bronze_gauntlets", "count": 1}, {"item_id": "ring_sail", "count": 1}, {"item_id": "craft_plains_w_katana", "count": 1}]
 	},
 	"ow_falesia": {
-		"cell": [692, 36],
+		"cell": [775, 46],
 		"gold": 260,
 		"items": [{"item_id": "raven_longbow", "count": 1}, {"item_id": "ring_fox", "count": 1}, {"item_id": "craft_plains_w_spear", "count": 1}]
 	},
 	"ow_ossada": {
-		"cell": [542, 251],
+		"cell": [594, 288],
 		"gold": 165,
 		"items": [{"item_id": "militia_warhammer", "count": 1}, {"item_id": "craft_desert_w_bow", "count": 1}]
 	},
 	"ow_miragem": {
-		"cell": [84, 240],
+		"cell": [103, 268],
 		"gold": 310,
 		"items": [{"item_id": "sandstone_spear", "count": 1}, {"item_id": "health_potion", "count": 3}, {"item_id": "craft_desert_w_warhammer", "count": 1}]
 	},
 	"ow_chacais": {
-		"cell": [-113, 225],
+		"cell": [-123, 253],
 		"gold": 460,
 		"items": [{"item_id": "chitin_cuirass", "count": 1}, {"item_id": "ring_lotus", "count": 1}]
 	},
 	"ow_lua_seca": {
-		"cell": [262, 145],
+		"cell": [313, 155],
 		"gold": 430,
 		"items": [{"item_id": "mirage_staff", "count": 1}, {"item_id": "ring_sun", "count": 1}, {"item_id": "craft_desert_helmet_hat", "count": 1}]
 	},
 	"ow_cranio": {
-		"cell": [421, 232],
+		"cell": [500, 260],
 		"gold": 490,
 		"items": [{"item_id": "pharaoh_wraps", "count": 1}, {"item_id": "craft_desert_w_staff", "count": 1}]
 	},
 	"ow_pinhal": {
-		"cell": [-102, -205],
+		"cell": [-112, -221],
 		"gold": 650,
 		"items": [{"item_id": "runic_sword", "count": 1}, {"item_id": "craft_snow_sh_focus", "count": 1}]
 	},
 	"ow_geleira": {
-		"cell": [80, -231],
+		"cell": [99, -254],
 		"gold": 690,
 		"items": [{"item_id": "north_hunter_cloak", "count": 1}, {"item_id": "ring_snow", "count": 1}, {"item_id": "craft_snow_legs_heavy", "count": 1}]
 	},
 	"ow_abismo_branco": {
-		"cell": [261, -289],
+		"cell": [312, -322],
 		"gold": 810,
 		"items": [{"item_id": "rime_katana", "count": 1}, {"item_id": "craft_snow_w_bow", "count": 1}]
 	},
 	"ow_valgelo": {
-		"cell": [389, -248],
+		"cell": [472, -275],
 		"gold": 940,
 		"items": [{"item_id": "runic_bastion", "count": 1}]
 	},
 	"ow_penhasco": {
-		"cell": [461, -187],
+		"cell": [522, -202],
 		"gold": 890,
 		"items": [{"item_id": "white_wyrm_scale", "count": 1}, {"item_id": "ring_hour", "count": 1}, {"item_id": "craft_snow_armor_heavy", "count": 1}]
 	},
 	"ow_cinzas": {
-		"cell": [509, -211],
+		"cell": [560, -229],
 		"gold": 1300,
 		"items": [{"item_id": "blazing_cinder_boots", "count": 1}, {"item_id": "ring_ash", "count": 1}, {"item_id": "craft_cataclysm_w_mace", "count": 1}]
 	},
 	"ow_garganta": {
-		"cell": [521, -165],
+		"cell": [572, -180],
 		"gold": 1450,
 		"items": [{"item_id": "star_robe", "count": 1}, {"item_id": "craft_cataclysm_w_dagger", "count": 1}]
 	},
 	"ow_meteoro": {
-		"cell": [608, -245],
+		"cell": [666, -274],
 		"gold": 1500,
 		"legendary": true,
 		"items": [{"item_id": "meteor_bow", "count": 1}, {"item_id": "ring_comet", "count": 1}, {"item_id": "craft_cataclysm_w_staff", "count": 1}]
 	},
 	"ow_estrela": {
-		"cell": [558, -207],
+		"cell": [609, -224],
 		"gold": 1850,
 		"items": [{"item_id": "void_crystal", "count": 1}, {"item_id": "craft_cataclysm_gloves_light", "count": 1}]
 	},
 	"ow_nucleo": {
-		"cell": [614, -196],
+		"cell": [674, -211],
 		"gold": 2000,
 		"legendary": true,
 		"items": [{"item_id": "star_belt", "count": 1}, {"item_id": "craft_cataclysm_sh_focus", "count": 1}]

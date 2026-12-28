@@ -311,12 +311,12 @@
 	],
 	"entrance": {
 		"cell": [
-			693,
-			60
+			776,
+			70
 		],
 		"back": [
-			692,
-			61
+			775,
+			71
 		],
 		"gate": "past:final_court_porto_bruma:1",
 		"locked": "A água cobre os degraus até a altura do peito. Embaixo, um apito responde às ondas, sem fôlego de ninguém.",

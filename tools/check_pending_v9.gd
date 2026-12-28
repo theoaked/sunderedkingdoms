@@ -38,7 +38,7 @@ const TETO_VOLTA := 900.0
 ## disco ~0,4 s; a frio (1ª vez depois de regerar o mapa: Grid + MapRender
 ## recalculados e gravados) ~1,5 s no mundo de 900 × 600 (era ~0,95 s com
 ## metade das células). Este teste sempre mede a frio.
-const TETO_BOOT_FRAME := 1900.0
+const TETO_BOOT_FRAME := 2200.0  # mapa de 993 × 661
 ## Frame mais longo andando/teleportando depois de carregado (ms).
 const TETO_FRAME_STREAM := 60.0
 

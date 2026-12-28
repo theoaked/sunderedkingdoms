@@ -794,6 +794,8 @@ func _fx_greaves_silent_round() -> void:
 	_check(_near(ail.left("root"), 0.85), "imobilização de 1 s dura %.2f" % ail.left("root"))
 
 func _fx_mail_second_toll() -> void:
+	# Volta ao meio da clareira: os testes anteriores empurram até a borda.
+	p._mover.teleport(Vector2(31 * 32 + 16, 52 * 32 + 16))
 	await _wear(_worn, AXE)
 	var foe := _foe()
 	var plain := _swing(foe)

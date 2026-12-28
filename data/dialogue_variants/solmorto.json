@@ -296,7 +296,9 @@
 			"more": [
 				"Provei a água negra dos poços. Ferro, goma e fuligem. É tinta boa! Quem estraga tinta boa num poço não está pensando em veneno."
 			]
-		}
+		},
+		{"when": ["done:final_court_solmorto", "choice:final_court_solmorto:direito"], "more": ["Com a fonte aberta, vendo menos frasco e mais tampa. Todo mundo quer levar um pouco."]},
+		{"when": ["done:final_court_solmorto", "choice:final_court_solmorto:nomes"], "more": ["Um freguês me deu o sobrenome hoje. Compra aqui há dezoito anos. Eu nunca tinha perguntado."]}
 	],
 	"solmorto_cameleiro_greet": [
 		{
@@ -358,26 +360,6 @@
 			"when": "done:final_guilda_solmorto",
 			"more": [
 				"Chegaram fichas de latão falsas para trocar. Recebi todas. Vou fundir e fazer uma campainha."
-			]
-		}
-	],
-	"market_pocoes_solmorto": [
-		{
-			"when": [
-				"done:final_court_solmorto",
-				"choice:final_court_solmorto:direito"
-			],
-			"more": [
-				"Com a fonte aberta, vendo menos frasco e mais tampa. Todo mundo quer levar um pouco."
-			]
-		},
-		{
-			"when": [
-				"done:final_court_solmorto",
-				"choice:final_court_solmorto:nomes"
-			],
-			"more": [
-				"Um freguês me deu o sobrenome hoje. Compra aqui há dezoito anos. Eu nunca tinha perguntado."
 			]
 		}
 	],

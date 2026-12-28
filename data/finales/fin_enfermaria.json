@@ -386,12 +386,12 @@
 	],
 	"entrance": {
 		"cell": [
-			698,
-			95
+			781,
+			117
 		],
 		"back": [
-			697,
-			94
+			780,
+			116
 		],
 		"gate": "past:final_guilda_porto_bruma:1",
 		"locked": "Entre as estacas, a escada some na água. Um casco range ali embaixo, comprido demais para um cais tão vazio.",

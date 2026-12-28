@@ -9,7 +9,7 @@ import collections, glob, io, json, os, re, sys
 
 os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 OUT = "data/i18n/en"
-SKIP_KEYS = {"when", "if", "rows", "script"}
+SKIP_KEYS = {"when", "if", "rows", "script", "node"}
 SKIP_FILES = ("data/i18n/", "data/vfx")
 WORD = re.compile(r"[À-ÿ]|\S \S|(?<![A-Za-z/_%])[A-Z][a-z]")
 # Palavra solta em minúsculas: is_text não a vê no código, mas pode estar em uso.

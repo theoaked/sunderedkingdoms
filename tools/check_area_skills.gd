@@ -127,7 +127,7 @@ func _check_factors() -> void:
 
 func _place() -> void:
 	var p := _player()
-	p._mover.teleport(Vector2(12 * 32 + 16, 42 * 32 + 16))
+	p._mover.teleport(Vector2(31 * 32 + 16, 52 * 32 + 16))
 	for e in get_nodes_in_group("enemy"):
 		if e.global_position.distance_to(p.global_position) < 900.0:
 			e.queue_free()

@@ -422,12 +422,12 @@
 	],
 	"entrance": {
 		"cell": [
-			152,
-			175
+			219,
+			199
 		],
 		"back": [
-			151,
-			175
+			219,
+			200
 		],
 		"gate": "past:final_guilda_solmorto:1",
 		"prompt": "E para entrar no pátio de secagem",

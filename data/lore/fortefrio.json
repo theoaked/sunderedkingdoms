@@ -4,8 +4,8 @@
 		"category": "historia",
 		"place": "Ruínas de Valgelo",
 		"cell": [
-			391,
-			-230
+			474,
+			-257
 		],
 		"kind": "porta_azul",
 		"verb": "Olhar",
@@ -19,8 +19,8 @@
 		"category": "costumes",
 		"place": "Salão Boreal",
 		"cell": [
-			128,
-			-237
+			149,
+			-271
 		],
 		"kind": "tablet",
 		"verb": "Ler",
@@ -34,8 +34,8 @@
 		"category": "historia",
 		"place": "Salão Boreal",
 		"cell": [
-			136,
-			-237
+			165,
+			-271
 		],
 		"kind": "relogio",
 		"verb": "Olhar",
@@ -49,8 +49,8 @@
 		"category": "deuses",
 		"place": "Salão Boreal, pátio",
 		"cell": [
-			130,
-			-232
+			154,
+			-262
 		],
 		"kind": "book",
 		"verb": "Ler",
@@ -65,8 +65,8 @@
 		"category": "costumes",
 		"place": "Fortefrio, quartel",
 		"cell": [
-			163,
-			-231
+			169,
+			-242
 		],
 		"kind": "notice",
 		"verb": "Ler",
@@ -80,8 +80,8 @@
 		"category": "estrada",
 		"place": "Passo Norte",
 		"cell": [
-			186,
-			-256
+			237,
+			-289
 		],
 		"kind": "rune",
 		"verb": "Tocar",
@@ -96,8 +96,8 @@
 		"category": "costumes",
 		"place": "Muralha leste",
 		"cell": [
-			195,
-			-234
+			246,
+			-258
 		],
 		"kind": "notice",
 		"verb": "Ler",
@@ -111,8 +111,8 @@
 		"category": "deuses",
 		"place": "Oficina de Hrolf",
 		"cell": [
-			160,
-			-223
+			204,
+			-241
 		],
 		"kind": "scale",
 		"verb": "Olhar",
@@ -126,8 +126,8 @@
 		"category": "costumes",
 		"place": "Fortefrio, porta da guilda",
 		"cell": [
-			149,
-			-247
+			206,
+			-272
 		],
 		"kind": "tablet",
 		"verb": "Ler",
@@ -141,8 +141,8 @@
 		"category": "historia",
 		"place": "Fortefrio, porta da guilda",
 		"cell": [
-			155,
-			-247
+			213,
+			-266
 		],
 		"kind": "letters",
 		"verb": "Ler",
@@ -157,8 +157,8 @@
 		"category": "costumes",
 		"place": "Fortefrio, praça",
 		"cell": [
-			151,
-			-220
+			164,
+			-237
 		],
 		"kind": "notice",
 		"verb": "Ler",
@@ -172,8 +172,8 @@
 		"category": "costumes",
 		"place": "Pinhal Branco",
 		"cell": [
-			-75,
-			-254
+			-85,
+			-287
 		],
 		"kind": "sacks",
 		"verb": "Olhar",
@@ -187,8 +187,8 @@
 		"category": "costumes",
 		"place": "Aldeia da Nevasca",
 		"cell": [
-			-13,
-			-168
+			-17,
+			-183
 		],
 		"kind": "satchel",
 		"verb": "Olhar",
@@ -202,8 +202,8 @@
 		"category": "costumes",
 		"place": "Lareira Velha",
 		"cell": [
-			286,
-			-168
+			337,
+			-183
 		],
 		"kind": "brasas",
 		"verb": "Olhar",
@@ -217,8 +217,8 @@
 		"category": "estrada",
 		"place": "Estrada de Valgelo",
 		"cell": [
-			300,
-			-188
+			352,
+			-203
 		],
 		"kind": "cairn",
 		"verb": "Ler",
@@ -232,8 +232,8 @@
 		"category": "estrada",
 		"place": "Último posto",
 		"cell": [
-			434,
-			-208
+			505,
+			-225
 		],
 		"kind": "tablet",
 		"verb": "Ler",
@@ -246,8 +246,8 @@
 		"category": "estrada",
 		"place": "Ermos do Passo Sul",
 		"cell": [
-			209,
-			-205
+			260,
+			-221
 		],
 		"kind": "clue",
 		"verb": "Olhar",
@@ -261,8 +261,8 @@
 		"category": "historia",
 		"place": "Ruínas de Valgelo",
 		"cell": [
-			385,
-			-244
+			468,
+			-271
 		],
 		"kind": "plates",
 		"verb": "Olhar",
@@ -275,8 +275,8 @@
 		"category": "historia",
 		"place": "Ruínas de Valgelo",
 		"cell": [
-			381,
-			-238
+			464,
+			-265
 		],
 		"kind": "clue",
 		"verb": "Olhar",
@@ -290,8 +290,8 @@
 		"category": "historia",
 		"place": "Ruínas de Valgelo",
 		"cell": [
-			400,
-			-238
+			483,
+			-265
 		],
 		"kind": "crate",
 		"verb": "Olhar",
@@ -304,8 +304,8 @@
 		"category": "historia",
 		"place": "Salão Boreal",
 		"cell": [
-			133,
-			-232
+			159,
+			-262
 		],
 		"kind": "book",
 		"verb": "Ler",
@@ -320,8 +320,8 @@
 		"category": "historia",
 		"place": "Fortefrio, porta da guilda",
 		"cell": [
-			151,
-			-247
+			215,
+			-272
 		],
 		"kind": "corneta",
 		"verb": "Olhar",
@@ -339,8 +339,8 @@
 		"category": "historia",
 		"place": "Último posto",
 		"cell": [
-			433,
-			-204
+			504,
+			-220
 		],
 		"kind": "plates",
 		"verb": "Olhar",

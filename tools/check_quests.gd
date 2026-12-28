@@ -43,10 +43,11 @@ func _run() -> void:
 		npc.interact(_player())
 		_check(panel.lines_label.text.contains(journal.describe_progress(id)), "progresso: " + id)
 		panel._close()
+	# As cidades têm um vendedor por ofício (saíram 12 repetidos).
 	# Cada capital inclui também dois guardas do trono e dois intendentes.
 	# e há um tratador em cada um dos 13 haras, a carreteira do começo do jogo
 	# e, em cada um dos 17 vilarejos, quem cuida da taverna e o cocheiro.
-	var expected := 141 + 5 * (14 + 9 + 2 + 2) + 17 * 3 + 13 + 1 + 17 * 2
+	var expected := 129 + 5 * (14 + 9 + 2 + 2) + 17 * 3 + 13 + 1 + 17 * 2
 	_check(seen.size() - cast == expected, "NPCs únicos: %d de %d" % [seen.size() - cast, expected])
 	_check(journal.get_active_ids().size() == 30 and bosses.size() == 11, "totais de missões e chefes")
 	await _wait(3)

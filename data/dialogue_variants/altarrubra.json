@@ -396,7 +396,8 @@
 			"more": [
 				"Encomendaram quarenta fechaduras para celeiro. Nenhuma para o celeiro deles."
 			]
-		}
+		},
+		{"when": "crown:regencia", "more": ["A guarda do palácio comprou escudos largos, para andar em fileira. Dentro de casa. Achei esquisito."]}
 	],
 	"altarrubra_boticario_greet": [
 		{
@@ -506,14 +507,6 @@
 			"when": "crown:regencia",
 			"more": [
 				"O conde mandou calçar uma cadeira. Os pés dela afundaram no tapete de tanto ficar."
-			]
-		}
-	],
-	"market_armas_altarrubra": [
-		{
-			"when": "crown:regencia",
-			"more": [
-				"A guarda do palácio comprou escudos largos, para andar em fileira. Dentro de casa. Achei esquisito."
 			]
 		}
 	],

@@ -267,12 +267,12 @@
 	],
 	"entrance": {
 		"cell": [
-			438,
-			-207
+			507,
+			-224
 		],
 		"back": [
-			438,
-			-206
+			507,
+			-223
 		],
 		"prompt": "E para entrar na fenda",
 		"gate": "past:final_guilda_fortefrio:1",

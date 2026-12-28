@@ -254,12 +254,12 @@
 	],
 	"entrance": {
 		"cell": [
-			391,
-			-228
+			474,
+			-255
 		],
 		"back": [
-			391,
-			-227
+			474,
+			-254
 		],
 		"prompt": "E para descer à enfermaria",
 		"gate": "past:final_court_fortefrio:2",

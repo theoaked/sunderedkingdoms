@@ -8,8 +8,8 @@ extends "res://tools/check_save_menu.gd"
 
 const SPEED := 5.0
 const DIRS := {"move_left": Vector2i.LEFT, "move_right": Vector2i.RIGHT, "move_up": Vector2i.UP, "move_down": Vector2i.DOWN}
-const START := Vector2i(-105, 95)
-const VILLAGE := Vector2i(-105, 87)
+const START := Vector2i(-115, 105)
+const VILLAGE := Vector2i(-115, 97)
 const CITY := Vector2i(0, 0)
 
 var ok := 0
@@ -64,7 +64,7 @@ func _run() -> void:
 	await _take("inicio_trocas", "lenhafria_mercador")
 	await _follow("inicio_trocas")
 	await _take("inicio_carta", "lenhafria_carreteira")
-	_expect(not fog.is_revealed("overworld", Vector2i(-61, 48)), "a estrada ainda não está no mapa")
+	_expect(not fog.is_revealed("overworld", Vector2i(-63, 81)), "a estrada ainda não está no mapa")
 	var level: int = player.stats.level
 	await _follow("inicio_carta")
 	_expect(grid.cell_of(player).length() < 40.0, "a última entrega é no Bastião (%s)" % grid.cell_of(player))
@@ -124,7 +124,7 @@ func _start() -> void:
 	_expect(mark.get("kind") == "npc" and mark.node.npc_id == "lenhafria_carreteira", "marcador na carreteira")
 	_expect(log_.describe_progress("inicio_eixo").contains("E"), "tecla no objetivo (%s)" % log_.describe_progress("inicio_eixo"))
 	var spot := "res://scripts/world/respawn.gd"
-	_expect(load(spot).nearest("overworld", Vector2i(-60, 50)).id == "lenhafria", "quem não viu o Bastião volta ao vilarejo")
+	_expect(load(spot).nearest("overworld", Vector2i(-63, 81)).id == "lenhafria", "quem não viu o Bastião volta ao vilarejo")
 	await create_timer(1.0).timeout
 	await _shot("2_vilarejo")
 	Engine.time_scale = SPEED
@@ -221,6 +221,12 @@ func _care() -> void:
 
 ## Anda até `reach` células de `to`, lutando com quem atacar no caminho.
 func _walk(to: Vector2i, reach := 1, fight := true) -> bool:
+	# Viagem longa: pela estrada que Nico risca no mapa, não pelo mato.
+	if grid.cell_distance(grid.cell_of(player), to) > 70:
+		for step: Dictionary in root.get_node("QuestDB").get_quest("inicio_carta").steps:
+			for c: Array in step.get("reveal", []):
+				if not await _walk(Vector2i(int(c[0]), int(c[1])), 3, fight):
+					return false
 	var t := 0.0
 	var path: Array = []
 	var last := Vector2i(99999, 0)
@@ -450,8 +456,8 @@ func _event_step(step: Dictionary) -> void:
 				if shop.visible:
 					shop._close()
 		"map":
-			_expect(fog.is_revealed("overworld", Vector2i(-61, 48)) and not fog.is_revealed("overworld", CITY), "Nico riscou a estrada, o Bastião segue por descobrir")
-			_expect(load("res://scripts/world/respawn.gd").nearest("overworld", Vector2i(-30, 44)).id == "lenhafria", "quem cai na estrada volta ao vilarejo")
+			_expect(fog.is_revealed("overworld", Vector2i(-63, 81)) and not fog.is_revealed("overworld", CITY), "Nico riscou a estrada, o Bastião segue por descobrir")
+			_expect(load("res://scripts/world/respawn.gd").nearest("overworld", Vector2i(-31, 55)).id == "lenhafria", "quem cai na estrada volta ao vilarejo")
 			await _act("world_map")
 			await _wait_frames(6)
 			_expect(paused, "o mapa abre")

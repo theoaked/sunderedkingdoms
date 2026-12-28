@@ -26,6 +26,28 @@ LARGE = {
     "tavern": (10, 8, (4, 7), 1216, [("y", 4, 1, 2, ()), ("x", 3, 1, 8, (2, 6))]),
 }
 LARGE_ROW, LARGE_FRONTS = 320, 928
+# Prédios das cidades em houses_civic.png, uma linha por bioma (mesmas plantas
+# de PLANS em build_overworld.gd e CIVIC_PLANS em overworld_relief.gd). As
+# frentes das portas ficam empilhadas na última coluna.
+CIVIC_OUT = OUT.with_name("houses_civic.png")
+CIVIC = {
+    "shop": (9, 7, (4, 6), []),
+    "bank": (10, 8, (4, 7), [("y", 6, 1, 2, ()), ("x", 3, 6, 8, (7,))]),
+    "guild": (14, 10, (6, 9), [("y", 9, 1, 4, ()), ("x", 5, 9, 12, (11,))]),
+    "lodge": (20, 12, (9, 11), [("y", 4, 1, 3, ()), ("y", 8, 1, 3, ()), ("y", 13, 1, 3, ()), ("x", 4, 1, 13, (2, 6, 10))]),
+    "temple": (12, 11, (5, 10), []),
+    "tribunal": (14, 10, (6, 9), [("y", 8, 1, 5, ()), ("x", 6, 8, 12, (10,))]),
+    "jail": (12, 9, (5, 8), [("y", 4, 1, 3, ()), ("y", 8, 1, 3, ()), ("x", 4, 1, 10, (2, 6, 9))]),
+    "barracks": (10, 8, (4, 7), []),
+    "cottage": (7, 6, (3, 5), []),
+}
+CIVIC_ROW = 384
+# Tapetes de cada prédio: [desenho, x, y].
+CIVIC_RUGS = {
+    "shop": [("rug", 144, 128)], "bank": [("rug", 144, 160)], "guild": [("carpet", 160, 192)],
+    "lodge": [("carpet", 256, 224), ("rug", 512, 256)], "temple": [("rug", 176, 128), ("rug", 176, 208), ("rug", 176, 288)],
+    "tribunal": [("carpet", 128, 128)], "barracks": [("rug", 144, 176)], "cottage": [("rug", 112, 112)],
+}
 LARGE_WIDTH = 1536
 # Peças soltas do haras, sob a planta dele: [x, y, largura, altura] a partir
 # da coluna 960. A meia-porta das baias passa na frente dos animais.
@@ -328,6 +350,16 @@ def room(w, h, material, rng, plan=""):
         rug(d,152,190,material)
     elif plan == "stable":
         stalls(im,material,rng)
+    elif plan == "jail":
+        # Palha no chão das três celas.
+        for x0, x1 in ((40, 126), (168, 254), (296, 350)):
+            straw(d, (x0, 40, x1, 122), material, rng, 60)
+    elif plan in CIVIC_RUGS:
+        for kind, x, y in CIVIC_RUGS[plan]:
+            if kind == "rug":
+                rug(d, x, y, material)
+            else:
+                carpet(im, x, y, material)
     elif plan == "workshop":
         # Serragem e aparas pelo chão da oficina.
         for _ in range(90):
@@ -686,6 +718,20 @@ def build_large():
     atlas.save(LARGE_OUT)
 
 
+def build_civic():
+    width = sum(p[0] for p in CIVIC.values())*32
+    atlas = Image.new("RGBA",(width+32,CIVIC_ROW*4))
+    for j in range(4):
+        x = 0
+        for i,(plan,(w,h,door,inner)) in enumerate(CIVIC.items()):
+            sprite,jamb = house(w,h,door,j,plan,inner)
+            solid_rows(sprite,f"{plan}, material {j}")
+            atlas.paste(sprite,(x,CIVIC_ROW*j))
+            atlas.paste(jamb,(width,CIVIC_ROW*j+32*i))
+            x += w*32
+    atlas.save(CIVIC_OUT)
+
+
 def main():
     atlas = Image.new("RGBA",(192*len(PLANS),192*len(COLORS)))
     for j in range(len(COLORS)):
@@ -708,6 +754,7 @@ def main():
         atlas.paste(step.rotate(-90*i),(i*32,128))
     atlas.save(OUT)
     build_large()
+    build_civic()
 
 
 if __name__ == "__main__":

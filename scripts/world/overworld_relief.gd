@@ -49,6 +49,16 @@ const WORKSHOP_SEAT := {"duna": "solmorto"}
 const LARGE_PATH := "res://assets/tiles/houses_large.png"
 const LARGE_PLANS := {"inn": [0, 0], "home": [448, 32], "workshop": [704, 64], "stable": [960, 96], "tavern": [1216, 128]}
 const LARGE_ROW := 320
+## Prédios das cidades (build_houses.py, CIVIC): coluna em houses_civic.png e
+## linha da frente da porta na última coluna.
+const CIVIC := preload("res://assets/tiles/houses_civic.png")
+const CIVIC_PLANS := {"shop": [0, 0], "bank": [288, 32], "guild": [608, 64], "lodge": [1056, 96], "temple": [1696, 128],
+	"tribunal": [2080, 160], "jail": [2528, 192], "barracks": [2912, 224], "cottage": [3232, 256]}
+const CIVIC_ROW := 384
+const CIVIC_FRONTS := 3456
+## Salão da corte por dentro, em células (build_courts.py, `halls`).
+const HALL := Vector2i(21, 14)
+const HALL_FLOOR := preload("res://assets/tiles/courts_hall.png")
 const FURNITURE_PATH := "res://data/house_furniture.json"
 const FLAME_STEP := 0.16
 const WARM := Color(1.0, 0.7, 0.36)
@@ -92,31 +102,15 @@ func setup(tiles: Node) -> void:
 		var counter := ground.local_to_map(npc.position) + Vector2i.DOWN
 		if npc.npc_id.begins_with("court_"):
 			var style := SEATS.find(npc.get_meta("place"))
-			_halls[counter + Vector2i(-5,-2)] = style
+			_halls[counter + Vector2i(-10,-2)] = style
 			_displays[counter + Vector2i(0,-2)] = ""
-			for side in [-1,1]:
-				for y in [0,2]:
-					var pillar := counter + Vector2i(side*4,y)
-					_court_props[pillar] = Vector2(0, style*256+192)
-					_displays[pillar] = ""
-				for y in [-3,4]:
-					_court_props[counter + Vector2i(side*3,y)] = Vector2(64,style*256+192)
-		if npc.npc_id.begins_with("market_"):
-			var service := String(npc.npc_id).get_slice("_", 1)
-			if service == "carpintaria":
-				continue
-			if service == "banco":
-				# O banco ocupa sempre o lote a cinco células a leste da avenida.
-				_avenues.append(counter + Vector2i(-5, 8))
-			for dx in [-2, -1, 1, 2]:
-				var cell := counter + Vector2i(dx, -1)
-				if _tile(objects, cell) in ["crate", "barrel"]:
-					if service == "couro" and dx < 0:
-						var place := String(npc.get_meta("place"))
-						_court_props[cell] = Vector2(128, SEATS.find(WORKSHOP_SEAT.get(place, place))*256+192)
-						_displays[cell] = ""
-					else:
-						_displays[cell] = "market_" + service if dx < 0 else ("chest" if service == "banco" else "crate")
+			# Estandartes nas duas paredes do salão, entre as portas e o trono.
+			for x: int in [-7, -3, 3, 7]:
+				for y: int in [-3, 12]:
+					_court_props[counter + Vector2i(x,y)] = Vector2(64,style*256+192)
+			# O trono fica a (-32, -33) do centro da praça em todas as cidades.
+			_avenues.append(counter + Vector2i(32, 23))
+			_south_gates.append(counter + Vector2i(32, 41))
 		if _tile(objects, counter) == "market_stall":
 			npc.name_label.position.y = -59
 			_stalls[counter] = 6 if npc.shop_id.get_slice("_", 1) in ["forja", "armas"] else 7
@@ -154,10 +148,14 @@ func _index_large() -> void:
 		var door := Vector2i(b.door[0], b.door[1])
 		if _tile(objects, door) != "door_open":
 			continue
-		var top := int(b.finish) * LARGE_ROW
-		_lots.append({"kind": b.kind, "rect": Rect2i(origin, size), "door": door,
-			"src": Rect2(LARGE_PLANS[b.kind][0], top, size.x * 32, size.y * 32),
-			"front": Rect2(928, top + LARGE_PLANS[b.kind][1], 32, 32)})
+		var civic: bool = CIVIC_PLANS.has(b.kind)
+		var top := int(b.finish) * (CIVIC_ROW if civic else LARGE_ROW)
+		var plan: Array = CIVIC_PLANS[b.kind] if civic else LARGE_PLANS[b.kind]
+		_lots.append({"kind": b.kind, "rect": Rect2i(origin, size), "door": door, "tex": CIVIC if civic else _large_tex,
+			"src": Rect2(plan[0], top, size.x * 32, size.y * 32),
+			"front": Rect2(CIVIC_FRONTS if civic else 928, top + plan[1], 32, 32)})
+		if b.has("stand"):
+			_index_stand(b)
 		_doors[door] = Vector2i.DOWN
 		for y in [-1, 0, 1]:
 			_passages[door + Vector2i(0, y)] = door
@@ -169,9 +167,15 @@ func _index_large() -> void:
 				for y in range(r.position.y, r.end.y):
 					for x in range(r.position.x, r.end.x):
 						_displays[Vector2i(x, y)] = ""
-		if b.kind == "inn":
-			# A estalagem fica sempre no mesmo lote a oeste da avenida.
-			_south_gates.append(origin + Vector2i(17, -2))
+
+## Vitrine do ofício, duas células à esquerda de quem atende.
+func _index_stand(b: Dictionary) -> void:
+	var cell := Vector2i(b.stand[0], b.stand[1])
+	if b.use == "couro":
+		_court_props[cell] = Vector2(128, SEATS.find(b.place)*256+192)
+		_displays[cell] = ""
+	else:
+		_displays[cell] = "market_" + String(b.use)
 
 ## Móveis fixos: cada peça fica na fileira da célula mais ao sul, como as
 ## paredes. O objeto sólido que o gerador pintou por baixo não é desenhado.
@@ -255,11 +259,15 @@ func _index_lights() -> void:
 		var p := Vector2(lot.position * 32)
 		var size := Vector2(lot.size * 32)
 		# Luz do cômodo e janelas das fachadas sul e leste.
-		if lot.size.x < 14:
+		if lot.size.x < 11:
 			add.call(p + size / 2.0, size.length() * 0.42)
 		else:
-			for room in [Vector2(80, 80), Vector2(208, 80), Vector2(352, 80), Vector2(112, 224), Vector2(336, 224)]:
-				add.call(p + room, 92.0)
+			# Prédio grande: uma luz a cada quatro células, mais ou menos.
+			var across := ceili(lot.size.x / 5.0)
+			var down := ceili(lot.size.y / 5.0)
+			for j in down:
+				for i in across:
+					add.call(p + size * Vector2((i + 0.5) / across, (j + 0.5) / down), 104.0)
 		var step := 3 if lot.size.x < 14 else 4
 		for x in range(2, lot.size.x - 1, step):
 			add.call(p + Vector2(x * 32, size.y - 12), 46.0)
@@ -269,8 +277,9 @@ func _index_lights() -> void:
 		var side: bool = _doors[door].x != 0
 		add.call(Vector2(door * 32) + (Vector2(12, 5) if side else Vector2(5, 12)), 64.0)
 	for origin: Vector2i in _halls:
-		add.call(Vector2(origin * 32) + Vector2(80, 96), 130.0)
-		add.call(Vector2(origin * 32) + Vector2(272, 96), 130.0)
+		for x: int in [112, 336, 560]:
+			for y: int in [96, 320]:
+				add.call(Vector2(origin * 32) + Vector2(x, y), 150.0)
 	for piece in _lit:
 		var l := FurnitureArt.light(piece.kind, piece.style, piece.facing)
 		add.call(Vector2(piece.cell * 32) + l.pos, l.radius, l.color)
@@ -476,7 +485,7 @@ func _draw_door_fronts() -> void:
 	if _large_tex:
 		for b in _lots:
 			if _area.has_point(b.door):
-				_door_fronts.draw_texture_rect_region(_large_tex, Rect2(Vector2(b.door * 32), Vector2(32,32)), b.front)
+				_door_fronts.draw_texture_rect_region(b.tex, Rect2(Vector2(b.door * 32), Vector2(32,32)), b.front)
 
 ## Frisos de pedra e metal ladeiam a via do antigo portão até o bairro novo:
 ## ao norte, o mercado; ao sul, a estalagem e as casas.
@@ -488,7 +497,7 @@ func _draw_avenue(gate: Vector2i, south := false) -> void:
 	var dark: Color = [Color("514034"),Color("835332"),Color("516482"),Color("63463d")][style]
 	var center := Vector2(gate * 32 + Vector2i(16, 0))
 	for side in [-1, 1]:
-		var x: float = center.x + side * 42
+		var x: float = center.x + side * 74
 		for i in range(11):
 			var y := center.y + (i + 1 if south else -i - 1) * 32
 			_floor.draw_rect(Rect2(x-3,y,7,32), dark)
@@ -560,9 +569,8 @@ func _draw_floor() -> void:
 	if _area.has_point(Vector2i.ZERO) and _tile(ground, Vector2i.ZERO).begins_with("paving"):
 		_floor.draw_texture_rect_region(ATLAS, Rect2(-64, -64, 128, 128), Rect2(384, 512, 128, 128))
 	for origin: Vector2i in _halls:
-		if _area.intersects(Rect2i(origin, Vector2i(11,6))):
-			_floor.draw_texture_rect_region(COURTS, Rect2(Vector2(origin*32), Vector2(352,192)),
-				Rect2(0,_halls[origin]*256,352,192))
+		if _area.intersects(Rect2i(origin, HALL)):
+			_floor.draw_texture_rect_region(HALL_FLOOR, Rect2(origin * 32, HALL * 32), Rect2(0, _halls[origin] * HALL.y * 32, HALL.x * 32, HALL.y * 32))
 	for gate in _avenues:
 		_draw_avenue(gate)
 	# A variação de luz é ancorada no mundo. Não muda ao rolar a câmera.
@@ -605,8 +613,8 @@ func _draw_floor() -> void:
 		for b in _lots:
 			var target := Rect2(Vector2(b.rect.position * 32), b.src.size)
 			if _area.intersects(b.rect):
-				_floor.draw_texture_rect_region(_large_tex, Rect2(target.position + Vector2(7,8), target.size), b.src, Color(0.08,0.06,0.14,0.28))
-				_floor.draw_texture_rect_region(_large_tex, target, b.src)
+				_floor.draw_texture_rect_region(b.tex, Rect2(target.position + Vector2(7,8), target.size), b.src, Color(0.08,0.06,0.14,0.28))
+				_floor.draw_texture_rect_region(b.tex, target, b.src)
 	for gate in _south_gates:
 		_draw_avenue(gate, true)
 	for piece in _rugs:

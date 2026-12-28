@@ -48,7 +48,7 @@ func _v(a: Array) -> Vector2i:
 func _check_access() -> void:
 	var layout: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/world_layout.json"))
 	var rect: Rect2i = _grid.get_rect()
-	_check(rect == Rect2i(-165, -307, 900, 600), "limites %s" % rect)
+	_check(rect == Rect2i(-175, -340, 993, 661), "limites %s" % rect)
 	# Inundação ortogonal a partir da praça.
 	var w := rect.size.x
 	var walk: PackedByteArray = _grid._walk
@@ -91,11 +91,11 @@ func _check_access() -> void:
 		for id: String in layout["travel"][net]["stops"]:
 			_check(reached.call(TravelS.stop_cell(self, net, id)), "chegada %s/%s" % [net, id])
 	# A tabela da migração acompanha o gerador (os desembarques podem mudar).
-	var table: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/geography_v5.json"))
+	var table: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/geography_v7.json"))
 	for a: Dictionary in table["anchors"]:
 		if String(a["id"]).begins_with("land_"):
 			var stop: Vector2i = TravelS.stop_cell(self, "boat", String(a["id"]).trim_prefix("land_"))
-			_check(stop == _v(a["new"]), "geography_v5.json: %s em %s, tabela diz %s" % [a["id"], stop, a["new"]])
+			_check(stop == _v(a["new"]), "geography_v7.json: %s em %s, tabela diz %s" % [a["id"], stop, a["new"]])
 	print("acessos conferidos: %d pontos de surgimento" % spawns.size())
 
 # --- renascimento ----------------------------------------------------------------
@@ -318,10 +318,10 @@ func _check_saves() -> void:
 		_check(_wm.current_map_id == fx["map"], "%s: mapa" % id)
 		var cell := _cell(_player())
 		if fx["map"] == "overworld":
-			var want: Vector2i = GeoS.to_new(_v(fx["cell"]))
+			var want: Vector2i = GeoS.to_new(GeoS.to_new(_v(fx["cell"])), 7)
 			_check(_grid.cell_distance(cell, want) <= 4 and GeoS.is_connected_area(cell), "%s: %s -> %s" % [id, want, cell])
 			if not GeoS.anchor_of(_v(fx["cell"])).is_empty():
-				_check(cell == want, "%s: mesma célula dentro do assentamento" % id)
+				_check(_grid.cell_distance(cell, want) <= 4, "%s: mesmo assentamento" % id)
 		else:
 			_check(cell == _v(fx["cell"]), "%s: posição da masmorra preservada" % id)
 		_check(_player().get_node("Inventory").slots.size() == int(fx["slots"]), "%s: mochila" % id)

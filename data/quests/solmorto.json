@@ -22,8 +22,8 @@
 				"points": [
 					{
 						"cell": [
-							120,
-							238
+							139,
+							266
 						],
 						"label": "Comporta da nascente",
 						"lines": [
@@ -32,15 +32,15 @@
 					},
 					{
 						"cell": [
-							138,
-							223
+							162,
+							262
 						],
 						"label": "Comporta do meio"
 					},
 					{
 						"cell": [
-							150,
-							232
+							178,
+							262
 						],
 						"label": "Comporta da cidade",
 						"lines": [
@@ -177,8 +177,8 @@
 				"points": [
 					{
 						"cell": [
-							182,
-							186
+							233,
+							202
 						],
 						"label": "Poço do norte",
 						"lines": [
@@ -187,8 +187,8 @@
 					},
 					{
 						"cell": [
-							190,
-							214
+							241,
+							239
 						],
 						"label": "Poço do leste",
 						"lines": [
@@ -197,8 +197,8 @@
 					},
 					{
 						"cell": [
-							172,
-							232
+							219,
+							262
 						],
 						"label": "Poço do sul",
 						"lines": [
@@ -213,8 +213,8 @@
 				"mob": "mummy",
 				"name": "O Escriba Sedento",
 				"cell": [
-					196,
-					238
+					247,
+					266
 				],
 				"power": 3.4,
 				"guards": {
@@ -374,14 +374,14 @@
 				"points": [
 					{
 						"cell": [
-							180,
-							174
+							232,
+							184
 						],
 						"label": "Poço das palmeiras"
 					},
 					{
 						"cell": [
-							138,
+							162,
 							179
 						],
 						"label": "Poço raso",
@@ -392,15 +392,15 @@
 					},
 					{
 						"cell": [
-							128,
-							210
+							138,
+							234
 						],
 						"label": "Poço coberto"
 					},
 					{
 						"cell": [
-							160,
-							246
+							193,
+							274
 						],
 						"label": "Poço salgado"
 					}
@@ -444,8 +444,8 @@
 				"points": [
 					{
 						"cell": [
-							232,
-							214
+							283,
+							239
 						],
 						"label": "Sino de camelo",
 						"lines": [
@@ -454,8 +454,8 @@
 					},
 					{
 						"cell": [
-							240,
-							204
+							291,
+							227
 						],
 						"label": "Areia preta",
 						"lines": [
@@ -464,8 +464,8 @@
 					},
 					{
 						"cell": [
-							236,
-							192
+							287,
+							210
 						],
 						"label": "Pegadas de uma pessoa só",
 						"lines": [
@@ -480,12 +480,12 @@
 				"name": "Cameleiro Jafar",
 				"text": "Traga Jafar até Solmorto",
 				"cell": [
-					228,
-					187
+					279,
+					203
 				],
 				"to": [
-					180,
-					196
+					232,
+					216
 				],
 				"radius": 4,
 				"ambush": [
@@ -535,8 +535,8 @@
 				"mob": "sand_spider",
 				"name": "Mãe das Dunas",
 				"cell": [
-					118,
-					191
+					137,
+					209
 				],
 				"power": 4.6,
 				"guards": {
@@ -577,8 +577,8 @@
 				"type": "defend",
 				"text": "Defenda a cisterna do sul",
 				"cell": [
-					164,
-					251
+					202,
+					279
 				],
 				"radius": 10,
 				"waves": [
@@ -678,15 +678,15 @@
 				"points": [
 					{
 						"cell": [
-							206,
-							176
+							257,
+							187
 						],
 						"label": "Cratera rasa"
 					},
 					{
 						"cell": [
-							214,
-							160
+							265,
+							170
 						],
 						"label": "Cratera funda",
 						"ambush": {
@@ -696,8 +696,8 @@
 					},
 					{
 						"cell": [
-							186,
-							166
+							237,
+							176
 						],
 						"label": "Cratera rachada"
 					}
@@ -780,15 +780,15 @@
 				"points": [
 					{
 						"cell": [
-							182,
-							206
+							233,
+							229
 						],
 						"label": "Toca do leste"
 					},
 					{
 						"cell": [
-							137,
-							193
+							165,
+							205
 						],
 						"label": "Toca do oeste",
 						"ambush": {
@@ -798,8 +798,8 @@
 					},
 					{
 						"cell": [
-							148,
-							240
+							175,
+							268
 						],
 						"label": "Toca do sul"
 					}
@@ -840,15 +840,15 @@
 				"points": [
 					{
 						"cell": [
-							196,
-							196
+							247,
+							216
 						],
 						"label": "Pegadas largas"
 					},
 					{
 						"cell": [
-							212,
-							190
+							263,
+							207
 						],
 						"label": "Cacto mastigado",
 						"lines": [
@@ -857,8 +857,8 @@
 					},
 					{
 						"cell": [
-							222,
-							176
+							273,
+							187
 						],
 						"label": "Camelo ao longe",
 						"lines": [
@@ -903,8 +903,8 @@
 				"points": [
 					{
 						"cell": [
-							140,
-							172
+							165,
+							179
 						],
 						"label": "Estela do norte",
 						"lines": [
@@ -913,8 +913,8 @@
 					},
 					{
 						"cell": [
-							112,
-							214
+							131,
+							239
 						],
 						"label": "Estela do oeste",
 						"lines": [
@@ -927,8 +927,8 @@
 					},
 					{
 						"cell": [
-							186,
-							248
+							237,
+							276
 						],
 						"label": "Estela do sul",
 						"lines": [
@@ -1008,22 +1008,22 @@
 				"points": [
 					{
 						"cell": [
-							192,
-							206
+							243,
+							229
 						],
 						"label": "Primeiro pote"
 					},
 					{
 						"cell": [
-							214,
-							214
+							265,
+							239
 						],
 						"label": "Segundo pote"
 					},
 					{
 						"cell": [
-							236,
-							226
+							287,
+							253
 						],
 						"label": "Terceiro pote",
 						"ambush": {
@@ -1033,8 +1033,8 @@
 					},
 					{
 						"cell": [
-							258,
-							234
+							309,
+							262
 						],
 						"label": "Quarto pote",
 						"lines": [
@@ -1082,8 +1082,8 @@
 				"points": [
 					{
 						"cell": [
-							163,
-							172
+							200,
+							179
 						],
 						"label": "Pegadas que somem",
 						"lines": [
@@ -1092,8 +1092,8 @@
 					},
 					{
 						"cell": [
-							168,
-							160
+							210,
+							170
 						],
 						"label": "Prato de Soraya",
 						"lines": [
@@ -1102,8 +1102,8 @@
 					},
 					{
 						"cell": [
-							174,
-							148
+							220,
+							158
 						],
 						"label": "Lança cravada",
 						"lines": [

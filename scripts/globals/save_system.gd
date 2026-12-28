@@ -36,9 +36,11 @@ var active_slot := 0
 ## geografia nova (ver `_migrate_v6` e scripts/world/geography.gd).
 ## 7 = relógio do jogo e casas próprias (`clock` e `housing`); os bairros
 ## novos podem ter coberto a célula salva (ver `_unstick`).
-const SAVE_VERSION := 7
+## 8 = cidades ampliadas: posição, névoa e móveis da casa própria mudam de
+## lugar.
+const SAVE_VERSION := 8
 const WORKSHOP_MOVED_NOTICE := "O Coureiro Baltar mudou a oficina para Duna Partida, a leste de Solmorto."
-const WORLD_MOVED_NOTICE := "Os reinos cresceram: há mais território entre as cidades."
+const WORLD_MOVED_NOTICE := "Os reinos cresceram: as cidades estão maiores e têm prédios novos."
 ## v14: aviso mostrado ao carregar um save com as árvores antigas.
 const TALENTS_RESET_NOTICE := "As árvores de talentos foram refeitas: seus pontos foram devolvidos."
 ## Avisos do último load (migração), mostrados como toast; checagens leem.
@@ -248,25 +250,38 @@ static func migrate(data: Dictionary) -> Dictionary:
 	if version < 5:
 		_migrate_v5(out)
 	if version < 6:
-		_migrate_v6(out)
+		_move_world(out, 5)
+	if version < 8:
+		_move_world(out, 7)
+		_move_homes(out)
 	if version < SAVE_VERSION:
 		out["version"] = SAVE_VERSION
 	return out
 
-## v6: o overworld dobrou de área. Converte a posição (só quem salvou no
+## O overworld cresceu na v6 e na v8. Converte a posição (só quem salvou no
 ## overworld; coordenadas de masmorra não mudam) e a névoa. `_world_moved`
 ## pede ao load para conferir a célula com o mapa já carregado.
-static func _migrate_v6(out: Dictionary) -> void:
+static func _move_world(out: Dictionary, era: int) -> void:
 	var world: Dictionary = out.get("world", {})
 	if String(world.get("map_id", "overworld")) in ["overworld", "town"]:
 		var player: Dictionary = out.get("player", {})
 		var pos: Array = player.get("position", [])
 		if pos.size() >= 2:
-			var cell := Geography.to_new(Vector2i(floori(float(pos[0]) / 32.0), floori(float(pos[1]) / 32.0)))
+			var cell := Geography.to_new(Vector2i(floori(float(pos[0]) / 32.0), floori(float(pos[1]) / 32.0)), era)
 			player["position"] = [cell.x * 32 + 16, cell.y * 32 + 16]
 			out["_world_moved"] = true
 	if out.get("map_fog") is Dictionary:
-		out["map_fog"] = Geography.migrate_fog(out["map_fog"])
+		out["map_fog"] = Geography.migrate_fog(out["map_fog"], era)
+
+## v8: os móveis postos na casa própria andam junto com a casa.
+static func _move_homes(out: Dictionary) -> void:
+	var owned: Dictionary = out.get("housing", {}).get("owned", {})
+	for city: String in owned:
+		var shift := Geography.home_shift(city)
+		for piece: Dictionary in owned[city].get("furniture", []):
+			var cell: Array = piece.get("cell", [])
+			if cell.size() >= 2:
+				piece["cell"] = [int(cell[0]) + shift.x, int(cell[1]) + shift.y]
 
 ## v5 (v14): árvores refeitas — os ids antigos continuam, mas custos, ranks e
 ## portões mudaram. Todos os pontos voltam (ranks zerados, pontos =

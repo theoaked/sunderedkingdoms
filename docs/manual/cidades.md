@@ -12,6 +12,11 @@ alguém a procurar.
 | 17 vilarejos | Barraca regional, taverna e cocheiro. Oito têm haras |
 | Enseada do Sol Poente e Cabo Gelado | Barqueiro |
 
+As cinco cidades têm a mesma planta: palácio a noroeste, comércio ao norte, praça e
+templo no centro, tribunal, quartel, cadeia e estalagem a sudoeste, moradias a sudeste.
+Cada ofício tem um só vendedor, dentro do próprio prédio, com placa na porta. A
+**taverna** fica dentro da estalagem.
+
 Quanto mais longe do Bastião, mais fortes os itens à venda. No mapa-múndi, aproxime a
 vista para ver um ícone por loja e serviço.
 
@@ -46,7 +51,7 @@ recarga, que é de 10 minutos. Não funciona com um inimigo atento por perto.
 
 ## Casa própria
 
-As cinco cidades têm uma casa à venda no bairro do sul. Conclua as duas primeiras missões
+As cinco cidades têm uma casa à venda, perto do portão sul. Conclua as duas primeiras missões
 da corte e fale com quem governa. Em Altarrubra, só depois que o trono tiver rainha.
 
 | Cidade | Preço |

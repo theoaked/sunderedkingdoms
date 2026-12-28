@@ -117,7 +117,7 @@ func _go_clear_spot() -> void:
 	await _wait(8)
 	_unpause()
 	var p := _player()
-	_tp(p, Vector2(12 * 32 + 16, 32 * 42 + 16))
+	_tp(p, Vector2(31 * 32 + 16, 52 * 32 + 16))
 	await _wait(2)
 	# Pontos de surgimento por perto reporiam mobs no meio das medições.
 	for sp in get_nodes_in_group("enemy_spawner"):

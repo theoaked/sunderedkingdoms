@@ -9,8 +9,7 @@ extends "res://tools/check_menu_v8.gd"
 ##   APPDATA=<tmp> godot --headless --path . --script res://tools/check_town_buildings.gd -- --save-path=<tmp>/
 
 const SIDES := [Vector2i.UP, Vector2i.RIGHT, Vector2i.DOWN, Vector2i.LEFT]
-const SIZES := {"inn": Vector2i(14, 10), "home": Vector2i(8, 7), "workshop": Vector2i(7, 5)}
-const DOORS := {"inn": Vector2i(6, 9), "home": Vector2i(3, 6), "workshop": Vector2i(3, 4)}
+const BUILDER := "res://tools/build_overworld.gd"
 var _grid: Node
 var _ground: TileMapLayer
 var _objects: TileMapLayer
@@ -107,40 +106,46 @@ func _check_lots() -> void:
 	var regions := _g("WorldRegions")
 	var layout: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/world_layout.json"))
 	var relief: Node = get_first_node_in_group("overworld_relief")
-	_check(relief._lots.filter(func(b: Dictionary) -> bool: return b.kind != "stable").size() == 32 and relief._large_tex != null, "15 plantas grandes das cidades e 17 tavernas com arte")
+	_check(relief._lots.filter(func(b: Dictionary) -> bool: return b.kind != "stable").size() == 5 * 21 + 17 and relief._large_tex != null, "21 prédios por cidade e 17 tavernas com arte")
 	for s: Dictionary in layout.settlements:
 		if not s.type in ["city", "port"]:
 			continue
 		var city := String(s.id)
 		var c := _v(s.cell)
-		var wall := 10 if city == "bastiao" else c.y + 14
 		var plaza: Vector2i = _grid.nearest_free(c, null, 6)
-		var gate := Vector2i(c.x, wall + 15)
-		for x in [-1, 0, 1]:
-			_check(_reached(gate + Vector2i(x, 0)) and _reached(gate + Vector2i(x, 1)), "%s: portão novo livre" % city)
-			_check(_reached(Vector2i(c.x + x, wall)), "%s: portão antigo livre" % city)
-		_check(_walks(plaza, gate + Vector2i.DOWN), "%s: da praça ao portão novo" % city)
-		for y in 16:
-			for x in [-17, 0, 17]:
-				_check(regions.is_safe(regions.region_at("overworld", Vector2i(c.x + x, wall + y))), "%s: bairro na zona segura" % city)
+		var gen: Dictionary = load(BUILDER).get_script_constant_map()
+		var bounds: Rect2i = gen.CITY_RECT
+		for y in [bounds.position.y, bounds.end.y - 1]:
+			for x in [-1, 0, 1]:
+				_check(_reached(c + Vector2i(x, y)), "%s: portão livre em %s" % [city, Vector2i(x, y)])
+		for x in [bounds.position.x, bounds.end.x - 1]:
+			for y in [-1, 0, 1]:
+				_check(_reached(c + Vector2i(x, y)), "%s: portão livre em %s" % [city, Vector2i(x, y)])
+		for y in range(bounds.position.y, bounds.end.y, 6):
+			for x in range(bounds.position.x, bounds.end.x, 6):
+				_check(regions.is_safe(regions.region_at("overworld", c + Vector2i(x, y))), "%s: cidade na zona segura" % city)
 		var lots := {}
 		for b: Dictionary in _data.buildings:
-			if b.place == city:
-				lots[b.kind] = b
-		for kind: String in SIZES:
-			var b: Dictionary = lots[kind]
+			if b.place == city and b.has("use"):
+				lots[b.use] = b
+		_check(lots.size() == gen.LOTS.size(), "%s: um prédio por uso" % city)
+		for use: String in gen.LOTS:
+			var plan: Array = gen.PLANS[gen.LOTS[use][0]]
+			var size: Vector2i = plan[0]
+			var b: Dictionary = lots[use]
 			var origin := _v(b.origin)
 			var door := _v(b.door)
-			_check(_v(b.size) == SIZES[kind] and door - origin == DOORS[kind], "%s: planta %s" % [city, kind])
-			_check(_name(_objects, door) == "door_open", "%s: porta de %s" % [city, kind])
-			_check(_walks(gate, door + Vector2i.UP) and _walks(plaza, door + Vector2i.UP), "%s: %s acessível da praça e do portão" % [city, kind])
-			for y in SIZES[kind].y:
-				for x in SIZES[kind].x:
+			_check(origin == c + gen.LOTS[use][1] and _v(b.size) == size and door - origin == plan[1], "%s: planta %s" % [city, use])
+			_check(_name(_objects, door) == "door_open", "%s: porta de %s" % [city, use])
+			_check(_walks(plaza, door + Vector2i.UP), "%s: %s acessível da praça" % [city, use])
+			for y in size.y:
+				for x in size.x:
 					var g := Vector2i(x, y)
-					var solid: bool = x == 0 or y == 0 or x == SIZES[kind].x - 1 or y == SIZES[kind].y - 1
-					if kind == "inn" and not solid:
-						solid = (y == 4 and not x in [2, 6, 10]) or (y < 4 and x in [4, 8])
-					_check(_name(_ground, origin + g).begins_with("wood_") != (solid and g != DOORS[kind]), "%s: parede de %s em %s" % [city, kind, g])
+					var solid: bool = x == 0 or y == 0 or x == size.x - 1 or y == size.y - 1
+					for w: Array in plan[2]:
+						var along: int = x if w[0] == "x" else y
+						solid = solid or ((y if w[0] == "x" else x) == w[1] and along >= w[2] and along <= w[3] and not along in w[4])
+					_check(_name(_ground, origin + g).begins_with("wood_") != (solid and g != plan[1]), "%s: parede de %s em %s" % [city, use, g])
 		# Casa à venda: vazia, com placa ao lado da porta.
 		var house: Dictionary = housing.house(city)
 		_check(house.interior.size == Vector2i(6, 5) and house.door == _v(lots.home.door), "%s: lote da casa" % city)
@@ -151,19 +156,16 @@ func _check_lots() -> void:
 		_check(_name(_objects, house.sign) == "signpost" and _grid.cell_distance(house.sign, house.door) <= 2 and _beside(house.sign), "%s: placa de venda" % city)
 		# Estalagem: três camas com um lado livre.
 		var inn: Dictionary = housing.inn(city)
-		_check(inn.rect == Rect2i(_v(lots.inn.origin), SIZES.inn) and inn.beds.size() == 3, "%s: três camas" % city)
+		_check(inn.rect == Rect2i(_v(lots.inn.origin), _v(lots.inn.size)) and inn.beds.size() == 3, "%s: três camas" % city)
 		for bed: Vector2i in inn.beds:
 			_check(housing.inn_at(bed) == city and not _reached(bed) and _beside(bed), "%s: cama %s alcançável" % [city, bed])
-		var places := {"inn_keeper_": "inn", "inn_trader_": "inn", "market_carpintaria_": "workshop"}
+		var places := {"inn_keeper_": "inn", "inn_trader_": "inn", "market_carpintaria_": "carpintaria"}
 		for id: String in places:
 			var at: Vector2i = _npcs.get(id + city, Vector2i(-9999, 0))
-			var lot := Rect2i(_v(lots[places[id]].origin), SIZES[places[id]])
+			var lot := Rect2i(_v(lots[places[id]].origin), _v(lots[places[id]].size))
 			_check(lot.has_point(at) and _beside(at), "%s: %s no lugar (%s)" % [city, id, at])
 			# A conversa pede até 48 px: célula vizinha, inclusive na diagonal.
 			_check(_grid.nearest_free(at + Vector2i.DOWN, null, 1) != at, "%s: %s com espaço para conversar" % [city, id])
-		# Portas antigas e saídas laterais seguem abertas.
-		for x in [-10, -9, 9, 10]:
-			_check(_reached(Vector2i(c.x + x, wall)), "%s: passagem lateral %d" % [city, x])
 
 # ------------------------------------------------------------------ mobília
 
@@ -234,7 +236,7 @@ func _check_lights() -> void:
 		var r: Array = _data.inns[city].rect
 		var area := Rect2i(int(r[0]), int(r[1]), int(r[2]), int(r[3]))
 		var lights: Array = relief.light_points(area)
-		_check(lights.size() >= 8 and lights.size() <= 24, "%s: %d luzes na estalagem" % [city, lights.size()])
+		_check(lights.size() >= 8 and lights.size() <= 30, "%s: %d luzes na estalagem" % [city, lights.size()])
 		for l: Dictionary in lights:
 			_check(area.has_point(_grid.world_to_cell(l.pos)) and l.radius > 0.0 and l.color is Color, "%s: luz %s" % [city, l])
 

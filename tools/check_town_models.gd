@@ -59,7 +59,7 @@ func _run() -> void:
 
 func _check_north_gate() -> void:
 	var grid := _g("Grid")
-	var gate := Vector2i(0, -23)
+	var gate := Vector2i(0, -38)
 	var player := _player()
 	player.global_position = grid.cell_to_world(gate)
 	player.grid_sync()
@@ -72,7 +72,7 @@ func _check_north_gate() -> void:
 		var route: Array = grid.find_path(gate, cell, null, true)
 		_check(not route.is_empty() and route.back() == cell, "clareira acessível para " + id)
 		spawner.update_activity()
-	var road := Vector2i(10, -40)
+	var road := Vector2i(10, -41)
 	var trail: Array = grid.find_path(gate, road, null, true)
 	_check(not trail.is_empty() and trail.back() == road and trail.size() <= 32, "saída até a estrada norte")
 	for i in 60:

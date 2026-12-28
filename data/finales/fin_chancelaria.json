@@ -401,12 +401,12 @@
 	],
 	"entrance": {
 		"cell": [
-			128,
-			190
+			149,
+			199
 		],
 		"back": [
-			129,
-			190
+			150,
+			199
 		],
 		"gate": "past:final_court_solmorto:2",
 		"prompt": "E para descer à Chancelaria",

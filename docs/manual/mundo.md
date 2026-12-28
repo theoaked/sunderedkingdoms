@@ -1,6 +1,6 @@
 # Mundo, viagens e masmorras
 
-O mundo dos **Reinos Partidos** é um mapa contínuo de 900 × 600 tiles, com cinco
+O mundo dos **Reinos Partidos** é um mapa contínuo de 993 × 661 tiles, com cinco
 biomas, cinco cidades, 17 vilarejos e 13 masmorras.
 
 ```
@@ -96,17 +96,17 @@ ou vila, nem com a sua vida abaixo da metade.
 |---|---|---|---|---|
 | Cripta | Floresta | Noroeste do Bastião | 5–7 → 7–9 | Guerreiro Esqueleto (12–14) |
 | Caverna | Floresta | Nordeste do Bastião | 12–13 → 13–16 | Necromante (20–22) |
-| Toca das Raízes | Floresta | (−135, −53) | 12–16 → 15–19 | Raiz-Mãe Apodrecida (20) |
-| Mina dos Anões Perdidos | Floresta | (113, 49) | 14–18 → 17–21 | Capataz Pedra-Negra (22) |
-| Catacumbas de Altarrubra | Planícies | (286, 40) | 24–28 → 27–32 | Bispo Ossudo de Altarrubra (33) |
-| Forte dos Bandidos | Planícies | (540, 120) | 26–30 → 29–34 | Barão Corvo, Senhor dos Bandidos (35) |
-| Farol Afogado | Planícies | (648, 0) | 33–37 → 36–40 | Capitão Afogado (42) |
-| Tumba do Rei Sem Nome | Deserto | (210, 229) | 34–40 → 39–46 | O Rei Sem Nome (48) |
-| Ninho das Escorpiãs | Deserto | (−30, 197) | 40–45 → 44–50 | Rainha Escorpiã (52) |
-| Cripta Congelada | Neve | (60, −273) | 68–72 → 71–76 | Arquilich Gélido (78) |
-| Caverna do Wyrm Branco | Neve | (270, −267) | 69–74 → 73–78 | Wyrm Branco (80) |
-| Coração da Cratera | Cataclismo | (585, −200) | 92–96 → 95–99 | Coração da Estrela Caída (100) |
-| Abismo de Cinzas | Cataclismo | (543, −240) | 88–93 → 92–97 | Arauto das Cinzas (100) |
+| Toca das Raízes | Floresta | (−145, −68) | 12–16 → 15–19 | Raiz-Mãe Apodrecida (20) |
+| Mina dos Anões Perdidos | Floresta | (132, 59) | 14–18 → 17–21 | Capataz Pedra-Negra (22) |
+| Catacumbas de Altarrubra | Planícies | (305, 50) | 24–28 → 27–32 | Bispo Ossudo de Altarrubra (33) |
+| Forte dos Bandidos | Planícies | (591, 148) | 26–30 → 29–34 | Barão Corvo, Senhor dos Bandidos (35) |
+| Farol Afogado | Planícies | (731, 0) | 33–37 → 36–40 | Capitão Afogado (42) |
+| Tumba do Rei Sem Nome | Deserto | (261, 257) | 34–40 → 39–46 | O Rei Sem Nome (48) |
+| Ninho das Escorpiãs | Deserto | (−38, 218) | 40–45 → 44–50 | Rainha Escorpiã (52) |
+| Cripta Congelada | Neve | (79, −306) | 68–72 → 71–76 | Arquilich Gélido (78) |
+| Caverna do Wyrm Branco | Neve | (321, −300) | 69–74 → 73–78 | Wyrm Branco (80) |
+| Coração da Cratera | Cataclismo | (636, −215) | 92–96 → 95–99 | Coração da Estrela Caída (100) |
+| Abismo de Cinzas | Cataclismo | (594, −267) | 88–93 → 92–97 | Arauto das Cinzas (100) |
 
 "Célula" é a posição da entrada no mundo: o Bastião é (0, 0), leste é x positivo e norte é
 y negativo. O nível vai da entrada às partes fundas. Os dez finais das cortes e guildas

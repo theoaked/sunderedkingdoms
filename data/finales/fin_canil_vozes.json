@@ -10,12 +10,12 @@
 	"ambience": "fort",
 	"entrance": {
 		"cell": [
-			1,
-			-29
+			9,
+			-45
 		],
 		"back": [
-			1,
-			-28
+			9,
+			-44
 		],
 		"gate": "past:canil_apitos:1",
 		"prompt": "E para descer ao canil",

@@ -5,7 +5,7 @@ extends "res://tools/check_quest_content.gd"
 ## Godot --headless --path . --script res://tools/check_guarda_palacio.gd -- --save-path=<pasta temporária>/
 
 const ID := "trono_7"
-const DOOR := Vector2i(304, -15)
+const DOOR := Vector2i(329, -30)
 
 func _file() -> String:
 	return "trono"
@@ -50,7 +50,7 @@ func _play(id: String) -> void:
 		_expect(fight.alive() == 2 and fight.is_shielded(), "fase %d: dois guardas e escudo" % n)
 		for m: Variant in fight.minions:
 			if is_instance_valid(m):
-				_expect(grid.cell_of(m) != Vector2i(299, -18), "fase %d: guarda preso no canto" % n)
+				_expect([Vector2i.UP, Vector2i.DOWN, Vector2i.LEFT, Vector2i.RIGHT].any(func(d: Vector2i) -> bool: return grid.is_walkable(grid.cell_of(m) + d)), "fase %d: guarda preso" % n)
 		if n == 1:
 			# Um só guarda no chão não basta.
 			_slay([fight.minions.filter(func(m: Variant) -> bool: return is_instance_valid(m) and not m._dying)[0]])

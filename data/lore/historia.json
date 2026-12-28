@@ -3,7 +3,7 @@
 		"title": "Houve uma guerra por uma vala",
 		"category": "historia",
 		"place": "Estrada do Moinho",
-		"cell": [395, -21],
+		"cell": [446, -31],
 		"kind": "tablet",
 		"verb": "Ler",
 		"lines": [
@@ -16,7 +16,7 @@
 		"title": "Seis pás",
 		"category": "historia",
 		"place": "Estrada do Moinho",
-		"cell": [403, -25],
+		"cell": [454, -36],
 		"kind": "shovels",
 		"verb": "Examinar",
 		"lines": [
@@ -29,7 +29,7 @@
 		"title": "A guarda dos netos",
 		"category": "historia",
 		"place": "Estrada do Moinho",
-		"cell": [435, -6],
+		"cell": [486, -9],
 		"kind": "campfire",
 		"verb": "Examinar",
 		"lines": [
@@ -42,7 +42,7 @@
 		"title": "Como era redondo o mundo",
 		"category": "historia",
 		"place": "Borda da cratera",
-		"cell": [515, -186],
+		"cell": [566, -201],
 		"kind": "tablet",
 		"verb": "Ler",
 		"lines": [
@@ -55,7 +55,7 @@
 		"title": "Uma hora a mais de sol",
 		"category": "historia",
 		"place": "Encosta de Magmord",
-		"cell": [548, -188],
+		"cell": [599, -203],
 		"kind": "oven",
 		"verb": "Examinar",
 		"lines": [
@@ -68,7 +68,7 @@
 		"title": "Porta sem casa",
 		"category": "historia",
 		"place": "Coração da cratera",
-		"cell": [563, -208],
+		"cell": [614, -225],
 		"kind": "door",
 		"verb": "Examinar",
 		"lines": [
@@ -81,7 +81,7 @@
 		"title": "Contrato de aprendizagem",
 		"category": "historia",
 		"place": "Passagem das Cinzas",
-		"cell": [508, -195],
+		"cell": [559, -210],
 		"kind": "book",
 		"verb": "Ler",
 		"lines": [
@@ -94,7 +94,7 @@
 		"title": "Quem atirou a pedra",
 		"category": "historia",
 		"place": "Passagem das Cinzas",
-		"cell": [518, -206],
+		"cell": [569, -223],
 		"kind": "bench",
 		"verb": "Sentar",
 		"lines": [
@@ -107,7 +107,7 @@
 		"title": "Duas sombras",
 		"category": "historia",
 		"place": "Estrada de Valgelo",
-		"cell": [316, -193],
+		"cell": [374, -208],
 		"kind": "cairn",
 		"verb": "Examinar",
 		"lines": [
@@ -120,7 +120,7 @@
 		"title": "Vela sem dia",
 		"category": "historia",
 		"place": "Cruz das Viúvas",
-		"cell": [466, 53],
+		"cell": [517, 63],
 		"kind": "candles",
 		"verb": "Examinar",
 		"lines": [
@@ -133,7 +133,7 @@
 		"title": "A fivela",
 		"category": "historia",
 		"place": "Campo dos Ossos",
-		"cell": [559, 199],
+		"cell": [610, 239],
 		"kind": "bones",
 		"verb": "Examinar",
 		"lines": [
@@ -146,7 +146,7 @@
 		"title": "A moça do telhado",
 		"category": "historia",
 		"place": "Estrada de Lenhafria",
-		"cell": [-69, 40],
+		"cell": [-79, 50],
 		"kind": "tablet",
 		"verb": "Ler",
 		"lines": [
@@ -159,7 +159,7 @@
 		"title": "Antes que o sino terminasse",
 		"category": "historia",
 		"place": "Estrada de Vau Sereno",
-		"cell": [370, -125],
+		"cell": [421, -140],
 		"kind": "bell",
 		"verb": "Examinar",
 		"lines": [
@@ -172,7 +172,7 @@
 		"title": "O rosto na moeda",
 		"category": "historia",
 		"place": "Estrada da Vila Escorpião",
-		"cell": [330, 186],
+		"cell": [393, 202],
 		"kind": "crate",
 		"verb": "Examinar",
 		"lines": [

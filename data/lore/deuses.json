@@ -3,7 +3,7 @@
 		"title": "A tenaz do cego",
 		"category": "deuses",
 		"place": "Estrada da Mina dos Anões",
-		"cell": [102, 57],
+		"cell": [121, 67],
 		"kind": "anvil",
 		"verb": "Examinar",
 		"lines": [
@@ -16,7 +16,7 @@
 		"title": "O martelo na soleira",
 		"category": "deuses",
 		"place": "Estrada de Fortefrio",
-		"cell": [73, -196],
+		"cell": [92, -211],
 		"kind": "ore",
 		"verb": "Examinar",
 		"lines": [
@@ -29,7 +29,7 @@
 		"title": "A pedra dos erros",
 		"category": "deuses",
 		"place": "Borda da cratera",
-		"cell": [530, -168],
+		"cell": [580, -184],
 		"kind": "tablet",
 		"verb": "Ler",
 		"lines": [
@@ -42,7 +42,7 @@
 		"title": "A primeira fornada",
 		"category": "deuses",
 		"place": "Estrada de Trigal Cinzento",
-		"cell": [241, -70],
+		"cell": [260, -85],
 		"kind": "oven",
 		"verb": "Olhar dentro",
 		"lines": [
@@ -55,7 +55,7 @@
 		"title": "De quem é a oferenda",
 		"category": "deuses",
 		"place": "Estrada de Solmorto",
-		"cell": [79, 99],
+		"cell": [98, 109],
 		"kind": "basin",
 		"verb": "Examinar",
 		"lines": [
@@ -68,7 +68,7 @@
 		"title": "Regra dos leitos",
 		"category": "deuses",
 		"place": "Estrada de Ponte Quebrada",
-		"cell": [267, 30],
+		"cell": [286, 40],
 		"kind": "tablet",
 		"verb": "Ler",
 		"lines": [
@@ -81,7 +81,7 @@
 		"title": "Licença para voltar",
 		"category": "deuses",
 		"place": "Campo dos Ossos",
-		"cell": [542, 189],
+		"cell": [593, 229],
 		"kind": "brazier",
 		"verb": "Examinar",
 		"lines": [
@@ -94,7 +94,7 @@
 		"title": "As piras longe do poço",
 		"category": "deuses",
 		"place": "Estrada de Poço Amargo",
-		"cell": [-31, 161],
+		"cell": [-40, 171],
 		"kind": "tablet",
 		"verb": "Ler",
 		"lines": [
@@ -107,7 +107,7 @@
 		"title": "Quem está chamando",
 		"category": "deuses",
 		"place": "Entrada das Catacumbas",
-		"cell": [298, 46],
+		"cell": [318, 56],
 		"kind": "candles",
 		"verb": "Examinar",
 		"lines": [
@@ -120,7 +120,7 @@
 		"title": "O marco das testemunhas",
 		"category": "deuses",
 		"place": "Estrada da Cruz das Viúvas",
-		"cell": [420, 48],
+		"cell": [471, 58],
 		"kind": "tablet",
 		"verb": "Ler",
 		"lines": [
@@ -133,7 +133,7 @@
 		"title": "Elmos no chão",
 		"category": "deuses",
 		"place": "Estrada do Forte",
-		"cell": [528, 112],
+		"cell": [579, 136],
 		"kind": "banner",
 		"verb": "Examinar",
 		"lines": [
@@ -146,7 +146,7 @@
 		"title": "O preço de uma manhã",
 		"category": "deuses",
 		"place": "Estrada do Porto",
-		"cell": [546, 17],
+		"cell": [597, 23],
 		"kind": "book",
 		"verb": "Ler",
 		"lines": [
@@ -159,7 +159,7 @@
 		"title": "O sinal sem legenda",
 		"category": "deuses",
 		"place": "Costa da bruma",
-		"cell": [628, 45],
+		"cell": [697, 55],
 		"kind": "notice",
 		"verb": "Ler",
 		"lines": [
@@ -172,7 +172,7 @@
 		"title": "A voz dos lenhadores",
 		"category": "deuses",
 		"place": "Trilha dos Corvos",
-		"cell": [-72, -66],
+		"cell": [-82, -81],
 		"kind": "totem",
 		"verb": "Examinar",
 		"lines": [
@@ -185,7 +185,7 @@
 		"title": "De próprio punho",
 		"category": "deuses",
 		"place": "Estrada da Aldeia do Musgo",
-		"cell": [48, -48],
+		"cell": [67, -63],
 		"kind": "tablet",
 		"verb": "Ler",
 		"lines": [
@@ -198,7 +198,7 @@
 		"title": "O espaço raspado",
 		"category": "deuses",
 		"place": "Estrada de Altarrubra",
-		"cell": [294, 5],
+		"cell": [310, 7],
 		"kind": "letters",
 		"verb": "Ler",
 		"lines": [
@@ -211,7 +211,7 @@
 		"title": "Três maneiras de guardar",
 		"category": "deuses",
 		"place": "Estrada de Duna Partida",
-		"cell": [220, 214],
+		"cell": [271, 239],
 		"kind": "idol",
 		"verb": "Examinar",
 		"lines": [
@@ -224,7 +224,7 @@
 		"title": "Um lugar para deitar",
 		"category": "deuses",
 		"place": "Estrada de Lareira Velha",
-		"cell": [219, -193],
+		"cell": [270, -208],
 		"kind": "bench",
 		"verb": "Deitar",
 		"lines": [
@@ -237,7 +237,7 @@
 		"title": "A soma dos Oito",
 		"category": "deuses",
 		"place": "Santuário de Kaelor",
-		"cell": [356, -67],
+		"cell": [407, -82],
 		"kind": "book",
 		"verb": "Ler",
 		"lines": [
@@ -251,7 +251,7 @@
 		"title": "Estimado e temido",
 		"category": "deuses",
 		"place": "Estrada de Trigal Cinzento",
-		"cell": [287, -29],
+		"cell": [306, -42],
 		"kind": "tablet",
 		"verb": "Ler",
 		"lines": [
@@ -264,7 +264,7 @@
 		"title": "Antes que a noite acabe",
 		"category": "deuses",
 		"place": "Estrada da Aldeia da Nevasca",
-		"cell": [5, -147],
+		"cell": [10, -162],
 		"kind": "candles",
 		"verb": "Examinar",
 		"lines": [
@@ -277,7 +277,7 @@
 		"title": "O altar de nove lados",
 		"category": "deuses",
 		"place": "Planície ao sul de Trigal",
-		"cell": [232, -38],
+		"cell": [251, -53],
 		"kind": "nine_altar",
 		"verb": "Examinar",
 		"lines": [
@@ -290,7 +290,7 @@
 		"title": "A conta das crianças",
 		"category": "deuses",
 		"place": "Estrada do Moinho do Enforcado",
-		"cell": [464, -44],
+		"cell": [515, -59],
 		"kind": "hopscotch",
 		"verb": "Examinar",
 		"lines": [
@@ -303,7 +303,7 @@
 		"title": "Edital da Inquisição dos Oito",
 		"category": "deuses",
 		"place": "Estrada de Vau Sereno",
-		"cell": [353, -77],
+		"cell": [404, -92],
 		"kind": "notice",
 		"verb": "Ler",
 		"lines": [

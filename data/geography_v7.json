@@ -1,0 +1,86 @@
+{
+ "_doc": "Geografia do overworld de 900x600 (saves ate a versao 7) e onde cada lugar ficou depois que as cidades cresceram. Fora das ancoras vale o stretch de world_layout.json. homes = quanto andou a casa a venda de cada cidade. NAO regenerar.",
+ "origin": [
+  -165,
+  -307
+ ],
+ "size": [
+  900,
+  600
+ ],
+ "new_origin": [
+  -175,
+  -340
+ ],
+ "new_size": [
+  993,
+  661
+ ],
+ "homes": {
+  "bastiao": [
+   2,
+   7
+  ],
+  "altarrubra": [
+   33,
+   0
+  ],
+  "porto_bruma": [
+   65,
+   25
+  ],
+  "solmorto": [
+   33,
+   25
+  ],
+  "fortefrio": [
+   33,
+   -18
+  ]
+ },
+ "arrivals": [],
+ "anchors": [
+  {"id": "bastiao", "old": [0, 0], "rect": [-1, -1, 3, 3], "new": [0, 0]},
+  {"id": "musgo", "old": [105, -107], "rect": [90, -116, 31, 19], "new": [124, -122]},
+  {"id": "corvos", "old": [-112, -93], "rect": [-127, -102, 31, 19], "new": [-122, -108]},
+  {"id": "lenhafria", "old": [-105, 87], "rect": [-120, 78, 31, 19], "new": [-115, 97]},
+  {"id": "altarrubra", "old": [330, -7], "rect": [329, -8, 3, 3], "new": [361, -10]},
+  {"id": "porto_bruma", "old": [623, 93], "rect": [622, 92, 3, 3], "new": [686, 115]},
+  {"id": "trigal", "old": [210, -107], "rect": [195, -116, 31, 19], "new": [229, -122]},
+  {"id": "vau_sereno", "old": [383, -107], "rect": [368, -116, 31, 19], "new": [434, -122]},
+  {"id": "moinho", "old": [495, -40], "rect": [480, -49, 31, 19], "new": [546, -55]},
+  {"id": "ponte", "old": [233, 80], "rect": [218, 71, 31, 19], "new": [252, 90]},
+  {"id": "cruz", "old": [465, 60], "rect": [450, 51, 31, 19], "new": [516, 70]},
+  {"id": "campo_ossos", "old": [555, 200], "rect": [540, 191, 31, 19], "new": [606, 240]},
+  {"id": "solmorto", "old": [158, 200], "rect": [157, 199, 3, 3], "new": [189, 222]},
+  {"id": "poco", "old": [-75, 160], "rect": [-90, 151, 31, 19], "new": [-85, 170]},
+  {"id": "oasis", "old": [23, 233], "rect": [8, 224, 31, 19], "new": [42, 261]},
+  {"id": "duna", "old": [285, 233], "rect": [270, 224, 31, 19], "new": [336, 261]},
+  {"id": "escorpiao", "old": [390, 160], "rect": [375, 151, 31, 19], "new": [473, 170]},
+  {"id": "pedra_sol", "old": [60, 160], "rect": [45, 151, 31, 19], "new": [79, 170]},
+  {"id": "fortefrio", "old": [158, -227], "rect": [157, -228, 3, 3], "new": [189, -248]},
+  {"id": "valgelo", "old": [390, -240], "rect": [373, -254, 35, 29], "new": [473, -267]},
+  {"id": "pinhal", "old": [-75, -253], "rect": [-90, -262, 31, 19], "new": [-85, -286]},
+  {"id": "nevasca", "old": [-15, -167], "rect": [-30, -176, 31, 19], "new": [-19, -182]},
+  {"id": "lareira", "old": [285, -167], "rect": [270, -176, 31, 19], "new": [336, -182]},
+  {"id": "camp_presa_rubra", "old": [-52, -113], "rect": [-59, -120, 15, 15], "new": [-62, -128]},
+  {"id": "camp_toco_podre", "old": [90, 93], "rect": [83, 86, 15, 15], "new": [109, 103]},
+  {"id": "camp_uivos", "old": [120, -47], "rect": [113, -54, 15, 15], "new": [139, -62]},
+  {"id": "camp_chacais", "old": [-105, 233], "rect": [-112, 226, 15, 15], "new": [-115, 261]},
+  {"id": "camp_lua_seca", "old": [270, 153], "rect": [263, 146, 15, 15], "new": [321, 163]},
+  {"id": "camp_cranio", "old": [428, 240], "rect": [421, 233, 15, 15], "new": [507, 268]},
+  {"id": "dg_raizes", "old": [-135, -53], "rect": [-139, -57, 9, 9], "new": [-145, -68]},
+  {"id": "dg_mina", "old": [113, 49], "rect": [109, 45, 9, 9], "new": [132, 59]},
+  {"id": "dg_catacumbas", "old": [286, 40], "rect": [282, 36, 9, 9], "new": [305, 50]},
+  {"id": "dg_forte", "old": [540, 120], "rect": [536, 116, 9, 9], "new": [591, 148]},
+  {"id": "dg_farol", "old": [648, 0], "rect": [644, -4, 9, 9], "new": [731, 0]},
+  {"id": "dg_tumba", "old": [210, 229], "rect": [206, 225, 9, 9], "new": [261, 257]},
+  {"id": "dg_ninho", "old": [-30, 197], "rect": [-34, 193, 9, 9], "new": [-38, 218]},
+  {"id": "dg_cripta_gelo", "old": [60, -273], "rect": [56, -277, 9, 9], "new": [79, -306]},
+  {"id": "dg_wyrm", "old": [270, -267], "rect": [266, -271, 9, 9], "new": [321, -300]},
+  {"id": "dg_coracao", "old": [585, -200], "rect": [581, -204, 9, 9], "new": [636, -215]},
+  {"id": "dg_abismo", "old": [543, -240], "rect": [539, -244, 9, 9], "new": [594, -267]},
+  {"id": "land_enseada", "old": [332, 258], "rect": [328, 254, 9, 9], "new": [398, 286]},
+  {"id": "land_cabo_gelado", "old": [695, -272], "rect": [691, -276, 9, 9], "new": [778, -305]}
+ ]
+}

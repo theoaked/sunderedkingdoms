@@ -9,7 +9,7 @@ const WORLD := "overworld"
 const HOME := "bastiao"
 const KINDS := ["city", "port", "village"]
 ## Entradas da Cripta e da Caverna, fixas em build_overworld.gd.
-const OLD_ENTRANCES := {"crypt": Vector2i(-30, -23), "cave": Vector2i(40, -31)}
+const OLD_ENTRANCES := {"crypt": Vector2i(-40, -47), "cave": Vector2i(63, -48)}
 
 static var _places: Array = Lang.cache([])  # {id, name, cell}
 static var _entrances: Dictionary = {}

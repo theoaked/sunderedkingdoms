@@ -4,84 +4,84 @@
 		"name": "Devota Constance",
 		"look": "mundo_devota",
 		"dialogue": "vau_constanca_greet",
-		"cell": [384, -112]
+		"cell": [435, -127]
 	},
 	"vau_fausto": {
 		"npc": "vau_fausto",
 		"name": "Examinador Foster",
 		"look": "mundo_examinador",
 		"dialogue": "vau_fausto_greet",
-		"cell": [376, -100]
+		"cell": [427, -115]
 	},
 	"vau_brites": {
 		"npc": "vau_brites",
 		"name": "Examinadora Bridget",
 		"look": "mundo_examinadora",
 		"dialogue": "vau_brites_greet",
-		"cell": [382, -101]
+		"cell": [433, -116]
 	},
 	"vau_simao": {
 		"npc": "vau_simao",
 		"name": "Papeleiro Simon",
 		"look": "mundo_papeleiro",
 		"dialogue": "vau_simao_greet",
-		"cell": [370, -108]
+		"cell": [421, -123]
 	},
 	"vau_teofilo": {
 		"npc": "vau_teofilo",
 		"name": "Theophilus da Caixa",
 		"look": "mundo_caixa",
 		"dialogue": "vau_teofilo_greet",
-		"cell": [396, -108]
+		"cell": [447, -123]
 	},
 	"ponte_venancio": {
 		"npc": "ponte_venancio",
 		"name": "Banqueiro Vincent",
 		"look": "mundo_banqueiro",
 		"dialogue": "ponte_venancio_greet",
-		"cell": [237, 81]
+		"cell": [256, 91]
 	},
 	"cruz_emerencia": {
 		"npc": "cruz_emerencia",
 		"name": "Costureira Emmeline",
 		"look": "mundo_costureira",
 		"dialogue": "cruz_emerencia_greet",
-		"cell": [469, 61]
+		"cell": [520, 71]
 	},
 	"ossos_plinio": {
 		"npc": "ossos_plinio",
 		"name": "Escrivão Pliny",
 		"look": "mundo_escrivao",
 		"dialogue": "ossos_plinio_greet",
-		"cell": [562, 201]
+		"cell": [613, 241]
 	},
 	"kaelor_eusebio": {
 		"npc": "kaelor_eusebio",
 		"name": "Monge Eustace",
 		"look": "mundo_monge",
 		"dialogue": "kaelor_eusebio_greet",
-		"cell": [353, -63]
+		"cell": [404, -78]
 	},
 	"cinzas_baldo": {
 		"npc": "cinzas_baldo",
 		"name": "Guia Baldwin",
 		"look": "mundo_guia",
 		"dialogue": "cinzas_baldo_greet",
-		"cell": [511, -202]
+		"cell": [562, -218]
 	},
 	"uivos_jurema": {
 		"npc": "uivos_jurema",
 		"name": "Intérprete Juniper",
 		"look": "mundo_interprete",
 		"dialogue": "uivos_jurema_greet",
-		"cell": [88, -74]
+		"cell": [107, -89]
 	},
 	"presa_ruca": {
 		"npc": "presa_ruca",
 		"name": "Ruka",
 		"look": "mundo_presa",
 		"dialogue": "presa_ruca_greet",
-		"cell": [-47, -98],
+		"cell": [-57, -113],
 		"when": {
 			"any": [
 				"active:mundo_tres_nomes",
@@ -94,7 +94,7 @@
 		"name": "Vó Casca",
 		"look": "mundo_toco",
 		"dialogue": "toco_casca_greet",
-		"cell": [79, 78],
+		"cell": [98, 88],
 		"when": {
 			"any": [
 				"active:mundo_tres_nomes",
@@ -107,7 +107,7 @@
 		"name": "Três-Dedos",
 		"look": "mundo_uivos",
 		"dialogue": "uivos_acertador_greet",
-		"cell": [104, -49],
+		"cell": [123, -64],
 		"when": {
 			"any": [
 				"active:mundo_tres_nomes",
@@ -120,7 +120,7 @@
 		"name": "Anciã Morga, do Crânio Branco",
 		"look": "cranio_ancia",
 		"dialogue": "cranio_ancia_greet",
-		"cell": [406, 205],
+		"cell": [489, 228],
 		"when": ["done:escorpiao_white_skull", {"any": ["!past:final_guilda_solmorto:10", "!choice:final_guilda_solmorto:limite"]}]
 	}
 }

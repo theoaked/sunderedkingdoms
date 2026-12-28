@@ -3,7 +3,7 @@
 		"title": "Dois sinos",
 		"category": "costumes",
 		"place": "Moinho do Enforcado",
-		"cell": [519, -23],
+		"cell": [570, -33],
 		"kind": "bell",
 		"verb": "Examinar",
 		"lines": [
@@ -16,7 +16,7 @@
 		"title": "Quem ergue a carroça",
 		"category": "costumes",
 		"place": "Estrada do Porto",
-		"cell": [505, 61],
+		"cell": [556, 71],
 		"kind": "wreck",
 		"verb": "Examinar",
 		"lines": [
@@ -29,7 +29,7 @@
 		"title": "Fogo de mão, só lá fora",
 		"category": "costumes",
 		"place": "Estrada de Trigal Cinzento",
-		"cell": [210, -97],
+		"cell": [229, -112],
 		"kind": "sacks",
 		"verb": "Ler o aviso",
 		"lines": [
@@ -42,7 +42,7 @@
 		"title": "O vento não costura",
 		"category": "costumes",
 		"place": "Costa do Porto da Bruma",
-		"cell": [585, 79],
+		"cell": [635, 95],
 		"kind": "net",
 		"verb": "Examinar",
 		"lines": [
@@ -55,7 +55,7 @@
 		"title": "O que o cozinheiro queimou",
 		"category": "costumes",
 		"place": "Trilha dos Corvos",
-		"cell": [-93, -77],
+		"cell": [-103, -92],
 		"kind": "campfire",
 		"verb": "Examinar",
 		"lines": [
@@ -68,7 +68,7 @@
 		"title": "Brasa no bolso",
 		"category": "costumes",
 		"place": "Estrada de Lareira Velha",
-		"cell": [257, -179],
+		"cell": [308, -194],
 		"kind": "brazier",
 		"verb": "Examinar",
 		"lines": [
@@ -81,7 +81,7 @@
 		"title": "O primeiro gole",
 		"category": "costumes",
 		"place": "Estrada de Solmorto",
-		"cell": [116, 178],
+		"cell": [135, 190],
 		"kind": "cups",
 		"verb": "Examinar",
 		"lines": [
@@ -94,7 +94,7 @@
 		"title": "Tire o chapéu",
 		"category": "costumes",
 		"place": "Mata do Musgo",
-		"cell": [93, -92],
+		"cell": [112, -107],
 		"kind": "hat_tree",
 		"verb": "Examinar",
 		"lines": [

@@ -23,8 +23,8 @@
 				"points": [
 					{
 						"cell": [
-							693,
-							63
+							776,
+							73
 						],
 						"label": "Velho pesqueiro",
 						"lines": [
@@ -323,8 +323,8 @@
 				"points": [
 					{
 						"cell": [
-							664,
-							93
+							747,
+							115
 						],
 						"label": "Primeira boia",
 						"lines": [
@@ -333,8 +333,8 @@
 					},
 					{
 						"cell": [
-							681,
-							93
+							764,
+							115
 						],
 						"label": "Boia do baixio",
 						"lines": [
@@ -343,8 +343,8 @@
 					},
 					{
 						"cell": [
-							697,
-							92
+							780,
+							114
 						],
 						"label": "Última boia",
 						"lines": [
@@ -622,8 +622,8 @@
 				"points": [
 					{
 						"cell": [
-							614,
-							73
+							703,
+							96
 						],
 						"label": "Tábua de lições do troll",
 						"lines": [
@@ -655,8 +655,8 @@
 						"id": "irmandade",
 						"label": "Guardar com a Irmandade.",
 						"cell": [
-							618,
-							73
+							712,
+							91
 						],
 						"kind": "book",
 						"verb": "Entregar o registro",
@@ -671,8 +671,8 @@
 						"id": "familias",
 						"label": "Repartir entre as três famílias.",
 						"cell": [
-							650,
-							95
+							733,
+							117
 						],
 						"kind": "letters",
 						"verb": "Repartir as páginas",

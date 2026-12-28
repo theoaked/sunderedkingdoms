@@ -27,14 +27,14 @@
 				"type": "use", "kind": "totem", "verb": "Tirar o arame", "hold": 1.5,
 				"text": "Tire arame do espantalho caído",
 				"points": [
-					{"cell": [213, -119], "label": "Espantalho caído", "lines": ["O arame sai inteiro. O espantalho fica com um braço a menos e a mesma cara."]}
+					{"cell": [232, -134], "label": "Espantalho caído", "lines": ["O arame sai inteiro. O espantalho fica com um braço a menos e a mesma cara."]}
 				]
 			},
 			{
 				"type": "use", "kind": "basin", "verb": "Encher o balde", "hold": 1.5,
 				"text": "Conserte a alça e prove o peso no poço",
 				"points": [
-					{"cell": [216, -109], "label": "Poço da vila", "lines": ["Pontas para dentro, duas voltas em cada orelha do balde. A alça segura. Leah grita da fila que é para encher até a boca."]}
+					{"cell": [235, -124], "label": "Poço da vila", "lines": ["Pontas para dentro, duas voltas em cada orelha do balde. A alça segura. Leah grita da fila que é para encher até a boca."]}
 				]
 			},
 			{
@@ -77,7 +77,7 @@
 				"type": "use", "kind": "ore", "verb": "Bater a ponta", "hold": 1.5,
 				"text": "Bata a ponta do arame com uma pedra",
 				"points": [
-					{"cell": [215, -120], "label": "Pedra ao lado do espantalho", "lines": ["Você bate até a ponta ficar rente à alça. Passa o dedo. Não arranha."]}
+					{"cell": [234, -135], "label": "Pedra ao lado do espantalho", "lines": ["Você bate até a ponta ficar rente à alça. Passa o dedo. Não arranha."]}
 				]
 			}
 		],
@@ -123,10 +123,10 @@
 				"type": "use", "kind": "notice", "verb": "Ler",
 				"text": "Leia o que está pregado na Corte das Espigas",
 				"points": [
-					{"cell": [301, -14], "label": "Edital da regência", "lines": [
+					{"cell": [325, -28], "label": "Edital da regência", "lines": [
 						"“A coroa passa a recolher um quinto da colheita, em lugar de um décimo. As casas cobradoras prestarão contas ao regente.”",
 						"Embaixo, a carvão, alguém escreveu: e o regente, a quem?"]},
-					{"cell": [308, -14], "label": "Proclamação da queda", "lines": [
+					{"cell": [333, -28], "label": "Proclamação da queda", "lines": [
 						"“Stephen, deposto por culto ao Proibido. Nove velas acesas nos aposentos reais. Uma oração copiada de próprio punho. Três testemunhas sob juramento.”",
 						"“O destino do rei será decidido em audiência reservada.” Faz seis semanas que famílias se revezam no portão à espera da carruagem que o levará a julgamento."]}
 				]
@@ -183,7 +183,7 @@
 				"type": "use", "kind": "book", "verb": "Abrir",
 				"text": "Leia a consulta entre as folhas",
 				"points": [
-					{"cell": [338, -14], "label": "Caderno de empréstimos", "lines": [
+					{"cell": [327, -4], "label": "Caderno de empréstimos", "lines": [
 						"“Irmã, o trecho diz que o nono recebia a mesma porção que os demais. Era um deus daqui? Saberia me dizer como se lia o nome dele? Até ontem eu teria jurado que sempre foram oito.”",
 						"Abaixo, quatro linhas copiadas. A primeira registra o pagamento de dois oleiros. A última desconta do preço três lâmpadas que chegaram quebradas. São as mesmas quatro linhas que a proclamação chama de oração."]}
 				]
@@ -240,9 +240,9 @@
 				"type": "use", "kind": "letters", "verb": "Ler",
 				"text": "Leia a proposta e a resposta do rei",
 				"points": [
-					{"cell": [490, -47], "label": "Proposta das três casas", "lines": [
+					{"cell": [541, -62], "label": "Proposta das três casas", "lines": [
 						"Duas horas a mais nos campos senhoriais, sem aumento da paga. Um quinto da colheita, em lugar de um décimo. Durante cinco anos, as casas que cobram reteriam metade do arrecadado. Três selos de cera."]},
-					{"cell": [488, -47], "label": "Resposta de Stephen", "lines": [
+					{"cell": [539, -62], "label": "Resposta de Stephen", "lines": [
 						"“Recuso os dois artigos. A cidade receberá o mesmo trigo. Os senhores ficarão com um décimo do grão e com as duas horas que um homem tem para lavrar a própria terra. Devolvam-me esta proposta quando algum dos senhores se dispuser a cumprir a jornada.”",
 						"A data é de oito dias antes da deposição."]}
 				]
@@ -259,7 +259,7 @@
 			{
 				"type": "defend", "kind": "sacks", "label": "Sacos de farinha", "verb": "Barrar a porta",
 				"text": "Defenda o moinho dos homens do conde",
-				"cell": [494, -42], "radius": 9,
+				"cell": [545, -57], "radius": 9,
 				"waves": [
 					[{"mob": "bandit", "name": "Capanga do conde", "count": 2}],
 					[{"mob": "bandit", "name": "Capanga do conde", "count": 3}]
@@ -318,8 +318,8 @@
 				"type": "use", "kind": "book", "verb": "Conferir",
 				"text": "Confira o livro de rondas e os recibos",
 				"points": [
-					{"cell": [321, -27], "label": "Livro de rondas", "lines": ["Os dois guardas de celeiro, na escolta de uma carroça de sementes. A mesma noite das nove velas."]},
-					{"cell": [327, -27], "label": "Recibos da carroça", "kind": "letters", "lines": ["Um recibo de cada ponta da viagem. Na hora em que juram ter visto o rei acender as velas, os dois assinavam a entrega em Trigal Cinzento, a horas do palácio."]}
+					{"cell": [336, -4], "label": "Livro de rondas", "lines": ["Os dois guardas de celeiro, na escolta de uma carroça de sementes. A mesma noite das nove velas."]},
+					{"cell": [340, -4], "label": "Recibos da carroça", "kind": "letters", "lines": ["Um recibo de cada ponta da viagem. Na hora em que juram ter visto o rei acender as velas, os dois assinavam a entrega em Trigal Cinzento, a horas do palácio."]}
 				]
 			},
 			{
@@ -383,10 +383,10 @@
 				"type": "use", "kind": "candles", "verb": "Examinar",
 				"text": "Procure as despesas com cera",
 				"points": [
-					{"cell": [340, -14], "label": "Conta do funeral de um barão", "lines": [
+					{"cell": [329, -4], "label": "Conta do funeral de um barão", "lines": [
 						"Dobrado dentro da conta, um maço de instruções. Três versões da história das velas, com pausas marcadas onde o depoente deve parecer constrangido.",
 						"A cera no pé de cada folha tem a marca de uma das três casas. Dawn guarda a impressão dos mesmos selos."]},
-					{"cell": [337, -14], "label": "Ordem de pagamento", "kind": "letters", "lines": [
+					{"cell": [330, -1], "label": "Ordem de pagamento", "kind": "letters", "lines": [
 						"Aos dois guardas, o perdão das dívidas de família.",
 						"Na margem, na letra de Bertram: “À criada basta dizer que temos a mulher dele. Mande que anunciem a prisão da rainha antes de a moça entrar.”"]}
 				]
@@ -500,7 +500,7 @@
 			},
 			{
 				"type": "boss", "mob": "final_escudo_palacio", "name": "Primeiro-escudo do Palácio", "level": 24,
-				"cell": [304, -17], "radius": 7, "memory": false, "fight": "res://scripts/finales/guarda_palacio.gd",
+				"cell": [329, -33], "radius": 7, "memory": false, "fight": "res://scripts/finales/guarda_palacio.gd",
 				"text": "Resista à guarda. Vá às casas douradas ou derrube os guardas"
 			},
 			{
@@ -534,7 +534,7 @@
 				"type": "use", "kind": "grave", "verb": "Erguer a laje", "hold": 2,
 				"text": "Procure sob as lajes da antiga carvoaria",
 				"points": [
-					{"cell": [310, -25], "label": "Lajes da carvoaria", "lines": ["Debaixo da terceira laje, carvão miúdo e um manto. No indicador, um anel largo demais, apertado com duas voltas de linha azul."]}
+					{"cell": [341, -33], "label": "Lajes da carvoaria", "lines": ["Debaixo da terceira laje, carvão miúdo e um manto. No indicador, um anel largo demais, apertado com duas voltas de linha azul."]}
 				]
 			},
 			{
@@ -589,8 +589,8 @@
 				"type": "use", "kind": "oven", "verb": "Cuidar do jantar", "hold": 1.5,
 				"text": "Cuide do jantar no lugar de Leah",
 				"points": [
-					{"cell": [216, -115], "label": "Forno de Trigal", "lines": ["O velho bate com a colher na tigela. Dahlia se levanta por hábito, anda até o meio do caminho e volta. Pede que hoje você cuide do jantar."]},
-					{"cell": [219, -115], "label": "Tigela do velho", "kind": "plates", "lines": ["Você amassa a parte dele com as costas da colher. Ele prova. “Falta sal”, diz, e come tudo."]}
+					{"cell": [235, -130], "label": "Forno de Trigal", "lines": ["O velho bate com a colher na tigela. Dahlia se levanta por hábito, anda até o meio do caminho e volta. Pede que hoje você cuide do jantar."]},
+					{"cell": [238, -130], "label": "Tigela do velho", "kind": "plates", "lines": ["Você amassa a parte dele com as costas da colher. Ele prova. “Falta sal”, diz, e come tudo."]}
 				]
 			},
 			{
@@ -615,7 +615,7 @@
 			{
 				"type": "escort", "npc": "altarrubra_lia", "name": "Dahlia",
 				"text": "Entre com Dahlia na cidade, a pé",
-				"cell": [288, -7], "to": [304, -13], "radius": 3,
+				"cell": [307, -10], "to": [329, -27], "radius": 3,
 				"verb": "Caminhar com ela",
 				"start": "O povo abre caminho para uma carruagem vazia. Dahlia já passou, a pé, entre os que entram para o primeiro turno."
 			}

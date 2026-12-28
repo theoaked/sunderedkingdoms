@@ -195,38 +195,6 @@
 			}
 		]
 	},
-	"market_armas_bastiao": {
-		"lines": [
-			"Equilibre a lâmina na palma da mão. Se pender demais, experimente outra."
-		],
-		"choices": [
-			{
-				"label": "Ver armas",
-				"action": "open_shop",
-				"shop_id": "market_armas_bastiao"
-			},
-			{
-				"label": "Até logo.",
-				"action": "close"
-			}
-		]
-	},
-	"market_pocoes_bastiao": {
-		"lines": [
-			"Os frascos pequenos cabem no cinto. Também tenho um preparado da região."
-		],
-		"choices": [
-			{
-				"label": "Ver poções",
-				"action": "open_shop",
-				"shop_id": "market_pocoes_bastiao"
-			},
-			{
-				"label": "Até logo.",
-				"action": "close"
-			}
-		]
-	},
 	"market_armaduras_bastiao": {
 		"lines": [
 			"Ajusto cada fivela antes de você partir. Que peça está faltando?"
@@ -236,22 +204,6 @@
 				"label": "Ver armaduras",
 				"action": "open_shop",
 				"shop_id": "market_armaduras_bastiao"
-			},
-			{
-				"label": "Até logo.",
-				"action": "close"
-			}
-		]
-	},
-	"market_magia_bastiao": {
-		"lines": [
-			"Anéis, focos e armas arcanas. Não deixe dois encantamentos brigarem no mesmo dedo."
-		],
-		"choices": [
-			{
-				"label": "Ver itens mágicos",
-				"action": "open_shop",
-				"shop_id": "market_magia_bastiao"
 			},
 			{
 				"label": "Até logo.",
@@ -287,38 +239,6 @@
 			{
 				"label": "Acessar cofre",
 				"action": "open_bank"
-			},
-			{
-				"label": "Até logo.",
-				"action": "close"
-			}
-		]
-	},
-	"market_armas_altarrubra": {
-		"lines": [
-			"Equilibre a lâmina na palma da mão. Se pender demais, experimente outra."
-		],
-		"choices": [
-			{
-				"label": "Ver armas",
-				"action": "open_shop",
-				"shop_id": "market_armas_altarrubra"
-			},
-			{
-				"label": "Até logo.",
-				"action": "close"
-			}
-		]
-	},
-	"market_pocoes_altarrubra": {
-		"lines": [
-			"Os frascos pequenos cabem no cinto. Também tenho um preparado da região."
-		],
-		"choices": [
-			{
-				"label": "Ver poções",
-				"action": "open_shop",
-				"shop_id": "market_pocoes_altarrubra"
 			},
 			{
 				"label": "Até logo.",
@@ -393,38 +313,6 @@
 			}
 		]
 	},
-	"market_armas_porto_bruma": {
-		"lines": [
-			"Equilibre a lâmina na palma da mão. Se pender demais, experimente outra."
-		],
-		"choices": [
-			{
-				"label": "Ver armas",
-				"action": "open_shop",
-				"shop_id": "market_armas_porto_bruma"
-			},
-			{
-				"label": "Até logo.",
-				"action": "close"
-			}
-		]
-	},
-	"market_pocoes_porto_bruma": {
-		"lines": [
-			"Os frascos pequenos cabem no cinto. Também tenho um preparado da região."
-		],
-		"choices": [
-			{
-				"label": "Ver poções",
-				"action": "open_shop",
-				"shop_id": "market_pocoes_porto_bruma"
-			},
-			{
-				"label": "Até logo.",
-				"action": "close"
-			}
-		]
-	},
 	"market_armaduras_porto_bruma": {
 		"lines": [
 			"Ajusto cada fivela antes de você partir. Que peça está faltando?"
@@ -485,38 +373,6 @@
 			{
 				"label": "Acessar cofre",
 				"action": "open_bank"
-			},
-			{
-				"label": "Até logo.",
-				"action": "close"
-			}
-		]
-	},
-	"market_armas_solmorto": {
-		"lines": [
-			"Equilibre a lâmina na palma da mão. Se pender demais, experimente outra."
-		],
-		"choices": [
-			{
-				"label": "Ver armas",
-				"action": "open_shop",
-				"shop_id": "market_armas_solmorto"
-			},
-			{
-				"label": "Até logo.",
-				"action": "close"
-			}
-		]
-	},
-	"market_pocoes_solmorto": {
-		"lines": [
-			"Os frascos pequenos cabem no cinto. Também tenho um preparado da região."
-		],
-		"choices": [
-			{
-				"label": "Ver poções",
-				"action": "open_shop",
-				"shop_id": "market_pocoes_solmorto"
 			},
 			{
 				"label": "Até logo.",
@@ -591,22 +447,6 @@
 			}
 		]
 	},
-	"market_armas_fortefrio": {
-		"lines": [
-			"Equilibre a lâmina na palma da mão. Se pender demais, experimente outra."
-		],
-		"choices": [
-			{
-				"label": "Ver armas",
-				"action": "open_shop",
-				"shop_id": "market_armas_fortefrio"
-			},
-			{
-				"label": "Até logo.",
-				"action": "close"
-			}
-		]
-	},
 	"market_pocoes_fortefrio": {
 		"lines": [
 			"Os frascos pequenos cabem no cinto. Também tenho um preparado da região."
@@ -632,22 +472,6 @@
 				"label": "Ver armaduras",
 				"action": "open_shop",
 				"shop_id": "market_armaduras_fortefrio"
-			},
-			{
-				"label": "Até logo.",
-				"action": "close"
-			}
-		]
-	},
-	"market_magia_fortefrio": {
-		"lines": [
-			"Anéis, focos e armas arcanas. Não deixe dois encantamentos brigarem no mesmo dedo."
-		],
-		"choices": [
-			{
-				"label": "Ver itens mágicos",
-				"action": "open_shop",
-				"shop_id": "market_magia_fortefrio"
 			},
 			{
 				"label": "Até logo.",
@@ -1049,7 +873,7 @@
 		]
 	},
 	"guard_letter_progress": {
-		"lines": ["O Ferreiro fica a oeste da praça. Entregue a carta a ele."],
+		"lines": ["O Ferreiro fica na forja, a noroeste da praça. Entregue a carta a ele."],
 		"choices": [
 			{ "label": "Estou indo.", "action": "close" }
 		]
@@ -1495,7 +1319,7 @@
 			"Se encontrar uma galinha de chapéu, é deles. Não pergunte."
 		],
 		"choices": [
-			{"label": "Uma carona até Altarrubra?", "action": "ride", "to": "altarrubra", "cell": [323, -36], "condition": ["done:trono_2", "crown:regencia"]},
+			{"label": "Uma carona até Altarrubra?", "action": "ride", "to": "altarrubra", "cell": [351, -53], "condition": ["done:trono_2", "crown:regencia"]},
 			{ "label": "Obrigado.", "action": "close" }
 		]
 	},
@@ -1534,7 +1358,7 @@
 			"À noite a corda do moinho range sozinha. Eu durmo de janela fechada."
 		],
 		"choices": [
-			{"label": "Voltar a Altarrubra na carroça da farinha.", "action": "ride", "to": "altarrubra", "cell": [323, -36], "condition": ["past:trono_4:5", "crown:regencia"]},
+			{"label": "Voltar a Altarrubra na carroça da farinha.", "action": "ride", "to": "altarrubra", "cell": [351, -53], "condition": ["past:trono_4:5", "crown:regencia"]},
 			{ "label": "Obrigado.", "action": "close" }
 		]
 	},
@@ -1887,7 +1711,7 @@
 		"quest": "frozen_salve",
 		"thanks": "As pomadas sobreviveram à noite ao lado da fornalha. A sua parte está aqui.",
 		"lines": ["O calor da fornalha estraga as pomadas. Com gel dos slimes de gelo consigo manter os frascos frios."],
-		"choices": [{"label": "Até logo.", "action": "close"}]
+		"choices": [{"label": "Ver poções", "action": "open_shop", "shop_id": "market_pocoes_fortefrio"}, {"label": "Até logo.", "action": "close"}]
 	},
 	"fortefrio_brum_greet": {
 		"lines": ["Meu avô escondeu a poupança num baú em Valgelo. Se for atrás de tesouros nas ruínas, deixe espaço na mochila."],

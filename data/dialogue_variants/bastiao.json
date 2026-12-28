@@ -447,7 +447,8 @@
 			"more": [
 				"Uma senhora da vigília trouxe um remédio que eu só conhecia de livro. Funciona. Tem gosto de telha."
 			]
-		}
+		},
+		{"when": "done:canil_apitos", "more": ["Mandei unguento para os batedores. Voltou o pote com um bilhete: “maçã”. Dizem que é senha."]}
 	],
 	"blacksmith_greet": [
 		{
@@ -464,7 +465,8 @@
 			"more": [
 				"A carroça vermelha passou pela minha porta hoje. Eixo bom. Cheirava a pão."
 			]
-		}
+		},
+		{"when": ["done:market_guilda_bastiao_2", "!done:market_guilda_bastiao_6"], "more": ["Os machados devolvidos estão no cavalete. Um deles não vendo. Olhe o gume e me diga por quê."]}
 	],
 	"merchant_greet": [
 		{
@@ -559,25 +561,6 @@
 			],
 			"more": [
 				"Há soldos da guilda sacados todo mês com assinatura tremida. Ninguém cobra. Eu anoto."
-			]
-		}
-	],
-	"market_pocoes_bastiao": [
-		{
-			"when": "done:canil_apitos",
-			"more": [
-				"Mandei unguento para os batedores. Voltou o pote com um bilhete: “maçã”. Dizem que é senha."
-			]
-		}
-	],
-	"market_armas_bastiao": [
-		{
-			"when": [
-				"done:market_guilda_bastiao_2",
-				"!done:market_guilda_bastiao_6"
-			],
-			"more": [
-				"Os machados devolvidos estão no cavalete. Um deles não vendo. Olhe o gume e me diga por quê."
 			]
 		}
 	],

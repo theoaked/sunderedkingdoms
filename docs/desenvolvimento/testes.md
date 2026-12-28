@@ -114,6 +114,7 @@ Rode as da área que você mudou. Antes de dar uma rodada por terminada, acresce
 | Checagem | Confere |
 |---|---|
 | `check_cities_v7`, `check_markets` | NPCs, lojas e viagem |
+| `check_cities_v8` | Planta das cidades, um vendedor por ofício, palácio livre, distâncias e saves do mapa menor |
 | `check_reputation`, `check_regencia` | Ranks e o governo de Altarrubra |
 | `check_clock`, `check_death` | Relógio, descanso e tela de morte |
 | `check_housing`, `check_furniture`, `check_inns`, `check_homes` | Casas, móveis, estalagens, tavernas e Retorno |

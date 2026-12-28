@@ -389,7 +389,7 @@ func _check_effects() -> void:
 	# do corredor sul do bloco da cidade (fora das muralhas, longe dos spawns).
 	await _load_map("overworld")
 	var p := _player()
-	_tp(p, Vector2(12 * 32 + 16, 32 * 42 + 16))
+	_tp(p, Vector2(31 * 32 + 16, 52 * 32 + 16))
 	await _wait(2)
 	for e in _mobs():
 		if e.global_position.distance_to(p.global_position) < 400:

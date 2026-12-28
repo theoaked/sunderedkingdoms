@@ -157,11 +157,10 @@ func _teleport(cell: Vector2i) -> void:
 
 func _settlement_rect(s: Dictionary) -> Rect2i:
 	var c := Vector2i(int(s["cell"][0]), int(s["cell"][1]))
-	if bool(s.get("town_block", false)):
-		return Rect2i(Vector2i(-20, -23), Vector2i(40, 49))
-	var half := Vector2i(18, 14) if String(s["type"]) in ["city", "port"] else (Vector2i(17, 14) if String(s["type"]) == "ruin" else Vector2i(15, 9))
-	var bounds := Rect2i(c - half, half * 2 + Vector2i.ONE)
-	return bounds.grow_side(SIDE_TOP, 12).grow_side(SIDE_BOTTOM, 15) if s.type in ["city", "port"] else bounds
+	if String(s["type"]) in ["city", "port"]:
+		return Rect2i(c + Vector2i(-46, -38), Vector2i(85, 74))
+	var half := Vector2i(17, 14) if String(s["type"]) == "ruin" else Vector2i(15, 9)
+	return Rect2i(c - half, half * 2 + Vector2i.ONE)
 
 func _check_npcs() -> void:
 	var wr: Node = _g("WorldRegions")
@@ -203,7 +202,7 @@ func _check_npcs() -> void:
 			_check(_tile_free(cell), "%s: %s em tile andável (%s)" % [sid, id, cell])
 			var district := rect
 			if id.begins_with("court_"):
-				district = Rect2i(rect.position.x-16, int(s.cell[1])-19, 16, 28)
+				district = Rect2i(rect.position + Vector2i(3, 3), Vector2i(23, 16))
 			_check(district.has_point(cell), "%s: %s dentro do lugar (%s)" % [sid, id, cell])
 			_check(wr.is_safe(wr.region_at("overworld", cell)), "%s: %s na zona segura (%s)" % [sid, id, cell])
 			var free_n := 0

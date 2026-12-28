@@ -4,8 +4,8 @@
 		"category": "costumes",
 		"place": "Altarrubra",
 		"cell": [
-			327,
-			-9
+			348,
+			-7
 		],
 		"kind": "notice",
 		"lines": [
@@ -18,8 +18,8 @@
 		"category": "historia",
 		"place": "Altarrubra",
 		"cell": [
-			319,
-			-27
+			320,
+			-4
 		],
 		"kind": "tablet",
 		"lines": [
@@ -33,8 +33,8 @@
 		"category": "costumes",
 		"place": "Altarrubra",
 		"cell": [
-			329,
-			-31
+			383,
+			-15
 		],
 		"kind": "sacks",
 		"verb": "Examinar",
@@ -48,8 +48,8 @@
 		"category": "costumes",
 		"place": "Altarrubra",
 		"cell": [
-			331,
-			-27
+			341,
+			1
 		],
 		"kind": "notice",
 		"lines": [
@@ -62,8 +62,8 @@
 		"category": "deuses",
 		"place": "Altarrubra",
 		"cell": [
-			333,
-			-14
+			376,
+			6
 		],
 		"kind": "oven",
 		"verb": "Examinar",
@@ -77,8 +77,8 @@
 		"category": "deuses",
 		"place": "Altarrubra",
 		"cell": [
-			341,
-			-14
+			388,
+			-22
 		],
 		"kind": "altar",
 		"verb": "Examinar",
@@ -92,8 +92,8 @@
 		"category": "deuses",
 		"place": "Altarrubra",
 		"cell": [
-			347,
-			20
+			394,
+			21
 		],
 		"kind": "brazier",
 		"verb": "Examinar",
@@ -107,8 +107,8 @@
 		"category": "historia",
 		"place": "Altarrubra",
 		"cell": [
-			336,
-			-14
+			329,
+			-3
 		],
 		"kind": "book",
 		"lines": [
@@ -122,8 +122,8 @@
 		"category": "costumes",
 		"place": "Altarrubra",
 		"cell": [
-			321,
-			-13
+			382,
+			-20
 		],
 		"kind": "knots",
 		"verb": "Contar",
@@ -137,8 +137,8 @@
 		"category": "historia",
 		"place": "Altarrubra",
 		"cell": [
-			299,
-			-20
+			319,
+			-40
 		],
 		"kind": "seat",
 		"verb": "Examinar",
@@ -153,8 +153,8 @@
 		"category": "historia",
 		"place": "Altarrubra",
 		"cell": [
-			309,
-			-21
+			339,
+			-43
 		],
 		"kind": "book",
 		"when": {
@@ -173,8 +173,8 @@
 		"category": "historia",
 		"place": "Altarrubra",
 		"cell": [
-			308,
-			-12
+			333,
+			-29
 		],
 		"kind": "notice",
 		"when": "done:trono_8",
@@ -188,8 +188,8 @@
 		"category": "historia",
 		"place": "Catacumbas de Altarrubra",
 		"cell": [
-			288,
-			43
+			307,
+			53
 		],
 		"kind": "candles",
 		"lines": [
@@ -202,8 +202,8 @@
 		"category": "costumes",
 		"place": "Altarrubra",
 		"cell": [
-			347,
-			17
+			392,
+			22
 		],
 		"kind": "cups",
 		"verb": "Examinar",
@@ -218,8 +218,8 @@
 		"category": "costumes",
 		"place": "Trigal Cinzento",
 		"cell": [
-			206,
-			-109
+			225,
+			-124
 		],
 		"kind": "scale",
 		"verb": "Examinar",
@@ -233,8 +233,8 @@
 		"category": "costumes",
 		"place": "Trigal Cinzento",
 		"cell": [
-			217,
-			-115
+			236,
+			-130
 		],
 		"kind": "notice",
 		"lines": [
@@ -247,8 +247,8 @@
 		"category": "costumes",
 		"place": "Trigal Cinzento",
 		"cell": [
-			211,
-			-120
+			230,
+			-135
 		],
 		"kind": "totem",
 		"verb": "Examinar",
@@ -262,8 +262,8 @@
 		"category": "historia",
 		"place": "Trigal Cinzento",
 		"cell": [
-			217,
-			-109
+			236,
+			-124
 		],
 		"kind": "letters",
 		"when": "done:trono_8",
@@ -277,8 +277,8 @@
 		"category": "costumes",
 		"place": "Trigal Cinzento",
 		"cell": [
-			205,
-			-99
+			224,
+			-114
 		],
 		"kind": "tablet",
 		"lines": [
@@ -291,8 +291,8 @@
 		"category": "historia",
 		"place": "Moinho do Enforcado",
 		"cell": [
-			500,
-			-47
+			551,
+			-62
 		],
 		"kind": "tablet",
 		"lines": [
@@ -305,8 +305,8 @@
 		"category": "costumes",
 		"place": "Moinho do Enforcado",
 		"cell": [
-			486,
-			-48
+			537,
+			-63
 		],
 		"kind": "sacks",
 		"verb": "Examinar",
@@ -320,8 +320,8 @@
 		"category": "historia",
 		"place": "Moinho do Enforcado",
 		"cell": [
-			505,
-			-42
+			556,
+			-57
 		],
 		"kind": "knots",
 		"verb": "Examinar",

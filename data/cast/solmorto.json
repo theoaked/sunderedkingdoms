@@ -20,8 +20,8 @@
 		"look": "solmorto_menina",
 		"dialogue": "solmorto_menina_fala",
 		"cell": [
-			165,
-			197
+			208,
+			229
 		],
 		"when": "done:final_court_solmorto"
 	},
@@ -31,8 +31,8 @@
 		"look": "solmorto_moradora",
 		"dialogue": "solmorto_halima_fala",
 		"cell": [
-			130,
-			194
+			154,
+			206
 		],
 		"when": [
 			"done:final_court_solmorto",
@@ -45,8 +45,8 @@
 		"look": "solmorto_moradora",
 		"dialogue": "solmorto_bashir_fala",
 		"cell": [
-			134,
-			199
+			160,
+			214
 		],
 		"when": [
 			"done:final_court_solmorto",
@@ -59,8 +59,8 @@
 		"look": "solmorto_fiscal",
 		"dialogue": "solmorto_fiscal_fala",
 		"cell": [
-			154,
-			180
+			215,
+			203
 		],
 		"when": [
 			"done:final_guilda_solmorto",
@@ -73,8 +73,8 @@
 		"look": "cranio_guia",
 		"dialogue": "solmorto_copeiro_fala",
 		"cell": [
-			154,
-			180
+			215,
+			203
 		],
 		"when": [
 			"done:final_guilda_solmorto",
@@ -132,8 +132,8 @@
 		"look": "escorpiao_filho",
 		"dialogue": "escorpiao_filho_fala",
 		"cell": [
-			390,
-			163
+			473,
+			173
 		],
 		"when": "done:market_guilda_solmorto_1"
 	},
@@ -340,8 +340,8 @@
 		"look": "cranio_ancia",
 		"dialogue": "cranio_ancia_fala",
 		"cell": [
-			408,
-			202
+			491,
+			224
 		],
 		"when": [
 			"past:final_guilda_solmorto:10",

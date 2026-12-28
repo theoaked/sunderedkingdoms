@@ -24,8 +24,8 @@
 				"points": [
 					{
 						"cell": [
-							393,
-							-229
+							475,
+							-257
 						],
 						"label": "Soleira azul",
 						"lines": [
@@ -45,8 +45,8 @@
 				"points": [
 					{
 						"cell": [
-							393,
-							-229
+							475,
+							-257
 						],
 						"label": "Soleira azul",
 						"lines": [
@@ -275,12 +275,12 @@
 				"name": "Parteira de Valgelo",
 				"text": "Leve a parteira para fora das ruínas",
 				"cell": [
-					394,
-					-227
+					477,
+					-254
 				],
 				"to": [
-					371,
-					-239
+					454,
+					-266
 				],
 				"radius": 3,
 				"ambush": [
@@ -363,8 +363,8 @@
 				"points": [
 					{
 						"cell": [
-							432,
-							-205
+							504,
+							-221
 						],
 						"label": "Segunda ração",
 						"lines": [
@@ -375,8 +375,8 @@
 					},
 					{
 						"cell": [
-							435,
-							-207
+							506,
+							-224
 						],
 						"label": "Pedra de Torvald",
 						"lines": [

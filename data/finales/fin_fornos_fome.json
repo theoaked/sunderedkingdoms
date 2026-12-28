@@ -395,12 +395,12 @@
 	],
 	"entrance": {
 		"cell": [
-			317,
-			32
+			343,
+			42
 		],
 		"back": [
-			317,
-			33
+			343,
+			43
 		],
 		"gate": "past:final_guilda_altarrubra:1",
 		"prompt": "E para descer aos fornos",

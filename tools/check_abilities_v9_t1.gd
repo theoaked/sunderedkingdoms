@@ -216,7 +216,7 @@ func _go_clear_spot() -> void:
 	_g("WorldManager").load_map_now("overworld")
 	await _wait(8)
 	_unpause()
-	_home = Vector2(12 * 32 + 16, 32 * 42 + 16)
+	_home = Vector2(31 * 32 + 16, 52 * 32 + 16)
 	await _reset_spot()
 
 ## Player de volta ao ponto, sem mobs perto, cheio de recurso, sem buffs.

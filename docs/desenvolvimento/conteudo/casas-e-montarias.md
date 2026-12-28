@@ -7,12 +7,13 @@
   `python tools/build_carpentry_shops.py` e `--import`. O móvel ganha arte nos
   cinco estilos, itens `furn_<kind>_<cidade>`, ícones e lugar na loja. Confira
   com `check_furniture.gd`.
-- **Plantas grandes** (estalagem, casa, carpintaria, haras, taverna):
+- **Prédios das cidades**: veja [Mudar a planta das cidades](mundo.md#mudar-a-planta-das-cidades).
+- **Plantas grandes** (casa à venda, haras, taverna):
   `tools/build_houses.py`, com a coluna repetida em `LARGE_PLANS` de
   `overworld_relief.gd`.
 - **Mobília das construções**: em `tools/build_overworld.gd`, `INN_SETS` e
-  `INN_HALL` montam a estalagem, `WORKSHOP_SETS` a carpintaria e `HOME_WISH` as
-  casas comuns. Rode o gerador e `check_town_buildings.gd`. Não edite
+  `INN_HALL` montam a estalagem, `USE_WISH` e `USE_SET` os outros prédios das
+  cidades e `HOME_WISH` as casas comuns. Rode o gerador e `check_town_buildings.gd`. Não edite
   `data/house_furniture.json` à mão.
 - **Taverna de vilarejo**: entrada em `taverns` (`data/world_layout.json`) com a
   placa, a diária, o estalajadeiro e o cocheiro. Faltam ainda: a vila em

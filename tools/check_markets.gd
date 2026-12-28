@@ -55,14 +55,14 @@ func _run() -> void:
 				and _g("DialogueDB").has_dialogue(guard.actor.dialogue_id),
 				"Guarda ao lado do trono de %s em %s" % [city.id, post])
 		for service in ["armas","armaduras","magia","pocoes","guilda","banco","couro"]:
-			var npc: Node2D = npcs["market_" + service + "_" + city.id]
+			var npc: Node2D = _keeper(service, city.id)
 			var counter := _cell(npc) + Vector2i.DOWN
 			var path: Array = grid.find_path(plaza, counter, null, true)
 			_check(not path.is_empty() and path.back() == counter, "Rota até " + npc.npc_id)
 			if service not in ["banco","guilda","couro"]:
 				npc.interact(_player())
 				await _wait(2)
-				dialog.choices_box.get_child(0).pressed.emit()
+				_open_shop(npc, dialog)
 				_check(panel.visible and panel.buy_list.get_child_count() >= 4 and not panel._bank_mode, npc.npc_id)
 				await _wait(2)
 				panel._close()
@@ -132,6 +132,24 @@ func _run() -> void:
 	await _wait(3)
 	print("check_markets: %d ok, %d falhas" % [_oks,_fails.size()])
 	quit(1 if _fails.size() else 0)
+
+## Quem atende no prédio do ofício.
+func _keeper(service: String, city: String) -> Node2D:
+	for b: Dictionary in JSON.parse_string(FileAccess.get_file_as_string("res://data/house_furniture.json")).buildings:
+		if b.get("use", "") == service and b.place == city:
+			var lot := Rect2i(int(b.origin[0]), int(b.origin[1]), int(b.size[0]), int(b.size[1]))
+			for npc: Node2D in get_nodes_in_group("npc"):
+				if lot.has_point(_cell(npc)) and not String(npc.npc_id).begins_with("rank_") and (service != "guilda" or String(npc.npc_id).begins_with("market_guilda_")):
+					return npc
+	return null
+
+func _open_shop(npc: Node2D, dialog: Node) -> void:
+	for choice: Dictionary in _g("DialogueDB").get_dialogue(npc.dialogue_id).choices:
+		if choice.action == "open_shop":
+			for button: Node in dialog.choices_box.get_children():
+				if button is Button and button.text.contains(choice.label):
+					button.pressed.emit()
+					return
 
 func _check_routes() -> void:
 	var grid := _g("Grid")

@@ -5,8 +5,8 @@
 		"look": "porto_marejada",
 		"dialogue": "porto_marejada_greet",
 		"cell": [
-			648,
-			91
+			731,
+			112
 		],
 		"when": "done:market_guilda_porto_bruma_4"
 	},
@@ -16,8 +16,8 @@
 		"look": "porto_leme",
 		"dialogue": "porto_leme_greet",
 		"cell": [
-			688,
-			94
+			771,
+			116
 		],
 		"when": "perks_spent"
 	},
@@ -27,8 +27,8 @@
 		"look": "porto_piloto_teles",
 		"dialogue": "porto_piloto_greet",
 		"cell": [
-			630,
-			96
+			720,
+			118
 		],
 		"when": "done:court_porto_bruma_2"
 	},
@@ -141,8 +141,8 @@
 		"look": "porto_familia_nilda",
 		"dialogue": "porto_nilda_greet",
 		"cell": [
-			648,
-			97
+			731,
+			120
 		],
 		"when": [
 			"done:final_court_porto_bruma",
@@ -155,8 +155,8 @@
 		"look": "porto_familia_nilda",
 		"dialogue": "porto_nilda_greet",
 		"cell": [
-			595,
-			90
+			651,
+			104
 		],
 		"when": [
 			"done:final_court_porto_bruma",
@@ -169,8 +169,8 @@
 		"look": "porto_familia_jacinta",
 		"dialogue": "porto_jacinta_greet",
 		"cell": [
-			646,
-			97
+			729,
+			120
 		],
 		"when": [
 			"done:final_court_porto_bruma",
@@ -183,8 +183,8 @@
 		"look": "porto_familia_jacinta",
 		"dialogue": "porto_jacinta_greet",
 		"cell": [
-			598,
-			91
+			656,
+			106
 		],
 		"when": [
 			"done:final_court_porto_bruma",
@@ -197,8 +197,8 @@
 		"look": "porto_familia_menina",
 		"dialogue": "porto_menina_greet",
 		"cell": [
-			635,
-			105
+			719,
+			122
 		],
 		"when": {
 			"any": [
@@ -304,8 +304,8 @@
 		"look": "porto_enfermo_iara",
 		"dialogue": "porto_iara_greet",
 		"cell": [
-			662,
-			95
+			745,
+			117
 		],
 		"when": "done:final_guilda_porto_bruma"
 	},
@@ -315,8 +315,8 @@
 		"look": "porto_enfermo_lidia",
 		"dialogue": "porto_lidia_greet",
 		"cell": [
-			646,
-			88
+			729,
+			108
 		],
 		"when": "done:final_guilda_porto_bruma"
 	},
@@ -326,8 +326,8 @@
 		"look": "porto_enfermo_amaro",
 		"dialogue": "porto_cosme_greet",
 		"cell": [
-			633,
-			110
+			694,
+			130
 		],
 		"when": "done:final_guilda_porto_bruma"
 	},
@@ -337,8 +337,8 @@
 		"look": "porto_enfermeira",
 		"dialogue": "porto_enfermeira_greet",
 		"cell": [
-			650,
-			89
+			733,
+			109
 		],
 		"when": [
 			"done:final_guilda_porto_bruma",
@@ -351,8 +351,8 @@
 		"look": "porto_fiscal",
 		"dialogue": "porto_fiscal_greet",
 		"cell": [
-			650,
-			89
+			733,
+			109
 		],
 		"when": [
 			"done:final_guilda_porto_bruma",

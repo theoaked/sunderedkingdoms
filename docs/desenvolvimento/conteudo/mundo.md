@@ -48,7 +48,7 @@ tiles em volta).
 ## Mundo grande (overworld)
 
 O mundo (`scenes/world/world_overworld.tscn` + `overworld_tiles.tscn`,
-900 × 600 células) **não é editado à mão**: ele é **gerado** por
+993 × 661 células) **não é editado à mão**: ele é **gerado** por
 `tools/build_overworld.gd` a partir de `data/world_layout.json`. Para
 mudar o mundo, edite o JSON (ou o gerador) e rode o gerador de novo.
 
@@ -88,14 +88,15 @@ No PowerShell, na pasta do projeto (o `$godot` como em
 
 Coordenadas em **células globais** (célula = 32 px; o centro do Bastião
 é `0, 0`; x cresce para leste, y para o **sul** — norte é y negativo). O
-mapa vai de x −165..734 e y −307..292 (`origin` + `size`).
+mapa vai de x −175..817 e y −340..320 (`origin` + `size`).
 
 | Campo | O que é |
 |---|---|
 | `seed`, `size`, `origin`, `world_name` | semente, tamanho em células, célula do canto superior esquerdo, nome do mapa (toast) |
 | `biomes.<id>` | `name`, `level` do bioma e `bands` (`road`/`wild`/`deep`; na cratera `pass`/`rim`/`core`) com `level [min,max]` e `tier` de cada faixa |
 | `band_distance` | `road`: até N células da estrada (20); `wild`: até N (50); além = `deep` |
-| `settlements` | `id`, `name` (placa e mapa-múndi), `type` (`city`, `port`, `ruin`, `village`), `biome`, `cell` (centro). O Bastião tem `town_block: true` |
+| `settlements` | `id`, `name` (placa e mapa-múndi), `type` (`city`, `port`, `ruin`, `village`), `biome`, `cell` (centro) |
+| `stretch` | faixas esticadas do mapa antigo; os saves dependem delas, não mude |
 | `camps` | acampamentos tribais: `id`, `name`, `biome`, `cell`, `level`, `tier`, `mob_pool` |
 | `dungeons` | entradas reservadas: `id`, `name`, `biome`, `cell`, `map_id` (`dg_<id>`) |
 | `roads` | pares de ids de assentamentos ligados por estrada (cidade–cidade = calçada) |
@@ -119,7 +120,7 @@ mapa vai de x −165..734 e y −307..292 (`origin` + `size`).
 1. Em `settlements`, acrescente (escolha uma `cell` **dentro do bioma**:
    neve no norte, deserto no sul, floresta no oeste, planícies no
    centro/leste — veja o `--preview` — e longe de outros lugares; uma
-   cidade ocupa ~37 × 29 células, um vilarejo ~23 × 19):
+   cidade ocupa 85 × 74 células, um vilarejo ~23 × 19):
    ```json
    { "id": "brejo_negro", "name": "Brejo Negro", "type": "village", "biome": "forest", "cell": [-60, 20] }
    ```
@@ -271,28 +272,29 @@ gerador. Passos:
    → `EXPECTED`; lendários do bioma, se houver (`"biome"` em `items.json`).
 5. Rode o gerador e todas as checagens.
 
-### Mudar a cidade inicial (Bastião do Carvalho)
+### Mudar a planta das cidades
 
-O Bastião é copiado célula a célula. A fonte continua em
-`tools/build_town_tiles.gd` → `scenes/world/town_tiles.tscn`:
+As cinco cidades usam a mesma planta, no começo da seção "cidades" de
+`tools/build_overworld.gd`, em células a partir do centro da praça:
 
-1. Mude a cidade no `build_town_tiles.gd` (ou pinte `town_tiles.tscn` no
-   editor) e rode `& $godot --headless --path . --script
-   res://tools/build_town_tiles.gd`.
-2. **Depois rode o `build_overworld.gd`** para copiar a cidade nova para
-   o mundo.
-3. Se rodou `build_town_tiles.gd -- --tileset`, o TileSet foi recriado
-   **só com a source 0**: rode `build_overworld.gd -- --tileset` para pôr
-   a source 1 (biomas) de volta.
+1. **Mover ou trocar um prédio**: `LOTS` (`uso: [planta, canto noroeste, placa]`).
+   A porta fica ao sul: deixe rua (`PAVED`) na frente dela.
+2. **Planta nova**: `PLANS` no gerador, `CIVIC` em `tools/build_houses.py` e
+   `CIVIC_PLANS` em `scripts/world/overworld_relief.gd`, com os mesmos números.
+   Rode `python tools/build_houses.py` e o `--import`.
+3. **Mobília**: `USE_WISH` e `USE_SET`, por uso.
+4. **Moradores de passagem**: as rondas estão em `scripts/world/town_life.gd`.
+   A ordem dá o id de cada um, citado no elenco: não a mude.
+5. Rode o gerador, `check_cities_v8.gd`, `check_town_buildings.gd` e
+   `check_quest_areas.gd`.
 
-Os **nós** da cidade (NPCs, ervas, escadas da Cripta/Caverna, spawn
-points, `SafeZone` dos muros) e os 21 spawners das clareiras estão nas
-constantes `TOWN_NODES` e `TOWN_SPAWNERS` do `build_overworld.gd` (texto
-de `.tscn` e lista `[nome, posição px, mob_id]`). Para **mudar/acrescentar
-um NPC** no Bastião, edite `TOWN_NODES` (copie um bloco `[node
-name="..." parent="." instance=ExtResource("2_npc")]`) e, se a posição
-mudar, a lista de NPCs que bloqueiam tile em `_compute_walk_and_reach`.
-A placa com o nome fica em `TOWN_SIGN_CELL`.
+O salão da corte é `PALACE`. O piso vem de `courts_hall.png`, montado por
+`tools/build_courts.py` com as peças de `courts.png`. Não ponha nada sólido no
+meio dele: julgamentos e lutas acontecem ali.
+
+Os arredores do Bastião (cemitério, brejo, clareiras) saem de
+`scenes/world/town_tiles.tscn` pelos recortes de `TOWN_PATCHES`. Ervas, escadas
+e pontos de criaturas estão em `TOWN_NODES` e `TOWN_SPAWNERS`.
 
 ### Abrir uma entrada de dungeon
 

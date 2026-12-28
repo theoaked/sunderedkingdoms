@@ -57,7 +57,7 @@ func _regency() -> void:
 	_expect(not story.has_queen() and rep.rank(COURT) == 0, "partida nova: trono vazio, posto 0")
 	var count := _npc("beltrao")
 	_expect(count != null and _npc(COURT) == null, "Bertram no lugar da rainha")
-	var seat := Vector2i(304, -20)
+	var seat := Vector2i(329, -42)
 	_expect(count != null and grid.world_to_cell(count.position) == seat and not grid.is_walkable(seat), "um degrau abaixo do trono, e a cadeira ocupa a célula")
 	for id: String in CASES:
 		_expect(not log_.is_available(id) and not log_.start_quest(id), "%s fechada" % id)
@@ -94,7 +94,7 @@ func _stages() -> void:
 	_expect(_npc("beltrao") != null and _npc("beltrao").dialogue_id == "beltrao_caido_greet", "Bertram no chão")
 	log_._state["trono_7"].step = 9
 	await _sync()
-	_expect(_npc("beltrao") == null and _npc(COURT) == null and grid.is_walkable(Vector2i(304, -20)), "salão sem ninguém")
+	_expect(_npc("beltrao") == null and _npc(COURT) == null and grid.is_walkable(Vector2i(329, -42)), "salão sem ninguém")
 	_mark_done("trono_7")
 	log_._state["trono_8"] = {"status": 1, "progress": 0, "step": 5}
 	await _sync()
@@ -154,7 +154,7 @@ func _reachable_people() -> void:
 		var c: Array = load("res://scripts/world/finale_map.gd").def(id).entrance.cell
 		goals[id] = Vector2i(int(c[0]), int(c[1]))
 	var seen := {}
-	for start: Array in [[Vector2i(316, -7), Rect2i(260, -60, 110, 130)], [Vector2i(212, -108), Rect2i(180, -135, 60, 50)], [Vector2i(496, -40), Rect2i(465, -65, 60, 50)]]:
+	for start: Array in [[Vector2i(361, -10), Rect2i(300, -80, 125, 150)], [Vector2i(229, -122), Rect2i(200, -150, 65, 60)], [Vector2i(546, -55), Rect2i(515, -78, 75, 62)]]:
 		var queue: Array = [grid.nearest_free(start[0], player)]
 		seen[queue[0]] = true
 		while not queue.is_empty():

@@ -10,9 +10,8 @@ extends SceneTree
 const ROAD := ["dirt", "road_dirt", "road_cobble", "sandstone_floor", "snow_path", "paving", "dock_wood",
 	"limestone", "cracked_earth", "ice"]
 const TILES := "res://scenes/world/overworld_tiles.tscn"
-## Contorno relativo ao centro: cidade com mercado e bairro do sul, e corte.
-const CITY := [Rect2i(-18, -26, 37, 56), Rect2i(-34, -19, 16, 28)]
-const BASTIAO := [Rect2i(-20, -23, 40, 49), Rect2i(-36, -19, 16, 28)]
+## Muralha, a partir do centro da praça.
+const CITY := [Rect2i(-46, -38, 85, 74)]
 
 var _ok := 0
 var _fails := 0
@@ -88,7 +87,7 @@ func _check_roads() -> void:
 		_check(hit, "%s ligada à rede de estradas" % s.name)
 		if s.type in ["city", "port"]:
 			_check_gates(s, c, net)
-	for spot: Array in [["Cripta", Vector2i(-30, -23)], ["Caverna", Vector2i(40, -31)]]:
+	for spot: Array in [["Cripta", Vector2i(-40, -47)], ["Caverna", Vector2i(63, -48)]]:
 		_check(_touches(spot[1], net), "%s ligada à rede de estradas" % spot[0])
 	for d: Dictionary in layout.dungeons:
 		if d.biome != "cataclysm":
@@ -103,7 +102,7 @@ func _touches(c: Vector2i, net: Dictionary) -> bool:
 	return false
 
 func _check_gates(s: Dictionary, c: Vector2i, net: Dictionary) -> void:
-	var rects: Array = (BASTIAO if s.id == "bastiao" else CITY).map(
+	var rects: Array = CITY.map(
 		func(r: Rect2i) -> Rect2i: return Rect2i(r.position + c, r.size))
 	var sides := {}
 	var total := 0

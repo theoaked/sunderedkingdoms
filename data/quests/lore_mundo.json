@@ -39,28 +39,28 @@
 				"hold": 1.5,
 				"points": [
 					{
-						"cell": [384, -102],
+						"cell": [435, -117],
 						"label": "Balança",
 						"lines": [
 							"Os dois pratos vazios param na mesma altura. Você sopra um deles, só para ter certeza."
 						]
 					},
 					{
-						"cell": [384, -100],
+						"cell": [435, -115],
 						"label": "Régua de ferro",
 						"lines": [
 							"Encosta na marca dos ferreiros. Sobra a espessura de uma unha. Era a sua unha."
 						]
 					},
 					{
-						"cell": [383, -98],
+						"cell": [434, -113],
 						"label": "Ampulheta",
 						"lines": [
 							"Vira junto com a dos monges e acaba junto. Na segunda vez também. Alguém na fila suspira."
 						]
 					},
 					{
-						"cell": [386, -96],
+						"cell": [437, -111],
 						"label": "Peso de sal da Mercadora Leah",
 						"lines": [
 							"O prato dela sobe. Pouco. Falta ao peso uma lasca de chumbo do tamanho de um dente."
@@ -70,7 +70,7 @@
 			},
 			{
 				"type": "decide",
-				"cell": [386, -96],
+				"cell": [437, -111],
 				"kind": "scale",
 				"verb": "Decidir",
 				"label": "O peso de Leah",
@@ -168,21 +168,21 @@
 				"wrong": "Comece por onde ele caiu: a padiola, do lado da ponte.",
 				"points": [
 					{
-						"cell": [243, 81],
+						"cell": [262, 91],
 						"label": "Padiola",
 						"lines": [
 							"Ainda carregada. Ninguém quis tirar a pedra. Um. Dois. Três."
 						]
 					},
 					{
-						"cell": [237, 79],
+						"cell": [256, 89],
 						"label": "Marca no chão",
 						"lines": [
 							"Dez passos. A grama já voltou. Alguém a corta em volta e deixa este pedaço."
 						]
 					},
 					{
-						"cell": [226, 80],
+						"cell": [245, 90],
 						"label": "Soleira da cozinha",
 						"lines": [
 							"Vinte. Você volta e conta de novo, mais devagar. Vinte."
@@ -273,21 +273,21 @@
 				"hold": 1.5,
 				"points": [
 					{
-						"cell": [404, -128],
+						"cell": [455, -143],
 						"label": "Pote da curva",
 						"lines": [
 							"Água, cinza no fundo e uma data. No lugar do nome, um traço."
 						]
 					},
 					{
-						"cell": [371, -127],
+						"cell": [422, -142],
 						"label": "Pote do cercado",
 						"lines": [
 							"A mesma medida, outra letra. Numa linha está escrito “não sei”, em vez de um número arredondado."
 						]
 					},
 					{
-						"cell": [386, -144],
+						"cell": [460, -159],
 						"label": "Pote da pedra alta",
 						"lines": [
 							"O terceiro. Debaixo dele, uma folha em branco e um pedaço de carvão. Alguém espera que você também olhe."
@@ -355,14 +355,14 @@
 				"hold": 2.0,
 				"points": [
 					{
-						"cell": [329, -49],
+						"cell": [360, -64],
 						"label": "Pedra do pontilhão",
 						"lines": [
 							"“Pagaram esta obra os templos, em partes iguais.” Você divide. Dá nove partes. Os nomes são oito."
 						]
 					},
 					{
-						"cell": [376, -52],
+						"cell": [427, -67],
 						"label": "Pedra do celeiro",
 						"lines": [
 							"Oito nomes e um rebaixo liso. A raspagem é mais nova que a pedra."
@@ -373,7 +373,7 @@
 						}
 					},
 					{
-						"cell": [344, -82],
+						"cell": [391, -97],
 						"label": "Soleira do asilo",
 						"lines": [
 							"“Azeite para nove lâmpadas.” Os ganchos ainda estão na parede. No último, alguém pendura o avental."
@@ -455,14 +455,14 @@
 				"wrong": "O rastro começa mais perto das valas.",
 				"points": [
 					{
-						"cell": [559, 211],
+						"cell": [610, 251],
 						"label": "Pegada estreita",
 						"lines": [
 							"Só osso não afunda tanto. Ele vai carregando alguma coisa. Uma tábua, pelo risco."
 						]
 					},
 					{
-						"cell": [546, 217],
+						"cell": [597, 257],
 						"label": "Porteira encostada",
 						"lines": [
 							"Fechou ao passar. Morto educado."
@@ -476,8 +476,8 @@
 				"name": "Jonas",
 				"label": "Jonas",
 				"verb": "Falar com Jonas",
-				"cell": [534, 213],
-				"to": [567, 189],
+				"cell": [585, 253],
+				"to": [618, 229],
 				"text": "Leve Jonas de volta à vala do leste",
 				"start": "“A cerca da minha mãe estava caída”, diz Jonas. “Agora não está.” Ele vai com você.",
 				"ambush": [
@@ -544,21 +544,21 @@
 				"hold": 1.0,
 				"points": [
 					{
-						"cell": [74, 78],
+						"cell": [93, 88],
 						"label": "Oca da entrada",
 						"lines": [
 							"Três batidas. Um besouro muda de lugar."
 						]
 					},
 					{
-						"cell": [80, 74],
+						"cell": [99, 84],
 						"label": "Oca das abelhas",
 						"lines": [
 							"O zumbido para, escuta e recomeça."
 						]
 					},
 					{
-						"cell": [72, 86],
+						"cell": [91, 96],
 						"label": "Oca maior",
 						"lines": [
 							"Batem de volta."

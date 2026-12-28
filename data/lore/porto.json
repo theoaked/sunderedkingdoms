@@ -4,8 +4,8 @@
 		"category": "costumes",
 		"place": "Porto da Bruma",
 		"cell": [
-			613,
-			97
+			654,
+			122
 		],
 		"kind": "book",
 		"verb": "Ler",
@@ -19,8 +19,8 @@
 		"category": "costumes",
 		"place": "Porto da Bruma",
 		"cell": [
-			616,
-			98
+			654,
+			124
 		],
 		"kind": "book",
 		"verb": "Ler",
@@ -34,8 +34,8 @@
 		"category": "costumes",
 		"place": "Porto da Bruma",
 		"cell": [
-			645,
-			91
+			729,
+			112
 		],
 		"kind": "knots",
 		"verb": "Passar a mão",
@@ -50,8 +50,8 @@
 		"category": "costumes",
 		"place": "Porto da Bruma",
 		"cell": [
-			652,
-			91
+			735,
+			112
 		],
 		"kind": "knots",
 		"verb": "Olhar a tira",
@@ -65,8 +65,8 @@
 		"category": "deuses",
 		"place": "Porto da Bruma",
 		"cell": [
-			629,
-			97
+			701,
+			122
 		],
 		"kind": "letters",
 		"verb": "Ler",
@@ -80,8 +80,8 @@
 		"category": "historia",
 		"place": "Porto da Bruma",
 		"cell": [
-			624,
-			90
+			692,
+			108
 		],
 		"kind": "notice",
 		"verb": "Ler",
@@ -95,8 +95,8 @@
 		"category": "deuses",
 		"place": "Porto da Bruma",
 		"cell": [
-			688,
-			91
+			771,
+			112
 		],
 		"kind": "bones",
 		"verb": "Examinar",
@@ -111,8 +111,8 @@
 		"category": "deuses",
 		"place": "Porto da Bruma",
 		"cell": [
-			620,
-			97
+			682,
+			120
 		],
 		"kind": "rune",
 		"verb": "Examinar",
@@ -126,8 +126,8 @@
 		"category": "estrada",
 		"place": "Porto da Bruma",
 		"cell": [
-			690,
-			95
+			773,
+			117
 		],
 		"kind": "porto_buoy",
 		"verb": "Ler o cartão",
@@ -141,8 +141,8 @@
 		"category": "estrada",
 		"place": "Porto da Bruma",
 		"cell": [
-			609,
-			95
+			672,
+			118
 		],
 		"kind": "notice",
 		"verb": "Ler",
@@ -156,8 +156,8 @@
 		"category": "costumes",
 		"place": "Porto da Bruma",
 		"cell": [
-			633,
-			104
+			721,
+			122
 		],
 		"kind": "toy",
 		"verb": "Olhar o batente",
@@ -171,8 +171,8 @@
 		"category": "costumes",
 		"place": "Porto da Bruma",
 		"cell": [
-			635,
-			111
+			704,
+			140
 		],
 		"kind": "crate",
 		"verb": "Examinar",
@@ -186,8 +186,8 @@
 		"category": "costumes",
 		"place": "Porto da Bruma",
 		"cell": [
-			633,
-			99
+			713,
+			122
 		],
 		"kind": "book",
 		"verb": "Ler",
@@ -201,8 +201,8 @@
 		"category": "historia",
 		"place": "Porto da Bruma",
 		"cell": [
-			602,
-			95
+			662,
+			112
 		],
 		"kind": "banner",
 		"verb": "Examinar",
@@ -216,7 +216,7 @@
 		"category": "historia",
 		"place": "Farol Afogado",
 		"cell": [
-			646,
+			729,
 			4
 		],
 		"kind": "book",
@@ -231,8 +231,8 @@
 		"category": "estrada",
 		"place": "Farol Afogado",
 		"cell": [
-			646,
-			9
+			729,
+			12
 		],
 		"kind": "bell",
 		"verb": "Ouvir",
@@ -246,8 +246,8 @@
 		"category": "estrada",
 		"place": "Porto da Bruma",
 		"cell": [
-			646,
-			120
+			729,
+			148
 		],
 		"kind": "wreck",
 		"verb": "Examinar",
@@ -262,8 +262,8 @@
 		"category": "costumes",
 		"place": "Enseada do Sol Poente",
 		"cell": [
-			334,
-			259
+			401,
+			287
 		],
 		"kind": "cairn",
 		"verb": "Examinar",
@@ -277,8 +277,8 @@
 		"category": "deuses",
 		"place": "Enseada do Sol Poente",
 		"cell": [
-			329,
-			258
+			392,
+			286
 		],
 		"kind": "letters",
 		"verb": "Ler",
@@ -292,8 +292,8 @@
 		"category": "estrada",
 		"place": "Cabo Gelado",
 		"cell": [
-			694,
-			-271
+			777,
+			-304
 		],
 		"kind": "cairn",
 		"verb": "Examinar",
@@ -307,8 +307,8 @@
 		"category": "costumes",
 		"place": "Cabo Gelado",
 		"cell": [
-			693,
-			-275
+			776,
+			-308
 		],
 		"kind": "notice",
 		"verb": "Ler",
@@ -322,8 +322,8 @@
 		"category": "estrada",
 		"place": "Porto da Bruma",
 		"cell": [
-			656,
-			95
+			739,
+			117
 		],
 		"kind": "porto_boat",
 		"verb": "Examinar",
@@ -338,8 +338,8 @@
 		"category": "historia",
 		"place": "Paço das Marés",
 		"cell": [
-			601,
-			79
+			662,
+			82
 		],
 		"kind": "porto_lens",
 		"verb": "Olhar",
@@ -354,8 +354,8 @@
 		"category": "historia",
 		"place": "Porto da Bruma",
 		"cell": [
-			643,
-			90
+			729,
+			111
 		],
 		"kind": "tablet",
 		"verb": "Ler",
@@ -370,8 +370,8 @@
 		"category": "historia",
 		"place": "Porto da Bruma",
 		"cell": [
-			647,
-			96
+			730,
+			119
 		],
 		"kind": "letters",
 		"verb": "Ler",
@@ -390,8 +390,8 @@
 		"category": "costumes",
 		"place": "Paço das Marés",
 		"cell": [
-			596,
-			91
+			652,
+			106
 		],
 		"kind": "candles",
 		"verb": "Olhar",
@@ -409,8 +409,8 @@
 		"category": "costumes",
 		"place": "Porto da Bruma",
 		"cell": [
-			615,
-			100
+			652,
+			122
 		],
 		"kind": "book",
 		"verb": "Ler",
@@ -425,8 +425,8 @@
 		"category": "costumes",
 		"place": "Porto da Bruma",
 		"cell": [
-			655,
-			91
+			738,
+			112
 		],
 		"kind": "porto_star",
 		"verb": "Olhar",
@@ -441,8 +441,8 @@
 		"category": "costumes",
 		"place": "Porto da Bruma",
 		"cell": [
-			618,
-			73
+			712,
+			91
 		],
 		"kind": "gate",
 		"verb": "Examinar",
@@ -457,8 +457,8 @@
 		"category": "costumes",
 		"place": "Porto da Bruma",
 		"cell": [
-			650,
-			95
+			733,
+			117
 		],
 		"kind": "letters",
 		"verb": "Examinar",

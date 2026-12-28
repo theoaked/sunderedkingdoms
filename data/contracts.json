@@ -62,16 +62,16 @@
 					"place": "Bastião do Carvalho",
 					"cells": [
 						[
-							28,
-							-22
+							51,
+							-37
 						],
 						[
-							-26,
-							-27
+							-36,
+							-49
 						],
 						[
-							-29,
-							29
+							-59,
+							32
 						]
 					]
 				},
@@ -79,16 +79,16 @@
 					"place": "estrada do norte",
 					"cells": [
 						[
-							6,
-							-51
+							12,
+							-66
 						],
 						[
-							-4,
-							-80
+							-5,
+							-95
 						],
 						[
-							8,
-							-105
+							16,
+							-120
 						]
 					]
 				}
@@ -98,8 +98,8 @@
 					"mob": "goblin",
 					"name": "Orelha-Rasgada",
 					"cell": [
-						66,
-						-29
+						85,
+						-42
 					],
 					"place": "o leste do Bastião",
 					"power": 2.4
@@ -108,8 +108,8 @@
 					"mob": "wolf",
 					"name": "Uivo-Rouco",
 					"cell": [
-						-20,
-						-54
+						-26,
+						-69
 					],
 					"place": "o Bosque dos Lobos",
 					"power": 2.4
@@ -118,8 +118,8 @@
 					"mob": "orc",
 					"name": "Grumo, o Lento",
 					"cell": [
-						51,
-						-20
+						70,
+						-35
 					],
 					"place": "a mata a leste",
 					"power": 2.4
@@ -190,16 +190,16 @@
 					"place": "campos de Altarrubra",
 					"cells": [
 						[
-							351,
-							-30
+							404,
+							-44
 						],
 						[
-							366,
-							14
+							417,
+							19
 						],
 						[
-							310,
-							24
+							334,
+							33
 						]
 					]
 				},
@@ -207,16 +207,16 @@
 					"place": "estrada do Vau Sereno",
 					"cells": [
 						[
-							340,
-							-51
+							382,
+							-66
 						],
 						[
-							359,
-							-70
+							410,
+							-85
 						],
 						[
-							375,
-							-94
+							426,
+							-109
 						]
 					]
 				}
@@ -226,8 +226,8 @@
 					"mob": "bandit",
 					"name": "Navalha Zeke",
 					"cell": [
-						372,
-						24
+						423,
+						33
 					],
 					"place": "a estrada do porto",
 					"power": 2.4
@@ -236,8 +236,8 @@
 					"mob": "wild_boar",
 					"name": "Quebra-Cerca",
 					"cell": [
-						300,
-						-34
+						320,
+						-53
 					],
 					"place": "os trigais",
 					"power": 2.4
@@ -246,8 +246,8 @@
 					"mob": "troll",
 					"name": "Pedregulho",
 					"cell": [
-						336,
-						100
+						374,
+						110
 					],
 					"place": "as colinas do sul",
 					"power": 2.4
@@ -318,16 +318,16 @@
 					"place": "costa do porto",
 					"cells": [
 						[
-							600,
-							70
+							655,
+							72
 						],
 						[
-							590,
-							109
+							635,
+							134
 						],
 						[
-							630,
-							124
+							701,
+							155
 						]
 					]
 				},
@@ -335,16 +335,16 @@
 					"place": "estrada da Cruz",
 					"cells": [
 						[
-							580,
-							84
+							631,
+							102
 						],
 						[
-							545,
-							74
+							596,
+							87
 						],
 						[
-							505,
-							67
+							556,
+							77
 						]
 					]
 				}
@@ -354,8 +354,8 @@
 					"mob": "bandit",
 					"name": "Capitã Hooke",
 					"cell": [
-						596,
-						120
+						649,
+						155
 					],
 					"place": "a praia do sul",
 					"power": 2.4
@@ -364,8 +364,8 @@
 					"mob": "troll",
 					"name": "Come-Âncora",
 					"cell": [
-						639,
-						30
+						720,
+						40
 					],
 					"place": "os rochedos do norte",
 					"power": 2.4
@@ -374,8 +374,8 @@
 					"mob": "orc",
 					"name": "Maré-Ruim",
 					"cell": [
-						575,
-						140
+						626,
+						168
 					],
 					"place": "os charcos do sul",
 					"power": 2.4
@@ -446,16 +446,16 @@
 					"place": "poços de Solmorto",
 					"cells": [
 						[
-							179,
-							177
+							232,
+							188
 						],
 						[
-							184,
-							222
+							235,
+							249
 						],
 						[
-							134,
-							224
+							157,
+							262
 						]
 					]
 				},
@@ -463,16 +463,16 @@
 					"place": "estrada da Duna",
 					"cells": [
 						[
-							195,
-							205
+							246,
+							228
 						],
 						[
-							230,
-							219
+							281,
+							245
 						],
 						[
-							261,
-							231
+							312,
+							259
 						]
 					]
 				}
@@ -482,8 +482,8 @@
 					"mob": "giant_scorpion",
 					"name": "Ferrão-de-Vidro",
 					"cell": [
-						130,
-						178
+						151,
+						179
 					],
 					"place": "as dunas do oeste",
 					"power": 2.4
@@ -492,8 +492,8 @@
 					"mob": "mummy",
 					"name": "O Escriba Calado",
 					"cell": [
-						200,
-						244
+						251,
+						272
 					],
 					"place": "a tumba",
 					"power": 2.4
@@ -502,8 +502,8 @@
 					"mob": "nomad_raider",
 					"name": "Sombra de Lua Seca",
 					"cell": [
-						251,
-						167
+						302,
+						177
 					],
 					"place": "as Tendas da Lua Seca",
 					"power": 2.4
@@ -574,16 +574,16 @@
 					"place": "muralhas de Fortefrio",
 					"cells": [
 						[
-							185,
-							-246
+							236,
+							-276
 						],
 						[
-							122,
-							-236
+							138,
+							-261
 						],
 						[
-							159,
-							-196
+							191,
+							-208
 						]
 					]
 				},
@@ -591,16 +591,16 @@
 					"place": "estrada da Lareira",
 					"cells": [
 						[
-							196,
-							-215
+							247,
+							-234
 						],
 						[
-							233,
-							-197
+							284,
+							-212
 						],
 						[
-							263,
-							-180
+							314,
+							-195
 						]
 					]
 				}
@@ -610,8 +610,8 @@
 					"mob": "snow_wolf",
 					"name": "Presa de Vidro",
 					"cell": [
-						199,
-						-252
+						250,
+						-285
 					],
 					"place": "as muralhas",
 					"power": 2.4
@@ -620,8 +620,8 @@
 					"mob": "ice_troll",
 					"name": "Avô-Nevasca",
 					"cell": [
-						118,
-						-254
+						137,
+						-287
 					],
 					"place": "as colinas do norte",
 					"power": 2.4
@@ -630,8 +630,8 @@
 					"mob": "yeti",
 					"name": "O Que Derruba Pedras",
 					"cell": [
-						233,
-						-276
+						284,
+						-309
 					],
 					"place": "os picos do norte",
 					"power": 2.0

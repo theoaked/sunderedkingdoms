@@ -314,6 +314,10 @@ func _check_game() -> void:
 	var core: Dictionary = wr.region_at("overworld", cc)
 	_check(wr.biome(core) == "cataclysm" and wr.tier(core) == 5 and wr.level_range(core).y == 100, "centro da cratera: cataclismo tier 5 até nv 100")
 	# --- spawners
+	# A praça ficou longe das clareiras: chega perto de uma para acordar as criaturas.
+	_player().global_position = grid.cell_to_world(Vector2i(-20, 40))
+	_player().grid_sync()
+	await _wait(60)
 	var spawners := get_nodes_in_group("enemy_spawner")
 	_check(spawners.size() >= 300, "várias centenas de spawners (%d)" % spawners.size())
 	var mobs: Node = _g("MobDB")
@@ -387,7 +391,7 @@ func _check_game() -> void:
 			"ponto de volta FromDungeon_%s ao sul da escada, andável" % d["id"])
 		_check(not sign_names.has("%s (em breve)" % d["name"]) and sign_names.has(String(d["name"])), "placa de %s sem 'em breve'" % d["name"])
 	# --- Cripta e Caverna: ir e voltar
-	for pair in [["crypt", "ExitToTown", Vector2(-944, -720)], ["cave", "ExitToTown", Vector2(1296, -976)]]:
+	for pair in [["crypt", "ExitToTown", Vector2(-40 * 32 + 16, -46 * 32 + 16)], ["cave", "ExitToTown", Vector2(63 * 32 + 16, -47 * 32 + 16)]]:
 		wm.load_map_now(pair[0])
 		await _wait(6)
 		_unpause()
@@ -460,6 +464,9 @@ func _check_migration() -> void:
 	await _wait(6)
 	_unpause()
 	_check(wm.current_map_id == "overworld", "save antigo cai no overworld (%s)" % wm.current_map_id)
+	# O mapa cresceu duas vezes desde então.
+	var geo: Script = load("res://scripts/world/geography.gd")
+	old_pos = _g("Grid").cell_to_world(geo.safe_cell(geo.to_new(geo.to_new(_g("Grid").world_to_cell(old_pos)), 7), _player()).cell)
 	_check(_player().global_position.distance_to(old_pos) < 2.0, "posição antiga preservada (%s vs %s)" % [_player().global_position, old_pos])
 	_check(wm.collected_pickups.has("overworld:HerbPickup1"), "pickup coletado migrado")
 	_check(wm.has_map("town") and wm.resolve_map_id("town") == "overworld", "'town' é apelido de 'overworld'")

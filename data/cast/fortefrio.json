@@ -5,8 +5,8 @@
 		"look": "filha_valgelo",
 		"dialogue": "filha_valgelo_greet",
 		"cell": [
-			130,
-			-237
+			153,
+			-271
 		],
 		"when": [
 			"done:court_fortefrio_1",
@@ -37,8 +37,8 @@
 		"look": "filha_valgelo",
 		"dialogue": "filha_valgelo_greet",
 		"cell": [
-			388,
-			-228
+			471,
+			-255
 		],
 		"when": [
 			"done:final_court_fortefrio",
@@ -63,8 +63,8 @@
 		"look": "parteira_valgelo",
 		"dialogue": "parteira_valgelo_greet",
 		"cell": [
-			134,
-			-237
+			161,
+			-271
 		],
 		"when": [
 			"choice:final_court_fortefrio:parteira",
@@ -77,8 +77,8 @@
 		"look": "parteira_valgelo",
 		"dialogue": "parteira_valgelo_greet",
 		"cell": [
-			284,
-			-171
+			335,
+			-186
 		],
 		"when": [
 			"done:final_court_fortefrio",
@@ -90,7 +90,7 @@
 		"name": "Monge de Kaelor",
 		"look": "monge_kaelor",
 		"dialogue": "monge_kaelor_greet",
-		"cell": [128, -238]
+		"cell": [149, -273]
 	},
 	"leif_sentinela": {
 		"npc": "leif_sentinela",
@@ -98,8 +98,8 @@
 		"look": "leif_sentinela",
 		"dialogue": "leif_sentinela_greet",
 		"cell": [
-			154,
-			-247
+			215,
+			-267
 		],
 		"when": [
 			"done:market_guilda_fortefrio_4",
