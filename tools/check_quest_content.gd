@@ -357,6 +357,10 @@ func _step(id: String, step: Dictionary, at: String) -> void:
 						point = n
 				if not _expect(point != null and point.can_interact(), at + ": ponto %d" % (i + 1)):
 					return
+				if point.approach_cell != c:
+					_reachable(point.approach_cell, at)
+					await _goto(point.approach_cell)
+				_expect(player.global_position.distance_to(point.global_position) <= point.interact_range, at + ": uso ao alcance")
 				point.interact(player)
 				_expect(await _wait_until(func() -> bool: return log_.objective(id) != step or log_.get_status(id) != 1 or i in log_.used_points(id), 12.0), at + ": uso %d" % (i + 1))
 				await _close()
@@ -398,7 +402,11 @@ func _step(id: String, step: Dictionary, at: String) -> void:
 			await _goto(c)
 			await _wait_until(func() -> bool: return _built(id, step))
 			for n: Node in _quest_world().state_of(id).nodes:
-				if n.position == grid.cell_to_world(c):
+				if n.anchor_cell == c:
+					if n.approach_cell != c:
+						_reachable(n.approach_cell, at)
+						await _goto(n.approach_cell)
+					_expect(player.global_position.distance_to(n.global_position) <= n.interact_range, at + ": opção ao alcance")
 					n.interact(player)
 					break
 			_expect(await _press(o.label), at + ": opção (%s)" % str(_labels()))

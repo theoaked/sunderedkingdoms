@@ -7,39 +7,40 @@ const PAGE_TIME := 9.0
 const PAGES := [
 	{
 		"art": preload("res://assets/intro/reinos.png"), "tint": Color("ffe3ac"),
-		"text": "Antes da magia, os reinos viviam da terra\ne guerreavam por água e alimento."
+		"text": "Antes da magia, o progresso humano\ndependia da força de nossas mãos."
 	},
 	{
 		"art": preload("res://assets/intro/oito.png"), "tint": Color("ffcd78"),
-		"text": "A fé nos Oito deuses guiava a vida dos povos,\ndas colheitas aos juramentos dos reis."
+		"text": "Tudo caminhava mais lentamente,\nsob o dogma dos 8."
 	},
 	{
 		"art": preload("res://assets/intro/pedrabrasa.png"), "tint": Color("ffdba2"),
-		"text": "Na boca do vulcão adormecido de Magmord,\nPedrabrasa prosperava havia mil anos."
+		"text": "Em Pedrabrasa, no coração de Magmord,\no sino tocou pela última vez."
 	},
 	{
 		"art": preload("res://assets/intro/cratera.png"), "tint": Color("ff9c48"), "embers": true,
-		"text": "Um meteoro reduziu a cidade a uma cratera.\nFoi o Cataclismo."
+		"text": "O Cataclismo levou\numa cidade inteira..."
 	},
 	{
-		"art": preload("res://assets/intro/mata.png"), "tint": Color("94ffdf"),
-		"text": "Com o Cataclismo, surgiu a magia. Alguns dominavam\nos elementos. Outros ganharam força sobre-humana."
+		"art": preload("res://assets/intro/mata_elemental.png"), "particles": 0,
+		"text": "... e trouxe ao mundo poderes que\naté então pareciam apenas divinos."
 	},
 	{
 		"art": preload("res://assets/intro/sepulturas.png"), "tint": Color("9cdfff"),
-		"text": "Criaturas estranhas tomaram as matas.\nAté os mortos voltaram a caminhar."
+		"text": "Criaturas inumanas tomaram as matas.\nOs mortos acordaram do descanso."
 	},
 	{
 		"art": preload("res://assets/intro/redes.png"), "tint": Color("ffdfb6"),
-		"text": "Séculos depois, numa terra distante,\ncresci entre as redes de meu pai, um pescador."
+		"text": "Séculos depois, do outro lado do mar,\nmeu pai me ensinou a lançar a rede."
 	},
 	{
 		"art": preload("res://assets/intro/costa.png"), "tint": Color("ffecbe"),
-		"text": "Vim aos Reinos Partidos em busca de trabalho.\nMesmo de longe, esta terra já me chamava."
+		"text": "Embarquei em direção aos Reinos Partidos\nem busca de trabalho.",
+		"second": "Nunca tinha visto aquela costa.\nPor que eu sentia que estava voltando?"
 	},
 	{
-		"art": preload("res://assets/intro/lenhafria.png"), "tint": Color("ffe073"),
-		"text": "Meu destino era o Bastião do Carvalho.\nMinha história começa em Lenhafria."
+		"art": preload("res://assets/intro/lenhafria_carroca.png"), "tint": Color("ffe073"),
+		"text": "Três dias de viagem até Lenhafria.\nFoi ali que o eixo da carroça se partiu..."
 	},
 ]
 const GLOW := preload("res://assets/vfx/glow.png")
@@ -56,6 +57,7 @@ var _skip := -1.0
 var _hint := 3.4
 var _stage := Node2D.new()
 var _back := Node2D.new()
+var _figure := Sprite2D.new()
 var _front := Node2D.new()
 var _titles := Node2D.new()
 var _score := AudioStreamPlayer.new()
@@ -76,6 +78,8 @@ func _ready() -> void:
 	_stage.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	_back.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 	_stage.add_child(_back)
+	_figure.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	_back.add_child(_figure)
 	_back.draw.connect(_paint)
 	_stage.add_child(_front)
 	_front.draw.connect(_foreground)
@@ -142,13 +146,13 @@ const CAMERA := [
 	[Vector3(320,180,1.01), Vector3(351,171,1.14)],
 	[Vector3(290,193,1.14), Vector3(338,180,1.07)],
 	[Vector3(300,183,1.08), Vector3(344,190,1.10)],
-	[Vector3(332,190,1.11), Vector3(305,185,1.06)]
+	[Vector3(332,205,1.10), Vector3(315,201,1.06)]
 ]
-const SHIP := preload("res://assets/intro/caravela.png")
-const CLOAK := preload("res://assets/intro/viajante.png")
+const SHIP := preload("res://assets/intro/caravela_pixel.png")
 const IMPACT := PAGE_TIME*3
 
 func _paint() -> void:
+	_figure.hide()
 	if elapsed >= ENDING:
 		return
 	var t := elapsed - _scene*PAGE_TIME
@@ -159,9 +163,9 @@ func _paint() -> void:
 	_back.draw_texture_rect(PAGES[_scene].art,Rect2(0,0,640,360),false)
 	match _scene:
 		2: _meteor(t)
+		4: _hand_flames(t)
 		5: _spirits(t)
 		7: _sail(t)
-		8: _walk(t)
 
 func _light(p: Vector2, radius: float, c: Color, flat := 1.0) -> void:
 	var v := Vector2(radius,radius*flat)
@@ -208,6 +212,35 @@ func _spirits(t: float) -> void:
 				_light(p,7,Color(.83,1,1,c.a))
 			_back.draw_circle(p,1.65-j*.08,tint)
 
+func _sprite(tex: Texture2D, center: Vector2, height: float, angle: float, tint: Color) -> void:
+	_figure.texture = tex
+	_figure.modulate = tint
+	_figure.transform = _camera * Transform2D(angle,Vector2.ONE * height / tex.get_height(),0,center)
+	_figure.show()
+
+func _hand_flames(t: float) -> void:
+	# Palmas na ilustração de 640 × 360, no mesmo espaço da câmera.
+	const PALMS := [Vector2(319.8,210.4), Vector2(342.6,210.4)]
+	for i in PALMS.size():
+		_back.draw_set_transform_matrix(_camera * Transform2D(0,Vector2.ONE*.34,0,PALMS[i]))
+		_flame(Vector2.ZERO,t+i*1.3)
+
+func _flame(p: Vector2, t: float) -> void:
+	var pulse := .85+.09*sin(t*12)+.06*sin(t*19)
+	_light(p,52*pulse,Color(1,.28,.03,.72))
+	_light(p,24,Color(1,.57,.05,.89))
+	for x in range(-5,6):
+		var h := roundi((13-abs(x)*2)*pulse+2*sin(x*1.7+t*8)+sin(t*13+x))
+		for y in range(maxi(h,1)):
+			var edge := mini(h-y,6-abs(x))
+			var ink := Color("ff5720") if edge<2 else (Color("ffad22") if edge<4 else Color("fff5a6"))
+			var drift := roundi(y*.22*sin(t*6-y*.4))
+			_back.draw_rect(Rect2(p+Vector2(2*(x+drift),-2*y),Vector2(2,2)),ink)
+	for i in 11:
+		var u := fposmod(t*(.65+.06*(i%4))+i*.618,1)
+		var spark := p+Vector2(12*sin(4*i+u*3),-8-37*u)
+		_back.draw_rect(Rect2(spark.round(),Vector2(2,2)),Color(1,.72,.23,1-u))
+
 func _sail(t: float) -> void:
 	var u := t/PAGE_TIME
 	var p := Vector2(188+272*u,267-16*u+1.25*sin(t*2.1))
@@ -224,7 +257,7 @@ func _sail(t: float) -> void:
 		c.a = (1-f)*.54
 		_back.draw_line(q,q+Vector2(6+f*8,0),c,1.6)
 	_back.draw_set_transform_matrix(_camera*Transform2D(roll,p))
-	_back.draw_texture_rect(SHIP,Rect2(-size.x*.5,-size.y*.963,size.x,size.y),false,Color("ebc5a2"))
+	_sprite(SHIP,p+Vector2(0,-size.y*.463).rotated(roll),size.y,roll,Color.WHITE)
 	for i in 140:
 		var f := fposmod(t*.44+.618*i,1)
 		var x := w*(.315-f*1.32)
@@ -233,30 +266,10 @@ func _sail(t: float) -> void:
 		var q := Vector2(x,y)
 		_back.draw_line(q,q+Vector2(3+f*8,0),Color(1,.91,.73,(1-f)*.78),1.2)
 
-func _walk(t: float) -> void:
-	# A profundidade reduz o passo projetado e a altura na mesma proporção.
-	var z := 1.0/(1.0+t*.133)
-	var u := (1-z)/(1-1.0/(1.0+PAGE_TIME*.133))
-	var p := Vector2(344,283).lerp(Vector2(290,229),u)
-	var phase := (t-.18)*PI/.52
-	var stride := sin(phase)
-	var bob := stride*stride
-	_light(p,40*z,Color(.08,.045,.06,.93),.21)
-	_back.draw_set_transform_matrix(_camera*Transform2D(0,Vector2.ONE*z,0,p))
-	for side in [-1,1]:
-		var lift := maxf(0,stride*side)
-		var boot := Vector2(side*5.2,side*2.6*cos(phase)-5*lift)
-		_back.draw_rect(Rect2(boot-Vector2(4,17),Vector2(8,18)),Color("251b1c"))
-		_back.draw_rect(Rect2(boot-Vector2(3,8),Vector2(6,6)),Color("59382b"))
-		_back.draw_line(boot-Vector2(3,1),boot+Vector2(3,-1),Color("98603b"),1.4)
-	var shoulder := Vector2(-1.35*stride,-8-1.5*bob)
-	_back.draw_set_transform_matrix(_camera*Transform2D(.018*stride,Vector2.ONE*z,0,p+shoulder*z))
-	_back.draw_texture_rect(CLOAK,Rect2(-30,-83,60,85),false)
-
 func _foreground() -> void:
 	var t := elapsed
 	var embers: bool = PAGES[_scene].get("embers",false)
-	for i in (82 if embers else 44):
+	for i in int(PAGES[_scene].get("particles",82 if embers else 44)):
 		var f := fposmod(i*.46481+t*(.075 if embers else .029),1)
 		var p := Vector2(fposmod(93*i+sin(f*8+i)*13+t*4,640),360*(1-f))
 		var c: Color = PAGES[_scene].tint
@@ -283,15 +296,18 @@ func _line(value: String, y: float, size: int, font: Font, color: Color) -> void
 	_titles.draw_string_outline(font,pos,value,HORIZONTAL_ALIGNMENT_CENTER,1280,size,6,Color(.02,.02,.05,.85*color.a))
 	_titles.draw_string(font,pos,value,HORIZONTAL_ALIGNMENT_CENTER,1280,size,color)
 
-func caption(page: int) -> String:
-	return Lang.t(PAGES[page].text)
+func caption(page: int, local := 0.0) -> String:
+	var data: Dictionary = PAGES[page]
+	return Lang.t(data.second if data.has("second") and local >= PAGE_TIME*.5 else data.text)
 
 func _lettering() -> void:
 	var t := elapsed
 	if t < ENDING:
 		var local := fmod(t,PAGE_TIME)
 		var alpha := smoothstep(.15,.45,minf(local,PAGE_TIME-local))
-		var lines := caption(_scene).split("\n")
+		if PAGES[_scene].has("second"):
+			alpha *= smoothstep(0,.12,absf(local-PAGE_TIME*.5))
+		var lines := caption(_scene,local).split("\n")
 		var size := 40
 		for line in lines:
 			while FONT.get_string_size(line,HORIZONTAL_ALIGNMENT_LEFT,-1,size).x > 1180:

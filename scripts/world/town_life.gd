@@ -156,6 +156,9 @@ func _walk(w: Walker, delta: float) -> void:
 			w.timer = 1.0
 			return
 	var step := w.path[0]
+	if not Grid.is_walkable(step):
+		w.path.clear()
+		return
 	# Espere quem cruza a rua. Se o caminho continuar ocupado, desvie
 	# pela lateral sem atravessar outra pessoa ou sair da área segura.
 	if _claimed.has(step) or Grid.is_occupied(step):

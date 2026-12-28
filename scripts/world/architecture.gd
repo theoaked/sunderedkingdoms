@@ -3,6 +3,7 @@ extends Node2D
 ## Índices de tools/build_architecture.py. Cada cenário conserva sua TileMap de colisão.
 const WALLS := preload("res://assets/tiles/architecture.png")
 const PROPS := preload("res://assets/tiles/structure_props.png")
+const Relics := preload("res://scripts/world/prop_art.gd")
 const MATERIALS := ["forest", "desert", "snow", "plains", "ruin",
 	"crypt", "cave", "dg_raizes", "dg_mina", "dg_catacumbas", "dg_forte", "dg_farol",
 	"dg_tumba", "dg_ninho", "dg_cripta_gelo", "dg_wyrm", "dg_coracao", "dg_abismo"]
@@ -22,7 +23,9 @@ static func style_for(cell: Vector2i) -> int:
 	var biome := WorldRegions.biome(WorldRegions.region_at("overworld", cell))
 	return maxi(0, MATERIALS.find(biome))
 
-static func draw_item(canvas: Node2D, origin: Vector2, key: String, style: int) -> void:
+static func draw_item(canvas: Node2D, origin: Vector2, key: String, style: int, counter := false) -> void:
+	if Relics.draw(canvas, origin, key, counter):
+		return
 	var uv := Vector2(ITEMS.find(key), style) * 64
 	canvas.draw_texture_rect_region(PROPS, Rect2(origin - Vector2(16, 26), Vector2(64, 64)),
 		Rect2(uv, Vector2(64, 64)))
@@ -102,7 +105,9 @@ func setup(ground: TileMapLayer, map_id: String) -> void:
 		sprite.position = objects.map_to_local(c)
 		sprite.region_enabled = true
 		sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-		if ITEMS.has(key):
+		if Relics.texture(key):
+			Relics.sprite(sprite, key)
+		elif ITEMS.has(key):
 			sprite.texture = PROPS
 			sprite.offset = Vector2(-32, -42)
 			sprite.region_rect = Rect2(Vector2(ITEMS.find(key), _style)*64, Vector2(64,64))

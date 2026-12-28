@@ -91,6 +91,7 @@ func _sync() -> void:
 	_sync_kept()
 	_sync_scenery()
 	_sync_memories()
+	Grid.refresh_props(get_parent())
 
 func _build(id: String, live: Dictionary) -> void:
 	var step: Dictionary = live.step
@@ -465,10 +466,14 @@ func _relive(step: Dictionary) -> void:
 	_memory = start_fight(step, true)
 	for p: QuestPoint in _memory_points.values():
 		p.hide()
+	Grid.refresh_props(get_parent())
 	_memory.won.connect(_memory.queue_free)
 	_memory.tree_exited.connect(func() -> void:
+		if not is_inside_tree():
+			return
 		for p: QuestPoint in _memory_points.values():
-			p.show())
+			p.show()
+		Grid.refresh_props(get_parent()))
 
 func _tick_memory(cell: Vector2i) -> void:
 	if is_instance_valid(_memory) and not _memory.arena.grow(3).has_point(cell):

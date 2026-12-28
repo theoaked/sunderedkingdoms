@@ -168,6 +168,15 @@ static func _place(tree: SceneTree, quest_id: String, step: Dictionary, from: Ve
 		_:
 			cell = QuestWorld.cell_of(step)
 			radius = float(step.get("radius", 4)) if step.type == "defend" or int(step.get("radius", 4)) > 5 else 0.0
+	# Em corredores estreitos a peça pode ter sido posta na primeira
+	# reentrância segura. O marcador aponta o piso de onde se interage.
+	if step.type in ["use", "decide", "defend"]:
+		var quests := tree.get_first_node_in_group("quest_world") as QuestWorld
+		if quests:
+			for p: QuestPoint in quests.state_of(quest_id).get("nodes", []):
+				if p.anchor_cell == cell:
+					cell = p.approach_cell
+					break
 	var out := {"pos": Grid.cell_to_world(cell), "kind": "place", "node": null}
 	if radius > 0.0:
 		out["radius"] = radius

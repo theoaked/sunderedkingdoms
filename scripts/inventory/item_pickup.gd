@@ -20,6 +20,7 @@ var _wait: SceneTreeTimer
 @onready var label: Label = $Label
 
 func _ready() -> void:
+	add_to_group("ground_pickup")
 	body_entered.connect(_on_body_entered)
 	var item_data := ItemDB.get_item(item_id)
 	var category: String = item_data.get("type", "misc")

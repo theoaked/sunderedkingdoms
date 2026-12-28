@@ -233,6 +233,9 @@ func hunt(e: Node2D) -> void:
 func prop(kind: String, at: Vector2i, label := "", verb := "") -> QuestPoint:
 	var p := QuestPoint.new()
 	p.setup("", -1, {"kind": kind, "label": label, "verb": verb})
+	# A reserva temporária acompanha o encontro e sai em _drop_props.
+	at = Grid.nearest_free(at)
+	block([at])
 	p.position = Grid.cell_to_world(at)
 	director.add_child(p)
 	if verb.is_empty():

@@ -206,7 +206,6 @@ class Wreck extends Base:
 		_wreck.used.connect(_examine)
 		prop("crate", at + Vector2i(2, 1))
 		prop("satchel", at + Vector2i(0, 1))
-		block([at + Vector2i(1, 0)])
 		var kind: String = HUMANS[biome] if randf() < 0.6 else BEASTS[biome]
 		for c in director.ring(at + Vector2i(1, 1), 2 if level < 8 else 3, 2, 4):
 			mob(kind, c)

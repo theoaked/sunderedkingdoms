@@ -188,15 +188,48 @@ func _ensure() -> void:
 	_astar = c["astar"]
 	_cache_key = key
 	_has_map = true
-	refresh_furniture()
+	_apply_solids("props", [])
+	if _map.get("map_id") == "overworld":
+		_apply_solids("furniture", Housing.solid_cells())
 	_apply_solids("story", _story_cells if is_instance_valid(_story_map) and _story_map == _map else [])
+	refresh_props(_map)
 
 ## Aplica no mapa aberto os móveis sólidos das casas do jogador, mexendo só
 ## nas células que mudaram. Vale também para o mapa que veio do cache.
 func refresh_furniture() -> void:
 	if not _has_map or not is_instance_valid(_map) or _map.get("map_id") != "overworld":
 		return
-	_apply_solids("furniture", Housing.solid_cells())
+	var cells := Housing.solid_cells()
+	# Móvel longe das peças de missão não muda o lugar de nenhuma: rearrumar
+	# todas a cada móvel colocado pesava.
+	var near := _near_props(cells)
+	if near:
+		_apply_solids("props", [])
+	_apply_solids("furniture", cells)
+	if near:
+		refresh_props(_map)
+
+## Os móveis que entram ou saem obrigam alguma peça de missão a mudar de lugar?
+## PropLayout mantém a peça enquanto o lugar serve, e para isso só olha até
+## duas células em volta dela e o acesso. Peça ainda sem lugar busca até 9.
+func _near_props(cells: Array) -> bool:
+	var before: Dictionary = _cache[_cache_key].get("furniture", {})
+	var now := {}
+	for cell: Vector2i in cells:
+		now[cell] = true
+	var changed: Array = before.keys().filter(func(c: Vector2i) -> bool: return not now.has(c)) \
+		+ now.keys().filter(func(c: Vector2i) -> bool: return not before.has(c))
+	if changed.is_empty():
+		return false
+	for point: QuestPoint in get_tree().get_nodes_in_group("quest_point"):
+		if point.info.has("npc"):
+			continue
+		var at := world_to_cell(point.global_position)
+		var reach := 12 if at == point.anchor_cell else 2
+		for c: Vector2i in changed:
+			if cell_distance(at, c) <= reach or c == point.approach_cell or c == point.anchor_cell:
+				return true
+	return false
 
 var _story_map: Node
 var _story_cells: Array[Vector2i] = []
@@ -206,7 +239,16 @@ func set_story_solids(map: Node, cells: Array[Vector2i]) -> void:
 	_story_map = map
 	_story_cells = cells
 	if _has_map and is_instance_valid(_map) and _map == map:
+		_apply_solids("props", [])
 		_apply_solids("story", cells)
+		refresh_props(map)
+
+func refresh_props(world: Node) -> void:
+	if not _has_map or _map != world or not world.is_inside_tree() or not world.has_node("StoryWorld"):
+		return
+	_apply_solids("props", [])
+	var layout := preload("res://scripts/world/prop_layout.gd").new()
+	_apply_solids("props", layout.arrange(world))
 
 func _apply_solids(group: String, cells: Array) -> void:
 	var c: Dictionary = _cache[_cache_key]
