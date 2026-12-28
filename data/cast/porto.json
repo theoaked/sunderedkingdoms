@@ -1,0 +1,422 @@
+{
+	"porto_marejada": {
+		"npc": "porto_marejada",
+		"name": "Navegadora Marejada",
+		"look": "porto_marejada",
+		"dialogue": "porto_marejada_greet",
+		"cell": [
+			648,
+			91
+		],
+		"when": "done:market_guilda_porto_bruma_4"
+	},
+	"porto_leme": {
+		"npc": "porto_leme",
+		"name": "Homem do Leme",
+		"look": "porto_leme",
+		"dialogue": "porto_leme_greet",
+		"cell": [
+			688,
+			94
+		],
+		"when": "perks_spent"
+	},
+	"porto_piloto_teles": {
+		"npc": "porto_piloto_teles",
+		"name": "Teles, piloto de Vaelen",
+		"look": "porto_piloto_teles",
+		"dialogue": "porto_piloto_greet",
+		"cell": [
+			627,
+			97
+		],
+		"when": "done:court_porto_bruma_2"
+	},
+	"porto_alda_tribunal": {
+		"npc": "porto_alda_tribunal",
+		"name": "Escrivã Alda",
+		"look": "porto_alda",
+		"dialogue": "porto_alda_tribunal",
+		"map": "fin_baixa_mar",
+		"cell": [
+			31,
+			17
+		],
+		"when": [
+			"active:final_court_porto_bruma",
+			"past:final_court_porto_bruma:3"
+		]
+	},
+	"porto_alda_descida": {
+		"over": "porto_alda",
+		"hide": true,
+		"when": {
+			"any": [
+				"at:final_court_porto_bruma:4",
+				"at:final_court_porto_bruma:5",
+				"at:final_court_porto_bruma:6",
+				"at:final_court_porto_bruma:7",
+				"at:final_court_porto_bruma:8"
+			]
+		}
+	},
+	"porto_ondina_tribunal": {
+		"npc": "porto_ondina_tribunal",
+		"name": "Rainha Ondina",
+		"look": "court_porto_bruma",
+		"dialogue": "porto_ondina_tribunal",
+		"map": "fin_baixa_mar",
+		"cell": [
+			9,
+			6
+		],
+		"when": [
+			"active:final_court_porto_bruma",
+			"past:final_court_porto_bruma:9"
+		]
+	},
+	"porto_alda_mesa": {
+		"over": "porto_alda",
+		"dialogue": "porto_alda_mesa",
+		"when": "done:stolen_wages"
+	},
+	"porto_rui_posto": {
+		"over": "porto_rui",
+		"dialogue": "porto_rui_posto",
+		"when": "done:false_beacon"
+	},
+	"porto_ondina_descida": {
+		"over": "court_porto_bruma",
+		"hide": true,
+		"when": "at:final_court_porto_bruma:10"
+	},
+	"porto_nilda_banco": {
+		"npc": "porto_nilda_banco",
+		"name": "Nilda Severo",
+		"look": "porto_familia_nilda",
+		"dialogue": "porto_nilda_banco",
+		"map": "fin_baixa_mar",
+		"cell": [
+			23,
+			18
+		],
+		"when": [
+			"active:final_court_porto_bruma",
+			"past:final_court_porto_bruma:5"
+		]
+	},
+	"porto_jacinta_banco": {
+		"npc": "porto_jacinta_banco",
+		"name": "Jacinta Prado",
+		"look": "porto_familia_jacinta",
+		"dialogue": "porto_jacinta_banco",
+		"map": "fin_baixa_mar",
+		"cell": [
+			33,
+			20
+		],
+		"when": [
+			"active:final_court_porto_bruma",
+			"past:final_court_porto_bruma:5"
+		]
+	},
+	"porto_menina_banco": {
+		"npc": "porto_menina_banco",
+		"name": "A menina da casa verde",
+		"look": "porto_familia_menina",
+		"dialogue": "porto_menina_banco",
+		"map": "fin_baixa_mar",
+		"cell": [
+			38,
+			18
+		],
+		"when": [
+			"active:final_court_porto_bruma",
+			"past:final_court_porto_bruma:5"
+		]
+	},
+	"porto_nilda_cais": {
+		"npc": "porto_nilda",
+		"name": "Nilda Severo",
+		"look": "porto_familia_nilda",
+		"dialogue": "porto_nilda_greet",
+		"cell": [
+			648,
+			97
+		],
+		"when": [
+			"done:final_court_porto_bruma",
+			"choice:final_court_porto_bruma:publicar"
+		]
+	},
+	"porto_nilda_paco": {
+		"npc": "porto_nilda",
+		"name": "Nilda Severo",
+		"look": "porto_familia_nilda",
+		"dialogue": "porto_nilda_greet",
+		"cell": [
+			595,
+			90
+		],
+		"when": [
+			"done:final_court_porto_bruma",
+			"!choice:final_court_porto_bruma:publicar"
+		]
+	},
+	"porto_jacinta_cais": {
+		"npc": "porto_jacinta",
+		"name": "Jacinta Prado",
+		"look": "porto_familia_jacinta",
+		"dialogue": "porto_jacinta_greet",
+		"cell": [
+			646,
+			97
+		],
+		"when": [
+			"done:final_court_porto_bruma",
+			"choice:final_court_porto_bruma:publicar"
+		]
+	},
+	"porto_jacinta_paco": {
+		"npc": "porto_jacinta",
+		"name": "Jacinta Prado",
+		"look": "porto_familia_jacinta",
+		"dialogue": "porto_jacinta_greet",
+		"cell": [
+			598,
+			91
+		],
+		"when": [
+			"done:final_court_porto_bruma",
+			"!choice:final_court_porto_bruma:publicar"
+		]
+	},
+	"porto_menina": {
+		"npc": "porto_menina",
+		"name": "A menina da casa verde",
+		"look": "porto_familia_menina",
+		"dialogue": "porto_menina_greet",
+		"cell": [
+			635,
+			105
+		],
+		"when": {
+			"any": [
+				"done:ledger_ghost",
+				"done:final_court_porto_bruma"
+			]
+		}
+	},
+	"porto_marejada_porao": {
+		"npc": "porto_marejada_porao",
+		"name": "Navegadora Marejada",
+		"look": "porto_marejada",
+		"dialogue": "porto_marejada_bordo",
+		"map": "fin_enfermaria",
+		"cell": [
+			22,
+			19
+		],
+		"when": [
+			"active:final_guilda_porto_bruma",
+			"!past:final_guilda_porto_bruma:3"
+		]
+	},
+	"porto_marejada_cozinha": {
+		"npc": "porto_marejada_cozinha",
+		"name": "Navegadora Marejada",
+		"look": "porto_marejada",
+		"dialogue": "porto_marejada_cozinha",
+		"map": "fin_enfermaria",
+		"cell": [
+			59,
+			17
+		],
+		"when": [
+			"active:final_guilda_porto_bruma",
+			"past:final_guilda_porto_bruma:6",
+			"!past:final_guilda_porto_bruma:7"
+		]
+	},
+	"porto_marejada_proa": {
+		"npc": "porto_marejada_proa",
+		"name": "Navegadora Marejada",
+		"look": "porto_marejada",
+		"dialogue": "porto_marejada_proa",
+		"map": "fin_enfermaria",
+		"cell": [
+			73,
+			29
+		],
+		"when": [
+			"active:final_guilda_porto_bruma",
+			"past:final_guilda_porto_bruma:7"
+		]
+	},
+	"porto_iara_bordo": {
+		"npc": "porto_iara_bordo",
+		"name": "Iara",
+		"look": "porto_enfermo_iara",
+		"dialogue": "porto_iara_bordo",
+		"map": "fin_enfermaria",
+		"cell": [
+			76,
+			29
+		],
+		"when": [
+			"active:final_guilda_porto_bruma",
+			"past:final_guilda_porto_bruma:7"
+		]
+	},
+	"porto_lidia_bordo": {
+		"npc": "porto_lidia_bordo",
+		"name": "Lídia",
+		"look": "porto_enfermo_lidia",
+		"dialogue": "porto_lidia_bordo",
+		"map": "fin_enfermaria",
+		"cell": [
+			79,
+			31
+		],
+		"when": [
+			"active:final_guilda_porto_bruma",
+			"past:final_guilda_porto_bruma:6"
+		]
+	},
+	"porto_amaro_bordo": {
+		"npc": "porto_amaro_bordo",
+		"name": "Amaro",
+		"look": "porto_enfermo_amaro",
+		"dialogue": "porto_amaro_bordo",
+		"map": "fin_enfermaria",
+		"cell": [
+			80,
+			30
+		],
+		"when": [
+			"active:final_guilda_porto_bruma",
+			"past:final_guilda_porto_bruma:6"
+		]
+	},
+	"porto_iara": {
+		"npc": "porto_iara",
+		"name": "Iara",
+		"look": "porto_enfermo_iara",
+		"dialogue": "porto_iara_greet",
+		"cell": [
+			662,
+			95
+		],
+		"when": "done:final_guilda_porto_bruma"
+	},
+	"porto_lidia": {
+		"npc": "porto_lidia",
+		"name": "Lídia Moura",
+		"look": "porto_enfermo_lidia",
+		"dialogue": "porto_lidia_greet",
+		"cell": [
+			646,
+			88
+		],
+		"when": "done:final_guilda_porto_bruma"
+	},
+	"porto_cosme": {
+		"npc": "porto_cosme",
+		"name": "Cosme",
+		"look": "porto_enfermo_amaro",
+		"dialogue": "porto_cosme_greet",
+		"cell": [
+			633,
+			110
+		],
+		"when": "done:final_guilda_porto_bruma"
+	},
+	"porto_enfermeira": {
+		"npc": "porto_enfermeira",
+		"name": "Enfermeira Dirce",
+		"look": "porto_enfermeira",
+		"dialogue": "porto_enfermeira_greet",
+		"cell": [
+			650,
+			89
+		],
+		"when": [
+			"done:final_guilda_porto_bruma",
+			"choice:court_porto_bruma_4:liberar"
+		]
+	},
+	"porto_fiscal": {
+		"npc": "porto_fiscal",
+		"name": "Fiscal Severino",
+		"look": "porto_fiscal",
+		"dialogue": "porto_fiscal_greet",
+		"cell": [
+			650,
+			89
+		],
+		"when": [
+			"done:final_guilda_porto_bruma",
+			"!choice:court_porto_bruma_4:liberar"
+		]
+	},
+	"porto_rua_baker_56": {
+		"over": "porto_bruma_baker_56",
+		"dialogue": "porto_folk_padeira_cais"
+	},
+	"porto_rua_baker_61": {
+		"over": "porto_bruma_baker_61",
+		"dialogue": "porto_folk_padeiro_banco"
+	},
+	"porto_rua_baker_66": {
+		"over": "porto_bruma_baker_66",
+		"dialogue": "porto_folk_padeira_barra"
+	},
+	"porto_rua_grower_57": {
+		"over": "porto_bruma_grower_57",
+		"dialogue": "porto_folk_horta_sal"
+	},
+	"porto_rua_grower_59": {
+		"over": "porto_bruma_grower_59",
+		"dialogue": "porto_folk_horta_nuvem"
+	},
+	"porto_rua_grower_67": {
+		"over": "porto_bruma_grower_67",
+		"dialogue": "porto_folk_horta_corda"
+	},
+	"porto_rua_runner_58": {
+		"over": "porto_bruma_runner_58",
+		"dialogue": "porto_folk_recado_alda"
+	},
+	"porto_rua_runner_60": {
+		"over": "porto_bruma_runner_60",
+		"dialogue": "porto_folk_recado_vaelen"
+	},
+	"porto_rua_runner_62": {
+		"over": "porto_bruma_runner_62",
+		"dialogue": "porto_folk_recado_nome"
+	},
+	"porto_rua_runner_68": {
+		"over": "porto_bruma_runner_68",
+		"dialogue": "porto_folk_recado_troll"
+	},
+	"porto_rua_watch_49": {
+		"over": "porto_bruma_watch_49",
+		"dialogue": "porto_folk_guarda_barra"
+	},
+	"porto_rua_watch_51": {
+		"over": "porto_bruma_watch_51",
+		"dialogue": "porto_folk_guarda_apito"
+	},
+	"porto_rua_watch_63": {
+		"over": "porto_bruma_watch_63",
+		"dialogue": "porto_folk_guarda_ganchos"
+	},
+	"porto_rua_patrol_53": {
+		"over": "porto_bruma_patrol_53",
+		"dialogue": "porto_folk_ronda_corda"
+	},
+	"porto_rua_patrol_55": {
+		"over": "porto_bruma_patrol_55",
+		"dialogue": "porto_folk_ronda_praia"
+	}
+}

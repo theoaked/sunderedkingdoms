@@ -1,0 +1,18 @@
+{
+	"porto_naufrago": {"name": "Náufrago sem Nome", "level": 41, "rank": "normal", "max_hp": 480, "move_speed": 56.0, "aggro_range": 250.0, "attack_range": 28.0, "attack_damage": 34, "attack_cooldown": 1.3, "xp_reward": 420, "defense": 8,
+		"visual": {"body_color": [0.55, 0.78, 0.8, 1.0], "body_size": [22, 28]},
+		"loot": [{"item_id": "bone", "count": 1}, {"item_id": "gold_coin", "count": 70}, {"item_id": "tide_elixir", "count": 1, "chance": 0.08}]},
+	"porto_cacador": {"name": "Caçador da Gancho", "level": 38, "rank": "normal", "max_hp": 470, "move_speed": 80.0, "aggro_range": 270.0, "attack_range": 28.0, "attack_damage": 36, "attack_cooldown": 1.2, "xp_reward": 400, "defense": 7,
+		"visual": {"body_color": [0.5, 0.3, 0.25, 1.0], "body_size": [22, 28]},
+		"loot": [{"item_id": "stolen_pouch", "count": 1}, {"item_id": "gold_coin", "count": 75}, {"item_id": "health_potion", "count": 1, "chance": 0.15}]},
+	"porto_arqueiro": {"name": "Arqueiro da Gancho", "level": 38, "rank": "normal", "max_hp": 300, "move_speed": 72.0, "aggro_range": 320.0, "attack_range": 210.0, "attack_damage": 27, "attack_cooldown": 1.8, "xp_reward": 390, "defense": 4,
+		"ranged": {"projectile_speed": 270.0, "projectile_range": 320.0, "color": [0.8, 0.55, 0.35], "fx": "enemy_arrow"},
+		"visual": {"body_color": [0.35, 0.3, 0.4, 1.0], "body_size": [22, 28]},
+		"loot": [{"item_id": "gold_coin", "count": 70}, {"item_id": "health_potion", "count": 1, "chance": 0.15}]},
+	"porto_pratico_sal": {"name": "Prático de Sal", "level": 43, "rank": "boss", "max_hp": 2800, "move_speed": 60.0, "aggro_range": 320.0, "attack_range": 32.0, "attack_damage": 44, "attack_cooldown": 1.4, "xp_reward": 4000, "defense": 11,
+		"visual": {"body_color": [0.8, 0.9, 0.9, 1.0], "body_size": [30, 38]},
+		"loot": [{"item_id": "gold_coin", "count": 540}, {"item_id": "tide_elixir", "count": 2}, {"item_id": "harbor_trident", "count": 1, "chance": 0.2}, {"item_id": "storm_wand", "count": 1, "chance": 0.2}]},
+	"porto_corretor_mortos": {"name": "Corretor de Mortos", "level": 41, "rank": "boss", "max_hp": 2650, "move_speed": 76.0, "aggro_range": 320.0, "attack_range": 32.0, "attack_damage": 46, "attack_cooldown": 1.2, "xp_reward": 3700, "defense": 9,
+		"visual": {"body_color": [0.4, 0.2, 0.4, 1.0], "body_size": [30, 38]},
+		"loot": [{"item_id": "gold_coin", "count": 520}, {"item_id": "tide_elixir", "count": 2}, {"item_id": "raven_boots", "count": 1, "chance": 0.2}, {"item_id": "hunter_longbow", "count": 1, "chance": 0.2}]}
+}

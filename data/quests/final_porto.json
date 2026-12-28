@@ -1,0 +1,700 @@
+{
+	"final_court_porto_bruma": {
+		"name": "O Tribunal da Baixa-Mar",
+		"description": "Sopre o apito do rei no velho pesqueiro, a nordeste do Porto, e desça com a maré até o tribunal onde três barcos ainda esperam resposta.",
+		"giver_npc_id": "court_porto_bruma",
+		"return_to": "Rainha Ondina, Porto da Bruma",
+		"requires": "court_porto_bruma_6",
+		"offer": [
+			"Este apito é de piloto da casa. Meu pai o levava no pescoço quando ia pescar, e voltava com ele e sem peixe.",
+			"Sopre-o no velho pesqueiro. Se a água baixar, vai aparecer uma escada. Alda desce atrás de você: o que houver lá embaixo precisa ser escrito sem borrar."
+		],
+		"done": [
+			"Alda escreveu o nome do meu pai no segundo livro. Pedi que deixasse espaço para os outros.",
+			"A luz nova fica sobre a janela do meu quarto. Quando alguém precisar acendê-la, que me acorde. Já avisei os guardas, o cozinheiro e, agora, você."
+		],
+		"steps": [
+			{
+				"type": "use",
+				"kind": "porto_buoy",
+				"verb": "Soprar o apito",
+				"text": "Sopre o apito de prata no velho pesqueiro",
+				"hold": 1.5,
+				"points": [
+					{
+						"cell": [
+							693,
+							63
+						],
+						"label": "Velho pesqueiro",
+						"lines": [
+							"Uma nota só, comprida. A água recua em volta de uma escada de pedra, como gente abrindo passagem numa fila.",
+							"O degrau de cima está gasto no meio. Muitos já subiram por ali."
+						]
+					}
+				]
+			},
+			{
+				"type": "use",
+				"map": "fin_baixa_mar",
+				"kind": "lever",
+				"verb": "Abrir a comporta",
+				"text": "Abra a comporta do ralo e baixe a maré no salão",
+				"points": [
+					{
+						"cell": [
+							19,
+							40
+						],
+						"label": "Comporta do ralo",
+						"lines": [
+							"O ferro cede. O salão bebe a própria água em três goles.",
+							"A maré fica parada na altura do rodapé, esperando a vez dela."
+						]
+					}
+				]
+			},
+			{
+				"type": "use",
+				"map": "fin_baixa_mar",
+				"kind": "satchel",
+				"verb": "Recolher",
+				"text": "Reúna os pertences dos três barcos",
+				"points": [
+					{
+						"cell": [
+							7,
+							29
+						],
+						"label": "Baú do Boa Esperança",
+						"lines": [
+							"Um lenço com dois nós. Na barra, bordado às pressas: “Nilda, já volto”."
+						],
+						"ambush": {
+							"mob": "porto_naufrago",
+							"count": 2,
+							"cry": "O apito chama. Alguém se levanta da água."
+						}
+					},
+					{
+						"cell": [
+							54,
+							26
+						],
+						"label": "Armário do Dona Marta",
+						"lines": [
+							"Uma colher de pau com um nome queimado no cabo: Baltasar. A concha está gasta de um lado só."
+						]
+					},
+					{
+						"cell": [
+							48,
+							41
+						],
+						"label": "Rede do Volto Já",
+						"lines": [
+							"Um gancho de estivador. No cabo, seis riscos curtos, um ao lado do outro."
+						],
+						"ambush": {
+							"mob": "porto_naufrago",
+							"count": 2,
+							"cry": "Dois náufragos sobem pelo casco."
+						}
+					}
+				]
+			},
+			{
+				"type": "use",
+				"map": "fin_baixa_mar",
+				"kind": "letters",
+				"verb": "Ler",
+				"text": "Leia na mesa de Alda os registros que Ágata mandou",
+				"if": "choice:court_porto_bruma_4:liberar",
+				"points": [
+					{
+						"cell": [
+							8,
+							17
+						],
+						"label": "Registros da Coveira Ágata",
+						"lines": [
+							"Ágata anotou, ao lado de cada doente, quem perguntou por ele: a irmã Nilda, a mulher Jacinta, uma menina com cinco irmãos atrás.",
+							"“Piloto” aparece três vezes na mesma noite, com três idades. Não era um homem. Era um título, e passava adiante com o apito."
+						]
+					}
+				]
+			},
+			{
+				"type": "use",
+				"map": "fin_baixa_mar",
+				"kind": "letters",
+				"verb": "Ler",
+				"text": "Leia na mesa de Alda o manifesto fiscal",
+				"if": "!choice:court_porto_bruma_4:liberar",
+				"points": [
+					{
+						"cell": [
+							8,
+							17
+						],
+						"label": "Manifesto fiscal",
+						"lines": [
+							"O fiscal anotava tudo o que pagava cais, até gente. Beliche 3, no Boa Esperança. Beliche 7, no Dona Marta. Beliche 12, no Volto Já.",
+							"“Piloto” aparece três vezes na mesma noite, com três idades. Não era um homem. Era um título, e passava adiante com o apito."
+						]
+					}
+				]
+			},
+			{
+				"type": "talk",
+				"map": "fin_baixa_mar",
+				"target": "porto_alda_tribunal",
+				"target_name": "Escrivã Alda (Banco das famílias)",
+				"ask": "Entregar os pertences",
+				"lines": [
+					"Pus os bancos em fila. Vou ler um nome por vez, devagar. Quem ouve precisa de tempo para responder.",
+					"Inácio Severo, do Boa Esperança. Depois Baltasar Prado, do Dona Marta. Por último José, do Volto Já."
+				],
+				"reply": "Pode ler."
+			},
+			{
+				"type": "use",
+				"map": "fin_baixa_mar",
+				"kind": "seat",
+				"verb": "Devolver",
+				"text": "Devolva cada pertence, na ordem em que Alda lê os nomes",
+				"hold": 0.8,
+				"ordered": true,
+				"wrong": "Alda para de ler. “Esse nome ainda não chegou.” Ela volta à primeira linha.",
+				"if": "choice:court_porto_bruma_4:liberar",
+				"points": [
+					{
+						"cell": [
+							24,
+							19
+						],
+						"label": "Nilda, irmã de Inácio",
+						"lines": [
+							"“Inácio Severo.” Nilda desfaz um dos dois nós do lenço. “O outro eu desfaço em casa.”"
+						]
+					},
+					{
+						"cell": [
+							31,
+							20
+						],
+						"label": "Jacinta, mulher de Baltasar",
+						"lines": [
+							"“Baltasar Prado.” Jacinta segura a colher pelo lado gasto. “Canhoto. Nunca aprendeu a servir sem derramar.”"
+						]
+					},
+					{
+						"cell": [
+							37,
+							19
+						],
+						"label": "A menina da casa verde, filha de José",
+						"lines": [
+							"“José.” A menina da casa verde conta os riscos do gancho com o dedo. Dá seis. Ela conta de novo, em voz alta, para o banco inteiro ouvir."
+						]
+					}
+				]
+			},
+			{
+				"type": "use",
+				"map": "fin_baixa_mar",
+				"kind": "seat",
+				"verb": "Devolver",
+				"text": "Devolva cada pertence, na ordem em que Alda lê os nomes",
+				"hold": 0.8,
+				"ordered": true,
+				"wrong": "Alda para de ler. “Esse nome ainda não chegou.” Ela volta à primeira linha.",
+				"if": "!choice:court_porto_bruma_4:liberar",
+				"points": [
+					{
+						"cell": [
+							24,
+							19
+						],
+						"label": "Banco do beliche 3",
+						"lines": [
+							"“Inácio Severo.” Nilda desfaz um dos dois nós do lenço. “O outro eu desfaço em casa.”"
+						]
+					},
+					{
+						"cell": [
+							31,
+							20
+						],
+						"label": "Banco do beliche 7",
+						"lines": [
+							"“Baltasar Prado.” Jacinta segura a colher pelo lado gasto. “Canhoto. Nunca aprendeu a servir sem derramar.”"
+						]
+					},
+					{
+						"cell": [
+							37,
+							19
+						],
+						"label": "Banco do beliche 12",
+						"lines": [
+							"“José.” A menina da casa verde conta os riscos do gancho com o dedo. Dá seis. Ela conta de novo, em voz alta, para o banco inteiro ouvir."
+						]
+					}
+				]
+			},
+			{
+				"type": "boss",
+				"map": "fin_baixa_mar",
+				"cell": [
+					30,
+					7
+				],
+				"mob": "porto_pratico_sal",
+				"name": "Prático de Sal",
+				"level": 43,
+				"fight": "res://scripts/finales/pratico_de_sal.gd",
+				"text": "Enfrente a farda que atrai náufragos para as pedras"
+			},
+			{
+				"type": "choice",
+				"map": "fin_baixa_mar",
+				"target": "porto_ondina_tribunal",
+				"target_name": "Rainha Ondina (Câmara da quarentena)",
+				"text": "Decida com Ondina o que fazer com o depoimento do rei",
+				"ask": "Ler o depoimento do rei",
+				"lines": [
+					"Meu pai deixou tudo escrito. Os três barcos parados lá fora. A ordem de volta que ninguém ouviu. A luz da minha janela batendo no mar.",
+					"A ordem de quarentena vai para o cais amanhã, com selo. Isso não se discute. E os nomes dos doentes?"
+				],
+				"options": [
+					{
+						"id": "publicar",
+						"label": "Publique o depoimento inteiro.",
+						"reply": [
+							"Inteiro, então. Com a letra dele e os erros dele. Quem quiser ler, lê de pé, como eu li."
+						]
+					},
+					{
+						"id": "familias",
+						"label": "Os nomes são das famílias.",
+						"reply": [
+							"Então Alda fecha essa página. Quem esperou lê primeiro, em casa, com a porta fechada se quiser."
+						]
+					}
+				]
+			}
+		],
+		"reward": {
+			"gold": 2700,
+			"xp": 6800,
+			"items": [
+				{
+					"item_id": "black_plume_hat",
+					"count": 1
+				},
+				{
+					"item_id": "tide_elixir",
+					"count": 4
+				}
+			]
+		}
+	},
+	"final_guilda_porto_bruma": {
+		"name": "A Enfermaria à Deriva",
+		"description": "Siga com Marejada as boias sob o cais até o casco escondido, tire de lá os passageiros dados como mortos e descubra quem comprava a lista.",
+		"giver_npc_id": "porto_marejada",
+		"return_to": "Navegadora Marejada, cais do Porto da Bruma",
+		"requires": "market_guilda_porto_bruma_6",
+		"offer": [
+			"Três famílias pediram para abrir o mesmo nó. Lá dentro só tem uma estrela. O primeiro ponto dela é meu, de quando eu ainda furava o dedo.",
+			"As boias das redes marcam um caminho raso por baixo do cais, e o bote azul cabe nele. Desça comigo. Se cansar, o bote volta quantas vezes você quiser."
+		],
+		"done": [
+			"Contei as pessoas na prancha, uma por uma. Contei de novo só porque a conta fechava.",
+			"A estrela continua sem nome. Foi feita por muita mão, e nem todas deixaram."
+		],
+		"steps": [
+			{
+				"type": "use",
+				"kind": "porto_buoy",
+				"verb": "Seguir a linha",
+				"text": "Siga as boias das redes ao longo do cais",
+				"points": [
+					{
+						"cell": [
+							664,
+							93
+						],
+						"label": "Primeira boia",
+						"lines": [
+							"Cortiça nova em linha velha. O nó é o mesmo das redes cortadas."
+						]
+					},
+					{
+						"cell": [
+							681,
+							93
+						],
+						"label": "Boia do baixio",
+						"lines": [
+							"A linha dobra onde um barco de quilha rasparia. O bote de fundo raso passa."
+						]
+					},
+					{
+						"cell": [
+							697,
+							92
+						],
+						"label": "Última boia",
+						"lines": [
+							"A última boia bate num casco que não está em registro nenhum. Lá dentro, alguém tosse."
+						]
+					}
+				]
+			},
+			{
+				"type": "use",
+				"map": "fin_enfermaria",
+				"kind": "porto_cot",
+				"verb": "Desamarrar a rede",
+				"text": "Desamarre as redes dos leitos",
+				"hold": 1.0,
+				"points": [
+					{
+						"cell": [
+							17,
+							15
+						],
+						"label": "Leito 1",
+						"lines": [
+							"A rede foi cortada na largura exata de uma pessoa deitada. Quem está nela segura seu pulso e não solta."
+						]
+					},
+					{
+						"cell": [
+							25,
+							15
+						],
+						"label": "Leito 2",
+						"lines": [
+							"“Lá em cima disseram que eu morri. Foi um enterro bonito?”"
+						]
+					},
+					{
+						"cell": [
+							18,
+							21
+						],
+						"label": "Leito 3",
+						"lines": [
+							"“Fale baixo. Tem gente que comprou o nosso nome.”"
+						],
+						"ambush": {
+							"mob": "porto_cacador",
+							"count": 2,
+							"cry": "Os caçadores da Gancho acharam o porão!"
+						}
+					},
+					{
+						"cell": [
+							26,
+							21
+						],
+						"label": "Leito 4",
+						"lines": [
+							"Um botão de cobre com dois riscos de lima. “É da Cruz. Assim minha gente sabe que sou eu.”"
+						]
+					}
+				]
+			},
+			{
+				"type": "decide",
+				"map": "fin_enfermaria",
+				"kind": "lever",
+				"verb": "Abrir a saída",
+				"text": "Escolha por onde tirar os passageiros",
+				"lines": [
+					"Nove andam. Quatro vão de maca. O convés é largo e tem arqueiros nas amuradas. A passagem dos remos é coberta e está enchendo de água."
+				],
+				"options": [
+					{
+						"id": "conves",
+						"label": "Levar todos pelo convés.",
+						"cell": [
+							28,
+							14
+						],
+						"lines": [
+							"Pela fresta entra ar limpo. Dá para ver as amuradas, e quem está encostado nelas.",
+							"Nove andam. Quatro vão de maca."
+						],
+						"reply": [
+							"Marejada amarra o próprio casaco na primeira maca. “Para o vento não acordar ninguém.”"
+						]
+					},
+					{
+						"id": "remos",
+						"label": "Abrir a passagem dos remos.",
+						"cell": [
+							28,
+							23
+						],
+						"lines": [
+							"Escuro, coberto e com água pelo tornozelo. Duas bombas velhas esperam mão.",
+							"Nove andam. Quatro vão de maca."
+						],
+						"reply": [
+							"Marejada tira as botas. “Se a bomba parar, a gente nada. Então ela não para.”"
+						]
+					}
+				]
+			},
+			{
+				"type": "escort",
+				"map": "fin_enfermaria",
+				"if": "conves",
+				"npc": "porto_enfermo_amaro",
+				"name": "A coluna das macas",
+				"cell": [
+					36,
+					8
+				],
+				"to": [
+					52,
+					14
+				],
+				"verb": "Conduzir",
+				"radius": 3,
+				"text": "Proteja a coluna no convés até a cozinha",
+				"start": "Quatro macas e nove pessoas de mãos dadas. Não corra na frente delas.",
+				"ambush": [
+					{
+						"at": 0.25,
+						"mob": "porto_arqueiro",
+						"count": 2,
+						"cry": "Arqueiros na amurada!"
+					},
+					{
+						"at": 0.6,
+						"mob": "porto_arqueiro",
+						"count": 2,
+						"cry": "Mais flechas, da proa!"
+					},
+					{
+						"at": 0.75,
+						"mob": "porto_cacador",
+						"count": 1,
+						"cry": "Um deles pulou para o convés."
+					}
+				]
+			},
+			{
+				"type": "use",
+				"map": "fin_enfermaria",
+				"if": "remos",
+				"kind": "porto_pump",
+				"verb": "Bombear",
+				"text": "Ponha as duas bombas para funcionar",
+				"hold": 1.5,
+				"keep": true,
+				"points": [
+					{
+						"cell": [
+							40,
+							25
+						],
+						"label": "Bomba de ré",
+						"lines": [
+							"A alavanca desce com um gemido. A água baixa um palmo: a altura de uma maca."
+						]
+					},
+					{
+						"cell": [
+							46,
+							26
+						],
+						"label": "Bomba de proa",
+						"lines": [
+							"A segunda pega o ritmo da primeira. Lá atrás, alguém começa a cantar no mesmo compasso."
+						],
+						"ambush": {
+							"mob": "porto_cacador",
+							"count": 2,
+							"cry": "Eles entraram pelos furos dos remos!"
+						}
+					}
+				]
+			},
+			{
+				"type": "defend",
+				"map": "fin_enfermaria",
+				"if": "remos",
+				"kind": "net",
+				"label": "Corda de resgate",
+				"verb": "Chamar as macas",
+				"text": "Segure a passagem enquanto as macas atravessam",
+				"cell": [
+					43,
+					24
+				],
+				"radius": 10,
+				"waves": [
+					[
+						{
+							"mob": "porto_cacador",
+							"count": 2
+						}
+					],
+					[
+						{
+							"mob": "porto_cacador",
+							"count": 2
+						},
+						{
+							"mob": "porto_arqueiro",
+							"count": 1
+						}
+					]
+				]
+			},
+			{
+				"type": "boss",
+				"map": "fin_enfermaria",
+				"cell": [
+					74,
+					17
+				],
+				"mob": "porto_corretor_mortos",
+				"name": "Corretor de Mortos",
+				"level": 41,
+				"fight": "res://scripts/finales/corretor_de_mortos.gd",
+				"text": "Impeça o Corretor de recuperar a lista"
+			},
+			{
+				"type": "talk",
+				"map": "fin_enfermaria",
+				"target": "porto_iara_bordo",
+				"target_name": "Iara (camarote da proa)",
+				"ask": "Perguntar pelos nomes",
+				"lines": [
+					"O Corretor vendia a lista por três sacos de prata. Lídia quer o nome dela de volta, com sobrenome e tudo. Amaro prefere o novo: já se acostumou a ser Cosme.",
+					"Eu ainda não sei. Posso ficar um tempo sem nenhum? É a primeira vez que ninguém está comprando."
+				],
+				"reply": "Fique o tempo que quiser."
+			}
+		],
+		"reward": {
+			"gold": 2400,
+			"xp": 6000,
+			"items": [
+				{
+					"item_id": "raven_longbow",
+					"count": 1
+				},
+				{
+					"item_id": "tide_elixir",
+					"count": 4
+				}
+			]
+		}
+	},
+	"porto_registro": {
+		"name": "O registro das rotas",
+		"description": "Descubra de quem é a letra do registro achado no leme da Enfermaria e escolha quem vai guardá-lo.",
+		"giver_npc_id": "porto_marejada",
+		"return_to": "Navegadora Marejada, cais do Porto da Bruma",
+		"requires": "final_guilda_porto_bruma",
+		"offer": [
+			"Isto estava no forro do leme: o registro das rotas. Cada trecho, cada piloto, cada porta que abria de noite.",
+			"A Irmandade quer guardar. As três famílias também. Antes de escolher, confira a letra da última página com a tábua que veio do curral do troll. Está pendurada na Irmandade."
+		],
+		"done": [
+			"Pronto. Não vou dizer se eu faria igual.",
+			"Do registro só pedi uma coisa: a folha com o P torto. Vai costurada no forro do meu casaco."
+		],
+		"steps": [
+			{
+				"type": "use",
+				"kind": "notice",
+				"verb": "Comparar a letra",
+				"text": "Compare o registro com a tábua do troll, na Irmandade",
+				"points": [
+					{
+						"cell": [
+							614,
+							73
+						],
+						"label": "Tábua de lições do troll",
+						"lines": [
+							"PEGADIO. PEDAGIO. PEDÁGIO. A última está certa, e tem uma estrelinha de elogio ao lado.",
+							"O P tem a perna torta, igual ao do registro. Quem ensinava o troll a tomar cavalos estava atrasando os compradores da lista."
+						]
+					}
+				]
+			},
+			{
+				"type": "talk",
+				"target": "porto_marejada",
+				"target_name": "Navegadora Marejada (cais)",
+				"ask": "Mostrar a letra",
+				"lines": [
+					"Conheço esse P. Ele fazia a perna torta em tudo, até no meu nome. É do meu pai.",
+					"Disse que ia ao norte vender corda. Demorou tanto que a gente desatou o nó dele. Agora leve isto aonde achar certo, antes que eu queira ficar."
+				],
+				"reply": "Eu levo."
+			},
+			{
+				"type": "decide",
+				"text": "Guarde o registro na Irmandade ou reparta as páginas no cais",
+				"lines": [
+					"Vinte e sete páginas e o fundo de três barcos. Quem guarda o registro decide quem atravessa."
+				],
+				"options": [
+					{
+						"id": "irmandade",
+						"label": "Guardar com a Irmandade.",
+						"cell": [
+							618,
+							73
+						],
+						"kind": "book",
+						"verb": "Entregar o registro",
+						"lines": [
+							"O cofre das cartas está aberto. Quem guarda o registro decide quem atravessa."
+						],
+						"reply": [
+							"O livro entra no cofre das cartas. Os pilotos seguem escolhendo a própria rota, e só eles sabem qual."
+						]
+					},
+					{
+						"id": "familias",
+						"label": "Repartir entre as três famílias.",
+						"cell": [
+							650,
+							95
+						],
+						"kind": "letters",
+						"verb": "Repartir as páginas",
+						"lines": [
+							"Teles, Moura e Lemos esperam com três envelopes vazios. Quem guarda o registro decide quem atravessa."
+						],
+						"reply": [
+							"Nove páginas para cada casa. Nenhuma travessia sai sem as três na mesma mesa."
+						]
+					}
+				]
+			}
+		],
+		"reward": {
+			"gold": 950,
+			"xp": 2400,
+			"items": [
+				{
+					"item_id": "craft_plains_w_katana",
+					"count": 1
+				}
+			]
+		}
+	}
+}

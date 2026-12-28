@@ -1,0 +1,743 @@
+{
+	"porto_livro_ordens": {
+		"title": "O primeiro livro de Alda",
+		"category": "costumes",
+		"place": "Porto da Bruma",
+		"cell": [
+			613,
+			97
+		],
+		"kind": "book",
+		"verb": "Ler",
+		"lines": [
+			"Barcos que entram e saem por ordem da rainha Ondina. Uma linha por barco: nome, carga, quem levava o leme.",
+			"Na margem, um risco azul para cada um que voltou. A escrivã não usa borracha. Quando erra, escreve “errei” e continua."
+		]
+	},
+	"porto_livro_esperas": {
+		"title": "O segundo livro de Alda",
+		"category": "costumes",
+		"place": "Porto da Bruma",
+		"cell": [
+			616,
+			98
+		],
+		"kind": "book",
+		"verb": "Ler",
+		"lines": [
+			"Barcos que deveriam ter chegado.",
+			"Antes de o Farol Afogado mentir, este livro era tão fino que calçava a perna curta da mesa. Agora há um pedaço de telha no lugar dele."
+		]
+	},
+	"porto_corda_nos": {
+		"title": "A corda do cais",
+		"category": "costumes",
+		"place": "Porto da Bruma",
+		"cell": [
+			645,
+			91
+		],
+		"kind": "knots",
+		"verb": "Passar a mão",
+		"lines": [
+			"Uma corda grossa, abrigada da chuva por uma telha. Cada contrato cumprido vale um nó.",
+			"Um marinheiro cego passa a mão por ela e conta em que inverno uma tripulação inteira deixou de trabalhar.",
+			"Alguns nós são mais gordos. Guardam uma tira de lona com o nome que um piloto teve medo de entregar."
+		]
+	},
+	"porto_no_estrela": {
+		"title": "O nó que ninguém desata",
+		"category": "costumes",
+		"place": "Porto da Bruma",
+		"cell": [
+			652,
+			91
+		],
+		"kind": "knots",
+		"verb": "Olhar a tira",
+		"lines": [
+			"Se um barco se perde, a família pode pedir que desatem o nó diante de Alda. Só então o nome entra no livro.",
+			"Este, perto da ponta, foi pedido por três famílias. A tira de lona não traz nome nenhum. Traz uma estrela."
+		]
+	},
+	"porto_carta_corrigida": {
+		"title": "Carta corrigida da estação",
+		"category": "deuses",
+		"place": "Porto da Bruma",
+		"cell": [
+			626,
+			96
+		],
+		"kind": "letters",
+		"verb": "Ler",
+		"lines": [
+			"Carta da costa até a Enseada do Sol Poente e o Cabo Gelado, corrigida pelos pilotos de Vaelen. Vale até a troca da estação.",
+			"Um sinal pequeno marca os trechos em que as previsões falham. Na margem, alguém escreveu: “Todo capitão suspeita de alguém. Nenhum diz de quem.”"
+		]
+	},
+	"porto_nome_observador": {
+		"title": "Ordem sobre as cartas",
+		"category": "historia",
+		"place": "Porto da Bruma",
+		"cell": [
+			624,
+			90
+		],
+		"kind": "notice",
+		"verb": "Ler",
+		"lines": [
+			"“Toda correção de carta trará o nome de quem viu o perigo.” Ondina, Paço das Marés.",
+			"Embaixo, em outra letra: “Quem denuncia um falso prático precisa poder voltar para casa vivo.” Ninguém assinou. Alguém respondeu: “Então dê o nome à corda.”"
+		]
+	},
+	"porto_consulta": {
+		"title": "Uma manhã de consulta",
+		"category": "deuses",
+		"place": "Porto da Bruma",
+		"cell": [
+			688,
+			91
+		],
+		"kind": "bones",
+		"verb": "Examinar",
+		"lines": [
+			"Mesa de um sacerdote de Vaelen. Penas, um copo de água do mar e uma tabela de preços.",
+			"Uma manhã inteira de consulta custa o frete de uma barca. Quase todos pagam para fazer a mesma pergunta: em que dia devo partir?",
+			"Hoje a resposta está riscada na madeira: “Pergunte também quando o barco do seu rival sai.”"
+		]
+	},
+	"porto_rosa_ventos": {
+		"title": "A rosa dos ventos",
+		"category": "deuses",
+		"place": "Porto da Bruma",
+		"cell": [
+			620,
+			97
+		],
+		"kind": "rune",
+		"verb": "Examinar",
+		"lines": [
+			"Uma rosa dos ventos de pedra, mais velha que o calçamento. Oito pontas, oito nomes. A de Vaelen brilha de tanta mão.",
+			"Entre duas pontas há um espaço liso, raspado com paciência. Quem mede o círculo com um cordão precisa de nove partes iguais."
+		]
+	},
+	"porto_ponta_corda": {
+		"title": "A ponta de corda",
+		"category": "estrada",
+		"place": "Porto da Bruma",
+		"cell": [
+			690,
+			95
+		],
+		"kind": "porto_buoy",
+		"verb": "Ler o cartão",
+		"lines": [
+			"Uma ponta de corda pendurada num prego, com um cartão: “Emprego”.",
+			"Quem desembarca sem ninguém à espera pega a ponta, puxa a barca e divide o almoço com a tripulação. Há trabalho para todos quando se chega ao cais."
+		]
+	},
+	"porto_zulmira": {
+		"title": "O frete da Carreteira Zulmira",
+		"category": "estrada",
+		"place": "Porto da Bruma",
+		"cell": [
+			609,
+			95
+		],
+		"kind": "notice",
+		"verb": "Ler",
+		"lines": [
+			"“Levo passageiro que ajude a descarregar. Porto, Lenhafria, Bastião. Lugar perto da roda sacoleja menos.”",
+			"Outra mão acrescentou: “Zulmira, mande ver esse eixo.” A data é do outono passado."
+		]
+	},
+	"porto_casa_verde": {
+		"title": "A tranca da casa verde",
+		"category": "costumes",
+		"place": "Porto da Bruma",
+		"cell": [
+			633,
+			104
+		],
+		"kind": "toy",
+		"verb": "Olhar o batente",
+		"lines": [
+			"Seis alturas riscadas no batente, seis iniciais. Ao lado da mais alta, um risco de adulto com a letra J.",
+			"O J parou de crescer há três anos. As crianças continuam se medindo por ele."
+		]
+	},
+	"porto_marcas_casco": {
+		"title": "Marcas de casco",
+		"category": "costumes",
+		"place": "Porto da Bruma",
+		"cell": [
+			635,
+			111
+		],
+		"kind": "crate",
+		"verb": "Examinar",
+		"lines": [
+			"Tábuas de navio aposentado, prontas para virar armário. Cada uma guarda a marca do estaleiro, do dono e do ano.",
+			"Uma delas tem três donos, todos riscados, e uma estrela pequena feita a faca. Caio não vende essa."
+		]
+	},
+	"porto_horas_gil": {
+		"title": "Caderno do mirante",
+		"category": "costumes",
+		"place": "Porto da Bruma",
+		"cell": [
+			633,
+			99
+		],
+		"kind": "book",
+		"verb": "Ler",
+		"lines": [
+			"“Manhã: três velas brancas. Tarde: duas. Uma preta, parada.”",
+			"A letra muda no meio da semana. Na última linha, a primeira letra volta: “A preta foi embora. Ouvi, não vi.”"
+		]
+	},
+	"porto_bandeira_amarela": {
+		"title": "A bandeira dobrada",
+		"category": "historia",
+		"place": "Porto da Bruma",
+		"cell": [
+			602,
+			95
+		],
+		"kind": "banner",
+		"verb": "Examinar",
+		"lines": [
+			"Uma bandeira amarela, gasta de sal. Era hasteada no Paço quando havia doença a bordo. O barco que a visse esperava do lado de fora da enseada.",
+			"Ninguém lembra de vê-la descer. No mastro, o nó de içar continua feito."
+		]
+	},
+	"porto_farol_livro": {
+		"title": "Livro do faroleiro",
+		"category": "historia",
+		"place": "Farol Afogado",
+		"cell": [
+			646,
+			4
+		],
+		"kind": "book",
+		"verb": "Ler",
+		"lines": [
+			"“Óleo para vinte noites. Vento norte. Chegou o rei, sozinho e sem remador. Pediu licença para descer. Quem sou eu para dar licença?”",
+			"A página seguinte foi arrancada. Na outra, a mesma letra, menor: “Esperei com a luz acesa até acabar o óleo.”"
+		]
+	},
+	"porto_farol_sinos": {
+		"title": "A corrente dos sinos",
+		"category": "estrada",
+		"place": "Farol Afogado",
+		"cell": [
+			646,
+			9
+		],
+		"kind": "bell",
+		"verb": "Ouvir",
+		"lines": [
+			"Sinos de barco pendurados numa corrente, um para cada casco que o farol enganou.",
+			"Batem com o vento do mar. Uma náufraga nadou até aqui seguindo esse som. Pendurou o sino do próprio barco no fim da fila."
+		]
+	},
+	"porto_praia_gancho": {
+		"title": "Os botes da praia",
+		"category": "estrada",
+		"place": "Porto da Bruma",
+		"cell": [
+			646,
+			120
+		],
+		"kind": "wreck",
+		"verb": "Examinar",
+		"when": "done:market_guilda_porto_bruma_6",
+		"lines": [
+			"Um remo partido com três nomes riscados: Gancho, Gancho, Gancho. As irmãs não perdiam tempo inventando apelido.",
+			"Na areia, marcas de quatro quilhas. A quarta quase não afundou: era um bote leve, de fundo raso."
+		]
+	},
+	"porto_enseada_areia": {
+		"title": "Marcos na areia",
+		"category": "costumes",
+		"place": "Enseada do Sol Poente",
+		"cell": [
+			334,
+			259
+		],
+		"kind": "cairn",
+		"verb": "Examinar",
+		"lines": [
+			"Pilhas de pedra em linha com o cais. O barco do Porto entra quando a segunda esconde a primeira.",
+			"Cada piloto que chega repõe uma pedra. Mara varre em volta toda manhã. Diz que não é por ninguém."
+		]
+	},
+	"porto_enseada_vaelen": {
+		"title": "Carta à prova de sal",
+		"category": "deuses",
+		"place": "Enseada do Sol Poente",
+		"cell": [
+			329,
+			258
+		],
+		"kind": "letters",
+		"verb": "Ler",
+		"lines": [
+			"Metade mapa do mar, metade mapa das dunas. O piloto de Vaelen e o guia do deserto usaram a mesma folha para economizar.",
+			"No meio, onde os dois discordam da linha da costa, escreveram juntos: “Depende do vento.”"
+		]
+	},
+	"porto_cabo_marco": {
+		"title": "Marco do Cabo Gelado",
+		"category": "estrada",
+		"place": "Cabo Gelado",
+		"cell": [
+			694,
+			-271
+		],
+		"kind": "cairn",
+		"verb": "Examinar",
+		"lines": [
+			"Um barco pequeno esculpido em pedra, com a proa para o sul. Marca o último lugar em que se pode esperar uma maré.",
+			"Riscos de unha no gelo contam os dias de quem esperou. A conta mais longa para em quarenta e um. Depois dela há um desenho de vela."
+		]
+	},
+	"porto_cabo_aviso": {
+		"title": "Aviso aos barqueiros",
+		"category": "costumes",
+		"place": "Cabo Gelado",
+		"cell": [
+			693,
+			-275
+		],
+		"kind": "notice",
+		"verb": "Ler",
+		"lines": [
+			"“Só trago quem já pisou aqui. O gelo não gosta de gente nova. — Tobias”",
+			"“O gelo não gosta de ninguém. — Sven”"
+		]
+	},
+	"porto_bote_azul": {
+		"title": "O bote azul",
+		"category": "estrada",
+		"place": "Porto da Bruma",
+		"cell": [
+			656,
+			95
+		],
+		"kind": "porto_boat",
+		"verb": "Examinar",
+		"when": "done:market_guilda_porto_bruma_6",
+		"lines": [
+			"Um bote de fundo raso, com suportes para macas. A tinta azul ainda gruda no dedo.",
+			"Há um nome no banco do remo. É o seu, com uma letra errada. Ninguém quis lixar."
+		]
+	},
+	"porto_luz_janela": {
+		"title": "A luz sobre a janela",
+		"category": "historia",
+		"place": "Paço das Marés",
+		"cell": [
+			601,
+			79
+		],
+		"kind": "porto_lens",
+		"verb": "Olhar",
+		"when": "done:final_court_porto_bruma",
+		"lines": [
+			"A luz nova fica sobre a janela do quarto da rainha. Aponta para a barra, nunca para as pedras.",
+			"Um cordão desce do suporte até a cabeceira da cama. Quem precisar acendê-la puxa, e Ondina levanta."
+		]
+	},
+	"porto_ordem_quarentena": {
+		"title": "A ordem de quarentena",
+		"category": "historia",
+		"place": "Porto da Bruma",
+		"cell": [
+			643,
+			90
+		],
+		"kind": "tablet",
+		"verb": "Ler",
+		"when": "done:final_court_porto_bruma",
+		"lines": [
+			"“Três barcos de doentes aguardarão fora da enseada.” Selo do Paço das Marés.",
+			"“Com a tempestade, abra-se o porto.” Mesmo selo, mesma noite. Esta segunda ordem nunca chegou aos barcos. As duas ficam no cais, lado a lado."
+		]
+	},
+	"porto_depoimento": {
+		"title": "O depoimento do rei",
+		"category": "historia",
+		"place": "Porto da Bruma",
+		"cell": [
+			647,
+			96
+		],
+		"kind": "letters",
+		"verb": "Ler",
+		"when": [
+			"done:final_court_porto_bruma",
+			"choice:final_court_porto_bruma:publicar"
+		],
+		"lines": [
+			"O depoimento inteiro, com os erros do rei e o nome de todos os doentes. Uma folha por barco, presa com prego de casco.",
+			"“Desci ao farol para assumir a culpa pelos pilotos. A lei do mar só ouve quem perdeu alguém. Perdi três barcos, e a lei perguntou se algum era meu.”",
+			"Há marcas de dedo em volta de alguns nomes."
+		]
+	},
+	"porto_leitura": {
+		"title": "Bancos no Paço",
+		"category": "costumes",
+		"place": "Paço das Marés",
+		"cell": [
+			596,
+			91
+		],
+		"kind": "candles",
+		"verb": "Olhar",
+		"when": [
+			"done:final_court_porto_bruma",
+			"!choice:final_court_porto_bruma:publicar"
+		],
+		"lines": [
+			"Três velas e três bancos no pátio do Paço. Toda sétima noite as famílias se reúnem e leem os nomes em voz baixa.",
+			"A folha não fica exposta. Quem pergunta recebe um lugar no banco e espera ser convidado."
+		]
+	},
+	"porto_segundo_livro": {
+		"title": "Uma linha no segundo livro",
+		"category": "costumes",
+		"place": "Porto da Bruma",
+		"cell": [
+			615,
+			100
+		],
+		"kind": "book",
+		"verb": "Ler",
+		"when": "done:final_court_porto_bruma",
+		"lines": [
+			"Na última página do segundo livro há um nome escrito sem título: Olavo. Ofício: pai de Ondina.",
+			"Abaixo dele, Alda deixou meia página em branco. A rainha pediu espaço para os outros."
+		]
+	},
+	"porto_estrela_linha": {
+		"title": "A estrela aberta",
+		"category": "costumes",
+		"place": "Porto da Bruma",
+		"cell": [
+			655,
+			91
+		],
+		"kind": "porto_star",
+		"verb": "Olhar",
+		"when": "done:final_guilda_porto_bruma",
+		"lines": [
+			"A tira de lona saiu do nó e ficou aberta no cais. A estrela tem pontos de muitas mãos: uns miúdos, uns tortos, um de canhoto.",
+			"Quem embarca pode acrescentar um. Nome, ninguém escreve."
+		]
+	},
+	"porto_cofre_rotas": {
+		"title": "O cofre das cartas",
+		"category": "costumes",
+		"place": "Porto da Bruma",
+		"cell": [
+			618,
+			73
+		],
+		"kind": "gate",
+		"verb": "Examinar",
+		"when": "choice:porto_registro:irmandade",
+		"lines": [
+			"O registro das rotas está trancado aqui, com a Irmandade. Só os pilotos têm a chave, e só eles sabem o caminho da semana.",
+			"No livro de fora há uma única linha: “Saiu. Voltou.”"
+		]
+	},
+	"porto_tres_envelopes": {
+		"title": "Três envelopes",
+		"category": "costumes",
+		"place": "Porto da Bruma",
+		"cell": [
+			650,
+			95
+		],
+		"kind": "letters",
+		"verb": "Examinar",
+		"when": "choice:porto_registro:familias",
+		"lines": [
+			"Nove páginas com os Teles, nove com os Moura, nove com os Lemos. Um terço de rota não leva a lugar nenhum.",
+			"A mesa tem três cadeiras. Na semana passada, uma ficou vazia, e o bote azul não saiu."
+		]
+	},
+	"porto_bm_regra": {
+		"title": "A regra da escada",
+		"category": "costumes",
+		"place": "Tribunal da Baixa-Mar",
+		"map": "fin_baixa_mar",
+		"cell": [
+			27,
+			41
+		],
+		"kind": "tablet",
+		"verb": "Ler",
+		"lines": [
+			"“Aqui se ouve quem perdeu alguém. Quem mandou não fala. Quem obedeceu não fala.”",
+			"Um risco fundo na pedra marca a água de cada audiência. O mais alto passa da cabeça de uma pessoa."
+		]
+	},
+	"porto_bm_salao": {
+		"title": "A fila dos barcos",
+		"category": "historia",
+		"place": "Tribunal da Baixa-Mar",
+		"map": "fin_baixa_mar",
+		"cell": [
+			31,
+			29
+		],
+		"kind": "basin",
+		"verb": "Examinar",
+		"lines": [
+			"O chão do salão imita a enseada. Três barcos de chumbo esperam do lado de fora de uma linha de cobre.",
+			"Alguém tentou empurrá-los para dentro. Os riscos param a um dedo da linha."
+		]
+	},
+	"porto_bm_apito": {
+		"title": "Réplica de apito",
+		"category": "estrada",
+		"place": "Tribunal da Baixa-Mar",
+		"map": "fin_baixa_mar",
+		"cell": [
+			17,
+			25
+		],
+		"kind": "clue",
+		"verb": "Examinar",
+		"lines": [
+			"Um apito de estanho pintado de prata. O som é quase o mesmo.",
+			"Quem estava a bordo, com chuva, não teria como saber."
+		]
+	},
+	"porto_bm_arquivo": {
+		"title": "Cópia da segunda ordem",
+		"category": "historia",
+		"place": "Tribunal da Baixa-Mar",
+		"map": "fin_baixa_mar",
+		"cell": [
+			6,
+			20
+		],
+		"kind": "letters",
+		"verb": "Ler",
+		"lines": [
+			"“Abra-se o porto. Entrem os três.” O mensageiro escreveu embaixo: “Barra fechada pelo vento. Mandei sinal de luz. Responderam ao sinal errado.”"
+		]
+	},
+	"porto_bm_abrigo": {
+		"title": "Manta de quem espera",
+		"category": "costumes",
+		"place": "Tribunal da Baixa-Mar",
+		"map": "fin_baixa_mar",
+		"cell": [
+			46,
+			20
+		],
+		"kind": "sacks",
+		"verb": "Examinar",
+		"lines": [
+			"Mantas dobradas para as famílias. Uma audiência podia durar três marés.",
+			"Num canto, um jogo de pedrinhas interrompido. Era a vez do lado de lá."
+		]
+	},
+	"porto_bm_luz": {
+		"title": "A luz de quarentena",
+		"category": "historia",
+		"place": "Tribunal da Baixa-Mar",
+		"map": "fin_baixa_mar",
+		"cell": [
+			13,
+			8
+		],
+		"kind": "tablet",
+		"verb": "Ler",
+		"when": "past:final_court_porto_bruma:9",
+		"lines": [
+			"Do lado de dentro do vidro, a luz avisa: há doença. Do lado de fora, com chuva, parece um farol.",
+			"A janela dava para o mar. Ninguém pensou em olhar o quarto de lá."
+		]
+	},
+	"porto_ef_regra": {
+		"title": "Regra de bordo",
+		"category": "costumes",
+		"place": "Enfermaria à Deriva",
+		"map": "fin_enfermaria",
+		"cell": [
+			9,
+			21
+		],
+		"kind": "notice",
+		"verb": "Ler",
+		"lines": [
+			"“Não pergunte o nome. Pergunte se dormiu.”",
+			"“Quem chega recebe sopa, manta e um nome emprestado. Devolve o nome quando não precisar mais.”"
+		]
+	},
+	"porto_ef_botica": {
+		"title": "O caderno da enfermaria",
+		"category": "historia",
+		"place": "Enfermaria à Deriva",
+		"map": "fin_enfermaria",
+		"cell": [
+			21,
+			7
+		],
+		"kind": "book",
+		"verb": "Ler",
+		"lines": [
+			"Febre, corte, medo de porta. Para cada passageiro, um remédio e um número. Na coluna do parentesco está escrito “testemunha”.",
+			"Uma nota: “O leito 2 riu hoje. Anotar a hora.”"
+		]
+	},
+	"porto_ef_enterros": {
+		"title": "Lista de enterros",
+		"category": "estrada",
+		"place": "Enfermaria à Deriva",
+		"map": "fin_enfermaria",
+		"cell": [
+			15,
+			20
+		],
+		"kind": "letters",
+		"verb": "Ler",
+		"lines": [
+			"Datas de enterros em cinco cidades. Todos com caixão, choro e flores. Nenhum com corpo.",
+			"Quem perseguia os passageiros lia essa lista e ia embora satisfeito."
+		]
+	},
+	"porto_ef_estrela": {
+		"title": "Pontos na cortina",
+		"category": "costumes",
+		"place": "Enfermaria à Deriva",
+		"map": "fin_enfermaria",
+		"cell": [
+			27,
+			18
+		],
+		"kind": "porto_star",
+		"verb": "Olhar",
+		"lines": [
+			"Uma estrela costurada na cortina dos leitos. São três linhas: cânhamo, seda e tripa. Três tripulações.",
+			"Cada piloto conhecia só o próprio trecho. Se um fosse preso, não teria o que contar do resto."
+		]
+	},
+	"porto_ef_conta": {
+		"title": "A conta do Corretor",
+		"category": "historia",
+		"place": "Enfermaria à Deriva",
+		"map": "fin_enfermaria",
+		"cell": [
+			66,
+			14
+		],
+		"kind": "scale",
+		"verb": "Examinar",
+		"lines": [
+			"Uma balança com fichas de nomes num prato e prata no outro. O recibo diz: “Vendido à Capitã Gancho. Comissão da sociedade, um terço.”",
+			"No verso, a tinta roxa de Noctis e nenhum endereço."
+		]
+	},
+	"porto_ef_panela": {
+		"title": "A panela da proa",
+		"category": "costumes",
+		"place": "Enfermaria à Deriva",
+		"map": "fin_enfermaria",
+		"cell": [
+			59,
+			19
+		],
+		"kind": "cups",
+		"verb": "Examinar",
+		"lines": [
+			"Treze tigelas lavadas e uma suja. A suja é a de quem ficou de vigia.",
+			"Alguém deixou a sopa no fogo baixo. Dá para sentar e comer antes de seguir."
+		]
+	},
+	"porto_lem_apito_publicar": {
+		"title": "Apito sem língua",
+		"category": "lembranca",
+		"place": "Paço das Marés",
+		"when": [
+			"done:final_court_porto_bruma",
+			"choice:final_court_porto_bruma:publicar"
+		],
+		"lines": [
+			"Ondina devolveu o apito sem a peça de dentro. Já não chama ninguém.",
+			"Alda escreveu o nome do pai dela no segundo livro. A rainha pediu que deixasse espaço para os outros.",
+			"No cais, a primeira pessoa a ler o depoimento leu até o fim, de pé. Depois voltou à primeira folha."
+		]
+	},
+	"porto_lem_apito_familias": {
+		"title": "Apito sem língua",
+		"category": "lembranca",
+		"place": "Paço das Marés",
+		"when": [
+			"done:final_court_porto_bruma",
+			"!choice:final_court_porto_bruma:publicar"
+		],
+		"lines": [
+			"Ondina devolveu o apito sem a peça de dentro. Já não chama ninguém.",
+			"Alda escreveu o nome do pai dela no segundo livro. A rainha pediu que deixasse espaço para os outros.",
+			"Na mesma noite, Jacinta levou uma cadeira de casa para o Paço. Disse que os bancos eram duros para quem tinha muito a ler."
+		]
+	},
+	"porto_lem_estrela_conves": {
+		"title": "Estrela de lona",
+		"category": "lembranca",
+		"place": "Cais do Porto",
+		"when": [
+			"done:final_guilda_porto_bruma",
+			"!choice:final_guilda_porto_bruma:remos"
+		],
+		"lines": [
+			"Marejada abre a mão para mostrar uma agulha. “Quer aprender o primeiro ponto?”",
+			"A lona ainda tem um furo de flecha, do convés. Ela pede que você comece por ali."
+		]
+	},
+	"porto_lem_estrela_remos": {
+		"title": "Estrela de lona",
+		"category": "lembranca",
+		"place": "Cais do Porto",
+		"when": [
+			"done:final_guilda_porto_bruma",
+			"choice:final_guilda_porto_bruma:remos"
+		],
+		"lines": [
+			"Marejada abre a mão para mostrar uma agulha. “Quer aprender o primeiro ponto?”",
+			"A lona ainda está úmida da passagem dos remos. Ela torce a ponta, estica no joelho e espera."
+		]
+	},
+	"porto_lem_registro_irmandade": {
+		"title": "Uma linha por viagem",
+		"category": "lembranca",
+		"place": "Irmandade da Bruma",
+		"when": [
+			"done:porto_registro",
+			"choice:porto_registro:irmandade"
+		],
+		"lines": [
+			"A Irmandade deu a você uma cópia da chave do cofre. Não abre nada: é só para saber que existe.",
+			"Os Teles pararam de cumprimentar Marejada. Na terceira noite deixaram pão no bote."
+		]
+	},
+	"porto_lem_registro_familias": {
+		"title": "Nove páginas",
+		"category": "lembranca",
+		"place": "Cais do Porto",
+		"when": [
+			"done:porto_registro",
+			"choice:porto_registro:familias"
+		],
+		"lines": [
+			"Cada família costurou as próprias nove páginas com linha de cor diferente.",
+			"A primeira reunião durou até o amanhecer. O bote saiu com meia hora de atraso e as três assinaturas."
+		]
+	}
+}

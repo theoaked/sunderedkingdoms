@@ -1,0 +1,102 @@
+{
+	"npcs": {
+		"porto_marejada": {
+			"native": true,
+			"layers": [
+				"pl_npc_marejada"
+			]
+		},
+		"porto_leme": {
+			"native": true,
+			"layers": [
+				"pl_npc_traveler_porto_bruma"
+			]
+		},
+		"porto_enfermo_lidia": {
+			"native": true,
+			"layers": [
+				"pl_npc_healer_porto_bruma"
+			]
+		},
+		"porto_enfermo_amaro": {
+			"native": true,
+			"layers": [
+				"pl_npc_carpenter_porto_bruma"
+			]
+		},
+		"porto_enfermo_iara": {
+			"native": true,
+			"layers": [
+				"pl_npc_runner_porto_bruma"
+			]
+		},
+		"porto_familia_nilda": {
+			"native": true,
+			"layers": [
+				"pl_npc_grower_porto_bruma"
+			]
+		},
+		"porto_familia_jacinta": {
+			"native": true,
+			"layers": [
+				"pl_npc_baker_porto_bruma"
+			]
+		},
+		"porto_familia_menina": {
+			"native": true,
+			"layers": [
+				"pl_npc_villager_porto_bruma"
+			]
+		},
+		"porto_enfermeira": {
+			"native": true,
+			"layers": [
+				"pl_npc_healer_porto_bruma"
+			]
+		},
+		"porto_fiscal": {
+			"native": true,
+			"layers": [
+				"pl_npc_merchant_porto_bruma"
+			]
+		},
+		"porto_piloto_teles": {
+			"native": true,
+			"layers": [
+				"pl_npc_merchant_porto_bruma"
+			]
+		}
+	},
+	"mobs": {
+		"porto_naufrago": {
+			"native": true,
+			"layers": [
+				"pl_mob_skeleton"
+			]
+		},
+		"porto_cacador": {
+			"native": true,
+			"layers": [
+				"pl_mob_nomad_raider"
+			]
+		},
+		"porto_arqueiro": {
+			"native": true,
+			"layers": [
+				"pl_mob_bandit"
+			]
+		},
+		"porto_pratico_sal": {
+			"native": true,
+			"layers": [
+				"pl_mob_pratico_sal"
+			]
+		},
+		"porto_corretor_mortos": {
+			"native": true,
+			"layers": [
+				"pl_mob_corretor_mortos"
+			]
+		}
+	}
+}

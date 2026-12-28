@@ -1,0 +1,708 @@
+{
+	"porto_marejada_greet": {
+		"lines": [
+			"Nó de aprendiz. Olhe isto: parece uma minhoca com medo.",
+			"Conheço os recifes de cor. Os amigos eu conheço pelo jeito de amarrar."
+		],
+		"choices": [
+			{
+				"label": "E a estrela de lona?",
+				"action": "goto",
+				"next": "porto_marejada_estrela"
+			},
+			{
+				"label": "Como se aprende a ler o mar?",
+				"action": "goto",
+				"next": "porto_marejada_vaelen"
+			},
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"porto_marejada_estrela": {
+		"lines": [
+			"O primeiro ponto é meu. Eu era aprendiz e furava o dedo a cada volta.",
+			"Os outros pontos têm dono. Não digo quem são enquanto não achar os passageiros."
+		],
+		"choices": [
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"porto_marejada_vaelen": {
+		"lines": [
+			"Cor da nuvem, voo da ave, direção da onda. Vaelen fala baixo e não repete.",
+			"O meu mestre era cego. Acertava mais que os outros porque não se distraía com a paisagem."
+		],
+		"choices": [
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"porto_leme_greet": {
+		"lines": [
+			"Há alguém à sua espera? Que você saiba, não. E a bagagem? Só as mãos. Então pegue esta ponta de corda.",
+			"Há trabalho para todos quando se chega ao cais."
+		],
+		"choices": [
+			{
+				"label": "De onde vêm os barcos?",
+				"action": "goto",
+				"next": "porto_leme_barcos"
+			},
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"porto_leme_barcos": {
+		"lines": [
+			"Do sul vem quem quer enriquecer. Do norte, quem quer esquentar os pés. Do fundo, quem o farol enganou.",
+			"Eu pergunto a todos se alguém espera por eles. A resposta diz quanto tempo ficam."
+		],
+		"choices": [
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"porto_piloto_greet": {
+		"lines": [
+			"Carta corrigida até a Enseada e o Cabo Gelado. Vale uma estação. Depois disso é papel de embrulho.",
+			"A rainha quer o nome de quem viu cada perigo. Eu quero voltar para casa. Estamos negociando."
+		],
+		"choices": [
+			{
+				"label": "O que é este sinal na carta?",
+				"action": "goto",
+				"next": "porto_piloto_sinal"
+			},
+			{
+				"label": "Os sacerdotes não ajudam?",
+				"action": "goto",
+				"next": "porto_piloto_preco"
+			},
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"porto_piloto_sinal": {
+		"lines": [
+			"Trecho em que a previsão falha. O vento devia estar a favor e não está. Todo capitão desconfia de alguém.",
+			"Eu também. Não, não vou dizer."
+		],
+		"choices": [
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"porto_piloto_preco": {
+		"lines": [
+			"Ajudam quem paga uma manhã inteira. A pergunta é sempre a mesma: em que dia devo partir?",
+			"Com magia no meio, um vento contrário dura até a tarde. Ou até o navio do rival sair do porto."
+		],
+		"choices": [
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"porto_alda_tribunal": {
+		"lines": [
+			"Trouxe os dois livros e uma pena que não vaza. Lá em cima ficou a telha segurando a mesa.",
+			"Um nome por vez. Se eu ler depressa, vira lista."
+		],
+		"choices": [
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"porto_ondina_tribunal": {
+		"lines": [
+			"Esta lâmpada ficava na minha janela. Eu dormia com ela acesa e achava bonito.",
+			"Meu pai não me contou. Escreveu."
+		],
+		"choices": [
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"porto_nilda_banco": {
+		"lines": [
+			"Inácio dava dois nós em tudo. Um para segurar, outro para o caso de o primeiro mentir."
+		],
+		"choices": [
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"porto_jacinta_banco": {
+		"lines": [
+			"Vim todo ano ao cais no dia em que ele saiu. Ninguém sabia me dizer que dia ele não voltou."
+		],
+		"choices": [
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"porto_menina_banco": {
+		"lines": [
+			"Meus irmãos ficaram com a vizinha. Eu disse que vinha buscar a paga. É quase verdade."
+		],
+		"choices": [
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"porto_nilda_greet": {
+		"lines": [
+			"Um nó eu já desfiz. O outro está na gaveta. Quando faltar assunto, abro a gaveta."
+		],
+		"choices": [
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"porto_jacinta_greet": {
+		"lines": [
+			"Baltasar cozinhava mal e servia muito. Fiz a sopa dele no domingo. Ficou ruim do jeito certo."
+		],
+		"choices": [
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"porto_menina_greet": {
+		"lines": [
+			"Toda sexta busco a paga do meu pai. A escrivã conta as moedas duas vezes e me deixa carimbar."
+		],
+		"choices": [
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"porto_marejada_bordo": {
+		"lines": [
+			"Pise onde eu piso. A terceira tábua é falsa, a quarta é mais honesta que muita gente.",
+			"Solte as redes com calma. Quem dorme amarrado acorda batendo."
+		],
+		"choices": [
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"porto_marejada_cozinha": {
+		"lines": [
+			"Sopa de peixe com muito gengibre. Coma. Ninguém desce uma escada bem de barriga vazia.",
+			"O homem ali na frente compra nomes. Usa os rolos da cordoaria. Ouça o cabo: ele range antes de puxar."
+		],
+		"choices": [
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"porto_marejada_proa": {
+		"lines": [
+			"Segurei o leme e fechei os olhos. Funciona melhor assim, mas não conte aos aprendizes."
+		],
+		"choices": [
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"porto_iara_bordo": {
+		"lines": [
+			"Aqui eu fui a leito 4. Era curto e fácil de lembrar."
+		],
+		"choices": [
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"porto_lidia_bordo": {
+		"lines": [
+			"Vi quem pôs fogo no moinho de um conde. No dia seguinte me convidaram para o meu enterro."
+		],
+		"choices": [
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"porto_amaro_bordo": {
+		"lines": [
+			"Cosme é nome de quem conserta coisa. Amaro só tinha visto coisa quebrar."
+		],
+		"choices": [
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"porto_iara_greet": {
+		"lines": [
+			"Os estivadores me chamam de Moça do Balde. Não é nome, mas respondo.",
+			"Tenho três nomes na lista de espera. Experimento um por semana."
+		],
+		"choices": [
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"porto_lidia_greet": {
+		"lines": [
+			"Lídia Moura. Digo o nome inteiro para todo mundo, até para o peixeiro. Ele já pediu para parar.",
+			"Escrevi para o conde do moinho. Assinei grande."
+		],
+		"choices": [
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"porto_cosme_greet": {
+		"lines": [
+			"O Caio me deu um banco para lixar. Ficou torto. Ele disse que torto vende também.",
+			"Se alguém chamar por Amaro, eu viro a cabeça. Ainda viro. Está diminuindo."
+		],
+		"choices": [
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"porto_enfermeira_greet": {
+		"lines": [
+			"Vim do Campo dos Ossos com os remédios. A Coveira disse: “Há uma navegadora que esconde gente viva. Leve gaze.”",
+			"Treze pacientes, dois teimosos. A Marejada é um deles."
+		],
+		"choices": [
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"porto_fiscal_greet": {
+		"lines": [
+			"Procuro uma navegadora que transportou treze pessoas sem declarar. O imposto é por cabeça, e as cabeças estavam oficialmente mortas.",
+			"Não há tabela para isso. Já escrevi três cartas pedindo uma. Enquanto não vem, carrego caixa para ela."
+		],
+		"choices": [
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"porto_folk_padeira_cais": {
+		"lines": [
+			"Faço o pão antes da maré. Barco que chega com fome não pergunta o preço.",
+			"Quem desembarca sozinho ganha o pão de ontem. Quem volta sozinho ganha o de hoje."
+		],
+		"choices": [
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"porto_folk_padeiro_banco": {
+		"lines": [
+			"Meu avô punha sal da barra na massa. Dizia que Vaelen gosta de pão com gosto de caminho."
+		],
+		"choices": [
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"porto_folk_padeira_barra": {
+		"lines": [
+			"Se a gaivota roubar o pão, corra atrás. Se roubar o peixe, deixe: ela trabalha mais que nós."
+		],
+		"choices": [
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"porto_folk_horta_sal": {
+		"lines": [
+			"Couve de beira-mar já nasce salgada. É só ferver.",
+			"As sementes vieram com um piloto de Vaelen. Ele pagou o frete com elas e com um provérbio que eu esqueci."
+		],
+		"choices": [
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"porto_folk_horta_nuvem": {
+		"lines": [
+			"Nuvem cor de peixe, chuva antes do almoço. Nuvem cor de cobre, recolha a roupa."
+		],
+		"choices": [
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"porto_folk_horta_corda": {
+		"lines": [
+			"Meu marido tem dois nós na corda do cais. Um por contrato, o outro porque caiu e insistiu que contava."
+		],
+		"choices": [
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"porto_folk_recado_alda": {
+		"lines": [
+			"Levo e trago para a Escrivã Alda. O primeiro livro pesa pouco. O segundo ela não me deixa carregar."
+		],
+		"choices": [
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"porto_folk_recado_vaelen": {
+		"lines": [
+			"Entreguei a pergunta de um mercador ao sacerdote: em que dia devo partir? A resposta custou mais que o barco."
+		],
+		"choices": [
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"porto_folk_recado_nome": {
+		"lines": [
+			"Levo cartas sem remetente para três casas: Teles, Moura e Lemos. Todas cheiram a lona."
+		],
+		"choices": [
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"porto_folk_recado_troll": {
+		"lines": [
+			"Na estrada do norte me cobraram pedágio em duas línguas. Uma delas era troll. A outra tinha acento."
+		],
+		"choices": [
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"porto_folk_guarda_barra": {
+		"lines": [
+			"Bandeira branca, entra. Azul, espera o prático. Amarela, faz tempo que ninguém hasteia."
+		],
+		"choices": [
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"porto_folk_guarda_apito": {
+		"lines": [
+			"Prático de verdade apita duas vezes curtas. Se ouvir uma nota comprida, não siga."
+		],
+		"choices": [
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"porto_folk_guarda_ganchos": {
+		"lines": [
+			"Capitã Gancho, irmã Gancho, prima Gancho. Família grande. Já pedi para numerarem."
+		],
+		"choices": [
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"porto_folk_ronda_corda": {
+		"lines": [
+			"Minha ronda passa pela corda do cais. Conto os nós toda noite. Se um dia faltar algum, toco o sino."
+		],
+		"choices": [
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"porto_folk_ronda_praia": {
+		"lines": [
+			"Na praia do sul, as pegadas que saem do mar são problema. As que entram também."
+		],
+		"choices": [
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"porto_alda_mesa": {
+		"lines": [
+			"Contei até o último cobre. Ninguém vai voltar para casa de mãos vazias hoje."
+		],
+		"choices": [
+			{
+				"label": "Por que dois livros?",
+				"action": "goto",
+				"next": "porto_alda_livros"
+			},
+			{
+				"label": "O que há no nó da corda?",
+				"action": "goto",
+				"next": "porto_alda_no",
+				"condition": "!done:final_guilda_porto_bruma"
+			},
+			{
+				"label": "E a última página?",
+				"action": "goto",
+				"next": "porto_alda_pai",
+				"condition": "done:final_court_porto_bruma"
+			},
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"porto_rui_posto": {
+		"lines": [
+			"A primeira embarcação entrou pela barra sem raspar a quilha. Hoje eu volto ao meu posto."
+		],
+		"choices": [
+			{
+				"label": "Quantas luzes há na costa?",
+				"action": "goto",
+				"next": "porto_rui_luzes"
+			},
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"porto_rui_luzes": {
+		"lines": [
+			"O farol e três faroletes. O velho rei mandou fazer os pequenos para barco de camarão.",
+			"Nas noites ruins eu contava uma a mais. Culpava a neblina."
+		],
+		"choices": [
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"porto_alda_livros": {
+		"lines": [
+			"No primeiro livro ponho os barcos que entram e saem por ordem da rainha. No segundo, os que deveriam ter chegado.",
+			"O segundo era fino. Calçava a perna curta desta mesa. Hoje quem faz esse serviço é um pedaço de telha."
+		],
+		"choices": [
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"porto_alda_no": {
+		"lines": [
+			"Quando um barco se perde, a família pode pedir que se desate o nó dele, aqui, na minha frente. Só então o nome entra no livro.",
+			"Três famílias pediram o mesmo nó. Dentro só havia uma estrela. Não sei escrever estrela."
+		],
+		"choices": [
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"porto_alda_pai": {
+		"lines": [
+			"Olavo. Sem “rei” na frente. A rainha ditou assim.",
+			"Deixei meia página. Ela pediu espaço para os outros."
+		],
+		"choices": [
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"porto_vigia_corda": {
+		"lines": [
+			"Cada contrato cumprido, um nó. De noite passo a mão nela. Conto melhor que com os olhos.",
+			"Há um trecho liso, de um inverno inteiro. Ninguém trabalhou. Eu lembro do barulho das gaivotas."
+		],
+		"choices": [
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"porto_barqueiro_tempo": {
+		"lines": [
+			"Nuvem, ave e onda. Se as três concordam, eu vou. Se duas concordam, cobro mais.",
+			"Uma vez paguei um sacerdote de Vaelen por uma manhã de consulta. Ele olhou a água e disse: “Quinta.” Eu já ia na quinta."
+		],
+		"choices": [
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"enseada_barqueira_pedras": {
+		"lines": [
+			"Os pilotos de Vaelen. Quando a segunda pilha esconde a primeira, o barco está no rumo.",
+			"Eu varro em volta. Se a areia cobre as pedras, o Tobias erra o cais. Já aconteceu. Ele disse que foi o vento."
+		],
+		"choices": [
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"cabo_barqueiro_mare": {
+		"lines": [
+			"A maré. Depois do Cabo, o mar vira pedra e ninguém espera mais nada dele.",
+			"Vendem carta corrigida até aqui. Daqui para a frente a carta é branca. Combina com o lugar."
+		],
+		"choices": [
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"porto_taverneiro_chegada": {
+		"lines": [
+			"O homem do leme dá uma ponta de corda. Eu dou uma sopa. No fim do dia a pessoa já sabe reclamar do preço do peixe.",
+			"A Zulmira leva o resto por terra. Peça o lugar perto da roda e reze pelo eixo."
+		],
+		"choices": [
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"porto_ervanaria_amarela": {
+		"lines": [
+			"Doença a bordo. O barco esperava lá fora até alguém daqui dizer que podia entrar.",
+			"Eu preparava os frascos e ficava no cais. Numa noite de tempestade fiquei até de manhã. Ninguém veio buscar."
+		],
+		"choices": [
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"porto_cocheira_zulmira": {
+		"lines": [
+			"Porto, Lenhafria, Bastião. Dá o primeiro frete a quem ajuda a descarregar. Metade da cidade começou naquela carroça.",
+			"Eu ando com roda nova. Ela anda com fé. Já mandei olhar aquele eixo três vezes."
+		],
+		"choices": [
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"porto_marejada_ponto": {
+		"lines": [
+			"Entra por baixo, sai por cima, puxa até a lona reclamar. Agora afrouxa um pouco.",
+			"Torto. Ótimo. Ponto reto demais o vento descobre onde rasgar."
+		],
+		"choices": [
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"porto_marejada_pilotos": {
+		"lines": [
+			"Um piloto, três moços. Passavam o apito e o título, e o nome ficava no nó da corda.",
+			"Já entreguei as três tiras à Alda. Ela leu cada uma em voz alta, mesmo eu estando sozinha."
+		],
+		"choices": [
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	}
+}
