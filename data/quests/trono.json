@@ -97,7 +97,8 @@
 		"done": [
 			"Repita a parte das nove velas. ...A essa hora eu estava naquele quarto. Havia uma lamparina. Segurei a luz enquanto ele lia.",
 			"Meu nome é Dahlia. Sou rainha de Altarrubra, esposa do homem que ninguém viu sair do palácio.",
-			"Preciso provar que meu marido é inocente. E preciso descobrir onde o puseram."
+			"Preciso provar que meu marido é inocente. E preciso descobrir onde o puseram.",
+			"Só não podem ver você aqui toda tarde. Deixe as notícias com Lawrence, o ceifeiro. A Rose leva e traz as cartas na carroça dela, e leva você também, quando quiser."
 		],
 		"steps": [
 			{
@@ -153,9 +154,10 @@
 	},
 	"trono_3": {
 		"name": "A pergunta do rei",
-		"description": "Pergunte à Irmã Cora pelo livro que o rei Stephen deixou de devolver.",
+		"description": "Pergunte à Irmã Cora pelo livro que o rei Stephen deixou de devolver. Lawrence, o ceifeiro, leva as notícias a Leah.",
 		"giver_npc_id": "lia",
-		"return_to": "Leah, Trigal Cinzento",
+		"end_npc_id": "altarrubra_ceifeiro",
+		"return_to": "Ceifeiro Lawrence, norte de Altarrubra",
 		"requires": "trono_2",
 		"when": "crown:regencia",
 		"offer": [
@@ -163,9 +165,9 @@
 			"Stephen achou um pergaminho num livro de despesas. Falava de um nono deus, com o nome incompleto. Ele queria saber por que os antigos pagavam a manutenção de nove templos. Fez essa pergunta à Irmã Cora."
 		],
 		"done": [
-			"É a letra dele. E somou os preços no canto da folha! Ele fazia isso até nas contas das refeições.",
-			"(Ela ri, dobra a consulta em quatro e fica um tempo sem falar.)",
-			"O original estava na gaveta, no quarto dele. Quem o tirou de lá?"
+			"(Lawrence guarda a consulta no fundo do cesto, embaixo do pão. Quando a carroça da Rose volta, há uma carta no mesmo lugar.)",
+			"“É a letra dele. E somou os preços no canto da folha! Ele fazia isso até nas contas das refeições.” (A tinta borrou bem no meio da frase.)",
+			"“O original estava na gaveta, no quarto dele. Quem o tirou de lá?”"
 		],
 		"steps": [
 			{
@@ -201,17 +203,18 @@
 	"trono_4": {
 		"name": "O custo de duas horas",
 		"description": "Descubra com o despenseiro quem ceou no quarto do rei e pergunte a Dawn o que os nobres queriam.",
-		"giver_npc_id": "lia",
-		"return_to": "Leah, Trigal Cinzento",
+		"giver_npc_id": "altarrubra_ceifeiro",
+		"return_to": "Ceifeiro Lawrence, norte de Altarrubra",
 		"requires": "trono_3",
 		"when": "crown:regencia",
 		"offer": [
-			"O inventário do quarto está sob o selo do regente. Mas conheço outro jeito de saber quem entrou.",
-			"Toda vez que alguém da corte pede comida depois de fechada a cozinha, o despenseiro anota onde buscar a louça de manhã. Ele fica nos fundos do salão. Pergunte pela noite do conselho."
+			"(A carta continua no verso.) “O inventário do quarto está sob o selo do regente. Mas conheço outro jeito de saber quem entrou.”",
+			"“Toda vez que alguém da corte pede comida depois de fechada a cozinha, o despenseiro anota onde buscar a louça de manhã. Ele fica nos fundos do salão. Pergunte pela noite do conselho.”"
 		],
 		"done": [
-			"Bertram, Lenora de Figueiral, Martin do Vale. Os três cearam no quarto dele, e os três tinham uma proposta recusada na gaveta.",
-			"“Quando algum dos senhores se dispuser a cumprir a jornada.” Ele me leu essa frase em voz alta antes de assinar. Achou que estava sendo gentil."
+			"“Bertram, Lenora de Figueiral, Martin do Vale. Os três cearam no quarto dele, e os três tinham uma proposta recusada na gaveta.”",
+			"“Ele me leu a última frase em voz alta antes de assinar, a da jornada. Achou que estava sendo gentil.”",
+			"“E mandaram homens à porta da Dawn. Então sabem quanto aquele papel vale. Tome cuidado.”"
 		],
 		"steps": [
 			{
@@ -243,6 +246,24 @@
 						"“Recuso os dois artigos. A cidade receberá o mesmo trigo. Os senhores ficarão com um décimo do grão e com as duas horas que um homem tem para lavrar a própria terra. Devolvam-me esta proposta quando algum dos senhores se dispuser a cumprir a jornada.”",
 						"A data é de oito dias antes da deposição."]}
 				]
+			},
+			{
+				"type": "talk", "target": "moinho_moleira", "target_name": "Moleira Dawn (Moinho do Enforcado)",
+				"ask": "Já li os dois papéis",
+				"lines": [
+					"Então lembre bem deles. (Ela apaga a lamparina e escuta a estrada.) Cavalo ferrado, a esta hora. São os homens do conde. Alguém contou que você andou perguntando pela louça.",
+					"A proposta vai para debaixo do meu avental. A porta fica com você."
+				],
+				"reply": "A porta é minha."
+			},
+			{
+				"type": "defend", "kind": "sacks", "label": "Sacos de farinha", "verb": "Barrar a porta",
+				"text": "Defenda o moinho dos homens do conde",
+				"cell": [494, -42], "radius": 9,
+				"waves": [
+					[{"mob": "bandit", "name": "Capanga do conde", "count": 2}],
+					[{"mob": "bandit", "name": "Capanga do conde", "count": 3}]
+				]
 			}
 		],
 		"reward": {"gold": 440, "xp": 1080, "items": [{"item_id": "health_potion", "count": 4}]}
@@ -250,13 +271,14 @@
 	"trono_5": {
 		"name": "As três testemunhas",
 		"description": "Confira onde estavam as três pessoas que juraram ter visto o rei acender nove velas.",
-		"giver_npc_id": "lia",
+		"giver_npc_id": "altarrubra_ceifeiro",
+		"end_npc_id": "lia",
 		"return_to": "Leah, Trigal Cinzento",
 		"requires": "trono_4",
 		"when": "crown:regencia",
 		"offer": [
-			"Provamos que eles queriam a queda dele. Ainda há três pessoas que juram ter visto o rito. Dois guardas de celeiro e Agnes, minha ajudante de quarto. Foi ela quem me emprestou o vestido de lavadeira.",
-			"Leve a data e a hora aos Ceifeiros. E passe antes na Rose: Agnes está presa por furto de roupa branca, e roupa entra em cadeia mais fácil que gente."
+			"“Provamos que eles queriam a queda dele. Ainda há três pessoas que juram ter visto o rito. Dois guardas de celeiro e Agnes, minha ajudante de quarto. Foi ela quem me emprestou o vestido de lavadeira.”",
+			"“Leve a data e a hora aos Ceifeiros. Agnes está presa por furto de roupa branca. A Rose mandou um embrulho: roupa entra em cadeia mais fácil que gente. Depois venha me contar pessoalmente.”"
 		],
 		"done": [
 			"Ela assinou para que eu atravessasse a fronteira. E eu estava aqui, lendo carta de galinha.",
@@ -264,13 +286,13 @@
 		],
 		"steps": [
 			{
-				"type": "talk", "target": "trigal_camponesa", "target_name": "Camponesa Rose (Trigal Cinzento)",
-				"ask": "Uma muda de roupa para uma presa",
+				"type": "talk", "target": "altarrubra_ceifeiro", "target_name": "Ceifeiro Lawrence (norte de Altarrubra)",
+				"ask": "O embrulho da Rose",
 				"lines": [
-					"Leve a de domingo. Se ela for solta, quero que saia com a cabeça erguida e a barra feita.",
-					"E não me conte de quem é a ideia. Eu sei contar tranças em moeda."
+					"Está aqui, passado e dobrado. É o vestido de domingo dela. A Rose disse que, se a moça for solta, é para sair de cabeça erguida e com a barra feita.",
+					"E disse que ninguém precisa contar a ela de quem é a ideia. Que ela sabe contar tranças em moeda. Eu não perguntei o que isso quer dizer."
 				],
-				"reply": "Não conto."
+				"reply": "Melhor assim."
 			},
 			{
 				"type": "talk", "target": "market_guilda_altarrubra", "target_name": "Ceifeiros de Cinza (Altarrubra)",
@@ -334,7 +356,8 @@
 		"name": "Despesas com cera",
 		"description": "Examine as contas da capela de Aurelia e espalhe três cópias antes que alguém feche a porta.",
 		"giver_npc_id": "lia",
-		"return_to": "Leah, Trigal Cinzento",
+		"end_npc_id": "altarrubra_ceifeiro",
+		"return_to": "Ceifeiro Lawrence, norte de Altarrubra",
 		"requires": "trono_5",
 		"when": "crown:regencia",
 		"offer": [
@@ -342,9 +365,9 @@
 			"Tome, é o dinheiro das cópias. (São moedas de cobre. As que ela recebeu para ler cartas na feira, três dias seguidos.) Vá na carroça da Rose. Ela já atrelou o burro."
 		],
 		"done": [
-			"Agnes está na enfermaria de Sólvia, com a guilda na porta? Então posso assinar.",
-			"(É a declaração dela. A primeira vez em seis semanas que escreve o próprio nome.)",
-			"Dahlia, rainha de Altarrubra. A letra saiu torta. Deixe assim."
+			"(Lawrence tira o chapéu. Dentro dele há uma folha dobrada em quatro.) A Rose esperou esta de pé, com o burro atrelado.",
+			"“Agnes está na enfermaria de Sólvia, com a guilda na porta? Então posso assinar.” (Embaixo vem a declaração. É a primeira vez em seis semanas que ela escreve o próprio nome.)",
+			"“Dahlia, rainha de Altarrubra. A letra saiu torta. Deixe assim.”"
 		],
 		"steps": [
 			{
@@ -396,13 +419,13 @@
 				"reply": "É tudo o que ela pede."
 			},
 			{
-				"type": "talk", "target": "moinho_moleira", "target_name": "Moleira Dawn (Moinho do Enforcado)",
+				"type": "talk", "target": "dalva_cidade", "target_name": "Moleira Dawn (Altarrubra)",
 				"ask": "Guardar a segunda cópia",
 				"lines": [
-					"Os mesmos três selos. Já vi essa cera pingada na minha farinha.",
-					"Se precisar de gente, junto em cinco minutos todo mundo que tem grão na fila. E diga ao juiz que levo a proposta recusada eu mesma. Não empresto."
+					"Vim entregar farinha e fiquei para ouvir. (Ela confere a cera.) Os mesmos três selos. Já vi isso pingado no meu balcão. Esta cópia volta comigo para o moinho.",
+					"Se precisar de gente, junto em cinco minutos todo mundo que tem grão na fila. E a proposta recusada quem leva à audiência sou eu. Não empresto."
 				],
-				"reply": "Eu digo."
+				"reply": "Nem eu pediria."
 			}
 		],
 		"reward": {"gold": 600, "xp": 1480, "items": [{"item_id": "health_potion", "count": 4}, {"item_id": "altar_elixir", "count": 1}]}
@@ -410,14 +433,14 @@
 	"trono_7": {
 		"name": "A ordem da guarda",
 		"description": "Leve as provas à audiência pública na Corte das Espigas.",
-		"giver_npc_id": "lia",
+		"giver_npc_id": "altarrubra_ceifeiro",
 		"end_npc_id": "altarrubra_juiz",
 		"return_to": "Juiz Leopold, Altarrubra",
 		"requires": "trono_6",
 		"when": "crown:regencia",
 		"offer": [
-			"O juiz marcou audiência pública. Eu não posso ir. Enquanto a acusação atingir a casa real, Bertram manda me prender assim que eu atravesse o portão.",
-			"Vai você. Entregue a minha declaração ao juiz e fique perto da porta. Ele não vai perder sentado."
+			"“O juiz marcou audiência pública. Eu não posso ir. Enquanto a acusação atingir a casa real, Bertram manda me prender assim que eu atravesse o portão.”",
+			"“Vai você. Entregue a minha declaração ao juiz e fique perto da porta. Ele não vai perder sentado.”"
 		],
 		"done": [
 			"Está escrito e assinado. Os três ficam sob custódia até o julgamento.",
@@ -536,7 +559,7 @@
 		"when": "crown:regencia",
 		"offer": [
 			"Ela está esperando em Trigal. Alguém tem de chegar antes de mim.",
-			"Conte com as suas palavras. Eu passo a noite copiando a sentença e chego de manhã."
+			"Conte com as suas palavras. Eu passo a noite copiando a sentença e chego de manhã. Pegue a carroça do tribunal, já está paga."
 		],
 		"done": [
 			"Primeiro: o sino volta a tocar o fim da jornada na décima hora. Segundo: o imposto volta a um décimo, e as três casas devolvem às famílias o trigo cobrado a mais.",

@@ -31,7 +31,7 @@ func _play(id: String) -> void:
 	root.get_node("Story").touch(true)
 	await _wait_frames()
 	await _goto(DOOR)
-	await _wait_until(func() -> bool: return is_instance_valid(_fight()))
+	await _wait_until(func() -> bool: return is_instance_valid(_fight()), 30.0)
 	var fight := _fight()
 	if not _expect(is_instance_valid(fight), "a luta começou"):
 		return

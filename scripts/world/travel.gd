@@ -23,6 +23,9 @@ extends RefCounted
 ##    próxima da chegada (Grid.nearest_free), adianta o relógio e clareia;
 ##  - a viagem leva `hours()`: 1 h + distância / 80, em passos de meia hora.
 ##
+## `ride()` é a carona de graça que alguém da história oferece (escolha
+## `{"action": "ride", "to", "cell"}`).
+##
 ## A UI é o DialoguePanel: a escolha `{"action": "travel_menu"}` no diálogo
 ## do cocheiro lista `options()`; cada destino chama `go()`.
 
@@ -136,6 +139,18 @@ static func go(tree: SceneTree, net_id: String, from_id: String, to_id: String, 
 	else:
 		_fade_and_arrive(tree, dest, to_id, length)
 	return ""
+
+## Carona da história: de graça, para uma célula certa. Leva o mesmo tempo que
+## a carroça levaria daqui até lá.
+static func ride(tree: SceneTree, to_id: String, dest: Vector2i, instant := false) -> void:
+	var player := tree.get_first_node_in_group("player") as Node2D
+	if player == null:
+		return
+	var length := snappedf(BASE_HOURS + Vector2(Grid.cell_of(player)).distance_to(Vector2(dest)) / CELLS_PER_HOUR, 0.5)
+	if instant:
+		_arrive(tree, dest, to_id, length)
+	else:
+		_fade_and_arrive(tree, dest, to_id, length)
 
 static func _fade_and_arrive(tree: SceneTree, dest: Vector2i, to_id: String, length: float) -> void:
 	var layer := CanvasLayer.new()

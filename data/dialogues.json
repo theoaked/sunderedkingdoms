@@ -1495,6 +1495,7 @@
 			"Se encontrar uma galinha de chapéu, é deles. Não pergunte."
 		],
 		"choices": [
+			{"label": "Uma carona até Altarrubra?", "action": "ride", "to": "altarrubra", "cell": [323, -36], "condition": ["done:trono_2", "crown:regencia"]},
 			{ "label": "Obrigado.", "action": "close" }
 		]
 	},
@@ -1533,6 +1534,7 @@
 			"À noite a corda do moinho range sozinha. Eu durmo de janela fechada."
 		],
 		"choices": [
+			{"label": "Voltar a Altarrubra na carroça da farinha.", "action": "ride", "to": "altarrubra", "cell": [323, -36], "condition": ["past:trono_4:5", "crown:regencia"]},
 			{ "label": "Obrigado.", "action": "close" }
 		]
 	},

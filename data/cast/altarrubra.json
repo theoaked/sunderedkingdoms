@@ -11,6 +11,7 @@
 	"trigal_juiz": {"npc": "trigal_juiz", "name": "Juiz Leopold", "look": "altarrubra_juiz", "dialogue": "juiz_trigal_greet", "cell": [212, -111], "when": ["past:trono_8:3", "!past:trono_8:5"]},
 
 	"altarrubra_juiz": {"npc": "altarrubra_juiz", "name": "Juiz Leopold", "look": "altarrubra_juiz", "dialogue": "juiz_greet", "cell": [334, -13], "when": [{"any": ["!past:trono_7:1", "past:trono_7:9"]}, {"any": ["!past:trono_8:3", "past:trono_8:5"]}]},
+	"dalva_cidade": {"npc": "dalva_cidade", "name": "Moleira Dawn", "look": "moinho_moleira", "dialogue": "dalva_cidade_greet", "cell": [331, -13], "when": ["past:trono_6:5", "!past:trono_7:1"]},
 	"altarrubra_capelao": {"npc": "altarrubra_capelao", "name": "Capelão Everett", "look": "altarrubra_capelao", "dialogue": "capelao_greet", "cell": [339, -13], "when": {"any": ["!past:trono_7:1", "past:trono_7:9"]}},
 	"altarrubra_sineiro": {"npc": "altarrubra_sineiro", "name": "Sineiro Hubert", "look": "altarrubra_sineiro", "dialogue": "sineiro_greet", "cell": [323, -12]},
 	"altarrubra_ceifeiro": {"npc": "altarrubra_ceifeiro", "name": "Ceifeiro Lawrence", "look": "altarrubra_ceifeiro", "dialogue": "ceifeiro_greet", "cell": [323, -38]},

@@ -301,6 +301,7 @@ precisam ser verdadeiras):
 | `turn_in_quest` | `quest_id`, `next` opcional | entrega e dá a recompensa (fecha se falhar) |
 | `talk_quest_target` | `quest_id`, `next` opcional | conta o objetivo `talk` com **este** NPC |
 | `travel_menu` | — | abre a viagem do NPC (`travel_net`, `travel_stop`) |
+| `ride` | `to` (parada), `cell` | carona de graça até a célula; use com `condition` |
 | `reset_perks` | `next` opcional | cobra `max(100, level × 40)` de ouro e devolve todos os pontos de talento (fecha com aviso se não há talentos ou ouro) |
 
 **Placeholders** em `lines` e `label`: `{reset_cost}` (preço do reset) e

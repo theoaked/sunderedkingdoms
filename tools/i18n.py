@@ -12,6 +12,8 @@ OUT = "data/i18n/en"
 SKIP_KEYS = {"when", "if", "rows", "script"}
 SKIP_FILES = ("data/i18n/", "data/vfx")
 WORD = re.compile(r"[À-ÿ]|\S \S|(?<![A-Za-z/_%])[A-Z][a-z]")
+# Palavra solta em minúsculas: is_text não a vê no código, mas pode estar em uso.
+LOOSE = re.compile(r"[a-zà-ÿ]+")
 MARKS = re.compile(r"\{[a-z_]+\}|%(?:\d*\.?\d*[dsf]|%)|\[/?[a-z_]+(?:=[^\]]*)?\]|\n")
 
 
@@ -111,7 +113,7 @@ def main(cmd, arg=None):
         return 0
     if cmd == "prune":
         for f, t in tables().items():
-            save(f, {k: v for k, v in t.items() if k in used})
+            save(f, {k: v for k, v in t.items() if k in used or LOOSE.fullmatch(k)})
         return 0
     bad = [(k, v) for k, v in known.items() if sorted(MARKS.findall(k)) != sorted(MARKS.findall(v))]
     for s in missing[:40]:
@@ -123,7 +125,7 @@ def main(cmd, arg=None):
         print("MARCADOR  %r -> %r" % (k[:90], v[:90]))
     for k in dup[:20]:
         print("DUPLICADO  %r" % k[:100])
-    stale = [k for k in known if k not in used and not re.fullmatch(r"[a-zà-ÿ]+", k)]
+    stale = [k for k in known if k not in used and not LOOSE.fullmatch(k)]
     for k in stale[:10]:
         print("SOBRA  %r" % k[:100])
     print("%d textos, %d faltam, %d com marcador diferente, %d duplicados, %d sobram" % (len(used), len(missing), len(bad), len(dup), len(stale)))

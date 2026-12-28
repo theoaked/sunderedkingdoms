@@ -6,7 +6,7 @@ extends CanvasLayer
 ## Choice fields:
 ##  - label  (str)  texto do botão
 ##  - action (str)  "close" | "goto" | "open_shop" | "open_bank" | "start_quest" | "turn_in_quest"
-##                  | "talk_quest_target" | "reset_perks" | "travel_menu"
+##                  | "talk_quest_target" | "reset_perks" | "travel_menu" | "ride"
 ##  - next   (str)  id da próxima entrada (para `goto`/após `start_quest`/
 ##                  após `turn_in_quest`/após `talk_quest_target`)
 ##  - shop_id (str) usado por `open_shop`
@@ -29,6 +29,8 @@ extends CanvasLayer
 ##    parada do NPC (metadados `travel_net`/`travel_stop`). Destino não
 ##    visitado aparece desabilitado; escolher um destino chama `Travel.go()`
 ##    (cobra, fade e teleporte) e fecha o diálogo.
+##  - `ride`: carona de graça oferecida por alguém da história. `to` = parada
+##    (nome mostrado na chegada) e `cell` = onde o jogador desce.
 ##
 ## Navegação por foco: o primeiro botão recebe foco (gamepad: d-pad + A).
 
@@ -275,6 +277,9 @@ func _on_choice_pressed(choice: Dictionary) -> void:
 			_advance_or_close(choice)
 		"travel_menu":
 			_show_travel_menu()
+		"ride":
+			_close()
+			Travel.ride(get_tree(), String(choice.to), Vector2i(int(choice.cell[0]), int(choice.cell[1])))
 		"page":
 			var npc := _current_npc
 			var id := _shown_id

@@ -8,7 +8,8 @@
    `quest_available:<id>`, `quest_locked:<id>`, `has_item:<item>[:<n>]`,
    **`perks_spent`** (tem algum talento comprado). Array = todas.
 3. Ações: `close`, `goto`, `open_shop`, `start_quest`, `turn_in_quest`,
-   `talk_quest_target`, `reset_perks`, `travel_menu` (menu de viagem do NPC com `travel_net`/`travel_stop`).
+   `talk_quest_target`, `reset_perks`, `travel_menu` (menu de viagem do NPC com `travel_net`/`travel_stop`),
+   `ride` (carona de graça da história, `Travel.ride`).
 4. Placeholders em `lines`/`label`: **`{reset_cost}`**, **`{perk_points}`**, **`{player}`**.
 5. ShopPanel: comprar/vender (venda = `value × sell_price_ratio`); lendário pede confirmação.
 

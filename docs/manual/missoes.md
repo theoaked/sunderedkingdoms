@@ -58,7 +58,9 @@ se encadeiam:
   com dois finais. Começa com o Mestre Arcano, depois de **Três runas mudas**.
 - **O trono vazio**: Altarrubra começa sem rainha, sob a regência do Conde Bertram, e a corte
   não abre missões. A história começa com **Leah**, na fila do caldo de **Trigal Cinzento**, e
-  tem oito partes. No fim, a rainha volta e você recebe o posto máximo da corte.
+  tem oito partes. Depois da segunda, Leah responde por carta: **Lawrence**, o ceifeiro ao
+  norte de Altarrubra, recebe as notícias, e ele e **Rose** dão carona de graça entre a cidade e
+  Trigal. No fim, a rainha volta e você recebe o posto máximo da corte.
 - **Dez finais**: depois da sexta missão de uma corte ou guilda, fale de novo com quem a deu.
   Cada final tem masmorra própria, um chefe vencido pela mecânica da sala e uma decisão que
   muda pessoas e falas da cidade.
