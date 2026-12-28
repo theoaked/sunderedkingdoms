@@ -76,7 +76,7 @@ func _regency() -> void:
 	for n in get_nodes_in_group("npc"):
 		if String(n.get_meta("place", "")) == "altarrubra":
 			var page: Dictionary = root.get_node("DialogueDB").get_dialogue(n.dialogue_id)
-			_expect(not " ".join(page.lines).to_lower().contains("rainha mandou"), "%s não fala de rainha no trono" % n.npc_id)
+			_expect(not " ".join(page.get("lines", [])).to_lower().contains("rainha mandou"), "%s não fala de rainha no trono" % n.npc_id)
 	_expect(log_.is_available("trono_1") and _npc("lia") != null, "Lia espera no forno")
 	_expect(log_.is_available("market_guilda_altarrubra_1"), "a guilda recebe gente")
 	await _close()
