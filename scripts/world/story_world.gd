@@ -17,8 +17,9 @@ var pieces: Dictionary = {}
 var props: Dictionary = {}
 ## NPC da cena -> papel atual (id do elenco)
 var _roles: Dictionary = {}
-## NPC da cena -> ele mesmo, enquanto o papel o põe em outra célula (`seat`)
-var _moved: Dictionary = {}
+## npc_id original -> NPC da cena que já trocou de papel. A célula dele passa a
+## valer por aqui, e não pelo chão fixo da Grid (ver Grid._build_static).
+var _played: Dictionary = {}
 
 static func cast() -> Dictionary:
 	if _cast.is_empty():
@@ -44,8 +45,9 @@ func sync() -> void:
 	for npc: NPC in people.values():
 		solid.append(Grid.world_to_cell(npc.position))
 	# Quem trocou de papel e de lugar também ocupa a célula nova.
-	for npc: NPC in _moved.values():
-		solid.append(Grid.world_to_cell(npc.position))
+	for npc: NPC in _played.values():
+		if npc.visible:
+			solid.append(Grid.world_to_cell(npc.position))
 	for g: Dictionary in FinaleMap.def(map_id).get("gates", []):
 		if not Story.check(g.get("when", "")):
 			for c: Array in g.cells:
@@ -99,10 +101,7 @@ func _sync_roles() -> void:
 				"look": npc.get_meta("appearance_id", npc.npc_id), "at": npc.position}
 			npc.set_meta("cast_base", base)
 		_play_role(npc, base, cast().get(role, {}))
-		if npc.visible and npc.position != base.at:
-			_moved[original] = npc
-		else:
-			_moved.erase(original)
+		_played[original] = npc
 		if role.is_empty():
 			_roles.erase(original)
 		else:

@@ -268,6 +268,9 @@ func _build_static(m: Node) -> Dictionary:
 		# Os móveis do jogador entram e saem por refresh_furniture.
 		if (sb.collision_layer & 1) == 0 or sb.is_in_group("house_furniture"):
 			continue
+		# O elenco da história entra, sai e troca de lugar por set_story_solids.
+		if sb.has_meta("cast") or sb.has_meta("cast_base"):
+			continue
 		for cs in sb.get_children():
 			if not (cs is CollisionShape2D) or (cs as CollisionShape2D).disabled or (cs as CollisionShape2D).shape == null:
 				continue
