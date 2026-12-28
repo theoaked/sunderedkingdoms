@@ -1,0 +1,196 @@
+{
+	"vala_passada": {
+		"title": "Houve uma guerra por uma vala",
+		"category": "historia",
+		"place": "Estrada do Moinho",
+		"cell": [395, -21],
+		"kind": "tablet",
+		"verb": "Ler",
+		"lines": [
+			"No verão, um homem a atravessava com uma passada larga. No inverno, a água dava para mover um moinho.",
+			"Duas aldeias a cavaram juntas. Quando a água escasseou, a de cima desviou o curso para encher a própria represa. A de baixo mandou seis homens com pás para desfazer o serviço.",
+			"A vala ainda está aqui, à esquerda. Você passa por cima dela sem perceber."
+		]
+	},
+	"vala_pas": {
+		"title": "Seis pás",
+		"category": "historia",
+		"place": "Estrada do Moinho",
+		"cell": [403, -25],
+		"kind": "shovels",
+		"verb": "Examinar",
+		"lines": [
+			"Seis cabos de pá fincados em fila, com o ferro arrancado. O ferro foi para as lanças.",
+			"Cada cabo tem um nome. Os cinco primeiros são da aldeia de baixo. O sexto é da aldeia de cima: foi ajudar os outros a cavar, porque a mãe dele também tinha sede.",
+			"Durante anos as duas aldeias brigaram pelo sexto cabo. Hoje revezam a flor."
+		]
+	},
+	"vala_netos": {
+		"title": "A guarda dos netos",
+		"category": "historia",
+		"place": "Estrada do Moinho",
+		"cell": [435, -6],
+		"kind": "campfire",
+		"verb": "Examinar",
+		"lines": [
+			"Restos de uma guarita e muitas camadas de fogueira, uma sobre a outra.",
+			"Os netos dos homens das pás ainda guardavam esta fronteira. Quem os rendia chegava de noite e perguntava contra quem era. A resposta foi ficando mais curta. A última escala, na parede, diz só: “Contra eles.”",
+			"Os Reinos Partidos eram assim. Um campo de centeio, uma ponte, o direito de cortar lenha numa encosta."
+		]
+	},
+	"pedra_mundo": {
+		"title": "Como era redondo o mundo",
+		"category": "historia",
+		"place": "Borda da cratera",
+		"cell": [515, -186],
+		"kind": "tablet",
+		"verb": "Ler",
+		"lines": [
+			"“Daqui se via Pedrabrasa. As casas da outra borda, pequenas, tão numerosas que ao anoitecer dava para acompanhar a sombra subindo pela encosta, lamparina por lamparina.”",
+			"“O vulcão de Magmord dormia havia tanto tempo que a gente usava a boca da montanha para ensinar aos filhos como era redondo o mundo.”",
+			"Quem escreveu tinha saído na véspera para vender panelas."
+		]
+	},
+	"pedra_oficina": {
+		"title": "Uma hora a mais de sol",
+		"category": "historia",
+		"place": "Encosta de Magmord",
+		"cell": [548, -188],
+		"kind": "oven",
+		"verb": "Examinar",
+		"lines": [
+			"A parede de uma oficina, ainda de pé porque dava para o lado de fora. Uma forja, um avental de couro virado carvão.",
+			"Quando a sombra tomava as ruas do fundo, as oficinas mais altas trabalhavam ainda uma hora à luz do dia. O aluguel aqui em cima era o dobro.",
+			"Na bancada há uma encomenda pela metade: um sino pequeno, de porta."
+		]
+	},
+	"pedra_porta": {
+		"title": "Porta sem casa",
+		"category": "historia",
+		"place": "Coração da cratera",
+		"cell": [563, -208],
+		"kind": "door",
+		"verb": "Examinar",
+		"lines": [
+			"Uma porta fechada, com batente e argola de bater. Dos lados não há parede. Atrás, o vazio até o fundo.",
+			"Pedrabrasa tinha mil anos quando caiu. Tinha rua com nome de rua que já não existia. Tinha soleiras gastas no meio, de tanta gente que voltava para casa.",
+			"Você bate. É só costume."
+		]
+	},
+	"pedra_contrato": {
+		"title": "Contrato de aprendizagem",
+		"category": "historia",
+		"place": "Passagem das Cinzas",
+		"cell": [508, -195],
+		"kind": "book",
+		"verb": "Ler",
+		"lines": [
+			"Cópia de contrato, guardada em lata. “O mestre Aldo recebe o menino Tomé por sete anos. Dá teto, comida e um par de botas por inverno. O menino parte para Pedrabrasa na quinta-feira.”",
+			"Os monges de Kaelor contaram os mortos por papéis como este. Faltavam os viajantes, os recém-nascidos, quem morava fora das muralhas.",
+			"Outra letra, muito mais nova: “Tomé perdeu a carroça. Morreu velho, sapateiro. Risquem.”"
+		]
+	},
+	"pedra_atirou": {
+		"title": "Quem atirou a pedra",
+		"category": "historia",
+		"place": "Passagem das Cinzas",
+		"cell": [518, -206],
+		"kind": "bench",
+		"verb": "Sentar",
+		"lines": [
+			"Um banco voltado para a cratera. É aqui que os guias da Passagem param.",
+			"Uns pregadores dizem que os pecados dos homens pesaram mais que a paciência dos deuses. Outros, que um deus foi expulso do céu e caiu. O viajante sempre pergunta qual das histórias é verdadeira.",
+			"O guia mostra a cratera e dá tempo para que ele olhe. Depois pergunta se, daqui de cima, consegue ver quem atirou a pedra."
+		]
+	},
+	"queda_sombras": {
+		"title": "Duas sombras",
+		"category": "historia",
+		"place": "Estrada de Valgelo",
+		"cell": [316, -193],
+		"kind": "cairn",
+		"verb": "Examinar",
+		"lines": [
+			"Duas linhas de pedra que saem do mesmo marco, uma para o norte, outra para o oeste.",
+			"Um pastor as pôs aqui na tarde do Cataclismo. Primeiro veio uma segunda sombra aos pés de quem estava ao sol. Cada árvore, cada homem e cada ovelha apontou em duas direções. Depois uma claridade apagou as duas.",
+			"O estrondo chegou mais tarde. Ele teve tempo de marcar o chão."
+		]
+	},
+	"queda_vela": {
+		"title": "Vela sem dia",
+		"category": "historia",
+		"place": "Cruz das Viúvas",
+		"cell": [466, 53],
+		"kind": "candles",
+		"verb": "Examinar",
+		"lines": [
+			"Uma prateleira de velas, todas do mesmo tamanho, nenhuma com data.",
+			"No primeiro aniversário da queda de Pedrabrasa, milhares de casas tiveram a mesma dificuldade. Quem partira a caminho da cidade tinha morrido em que dia? Na estrada, antes? Lá, junto? Ou não tinha chegado?",
+			"Em Cruz das Viúvas acenderam em todas as noites do mês, para não errar. O costume ficou. É o mês em que a cera sai mais cara."
+		]
+	},
+	"queda_fivela": {
+		"title": "A fivela",
+		"category": "historia",
+		"place": "Campo dos Ossos",
+		"cell": [559, 199],
+		"kind": "bones",
+		"verb": "Examinar",
+		"lines": [
+			"Um cinto de couro sobre a cova, com um furo a mais, aberto a faca.",
+			"“A primeira coisa que ouvi foi uma fivela batendo na madeira. Eu mesmo tinha fechado aquele cinto, dois dias antes, a pedido da viúva. O morto emagrecera muito. Foi preciso abrir mais um furo.”",
+			"Assina um coveiro, no ano do Cataclismo. Os coveiros daqui ainda fecham os cintos por fora do casaco. Assim dá para ouvir."
+		]
+	},
+	"queda_moca": {
+		"title": "A moça do telhado",
+		"category": "historia",
+		"place": "Estrada de Lenhafria",
+		"cell": [-69, 40],
+		"kind": "tablet",
+		"verb": "Ler",
+		"lines": [
+			"“Aqui ardeu o celeiro do Nuno. Uma moça afastou as chamas do telhado com um gesto, como quem enxota galinha. Depois sentou no chão e ficou olhando a mão.”",
+			"A palavra magia, até então, só servia para acusar vizinho. Naquela semana ganhou uso toda noite.",
+			"“O Nuno lhe deu um saco de aveia e pediu que ela fosse morar mais longe.” Alguém riscou a última frase. Alguém a escreveu de novo."
+		]
+	},
+	"queda_rapaz": {
+		"title": "Antes que o sino terminasse",
+		"category": "historia",
+		"place": "Estrada de Vau Sereno",
+		"cell": [370, -125],
+		"kind": "bell",
+		"verb": "Examinar",
+		"lines": [
+			"Um sino de curva de estrada, rachado, com um sulco no chão em volta.",
+			"Dias depois da queda, um rapaz ouviu a primeira batida em Lareira Velha e chegou aqui antes que a última acabasse. Um cavalo descansado levaria a manhã inteira.",
+			"Vinha avisar que os mortos tinham saído. Ninguém acreditou nele. Acreditaram no sapato, que ainda soltava fumaça."
+		]
+	},
+	"queda_moeda": {
+		"title": "O rosto na moeda",
+		"category": "historia",
+		"place": "Estrada da Vila Escorpião",
+		"cell": [330, 186],
+		"kind": "crate",
+		"verb": "Examinar",
+		"lines": [
+			"Uma caixa de moedas verdes de tão velhas. Cada uma traz um rosto diferente e a mesma palavra: “Rei”.",
+			"Pedrabrasa já contava mil anos quando os primeiros senhores das redondezas começaram a cunhar moeda com a própria cara. A cidade não recusava nenhuma. Pesava.",
+			"Quando Pedrabrasa caiu, ninguém mais sabia quanto valia um rei. Voltou-se a pesar."
+		]
+	},
+	"historia_corda": {
+		"title": "Uma ponta de corda",
+		"category": "historia",
+		"when": "done:inicio_eixo",
+		"show": false,
+		"lines": [
+			"Quando a terra apareceu, o homem do leme perguntou se havia alguém à sua espera.",
+			"“Que eu saiba, não.” “E a bagagem?” Você abriu as mãos. Ele riu e lhe atirou uma ponta de corda. Há trabalho para todos quando se chega ao cais.",
+			"O Porto da Bruma cheirava a sal e alcatrão. Ninguém ali conhecia seu pai. A primeira coisa que fez nos Reinos Partidos foi um nó, e o nó aguentou.",
+			"No mesmo dia, a Carreteira Zulmira procurava alguém que ajudasse a descarregar."
+		]
+	}
+}

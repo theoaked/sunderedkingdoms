@@ -1,0 +1,188 @@
+{
+	"duas_portas": {
+		"title": "Oeste ou norte",
+		"category": "estrada",
+		"place": "Estrada do Bastião",
+		"cell": [-26, 28],
+		"kind": "notice",
+		"verb": "Ler",
+		"lines": [
+			"Conselho dos cocheiros, pregado para quem chega pela primeira vez:",
+			"“Se precisa que lhe deem razão, procure a porta do oeste. É a corte. Se precisa de alguém que vá junto, procure a do norte. É a guilda. Vale para as cinco cidades.”",
+			"Outra letra: “E se eu precisar das duas?” Embaixo: “Vá antes do almoço.”"
+		]
+	},
+	"vinte_oito_anos": {
+		"title": "Vinte e oito anos de escalas",
+		"category": "estrada",
+		"place": "Estrada de Trigal Cinzento",
+		"cell": [267, -63],
+		"kind": "letters",
+		"verb": "Ler",
+		"lines": [
+			"Cópia de uma sentença, com o verso mais lido que a frente.",
+			"Uma moleira perdeu dois filhos defendendo uma carroça de trigo num cerco. A rainha de então lhe deu o direito de cobrar das famílias que comeram o grão. A guilda se recusou a dizer quais eram. Tinha jurado que ninguém que pedisse pão sairia de lá com uma dívida.",
+			"A moleira passou o inverno sentada à porta da guilda. Na primavera entraram em acordo: dois homens para o moinho dela, até o fim da vida.",
+			"No verso há vinte e oito anos de escalas de serviço. Nenhum dia em branco."
+		]
+	},
+	"botas_estrada": {
+		"title": "Olhe para os pés",
+		"category": "estrada",
+		"place": "Estrada do Porto",
+		"cell": [541, 74],
+		"kind": "satchel",
+		"verb": "Examinar",
+		"lines": [
+			"Uma mochila sem dono. Dentro, uma espada de cerimônia, enrolada num pano de feira, e um recibo da guilda: “Um par de botas, usadas, pago.”",
+			"Nas cinco cidades um rei pode dar a um homem uma espada bonita pela manhã e vê-lo na fila das botas à tarde.",
+			"Quem vive na estrada aprende depressa a olhar para os pés. É por eles que se sabe quem volta."
+		]
+	},
+	"mesa_medidas": {
+		"title": "A Mesa das Medidas",
+		"category": "estrada",
+		"place": "Vau Sereno",
+		"cell": [387, -106],
+		"kind": "scale",
+		"verb": "Examinar",
+		"lines": [
+			"Uma balança, uma régua de ferro, uma ampulheta e um jarro de barro. Uma vez por ano qualquer pessoa pode trazer os instrumentos do próprio ofício e ver se continuam de acordo com os dos vizinhos.",
+			"Os ferreiros de Vulkor cuidam da régua. Os monges de Kaelor acertam a ampulheta. O jarro vem de Solmorto entre os joelhos de um passageiro.",
+			"Está gravado na borda: “Aqui não se discute. Mede-se. Depois, se ainda houver vontade, discute-se.”"
+		]
+	},
+	"mesa_sal": {
+		"title": "A briga do sal",
+		"category": "estrada",
+		"place": "Vau Sereno",
+		"cell": [390, -106],
+		"kind": "sacks",
+		"verb": "Examinar",
+		"lines": [
+			"Dois sacos de sal, pretos de velhos, pendurados na mesma trave.",
+			"A Mesa nasceu deles. Dois mercadores juravam que o seu saco era o mais pesado. Brigaram com a língua, depois com os punhos, depois com os cunhados. Um barqueiro pendurou os dois na verga do barco.",
+			"Pesavam o mesmo. A pedra de pesar é que mudava de aldeia para aldeia. Duas cortes aceitaram a balança dele como prova, e Aurelia lhe deu proteção. O barqueiro só queria o barco de volta."
+		]
+	},
+	"mesa_agulha": {
+		"title": "A agulha sem par",
+		"category": "estrada",
+		"place": "Vau Sereno",
+		"cell": [393, -108],
+		"kind": "needle",
+		"verb": "Examinar",
+		"lines": [
+			"Sob um vidro, uma agulha que gira. Alguém pôs ao lado uma lasca da cratera, embrulhada em chumbo. Quando você tira o chumbo, a agulha para e aponta.",
+			"Etiqueta: “Instrumento sem segundo exemplar. Não pode ser conferido. Pede-se a quem tiver outro que traga.”",
+			"Faz três feiras que a etiqueta está aqui. Este ano alguém escreveu: “Fiz um. O meu aponta para o outro lado.”"
+		]
+	},
+	"mesa_embrulho": {
+		"title": "Folhas a preço de embrulho",
+		"category": "estrada",
+		"place": "Vau Sereno",
+		"cell": [373, -106],
+		"kind": "letters",
+		"verb": "Ler",
+		"lines": [
+			"“Compram-se rascunhos, contas erradas e folhas manchadas.” Um maço sortido, amarrado com barbante.",
+			"Lista de compras. Carta de amor sem o segundo parágrafo. Altura das cheias em cinco invernos. Uma receita de febre em que alguém trocou a dose e anotou o que aconteceu.",
+			"Nas margens há letras que não são de quem escreveu. Uma só palavra se repete, em quatro folhas de quatro mãos: “Repeti.”"
+		]
+	},
+	"botao_riscos": {
+		"title": "Como se lê um botão",
+		"category": "estrada",
+		"place": "Cruz das Viúvas",
+		"cell": [457, 60],
+		"kind": "tablet",
+		"verb": "Ler",
+		"lines": [
+			"“Botão de cobre no forro do casaco, dois riscos de lima. O de cima diz de onde você saiu. O de baixo diz qual casa lhe deve amparo.”",
+			"“Com o botão e o testemunho de dois companheiros de estrada, qualquer banco das cinco cidades adianta o preço da volta. A conferência é na feira seguinte, diante de uma devota de Aurelia.”",
+			"“Não venda o botão. Não troque. Não jogue dados com ele, Horácio.”"
+		]
+	},
+	"botao_cavalos": {
+		"title": "Os cavalos sem dono",
+		"category": "estrada",
+		"place": "Estrada da Cruz das Viúvas",
+		"cell": [447, 52],
+		"kind": "cairn",
+		"verb": "Examinar",
+		"lines": [
+			"Uma pilha de ferraduras com um número riscado em cada uma.",
+			"Quando um carreteiro morria longe, o dono da carga recebia uma carta do banco. A viúva recebia as condolências do cocheiro que trouxera a carta.",
+			"Os cavalos voltavam sozinhos. Foi com a venda deles que as famílias de Cruz das Viúvas começaram o cofre. Cada ferradura é um cavalo. O número é o do botão que ele pagou."
+		]
+	},
+	"comparecimento": {
+		"title": "Último comparecimento",
+		"category": "estrada",
+		"place": "Campo dos Ossos",
+		"cell": [556, 200],
+		"kind": "book",
+		"verb": "Ler",
+		"lines": [
+			"Livro do banco. Ao lado da data da morte há uma segunda data, em letra menor.",
+			"Um morto da batalha se levantou, voltou para casa e achou a mulher vivendo da renda do cofre. Um funcionário quis o dinheiro de volta. A Coveira Ágata levou o morto à audiência. Ele reconheceu a mulher, os filhos, a assinatura e o botão do casaco.",
+			"De que ia viver? Voltaria à vala, disse, assim que alguém ouvisse sua versão da batalha. O funcionário ouviu. Levou a tarde inteira.",
+			"A família conserva a renda. A coluna ganhou título: “Último comparecimento”."
+		]
+	},
+	"ponte_contagem": {
+		"title": "Doze pontes",
+		"category": "estrada",
+		"place": "Ponte Quebrada",
+		"cell": [232, 69],
+		"kind": "tablet",
+		"verb": "Ler",
+		"lines": [
+			"Uma lista a cinzel, de baixo para cima, com a letra da Pedreira Olga.",
+			"“Primeira: cheia. Segunda: troll. Terceira: troll. Quarta: troll, com desculpas. Quinta: eu mesma, medi errado. Sexta: troll. Sétima: o filho do troll, a primeira dele.”",
+			"Há espaço até a trigésima. Perto do chão, em letra pequena: “Damásio carregou a pedra-chave de todas. Vinte passos da cozinha.”"
+		]
+	},
+	"pregao_regencia": {
+		"title": "Pregão da estrada",
+		"category": "estrada",
+		"place": "Estrada de Altarrubra",
+		"cell": [365, 9],
+		"kind": "notice",
+		"verb": "Ler",
+		"when": "crown:regencia",
+		"lines": [
+			"“A rainha Dália abandonou Altarrubra. O conde Beltrão de Vilar responde pela coroa até que as casas nomeiem um rei. Quem disser o contrário será ouvido.”",
+			"Um carreteiro respondeu a carvão: “Vi a comitiva passar por aqui. As cortinas estavam abertas. Os assentos, vazios.”",
+			"Outro: “Então quem fugiu?” Ninguém respondeu. A tábua está raspada em volta, de tanto encostarem o ombro para ler."
+		]
+	},
+	"pregao_rainha": {
+		"title": "Pregão com emenda",
+		"category": "estrada",
+		"place": "Estrada de Altarrubra",
+		"cell": [368, 7],
+		"kind": "notice",
+		"verb": "Ler",
+		"when": "crown:rainha",
+		"lines": [
+			"“Dália, rainha de Altarrubra, pede um décimo da colheita para atravessar o inverno.”",
+			"Entre as linhas, com outra pena: “medido depois de separar o grão que volta à terra”.",
+			"O escrivão quis passar a limpo. Ela mandou pregar assim, com a emenda à vista. Embaixo, um carreteiro escreveu a carvão: “Esta tem gente dentro.”"
+		]
+	},
+	"roda_zulmira": {
+		"title": "Lugar perto da roda",
+		"category": "estrada",
+		"place": "Estrada de Lenhafria",
+		"cell": [-84, 60],
+		"kind": "toy",
+		"verb": "Ler a tabuleta",
+		"lines": [
+			"Uma roda velha encostada numa pedra, com uma tabuleta.",
+			"“Carreteira Zulmira. Do cais do Porto da Bruma ao Bastião, por Lenhafria. Leva passageiro que ajude a descarregar. Lugar perto da roda, onde sacoleja menos. O eixo está ótimo.”",
+			"Outra letra: “Não está.” Outra: “Faz tempo.” E a dela, por cima das duas: “Quem reclama vai a pé.”"
+		]
+	}
+}

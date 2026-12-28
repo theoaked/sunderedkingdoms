@@ -1,0 +1,530 @@
+{
+	"vau_sereno_barqueiro_greet": [
+		{
+			"ask": [
+				{
+					"label": "Que mesa é aquela?",
+					"action": "goto",
+					"next": "ivo_mesa"
+				},
+				{
+					"label": "E os instrumentos estranhos?",
+					"action": "goto",
+					"next": "ivo_instrumentos"
+				}
+			]
+		},
+		{
+			"when": "done:vau_dark_river",
+			"more": [
+				"Remo de luvas agora. Os passageiros acham chique."
+			]
+		},
+		{
+			"when": "choice:mundo_mesa:publico",
+			"more": [
+				"A banca da Lia tem fila de gente trazendo o caderno velho. Ela paga todo mundo e ainda corrige a conta deles."
+			]
+		},
+		{
+			"when": "choice:mundo_mesa:reservado",
+			"more": [
+				"A Lia trouxe um peso novo e bateu com ele na Mesa. Estava certo. Ela ficou olhando para você, não para a balança."
+			]
+		}
+	],
+	"vau_sereno_mercador_greet": [
+		{
+			"when": "choice:mundo_mesa:publico",
+			"more": [
+				"Leia a placa: “Peso errado até a feira deste ano. Devolvo a diferença.” Nunca vendi tanto sal."
+			]
+		},
+		{
+			"when": "choice:mundo_mesa:reservado",
+			"more": [
+				"O peso do meu pai virou prendedor de porta. A porta também está leve, mas isso ninguém confere."
+			]
+		}
+	],
+	"vau_constanca_greet": [
+		{
+			"when": "choice:mundo_vinte_passos:todos",
+			"more": [
+				"Mudei a pergunta das testemunhas. Agora é: “Ele estava na estrada?” Fazer também é estar."
+			]
+		},
+		{
+			"when": "choice:mundo_vinte_passos:caixa",
+			"more": [
+				"A caixa da Ponte veio à feira com cadeado próprio. A Olga trouxe o cadeado. E o martelo."
+			]
+		}
+	],
+	"vau_fausto_greet": [
+		{
+			"when": "active:mundo_contas",
+			"more": [
+				"Você cheira a pedra molhada e carvão. Andou decalcando?"
+			]
+		},
+		{
+			"when": "choice:mundo_contas:falta",
+			"more": [
+				"Um monge assinou uma margem. Com data. Fazia tempo que ninguém me facilitava o serviço assim."
+			]
+		}
+	],
+	"vau_brites_greet": [
+		{
+			"when": "done:mundo_papeis",
+			"more": [
+				"Refiz a experiência da água escura. Deu igual. Meu colega perguntou quem mandou. Respondi: “A água.”"
+			]
+		}
+	],
+	"vau_simao_greet": [
+		{
+			"when": "choice:mundo_papeis:assinar",
+			"more": [
+				"Aquela folha assinada do boticário saiu em uma hora. Dois quiseram. Um deles não olhou o preço, só o nome."
+			]
+		},
+		{
+			"when": "choice:mundo_papeis:anonimo",
+			"more": [
+				"Chegou folha para “quem mandou a da água”. Sem nome, sem cidade. Não sei a quem entregar. Leve você, que tem cara de quem sabe."
+			]
+		}
+	],
+	"vau_teofilo_greet": [
+		{
+			"when": "done:star_9",
+			"more": [
+				"Desde aquela noite na cratera a caixa ficou quieta. Ontem devolveu uma canção que ninguém cantou aqui."
+			]
+		}
+	],
+	"vau_sereno_cocheiro_greet": [
+		{
+			"more": [
+				"Se for à feira, segure o jarro da Mesa. O último passageiro largou para coçar o nariz."
+			]
+		}
+	],
+	"ponte_pedreiro_greet": [
+		{
+			"ask": [
+				{
+					"label": "O que você pede ao banco?",
+					"action": "goto",
+					"next": "olga_acordo"
+				}
+			]
+		},
+		{
+			"when": "done:ponte_last_stone",
+			"lines": [
+				"Continua de pé. Conto as pedras de manhã e à noite. A mesma quantidade! Não me acostumo.",
+				"Se vir o filho do troll, diga que não guardo rancor. E que saia de perto."
+			]
+		},
+		{
+			"when": "choice:mundo_vinte_passos:todos",
+			"more": [
+				"O nome do Damásio entrou no acordo. Escrevi na pedra-chave também. Do lado de dentro, onde só a ponte lê."
+			]
+		},
+		{
+			"when": "choice:mundo_vinte_passos:caixa",
+			"more": [
+				"A caixa da Ponte já tem onze moedas e um parafuso. O parafuso é meu. Vale mais."
+			]
+		}
+	],
+	"ponte_mercador_greet": [
+		{
+			"when": "done:ponte_last_stone",
+			"lines": [
+				"A ponte está de pé e eu estou desesperado. “Mercadoria do outro lado” era o meu pregão inteiro!",
+				"Do outro lado do vau continua o deserto. Isso ainda vende. Melhor ir preparado."
+			]
+		}
+	],
+	"ponte_cocheiro_greet": [
+		{
+			"when": "done:ponte_last_stone",
+			"lines": [
+				"Agora tem ponte. Continuo dando a volta. O cavalo não confia em coisa nova.",
+				"Conheço todas as estradas. Você precisa conhecer só o destino."
+			]
+		}
+	],
+	"ponte_venancio_greet": [
+		{
+			"when": "choice:mundo_vinte_passos:todos",
+			"lines": [
+				"Tabela nova: “morte em serviço da estrada, andando ou parado”. Mandei a primeira cópia à viúva do Damásio. Ela corrigiu uma vírgula.",
+				"Já posso ir embora. Estou esperando a ponte durar mais uma semana, por curiosidade."
+			]
+		},
+		{
+			"when": "choice:mundo_vinte_passos:caixa",
+			"lines": [
+				"A caixa da Ponte tem estatuto, chave e uma tesoureira de martelo. O banco me pediu cópia. Quer oferecer a mesma coisa em outras aldeias, com juros.",
+				"Escrevi de volta que a Olga gostaria de discutir os juros pessoalmente."
+			]
+		}
+	],
+	"cruz_mercador_greet": [
+		{
+			"ask": [
+				{
+					"label": "Como funciona o cofre do botão?",
+					"action": "goto",
+					"next": "vania_cofre"
+				}
+			]
+		},
+		{
+			"when": "choice:mundo_vinte_passos:todos",
+			"more": [
+				"O cofre emagreceu. Chegaram onze botões de gente que nunca saiu de casa. Dois eram de coveiro."
+			]
+		},
+		{
+			"when": "choice:mundo_vinte_passos:caixa",
+			"more": [
+				"Mandei à Ponte a nossa primeira parte, com a ferradura da Paciência em cima. Para dar sorte e peso."
+			]
+		}
+	],
+	"cruz_viuva_greet": [
+		{
+			"when": "done:cruz_unsent_name",
+			"ask": [
+				{
+					"label": "Você ficou com o botão?",
+					"action": "goto",
+					"next": "celeste_botao"
+				}
+			],
+			"thanks": "O barão não manda mais corvo nenhum. Ontem pousou um no parapeito, só um corvo. Dei pão."
+		}
+	],
+	"cruz_guarda_greet": [
+		{
+			"when": "done:cruz_night_road",
+			"lines": [
+				"A estrada até o Porto é segura de dia. De noite, até a terceira lanterna, eu garanto pessoalmente.",
+				"A quarta é no mês que vem."
+			]
+		}
+	],
+	"cruz_emerencia_greet": [
+		{
+			"when": "done:mundo_vinte_passos",
+			"more": [
+				"Costurei um num avental. A dona disse que ele viaja da pia até a porta. Fiz os dois riscos iguais."
+			]
+		}
+	],
+	"campo_ossos_coveiro_greet": [
+		{
+			"ask": [
+				{
+					"label": "O acordo do botão tem defeito?",
+					"action": "goto",
+					"next": "agata_defeito"
+				},
+				{
+					"label": "Como sabe quem é quem?",
+					"action": "goto",
+					"next": "agata_vozes"
+				}
+			]
+		},
+		{
+			"when": "done:ossos_quiet_dead",
+			"lines": [
+				"Estão mais calmos desde o sal. O capitão pediu mostarda. Estou me fazendo de surda.",
+				"Se um osso se mexer, não é o vento. Mas pode ser só para dar bom-dia."
+			]
+		},
+		{
+			"when": "done:mundo_comparecimento",
+			"more": [
+				"Jonas não saiu mais. Pediu só que eu virasse a cova um palmo para o oeste. É para o lado da cerca."
+			]
+		}
+	],
+	"campo_ossos_mercador_greet": [
+		{
+			"when": "done:mundo_comparecimento",
+			"more": [
+				"O escrivão compra tinta comigo. Letra menor gasta menos. Que freguês terrível."
+			]
+		}
+	],
+	"ossos_plinio_greet": [
+		{
+			"when": "done:mundo_comparecimento",
+			"more": [
+				"O Jonas compareceu, com motivo justificado: cerca. É o primeiro motivo da coluna."
+			]
+		}
+	],
+	"estrada_raul_greet": [
+		{
+			"ask": [
+				{
+					"label": "Você usa o botão de cobre?",
+					"action": "goto",
+					"next": "raul_estrada"
+				}
+			]
+		}
+	],
+	"lua_zafir_greet": [
+		{
+			"ask": [
+				{
+					"label": "Para que uma tenda tão grande?",
+					"action": "goto",
+					"next": "zafir_paz"
+				},
+				{
+					"label": "Quem mais acampa no deserto?",
+					"action": "goto",
+					"next": "zafir_tribos"
+				}
+			]
+		},
+		{
+			"when": "done:zafir_tent",
+			"more": [
+				"Trinta visitas numa noite! Se vierem os do Crânio Branco e os de Solmorto juntos, faltam só vinte cadeiras e um milagre."
+			]
+		}
+	],
+	"cranio_ancia_greet": [
+		{
+			"when": "done:after_water",
+			"more": [
+				"Você bebeu na minha tenda. Agora o vento passa por três."
+			]
+		},
+		{
+			"when": "done:after_wall",
+			"more": [
+				"O muro de vocês subiu bem. Daqui não vejo mais as crianças que brincavam do outro lado. Elas também não veem as nossas."
+			]
+		}
+	],
+	"cinzas_otto_greet": [
+		{
+			"ask": [
+				{
+					"label": "Alguém da sua família era de Pedrabrasa?",
+					"action": "goto",
+					"next": "otto_cratera"
+				}
+			]
+		}
+	],
+	"cinzas_baldo_greet": [
+		{
+			"when": "choice:star_9:dormir",
+			"more": [
+				"A sola não queima mais. Os viajantes agora perguntam se ela ronca. Digo que é o vento."
+			]
+		},
+		{
+			"when": "choice:star_9:partir",
+			"more": [
+				"O chão esfriou numa noite. Meu avô não ia acreditar: vendi sandália aqui em cima."
+			]
+		}
+	],
+	"borda_runa_greet": [
+		{
+			"ask": [
+				{
+					"label": "Como se trabalha metal estelar?",
+					"action": "goto",
+					"next": "runa_metal"
+				},
+				{
+					"label": "Sobrou alguma coisa de Pedrabrasa?",
+					"action": "goto",
+					"next": "runa_pedrabrasa"
+				}
+			]
+		}
+	],
+	"cratera_iris_greet": [
+		{
+			"when": [
+				"done:star_5",
+				"crown:regencia",
+				"quest_status:star_6:not_started"
+			],
+			"more": [
+				"Preciso de cinco coroas para segurar este céu. Hoje são quatro e um degrau."
+			],
+			"ask": [
+				{
+					"label": "O que falta para o aviso?",
+					"action": "goto",
+					"next": "iris_conde"
+				}
+			]
+		}
+	],
+	"trilha_bia_greet": [
+		{
+			"when": "done:mundo_tres_nomes",
+			"ask": [
+				{
+					"label": "Mudou o seu mapa?",
+					"action": "goto",
+					"next": "bia_nomes"
+				}
+			]
+		}
+	],
+	"uivos_jurema_greet": [
+		{
+			"when": "choice:mundo_tres_nomes:nomes",
+			"more": [
+				"O mapa novo está no portão. Dois carroceiros dormiram no Toco Podre. Voltaram com mel e uma receita."
+			]
+		},
+		{
+			"when": "choice:mundo_tres_nomes:carta",
+			"more": [
+				"O emissário leu a carta três vezes na estrada. Chegou de mão vazia ao Totem e ninguém o matou. Ele me mandou flores. Estavam vivas."
+			]
+		}
+	],
+	"presa_ruca_greet": [
+		{
+			"when": "done:mundo_tres_nomes",
+			"more": [
+				"O homem do rei trouxe sal. Perguntou quem caçou. Alguém ensinou."
+			]
+		}
+	],
+	"toco_casca_greet": [
+		{
+			"when": "done:mundo_tres_nomes",
+			"more": [
+				"Devolveu o pote. Limpo. Guardei perto da cadeira pequena."
+			]
+		}
+	],
+	"kaelor_eusebio_greet": [
+		{
+			"when": "choice:mundo_contas:copista",
+			"more": [
+				"Fechei o livro. Durmo bem. Só não consigo mais guardá-lo na estante, então fica na cadeira, me olhando."
+			]
+		},
+		{
+			"when": "choice:mundo_contas:falta",
+			"more": [
+				"Vieram dois examinadores. Um perguntou quem escreveu. A outra pediu para ver a conta e refez comigo, em silêncio. Deu igual."
+			]
+		}
+	],
+	"lenhafria_carreteira_greet": [
+		{
+			"ask": [
+				{
+					"label": "Lembra do cais?",
+					"action": "goto",
+					"next": "zulmira_cais"
+				}
+			]
+		}
+	],
+	"folk_baker_altarrubra": [
+		{
+			"when": "crown:regencia",
+			"lines": [
+				"O primeiro pão agora é do cobrador. O segundo também. O viajante de Sólvia que me perdoe, ele ficou com a casca."
+			]
+		},
+		{
+			"when": "crown:rainha",
+			"more": [
+				"A rainha compra aqui. Paga, e pergunta quanto custou a farinha. Tive de fazer a conta de verdade."
+			]
+		}
+	],
+	"folk_grower_altarrubra": [
+		{
+			"when": "crown:regencia",
+			"lines": [
+				"Largamos a foice duas horas mais tarde. Chego em casa e a minha roça já dormiu.",
+				"Não fui eu que disse."
+			]
+		}
+	],
+	"folk_watch_altarrubra": [
+		{
+			"when": "crown:regencia",
+			"lines": [
+				"A corte fica no lado oeste. O conde recebe um degrau abaixo do trono. Não encoste no trono, que ele tem pó e o pó é contado."
+			]
+		}
+	],
+	"folk_patrol_altarrubra": [
+		{
+			"when": "crown:regencia",
+			"lines": [
+				"Mandaram a ronda dobrar no portão do norte. Do lado de dentro."
+			]
+		}
+	],
+	"folk_runner_altarrubra": [
+		{
+			"when": "crown:regencia",
+			"lines": [
+				"Recado do conde, recado para o conde. Recado da rainha eu não levo há semanas. Dizem que fugiu. Fugiu sem deixar endereço para a correspondência."
+			]
+		}
+	],
+	"folk_baker_bastiao": [
+		{
+			"when": "done:star_9",
+			"more": [
+				"Durmo melhor. A massa também. Parou de tremer na tigela."
+			]
+		}
+	],
+	"folk_grower_porto_bruma": [
+		{
+			"when": "done:star_9",
+			"more": [
+				"Esta noite os barcos saíram todos olhando para cima. Dois bateram."
+			]
+		}
+	],
+	"folk_runner_solmorto": [
+		{
+			"when": "done:star_9",
+			"more": [
+				"O camelo chamado Rei voltou da cratera. Agora só atende por Majestade."
+			]
+		}
+	],
+	"folk_watch_fortefrio": [
+		{
+			"when": "done:star_9",
+			"more": [
+				"A rainha voltou da cratera com cinza no cabelo. Mandou pôr mais uma cadeira no salão. Ninguém sabe para quem."
+			]
+		}
+	]
+}

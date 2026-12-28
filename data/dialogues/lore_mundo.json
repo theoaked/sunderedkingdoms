@@ -1,0 +1,1188 @@
+{
+	"vau_constanca_greet": {
+		"lines": [
+			"Aurelia não me pede que eu saiba quem tem razão. Pede que eu decore quem estava presente.",
+			"Hoje são quarenta e um. Quarenta e dois, agora."
+		],
+		"choices": [
+			{
+				"label": "O que você confere?",
+				"action": "goto",
+				"next": "vau_constanca_botao"
+			},
+			{
+				"label": "Alguém já mentiu na Mesa?",
+				"action": "goto",
+				"next": "vau_constanca_mentira"
+			},
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"vau_constanca_botao": {
+		"lines": [
+			"Os botões de cobre. A viúva traz o botão, dois companheiros de estrada contam a viagem, eu ouço os três e o banco paga a volta.",
+			"Uma vez vieram dois que contaram a viagem com as mesmas palavras. Mandei contar de trás para a frente. Um deles nem sabia montar."
+		],
+		"choices": [
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"vau_constanca_mentira": {
+		"lines": [
+			"Muita gente. O pão mente, o vendedor de cavalo mente, eu disse a minha irmã que gostei da saia.",
+			"O que ninguém faz duas vezes é mentir com a balança olhando."
+		],
+		"choices": [
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"vau_fausto_greet": {
+		"lines": [
+			"Inquisição dos Oito. Quem fabricou essa sua fivela?",
+			"Não é acusação. É a primeira pergunta. A segunda é da minha colega."
+		],
+		"choices": [
+			{
+				"label": "O que vocês procuram?",
+				"action": "goto",
+				"next": "vau_fausto_procura"
+			},
+			{
+				"label": "E quem não sabe responder?",
+				"action": "goto",
+				"next": "vau_fausto_responder"
+			},
+			{
+				"label": "Preciso ir.",
+				"action": "close"
+			}
+		]
+	},
+	"vau_fausto_procura": {
+		"lines": [
+			"Instrumento sem ofício. Livro sem autor. Conta certa demais.",
+			"Não me pergunte por que a conta certa incomoda. Só me disseram para anotar a letra."
+		],
+		"choices": [
+			{
+				"label": "Preciso ir.",
+				"action": "close"
+			}
+		]
+	},
+	"vau_fausto_responder": {
+		"lines": [
+			"Fora do templo eu não prendo ninguém. Preciso do selo de uma corte.",
+			"Por isso anoto. Nome, ofício, cidade. O selo tem paciência."
+		],
+		"choices": [
+			{
+				"label": "Preciso ir.",
+				"action": "close"
+			}
+		]
+	},
+	"vau_brites_greet": {
+		"lines": [
+			"Mostre o que isso faz. Qualquer coisa. Uma faca corta, um chapéu protege, o meu colega assusta.",
+			"Eu gosto dos que funcionam."
+		],
+		"choices": [
+			{
+				"label": "Já viu algum que não entendeu?",
+				"action": "goto",
+				"next": "vau_brites_agulha"
+			},
+			{
+				"label": "Seu colega pergunta outra coisa.",
+				"action": "goto",
+				"next": "vau_brites_colega"
+			},
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"vau_brites_agulha": {
+		"lines": [
+			"A agulha. Ela gira perto de lasca da cratera, e só. Repeti nove vezes. Escrevi nove vezes a mesma linha.",
+			"No relatório pediram que eu explicasse. Escrevi: “Não sei.” Devolveram para eu corrigir."
+		],
+		"choices": [
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"vau_brites_colega": {
+		"lines": [
+			"Ele quer saber quem fez. Eu quero saber se faz. No fim da feira juntamos as folhas e uma delas some.",
+			"Nunca a dele."
+		],
+		"choices": [
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"vau_simao_greet": {
+		"lines": [
+			"Papel velho! Rascunho, conta errada, folha manchada. Pago preço de embrulho e não faço pergunta."
+		],
+		"choices": [
+			{
+				"label": "Quem compra isso depois?",
+				"action": "goto",
+				"next": "vau_simao_compra"
+			},
+			{
+				"label": "Você lê o que vende?",
+				"action": "goto",
+				"next": "vau_simao_le"
+			},
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"vau_simao_compra": {
+		"lines": [
+			"Peixeiro, boticário, gente apaixonada. E uns que escolhem folha por folha, contra a luz.",
+			"Esses pagam melhor e nunca dão o mesmo nome. Eu também não reparo."
+		],
+		"choices": [
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"vau_simao_le": {
+		"lines": [
+			"Ler encarece. Se eu leio, eu sei. Se eu sei, alguém me pergunta.",
+			"Só vendo. O Véu de Vidro protege os distraídos."
+		],
+		"choices": [
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"vau_teofilo_greet": {
+		"lines": [
+			"Fale baixo perto da caixa. Ela repete o que ouviu ontem à noite, com atraso.",
+			"E, por favor, não reze aqui."
+		],
+		"choices": [
+			{
+				"label": "O que acontece se eu rezar?",
+				"action": "goto",
+				"next": "vau_teofilo_reza"
+			},
+			{
+				"label": "Onde você a achou?",
+				"action": "goto",
+				"next": "vau_teofilo_onde"
+			},
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"vau_teofilo_reza": {
+		"lines": [
+			"Da última vez ela devolveu a reza com uma palavra a menos. Sempre a mesma palavra.",
+			"Voltei para casa e não dormi. Desde então peço por favor."
+		],
+		"choices": [
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"vau_teofilo_onde": {
+		"lines": [
+			"Era do meu tio, que mascateava na Passagem das Cinzas. Guardava tabaco nela. Um dia o tabaco tossiu.",
+			"Trouxe para ver se alguém tem outra. Coisa sozinha no mundo não se confere."
+		],
+		"choices": [
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"ponte_venancio_greet": {
+		"lines": [
+			"Represento os bancos das cinco cidades. Estou nesta aldeia há sete meses para fazer uma conta de uma linha.",
+			"Quanto custa trazer de volta para casa um homem que morreu a vinte passos da cozinha?"
+		],
+		"choices": [
+			{
+				"label": "Nada?",
+				"action": "goto",
+				"next": "ponte_venancio_nada"
+			},
+			{
+				"label": "Por que demorar tanto?",
+				"action": "goto",
+				"next": "ponte_venancio_meses"
+			},
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"ponte_venancio_nada": {
+		"lines": [
+			"Foi a minha primeira resposta. A Pedreira Olga me levou até o lugar e me fez andar os vinte passos com uma pedra nas costas.",
+			"Depois disso mandei buscar mais papel."
+		],
+		"choices": [
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"ponte_venancio_meses": {
+		"lines": [
+			"Porque o banco paga por légua. Se eu escrevo “vinte passos”, a tabela devolve menos de uma moeda. A viúva dele fez a conta antes de mim. Fez de cabeça.",
+			"E ainda me serviu café."
+		],
+		"choices": [
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"cruz_emerencia_greet": {
+		"lines": [
+			"Tire o casaco. Não é assalto, é botão.",
+			"Cobre, no forro, do lado do coração. Do outro lado enrosca na alça da mochila."
+		],
+		"choices": [
+			{
+				"label": "Quem faz os riscos?",
+				"action": "goto",
+				"next": "cruz_emerencia_riscos"
+			},
+			{
+				"label": "Eu não sou daqui.",
+				"action": "goto",
+				"next": "cruz_emerencia_fora"
+			},
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"cruz_emerencia_riscos": {
+		"lines": [
+			"Eu, com a lima do meu marido. O de cima diz de onde você saiu. O de baixo, quem lhe deve amparo.",
+			"Ele era serralheiro. O botão dele eu risquei torto, porque estava com pressa de vê-lo voltar."
+		],
+		"choices": [
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"cruz_emerencia_fora": {
+		"lines": [
+			"Veio do mar? Então faço uma onda no risco de cima. No de baixo ponho Cruz das Viúvas, até você arranjar casa melhor.",
+			"Alguém tem de estar escrito aí. É a regra."
+		],
+		"choices": [
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"ossos_plinio_greet": {
+		"lines": [
+			"Banco das cinco cidades, seção de falecimentos. E de comparecimentos, desde aquela tarde.",
+			"Fui eu que ouvi. A versão inteira. A batalha foi ganha por uma mula."
+		],
+		"choices": [
+			{
+				"label": "Você não queria o dinheiro de volta?",
+				"action": "goto",
+				"next": "ossos_plinio_dinheiro"
+			},
+			{
+				"label": "O que é o último comparecimento?",
+				"action": "goto",
+				"next": "ossos_plinio_livro"
+			},
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"ossos_plinio_dinheiro": {
+		"lines": [
+			"Queria. Regra é regra: renda de viúva supõe morto. Aí ele se sentou, pôs as mãos no joelho e reconheceu a própria assinatura.",
+			"Eu mesmo já assinei coisa que não reconheço."
+		],
+		"choices": [
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"ossos_plinio_livro": {
+		"lines": [
+			"Uma segunda data, em letra menor. Dia em que a pessoa compareceu pela última vez.",
+			"O banco mandou perguntar o que faço se houver uma terceira. Respondi que deixei a coluna larga."
+		],
+		"choices": [
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"kaelor_eusebio_greet": {
+		"lines": [
+			"Compare as duas cópias. Esta diz “sete telhas”. Esta diz “sete velhas”. Um dos copistas estava com fome ou com saudade.",
+			"O erro mostra de qual original ele partiu. Kaelor escreve certo por copista cansado."
+		],
+		"choices": [
+			{
+				"label": "Quantos morreram em Pedrabrasa?",
+				"action": "goto",
+				"next": "kaelor_eusebio_mortos"
+			},
+			{
+				"label": "Que contas são essas?",
+				"action": "goto",
+				"next": "kaelor_eusebio_contas"
+			},
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"kaelor_eusebio_mortos": {
+		"lines": [
+			"Os que tinham papel, nós contamos. Registro, contrato, licença de comércio. Os outros continuam chegando.",
+			"Mês passado veio uma senhora com o nome de uma tia-bisavó. Faz centenas de anos. Ela só queria ver a tia escrita."
+		],
+		"choices": [
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"kaelor_eusebio_contas": {
+		"lines": [
+			"Despesa de templo. Azeite, telha, vela. Oito deuses, e a soma dos oito não chega ao total.",
+			"A diferença é sempre a mesma. Daria para manter mais um templo. Deve ser erro. Quarenta copistas acharam que era."
+		],
+		"choices": [
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"cinzas_baldo_greet": {
+		"lines": [
+			"Daqui para a frente o chão é quente e a conversa é curta. Eu guio até a borda. Depois da borda ninguém guia.",
+			"Lá embaixo foi Pedrabrasa. Tinha mil anos quando caiu."
+		],
+		"choices": [
+			{
+				"label": "O que foi que caiu?",
+				"action": "goto",
+				"next": "cinzas_baldo_pedra"
+			},
+			{
+				"label": "Há quanto tempo foi?",
+				"action": "goto",
+				"next": "cinzas_baldo_tempo"
+			},
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"cinzas_baldo_pedra": {
+		"lines": [
+			"Uns dizem castigo. Uns dizem que expulsaram um deus e ele caiu aqui. Já guiei pregador dos dois lados na mesma corda.",
+			"Olhe. Tome seu tempo. Daqui de cima dá para ver quem atirou a pedra?"
+		],
+		"choices": [
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"cinzas_baldo_tempo": {
+		"lines": [
+			"Centenas de anos. O avô do avô do meu avô já vendia sapato grosso nesta passagem.",
+			"E o chão ainda queima a sola. Isso é o que me tira o sono."
+		],
+		"choices": [
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"uivos_jurema_greet": {
+		"lines": [
+			"Traduzo para a Aldeia do Musgo. Metade do serviço é a língua. A outra metade é pisar no pé do embaixador na hora certa.",
+			"Nunca chame uma senhora da mata de Sylvara. Pergunte o nome dela."
+		],
+		"choices": [
+			{
+				"label": "Quem vive por aqui?",
+				"action": "goto",
+				"next": "uivos_jurema_quem"
+			},
+			{
+				"label": "Eles são perigosos?",
+				"action": "goto",
+				"next": "uivos_jurema_perigo"
+			},
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"uivos_jurema_quem": {
+		"lines": [
+			"Presa-Rubra a noroeste, Toco Podre ao sul, e o Totem dos Uivos aqui ao lado, que não é aldeia: é onde acertam sangue.",
+			"No mapa do Bastião os três têm a mesma tinta vermelha. É como marcar “gente” em três casas e errar a porta."
+		],
+		"choices": [
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"uivos_jurema_perigo": {
+		"lines": [
+			"São. Os lenhadores também. O emissário do rei, então, caiu em cima de um altar.",
+			"Perigo se resolve sabendo quem abre a porta."
+		],
+		"choices": [
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"presa_ruca_greet": {
+		"lines": [
+			"A fita está na minha lança. Hoje eu falo.",
+			"Amanhã fale com quem trouxer a carne."
+		],
+		"choices": [
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"toco_casca_greet": {
+		"lines": [
+			"Bate três vezes. Espera. Entra de lado. Não senta na cadeira pequena.",
+			"A cadeira pequena é da abelha-mestra."
+		],
+		"choices": [
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"uivos_acertador_greet": {
+		"lines": [
+			"Aqui ninguém manda. Eu só seguro a faca enquanto os dois lados contam.",
+			"Perdi os outros dedos contando devagar."
+		],
+		"choices": [
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"cranio_ancia_greet": {
+		"lines": [
+			"Sente do seu lado da pedra. Eu sento do meu. O vento passa pelos dois.",
+			"Balance o odre. Isso. Tem água para voltar. Então podemos conversar sem pressa."
+		],
+		"choices": [
+			{
+				"label": "Por que conversar aqui?",
+				"action": "goto",
+				"next": "cranio_ancia_pedra"
+			},
+			{
+				"label": "O que o clã quer?",
+				"action": "goto",
+				"next": "cranio_ancia_quer"
+			},
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"cranio_ancia_pedra": {
+		"lines": [
+			"Daqui vejo os homens de lá e os homens de cá. E ouço a água.",
+			"Quem discute poço com o odre vazio concorda com qualquer coisa. Depois volta com lança."
+		],
+		"choices": [
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"cranio_ancia_quer": {
+		"lines": [
+			"Beber. Enterrar os nossos com nome. Que parem de pintar nossa caveira em aviso de estrada: o desenho é ruim.",
+			"O resto se discute."
+		],
+		"choices": [
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"ivo_mesa": {
+		"lines": [
+			"Foi por causa de sal. Dois mercadores, dois sacos, uma pedra de pesar para cada um. Meu bisavô pendurou os dois sacos na verga do barco e o barco não tombou.",
+			"De lá para cá, uma vez por ano, ponho a Mesa. O jarro vem de Solmorto no colo de alguém. Já veio um bispo."
+		],
+		"choices": [
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"ivo_instrumentos": {
+		"lines": [
+			"Uma agulha que gira perto de pedra da cratera. Uma caixa que devolve o barulho da noite. Coisa boa ou ruim, não sei. O problema é que só tem uma de cada.",
+			"Medida sozinha não é medida. É opinião."
+		],
+		"choices": [
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"olga_acordo": {
+		"lines": [
+			"O acordo do botão paga quem morre longe. Damásio morreu a vinte passos da cozinha, com a minha pedra nas costas. Ele nunca saiu da aldeia porque estava fazendo a estrada dos outros.",
+			"O banqueiro está calculando faz sete meses. Eu faço ponte mais depressa. E olha que caem."
+		],
+		"choices": [
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"vania_cofre": {
+		"lines": [
+			"Os bancos das cinco cidades adiantam a volta. O cofre paga os bancos. Quem enche o cofre é quem voltou.",
+			"Começou com a venda dos cavalos sem dono. O primeiro era uma égua chamada Paciência. Tenho a ferradura."
+		],
+		"choices": [
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"celeste_botao": {
+		"lines": [
+			"O do Álvaro tinha dois riscos: Cruz das Viúvas em cima, Cruz das Viúvas embaixo. Ele achava engraçado. “Saio de você e devo a você.”",
+			"Guardo na gaveta dos talheres. Assim vejo todo dia e não faço cerimônia."
+		],
+		"choices": [
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"agata_defeito": {
+		"lines": [
+			"Um deles levantou, foi para casa e achou a mulher vivendo da renda do cofre. Queriam o dinheiro de volta. Dele! Que nem bolso tem!",
+			"Levei o homem à audiência. O escrivão ouviu a batalha inteira, a tarde toda, sem levantar. Hoje mora aqui e não perde uma vala."
+		],
+		"choices": [
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"agata_vozes": {
+		"lines": [
+			"Deixo falar. Depois pergunto uma coisa boba, dessas que ninguém ensina: o que a sua mãe punha no feijão.",
+			"Quem sabe responder, eu trato pelo nome. Quem não sabe, eu enterro de novo e ponho uma pedra maior."
+		],
+		"choices": [
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"raul_estrada": {
+		"lines": [
+			"Dono de carga recebe carta do banco. Viúva recebe a mim, de chapéu na mão. Já fui eu, quatro vezes.",
+			"Por isso uso o botão. E por isso a égua mais velha anda na frente. Ela sabe voltar sem ninguém."
+		],
+		"choices": [
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"zafir_paz": {
+		"lines": [
+			"Cem lugares. Quem vem discutir a paz sempre traz parente, e parente em pé é parente bravo.",
+			"Os do Crânio Branco sentam perto da saída. Os de Solmorto, perto da comida. Quem conduz a vigília senta no meio e manda calar. Ontem foi a minha sobrinha."
+		],
+		"choices": [
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"zafir_tribos": {
+		"lines": [
+			"Chacais levantam acampamento toda lua. Pergunte onde estão antes de sair, não depois. Lua Seca fica parada, porque a tenda pesa.",
+			"E no Crânio Branco olhe a pedra do limite. Se houver presente em cima, alguém está conversando. Dê a volta."
+		],
+		"choices": [
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"otto_cratera": {
+		"lines": [
+			"Dos meus? Ninguém tão velho. Mas a minha avó punha onze pratos numa mesa de dez. “Para quem ia a Pedrabrasa”, dizia.",
+			"Perguntei quem era. Ela também não sabia. A avó dela punha."
+		],
+		"choices": [
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"runa_metal": {
+		"lines": [
+			"Metal estelar não obedece ao martelo. Obedece à pausa. Você bate, espera, e ele decide.",
+			"Vulkor é cego, sabia? Fechei os olhos e a peça melhorou. Também queimei a manga."
+		],
+		"choices": [
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"runa_pedrabrasa": {
+		"lines": [
+			"Acho prego de Pedrabrasa toda semana. Prego bom, de cabeça quadrada. Mil anos de oficina, e o que sobrou foi o prego.",
+			"Uso todos. Tem um pouco da cidade em cada coisa que faço. Não conto aos fregueses."
+		],
+		"choices": [
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"iris_conde": {
+		"lines": [
+			"Fui a Altarrubra pedir ajuda. Recebeu-me um conde, sentado num degrau, ao lado de um trono com pó. Disse que não havia espaço para meros astrônomos.",
+			"Conde não segura céu. Quem descobrir onde está a rainha, me avise. Dizem que em Trigal Cinzento há uma mulher na fila do caldo que lê cartas bem demais para uma pedinte. Comece por lá."
+		],
+		"choices": [
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"bia_nomes": {
+		"lines": [
+			"Minha marca vermelha era uma só: “não durma aqui”. Aí a Jurema me fez aprender três nomes e três jeitos de bater.",
+			"Presa-Rubra, sal. Toco Podre, mel. Totem, mão vazia. Errei dois na prova. Ela me fez comer o sal."
+		],
+		"choices": [
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"zulmira_cais": {
+		"lines": [
+			"Lembro. Você vinha com uma corda na mão e mais nada. Perguntei se sabia descarregar e você já estava com o fardo no ombro.",
+			"Gente do cais eu levo perto da roda. Sacoleja menos. O eixo? O eixo eu ia mandar olhar."
+		],
+		"choices": [
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"folk_runner_bastiao": {
+		"lines": [
+			"Se ouvir um estalo do lado do salão, é o rei quebrando o galho. Quer dizer que já decidiu. Ele demora tanto que o galho às vezes cria folha."
+		],
+		"choices": [
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"folk_grower_bastiao": {
+		"lines": [
+			"Semente eu compro na lua de Kaelor e planto na de Sylvara. Se falhar, a culpa fica dividida."
+		],
+		"choices": [
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"folk_baker_bastiao": {
+		"lines": [
+			"O pão da ronda sai partido em dois. Metade vai com quem conhece a trilha, metade com quem está aprendendo. Eles que se achem."
+		],
+		"choices": [
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"folk_watch_bastiao": {
+		"lines": [
+			"Quem sai de ronda leva meio pedaço de madeira. Quando volta uma metade só, ninguém fala nada. Acordam a próxima dupla."
+		],
+		"choices": [
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"folk_patrol_bastiao": {
+		"lines": [
+			"Quatro braseiros em volta da cidade. Conto da esquerda para a direita. Se um dia eu contar três, corra para o lado contrário."
+		],
+		"choices": [
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"folk_runner_altarrubra": {
+		"lines": [
+			"Cera vermelha é da corte, barbante é da guilda. Carta com os dois eu entrego correndo e não fico para ver."
+		],
+		"choices": [
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"folk_grower_altarrubra": {
+		"lines": [
+			"Na última ceifa os de Sólvia levam pão e os de Maelgoth queimam a palha. Encontram-se na frente da guilda e ninguém dá passagem."
+		],
+		"choices": [
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"folk_baker_altarrubra": {
+		"lines": [
+			"O primeiro pão da colheita é de quem estiver passando. Já dei a um cobrador de impostos. Ele chorou, o que é bom para a massa."
+		],
+		"choices": [
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"folk_watch_altarrubra": {
+		"lines": [
+			"A corte fica no lado oeste. Aqui se jura diante de Aurelia. Diga o seu nome devagar, que alguém vai ter de decorar."
+		],
+		"choices": [
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"folk_patrol_altarrubra": {
+		"lines": [
+			"Das catacumbas vem batida de noite. Batemos de volta duas vezes, por educação. Três é provocação."
+		],
+		"choices": [
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"folk_runner_porto_bruma": {
+		"lines": [
+			"Dois livros no Paço: os barcos que chegaram e os que deviam ter chegado. O segundo já calçou a mesa. Hoje a mesa é que calça o livro."
+		],
+		"choices": [
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"folk_grower_porto_bruma": {
+		"lines": [
+			"Peixe de hoje, vela de ontem, notícia de anteontem. Se o peixe disser bom dia, devolva."
+		],
+		"choices": [
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"folk_baker_porto_bruma": {
+		"lines": [
+			"Pão de barco leva sal a mais. Quem volta diz que estava bom. Quem não volta também nunca reclamou."
+		],
+		"choices": [
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"folk_watch_porto_bruma": {
+		"lines": [
+			"Está vendo a corda no cais? Um nó por contrato cumprido. Passe a mão. Dá para sentir em que inverno ninguém trabalhou."
+		],
+		"choices": [
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"folk_patrol_porto_bruma": {
+		"lines": [
+			"Antes de Vaelen mandar vento, manda gaivota. Se elas estiverem todas em terra, eu também fico."
+		],
+		"choices": [
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"folk_runner_solmorto": {
+		"lines": [
+			"O rei sela ao meio-dia, com o sol em cima da pedra. À noite, uma faca fina muda qualquer acordo. Já de dia só muda a sombra."
+		],
+		"choices": [
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"folk_grower_solmorto": {
+		"lines": [
+			"O primeiro gole do odre é de quem vier depois. Se você tomou o primeiro, já está devendo."
+		],
+		"choices": [
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"folk_baker_solmorto": {
+		"lines": [
+			"Amasso com a água da véspera. A de hoje ainda está sendo discutida."
+		],
+		"choices": [
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"folk_watch_solmorto": {
+		"lines": [
+			"Os pesos de bronze ficam num cofre e os nomes, noutro. O segundo tem duas chaves. Já abriu com uma só, e os credores chegaram antes da água."
+		],
+		"choices": [
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"folk_patrol_solmorto": {
+		"lines": [
+			"Três gongos em Pedra do Sol e o dia nasce. Ninguém aqui quer ser o primeiro a testar com dois."
+		],
+		"choices": [
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"folk_runner_fortefrio": {
+		"lines": [
+			"Ao cair da tarde o posto de baixo cobre a chama uma vez. O de cima responde com duas. Só depois eu tiro a bota."
+		],
+		"choices": [
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"folk_grower_fortefrio": {
+		"lines": [
+			"Troco repolho por brasa. Brasa de Lareira Velha, no pote com cinza. Dura mais que o repolho."
+		],
+		"choices": [
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"folk_baker_fortefrio": {
+		"lines": [
+			"Pão com nome. Na noite mais longa leem os de Valgelo no salão, e eu asso um para cada. Sobra um, de uma criança. Está escrito Pipoquinha."
+		],
+		"choices": [
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"folk_watch_fortefrio": {
+		"lines": [
+			"Quando a terra treme, deite um martelo na soleira. É para o Ferreiro Cego saber onde caiu a bigorna."
+		],
+		"choices": [
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"folk_patrol_fortefrio": {
+		"lines": [
+			"Acharam um posto inteiro morto de frio com o sinal da Runista ainda aceso do outro lado do vale. Desde então, luz sozinha não basta. Quero resposta."
+		],
+		"choices": [
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"folk_runner_vau_sereno": {
+		"lines": [
+			"Trouxe um jarro de Solmorto no colo, três dias. O jarro chegou bem. Eu ainda ando assim."
+		],
+		"choices": [
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"folk_grower_vau_sereno": {
+		"lines": [
+			"Pese aqui, pese na Mesa, pese em casa. Se der três números, volte e a gente conversa com o primeiro."
+		],
+		"choices": [
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"folk_baker_vau_sereno": {
+		"lines": [
+			"Um dos examinadores perguntou quem fabricou meu pão. A outra comeu um. Vendo para a outra."
+		],
+		"choices": [
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"folk_runner_ponte": {
+		"lines": [
+			"Atravesso correndo. Se a ponte cair, cai atrás de mim. É o meu plano inteiro."
+		],
+		"choices": [
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"folk_grower_ponte": {
+		"lines": [
+			"Damásio comprava cebola comigo. Vinte passos daqui até a cozinha dele. Todo mundo na aldeia já contou."
+		],
+		"choices": [
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"folk_baker_ponte": {
+		"lines": [
+			"O banqueiro come aqui há sete meses. Pede a conta e sempre confere. Está sempre certa. Ele parece triste."
+		],
+		"choices": [
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"folk_runner_cruz": {
+		"lines": [
+			"Carta do banco eu entrego ao dono da carga. Para a viúva, eu tiro o chapéu antes de bater. Ela já sabe pelo barulho do chapéu."
+		],
+		"choices": [
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"folk_grower_cruz": {
+		"lines": [
+			"Vela de queda acende o mês inteiro. Ninguém sabe o dia, então servem todos."
+		],
+		"choices": [
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"folk_baker_cruz": {
+		"lines": [
+			"Quem viaja com o botão leva um pão de graça. Está no acordo. Fui eu que escrevi essa parte."
+		],
+		"choices": [
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"folk_runner_campo_ossos": {
+		"lines": [
+			"Aqui eu anuncio carta duas vezes. Uma para os vivos. Teve vez que veio resposta das duas."
+		],
+		"choices": [
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"folk_grower_campo_ossos": {
+		"lines": [
+			"Cinto se fecha por fora do casaco. Se um dia bater na madeira, a gente ouve."
+		],
+		"choices": [
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	},
+	"folk_baker_campo_ossos": {
+		"lines": [
+			"Pão, vinho e sal para as valas. O padre diz que é desperdício. O padre nunca dormiu aqui sem levar o sal."
+		],
+		"choices": [
+			{
+				"label": "Até logo.",
+				"action": "close"
+			}
+		]
+	}
+}
