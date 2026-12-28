@@ -6,6 +6,16 @@ extends QuestPoint
 const FRESH := Color(0.55, 0.85, 1.0)
 var lore_id := ""
 
+func _relic() -> String:
+	match lore_id:
+		"bastiao_carroca":
+			return "cart_toy"
+		"porto_casa_verde", "segundo_prato_padeirinha":
+			return "height_marks"
+		"roda_zulmira":
+			return "old_wheel"
+	return super._relic()
+
 func setup_lore(id: String) -> void:
 	lore_id = id
 	var e := Story.entry(id)

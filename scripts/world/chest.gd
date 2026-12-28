@@ -9,7 +9,7 @@ class_name Chest
 ## `EventBus.chest_opened(chest_id, items)`.
 
 const INTERACT_RANGE := 52.0
-const Art := preload("res://scripts/world/architecture.gd")
+const Art := preload("res://scripts/world/prop_art.gd")
 const PICKUP_SCENE := preload("res://scenes/world/item_pickup.tscn")
 
 @export var chest_id: String = ""
@@ -24,14 +24,6 @@ func _ready() -> void:
 	add_to_group("interactable")
 	collision_layer = 1
 	collision_mask = 0
-	var tex := AtlasTexture.new()
-	var style := Art.MATERIALS.find(FinaleMap.material(str(get_parent().get("map_id"))))
-	if style < 0:
-		style = Art.style_for(Grid.world_to_cell(global_position))
-	tex.atlas = Art.PROPS
-	tex.region = Rect2(0, style*64, 64, 64)
-	sprite.offset = Vector2(0,-10)
-	sprite.texture = tex
 	_refresh_look()
 
 func is_opened() -> bool:
@@ -46,9 +38,7 @@ func _process(_delta: float) -> void:
 
 func _refresh_look() -> void:
 	var opened := is_opened()
-	var tex := sprite.texture as AtlasTexture
-	var column := Art.ITEMS.find("chest_open" if opened else "chest")
-	tex.region.position.x = column * 64
+	Art.sprite(sprite, "chest_open" if opened else "chest")
 	label.text = Lang.t("Vazio") if opened else Lang.t("Abrir (E / A)")
 	label.visible = _player_near
 

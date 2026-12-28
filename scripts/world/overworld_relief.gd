@@ -39,6 +39,9 @@ var _props := {}
 var _edges_by_cell := {}
 var _accents := {}
 var _stalls := {}
+## Células sob beirais e toldos. Livres para caminhar, sem outras peças.
+var prop_overhang := {}
+var fountains: Array[Vector2i] = []
 var _displays := {}
 var _avenues: Array[Vector2i] = []
 const COURTS := preload("res://assets/tiles/courts.png")
@@ -213,9 +216,21 @@ func _index_furniture() -> void:
 		for k in source.get_tiles_count():
 			var at := source.get_tile_id(k)
 			var key := String(source.get_tile_data(at, 0).get_custom_data("name"))
-			if key in ["torch", "campfire", "well"]:
+			if key in ["torch", "campfire", "well", "market_stall", "fountain", "forge"]:
 				for cell in objects.get_used_cells_by_id(tiles.get_source_id(i), at):
-					_lamps[cell] = key
+					if key in ["torch", "campfire", "well"]:
+						_lamps[cell] = key
+					if not key in ["torch", "campfire"] and not _displays.has(cell):
+						if key == "fountain":
+							fountains.append(cell)
+						var rect := Art.Relics.bounds(key, _stalls.has(cell))
+						for dir in Art.Relics.overhang(rect):
+							prop_overhang[cell+dir] = true
+	for cell: Vector2i in _displays:
+		var key := String(_displays[cell])
+		if key.begins_with("market_"):
+			for dir in Art.Relics.overhang(Art.Relics.bounds(key)):
+				prop_overhang[cell+dir] = true
 
 func _draw_piece(canvas: CanvasItem, piece: Dictionary) -> void:
 	FurnitureArt.draw(canvas, piece.kind, piece.style, Vector2(piece.cell * 32), piece.facing,
@@ -659,7 +674,7 @@ func _draw_row(row: Node2D) -> void:
 		var prop: String = _props[cell]
 		if Art.ITEMS.has(prop):
 			var key := "forge" if prop == "market_stall" and _stalls.get(cell, 7) == 6 else prop
-			Art.draw_item(row, p, key, Art.style_for(cell))
+			Art.draw_item(row, p, key, Art.style_for(cell), _stalls.has(cell))
 			continue
 		if TREES.has(prop):
 			var col: int = TREES[prop]

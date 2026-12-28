@@ -162,6 +162,10 @@ func _playing(saves: Node) -> void:
 		var caption: String = intro.caption(i)
 		_check(caption != source and caption == table.get(source), "legenda em inglês %d" % (i+1))
 		_check(caption.count("\n") == 1, "duas linhas na legenda %d" % (i+1))
+		if intro.PAGES[i].has("second"):
+			var next: String = intro.caption(i, intro.PAGE_TIME * .75)
+			_check(next != caption and next == table.get(intro.PAGES[i].second), "segunda legenda em inglês")
+			_check(next.count("\n") == 1, "duas linhas na segunda legenda")
 	_check(intro.DISPLAY.get_string_size(Lang.game_title(), HORIZONTAL_ALIGNMENT_LEFT, -1, 117).x < 1280, "título cabe na abertura")
 	intro.finished.emit()
 	for i in 400:

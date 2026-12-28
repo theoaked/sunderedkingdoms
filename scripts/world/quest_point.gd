@@ -1,12 +1,13 @@
 class_name QuestPoint
 extends Node2D
 ## Ponto de missão no mapa: algo a acender, plantar, examinar, consertar, a
-## bandeira de uma defesa ou a pessoa que espera escolta. Não ocupa célula.
-## Arte: assets/tiles/quest_props.png (tools/build_quest_props.py).
+## bandeira de uma defesa ou a pessoa que espera escolta.
 
 signal used(index: int)
 
 const SHEET_DATA := "res://assets/tiles/quest_props.json"
+const Relics := preload("res://scripts/world/prop_art.gd")
+const LIT := ["campfire", "brazier", "candles", "rune", "oven"]
 const VisualScript := preload("res://scripts/visual/character_visual.gd")
 const FONT_COLOR := Color(0.953, 0.902, 0.769)
 static var _atlas: Dictionary = {}
@@ -16,6 +17,8 @@ var quest_id := ""
 var index := -1
 var info: Dictionary = {}
 var interact_range := 60.0
+var anchor_cell := Vector2i.ZERO
+var approach_cell := Vector2i.ZERO
 ## Os pontos de luta e escolta ficam escondidos enquanto valem.
 var _busy := false
 var _done := false
@@ -52,6 +55,8 @@ func setup(id: String, at: int, data: Dictionary) -> void:
 	info = data
 
 func _ready() -> void:
+	anchor_cell = Grid.world_to_cell(global_position)
+	approach_cell = anchor_cell
 	add_to_group("quest_point")
 	add_to_group("interactable")
 	texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
@@ -133,6 +138,8 @@ func _process(delta: float) -> void:
 	_t += delta
 	var player := get_tree().get_first_node_in_group("player") as Node2D
 	_label.visible = player != null and can_interact() and player.global_position.distance_to(global_position) <= interact_range
+	if _label.visible and player.has_method("find_interactable_near"):
+		_label.visible = player.find_interactable_near(player.global_position, -1.0) == self
 	if _progress >= 0.0:
 		if player == null or Grid.cell_of(player) != _from:
 			_stop(Lang.t("Fique parado até terminar."))
@@ -157,15 +164,36 @@ func _marker_color() -> Color:
 	return Color(1.0, 0.84, 0.3)
 
 func _top() -> float:
-	return -34.0 if info.has("npc") else 16.0 - float(_frame().rect[3])
+	var key := _relic()
+	if not key.is_empty():
+		return Relics.bounds(key).position.y - 16.0
+	return -34.0 if info.has("npc") else 16.0 - minf(32, float(_frame().rect[3]))
+
+func _relic() -> String:
+	if info.has("npc"):
+		return ""
+	var key := String(info.get("kind", "clue"))
+	if key in LIT:
+		return key if _done or self is LorePoint else key + "_off"
+	if key == "sol_font_done" or (key == "sol_font" and _done):
+		return "fountain"
+	if key == "lever" and _done:
+		return "lever_on"
+	# Conserve os quadros específicos de objetos abertos ou reparados.
+	if _done:
+		return ""
+	return key if Relics.texture(key) else ""
 
 func _update_light() -> void:
+	_label.position.y = _top() - 32
 	if _light:
 		_light.queue_free()
 		_light = null
 	if info.has("npc"):
 		return
 	var glow: Dictionary = _frame().get("light", {})
+	if self is LorePoint and _relic() in LIT:
+		glow = art().kinds[info.kind].frames[1].get("light", {})
 	if not glow.is_empty():
 		var c: Array = glow.color
 		_light = DayLight.add_light(self, Vector2(0, float(glow.y)), float(glow.radius), Color(c[0], c[1], c[2]))
@@ -175,10 +203,13 @@ func _draw() -> void:
 		draw_set_transform(Vector2(0, 11), 0.0, Vector2(1.0, 0.36))
 		draw_circle(Vector2.ZERO, 10.0, Color(0.048, 0.026, 0.09, 0.54))
 		draw_set_transform(Vector2.ZERO)
-	else:
+	elif _relic().is_empty():
 		var f := _frame()
 		var r := Rect2(f.rect[0], f.rect[1], f.rect[2], f.rect[3])
-		draw_texture_rect_region(_texture(), Rect2(Vector2(-float(f.anchor[0]), 15.0 - float(f.anchor[1])), r.size), r)
+		var size := r.size * minf(1.0, 32.0 / maxf(r.size.x, r.size.y))
+		draw_texture_rect_region(_texture(), Rect2(Vector2(-size.x*0.5, 16-size.y), size), r)
+	else:
+		Relics.draw(self, Vector2(-16, -16), _relic())
 	if can_interact() and _fresh and not _label.visible:
 		# Losango dourado: é aqui.
 		var y := _top() - 9.0 + sin(_t * 3.0) * 2.0
