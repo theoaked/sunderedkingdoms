@@ -478,7 +478,7 @@
 			{
 				"type": "boss", "mob": "final_escudo_palacio", "name": "Primeiro-escudo do Palácio", "level": 24,
 				"cell": [304, -17], "radius": 7, "memory": false, "fight": "res://scripts/finales/guarda_palacio.gd",
-				"text": "Resista à guarda. Recue até os degraus do trono"
+				"text": "Resista à guarda. Vá às casas douradas ou derrube os guardas"
 			},
 			{
 				"type": "talk", "target": "beltrao", "target_name": "Conde Bertram (Corte das Espigas)",
