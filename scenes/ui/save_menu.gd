@@ -12,6 +12,7 @@ const TITLE_SCENE := "res://scenes/ui/start_menu.tscn"
 var _panel := VBoxContainer.new()
 var _back: Callable
 var _busy := false
+var _center := CenterContainer.new()
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
@@ -29,13 +30,10 @@ func _ready() -> void:
 		valley.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
 		valley.set_anchors_preset(Control.PRESET_FULL_RECT)
 		add_child(valley)
-	var center := CenterContainer.new()
-	center.set_anchors_preset(Control.PRESET_FULL_RECT)
-	if startup:
-		center.anchor_right = 0.42
-	add_child(center)
+	_center.set_anchors_preset(Control.PRESET_FULL_RECT)
+	add_child(_center)
 	_panel.add_theme_constant_override("separation", 12)
-	center.add_child(_panel)
+	_center.add_child(_panel)
 	if startup:
 		_title()
 	else:
@@ -53,7 +51,14 @@ func _page(back: Callable) -> void:
 	for child in _panel.get_children():
 		_panel.remove_child(child)
 		child.queue_free()
-	_panel.custom_minimum_size.x = 330
+	_panel.add_theme_constant_override("separation", 12)
+	_width(330)
+
+func _width(value: float) -> void:
+	_panel.custom_minimum_size.x = value
+	if startup:
+		# No título, o menu fica à esquerda da paisagem.
+		_center.anchor_right = maxf(0.42, (value + 32.0) / 1280.0)
 
 func _label(value: String, size: int, color: Color, title := false, parent: Control = null) -> Label:
 	var label := Label.new()
@@ -127,12 +132,12 @@ func _title() -> void:
 	_button(Lang.t("Áudio"), _audio_options)
 	_button(Lang.t("Idioma: Português"), _switch_language).name = "Language"
 	_button(Lang.t("Sair"), GameAudio.quit_game)
-	var found := false
-	for slot in range(1, SaveSystem.SLOT_COUNT + 1):
-		if SaveSystem.has_save(slot):
-			found = true
+	var found := _any_save()
 	load_game.disabled = not found
 	UIFocus.grab_deferred(load_game if found else new_game)
+
+func _any_save() -> bool:
+	return range(1, SaveSystem.SLOT_COUNT + 1).any(func(slot: int) -> bool: return not SaveSystem.saves_of(slot).is_empty())
 
 ## Só aqui, com o jogo fechado: nada na tela guarda texto do outro idioma.
 func _switch_language() -> void:
@@ -150,14 +155,22 @@ func open_pause() -> void:
 	_page(_resume)
 	_heading(Lang.t("Jogo pausado"))
 	UIFocus.grab_deferred(_button(Lang.t("Continuar"), _resume))
-	_button(Lang.t("Salvar jogo"), open_slots.bind(true))
-	_button(Lang.t("Carregar"), open_slots.bind(false))
+	var files := _pair()
+	_button(Lang.t("Salvar"), save_now, false, files)
+	_button(Lang.t("Carregar"), open_slots.bind(false), not _any_save(), files)
 	_button(Lang.t("Opções"), _options)
-	_button(Lang.t("Mudar o nome"), _rename)
 	_button(Lang.t("Menu inicial"), _confirm.bind(Lang.t("Voltar ao início?"), Lang.t("O progresso não salvo será perdido."), Lang.t("Voltar ao início"), _return_to_title, open_pause))
 
+## Linha com dois botões do mesmo tamanho.
+func _pair() -> HBoxContainer:
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", 12)
+	row.child_entered_tree.connect(func(b: Node) -> void: b.size_flags_horizontal = Control.SIZE_EXPAND_FILL)
+	_panel.add_child(row)
+	return row
+
 func _rename() -> void:
-	_page(open_pause)
+	_page(_resources)
 	_panel.custom_minimum_size.x = 420
 	_heading(Lang.t("Nome"))
 	var field := NameEntry.new()
@@ -170,10 +183,10 @@ func _rename() -> void:
 	_panel.add_child(field)
 	var accept := func(_typed := "") -> void:
 		GameState.set_player_name(field.value())
-		open_pause()
+		_resources()
 	field.text_submitted.connect(accept)
 	_button(Lang.t("Confirmar"), accept)
-	_button(Lang.t("Cancelar"), open_pause)
+	_button(Lang.t("Cancelar"), _resources)
 	UIFocus.grab_deferred(field)
 
 func _row(title: String) -> HBoxContainer:
@@ -198,27 +211,25 @@ func _options() -> void:
 	var cross := _option_button(_row(Lang.t("Mostrar mira")), "", _toggle_crosshair, 210)
 	cross.name = "Crosshair"
 	UIFocus.grab_deferred(cross)
-	var row := _row(Lang.t("Multiplicador de XP"))
-	var less := _option_button(row, "−", _change_xp.bind(-1), 50)
-	less.name = "LessXP"
-	_repeat_while_held(less, _change_xp.bind(-1))
-	var rate := _label("", 32, GOLD, false, row)
-	rate.name = "Rate"
-	rate.custom_minimum_size.x = 94
-	var more := _option_button(row, "+", _change_xp.bind(1), 50)
-	more.name = "MoreXP"
-	_repeat_while_held(more, _change_xp.bind(1))
-	_label("", 22, MUTED).name = "Example"
+	_stepper(Lang.t("Campo de visão"), "view", _change_view)
+	_label(Lang.t("Quanto do mapa cabe na tela. O normal é 100%."), 22, MUTED).name = "Status"
 	_button(Lang.t("Áudio"), _audio_options)
 	if DebugMode.enabled():
-		_ornament()
-		_option_button(_row("Godmode  (F12)"), "", _toggle_godmode, 210).name = "Godmode"
-		_label(Lang.t("Imortalidade, mana e vigor infinitos e abate em um golpe."), 22, MUTED)
-		_option_button(_row(Lang.t("Revelar todo o mapa")), "", _toggle_map, 210).name = "RevealMap"
-		_label(Lang.t("Mostra áreas ocultas sem alterar a exploração ou liberar viagens."), 22, MUTED)
 		_button(Lang.t("Recursos de teste"), _resources)
 	_button(Lang.t("Voltar"), open_pause)
 	_update_options()
+
+## Linha com − valor +: os nós se chamam less_<id>, <id> e more_<id>.
+func _stepper(title: String, id: String, action: Callable) -> void:
+	var row := _row(title)
+	for step in [-1, 1]:
+		var b := _option_button(row, "−" if step < 0 else "+", action.bind(step), 50)
+		b.name = ("less_" if step < 0 else "more_") + id
+		_repeat_while_held(b, action.bind(step))
+		if step < 0:
+			var value := _label("", 32, GOLD, false, row)
+			value.name = id
+			value.custom_minimum_size.x = 94
 
 func _audio_options() -> void:
 	var back := _title if startup else _options
@@ -248,11 +259,18 @@ func _change_volume(key: String, step: int) -> void:
 		GameAudio.play_fx("swing", -4)
 
 func _update_options() -> void:
-	_panel.find_child("Crosshair", true, false).text = Lang.t("Sim") if GameOptions.show_crosshair else Lang.t("Não")
-	_panel.find_child("Rate", true, false).text = GameOptions.rate_label()
-	_panel.get_node("Example").text = Lang.t("A cada 100 XP de combate e missões, você recebe %d XP.") % roundi(100 * GameOptions.xp_multiplier)
+	_set_text("Crosshair", Lang.t("Sim") if GameOptions.show_crosshair else Lang.t("Não"))
+	_set_text("view", "%d%%" % GameOptions.view)
+	_set_text("xp", GameOptions.rate_label())
+	_set_text("Example", Lang.t("A cada 100 XP de combate e missões, você recebe %d XP.") % roundi(100 * GameOptions.xp_multiplier))
 	_show_toggle("Godmode", DebugMode.godmode)
 	_show_toggle("RevealMap", DebugMode.reveal_map)
+
+## As opções se dividem entre páginas: só muda o que está na tela.
+func _set_text(id: String, value: String) -> void:
+	var node := _panel.find_child(id, true, false)
+	if node:
+		node.text = value
 
 func _show_toggle(id: String, active: bool) -> void:
 	var button := _panel.find_child(id, true, false) as Button
@@ -266,6 +284,10 @@ func _toggle_map() -> void:
 
 func _toggle_crosshair() -> void:
 	GameOptions.show_crosshair = not GameOptions.show_crosshair
+	_save_options()
+
+func _change_view(step: int) -> void:
+	GameOptions.change_view(step)
 	_save_options()
 
 func _change_xp(step: int) -> void:
@@ -288,7 +310,9 @@ func _repeat_while_held(button: Button, action: Callable) -> void:
 func _save_options() -> void:
 	_update_options()
 	if not GameOptions.save_preferences():
-		_panel.get_node("Example").text = Lang.t("Não foi possível gravar as preferências em disco.")
+		var problem := Lang.t("Não foi possível gravar as preferências em disco.")
+		_set_text("Status", problem)
+		_set_text("Example", problem)
 
 func _toggle_godmode() -> void:
 	DebugMode.toggle_godmode()
@@ -297,8 +321,17 @@ func _toggle_godmode() -> void:
 func _resources() -> void:
 	_page(_options)
 	_panel.custom_minimum_size.x = 680
+	_panel.add_theme_constant_override("separation", 7)
 	_heading(Lang.t("Recursos de teste"))
-	_label(Lang.t("Escolha quanto adicionar. Os valores entram no próximo save."), 23, MUTED)
+	_stepper(Lang.t("Multiplicador de XP"), "xp", _change_xp)
+	_label("", 22, MUTED).name = "Example"
+	var god := _option_button(_row("Godmode  (F12)"), "", _toggle_godmode, 210)
+	god.name = "Godmode"
+	god.tooltip_text = Lang.t("Imortalidade, mana e vigor infinitos e abate em um golpe.")
+	var map := _option_button(_row(Lang.t("Revelar todo o mapa")), "", _toggle_map, 210)
+	map.name = "RevealMap"
+	map.tooltip_text = Lang.t("Mostra áreas ocultas sem alterar a exploração ou liberar viagens.")
+	_ornament()
 	for category in ["Ouro", "Skills", "Talentos", "Níveis"]:
 		var row := _row(Lang.t(category))
 		row.get_child(0).name = category
@@ -310,10 +343,12 @@ func _resources() -> void:
 		for amount in amounts:
 			var b := _option_button(row, "+%d" % amount, _grant.bind(category, amount), 104)
 			b.name = category + str(amount)
-	_ornament()
-	_button(Lang.t("Adicionar itens lendários"), _grant.bind("Lendários", 0))
+	var extras := _pair()
+	_button(Lang.t("Itens lendários"), _grant.bind("Lendários", 0), false, extras)
+	_button(Lang.t("Mudar o nome"), _rename, false, extras)
 	_label("", 24, GOLD).name = "Result"
 	_button(Lang.t("Voltar"), _options)
+	_update_options()
 	_update_totals()
 	UIFocus.focus_first(_panel)
 
@@ -343,74 +378,176 @@ func _resume() -> void:
 func _return_to_title() -> void:
 	get_tree().change_scene_to_file(TITLE_SCENE)
 
+## Um personagem por linha. `saving` só aparece com a lista cheia e um
+## personagem novo: é preciso escolher quem sai.
 func open_slots(saving: bool) -> void:
 	if not startup:
 		show()
 		UIPause.acquire(self)
 	_page(_title if startup else open_pause)
-	_panel.custom_minimum_size.x = 560
+	_width(680)
 	_heading(Lang.t("Salvar jogo") if saving else Lang.t("Carregar jogo"))
+	if saving:
+		_label(Lang.t("A lista está cheia. Escolha quem dá lugar ao personagem novo."), 23, MUTED)
+	var rows := _scroll()
 	var focus: Button
 	for slot in range(1, SaveSystem.SLOT_COUNT + 1):
-		var exists := SaveSystem.has_save(slot)
-		var data := SaveSystem.read_slot(slot) if exists else {}
-		var valid := not data.is_empty()
-		var b := _button("", _select.bind(slot, saving), not saving and not valid)
-		b.name = "Slot%d" % slot
-		b.custom_minimum_size.y = 94
+		if SaveSystem.saves_of(slot).is_empty():
+			continue
+		var newest := {}
+		for entry in _entries(slot):
+			if not entry.data.is_empty() and (newest.is_empty() or entry.stamp > newest.stamp):
+				newest = entry
+		var valid := not newest.is_empty()
+		var row := _save_row(rows, "Slot%d" % slot, _select.bind(slot, saving), not saving and not valid,
+			_ask_erase.bind(slot, -1))
+		row.get_child(1).visible = not saving
+		var b: Button = row.get_child(0)
 		var number := _label("%02d" % slot, 42, GOLD if valid else MUTED, true, b)
-		number.position = Vector2(4, 19)
+		number.position = Vector2(4, 13)
 		number.size = Vector2(70, 52)
-		var summary := Lang.t("Arquivo inválido") if exists else Lang.t("Espaço vazio")
-		var details := Lang.t("Disponível para salvar") if saving else Lang.t("Sem partida disponível")
+		var summary := Lang.t("Arquivo inválido")
 		if valid:
-			var hero := PlayerClassDB.archetype_name(String(data.get("class", "")))
-			var level := int(data.player.stats.get("level", 1))
-			if hero.is_empty():
-				hero = Lang.t("Aventureiro")
-			var called := GameState.clean_name(String(data.get("name", "")))
-			if not called.is_empty():
-				hero = "%s  ·  %s" % [called, hero]
-			summary = Lang.t("%s  ·  Nível %d") % [hero, level]
+			summary = _hero(newest.data)
 			if not startup and slot == SaveSystem.active_slot:
 				summary += Lang.t("  ·  Atual")
-			var place := String(data.get("map_name", data.get("world", {}).get("map_id", Lang.t("Reinos Partidos"))))
-			var map := String(data.get("world", {}).get("map_id", ""))
-			place = String(FinaleMap.def(map).name) if FinaleMap.has(map) else Lang.t(place)
-			details = place + "   /   " + _date(data, slot)
-		_slot_text(b, summary, 27, 14, IVORY if valid or saving else MUTED)
-		_slot_text(b, details, 21, 51, MUTED)
+		_slot_text(b, summary, 27, 8, IVORY if valid else MUTED)
+		_slot_text(b, _place(newest.data) + "   /   " + _day(newest.stamp) if valid else "", 21, 44, MUTED)
 		if not b.disabled and (not focus or (not startup and slot == SaveSystem.active_slot)):
 			focus = b
+	_fit_scroll(rows)
+	if rows.get_child_count() == 0:
+		_label(Lang.t("Nenhuma partida salva."), 26, MUTED)
 	var back := _button(Lang.t("Voltar"), _back)
 	UIFocus.grab_deferred(focus if focus else back)
 
-func _slot_text(b: Button, value: String, size: int, y: int, color: Color) -> void:
+## Os saves de um personagem: o manual e os automáticos.
+func _open_character(slot: int) -> void:
+	_page(open_slots.bind(false))
+	_width(680)
+	_heading(Lang.t("Carregar jogo"))
+	var rows := _scroll()
+	var focus: Button
+	for entry in _entries(slot):
+		var valid: bool = not entry.data.is_empty()
+		var row := _save_row(rows, "auto%d" % entry.auto, _pick.bind(slot, entry.auto), not valid,
+			_ask_erase.bind(slot, entry.auto))
+		var b: Button = row.get_child(0)
+		var kind := Lang.t("Save automático") if entry.auto > 0 else Lang.t("Save manual")
+		_slot_text(b, kind + "   /   " + _day(entry.stamp), 27, 8, IVORY if valid else MUTED, 20)
+		_slot_text(b, "%s   /   %s" % [_hero(entry.data), _place(entry.data)] if valid else Lang.t("Arquivo inválido"), 21, 44, MUTED, 20)
+		if valid and not focus:
+			focus = b
+	_fit_scroll(rows)
+	var back := _button(Lang.t("Voltar"), _back)
+	UIFocus.grab_deferred(focus if focus else back)
+
+## [{auto, data, stamp}], o manual primeiro. `data` vazio = arquivo inválido.
+func _entries(slot: int) -> Array[Dictionary]:
+	var out: Array[Dictionary] = []
+	for auto in SaveSystem.saves_of(slot):
+		var data := SaveSystem.read_slot(slot, auto)
+		out.append({"auto": auto, "data": data, "stamp": _stamp(data, slot, auto)})
+	return out
+
+func _scroll() -> VBoxContainer:
+	var scroll := ScrollContainer.new()
+	scroll.name = "Scroll"
+	scroll.follow_focus = true
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	_panel.add_child(scroll)
+	var rows := VBoxContainer.new()
+	rows.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	rows.add_theme_constant_override("separation", 8)
+	scroll.add_child(rows)
+	return rows
+
+func _fit_scroll(rows: VBoxContainer) -> void:
+	rows.get_parent().custom_minimum_size.y = minf(rows.get_child_count() * 90.0, 450.0)
+
+func _save_row(rows: Control, id: String, action: Callable, disabled: bool, remove: Callable) -> HBoxContainer:
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", 8)
+	rows.add_child(row)
+	var b := _button("", action, disabled, row)
+	b.name = id
+	b.custom_minimum_size.y = 82
+	b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	var trash := _button(Lang.t("Apagar"), remove, false, row)
+	trash.name = "Erase" + id
+	trash.custom_minimum_size.x = 104
+	trash.add_theme_font_size_override("font_size", 25)
+	return row
+
+func _hero(data: Dictionary) -> String:
+	var hero := PlayerClassDB.archetype_name(String(data.get("class", "")))
+	if hero.is_empty():
+		hero = Lang.t("Aventureiro")
+	var called := GameState.clean_name(String(data.get("name", "")))
+	if not called.is_empty():
+		hero = "%s  ·  %s" % [called, hero]
+	return Lang.t("%s  ·  Nível %d") % [hero, int(data.player.stats.get("level", 1))]
+
+func _place(data: Dictionary) -> String:
+	var map := String(data.get("world", {}).get("map_id", ""))
+	if FinaleMap.has(map):
+		return String(FinaleMap.def(map).name)
+	return Lang.t(String(data.get("map_name", map if not map.is_empty() else "Reinos Partidos")))
+
+func _slot_text(b: Button, value: String, size: int, y: int, color: Color, x := 76) -> void:
 	var line := _label(value, size, color, false, b)
 	line.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
 	line.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
-	line.position = Vector2(76, y)
-	line.size = Vector2(472, 30)
+	line.position = Vector2(x, y)
+	line.size = Vector2(548 - x, 30)
 
-func _date(data: Dictionary, slot: int) -> String:
+func _stamp(data: Dictionary, slot: int, auto: int) -> String:
 	var stamp := String(data.get("saved_at", ""))
 	if stamp.length() < 16:
-		var unix := FileAccess.get_modified_time(SaveSystem.slot_path(slot))
+		var unix := FileAccess.get_modified_time(SaveSystem.slot_path(slot, auto))
 		stamp = Time.get_datetime_string_from_unix_time(unix + int(Time.get_time_zone_from_system().bias) * 60, true)
+	return stamp
+
+func _day(stamp: String) -> String:
 	return "%s/%s/%s  %s" % [stamp.substr(8,2), stamp.substr(5,2), stamp.left(4), stamp.substr(11,5)]
 
 func _select(slot: int, saving: bool) -> void:
+	var found := SaveSystem.saves_of(slot)
 	if saving:
-		if SaveSystem.has_save(slot):
-			_confirm(Lang.t("Sobrescrever?"), Lang.t("A partida do espaço %02d será substituída.") % slot,
-				Lang.t("Salvar por cima"), _save.bind(slot), open_slots.bind(true))
-		else:
-			_save(slot)
-	elif startup:
-		_launch(slot)
+		_confirm(Lang.t("Sobrescrever?"), Lang.t("O personagem %02d e os saves automáticos dele serão apagados.") % slot,
+			Lang.t("Salvar por cima"), _save.bind(slot), open_slots.bind(true))
+	elif found.size() > 1:
+		_open_character(slot)
+	else:
+		_pick(slot, found[0])
+
+func _pick(slot: int, auto: int) -> void:
+	if startup:
+		_launch(slot, auto)
 	else:
 		_confirm(Lang.t("Carregar %02d?") % slot, Lang.t("O progresso não salvo será perdido."),
-			Lang.t("Carregar partida"), _launch.bind(slot), open_slots.bind(false))
+			Lang.t("Carregar partida"), _launch.bind(slot, auto),
+			_open_character.bind(slot) if SaveSystem.saves_of(slot).size() > 1 else open_slots.bind(false))
+
+## `auto` -1 = o personagem inteiro.
+func _ask_erase(slot: int, auto: int) -> void:
+	var cancel := open_slots.bind(false) if auto < 0 else _open_character.bind(slot)
+	var what := Lang.t("O save manual e os automáticos do personagem %02d serão apagados.") % slot if auto < 0 \
+		else Lang.t("O save automático será apagado.") if auto > 0 else Lang.t("O save manual será apagado.")
+	_confirm(Lang.t("Apagar?"), what + "\n" + Lang.t("Não dá para desfazer."), Lang.t("Apagar"), _erase.bind(slot, auto), cancel)
+
+func _erase(slot: int, auto: int) -> void:
+	var ok := SaveSystem.erase_character(slot) if auto < 0 else SaveSystem.erase(slot, auto)
+	if auto >= 0 and not SaveSystem.saves_of(slot).is_empty():
+		_open_character(slot)
+	elif _any_save():
+		open_slots(false)
+	elif startup:
+		_title()
+	else:
+		open_pause()
+	if not ok:
+		_label(Lang.t("Não foi possível apagar o save."), 22, GOLD)
 
 func _confirm(title: String, warning: String, accept: String, action: Callable, cancel: Callable) -> void:
 	_page(cancel)
@@ -419,18 +556,29 @@ func _confirm(title: String, warning: String, accept: String, action: Callable, 
 	_button(accept, action)
 	UIFocus.grab_deferred(_button(Lang.t("Cancelar"), cancel))
 
-func _save(slot: int) -> void:
-	if SaveSystem.save_game(slot):
-		_resume()
-		EventBus.game_saved.emit()
+## F5 e "Salvar": grava no espaço do personagem, ou no primeiro livre.
+func save_now() -> void:
+	var slot := SaveSystem.active_slot if SaveSystem.active_slot > 0 else SaveSystem.free_slot()
+	if slot > 0:
+		_save(slot)
 	else:
 		open_slots(true)
-		_label(Lang.t("Falha ao gravar. Verifique a pasta de saves."), 22, GOLD)
 
-func _launch(slot: int) -> void:
+func _save(slot: int) -> void:
+	if SaveSystem.save_game(slot):
+		if visible:
+			_resume()
+		EventBus.game_saved.emit()
+	elif visible:
+		open_pause()
+		_label(Lang.t("Falha ao gravar. Verifique a pasta de saves."), 22, GOLD)
+	else:
+		EventBus.toast_requested.emit(Lang.t("Não foi possível salvar o jogo."))
+
+func _launch(slot: int, auto := 0) -> void:
 	if _busy:
 		return
-	var data := SaveSystem.read_slot(slot) if slot > 0 else {}
+	var data := SaveSystem.read_slot(slot, auto) if slot > 0 else {}
 	if slot > 0 and data.is_empty():
 		open_slots(false)
 		_label(Lang.t("Não foi possível ler a partida."), 22, GOLD)

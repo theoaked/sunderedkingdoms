@@ -45,6 +45,15 @@ func _click(text: String) -> void:
 	quit(1)
 	await process_frame
 
+## Pula a abertura e espera a criação de personagem.
+func _skip_intro() -> void:
+	await _key(KEY_ESCAPE)
+	for i in 300:
+		if current_scene.has_node("ClassSelect"):
+			break
+		await process_frame
+	await _wait_frames()
+
 func _prepare() -> bool:
 	saves = root.get_node("SaveSystem")
 	if saves.is_default_path():
@@ -67,12 +76,11 @@ func _run() -> void:
 	await _shot("inicio")
 	await _key(KEY_ENTER)
 	await _wait_frames()
+	_check(paused and current_scene.has_node("Prologue") and not current_scene.has_node("ClassSelect"), "abertura antes da criação")
+	await _skip_intro()
+	_check(paused and current_scene.has_node("ClassSelect"), "criação de personagem depois da abertura")
 	await _shot("criacao")
-	_check(paused and current_scene.has_node("ClassSelect"), "criação de personagem")
 	current_scene.get_node("ClassSelect")._on_chosen("knight")
-	_check(paused and current_scene.has_node("Prologue"), "abertura de partida nova")
-	await _key(KEY_ESCAPE)
-	await _wait_frames()
 	for i in 200:
 		if current_scene.get_node("DialoguePanel").visible:
 			break
@@ -82,8 +90,7 @@ func _run() -> void:
 	_check(not paused and saves.active_slot == 0, "nova partida sem espaço ativo")
 	state.set_flag("teste", "primeiro")
 	await _key(KEY_F5)
-	await _click("Slot1")
-	_check(not paused and saves.active_slot == 1, "primeiro salvamento")
+	_check(not paused and saves.active_slot == 1, "primeiro salvamento no primeiro espaço livre")
 	var original := FileAccess.get_file_as_bytes(saves.save_path)
 	await _key(KEY_I)
 	var character := get_first_node_in_group("character_menu")
@@ -92,7 +99,7 @@ func _run() -> void:
 			b.pressed.emit()
 			break
 	await _wait_frames()
-	_check(paused and not character.visible and current_scene.get_node("SaveMenu").visible, "pausa pelo menu de personagem")
+	_check(paused and not character.visible and _menu().visible, "pausa pelo menu de personagem")
 	await _key(KEY_ESCAPE)
 	_check(not paused, "retoma o jogo")
 	var world := root.get_node("WorldManager")
@@ -101,13 +108,15 @@ func _run() -> void:
 	state.set_flag("teste", "segundo")
 	await _key(KEY_ESCAPE)
 	await _shot("pausa")
-	await _click("Salvar jogo")
-	await _click("Slot1")
-	await _shot("confirmacao")
-	await _key(KEY_ESCAPE)
-	_check(FileAccess.get_file_as_bytes(saves.save_path) == original, "cancelamento preserva o arquivo")
-	await _click("Slot2")
-	_check(not paused and saves.active_slot == 2, "salvar em outro espaço")
+	var save_button := _button("Salvar")
+	var load_button := _button("Carregar")
+	_check(is_equal_approx(save_button.global_position.y, load_button.global_position.y)
+		and is_equal_approx(save_button.size.x, load_button.size.x), "salvar e carregar na mesma linha")
+	_check(_button("Mudar o nome") == null, "mudar o nome saiu da pausa")
+	# Uma cópia em outro espaço faz o papel de outro personagem.
+	saves.active_slot = 2
+	await _click("Salvar")
+	_check(not paused and saves.has_save(2) and FileAccess.get_file_as_bytes(saves.save_path) == original, "cada personagem no seu espaço")
 	state.set_flag("teste", "rápido")
 	await _key(KEY_F5)
 	state.set_flag("teste", "alterado")
@@ -121,28 +130,140 @@ func _run() -> void:
 	await _click("Carregar partida")
 	_check(not paused and state.get_flag("teste") == "primeiro" and saves.active_slot == 1
 		and world.current_map_id == "overworld", "troca de partida")
-	var broken := FileAccess.open(saves.slot_path(3), FileAccess.WRITE)
-	broken.store_string("{")
-	broken.close()
+	_write(saves.slot_path(3), "{")
 	await _key(KEY_ESCAPE)
 	await _click("Carregar")
-	_check(current_scene.get_node("SaveMenu").find_child("Slot3", true, false).disabled, "ignora arquivo inválido")
+	_check(_menu().find_child("Slot3", true, false).disabled, "ignora arquivo inválido")
+	await _click("EraseSlot3")
+	await _click("Apagar")
+	_check(not saves.has_save(3) and _menu().find_child("Slot3", true, false) == null, "apaga arquivo inválido")
 	await _key(KEY_ESCAPE)
-	await _click("Salvar jogo")
-	await _click("Slot3")
-	await _click("Salvar por cima")
-	_check(not paused and saves.active_slot == 3 and saves.read_slot(3).flags.teste == "primeiro", "sobrescrita confirmada")
+	await _key(KEY_ESCAPE)
+	await _autosaves(state)
+	await _full_list(state)
 	await _key(KEY_ESCAPE)
 	await _click("Menu inicial")
 	await _click("Voltar ao início")
 	_check(paused and current_scene.name == "StartMenu", "volta ao início")
 	await _click("Novo jogo")
 	_check(not state.quest_flags.has("teste") and saves.active_slot == 0, "sem progresso herdado")
+	await _skip_intro()
 	await _key(KEY_ESCAPE)
 	await _click("Carregar")
 	await _shot("carregar")
 	await _click("Slot2")
 	_check(not paused and state.get_flag("teste") == "rápido" and saves.active_slot == 2
 		and world.current_map_id == "crypt", "carregar pelo início na cripta")
+	# Apagar tudo pelo menu inicial.
+	await _key(KEY_ESCAPE)
+	await _click("Menu inicial")
+	await _click("Voltar ao início")
+	for slot in range(1, saves.SLOT_COUNT + 1):
+		if saves.saves_of(slot).is_empty():
+			continue
+		await _click("Carregar")
+		await _click("EraseSlot%d" % slot)
+		await _click("Apagar")
+		if not current_scene.find_child("Language", true, false):
+			await _key(KEY_ESCAPE)
+	_check(_button("Carregar").disabled and saves.free_slot() == 1, "lista vazia desliga o Carregar")
 	print("check_save_menu: %d falha(s)" % failures)
 	quit(1 if failures else 0)
+
+func _menu() -> Node:
+	var menu := current_scene.get_node_or_null("SaveMenu")
+	return menu if menu else current_scene
+
+func _button(text: String) -> Button:
+	for b in _menu().find_children("*", "Button", true, false):
+		if b.is_visible_in_tree() and b.text == text:
+			return b
+	return null
+
+func _write(path: String, text: String) -> void:
+	var file := FileAccess.open(path, FileAccess.WRITE)
+	file.store_string(text)
+	file.close()
+
+func _flag_of(slot: int, auto: int) -> String:
+	return String(saves.read_slot(slot, auto).get("flags", {}).get("teste", ""))
+
+func _autosaves(state: Node) -> void:
+	var auto := current_scene.get_node("AutoSave")
+	var manual := FileAccess.get_file_as_bytes(saves.slot_path(1))
+	_check(is_equal_approx(auto.wait_time, 300.0) and not auto.is_stopped(), "automático a cada 5 minutos")
+	auto._due()
+	_check(saves.saves_of(1) == ([0] as Array[int]), "desligado nos testes por script")
+	load("res://scripts/globals/auto_save.gd").enabled = true
+	for value in ["a", "b", "c", "d"]:
+		state.set_flag("teste", value)
+		auto._due()
+	_check(saves.saves_of(1) == ([0, 1, 2, 3] as Array[int]) and _flag_of(1, 1) == "d" and _flag_of(1, 2) == "c" and _flag_of(1, 3) == "b", "três automáticos, o mais velho sai")
+	_check(FileAccess.get_file_as_bytes(saves.slot_path(1)) == manual, "automático não toca no save manual")
+	# Em combate, espera; caído, não salva.
+	var player := get_first_node_in_group("player")
+	player.triggers._combat = 5.0
+	state.set_flag("teste", "luta")
+	auto._due()
+	_check(_flag_of(1, 1) == "d" and is_equal_approx(auto.wait_time, auto.RETRY), "espera a luta acabar")
+	player.triggers._combat = 0.0
+	auto._due()
+	_check(_flag_of(1, 1) == "luta" and is_equal_approx(auto.wait_time, auto.EVERY), "salva depois da luta")
+	paused = true
+	var left: float = auto.time_left
+	await create_timer(0.3).timeout
+	_check(is_equal_approx(auto.time_left, left), "a pausa para a contagem")
+	paused = false
+	await _key(KEY_ESCAPE)
+	await _click("Carregar")
+	await _click("Slot1")
+	await _shot("personagem")
+	_check(_menu().find_children("auto*", "Button", true, false).size() == 4, "manual e três automáticos na lista")
+	await _click("Eraseauto2")
+	await _click("Cancelar")
+	_check(saves.has_save(1, 2), "cancelar não apaga")
+	await _click("Eraseauto2")
+	await _shot("apagar")
+	await _click("Apagar")
+	_check(saves.saves_of(1) == ([0, 1, 3] as Array[int]), "apaga só um automático")
+	await _click("auto3")
+	await _click("Carregar partida")
+	_check(state.get_flag("teste") == "c" and saves.active_slot == 1, "carrega um automático")
+	auto = current_scene.get_node("AutoSave")
+	state.set_flag("teste", "e")
+	auto._due()
+	_check(_flag_of(1, 1) == "e" and _flag_of(1, 2) == "luta" and _flag_of(1, 3) == "c", "automático ocupa a vaga aberta")
+	# Sem o manual, F9 volta ao automático mais novo.
+	var kept := FileAccess.get_file_as_string(saves.slot_path(1))
+	saves.erase(1)
+	state.set_flag("teste", "perdido")
+	await _key(KEY_F9)
+	_check(state.get_flag("teste") == "e" and saves.active_slot == 1, "F9 sem save manual")
+	_write(saves.slot_path(1), kept)
+
+## Personagem novo com os dez espaços ocupados.
+func _full_list(state: Node) -> void:
+	var copy := FileAccess.get_file_as_string(saves.slot_path(1))
+	for slot in range(3, 11):
+		_check(saves.free_slot() == slot, "espaço %d livre" % slot)
+		_write(saves.slot_path(slot), copy)
+	_write(saves.slot_path(4, 1), copy)
+	_check(saves.free_slot() == 0 and saves.slot_path(11).is_empty(), "dez personagens")
+	saves.active_slot = 0
+	state.set_flag("teste", "novo")
+	current_scene.get_node("AutoSave")._due()
+	_check(saves.active_slot == 0 and _flag_of(1, 1) == "e", "lista cheia: o automático não toma o lugar de ninguém")
+	load("res://scripts/globals/auto_save.gd").enabled = false
+	await _key(KEY_F5)
+	await _shot("lista_cheia")
+	_check(paused and _menu().find_children("Slot*", "Button", true, false).size() == 10, "escolhe quem sai")
+	await _click("Slot4")
+	await _key(KEY_ESCAPE)
+	_check(_flag_of(4, 0) == "primeiro", "cancelar preserva o personagem")
+	await _click("Slot4")
+	await _click("Salvar por cima")
+	_check(not paused and saves.active_slot == 4 and _flag_of(4, 0) == "novo" and saves.saves_of(4) == ([0] as Array[int]), "o novo fica sem os automáticos do antigo")
+	saves.erase_character(4)
+	_check(saves.active_slot == 0, "apagar o personagem atual libera o espaço")
+	saves.autosave()
+	_check(saves.active_slot == 4 and saves.saves_of(4) == ([1] as Array[int]), "automático de personagem ainda sem save")

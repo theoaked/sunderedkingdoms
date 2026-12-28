@@ -105,15 +105,16 @@ func _start() -> void:
 	_bind()
 	_expect(grid.cell_of(player) == START, "nasce em Lenhafria (%s)" % grid.cell_of(player))
 	_expect(not log_.get_active_ids().has("inicio_eixo"), "missão só depois da criação")
-	current_scene.get_node("ClassSelect")._on_chosen(_who())
 	var intro := current_scene.get_node_or_null("Prologue")
-	_expect(intro != null and paused, "prólogo antes do bilhete")
+	_expect(intro != null and paused, "prólogo antes da criação")
 	var timeout := int(intro.get_script().LENGTH * 60) + 120 if intro else 0
 	for i in timeout:
 		if not is_instance_valid(intro):
 			break
 		await process_frame
 	_expect(not is_instance_valid(intro), "prólogo termina sem precisar pular")
+	_expect(paused and current_scene.has_node("ClassSelect"), "criação depois do prólogo")
+	current_scene.get_node("ClassSelect")._on_chosen(_who())
 	for i in 200:
 		if panel.visible:
 			break

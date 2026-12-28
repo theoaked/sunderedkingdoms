@@ -94,7 +94,7 @@ Na ordem de `project.godot`:
   `closest_archetype(skills)`. (Não se chama `ClassDB` porque
   esse nome já é um singleton nativo do Godot.)
 - **`SaveSystem`** (`scripts/globals/save_system.gd`) — lê/escreve
-  `user://save_slot_<n>.json` (ver [Save / Load](save.md)).
+  `user://save_slot_<n>.json` e os automáticos (ver [Save / Load](save.md)).
 
 - **`PerkSystem`** (`scripts/globals/perk_system.gd`).
   Árvores de talentos (`data/perks/*.json`), pontos livres e ranks comprados.

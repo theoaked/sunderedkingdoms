@@ -1,8 +1,19 @@
 # Save
 
 Cada parte do jogo expõe `serialize() -> Dictionary` e `deserialize(data)`. O `SaveSystem`
-(`scripts/globals/save_system.gd`) só junta os blocos e grava em JSON. São três espaços:
-`user://save_slot_1.json` a `save_slot_3.json`.
+(`scripts/globals/save_system.gd`) só junta os blocos e grava em JSON. São dez espaços
+(`SLOT_COUNT`), um por personagem:
+
+| Arquivo | O que é |
+|---|---|
+| `user://save_slot_<n>.json` | Save manual |
+| `user://save_slot_<n>_auto_<1 a 3>.json` | Automáticos. O 1 é sempre o mais novo: `_shift_autos` empurra os outros |
+
+- `slot_path`, `has_save` e `read_slot` recebem `(slot, auto := 0)`; `auto` 0 é o manual.
+- `save_game` num espaço que não é o ativo apaga os automáticos que estavam lá, porque eram de outro
+  personagem.
+- `AutoSave` (`scripts/globals/auto_save.gd`) é um `Timer` filho do Main, criado só em partidas abertas
+  pelo menu e desligado nos testes por script (`AutoSave.enabled`).
 
 ## Formato
 

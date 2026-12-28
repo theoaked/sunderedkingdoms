@@ -27,7 +27,7 @@ const RETRY := 12.0
 ## Sem apanhar nem ter inimigo perto por tanto tempo.
 const CALM := 8.0
 const QUIET := 9
-## Meia tela, em células (1280 × 720 com zoom 2), e a folga para surgir fora dela.
+## Meia tela, em células (1280 × 720 com zoom 2, visão em 100%), e a folga para surgir fora dela.
 const VIEW := Vector2i(12, 8)
 const REACH := 30
 ## Células entre uma cidade ou vila e o primeiro encontro hostil.
@@ -312,7 +312,8 @@ func streets(reach := REACH) -> Dictionary:
 
 func hidden(cell: Vector2i, spare := 0) -> bool:
 	var off := (cell - Grid.cell_of(player)).abs()
-	return off.x > VIEW.x + spare or off.y > VIEW.y + spare
+	var seen := Vector2i((Vector2(VIEW) * GameOptions.view / 100.0).ceil())
+	return off.x > seen.x + spare or off.y > seen.y + spare
 
 ## Trecho de rua fora da tela, de preferência para onde o jogador vai.
 ## `safe`: dentro da cidade; senão, na estrada aberta.

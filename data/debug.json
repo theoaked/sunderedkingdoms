@@ -1,5 +1,5 @@
 {
-	"_doc": "Habilita recursos manuais, revelação visual do mapa e godmode em Esc > Opções, teleporte no mapa e atalhos F8 (lendários), F10 (ouro e talentos), F11 (níveis) e F12 (godmode). Nenhum bônus automático na criação. Antes de distribuir o jogo, troque enabled para false.",
+	"_doc": "Habilita recursos manuais, revelação visual do mapa e godmode em Esc > Opções > Recursos de teste, teleporte no mapa e atalhos F8 (lendários), F10 (ouro e talentos), F11 (níveis) e F12 (godmode). Nenhum bônus automático na criação. Antes de distribuir o jogo, troque enabled para false.",
 	"enabled": true,
 	"f10_gold": 10000,
 	"f10_perk_points": 10,

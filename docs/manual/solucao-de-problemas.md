@@ -14,7 +14,7 @@
 | Morro rápido na Neve ou na Cratera | Elites exigem poção ou cura. Ponha pontos em Defesa ou Sagrada |
 | Nunca cai lendário | Só de chefes de nível 60 ou mais e de dois baús da cratera, um de cada por save |
 | A cor escolhida quase não aparece | A armadura cobre a túnica e o elmo cobre o cabelo |
-| Subo de nível devagar | O multiplicador de XP começa em 25%. Ajuste em **Esc → Opções** |
+| Subo de nível devagar | O multiplicador de XP começa em 25%. Ajuste em **Esc → Opções → Recursos de teste** |
 | F8, F10, F11 ou F12 dão vantagens | O [modo de teste](../desenvolvimento/ambiente.md#modo-de-teste) está ligado |
 
 ## Controle

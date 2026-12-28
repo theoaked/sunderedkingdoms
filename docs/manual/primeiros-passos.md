@@ -7,8 +7,8 @@ Do menu inicial até a primeira cidade. Para instalar e abrir o jogo, veja o
 
 | Opção | O que faz |
 |---|---|
-| **Novo jogo** | Abre a criação de personagem. Não apaga partidas salvas |
-| **Carregar** | Lista os três espaços de save |
+| **Novo jogo** | Mostra a abertura (`Esc` pula) e vai para a criação de personagem. Não apaga partidas salvas |
+| **Carregar** | Lista os personagens salvos, até dez. Também apaga saves |
 | **Áudio** | Volumes de geral, efeitos, menus e ambiente |
 | **Idioma: Português** | Troca para inglês (e **Language: English** volta). Vale para todos os saves e só muda por aqui |
 
@@ -18,7 +18,8 @@ Não existe classe. Você distribui **10 pontos em 10 skills** e o jogo mostra c
 qual arquétipo o resultado se parece.
 
 1. **Nome**: até 16 letras. Vazio vira "Viajante". No controle, `A` no campo abre
-   um quadro de letras. Para mudar depois: `Esc` → **Mudar o nome**.
+   um quadro de letras. Para mudar depois: `Esc` → **Opções** →
+   **Recursos de teste** → **Mudar o nome**.
 2. **Aparência**: cor de pele, cabelo e roupa. A prévia anda e gira; marque **Ver
    equipamento inicial** para ver o kit no boneco.
 3. **Skills**: `−`/`+` em cada uma, no máximo 5 pontos por skill. **Sugestão**
@@ -71,14 +72,20 @@ Nenhuma é obrigatória. A estrada sai pelo norte e segue para leste até o Bast
 ## Salvar e carregar
 
 - **Esc** abre a pausa: continuar, salvar, carregar, opções, voltar ao início.
-- Há **três espaços** independentes. Salvar por cima de outro pede confirmação.
-- **F5** salva no espaço ativo (no primeiro save, abre a escolha) e **F9** recarrega.
-- Não há salvamento automático: salve antes de sair.
+- Cabem **dez personagens**. Cada um tem **um save manual e até três automáticos**.
+- **Salvar** e **F5** gravam o save manual do personagem. No primeiro save, ele ocupa
+  um espaço livre; com a lista cheia, você escolhe quem sai.
+- O **save automático** acontece a cada 5 minutos de jogo, sem contar a pausa. Em
+  combate, espera a luta acabar (no máximo 2 minutos). O quarto toma o lugar do mais velho.
+- **F9** volta ao save manual ou, se não houver, ao automático mais novo.
+- Em **Carregar**, escolha o personagem e depois o save. **Apagar** tira um save ou o
+  personagem inteiro, sem volta.
 - Não ficam no save: criaturas vivas, corpos, recargas, bônus temporários e itens
   soltos no chão.
 
 Os arquivos ficam em `%APPDATA%\Godot\app_userdata\TibiaLikeRPG\`, como
-`save_slot_1.json` a `save_slot_3.json`. Saves de versões anteriores são
+`save_slot_1.json` a `save_slot_10.json`; os automáticos são `save_slot_1_auto_1.json` (o mais
+novo) a `_auto_3.json`. Saves de versões anteriores são
 convertidos ao carregar. O arquivo convertido não abre em versões antigas do jogo,
 então guarde uma cópia se pretende voltar.
 
@@ -87,9 +94,15 @@ então guarde uma cópia se pretende voltar.
 Em **Esc → Opções**, valem para todas as partidas:
 
 - **Mostrar mira**: sem ela, o cursor normal continua disponível.
-- **Multiplicador de XP**: de 5% a 1000%, de 5% em 5%. O padrão é **25%** (100 de XP
-  de combate ou missão rendem 25).
+- **Campo de visão**: de 70% a 150%. Acima de 100% a câmera se afasta e cabe mais mapa na
+  tela; abaixo, ela se aproxima.
 - **Áudio**: em 0% a categoria fica muda. O jogo tem efeitos e ambientes, sem música.
 
-Com o modo de teste ligado aparecem também godmode, mapa revelado e recursos de
-teste. Veja [Ambiente de desenvolvimento](../desenvolvimento/ambiente.md#modo-de-teste).
+**Recursos de teste** reúne o que mexe no ritmo e nas regras. Só aparece com o modo de
+teste ligado:
+
+- **Multiplicador de XP**: de 5% a 1000%, de 5% em 5%. O padrão é **25%** (100 de XP
+  de combate ou missão rendem 25).
+- **Godmode**, **Revelar todo o mapa**, **Mudar o nome**, ouro, pontos, níveis e lendários.
+
+Veja [Ambiente de desenvolvimento](../desenvolvimento/ambiente.md#modo-de-teste).

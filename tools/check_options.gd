@@ -39,17 +39,21 @@ func _run() -> void:
 	await _click("Opções")
 	await _shot("opcoes")
 	await _click("Crosshair")
-	await _click("LessXP")
+	await _check_view(options)
+	_check(current_scene.get_node("SaveMenu").find_child("xp", true, false) == null, "XP saiu das opções")
+	await _click("Recursos de teste")
+	await _shot("recursos")
+	await _click("less_xp")
 	_check(options.xp_multiplier == 0.2 and options.rate_label() == "20%", "desce 5%")
 	for i in 5:
-		await _click("LessXP")
+		await _click("less_xp")
 	_check(options.xp_multiplier == 0.05, "limite inferior de XP")
-	await _click("MoreXP")
+	await _click("more_xp")
 	_check(options.xp_multiplier == 0.1, "sobe 5%")
 	for i in 18:
-		await _click("MoreXP")
+		await _click("more_xp")
 	_check(options.xp_multiplier == 1.0, "ritmo original")
-	await _hold("MoreXP", 0.9)
+	await _hold("more_xp", 0.9)
 	_check(options.xp_multiplier >= 1.2, "segurar repete (%s)" % options.rate_label())
 	var held: float = options.xp_multiplier
 	await _wait_frames()
@@ -63,12 +67,10 @@ func _run() -> void:
 	await _click("Godmode")
 	st.take_damage(20)
 	_check(not debug.godmode and st.hp < hp, "godmode desligado")
-	await _click("Recursos de teste")
 	await _click("Ouro10000")
 	await _click("Talentos50")
 	await _click("Skills10")
 	_check(inv.gold == 10050 and perks.points == 52 and st.skill_points == 11, "recursos independentes")
-	await _shot("recursos")
 	await _key(KEY_ESCAPE)
 	await _key(KEY_ESCAPE)
 	await _key(KEY_ESCAPE)
@@ -83,12 +85,12 @@ func _run() -> void:
 	_check(debug.godmode, "atalho F12")
 	await _key(KEY_ESCAPE)
 	await _click("Opções")
-	await _click("Godmode")
 	await _click("Crosshair")
 	for i in 40:
 		options.change_xp(1)
 	_check(options.xp_multiplier == 3.0, "XP aumentado sem erro de arredondamento")
 	await _click("Recursos de teste")
+	await _click("Godmode")
 	await _click("Níveis5")
 	_check(st.level == 7 and st.skill_points == 16 and perks.points == 62, "níveis exatos com multiplicador")
 	await _click("Voltar")
@@ -101,18 +103,37 @@ func _run() -> void:
 	await _key(KEY_ESCAPE)
 	await _click("Opções")
 	options.change_xp(500)
-	await _click("MoreXP")
+	await _click("Recursos de teste")
+	await _click("more_xp")
 	_check(options.xp_multiplier == 10.0, "limite superior de XP")
 	_check(options.clean_rate(0.75) == 0.75 and options.clean_rate(1.234) == 1.25, "preferência antiga preservada")
-	await _click("Recursos de teste")
-	await _click("Adicionar itens lendários")
+	await _click("Itens lendários")
 	var legendary_ids = root.get_node("ItemDB").legendaries()
 	_check(legendary_ids.size() > 0 and inv.has_item(legendary_ids[0]), "lendários na mochila")
-	await _click("Adicionar itens lendários")
+	await _click("Itens lendários")
 	_check(current_scene.get_node("SaveMenu").find_child("Result", true, false).text == "Lendários  +0", "sem duplicar lendários")
 	await _check_map_preview()
 	print("check_options: %d falha(s)" % failures)
 	quit(1 if failures else 0)
+
+func _check_view(options: Node) -> void:
+	var cam := current_scene.get_node("Player/Camera2D") as Camera2D
+	_check(options.view == 100 and cam.zoom == Vector2(2, 2), "visão normal")
+	await _click("more_view")
+	_check(options.view == 110 and is_equal_approx(cam.zoom.x, 2.0 / 1.1), "visão maior afasta a câmera")
+	for i in 9:
+		await _click("more_view")
+	_check(options.view == 150 and is_equal_approx(cam.zoom.x, 2.0 / 1.5), "limite de afastar")
+	await _shot("visao_150")
+	for i in 12:
+		await _click("less_view")
+	_check(options.view == 70, "limite de aproximar")
+	options.view = 100
+	options.load_preferences()
+	_check(options.view == 70 and is_equal_approx(cam.zoom.x, 2.0 / 0.7), "visão persistente")
+	options.view = 100
+	options.save_preferences()
+	_check(cam.zoom == Vector2(2, 2), "volta ao normal")
 
 func _hold(id: String, seconds: float) -> void:
 	var button := current_scene.get_node("SaveMenu").find_child(id, true, false) as Button
@@ -125,7 +146,6 @@ func _hold(id: String, seconds: float) -> void:
 		await create_timer(seconds if down else 0.05, true, false, true).timeout
 
 func _check_map_preview() -> void:
-	await _key(KEY_ESCAPE) # Recursos de teste → Opções
 	var debug = load("res://scripts/globals/debug_mode.gd")
 	var travel = load("res://scripts/world/travel.gd")
 	var fog := root.get_node("MapFog")
@@ -161,6 +181,7 @@ func _check_map_preview() -> void:
 	await _shot("opcoes_revelar")
 	await _key(KEY_ESCAPE)
 	await _key(KEY_ESCAPE)
+	await _key(KEY_ESCAPE)
 	mini.set_mode(mini.Mode.BIG)
 	await _wait_frames()
 	await _shot("minimapa_revelado")
@@ -186,7 +207,9 @@ func _check_map_preview() -> void:
 	await _wait_frames()
 	await _key(KEY_ESCAPE)
 	await _click("Opções")
+	await _click("Recursos de teste")
 	await _click("RevealMap")
+	await _key(KEY_ESCAPE)
 	await _key(KEY_ESCAPE)
 	await _key(KEY_ESCAPE)
 	map.open()

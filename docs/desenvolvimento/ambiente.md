@@ -58,8 +58,9 @@ Com ele ligado:
 | `F11` | Sobe níveis, com os pontos de cada um |
 | `F12` | Godmode: imortal, recursos infinitos, mata com um golpe. Não vai para o save |
 | Botão direito, `T` ou `Y` no mapa-múndi | Teleporte |
-| **Esc → Opções** | Godmode, mapa revelado e recursos avulsos |
+| **Esc → Opções → Recursos de teste** | Multiplicador de XP, godmode, mapa revelado, mudar o nome e recursos avulsos |
 
+Com `enabled` em `false`, esse submenu some, e com ele o ajuste de XP e a troca de nome.
 Partidas novas começam sem ouro ou pontos extras. O que você conceder entra no save.
 
 > ⚠️ **Antes de distribuir o jogo, troque para `"enabled": false`.**

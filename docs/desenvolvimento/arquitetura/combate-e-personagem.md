@@ -131,7 +131,7 @@ quebra a invisibilidade.
    aplica a base `adventurer` de `classes.json`, `Stats.set_skills`,
    `GameState.set_archetype` (`player_class` = arquétipo, informativo),
    `PerkSystem.reset_state()` e o **kit** (`skill_kits`: a skill mais alta
-   dá `main` + `extra`, a segunda só `extra`). Depois vêm o prólogo e a missão de abertura (bloco `start` do
+   dá `main` + `extra`, a segunda só `extra`). O prólogo passa antes da criação; depois dela vem a missão de abertura (bloco `start` do
    `world_layout.json`).
 4. `PlayerClassDB` (autoload) lê `data/classes.json` (só a base) e
    `data/archetypes.json` (16 perfis: `name`, `description`, `profile`,

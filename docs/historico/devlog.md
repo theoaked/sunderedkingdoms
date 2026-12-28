@@ -2723,3 +2723,14 @@ Regras, arte e cavaleiro em uma frente; construções e tratadores em um agente.
   Antes a missão ficava presa até comprar ou achar outra.
 - **Limites de carga** do `check_pending_v9` subiram com o mapa: volta de masmorra
   0,9 → 1,15 s, primeiro quadro 2,2 → 2,5 s. O custo está espalhado pelos nós.
+
+## Opções, saves e abertura — 2026-12-28
+
+- **Campo de visão** nas opções, de 70% a 150%. Muda só o zoom da câmera do jogador
+  (`GameOptions.camera_zoom`); os encontros de estrada seguem a tela nova.
+- **Dez personagens**, cada um com um save manual e três automáticos. "Salvar" grava
+  direto no espaço do personagem: a escolha de espaço só aparece com a lista cheia.
+- **Save automático** a cada 5 minutos de jogo, fora de combate. Leva cerca de 4 ms.
+- **Apagar** save ou personagem na tela de carregar.
+- **Recursos de teste** recebeu multiplicador de XP, godmode, mapa revelado e nome.
+- **A abertura** passa antes da criação de personagem.

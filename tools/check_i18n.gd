@@ -137,12 +137,27 @@ func _names() -> void:
 	for pair: Array in [["  Ana   Luz ", "Ana Luz"], ["[b]Zé%s{x}[/b]", "bZésxb"], ["D'Ávila-2", "D'Ávila-2"], ["   ", ""], ["Bartolomeu Alexandrino", "Bartolomeu Alexa"]]:
 		_check(state.clean_name(pair[0]) == pair[1], "nome %s vira %s" % [pair, state.clean_name(pair[0])])
 
+func _intro() -> void:
+	var intro := current_scene.get_node("Prologue")
+	for i in intro.PAGES.size():
+		var source: String = intro.PAGES[i].text
+		var caption: String = intro.caption(i)
+		_check(caption != source and caption == table.get(source), "legenda em inglês %d" % (i+1))
+		_check(caption.count("\n") == 1, "duas linhas na legenda %d" % (i+1))
+	_check(intro.DISPLAY.get_string_size(Lang.game_title(), HORIZONTAL_ALIGNMENT_LEFT, -1, 117).x < 1280, "título cabe na abertura")
+	intro._skip = intro.elapsed
+	for i in 120:
+		if current_scene.has_node("ClassSelect"):
+			break
+		await process_frame
+
 func _playing(saves: Node) -> void:
 	var state := root.get_node("GameState")
 	Lang.use("en")
 	current_scene._title()
 	current_scene._launch(0)
 	await _wait(12)
+	await _intro()
 	var creation := current_scene.get_node("ClassSelect")
 	var field: LineEdit = creation.name_field
 	field.open_pad()
@@ -156,14 +171,6 @@ func _playing(saves: Node) -> void:
 	field.close_pad()
 	creation._on_chosen("knight")
 	_check(state.player_name == "Ana", "nome vai para a partida")
-	var intro := current_scene.get_node("Prologue")
-	for i in intro.PAGES.size():
-		var source: String = intro.PAGES[i].text
-		var caption: String = intro.caption(i)
-		_check(caption != source and caption == table.get(source), "legenda em inglês %d" % (i+1))
-		_check(caption.count("\n") == 1, "duas linhas na legenda %d" % (i+1))
-	_check(intro.DISPLAY.get_string_size(Lang.game_title(), HORIZONTAL_ALIGNMENT_LEFT, -1, 117).x < 1280, "título cabe na abertura")
-	intro.finished.emit()
 	for i in 400:
 		if current_scene.get_node("DialoguePanel").visible:
 			break

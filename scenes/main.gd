@@ -58,6 +58,8 @@ func _ready() -> void:
 	# antes de aplicar classe / estado salvo.
 	_menu.name = "SaveMenu"
 	add_child(_menu)
+	if start_slot >= 0:
+		add_child(AutoSave.new())
 	if start_slot > 0 or (start_slot < 0 and SaveSystem.has_save()):
 		call_deferred("_auto_load")
 	else:
@@ -79,10 +81,14 @@ func _auto_load() -> void:
 
 func _show_class_select() -> void:
 	SaveSystem.active_slot = 0
+	get_tree().paused = true
+	if not _opening().is_empty():
+		var intro := (load("res://scenes/ui/prologue.tscn") as PackedScene).instantiate()
+		add_child(intro)
+		await intro.finished
 	var panel := CLASS_SELECT_SCENE.instantiate()
 	panel.character_created.connect(_on_character_created)
 	add_child(panel)
-	get_tree().paused = true
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 
 ## v9: personagem criado com a distribuição `skills` ({skill_id: pontos}).
@@ -92,10 +98,6 @@ func _on_character_created(skills: Dictionary) -> void:
 	if player and player.has_method("start_new_character"):
 		player.start_new_character(skills)
 	var opening := _opening()
-	if not opening.is_empty():
-		var intro := (load("res://scenes/ui/prologue.tscn") as PackedScene).instantiate()
-		add_child(intro)
-		await intro.finished
 	get_tree().paused = false
 	if not opening.is_empty():
 		QuestLog.start_quest(opening.quest)
@@ -112,16 +114,11 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventKey and event.is_action_pressed("ui_cancel"):
 		_menu.open_pause()
 	elif event.is_action_pressed("save_game"):
-		if SaveSystem.active_slot == 0:
-			_menu.open_slots(true)
-		elif SaveSystem.save_game(SaveSystem.active_slot):
-			EventBus.game_saved.emit()
-		else:
-			EventBus.toast_requested.emit(Lang.t("Não foi possível salvar o jogo."))
+		_menu.save_now()
 	elif event.is_action_pressed("load_game"):
 		if SaveSystem.active_slot == 0:
 			_menu.open_slots(false)
-		elif SaveSystem.load_game(SaveSystem.active_slot):
+		elif SaveSystem.reload():
 			EventBus.game_loaded.emit()
 		else:
 			EventBus.toast_requested.emit(Lang.t("Não foi possível carregar a partida."))

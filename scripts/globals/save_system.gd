@@ -22,7 +22,10 @@ extends Node
 
 const SAVE_PATH := SaveLocation.DEFAULT
 const SAVE_FILE_NAME := SaveLocation.FILE_NAME
-const SLOT_COUNT := 3
+## Cada espaço é um personagem: um save manual (`save_slot_N.json`) e até três
+## automáticos (`save_slot_N_auto_1.json` é sempre o mais novo).
+const SLOT_COUNT := 10
+const AUTO_COUNT := 3
 # Zero até o primeiro salvamento de uma partida nova.
 var active_slot := 0
 ## Versões: 1 = até a v5; 2 = v6, com `appearance` (criador de personagem);
@@ -71,20 +74,36 @@ static func resolve_save_path(user_args: PackedStringArray, env_value: String) -
 func is_default_path() -> bool:
 	return save_path == SAVE_PATH
 
-func slot_path(slot: int) -> String:
-	if slot < 1 or slot > SLOT_COUNT:
+## `auto`: 0 = save manual; 1 a AUTO_COUNT = automático, do mais novo ao mais velho.
+func slot_path(slot: int, auto := 0) -> String:
+	if slot < 1 or slot > SLOT_COUNT or auto < 0 or auto > AUTO_COUNT:
 		return ""
-	if slot == 1:
+	if slot == 1 and auto == 0:
 		return save_path
 	# Um --save-path personalizado também isola os espaços adicionais.
 	var base := save_path.get_basename().trim_suffix("_slot_1")
-	return "%s_slot_%d.json" % [base, slot]
+	return "%s_slot_%d%s.json" % [base, slot, "_auto_%d" % auto if auto > 0 else ""]
 
-func has_save(slot := 1) -> bool:
-	return FileAccess.file_exists(slot_path(slot))
+func has_save(slot := 1, auto := 0) -> bool:
+	return FileAccess.file_exists(slot_path(slot, auto))
 
-func read_slot(slot: int) -> Dictionary:
-	var file := FileAccess.open(slot_path(slot), FileAccess.READ)
+## Os saves que existem no espaço (0 = manual, 1 a 3 = automáticos).
+func saves_of(slot: int) -> Array[int]:
+	var out: Array[int] = []
+	for auto in AUTO_COUNT + 1:
+		if has_save(slot, auto):
+			out.append(auto)
+	return out
+
+## Primeiro espaço sem personagem; 0 = lista cheia.
+func free_slot() -> int:
+	for slot in range(1, SLOT_COUNT + 1):
+		if saves_of(slot).is_empty():
+			return slot
+	return 0
+
+func read_slot(slot: int, auto := 0) -> Dictionary:
+	var file := FileAccess.open(slot_path(slot, auto), FileAccess.READ)
 	if not file:
 		return {}
 	var json := JSON.new()
@@ -108,7 +127,25 @@ func delete_save() -> void:
 	if has_save():
 		DirAccess.remove_absolute(ProjectSettings.globalize_path(save_path))
 
-func save_game(slot := 1) -> bool:
+## Apaga um save. O espaço sem nenhum fica livre para outro personagem.
+func erase(slot: int, auto := 0) -> bool:
+	var ok := not has_save(slot, auto) or DirAccess.remove_absolute(ProjectSettings.globalize_path(slot_path(slot, auto))) == OK
+	if slot == active_slot and saves_of(slot).is_empty():
+		active_slot = 0
+	return ok
+
+func erase_character(slot: int) -> bool:
+	var ok := true
+	for auto in saves_of(slot):
+		ok = erase(slot, auto) and ok
+	return ok
+
+## Salva no espaço do personagem, ou no primeiro livre se ele ainda não tem um.
+func autosave() -> bool:
+	var slot := active_slot if active_slot > 0 else free_slot()
+	return slot > 0 and save_game(slot, true)
+
+func save_game(slot := 1, auto := false) -> bool:
 	var path := slot_path(slot)
 	if path.is_empty():
 		return false
@@ -151,11 +188,31 @@ func save_game(slot := 1) -> bool:
 	f.flush()
 	var ok := written and f.get_error() == OK
 	f.close()
+	if ok and auto:
+		path = _shift_autos(slot)
 	if not ok or DirAccess.rename_absolute(temp, path) != OK:
 		DirAccess.remove_absolute(temp)
 		return false
+	# Outro personagem tomou o espaço: os automáticos do antigo não são dele.
+	if not auto and slot != active_slot:
+		for i in range(1, AUTO_COUNT + 1):
+			erase(slot, i)
 	active_slot = slot
 	return true
+
+## Abre lugar para o automático mais novo; com os três ocupados, o mais velho sai.
+func _shift_autos(slot: int) -> String:
+	var gap := 1
+	while gap < AUTO_COUNT and has_save(slot, gap):
+		gap += 1
+	for i in range(gap, 1, -1):
+		DirAccess.rename_absolute(slot_path(slot, i - 1), slot_path(slot, i))
+	return slot_path(slot, 1)
+
+## F9: o save manual do personagem ou, sem ele, o automático mais novo.
+func reload() -> bool:
+	var found := saves_of(active_slot)
+	return not found.is_empty() and restore_game(read_slot(active_slot, found[0]), active_slot)
 
 func load_game(slot := 1) -> bool:
 	return restore_game(read_slot(slot), slot)

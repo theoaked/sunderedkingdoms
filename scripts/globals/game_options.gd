@@ -8,10 +8,16 @@ const XP_STEP := 0.05
 const XP_MIN := 0.05
 const XP_MAX := 10.0
 const DEFAULT_XP := 0.25
+## Campo de visão: quanto do mapa cabe na tela, em % do normal.
+const VIEW_STEP := 10
+const VIEW_MIN := 70
+const VIEW_MAX := 150
+const BASE_ZOOM := 2.0
 const DEFAULT_VOLUMES := {"master": 80, "effects": 85, "interface": 65, "ambience": 60}
 var volumes := DEFAULT_VOLUMES.duplicate()
 var xp_multiplier := DEFAULT_XP
 var show_crosshair := true
+var view := 100
 ## Idioma dos textos ("pt" ou "en"). Quem traduz é `Lang`.
 var language := Lang.DEFAULT
 var path := "user://options.cfg"
@@ -28,6 +34,8 @@ func load_preferences() -> void:
 	var rate = config.get_value("game", "xp_multiplier", DEFAULT_XP)
 	xp_multiplier = clean_rate(rate) if rate is float or rate is int else DEFAULT_XP
 	show_crosshair = config.get_value("game", "show_crosshair", true) != false
+	var saved_view: Variant = config.get_value("game", "view", 100)
+	view = clean_view(saved_view) if saved_view is int else 100
 	var saved_language: Variant = config.get_value("game", "language", Lang.DEFAULT)
 	language = saved_language if saved_language is String and Lang.NAMES.has(saved_language) else Lang.DEFAULT
 	for key in DEFAULT_VOLUMES:
@@ -40,6 +48,7 @@ func save_preferences() -> bool:
 	var config := ConfigFile.new()
 	config.set_value("game", "xp_multiplier", xp_multiplier)
 	config.set_value("game", "show_crosshair", show_crosshair)
+	config.set_value("game", "view", view)
 	config.set_value("game", "language", language)
 	for key in volumes:
 		config.set_value("audio", key, volumes[key])
@@ -52,6 +61,15 @@ static func clean_rate(rate: float) -> float:
 
 func change_xp(steps: int) -> void:
 	xp_multiplier = clean_rate(xp_multiplier + steps * XP_STEP)
+
+static func clean_view(percent: int) -> int:
+	return clampi(roundi(percent / float(VIEW_STEP)) * VIEW_STEP, VIEW_MIN, VIEW_MAX)
+
+func change_view(steps: int) -> void:
+	view = clean_view(view + steps * VIEW_STEP)
+
+func camera_zoom() -> Vector2:
+	return Vector2.ONE * BASE_ZOOM * 100.0 / view
 
 func rate_label() -> String:
 	return "%d%%" % roundi(xp_multiplier * 100)

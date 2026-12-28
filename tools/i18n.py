@@ -42,7 +42,7 @@ def data_strings():
 STRING = re.compile(r'&?"((?:[^"\\]|\\.)*)"')
 SILENT = re.compile(r"\b(push_error|push_warning|print|printerr|assert|print_debug)\(")
 # Texto logo depois disto é caminho ou nome de nó, não texto de tela.
-NODE = re.compile(r"(\b(preload|load|get_node|get_node_or_null|has_node|find_child|node_name|is_class|has_signal|has_meta|get_meta|set_meta)\(|\bname = )$")
+NODE = re.compile(r"(\b(preload|load|get_node|get_node_or_null|has_node|find_child|node_name|is_class|has_signal|has_meta|get_meta|set_meta|_set_text)\(|\bname = )$")
 
 
 def unescape(s):

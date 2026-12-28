@@ -139,6 +139,8 @@ var recall: Recall
 
 func _ready() -> void:
 	add_to_group("player")
+	GameOptions.changed.connect(_fit_camera)
+	_fit_camera()
 	_mover = GridMover.new(self)
 	var visual := get_node_or_null("Visual")
 	if visual and visual.has_signal("gait_frame"):
@@ -883,6 +885,11 @@ func _on_died() -> void:
 		screen.open()
 	else:
 		revive_at(_spawn_position)
+
+func _fit_camera() -> void:
+	var cam := get_node_or_null("Camera2D") as Camera2D
+	if cam:
+		cam.zoom = GameOptions.camera_zoom()
 
 ## Partida nova fora do PlayerSpawn da cena (main.gd): já nasce em `cell`.
 func begin_at(cell: Vector2i) -> void:

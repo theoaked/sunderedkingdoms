@@ -58,6 +58,7 @@ func _run() -> void:
 	await _key(KEY_ESCAPE)
 	await _key(KEY_ENTER)
 	await _wait_frames()
+	await _skip_intro()
 	current_scene.get_node("ClassSelect")._on_chosen("knight")
 	await _key(KEY_ESCAPE)
 	await _wait_frames(85)
