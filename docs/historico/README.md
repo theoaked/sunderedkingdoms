@@ -5,6 +5,7 @@ são os da época. Para o estado atual, volte à [documentação](../README.md).
 
 - [Devlog](devlog.md): o que mudou em cada rodada e por quê. É o único que continua
   recebendo entradas.
+- [Notas da v9.1.0](release_v9.1.0.md): texto pronto para colar na release.
 
 Ao ler um registro antigo, `docs/adding_content.md` virou
 [desenvolvimento/conteudo](../desenvolvimento/conteudo/README.md), `docs/architecture.md` virou
