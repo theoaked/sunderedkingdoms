@@ -2734,3 +2734,5 @@ Regras, arte e cavaleiro em uma frente; construções e tratadores em um agente.
 - **Apagar** save ou personagem na tela de carregar.
 - **Recursos de teste** recebeu multiplicador de XP, godmode, mapa revelado e nome.
 - **A abertura** passa antes da criação de personagem.
+- **Portão solto na muralha**: o portão de madeira das missões e o remate da ponta do
+  muro tinham o mesmo nome (`gate`). O remate agora é `wall_end`.

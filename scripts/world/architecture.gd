@@ -7,7 +7,9 @@ const Relics := preload("res://scripts/world/prop_art.gd")
 const MATERIALS := ["forest", "desert", "snow", "plains", "ruin",
 	"crypt", "cave", "dg_raizes", "dg_mina", "dg_catacumbas", "dg_forte", "dg_farol",
 	"dg_tumba", "dg_ninho", "dg_cripta_gelo", "dg_wyrm", "dg_coracao", "dg_abismo"]
-const ITEMS := ["gate", "entry", "stairs", "well", "fountain", "market_stall", "forge", "statue",
+## "wall_end", "gate_e" e "gate_s" rematam as pontas da muralha. "gate" é o portão
+## de madeira de prop_art.gd: nome repetido lá troca o desenho daqui.
+const ITEMS := ["wall_end", "entry", "stairs", "well", "fountain", "market_stall", "forge", "statue",
 	"crate", "barrel", "chest", "signpost", "tribal_tent", "tribal_totem", "campfire", "torch",
 	"gate_e", "gate_s", "chest_open", "merlon",
 	"market_armas", "market_armaduras", "market_pocoes", "market_magia", "market_guilda", "market_banco"]

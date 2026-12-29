@@ -653,7 +653,7 @@ func _draw_row(row: Node2D) -> void:
 				for shift in [0, 16]:
 					Art.draw_item(row, Vector2(cell * 32) + axis * shift, "merlon", _walls[cell])
 			if mask in [1,2,4,8] and _walls[cell] != 4:
-				var tower := "gate_e" if mask == 2 else "gate_s" if mask == 4 else "gate"
+				var tower := "gate_e" if mask == 2 else "gate_s" if mask == 4 else "wall_end"
 				Art.draw_item(row, Vector2(cell * 32), tower, _walls[cell])
 				if mask in [2,4]:
 					var side := Vector2.RIGHT if mask == 2 else Vector2.DOWN

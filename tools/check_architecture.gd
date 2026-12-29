@@ -33,6 +33,8 @@ func _check_maps() -> void:
 	camera.make_current()
 	var Art := load("res://scripts/world/architecture.gd")
 	var ids: Array = Art.MATERIALS.slice(5)
+	for key in ["wall_end", "gate_e", "gate_s", "merlon"]:
+		check(Art.ITEMS.has(key) and Art.Relics.texture(key) == null, "Peça da muralha trocada por objeto: " + key)
 	check(Art.PROPS.get_size() == Vector2(Art.ITEMS.size(),Art.MATERIALS.size()) * 64, "Dimensões da mobília")
 	check(Art.WALLS.get_size() == Vector2(32,15+ids.size()) * 32, "Dimensões das paredes")
 	# O recorte opaco avança sobre os pés do personagem, nunca sobre o centro.
