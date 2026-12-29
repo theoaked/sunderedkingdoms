@@ -10,12 +10,16 @@ extends RefCounted
 ## quebra leva um golpe extra de `bonus_pct` (+ `stealth_bonus_pct`) do dano
 ## × poder da skill (número de crítico).
 ##
+## As poções de invisibilidade (`use_effect.invisible`, em segundos) usam este
+## mesmo efeito por `drink`. Um efeito novo nunca encurta o que já corre.
+##
 ## Outras habilidades podem perguntar `is_invisible(node)` (Golpe pelas
 ## Costas usa).
 
 const U := preload("res://scripts/abilities/ability_util.gd")
 const NODE_NAME := "V9Stealth"
 const META := "v9_invisible"
+const BASE_SPELL := "thief_vanish"
 
 static func is_invisible(node: Node) -> bool:
 	return is_instance_valid(node) and node.has_meta(META)
@@ -26,6 +30,9 @@ static func cast(caster: Node, spell: Dictionary, stats: Stats, _dir: Vector2, _
 	var bonus := (float(spell.get("bonus_pct", 0.6)) + U.mod(stats, "stealth_bonus_pct")) * U.power(stats, spell)
 	var old := caster.get_node_or_null(NODE_NAME)
 	if old:
+		duration = maxf(duration, float(old.get("left")))
+		speed_pct = maxf(speed_pct, float(old.get("speed_pct")))
+		bonus = maxf(bonus, float(old.get("bonus_pct")))
 		old.call("end", false)
 		caster.remove_child(old)
 	var node := Stealth.new()
@@ -38,6 +45,23 @@ static func cast(caster: Node, spell: Dictionary, stats: Stats, _dir: Vector2, _
 	VFX.spawn("vanish_puff", (caster as Node2D).global_position)
 	U.toast(spell, duration)
 
+## Poção: o efeito de Sumir com a duração do frasco (os talentos de
+## furtividade somam). false, sem gastar, se o que já corre dura mais.
+static func drink(caster: Node, item: Dictionary, stats: Stats) -> bool:
+	var spell := SpellDB.get_spell(BASE_SPELL).duplicate()
+	spell["name"] = item.get("name", "")
+	spell["duration"] = float((item.get("use_effect", {}) as Dictionary).get("invisible", 0.0))
+	if time_left(caster) >= float(spell["duration"]) + U.mod(stats, "stealth_duration"):
+		EventBus.toast_requested.emit(Lang.t("Você já está invisível por mais tempo do que esta poção dura."))
+		return false
+	cast(caster, spell, stats, Vector2.ZERO, Vector2.ZERO)
+	return true
+
+## Segundos de invisibilidade que restam (0 = visível).
+static func time_left(node: Node) -> float:
+	var s := node.get_node_or_null(NODE_NAME) if is_instance_valid(node) else null
+	return float(s.get("left")) if s else 0.0
+
 ## Quebra a invisibilidade do nó (se houver) sem bônus.
 static func reveal(node: Node) -> void:
 	var s := node.get_node_or_null(NODE_NAME) if is_instance_valid(node) else null
@@ -45,6 +69,7 @@ static func reveal(node: Node) -> void:
 		s.call("end", true)
 
 class Stealth extends Node:
+	const WATCH_EVERY := 0.2
 	var left: float = 0.0
 	var speed_pct: float = 0.0
 	var bonus_pct: float = 0.0
@@ -54,6 +79,8 @@ class Stealth extends Node:
 	var _old_alpha := 1.0
 	var _armed := false
 	var _connected: Array = []
+	var _watched := {}
+	var _next_watch := WATCH_EVERY
 
 	func _ready() -> void:
 		var owner_node := get_parent()
@@ -68,19 +95,35 @@ class Stealth extends Node:
 		# O spell_cast desta própria conjuração chega logo depois: só arma
 		# a quebra-por-magia no próximo frame.
 		EventBus.spell_cast.connect(_on_spell_cast)
+		var stats := owner_node.get_node_or_null("Stats") as Stats
+		if stats:
+			stats.died.connect(end.bind(false))
+		_watch_enemies()
+		_arm.call_deferred()
+
+	## Liga o "causar dano revela" a quem ainda não está ligado. Roda de novo
+	## durante o efeito: com 40 s de poção nascem mobs e troca-se de mapa.
+	func _watch_enemies() -> void:
 		for e in get_tree().get_nodes_in_group("enemy"):
+			var id := e.get_instance_id()
+			if _watched.has(id):
+				continue
 			var st := e.get_node_or_null("Stats") as Stats
 			if st:
+				_watched[id] = true
 				var c := _on_enemy_damaged.bind(e)
 				st.damaged.connect(c)
 				_connected.append([st, c])
-		_arm.call_deferred()
 
 	func _arm() -> void:
 		_armed = true
 
 	func _process(delta: float) -> void:
 		left -= delta
+		_next_watch -= delta
+		if _next_watch <= 0.0:
+			_next_watch = WATCH_EVERY
+			_watch_enemies()
 		var v := get_parent().get_node_or_null("Visual") as CanvasItem
 		if v and v.modulate.a > 0.4:
 			v.modulate.a = 0.35  # flash de dano/tint repõe o alfa

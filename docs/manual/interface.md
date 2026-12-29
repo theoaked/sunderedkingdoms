@@ -48,7 +48,8 @@ Seta branca = você. Pontos vermelhos = criaturas, prateados = elites, dourados 
 | Escudo | Armaduras | Barraca | Loja geral |
 | Frasco | Poções | | |
 
-- **`!` amarelo** = missão disponível. **`?` verde** = alguém a quem falar ou entregar.
+- **`!` roxo** = missão da [história principal](missoes.md#a-história), das que levam a um
+  final. **`!` ciano** = a estrela caída. **`!` amarelo** = as demais missões disponíveis. **`?` verde** = alguém a quem falar ou entregar.
 - **Losango** na cor da missão = objetivo. Fora da área visível, vira uma seta na borda.
 - **Alfinete vermelho** = o marcador que você pôs no mapa-múndi.
 

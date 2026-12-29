@@ -112,6 +112,10 @@ ou vila, nem com a sua vida abaixo da metade.
 y negativo. O nível vai da entrada às partes fundas. Os dez finais das cortes e guildas
 têm [masmorras próprias](missoes.md#a-história).
 
+**Masmorra limpa fica limpa.** Criaturas e chefes não voltam com você lá dentro, nem ao sair e
+entrar. Cada um volta **dois dias do jogo** depois de cair (48 minutos de partida; dormir e
+viajar também contam). O baú da sala do chefe abre uma vez só.
+
 - O chefe fica na última sala, com um baú e uma escada de saída.
 - Com pouca vida ele entra em **fúria**, e chama lacaios enquanto você está perto.
 - Morrer lá dentro leva você ao lugar conhecido mais próximo da entrada.

@@ -114,8 +114,9 @@ velocity = mover.velocity()              # só pro Visual animar o walk
    `EventBus.map_changed(map_id)` — que faz o `Grid` recalcular o mapa
    (walkability/A*; ocupação zerada) e o Player chamar `grid_sync()`
    (centraliza no tile livre mais próximo do spawn point e reserva).
-4. Fade-in. Como o mapa é recriado, **mobs e chefe renascem** ao entrar de
-   novo — é assim que o chefe "respawna ao reentrar".
+4. Fade-in. O mapa é recriado: os mobs renascem ao entrar de novo, menos os
+   que têm prazo em `pending_respawns`. Nas masmorras (`is_dungeon`) o prazo é
+   de dois dias do jogo, vale para o chefe e só é conferido na montagem do mapa.
 5. Morte e renascimento: ver [Vida no mundo](vida-no-mundo.md).
 6. `MapExit` cujo `target_map` não está em
    `WorldManager.MAPS` (`has_map` falso) desenha grades e só mostra o

@@ -133,3 +133,18 @@ o item, ele volta ao sorteio.
 | Vigor | +60 de vigor | 35 |
 
 Outras poções, vendidas nas lojas regionais, restauram mais de um recurso.
+
+### Invisibilidade
+
+| Poção | Duração | Preço | Onde comprar |
+|---|---|---|---|
+| Invisibilidade Pequena | 10 s | 90 | Bastião, Altarrubra, Porto Bruma, Solmorto |
+| Invisibilidade | 20 s | 200 | Altarrubra, Porto Bruma, Solmorto, Fortefrio |
+| Invisibilidade Grande | 40 s | 450 | Solmorto, Fortefrio |
+
+- É o mesmo efeito de **Sumir**: os inimigos perdem você de vista e você anda 15%
+  mais rápido.
+- Atacar ou usar outra habilidade revela. O primeiro acerto causa 60% a mais.
+- Qualquer personagem pode beber. Os talentos de Furtividade aumentam a duração.
+- Um frasco menor não encurta o efeito que já corre, e não é gasto.
+- Não aparece sozinha nos atalhos: escolha a poção no inventário.

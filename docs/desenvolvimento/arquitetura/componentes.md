@@ -172,7 +172,8 @@ pai.
 - **`NameplateLayer`** (`scenes/ui/nameplate_layer.gd`) — `Control` dentro
   do HUD. Observa `SceneTree.node_added` e, para cada nó do grupo `enemy`,
   cria uma `Nameplate` **em runtime** (nenhuma edição em enemy.tscn/enemy.gd).
-  Também desenha "!"/"?" sobre NPCs (`npc_quest_icon(npc_id)`) e expõe
+  Também desenha "!"/"?" sobre NPCs (`npc_quest_icon(npc_id)`; roxo ou
+  ciano conforme `npc_story(npc_id)`) e expõe
   `get_engaged_boss()` (chefe perto/ferido → barra do chefe).
 - **`Nameplate`** (`scenes/ui/nameplate.gd`) — nome + "Nv X" + vida + rank,
   em espaço de tela (texto nítido com o zoom da câmera). Cor por diferença
@@ -251,7 +252,8 @@ pai.
   (`size`, centro = posição), grupo `safe_zone`; `contains(point)`.
 - **`EnemySpawner`** (`scripts/world/enemy_spawner.gd`) — mantém 1 mob
   vivo. `respawn_delay < 0` = automático pelo rank/level (normal 20 a
-  40 s; elite 60 s; boss 600 s). O prazo de normal/elite conta da morte e
+  40 s; elite 60 s; boss 600 s). Em masmorra, `DUNGEON_RESPAWN` (dois dias do
+  jogo) para todos, chefe incluído, e nunca com o player dentro. O prazo conta da morte e
   fica em `WorldManager.pending_respawns` (chave `mapa:mob@x,y`, relógio
   `play_time`), por isso vale entre mapas e vai no save. Ao renascer, o mob
   aparece a pelo menos `RESPAWN_CLEARANCE` células do player ou espera.

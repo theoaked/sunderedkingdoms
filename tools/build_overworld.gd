@@ -342,6 +342,8 @@ func _run() -> int:
 	# Vêm depois dos sorteios: o resto do mundo não sai do lugar.
 	_expand_south()
 	_step("bairro do sul e mobília")
+	_space_trees()
+	_step("árvores espaçadas")
 	_compute_blend()
 	_place_npcs()
 	_step("npcs (%d)" % _npcs.size())
@@ -1678,6 +1680,51 @@ func _decorate() -> void:
 					_obj[i] = _c("snow_rock")
 				elif r < sd + 0.02:
 					_obj[i] = _c("ice_crystal")
+
+## Abre passagem na mata: entre uma árvore e qualquer outro obstáculo natural
+## sobram pelo menos TREE_GAP células livres. O sorteio da decoração continua
+## fechado (as criaturas são postas com ele) e aqui só se tira árvore, então
+## nada mais no mundo sai do lugar. Jardins, vilas e acampamentos não contam.
+const TREE_GAP := 2
+const TREES := ["tree_0", "tree_1", "tall_tree_0", "tall_tree_1", "pine_snow_0", "pine_snow_1", "dead_tree", "stump"]
+
+func _space_trees() -> void:
+	var codes := {}
+	for tile_name: String in TREES:
+		codes[_c(tile_name)] = true
+	var trees: Array[int] = []
+	var taken := PackedByteArray()
+	taken.resize(W * H)
+	for i in W * H:
+		if _obj[i] < 0:
+			continue
+		if codes.has(_obj[i]) and (_foot[i] == 0 or _patch.has(_cell(i))):
+			trees.append(i)
+		elif _foot[i] == 0 and _blocked_code(_obj[i]):
+			taken[i] = 1
+	# Varrer em linha deixaria as árvores em fileiras. A ordem sorteada depende
+	# só da célula: mexer num canto do mapa não troca a mata do resto.
+	var order := {}
+	for i in trees:
+		order[i] = rand_from_seed(int(_layout.get("seed", 20261222)) + i * 7919)[0]
+	trees.sort_custom(func(a: int, b: int) -> bool: return order[a] < order[b] if order[a] != order[b] else a < b)
+	var kept := 0
+	for i in trees:
+		if _tree_fits(i, taken):
+			taken[i] = 1
+			kept += 1
+		else:
+			_obj[i] = -1
+	print("  árvores: %d de %d ficaram" % [kept, trees.size()])
+
+func _tree_fits(i: int, taken: PackedByteArray) -> bool:
+	var u := i % W
+	var v := i / W
+	for y in range(maxi(0, v - TREE_GAP), mini(H, v + TREE_GAP + 1)):
+		for x in range(maxi(0, u - TREE_GAP), mini(W, u + TREE_GAP + 1)):
+			if taken[y * W + x] != 0:
+				return false
+	return true
 
 ## Marcos do espaço selvagem: um candidato por bloco de LANDMARK_CHUNK, só
 ## em terreno livre e longe de estruturas. Usa um RNG próprio (seed + 13),

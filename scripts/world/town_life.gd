@@ -50,14 +50,14 @@ func _quartermaster(place: Dictionary, host: Dictionary, guild: bool) -> void:
 	cell += Vector2i.RIGHT if guild else Vector2i(3, 2)
 	var npc := PERSON.instantiate() as NPC
 	npc.npc_id = "rank_" + host.id
-	npc.npc_name = Lang.t("Intendente da guilda") if guild else Lang.t("Intendente da corte")
+	npc.npc_name = host.quartermaster
 	npc.shop_id = npc.npc_id
 	npc.dialogue_id = npc.npc_id
 	npc.position = Grid.cell_to_world(cell)
 	add_child(npc)
 	if guild:
 		# Na guilda os dois balcões dividem a mesma parede de três células.
-		npc.name_label.text = Lang.t("Intendente")
+		npc.name_label.text = npc.npc_name.get_slice(" ", 1)
 		npc.name_label.position.x += 25
 
 func _honor_guard(place: Dictionary, throne: Array) -> void:

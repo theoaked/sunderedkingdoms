@@ -2736,3 +2736,63 @@ Regras, arte e cavaleiro em uma frente; construções e tratadores em um agente.
 - **A abertura** passa antes da criação de personagem.
 - **Portão solto na muralha**: o portão de madeira das missões e o remate da ponta do
   muro tinham o mesmo nome (`gate`). O remate agora é `wall_end`.
+
+## Marcadores, história principal e masmorras — 2026-12-29
+
+- **Etapas em ordem sem marcador**: o mapa mostrava sempre uma área fixa no primeiro
+  ponto, para não entregar a ordem. Com pontos espalhados (as três runas ficam a mais de
+  cem células uma da outra) os outros nunca apareciam. Agora o marcador segue a sequência;
+  quando tudo fica perto, uma área cobre o conjunto e o enigma continua. Das 25 etapas em ordem, 14 eram
+  espalhadas.
+- **Entrega sem o item na mochila** ficava sem marcador: aponta para quem recebe.
+- **Masmorra não repõe com o jogador dentro.** Cada criatura volta dois dias do jogo
+  depois de cair, chefe incluído. Antes o chefe voltava a cada entrada. Os baús já abriam
+  uma vez só por save e continuam assim.
+- **Aviso no marcador** quando o chefe da missão ainda não voltou, para a espera não
+  parecer defeito.
+- **"!" roxo** para a história principal, calculada a partir dos doze finais (`ending`)
+  e do que cada um exige antes: 92 missões. A estrela caída (12 delas, com **Três runas
+  mudas**) tem cor própria, ciano.
+
+## Poções de invisibilidade — 2026-12-29
+
+- **Três frascos**: 10, 20 e 40 s, por 90, 200 e 450 de ouro. À venda no curandeiro do
+  Bastião, na botica de Altarrubra, nas ervas de Porto Bruma, na alquimia de Solmorto e
+  na loja de poções de Fortefrio.
+- **Mesmo efeito de Sumir** (`invisibility.gd`), pedido pelo `use_effect.invisible`.
+- **Mob que nascia durante o efeito** podia ser atacado sem revelar o jogador. Em 6 s
+  quase não acontecia; em 40 s, sim. Agora a lista de inimigos é revista a cada 0,2 s.
+- **Um efeito novo nunca encurta o que já corre**, seja poção ou habilidade. Morrer encerra.
+- **Coluna de venda**: a quantidade passou para a linha do preço; nomes compridos a cortavam.
+- **Ícones** por código (`tools/build_invisibility_icons.py`), a partir dos frascos comuns.
+
+## Montaria de Nico, mata aberta e nomes no mapa — 2026-12-29
+
+- **O cavalo que sobrou** (`inicio_montaria`): no meio da carta de Lenhafria, Nico pede um
+  favor em troca do **Soneca**, uma montaria de 30%. As direções para o Bastião vêm na
+  entrega, e a carta segue como antes. A etapa que espera é um `event` do tipo `quest`.
+- **Mata mais aberta**: pelo menos duas células livres entre uma árvore e o próximo
+  obstáculo (`TREE_GAP`). Das 45 mil árvores do mundo ficaram 13 mil. É o último passo
+  do gerador, então criaturas, estradas e construções ficaram onde estavam.
+- **Nomes das regiões** no mapa ao lado das capitais: Ermos Gelados ao sul de Fortefrio,
+  Floresta Sombria a sudeste do Bastião, Deserto Rubro a leste de Solmorto e Planícies de
+  Cinza a leste de Altarrubra. A cratera virou só **Cataclismo**, com o nome no meio dela.
+
+## A história começa na carroça, e todos com nome — 2026-12-29
+
+- **História principal desde O eixo partido**: a linha ciana passa por Dentes na carga, A
+  carta de Lenhafria e O cavalo que sobrou até Três runas mudas (`requires: inicio_carta`).
+  `QuestDB` também marca a missão que uma etapa `quest` espera.
+- **A carta** agora termina com o Mestre Arcano Merrick: o Guarda Edmund fica com as páginas
+  dos ratos e manda a da pedra que zumbe para ele, que oferece as runas na mesma conversa.
+- **Nome para quem dá missão ou vende**: moradores do Bastião, armaduras, itens mágicos,
+  mestres de guilda, os dez intendentes (`quartermaster` em `data/world_layout.json`), um
+  Guarda do Sol e o mercador das estradas. Lista em `docs/lore/nomes_personagens.md`.
+
+## Atualização automática — 2026-12-29
+
+- **Iniciador** em `launcher/`: `Sundered_Kingdoms.bat` e `.sh` consultam a última release do
+  GitHub, baixam o executável do sistema, conferem o SHA-256 e abrem o jogo. Substitui o
+  script por versão (`Linux_Sundered_Kingdoms_v9.sh`), que obrigava a refazer o atalho da Steam.
+- `tools/check_launcher.py` testa os dois contra um servidor local: primeira vez, versão nova,
+  arquivo com defeito, queda no meio, sem internet e janela de progresso pela Steam.

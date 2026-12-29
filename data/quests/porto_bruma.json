@@ -291,6 +291,7 @@
 			{
 				"type": "use",
 				"kind": "satchel",
+				"pickup": true,
 				"verb": "Recolher",
 				"text": "Recolha os pedaços da coroa no Farol Afogado",
 				"points": [
@@ -377,7 +378,7 @@
 		"name": "Redes ao mar",
 		"description": "Solte as cinco redes presas ao longo da costa.",
 		"giver_npc_id": "market_guilda_porto_bruma",
-		"return_to": "Guilda, Porto da Bruma",
+		"return_to": "Mestre Morgan, Porto da Bruma",
 		"requires": "market_guilda_porto_bruma_2",
 		"offer": [
 			"O pessoal largou as redes quando o farol mentiu. Agora estão presas nas pedras, pescando nada para ninguém.",
@@ -451,7 +452,7 @@
 		"name": "Carga viva",
 		"description": "Escolte Maren, a navegadora, da estrada da Cruz até o porto.",
 		"giver_npc_id": "market_guilda_porto_bruma",
-		"return_to": "Guilda, Porto da Bruma",
+		"return_to": "Mestre Morgan, Porto da Bruma",
 		"requires": "market_guilda_porto_bruma_3",
 		"offer": [
 			"A Maren conhece os recifes de cor. Sem ela, nem com farol a gente sai para o norte. Vem a pé pela estrada da Cruz das Viúvas.",
@@ -511,7 +512,7 @@
 		"name": "O troll do pedágio",
 		"description": "Expulse o troll que cobra pedágio na estrada ao norte do porto.",
 		"giver_npc_id": "market_guilda_porto_bruma",
-		"return_to": "Guilda, Porto da Bruma",
+		"return_to": "Mestre Morgan, Porto da Bruma",
 		"requires": "market_guilda_porto_bruma_4",
 		"offer": [
 			"Um troll descobriu o que é pedágio. Alguém ensinou a palavra a ele, e eu quero saber quem.",
@@ -553,7 +554,7 @@
 		"name": "Noite de desembarque",
 		"description": "Defenda a praia do sul contra o desembarque dos saqueadores.",
 		"giver_npc_id": "market_guilda_porto_bruma",
-		"return_to": "Guilda, Porto da Bruma",
+		"return_to": "Mestre Morgan, Porto da Bruma",
 		"requires": "market_guilda_porto_bruma_5",
 		"offer": [
 			"A Capitã Hooke tem irmãs. Três, para ser exato, e vêm juntas buscar a parte da família.",
@@ -695,6 +696,7 @@
 			{
 				"type": "use",
 				"kind": "herbs",
+				"pickup": true,
 				"verb": "Colher",
 				"text": "Colha algas-de-lanterna",
 				"points": [
@@ -1097,6 +1099,7 @@
 			{
 				"type": "use",
 				"kind": "wreck",
+				"pickup": true,
 				"verb": "Recolher",
 				"text": "Recolha madeira de naufrágio",
 				"points": [

@@ -41,7 +41,7 @@
 		}
 	},
 	"merchant": {
-		"place": "road", "name": "Mercador ambulante", "bed": true,
+		"place": "road", "name": "Mercador Quill", "bed": true,
 		"weight": {"manha": 11, "tarde": 8, "noite": 0},
 		"text": {
 			"hail": ["Mercadoria de longe! Preço de perto!", "Panela, poção e pano, freguês!"],

@@ -10,6 +10,9 @@ class_name QuestTarget
 ##                               (ver "Grupos de caça" abaixo);
 ##  - objetivo `collect`       → item no chão com `item_id` alvo OU spawner
 ##                               de mob que dropa o item (o mais próximo);
+##  - etapa `use` em ordem      → pontos juntos: uma área com todos eles;
+##                               espalhados: o próximo da sequência;
+##  - masmorra sem mais alvos  → a saída, se a espécie também vive fora;
 ##  - etapa `event`            → o NPC `target`, a caça de `mob` ou a célula
 ##                               `cell` da etapa, se houver um deles;
 ##  - alvo em outro mapa       → `MapExit` (grupo "map_exit") cujo
@@ -122,18 +125,36 @@ static func find_target(tree: SceneTree, quest_id: String, from: Vector2) -> Dic
 				found = _nearest(from, spawners_of(tree, target), "spawner")
 			else:
 				found = _hunt(tree, quest_id, target, from)
+				# Masmorra limpa: os alvos que restam estão lá fora.
+				if int(found.get("available", 1)) == 0 and cur_map != HOME_MAP and marker_map != cur_map:
+					found = {}
 			if found.is_empty():
 				found = _nearest(from, _enemies_of(tree, target), "enemy")
 		"collect":
 			var items := _nearest(from, _ground_items(tree, target), "item")
-			var spawners := _nearest(from, _spawners_for(tree, func(mob_id: String) -> bool: return _drops_item(mob_id, target)), "spawner")
-			found = _closer(from, items, spawners)
+			var droppers := _spawners_for(tree, func(mob_id: String) -> bool: return _drops_item(mob_id, target))
+			if cur_map != HOME_MAP and marker_map != cur_map:
+				droppers = droppers.filter(func(sp: Node) -> bool: return sp.availability()["state"] != "waiting")
+			found = _closer(from, items, _nearest(from, droppers, "spawner"))
+	# Item da entrega sem origem no mapa (carta perdida): quem recebe orienta.
+	if found.is_empty() and obj.get("type") == "deliver":
+		found = _npc(tree, String(obj.get("target", "")))
 	if found.is_empty() and cur_map != HOME_MAP and marker_map != cur_map:
 		found = _exit_to(tree, HOME_MAP, from)
 	return found
 
 ## Etapas com lugar marcado: `pos` no centro e `radius` quando é uma área.
 const PLACE_STEPS := ["visit", "use", "defend", "escort", "bounty", "boss", "decide"]
+## Pontos em ordem que cabem neste raio (células) viram uma área só. Mais
+## espalhados que isso, a área não ajuda a achar nenhum.
+const PUZZLE_RADIUS := 12.0
+
+## Área que cobre todos os pontos de uma etapa `use`: {cell, radius}.
+static func _points_area(points: Array) -> Dictionary:
+	var box := Rect2(Vector2(QuestWorld.cell_of(points[0])), Vector2.ZERO)
+	for p: Dictionary in points:
+		box = box.expand(Vector2(QuestWorld.cell_of(p)))
+	return {"cell": Vector2i(box.get_center().round()), "radius": box.size.length() / 2.0 + 3.0}
 
 static func _place(tree: SceneTree, quest_id: String, step: Dictionary, from: Vector2) -> Dictionary:
 	var cell := Vector2i.ZERO
@@ -141,16 +162,22 @@ static func _place(tree: SceneTree, quest_id: String, step: Dictionary, from: Ve
 	match String(step.type):
 		"use":
 			var used := QuestLog.used_points(quest_id)
-			var best := INF
-			for i: int in step.points.size():
-				var c := QuestWorld.cell_of(step.points[i])
-				var d := from.distance_squared_to(Grid.cell_to_world(c))
-				# Em ordem secreta, o mapa mostra só o conjunto.
-				if (step.get("ordered", false) and i == 0) or (not step.get("ordered", false) and not i in used and d < best):
-					best = d
-					cell = c
 			if step.get("ordered", false):
-				radius = 9.0
+				var area := _points_area(step.points)
+				if area.radius <= PUZZLE_RADIUS:
+					# Tudo no mesmo lugar: o mapa mostra o conjunto, sem dar a ordem.
+					cell = area.cell
+					radius = area.radius
+				else:
+					cell = QuestWorld.cell_of(step.points[mini(used.size(), step.points.size() - 1)])
+			else:
+				var best := INF
+				for i: int in step.points.size():
+					var c := QuestWorld.cell_of(step.points[i])
+					var d := from.distance_squared_to(Grid.cell_to_world(c))
+					if not i in used and d < best:
+						best = d
+						cell = c
 		"escort":
 			cell = QuestWorld.cell_of(step, "to" if QuestWorld.escort_running(tree, quest_id) else "cell")
 		"bounty", "boss":
@@ -496,6 +523,8 @@ static func tracked_markers(tree: SceneTree, from: Vector2) -> Array:
 		m["focused"] = i == 0
 		m["label"] = describe(ids[i], m)
 		m["notice"] = respawn_notice(m)
+		if m["notice"].is_empty():
+			m["notice"] = _dungeon_notice(ids[i])
 		m["stack"] = 0
 		if m.has("group"):
 			m["stack"] = int(used.get(m["group"], 0))
@@ -521,7 +550,22 @@ static func describe(quest_id: String, m: Dictionary) -> String:
 static func respawn_notice(m: Dictionary) -> String:
 	if not m.has("group") or int(m["available"]) > 0:
 		return ""
-	var left := float(m["next_respawn"])
+	return _wait_text(float(m["next_respawn"]))
+
+## Chefe de masmorra já abatido: a missão espera ele voltar (dois dias do jogo).
+static func _dungeon_notice(quest_id: String) -> String:
+	var obj := QuestLog.objective(quest_id)
+	var map_id := String(obj.get("map", QuestDB.get_quest(quest_id).get("marker_map", "")))
+	if map_id.is_empty() or not QuestLog.is_live(quest_id):
+		return ""
+	var left := 0.0
+	var waiting := WorldManager.waiting_bosses(map_id)
+	for mob_id: String in waiting:
+		if (obj.get("type") == "kill" and mob_id == obj.target) or (obj.get("type") == "collect" and _drops_item(mob_id, String(obj.target))):
+			left = waiting[mob_id]
+	return _wait_text(left) if left > 0.0 else ""
+
+static func _wait_text(left: float) -> String:
 	if left > 57.5:
 		return Lang.t("Reposição em ~%d min") % ceili(left / 60.0)
 	return Lang.t("Reposição em ~%d s") % maxi(5, ceili(left / 5.0) * 5)

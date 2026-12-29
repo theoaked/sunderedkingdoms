@@ -34,6 +34,7 @@
 				"type": "use",
 				"text": "Recolha os caixotes da carroça ({key:interact})",
 				"kind": "crate",
+				"pickup": true,
 				"verb": "Recolher",
 				"points": [
 					{
@@ -227,10 +228,10 @@
 	},
 	"inicio_carta": {
 		"name": "A carta de Lenhafria",
-		"description": "Leve ao Guarda do Bastião do Carvalho a carta de Claire sobre os ratos. A estrada sai pelo norte da vila e segue para leste.",
+		"description": "Leve a carta de Claire ao Guarda Edmund e a última página ao Mestre Arcano Merrick, no Bastião do Carvalho. A estrada sai pelo norte da vila e segue para leste.",
 		"giver_npc_id": "lenhafria_carreteira",
-		"end_npc_id": "guard",
-		"return_to": "Guarda, Bastião do Carvalho",
+		"end_npc_id": "mage_trainer",
+		"return_to": "Mestre Arcano Merrick, Bastião do Carvalho",
 		"requires": "inicio_ratos",
 		"on_start": {
 			"give_items": [
@@ -242,7 +243,7 @@
 		},
 		"offer": [
 			"O eixo ainda leva dois dias, e trabalho no Bastião não espera por freixo. Vá na frente.",
-			"Claire escreveu ao Guarda de lá sobre os ratos. Três páginas. Carta na mão abre portão, e você já ia para aquele lado."
+			"Claire escreveu ao Edmund, o guarda de lá, sobre os ratos. Três páginas. Carta na mão abre portão, e você já ia para aquele lado."
 		],
 		"steps": [
 			{
@@ -250,11 +251,18 @@
 				"target": "stable_lenhafria",
 				"target_name": "Nico, no Estábulo do Toco",
 				"ask": "O caminho até o Bastião",
-				"reply": "Vou olhar o mapa.",
+				"reply": "Que favor?",
 				"lines": [
-					"A pé? Saia pelo norte, siga as pedras para leste e só pare quando vir muralha. Se vir areia, foi para o lado errado.",
-					"A cavalo é outra conversa, e outra bolsa. O dia em que tiver um, ele descansa aqui. Até lá, risquei a estrada no seu mapa. Confira antes de confiar nas pernas."
+					"A pé? Dá. Suas botas é que não vão gostar.",
+					"Sobrou um cavalo aqui. O Soneca é o mais lento do estábulo e ainda assim ganha de você. Faça um favor para mim e ele é seu."
 				]
+			},
+			{
+				"type": "event",
+				"event": "quest",
+				"detail": "inicio_montaria",
+				"target": "stable_lenhafria",
+				"text": "Faça o favor de Nico em troca de uma montaria"
 			},
 			{
 				"type": "event",
@@ -267,12 +275,14 @@
 				"item": "lenhafria_letter",
 				"count": 1,
 				"target": "guard",
-				"target_name": "Guarda (Bastião do Carvalho)",
-				"text": "Leve a carta ao Guarda do Bastião do Carvalho",
+				"target_name": "Guarda Edmund (Bastião do Carvalho)",
+				"text": "Leve a carta ao Guarda Edmund, no Bastião do Carvalho",
 				"ask": "Uma carta de Lenhafria",
 				"lines": [
 					"Lenhafria? De tão longe, com esses ratos na estrada? Dê aqui.",
-					"'Roem pedra.' Hum. 'Fogem de alguma coisa.' Hum. Três páginas, e a terceira é uma receita de sopa."
+					"'Roem pedra.' Hum. 'Fogem de alguma coisa.' Hum. E a terceira página é o desenho de uma pedra que zumbe.",
+					"Os nossos ratos apareceram depois que reabriram a cripta. A Rosalind, a leste da praça, paga para se livrar deles.",
+					"A pedra não é comigo. Leve a página ao Merrick, o Mestre Arcano, a nordeste da praça. Ele vai fingir que não se espantou."
 				],
 				"missing": [
 					"Carta? Que carta? Procure na bolsa, eu espero. É o meu trabalho."
@@ -280,12 +290,78 @@
 			}
 		],
 		"done": [
-			"Bem-vindo ao Bastião do Carvalho. Os nossos ratos também apareceram há pouco, depois que reabriram a cripta.",
-			"Fale com a Aldeã, a leste da praça: ela está pagando para se livrar deles. E a estalagem fica ao sul, para quem dormiu três noites em carroça."
+			"'Zumbiu uma vez, na noite dos ratos.' Claire não é de inventar. E essas pedras estão mudas há séculos.",
+			"Então os ratos não fogem da cripta. Fogem do que está acordando. A estalagem fica ao sul. Descanse e volte: três irmãs dessa pedra moram em volta da cidade."
 		],
 		"reward": {
 			"gold": 50,
 			"xp": 160
+		}
+	},
+	"inicio_montaria": {
+		"name": "O cavalo que sobrou",
+		"description": "Junte as coisas que o Soneca largou no mato em volta de Lenhafria e acorde o cavalo, que dorme ao sul do lago.",
+		"giver_npc_id": "stable_lenhafria",
+		"return_to": "Nico, Estábulo do Toco, Lenhafria",
+		"when": "past:inicio_carta:1",
+		"offer": [
+			"Quando os ratos passaram, o Soneca fez o que nunca faz: correu. Largou o alforje, o cabresto e a aveia pelo mato e foi dormir em algum lugar.",
+			"Junte as coisas dele e mande o preguiçoso para casa. Quem acorda aquele bicho fica com ele. É a regra. Acabei de inventar."
+		],
+		"steps": [
+			{
+				"type": "use",
+				"pickup": true,
+				"verb": "Recolher",
+				"text": "Recolha as coisas do Soneca ({key:interact})",
+				"points": [
+					{
+						"cell": [-98, 70],
+						"kind": "satchel",
+						"label": "Alforje"
+					},
+					{
+						"cell": [-137, 83],
+						"kind": "knots",
+						"label": "Cabresto"
+					},
+					{
+						"cell": [-136, 100],
+						"kind": "sacks",
+						"label": "Saco de aveia",
+						"ambush": {
+							"mob": "rat",
+							"count": 2
+						},
+						"lines": [
+							"Os ratos também gostam de aveia. Estes ainda não tinham terminado."
+						]
+					}
+				]
+			},
+			{
+				"type": "use",
+				"verb": "Acordar",
+				"text": "Acorde o Soneca ao sul do lago",
+				"points": [
+					{
+						"cell": [-136, 69],
+						"mount": "cavalo_soneca",
+						"label": "Soneca",
+						"lines": [
+							"Ele abre um olho, reconhece o cabresto e suspira. Depois sai trotando para casa, como se a ideia fosse dele."
+						]
+					}
+				]
+			}
+		],
+		"done": [
+			"Voltou sozinho, bebeu metade do cocho e dormiu de novo. Está ótimo.",
+			"Para o Bastião, saia pelo norte, siga as pedras para leste e só pare quando vir muralha. Se vir areia, foi para o lado errado. Risquei a estrada no seu mapa."
+		],
+		"reward": {
+			"gold": 10,
+			"xp": 120
 		}
 	}
 }

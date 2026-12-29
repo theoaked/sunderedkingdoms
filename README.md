@@ -12,7 +12,13 @@ sobe na reputação de cortes e guildas e decide o destino de cinco reinos.
 - **Vida fora do combate**: casa própria, tavernas, 25 montarias.
 - **Teclado e mouse ou controle**, em português ou inglês.
 
-## Como rodar
+## Jogar
+
+Baixe o iniciador na [última release](https://github.com/theoaked/sunderedkingdoms/releases/latest),
+`Sundered_Kingdoms.bat` (Windows) ou `Sundered_Kingdoms.sh` (Linux e Steam Deck), ponha numa pasta e
+abra sempre por ele: ele baixa o jogo e cada versão nova. [Detalhes](docs/manual/primeiros-passos.md#instalar-e-atualizar).
+
+## Como rodar o projeto
 
 1. Baixe o [Godot 4.6 Standard](https://godotengine.org/download/windows/) (não a versão `.NET`) e
    extraia o zip. Não precisa instalar.

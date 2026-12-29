@@ -191,7 +191,7 @@ func _check_respawn() -> void:
 	troll._timer.stop()
 	troll._on_respawn_due()
 	_check(troll.get_current() == null and troll.availability().state == "ready", "ponto distante fica pronto sem criar inimigo")
-	# Masmorra: comum volta sem atravessar a saída.
+	# Masmorra: ninguém volta com o jogador lá dentro (check_quest_markers segue até os dois dias).
 	_wm.load_map_now("cave")
 	await _wait(5)
 	var inside: Node2D = null
@@ -206,7 +206,7 @@ func _check_respawn() -> void:
 	while (inside._killed or inside.get_current() == null) and _wm.play_time - clock < 60.0:
 		await process_frame
 	Engine.time_scale = 1.0
-	_check(inside.get_current() != null, "caverna: renasce sem sair do mapa (%.0f s)" % (_wm.play_time - clock))
+	_check(inside.get_current() == null and inside.availability().state == "waiting", "caverna: não renasce com o jogador dentro (%.0f s)" % (_wm.play_time - clock))
 	_wm.load_map_now("overworld")
 	await _wait(3)
 

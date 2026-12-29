@@ -98,6 +98,7 @@
 			{
 				"type": "use",
 				"kind": "herbs",
+				"pickup": true,
 				"verb": "Raspar",
 				"text": "Recolha musgo-de-sola",
 				"points": [
@@ -1853,6 +1854,7 @@
 			{
 				"type": "use",
 				"kind": "crate",
+				"pickup": true,
 				"verb": "Pegar pela alça",
 				"text": "Recupere os potes de veneno",
 				"points": [
@@ -1975,6 +1977,7 @@
 			{
 				"type": "use",
 				"kind": "herbs",
+				"pickup": true,
 				"verb": "Colher",
 				"text": "Colha babosa-do-sol",
 				"points": [
@@ -2701,6 +2704,7 @@
 			{
 				"type": "use",
 				"kind": "satchel",
+				"pickup": true,
 				"verb": "Puxar",
 				"text": "Recolha as flechas de Bea",
 				"points": [
@@ -2774,6 +2778,7 @@
 			{
 				"type": "use",
 				"kind": "herbs",
+				"pickup": true,
 				"verb": "Colher",
 				"text": "Colha folhas doentes",
 				"points": [
@@ -3175,6 +3180,7 @@
 			{
 				"type": "use",
 				"kind": "crate",
+				"pickup": true,
 				"verb": "Carregar",
 				"text": "Busque o carvão perto da mina",
 				"points": [
@@ -3256,7 +3262,7 @@
 			{
 				"type": "talk",
 				"target": "market_guilda_solmorto",
-				"target_name": "Guilda (Solmorto)",
+				"target_name": "Mestre Hakim (Solmorto)",
 				"lines": [
 					"Contas do Crânio Branco? Penduradas no nosso salão? Meu pai teria um ataque.",
 					"Pendure ali. Mais alto. Onde todo mundo veja."
@@ -3280,7 +3286,7 @@
 		"name": "O preço do muro",
 		"description": "Reforce o muro do sul e responda ao último ataque do clã.",
 		"giver_npc_id": "solmorto_guarda_s",
-		"return_to": "Guarda do Sol, Solmorto",
+		"return_to": "Guarda do Sol Jamal, Solmorto",
 		"requires": "market_guilda_solmorto_6",
 		"requires_choice": {
 			"quest": "market_guilda_solmorto_6",

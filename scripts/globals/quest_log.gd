@@ -18,7 +18,7 @@ extends Node
 ##  - "event":   algo que o jogador fez (`EVENT_TEXT`): dormir, viajar, abrir
 ##               baú ou mapa, travar a mira, equipar, usar poção ou habilidade,
 ##               gastar talento, comprar, vender, revistar um corpo. `detail`
-##               exige um slot, habilidade ou talento certo. O que já está
+##               exige um slot, habilidade, talento ou missão ("quest") certa. O que já está
 ##               feito (`_already`) vale na hora, em vez de prender a missão.
 ## `period` limita a etapa a um período do dia, `limit` dá um prazo em
 ## minutos do jogo e `if` faz a etapa existir só para uma decisão.
@@ -49,6 +49,11 @@ func is_retired_item(item_id: String) -> bool:
 	var quest := String(ItemDB.get_item(item_id).get("quest_until", ""))
 	return not quest.is_empty() and get_status(quest) == Status.COMPLETED
 
+## Só a coleta exige missão ativa. Na entrega, os itens continuam na mochila.
+func can_loot_item(item_id: String) -> bool:
+	var quest := String(ItemDB.get_item(item_id).get("quest_until", ""))
+	return quest.is_empty() or is_live(quest)
+
 # quest_id -> { status, progress, step, done: [pontos usados], choice,
 #               deadline: minuto do jogo (0 = sem prazo), failed: motivo }
 var _state: Dictionary = {}
@@ -66,6 +71,7 @@ func _ready() -> void:
 	EventBus.equipment_changed.connect(func(slot: String, item_id: String) -> void:
 		if not item_id.is_empty():
 			_on_world_event("equip", slot))
+	EventBus.quest_completed.connect(func(id: String) -> void: _on_world_event("quest", id))
 	EventBus.spell_cast.connect(func(id: String, caster: Node) -> void:
 		if caster and caster.is_in_group("player"):
 			_on_world_event("cast", id))
@@ -262,6 +268,8 @@ func _already(step: Dictionary) -> bool:
 				else not worn.get_item(detail).is_empty()
 		"learn":
 			return PerkSystem.spent_points() > 0 if detail.is_empty() else PerkSystem.get_rank(detail) > 0
+		"quest":
+			return get_status(detail) == Status.COMPLETED
 		"potion":
 			# Quem gastou todas lutando já aprendeu, e não fica preso aqui.
 			var bag := player.get_node_or_null("Inventory") as Inventory
@@ -462,6 +470,7 @@ static var EVENT_TEXT := Lang.dict({
 	"loot": "Reviste um inimigo caído ({key:interact})", "equip": "Vista um equipamento ({key:toggle_inventory})",
 	"potion": "Beba uma poção ({key:potion_1})", "cast": "Use uma habilidade da barra ({key:cast_1})",
 	"learn": "Gaste um ponto de talento ({key:toggle_perks})", "buy": "Compre algo numa loja", "sell": "Venda algo numa loja",
+	"quest": "Conclua outra missão",
 })
 
 ## Texto curto do progresso para o rastreador e o diário.
@@ -636,6 +645,9 @@ func deserialize(data: Dictionary) -> void:
 	# Saves antigos podem ter sobras de itens exclusivos de uma missão.
 	var inv := _player_inventory()
 	if inv:
+		# Antes, era possível pegar ervas sem conhecer a Curandeira.
+		if get_status("herbal_remedy") == Status.NOT_STARTED and inv.has_item("healing_herb"):
+			inv.deposit("healing_herb", inv.count_item("healing_herb"))
 		for item_id: String in inv.bank.keys():
 			if is_retired_item(item_id):
 				inv.bank.erase(item_id)

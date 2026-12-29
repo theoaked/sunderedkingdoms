@@ -524,7 +524,7 @@ func _check_world_map_synthetic() -> void:
 	_check(wm._places.size() == expected, "%d lugares lidos do layout (%d)" % [expected, wm._places.size()])
 	var regions: Array = wm._biomes.map(func(b: Dictionary) -> String: return b.name)
 	regions.sort()
-	_check(regions == ["Cratera do Cataclismo", "Deserto Rubro", "Ermos Gelados", "Floresta Sombria", "Planícies de Cinza"], "nome das 5 regiões no mapa (%s)" % [regions])
+	_check(regions == ["Cataclismo", "Deserto Rubro", "Ermos Gelados", "Floresta Sombria", "Planícies de Cinza"], "nome das 5 regiões no mapa (%s)" % [regions])
 	_check(wm._tex != null and Vector2i(wm._tex.get_size()) == Vector2i(W, H), "mapa-múndi usa o pré-render")
 	var t0 := Time.get_ticks_usec()
 	for i in 30:

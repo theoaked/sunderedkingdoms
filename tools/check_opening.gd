@@ -1,5 +1,5 @@
 extends "res://tools/check_save_menu.gd"
-## Joga o começo como um jogador: "Novo jogo" no menu, o vilarejo, as cinco
+## Joga o começo como um jogador: "Novo jogo" no menu, o vilarejo, as seis
 ## missões de data/quests/inicio.json e a caminhada até o Bastião, com as
 ## ações do teclado, sem pular etapa, sem invulnerabilidade e no nível 1.
 ## Confere também a morte antes da cidade e salvar/carregar no meio.
@@ -52,6 +52,7 @@ func _run() -> void:
 	Engine.max_physics_steps_per_frame = 40
 	await _start()
 	var began: float = world.play_time
+	_expect(root.get_node("QuestDB").story_line("inicio_eixo") == "star", "a história principal começa pela carroça")
 	await _follow("inicio_eixo")
 	await _take("inicio_ratos", "lenhafria_carreteira")
 	await _follow("inicio_ratos")
@@ -63,10 +64,14 @@ func _run() -> void:
 	await _follow("inicio_folego")
 	await _take("inicio_trocas", "lenhafria_mercador")
 	await _follow("inicio_trocas")
+	_expect(not log_.is_available("inicio_montaria"), "Nico só pede o favor depois da carta")
 	await _take("inicio_carta", "lenhafria_carreteira")
 	_expect(not fog.is_revealed("overworld", Vector2i(-63, 81)), "a estrada ainda não está no mapa")
 	var level: int = player.stats.level
 	await _follow("inicio_carta")
+	var mounts := root.get_node("Mounts")
+	_expect(log_.get_status("inicio_montaria") == 3 and mounts.active == "cavalo_soneca", "o favor de Nico dá o Soneca")
+	_expect(is_equal_approx(mounts.speed("cavalo_soneca"), 0.3), "Soneca: 30% mais rápido")
 	_expect(grid.cell_of(player).length() < 40.0, "a última entrega é no Bastião (%s)" % grid.cell_of(player))
 	_expect(fog.is_revealed("overworld", CITY), "Bastião descoberto")
 	_expect(log_.get_status("rat_problem") == 0 and log_.is_available("rat_problem"), "missões da cidade continuam à espera")
@@ -344,6 +349,11 @@ func _follow(id: String) -> void:
 					await create_timer(0.3).timeout
 					await _act("interact")
 					await _wait_frames(4)
+					# O ponto pode abrir um bilhete, que pausa o jogo até ser lido.
+					if panel.visible:
+						await _shot("bilhete_%s_%d" % [id, i])
+						panel._close()
+						await _wait_frames(2)
 			"kill":
 				for i in 12:
 					if log_.step_index(id) != index or log_.get_status(id) != 1:
@@ -358,6 +368,10 @@ func _follow(id: String) -> void:
 		_expect(await _press("Concluir: "), "%s: entrega (%s)" % [id, _labels()])
 	_expect(await _press("Receber"), "%s: recompensa" % id)
 	_expect(log_.get_status(id) == 3, "%s concluída" % id)
+	if id == "inicio_carta":
+		var next: String = "Missão: " + root.get_node("QuestDB").get_quest("three_mute_runes").name
+		_expect(panel.visible and _labels().any(func(l: String) -> bool: return l.ends_with(next)), "o mestre recebe a carta e já oferece as runas (%s)" % [_labels()])
+		await _shot("runas")
 	if panel.visible:
 		panel._close()
 	await _wait_frames(2)
@@ -391,6 +405,13 @@ func _prey(mob: String) -> Node2D:
 
 func _event_step(step: Dictionary) -> void:
 	match String(step.event):
+		"quest":
+			# A conversa com quem espera o favor já cai na oferta.
+			_expect(panel.visible and await _press("Aceito."), "%s: oferta na mesma conversa (%s)" % [step.detail, _labels()])
+			if panel.visible:
+				panel._close()
+				await process_frame
+			await _follow(step.detail)
 		"equip":
 			var inv: Node = player.inventory
 			await _act("toggle_inventory")

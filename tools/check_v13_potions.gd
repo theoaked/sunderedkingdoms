@@ -6,6 +6,8 @@ extends SceneTree
 ##    gasta 1, cura e respeita a recarga compartilhada;
 ##  - save/load guarda os atalhos; save antigo cai no padrão;
 ##  - barra do HUD com os slots Potion1/Potion2 (quantidade e tecla);
+##  - poções de invisibilidade: três durações, preço sobe com o tempo, mesmo
+##    efeito de Sumir, mob que nasce depois também revela;
 ##  - inventário: linha "Poção rápida" só com consumível selecionado.
 ##
 ##   APPDATA=<tmp> godot --headless --path . --script res://tools/check_v13_potions.gd -- --save-path=<tmp>/
@@ -74,6 +76,7 @@ func _run() -> void:
 		_check(st.hp == mini(st.max_hp, 1 + int(effect.get("heal", 0))), "cura de " + item)
 		_check(st.mana == minf(st.max_mana, effect.get("mana", 0)), "mana de " + item)
 		_check(st.stamina == minf(st.max_stamina, effect.get("stamina", 0)), "vigor de " + item)
+	await _check_invisibility()
 	_g("SaveSystem").delete_save()
 	_main.queue_free()
 	await _wait(3)
@@ -98,6 +101,79 @@ func _inv() -> Node:
 
 func _stats() -> Node:
 	return get_first_node_in_group("player").get_node("Stats")
+
+func _drink(item: String) -> bool:
+	_inv()._quick_ready_at = 0.0
+	return _inv().set_quick(0, item) and _inv().use_quick(0)
+
+func _rat(cells: int) -> Node2D:
+	var p: Node2D = get_first_node_in_group("player")
+	var e: Node2D = (load("res://scenes/enemies/enemy.tscn") as PackedScene).instantiate()
+	e.set("enemy_id", "rat")
+	e.position = p.position + Vector2(cells * 32, 0)
+	p.get_parent().add_child(e)
+	await _wait(3)
+	e.get_node("Stats").max_hp = 100000
+	e.get_node("Stats").hp = 100000
+	return e
+
+func _check_invisibility() -> void:
+	print("=== invisibilidade")
+	# `load` aqui: um preload compilaria o efeito antes de os autoloads existirem.
+	var Invis: GDScript = load("res://scripts/abilities/invisibility.gd")
+	var db := _g("ItemDB")
+	var p: Node2D = get_first_node_in_group("player")
+	var inv := _inv()
+	var speed0: float = p.get("speed")
+	var potions := ["small_invisibility_potion", "invisibility_potion", "large_invisibility_potion"]
+	var shops: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/shops.json"))
+	var last_time := 0.0
+	var last_price := 0
+	for id: String in potions:
+		var item: Dictionary = db.get_item(id)
+		var time := float(item.use_effect.invisible)
+		var places := 0
+		var fair := true
+		for shop: Dictionary in shops.values():
+			for entry: Dictionary in shop.stock:
+				if entry.item_id == id:
+					places += 1
+					fair = fair and int(entry.price) == int(item.value) and int(entry.price) > last_price
+		_check(places > 0 and fair, "%s à venda em %d lojas, mais cara que a anterior" % [id, places])
+		_check(time > last_time, "%s dura mais que a anterior (%d s)" % [id, time])
+		_check(db.describe_use_effect(item.use_effect).contains(str(int(time))), "descrição: " + db.describe_use_effect(item.use_effect))
+		_check(ResourceLoader.exists("res://assets/sprites/items/%s.png" % id), "ícone de " + id)
+		last_time = time
+		last_price = int(item.value)
+		inv.add_item(id, 3)
+		# Cada frasco maior bebido por cima do menor estica o efeito.
+		_check(_drink(id) and inv.count_item(id) == 2, "bebe e gasta 1 de " + id)
+		_check(Invis.is_invisible(p) and absf(Invis.time_left(p) - time) < 0.5, "invisível por %.1f s" % Invis.time_left(p))
+		await _wait(2)
+	_check(not _drink(potions[0]) and inv.count_item(potions[0]) == 2, "frasco menor não encurta nem é gasto")
+	_check(inv.quick_cooldown() <= 0.0, "gole recusado não gasta a recarga")
+	_check(Invis.time_left(p) > 30.0, "o efeito longo continua")
+	_check(is_equal_approx(p.get("speed"), speed0 * 1.15), "efeito de Sumir: anda 15% mais rápido")
+	# Mob que nasce no meio do efeito: não vê, mas o golpe nele revela.
+	var rat := await _rat(4)
+	var d0 := rat.global_position.distance_to(p.global_position)
+	await create_timer(1.0).timeout
+	_check(rat.global_position.distance_to(p.global_position) >= d0 - 1.0, "mob nascido depois não persegue")
+	rat.get_node("Stats").take_damage(100, p)
+	await _wait(2)
+	_check(not Invis.is_invisible(p), "atacar mob nascido depois revela")
+	_check(100000 - int(rat.get_node("Stats").hp) > 120, "primeiro golpe com bônus (%d)" % (100000 - int(rat.get_node("Stats").hp)))
+	_check(is_equal_approx(p.get("speed"), speed0), "velocidade volta ao normal")
+	rat.queue_free()
+	_check(_drink(potions[0]), "bebe de novo depois de revelado")
+	p.get_node("V9Stealth").set("left", 0.05)
+	await create_timer(0.3).timeout
+	_check(not Invis.is_invisible(p) and is_equal_approx(p.get("speed"), speed0), "acaba no tempo")
+	_check(_drink(potions[2]), "bebe a grande")
+	_stats().died.emit()
+	await _wait(1)
+	_check(not Invis.is_invisible(p), "morrer encerra o efeito")
+	paused = false
 
 func _check_quick() -> void:
 	print("=== atalhos")

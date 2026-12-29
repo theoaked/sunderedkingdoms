@@ -254,8 +254,11 @@ func _rebuild_sell_list() -> void:
 		var btn := _make_button(Lang.t("Vender 1"), item_id)
 		UIFocus.set_key(btn, "sell:" + item_id)
 		btn.pressed.connect(_on_sell_pressed.bind(item_id, unit_price))
-		var name_text := "%s  x%d" % [item.get("name", item_id), count] if count > 1 else String(item.get("name", item_id))
-		sell_list.add_child(_make_row(item_id, name_text, Lang.t("%d g cada") % unit_price, "", btn))
+		# A quantidade fica na 2ª linha: no nome, os compridos a escondiam.
+		var sub := Lang.t("%d g cada") % unit_price
+		if count > 1:
+			sub = "%s · x%d" % [sub, count]
+		sell_list.add_child(_make_row(item_id, String(item.get("name", item_id)), sub, "", btn))
 	if sell_list.get_child_count() == 0:
 		var empty := Label.new()
 		empty.theme_type_variation = &"MutedLabel"

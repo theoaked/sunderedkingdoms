@@ -42,7 +42,7 @@ func arrange(world: Node) -> Array:
 		var point := node as QuestPoint
 		reserved[point.anchor_cell] = true
 		# Portas e peças das lutas têm coordenadas e colisões no roteiro.
-		if point is LorePoint or point.get_parent() is QuestWorld and not point.info.has("npc"):
+		if point is LorePoint or point.get_parent() is QuestWorld and not point.is_living():
 			points.append(point)
 	for group in ["npc", "interactable", "map_exit", "spawn_point", "player", "ground_pickup"]:
 		for node: Node in world.get_tree().get_nodes_in_group(group):

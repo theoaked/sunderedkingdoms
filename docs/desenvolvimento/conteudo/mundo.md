@@ -67,10 +67,13 @@ No PowerShell, na pasta do projeto (o `$godot` como em
 & $godot --headless --path . --import
 ```
 
-- Leva **~8 s**. É **determinístico**: o mesmo `world_layout.json` gera
+- Leva **~1 min**. É **determinístico**: o mesmo `world_layout.json` gera
   exatamente o mesmo mapa (`seed` no topo do JSON). Mudar a entrada pode
   mudar sorteios seguintes (decoração, posição de spawners) — veja o
   `git diff --stat`.
+- A mata é aberta no fim (`_space_trees`): sobram pelo menos `TREE_GAP` células livres
+  entre uma árvore e o próximo obstáculo natural. Só tira árvore; criaturas, estradas e
+  construções não mudam. Para fechar ou abrir a floresta, mude `TREE_GAP`.
 - 1ª execução sem `assets/tiles/biome_tiles.png`: o script cria um
   **placeholder** (cores chapadas), pede `--import` e sai; rode de novo.
 - Opções (depois de `--`):
@@ -93,7 +96,7 @@ mapa vai de x −175..817 e y −340..320 (`origin` + `size`).
 | Campo | O que é |
 |---|---|
 | `seed`, `size`, `origin`, `world_name` | semente, tamanho em células, célula do canto superior esquerdo, nome do mapa (toast) |
-| `biomes.<id>` | `name`, `level` do bioma e `bands` (`road`/`wild`/`deep`; na cratera `pass`/`rim`/`core`) com `level [min,max]` e `tier` de cada faixa |
+| `biomes.<id>` | `name`, `label` (célula do nome no mapa-múndi), `level` do bioma e `bands` (`road`/`wild`/`deep`; na cratera `pass`/`rim`/`core`) com `level [min,max]` e `tier` de cada faixa |
 | `band_distance` | `road`: até N células da estrada (20); `wild`: até N (50); além = `deep` |
 | `settlements` | `id`, `name` (placa e mapa-múndi), `type` (`city`, `port`, `ruin`, `village`), `biome`, `cell` (centro) |
 | `stretch` | faixas esticadas do mapa antigo; os saves dependem delas, não mude |
@@ -353,7 +356,8 @@ nova, ex. `gruta` na Floresta:
 **NPC numa cidade/vilarejo do mundo** (o Bastião continua no
 `TOWN_NODES` do gerador):
 
-1. `data/world_layout.json` → `npcs` → lista do assentamento (chave = id
+1. `data/world_layout.json` → `npcs` (na corte e na guilda, `quartermaster` é o nome do
+   intendente ao lado) → lista do assentamento (chave = id
    do `settlements`):
    ```json
    {"id": "trigal_padeira", "name": "Padeira Rose", "at": [3, -2],

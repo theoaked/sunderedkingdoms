@@ -222,7 +222,7 @@ func _near_props(cells: Array) -> bool:
 	if changed.is_empty():
 		return false
 	for point: QuestPoint in get_tree().get_nodes_in_group("quest_point"):
-		if point.info.has("npc"):
+		if point.is_living():
 			continue
 		var at := world_to_cell(point.global_position)
 		var reach := 12 if at == point.anchor_cell else 2

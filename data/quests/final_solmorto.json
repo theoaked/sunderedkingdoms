@@ -1,5 +1,6 @@
 {
 	"final_court_solmorto": {
+		"ending": true,
 		"name": "A Chancelaria Submersa",
 		"description": "Desça pela pedra dos selos e descubra quem despacha pedidos debaixo da sala do trono.",
 		"giver_npc_id": "court_solmorto",
@@ -57,6 +58,7 @@
 				"type": "use",
 				"map": "fin_chancelaria",
 				"kind": "tablet",
+				"pickup": true,
 				"verb": "Recolher",
 				"hold": 1.2,
 				"text": "Cadastro: recupere as impressões de barro",
@@ -328,6 +330,7 @@
 		}
 	},
 	"final_guilda_solmorto": {
+		"ending": true,
 		"name": "A Casa dos Odres Vazios",
 		"description": "Abra o cofre das matrizes e siga a água desviada até quem lucra com a sede dos dois lados.",
 		"giver_npc_id": "market_guilda_solmorto",
@@ -630,7 +633,7 @@
 			{
 				"type": "talk",
 				"target": "market_guilda_solmorto",
-				"target_name": "Guilda (Solmorto)",
+				"target_name": "Mestre Hakim (Solmorto)",
 				"ask": "Mostrar a primeira autorização",
 				"lines": [
 					"É a minha letra. Mais firme do que hoje.",

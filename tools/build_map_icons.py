@@ -8,7 +8,7 @@ ORDER, a mesma de scenes/ui/map_icons.gd) e assets/ui/recall.png (32 × 32).
 Três famílias, para reconhecer pela forma e pela cor:
   - lugares: desenho solto (castelo, casas, tenda, gruta);
   - serviços: placa colorida de 16 × 16 com um símbolo claro;
-  - missões: "!" e "?" soltos; "active" é branco para receber a cor da missão.
+  - missões: "!" (roxo na história principal, ciano na estrela caída) e "?" soltos; "active" é branco para receber a cor da missão.
 """
 from pathlib import Path
 
@@ -22,7 +22,7 @@ CREAM = (255, 246, 220, 255)
 ORDER = ["city", "port", "village", "ruin", "camp", "dungeon", "exit",
          "home", "house", "coach", "boat", "stable", "tavern", "store", "weapons", "armor", "potions", "magic",
          "bank", "guild", "leather", "carpentry", "court",
-         "available", "turn_in", "active", "pin"]
+         "star", "main", "available", "turn_in", "active", "pin"]
 
 PLATES = {
     "home": ((38, 158, 92), """
@@ -336,8 +336,12 @@ def stairs():
 def mark(kind):
     im = Image.new("RGBA", (CELL, CELL))
     d = ImageDraw.Draw(im)
-    if kind == "available":
+    if kind in ("available", "main", "star"):
         c, low = (255, 226, 40, 255), (240, 164, 12, 255)
+        if kind == "main":
+            c, low = (220, 120, 255, 255), (150, 50, 214, 255)
+        elif kind == "star":
+            c, low = (70, 230, 255, 255), (20, 140, 216, 255)
         d.polygon([(7, 2), (12, 2), (11, 11), (8, 11)], c)
         d.line((11, 3, 11, 10), low)
         d.rectangle((8, 14, 11, 17), c)
@@ -392,7 +396,7 @@ def recall():
 
 
 DRAWN = {"city": city, "port": port, "village": village, "ruin": ruin, "camp": camp, "dungeon": dungeon,
-         "exit": stairs, "available": lambda: mark("available"), "turn_in": lambda: mark("turn_in"),
+         "exit": stairs, "star": lambda: mark("star"), "main": lambda: mark("main"), "available": lambda: mark("available"), "turn_in": lambda: mark("turn_in"),
          "active": lambda: mark("active"), "pin": pin}
 
 

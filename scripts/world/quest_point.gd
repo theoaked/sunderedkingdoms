@@ -65,6 +65,12 @@ func _ready() -> void:
 		var vis := VisualScript.new()
 		vis.name = "Visual"
 		add_child(vis)
+	if _is_mount():
+		var animal := MountSprite.new()
+		animal.name = "Mount"
+		add_child(animal)
+		animal.setup(info.mount)
+		animal.set_motion(Vector2.LEFT, false)
 	_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_label.z_index = 4
 	_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -86,9 +92,61 @@ func refresh() -> void:
 	if _settled:
 		return
 	_done = _spent or not quest_id.is_empty() and index >= 0 and index in QuestLog.used_points(quest_id)
+	if info.get("pickup", false):
+		# PropLayout ignora pontos invisíveis. Uma sequência reiniciada os repõe.
+		visible = not _done
 	_label.text = "%s\n%s (E / A)" % [info.get("label", ""), info.get("verb", Lang.t("Usar"))]
 	_update_light()
 	queue_redraw()
+
+## Animal parado (`mount` no ponto): sai sozinho quando é chamado.
+func _is_mount() -> bool:
+	return not String(info.get("mount", "")).is_empty()
+
+## Gente e bicho ficam na célula do roteiro; só objeto é rearrumado (PropLayout).
+func is_living() -> bool:
+	return info.has("npc") or _is_mount()
+
+func release_mount() -> void:
+	hide()
+	var animal := MountSprite.new()
+	get_parent().add_child(animal)
+	animal.global_position = global_position
+	animal.setup(info.mount)
+	animal.run_off(Vector2.DOWN)
+
+func play_pickup() -> void:
+	var player := get_tree().get_first_node_in_group("player") as Node2D
+	var key := _relic()
+	hide()
+	if not player or key.is_empty():
+		return
+	var visual := player.get_node_or_null("Visual") as CharacterVisual
+	if visual:
+		visual.play_pickup(global_position - player.global_position)
+	GameAudio.play_fx("bag", -7)
+	# O sprite é independente do ponto e não tem interação nem colisão.
+	var item := Sprite2D.new()
+	item.name = "QuestPickup"
+	item.texture_filter = texture_filter
+	item.z_index = 3
+	Relics.sprite(item, key)
+	get_parent().add_child(item)
+	var start := global_position + item.offset * item.scale
+	var initial := item.scale
+	item.offset = Vector2.ZERO
+	item.global_position = start
+	var tween := item.create_tween()
+	tween.tween_method(func(t: float) -> void:
+		if not is_instance_valid(player):
+			return
+		var end := player.global_position + Vector2(0, -12)
+		var u := smoothstep(0, 1, t)
+		item.global_position = start.lerp(end, u) + Vector2.UP * (18 * sin(PI * t))
+		item.scale = initial * (1.0 - .85 * u)
+		item.modulate.a = 1.0 - smoothstep(.65, 1, t)
+	, 0.0, 1.0, .42)
+	tween.tween_callback(item.queue_free)
 
 ## Fica no mundo já pronto (ou como estava, com `on` falso), sem interação.
 func settle(on := true) -> void:
@@ -167,10 +225,12 @@ func _top() -> float:
 	var key := _relic()
 	if not key.is_empty():
 		return Relics.bounds(key).position.y - 16.0
+	if _is_mount():
+		return -36.0
 	return -34.0 if info.has("npc") else 16.0 - minf(32, float(_frame().rect[3]))
 
 func _relic() -> String:
-	if info.has("npc"):
+	if info.has("npc") or _is_mount():
 		return ""
 	var key := String(info.get("kind", "clue"))
 	if key in LIT:
@@ -179,8 +239,12 @@ func _relic() -> String:
 		return "fountain"
 	if key == "lever" and _done:
 		return "lever_on"
-	# Conserve os quadros específicos de objetos abertos ou reparados.
-	if _done:
+	# Para abrir ou reparar, use o par de quadros da mesma folha desde o início.
+	# As demais peças de uso conservam a arte ao perder o marcador.
+	if info.has("pickup"):
+		if not info.pickup and key in ["crate", "wreck", "cage", "grave", "cairn", "banner", "totem"]:
+			return ""
+	elif _done:
 		return ""
 	return key if Relics.texture(key) else ""
 
@@ -203,6 +267,8 @@ func _draw() -> void:
 		draw_set_transform(Vector2(0, 11), 0.0, Vector2(1.0, 0.36))
 		draw_circle(Vector2.ZERO, 10.0, Color(0.048, 0.026, 0.09, 0.54))
 		draw_set_transform(Vector2.ZERO)
+	elif _is_mount():
+		pass  # o MountSprite desenha o animal e a sombra
 	elif _relic().is_empty():
 		var f := _frame()
 		var r := Rect2(f.rect[0], f.rect[1], f.rect[2], f.rect[3])

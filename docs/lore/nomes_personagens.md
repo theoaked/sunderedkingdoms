@@ -146,3 +146,14 @@ liga um ao outro.
 | Zeferino | Zachary |
 | Zuleica | Zuleika |
 | Zulmira | Zinnia |
+
+## Quem não tinha nome no livro
+
+| Cidade | Personagens |
+|---|---|
+| Bastião do Carvalho | Mestre Arcano Merrick, Guarda Edmund, Ferreiro Garrick, Curandeira Elowen, Vendedor Percy, Aldeã Rosalind, Hugh (armaduras), Cedric (mestre da guilda), Winifred e Orson (intendentes da corte e da guilda) |
+| Altarrubra | Harriet (armaduras), Sybil (itens mágicos), Wendell (guilda), Reginald e Gilbert (intendentes) |
+| Porto da Bruma | Barrett (armaduras), Nerys (itens mágicos), Morgan (guilda), Cordelia e Finn (intendentes) |
+| Solmorto | Basim (armaduras), Farah (itens mágicos), Hakim (guilda), Karima e Nabil (intendentes), Guarda do Sol Jamal |
+| Fortefrio | Dagny (armaduras), Halfdan (guilda, irmão de Torvald), Gudrun e Eskil (intendentes) |
+| Estradas | Mercador Quill (ambulante) |

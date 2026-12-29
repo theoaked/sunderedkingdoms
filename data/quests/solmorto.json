@@ -352,7 +352,7 @@
 		"name": "Doze jarros",
 		"description": "Encha os jarros de quatro poços do deserto antes que o sol os seque.",
 		"giver_npc_id": "market_guilda_solmorto",
-		"return_to": "Guilda, Solmorto",
+		"return_to": "Mestre Hakim, Solmorto",
 		"requires": "market_guilda_solmorto_2",
 		"again": [
 			"Secou? O sol não perdoa conversa. Pegue outros jarros."
@@ -425,7 +425,7 @@
 		"name": "Caravana sem rastro",
 		"description": "Siga os rastros de uma caravana sumida a leste e traga de volta o sobrevivente.",
 		"giver_npc_id": "market_guilda_solmorto",
-		"return_to": "Guilda, Solmorto",
+		"return_to": "Mestre Hakim, Solmorto",
 		"requires": "market_guilda_solmorto_3",
 		"offer": [
 			"Uma caravana de sete camelos saiu de Duna Partida e não chegou. Sete camelos não somem. São camelos, dão trabalho até para sumir.",
@@ -519,7 +519,7 @@
 		"name": "Mãe das Dunas",
 		"description": "Cace a aranha gigante que faz a areia afundar ao oeste.",
 		"giver_npc_id": "market_guilda_solmorto",
-		"return_to": "Guilda, Solmorto",
+		"return_to": "Mestre Hakim, Solmorto",
 		"requires": "market_guilda_solmorto_4",
 		"offer": [
 			"A areia a oeste anda engolindo gente. Não é areia movediça. Movediça não deixa teia.",
@@ -561,7 +561,7 @@
 		"name": "A sede do Crânio Branco",
 		"description": "Defenda a cisterna do sul e leve água ao inimigo, se achar que deve.",
 		"giver_npc_id": "market_guilda_solmorto",
-		"return_to": "Guilda, Solmorto",
+		"return_to": "Mestre Hakim, Solmorto",
 		"requires": "market_guilda_solmorto_5",
 		"offer": [
 			"O Clã do Crânio Branco vem buscar a cisterna do sul. Toda ela. Vão chegar de noite, quando a pedra esfria.",
@@ -610,7 +610,7 @@
 			{
 				"type": "choice",
 				"target": "market_guilda_solmorto",
-				"target_name": "Guilda (Solmorto)",
+				"target_name": "Mestre Hakim (Solmorto)",
 				"lines": [
 					"Seguraram. Agora a coisa difícil. Entre os que fugiram havia crianças carregando odres vazios.",
 					"Mandaria água para eles? Eu não sei. Por isso estou perguntando."
@@ -673,6 +673,7 @@
 			{
 				"type": "use",
 				"kind": "crystal",
+				"pickup": true,
 				"verb": "Arrancar",
 				"text": "Arranque vidro-do-raio",
 				"points": [

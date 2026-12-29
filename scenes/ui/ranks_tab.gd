@@ -113,9 +113,8 @@ func _show_faction(id: String) -> void:
 	if _no_crown(id):
 		_note(Lang.t("O tesouro da corte está sob o selo do regente. Os Ceifeiros de Cinza, ao norte, ainda recebem gente."))
 		return
-	var vendor := Lang.t("Intendente da guilda") if guild else Lang.t("Intendente da corte")
 	var room := Lang.t("na sala da guilda") if guild else Lang.t("no palácio")
-	_label(_details, Lang.t("Cada missão entregue sobe um rank. Os itens ficam com o %s %s.") % [vendor, room], &"MutedLabel")
+	_label(_details, Lang.t("Cada missão entregue sobe um rank. Quem vende os itens: %s, %s.") % [Reputation.quartermaster(id), room], &"MutedLabel")
 
 ## Altarrubra na regência: a corte não oferece missões nem vende.
 func _no_crown(id: String) -> bool:

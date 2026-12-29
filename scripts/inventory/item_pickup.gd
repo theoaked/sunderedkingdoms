@@ -38,13 +38,12 @@ func _ready() -> void:
 	if ItemDB.is_legendary(item_id):
 		_add_legendary_glow()
 	if item_data.has("quest_until"):
-		EventBus.quest_completed.connect(_check_quest)
-		QuestLog.restored.connect(_check_quest)
+		QuestLog.markers_changed.connect(_check_quest)
 	GameClock.time_skipped.connect(_on_time_skipped)
 	_respawn()
 
-func _check_quest(_quest: String = "") -> void:
-	_set_active(not QuestLog.is_retired_item(item_id) and WorldManager.pickup_respawn_left(get_persist_id()) <= 0.0)
+func _check_quest() -> void:
+	_set_active(QuestLog.can_loot_item(item_id) and WorldManager.pickup_respawn_left(get_persist_id()) <= 0.0)
 
 ## Id estável do pickup no mapa ("" = não persiste). Só nós salvos na cena
 ## do mapa (owner = raiz do mapa, que tem `map_id`).

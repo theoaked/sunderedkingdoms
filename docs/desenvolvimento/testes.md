@@ -71,7 +71,7 @@ Rode as da área que você mudou. Antes de dar uma rodada por terminada, acresce
 | `check_rings` | Anéis, bônus e magias concedidas |
 | `check_legendaries_v7`, `check_v7_integration` | Lendários: efeitos, sorteio, corpo, save e venda |
 | `check_rank_effects` | As 40 peças dos postos 3 a 6 |
-| `check_v13_potions` | Poções rápidas e barra de ação |
+| `check_v13_potions` | Poções rápidas, barra de ação e poções de invisibilidade |
 
 ### Visual e áudio
 
@@ -127,11 +127,13 @@ Rode as da área que você mudou. Antes de dar uma rodada por terminada, acresce
 | Checagem | Confere |
 |---|---|
 | `check_quests`, `check_quest_steps` | Missões simples e casos difíceis das etapas |
+| `check_quest_markers` | Marcador de todas as etapas, "!" da história principal e masmorras sem reposição por dois dias |
 | `check_quest_content` | Joga todas as missões por etapas. `--only=<parte do id>` filtra |
 | `check_quest_content_<arquivo>` | O mesmo, só para um arquivo de `data/quests/` |
 | `check_contracts` | Todas as fichas de contratos |
 | `check_story` | Condições, elenco, crônicas, variantes e finais |
 | `check_opening` | O começo do jogo. `_mage`, `_monk` e `_archer` trocam o personagem; `_direto` vai à cidade sem missões |
+| `check_launcher.py` | O iniciador de `launcher/`: `python tools/check_launcher.py`, sem Godot |
 | `check_journey_v5` | Cidade, Cripta e Caverna, com chefes e save |
 
 ### Balanceamento

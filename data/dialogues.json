@@ -615,7 +615,7 @@
 		"choices": [
 			{ "label": "Mostre suas armas e armaduras.", "action": "open_shop", "shop_id": "blacksmith_shop" },
 			{
-				"label": "Trago uma carta do Guarda.",
+				"label": "Trago uma carta do Edmund.",
 				"action": "talk_quest_target",
 				"quest_id": "urgent_letter",
 				"next": "blacksmith_letter",
@@ -626,7 +626,7 @@
 	},
 	"blacksmith_letter": {
 		"lines": [
-			"Uma carta do Guarda? Deixe-me ver...",
+			"Uma carta do Edmund? Deixe-me ver...",
 			"Hm. Ele quer mais lanças para a patrulha. Diga a ele que estarão prontas em dois dias."
 		],
 		"choices": [
@@ -738,7 +738,7 @@
 	"healer_amulet_locked": {
 		"lines": [
 			"Há algo, sim... mas é perigoso demais para quem ainda não provou seu valor.",
-			"Ajude o Guarda com os lobos e então conversaremos."
+			"Ajude o Guarda Edmund com os lobos e então conversaremos."
 		],
 		"choices": [
 			{ "label": "Entendido.", "action": "close" }
@@ -746,7 +746,7 @@
 	},
 	"healer_amulet_offer": {
 		"lines": [
-			"O Guarda me contou como você lidou com os lobos. Talvez você possa me ajudar.",
+			"O Edmund me contou como você lidou com os lobos. Talvez você possa me ajudar.",
 			"Um troll invadiu minha casa e levou o amuleto da minha mãe. Ele vive a leste da cidade.",
 			"Derrote-o e traga meu amuleto de volta, por favor."
 		],
@@ -806,7 +806,7 @@
 				"condition": "quest_status:urgent_letter:active"
 			},
 			{
-				"label": "Entreguei a carta ao Ferreiro.",
+				"label": "Entreguei a carta ao Garrick.",
 				"action": "goto",
 				"next": "guard_letter_turn_in",
 				"condition": "quest_status:urgent_letter:completable"
@@ -851,7 +851,7 @@
 		]
 	},
 	"guard_locked": {
-		"lines": ["Não confio tarefas da guarda a qualquer um.", "A Aldeã está com problemas de ratos. Ajude-a primeiro e volte aqui."],
+		"lines": ["Não confio tarefas da guarda a qualquer um.", "A Rosalind, a leste da praça, está com problemas de ratos. Ajude-a primeiro e volte aqui."],
 		"choices": [
 			{ "label": "Certo.", "action": "close" }
 		]
@@ -859,7 +859,7 @@
 	"guard_letter_offer": {
 		"lines": [
 			"Soube que você deu conta dos ratos. Bom trabalho.",
-			"Preciso que alguém leve esta carta lacrada ao Ferreiro. Não posso sair do posto."
+			"Preciso que alguém leve esta carta lacrada ao Garrick, o ferreiro. Não posso sair do posto."
 		],
 		"choices": [
 			{ "label": "Deixe comigo.", "action": "start_quest", "quest_id": "urgent_letter", "next": "guard_letter_accepted" },
@@ -873,7 +873,7 @@
 		]
 	},
 	"guard_letter_progress": {
-		"lines": ["O Ferreiro fica na forja, a noroeste da praça. Entregue a carta a ele."],
+		"lines": ["O Garrick fica na forja, a noroeste da praça. Entregue a carta a ele."],
 		"choices": [
 			{ "label": "Estou indo.", "action": "close" }
 		]
@@ -906,7 +906,7 @@
 	"guard_wolf_turn_in": {
 		"lines": [
 			"As patrulhas voltaram sem um arranhão. Excelente trabalho!",
-			"A Curandeira andou perguntando por alguém de confiança. Fale com ela."
+			"A Elowen, nossa curandeira, andou perguntando por alguém de confiança. Fale com ela."
 		],
 		"choices": [
 			{ "label": "Receber recompensa.", "action": "turn_in_quest", "quest_id": "wolf_hunt", "next": "guard_after" }
@@ -983,10 +983,10 @@
 	"healer_necro_locked": {
 		"lines": [
 			"Sinto uma escuridão crescendo além da floresta...",
-			"Mas antes, prove sua força: o Guarda precisa de alguém para limpar a cripta."
+			"Mas antes, prove sua força: o Guarda Edmund precisa de alguém para limpar a cripta."
 		],
 		"choices": [
-			{ "label": "Falarei com o Guarda.", "action": "close" }
+			{ "label": "Falarei com o Edmund.", "action": "close" }
 		]
 	},
 	"healer_necro_offer": {

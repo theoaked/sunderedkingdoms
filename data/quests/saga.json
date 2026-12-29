@@ -3,7 +3,7 @@
 		"name": "I · Um zumbido nos dentes",
 		"description": "Recolha três lascas de estrela em volta do Bastião e durma para ouvir o que elas dizem.",
 		"giver_npc_id": "mage_trainer",
-		"return_to": "Mestre Arcano, Bastião do Carvalho",
+		"return_to": "Mestre Arcano Merrick, Bastião do Carvalho",
 		"requires": "three_mute_runes",
 		"offer": [
 			"O zumbido das runas não parou. Olhe esta taça: a água treme no mesmo ritmo, dia e noite. Como um coração.",
@@ -17,6 +17,7 @@
 			{
 				"type": "use",
 				"kind": "crystal",
+				"pickup": true,
 				"verb": "Recolher",
 				"text": "Recolha as lascas de estrela",
 				"points": [
@@ -165,6 +166,7 @@
 			{
 				"type": "use",
 				"kind": "satchel",
+				"pickup": true,
 				"verb": "Recuperar",
 				"text": "Encontre o diário de bordo",
 				"points": [
@@ -762,10 +764,11 @@
 		}
 	},
 	"star_10_sleep": {
+		"ending": "star",
 		"name": "X · A canção comprida",
 		"description": "Junte um verso de cada reino para a canção que vai ninar a estrela.",
 		"giver_npc_id": "mage_trainer",
-		"return_to": "Mestre Arcano, Bastião do Carvalho",
+		"return_to": "Mestre Arcano Merrick, Bastião do Carvalho",
 		"requires": "star_9",
 		"requires_choice": {
 			"quest": "star_9",
@@ -843,10 +846,11 @@
 		}
 	},
 	"star_10_home": {
+		"ending": "star",
 		"name": "X · O lugar vazio",
 		"description": "Apague os cinco faróis que os reinos acenderam para guiar a estrela de volta ao céu.",
 		"giver_npc_id": "mage_trainer",
-		"return_to": "Mestre Arcano, Bastião do Carvalho",
+		"return_to": "Mestre Arcano Merrick, Bastião do Carvalho",
 		"requires": "star_9",
 		"requires_choice": {
 			"quest": "star_9",

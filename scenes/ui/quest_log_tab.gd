@@ -7,6 +7,8 @@ const TAB_ID := "quests"
 const INK_GREEN := "#2e7d1f"
 const INK_MUTED := "#6e5638"
 const INK_GOLD := "#8a5a00"
+const INK_MAIN := "#7a2fa8"
+const INK_STAR := "#006a94"
 
 var _list: VBoxContainer
 var _title: Label
@@ -233,6 +235,11 @@ func _show(quest_id: String) -> void:
 	var q := QuestDB.get_quest(quest_id)
 	_title.text = String(q.get("name", quest_id))
 	var lines: Array[String] = []
+	match QuestDB.story_line(quest_id):
+		"main":
+			lines.append(Lang.t("[color=%s][b]Missão principal:[/b] leva a um dos finais.[/color]") % INK_MAIN)
+		"star":
+			lines.append(Lang.t("[color=%s][b]A estrela caída:[/b] leva a um dos finais.[/color]") % INK_STAR)
 	lines.append(String(q.get("description", "")))
 	lines.append("")
 	var status := QuestLog.get_status_string(quest_id)

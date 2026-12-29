@@ -1,5 +1,6 @@
 {
 	"final_court_porto_bruma": {
+		"ending": true,
 		"name": "O Tribunal da Baixa-Mar",
 		"description": "Sopre o apito do rei no velho pesqueiro, a nordeste do Porto, e desça com a maré até o tribunal onde três barcos ainda esperam resposta.",
 		"giver_npc_id": "court_porto_bruma",
@@ -58,6 +59,7 @@
 				"type": "use",
 				"map": "fin_baixa_mar",
 				"kind": "satchel",
+				"pickup": true,
 				"verb": "Recolher",
 				"text": "Reúna os pertences dos três barcos",
 				"points": [
@@ -301,6 +303,7 @@
 		}
 	},
 	"final_guilda_porto_bruma": {
+		"ending": true,
 		"name": "A Enfermaria à Deriva",
 		"description": "Siga com Maren as boias sob o cais até o casco escondido, tire de lá os passageiros dados como mortos e descubra quem comprava a lista.",
 		"giver_npc_id": "porto_marejada",

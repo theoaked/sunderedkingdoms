@@ -145,9 +145,14 @@ static func act(choice: Dictionary, npc_id: String) -> Dictionary:
 			return Contracts.info(npc_id, id)
 	return page(String(choice.do), id, npc_id)
 
-## A missão continua com este mesmo NPC? Então a conversa segue direto.
+## A missão continua com este mesmo NPC, ou espera outra que ele oferece?
+## Então a conversa segue direto.
 static func _next(id: String, npc_id: String) -> Dictionary:
 	for entry: Dictionary in topics(npc_id):
 		if entry.quest_id == id and entry.do in ["step", "done"]:
 			return page(entry.do, id, npc_id)
+	var step := QuestLog.objective(id)
+	if step.get("event") == "quest" and QuestLog.is_live(id) and QuestLog.is_available(step.detail) \
+			and QuestDB.get_quest(step.detail).giver_npc_id == npc_id:
+		return page("offer", step.detail, npc_id)
 	return {}

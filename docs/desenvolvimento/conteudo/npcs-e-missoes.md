@@ -86,16 +86,22 @@ de nada em `dialogues.json`. As antigas, de um objetivo só, ficam em
 | `deliver` | como `talk`, com `item` + `count` ou `gold`, e `missing` (fala se faltar) |
 | `choice` | como `talk`, com `options: [{id, label, reply}]` |
 | `visit` | `cell`, `radius`, `lines` |
-| `use` | `kind` (arte), `verb`, `points: [{cell, label, lines, ambush}]`, `hold` (segundos), `ordered` + `wrong`, `keep` (fica no mundo depois) |
+| `use` | `kind` (arte), `verb`, `points: [{cell, label, lines, ambush, mount}]` (`mount`: id de montaria; o animal fica parado ali e sai andando ao ser usado), `hold` (segundos), `ordered` + `wrong`, `keep` (fica no mundo depois) |
 | `defend` | `cell`, `radius`, `waves: [[{mob, count}]]` |
 | `escort` | `npc` (aparência), `name`, `cell`, `to`, `ambush: [{at: 0 a 1, mob, count}]` |
 | `bounty` | `mob`, `name`, `cell`, `power` (vida), `guards` |
-| `event` | `event`: `sleep`, `travel`, `chest`, `map`, `lock`, `loot`, `equip`, `potion`, `cast`, `learn`, `buy` ou `sell`. Opcionais: `count`; `detail` (slot em `equip`, talento em `learn`, habilidade em `cast`); e o marcador, com `target` (NPC), `mob` (caça) ou `cell` |
+| `event` | `event`: `sleep`, `travel`, `chest`, `map`, `lock`, `loot`, `equip`, `potion`, `cast`, `learn`, `buy`, `sell` ou `quest` (concluir a missão `detail`; se quem pediu a etapa a oferece, a conversa já cai na oferta). Opcionais: `count`; `detail` (slot em `equip`, talento em `learn`, habilidade em `cast`); e o marcador, com `target` (NPC), `mob` (caça) ou `cell` |
 
 - Qualquer etapa aceita `text` (objetivo no HUD), `map` (padrão `overworld`),
   `period` (`manha`, `tarde`, `noite`), `limit` (prazo em minutos do jogo) com
   `late` (motivo da falha) e `if` (só para quem tomou a decisão com esse `id`).
 - `reward.by_choice.<id>` **soma** ouro, XP e itens à recompensa base.
+- `"ending": true` marca uma missão que termina num final. Ela e tudo que `requires`,
+  `when` e as etapas `quest` pedem antes formam a história principal (`QuestDB.story_line`): "!" roxo e
+  aviso no diário. `"ending": "star"` é a estrela caída, em ciano; o que ela divide com
+  outro final fica roxo. Não marque as anteriores.
+- `ordered`: o marcador aponta o próximo ponto; se todos cabem em 12 células de raio,
+  mostra uma área só (`QuestTarget.PUZZLE_RADIUS`).
 - `requires_choice: {quest, option}` abre a missão só para uma decisão.
 - `offer`, `done`, `again`, `lines`, `missing` e `reply` são sempre **listas**.
 - Missão de corte ou guilda também entra na lista `contracts` da sede em

@@ -143,7 +143,7 @@
 		},
 		"loot": [
 			{ "item_id": "slime_gel", "count": 1, "chance": 0.7 },
-			{ "item_id": "healing_herb", "count": 1, "chance": 0.5 },
+			{ "item_id": "healing_herb", "count": 1, "chance": 0.5, "only_during_quest": "herbal_remedy" },
 			{ "item_id": "gold_coin", "count": 4 }
 		]
 	},
@@ -1069,6 +1069,7 @@
 			},
 			{
 				"item_id": "healing_herb",
+				"only_during_quest": "herbal_remedy",
 				"count": 1,
 				"chance": 0.4
 			}

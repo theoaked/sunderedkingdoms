@@ -125,7 +125,7 @@
 	},
 	"mestre_mapa": {
 		"npc": "mestre_sentinelas",
-		"name": "Mestre das Sentinelas",
+		"name": "Mestre Halfdan",
 		"look": "mestre_sentinelas",
 		"dialogue": "mestre_sentinelas_greet",
 		"map": "fin_garganta_eco",

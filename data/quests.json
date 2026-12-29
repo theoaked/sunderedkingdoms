@@ -401,7 +401,7 @@
 	},
 	"herbal_remedy": {
 		"name": "Remédio de ervas",
-		"description": "Traga 5 ervas curativas para a Curandeira. Slimes costumam carregá-las.",
+		"description": "Traga 5 ervas curativas para a Curandeira Elowen. Slimes costumam carregá-las.",
 		"giver_npc_id": "healer",
 		"objective": { "type": "collect", "target": "healing_herb", "count": 5 },
 		"reward": {
@@ -412,7 +412,7 @@
 	},
 	"urgent_letter": {
 		"name": "Carta urgente",
-		"description": "Entregue a carta lacrada do Guarda ao Ferreiro e volte para avisar.",
+		"description": "Entregue a carta lacrada do Guarda Edmund ao Ferreiro Garrick e volte para avisar.",
 		"giver_npc_id": "guard",
 		"requires": "rat_problem",
 		"on_start": {
@@ -435,7 +435,7 @@
 	},
 	"troll_amulet": {
 		"name": "O amuleto roubado",
-		"description": "Mate o troll a leste da cidade e recupere o amuleto da Curandeira.",
+		"description": "Mate o troll a leste da cidade e recupere o amuleto da Curandeira Elowen.",
 		"giver_npc_id": "healer",
 		"requires": ["herbal_remedy", "wolf_hunt"],
 		"objective": { "type": "collect", "target": "lost_amulet", "count": 1 },

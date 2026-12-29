@@ -288,6 +288,9 @@ def main() -> None:
 		wt = wtypes.get(eq.get("weapon_type", ""), {})
 		stats = []
 		for k, v in it.get("use_effect", {}).items():
+			if k == "invisible":
+				stats.append("invisível por %s s" % v)
+				continue
 			stats.append("restaura %s %s" % (v, {"heal":"vida", "mana":"mana", "stamina":"vigor"}.get(k, k)))
 		if eq.get("attack"):
 			stats.append("ataque %s" % eq["attack"])

@@ -10831,7 +10831,7 @@ metadata/hunt_site = "toca_lenhafria"
 [node name="Merchant" parent="." instance=ExtResource("2_npc")]
 position = Vector2(560, 208)
 npc_id = "merchant"
-npc_name = "Vendedor"
+npc_name = "Vendedor Percy"
 dialogue_id = "merchant_greet"
 shop_id = "general_store"
 metadata/place = "bastiao"
@@ -10839,14 +10839,14 @@ metadata/place = "bastiao"
 [node name="Villager" parent="." instance=ExtResource("2_npc")]
 position = Vector2(272, 496)
 npc_id = "villager"
-npc_name = "Aldeã"
+npc_name = "Aldeã Rosalind"
 dialogue_id = "villager_greet"
 metadata/place = "bastiao"
 
 [node name="Blacksmith" parent="." instance=ExtResource("2_npc")]
 position = Vector2(-336, -1072)
 npc_id = "blacksmith"
-npc_name = "Ferreiro"
+npc_name = "Ferreiro Garrick"
 dialogue_id = "blacksmith_greet"
 shop_id = "blacksmith_shop"
 metadata/place = "bastiao"
@@ -10854,7 +10854,7 @@ metadata/place = "bastiao"
 [node name="Healer" parent="." instance=ExtResource("2_npc")]
 position = Vector2(272, -1072)
 npc_id = "healer"
-npc_name = "Curandeira"
+npc_name = "Curandeira Elowen"
 dialogue_id = "healer_greet"
 shop_id = "healer_shop"
 metadata/place = "bastiao"
@@ -10862,14 +10862,14 @@ metadata/place = "bastiao"
 [node name="Guard" parent="." instance=ExtResource("2_npc")]
 position = Vector2(-80, 272)
 npc_id = "guard"
-npc_name = "Guarda"
+npc_name = "Guarda Edmund"
 dialogue_id = "guard_greet"
 metadata/place = "bastiao"
 
 [node name="MageTrainer" parent="." instance=ExtResource("2_npc")]
 position = Vector2(592, -1072)
 npc_id = "mage_trainer"
-npc_name = "Mestre Arcano"
+npc_name = "Mestre Arcano Merrick"
 dialogue_id = "mage_trainer_greet"
 shop_id = "mage_shop"
 metadata/place = "bastiao"
@@ -10913,7 +10913,7 @@ metadata/place = "bastiao"
 [node name="NPC_market_armaduras_bastiao" parent="." instance=ExtResource("2_npc")]
 position = Vector2(-336, -752)
 npc_id = "market_armaduras_bastiao"
-npc_name = "Armaduras"
+npc_name = "Armaduras · Hugh"
 dialogue_id = "market_armaduras_bastiao"
 shop_id = "market_armaduras_bastiao"
 metadata/place = "bastiao"
@@ -10921,7 +10921,7 @@ metadata/place = "bastiao"
 [node name="NPC_market_guilda_bastiao" parent="." instance=ExtResource("2_npc")]
 position = Vector2(688, -720)
 npc_id = "market_guilda_bastiao"
-npc_name = "Guilda"
+npc_name = "Guilda · Cedric"
 dialogue_id = "market_guilda_bastiao"
 metadata/place = "bastiao"
 
@@ -11002,7 +11002,7 @@ metadata/place = "altarrubra"
 [node name="NPC_market_armaduras_altarrubra" parent="." instance=ExtResource("2_npc")]
 position = Vector2(11216, -1072)
 npc_id = "market_armaduras_altarrubra"
-npc_name = "Armaduras"
+npc_name = "Armaduras · Harriet"
 dialogue_id = "market_armaduras_altarrubra"
 shop_id = "market_armaduras_altarrubra"
 metadata/place = "altarrubra"
@@ -11010,7 +11010,7 @@ metadata/place = "altarrubra"
 [node name="NPC_market_magia_altarrubra" parent="." instance=ExtResource("2_npc")]
 position = Vector2(12144, -1392)
 npc_id = "market_magia_altarrubra"
-npc_name = "Itens mágicos"
+npc_name = "Itens mágicos · Sybil"
 dialogue_id = "market_magia_altarrubra"
 shop_id = "market_magia_altarrubra"
 metadata/place = "altarrubra"
@@ -11018,7 +11018,7 @@ metadata/place = "altarrubra"
 [node name="NPC_market_guilda_altarrubra" parent="." instance=ExtResource("2_npc")]
 position = Vector2(12240, -1040)
 npc_id = "market_guilda_altarrubra"
-npc_name = "Guilda"
+npc_name = "Guilda · Wendell"
 dialogue_id = "market_guilda_altarrubra"
 metadata/place = "altarrubra"
 
@@ -11136,7 +11136,7 @@ metadata/place = "porto_bruma"
 [node name="NPC_market_armaduras_porto_bruma" parent="." instance=ExtResource("2_npc")]
 position = Vector2(21616, 2928)
 npc_id = "market_armaduras_porto_bruma"
-npc_name = "Armaduras"
+npc_name = "Armaduras · Barrett"
 dialogue_id = "market_armaduras_porto_bruma"
 shop_id = "market_armaduras_porto_bruma"
 metadata/place = "porto_bruma"
@@ -11144,7 +11144,7 @@ metadata/place = "porto_bruma"
 [node name="NPC_market_magia_porto_bruma" parent="." instance=ExtResource("2_npc")]
 position = Vector2(22544, 2608)
 npc_id = "market_magia_porto_bruma"
-npc_name = "Itens mágicos"
+npc_name = "Itens mágicos · Nerys"
 dialogue_id = "market_magia_porto_bruma"
 shop_id = "market_magia_porto_bruma"
 metadata/place = "porto_bruma"
@@ -11152,7 +11152,7 @@ metadata/place = "porto_bruma"
 [node name="NPC_market_guilda_porto_bruma" parent="." instance=ExtResource("2_npc")]
 position = Vector2(22640, 2960)
 npc_id = "market_guilda_porto_bruma"
-npc_name = "Guilda"
+npc_name = "Guilda · Morgan"
 dialogue_id = "market_guilda_porto_bruma"
 metadata/place = "porto_bruma"
 
@@ -11280,7 +11280,7 @@ metadata/place = "solmorto"
 [node name="NPC_market_armaduras_solmorto" parent="." instance=ExtResource("2_npc")]
 position = Vector2(5712, 6352)
 npc_id = "market_armaduras_solmorto"
-npc_name = "Armaduras"
+npc_name = "Armaduras · Basim"
 dialogue_id = "market_armaduras_solmorto"
 shop_id = "market_armaduras_solmorto"
 metadata/place = "solmorto"
@@ -11288,7 +11288,7 @@ metadata/place = "solmorto"
 [node name="NPC_market_magia_solmorto" parent="." instance=ExtResource("2_npc")]
 position = Vector2(6640, 6032)
 npc_id = "market_magia_solmorto"
-npc_name = "Itens mágicos"
+npc_name = "Itens mágicos · Farah"
 dialogue_id = "market_magia_solmorto"
 shop_id = "market_magia_solmorto"
 metadata/place = "solmorto"
@@ -11296,7 +11296,7 @@ metadata/place = "solmorto"
 [node name="NPC_market_guilda_solmorto" parent="." instance=ExtResource("2_npc")]
 position = Vector2(6736, 6384)
 npc_id = "market_guilda_solmorto"
-npc_name = "Guilda"
+npc_name = "Guilda · Hakim"
 dialogue_id = "market_guilda_solmorto"
 metadata/place = "solmorto"
 
@@ -11340,7 +11340,7 @@ metadata/place = "solmorto"
 [node name="NPC_solmorto_guarda_s" parent="." instance=ExtResource("2_npc")]
 position = Vector2(6160, 8176)
 npc_id = "solmorto_guarda_s"
-npc_name = "Guarda do Sol"
+npc_name = "Guarda do Sol Jamal"
 dialogue_id = "solmorto_guarda"
 metadata/place = "solmorto"
 
@@ -11414,7 +11414,7 @@ metadata/place = "fortefrio"
 [node name="NPC_market_armaduras_fortefrio" parent="." instance=ExtResource("2_npc")]
 position = Vector2(5712, -8688)
 npc_id = "market_armaduras_fortefrio"
-npc_name = "Armaduras"
+npc_name = "Armaduras · Dagny"
 dialogue_id = "market_armaduras_fortefrio"
 shop_id = "market_armaduras_fortefrio"
 metadata/place = "fortefrio"
@@ -11422,7 +11422,7 @@ metadata/place = "fortefrio"
 [node name="NPC_market_guilda_fortefrio" parent="." instance=ExtResource("2_npc")]
 position = Vector2(6736, -8656)
 npc_id = "market_guilda_fortefrio"
-npc_name = "Guilda"
+npc_name = "Guilda · Halfdan"
 dialogue_id = "market_guilda_fortefrio"
 metadata/place = "fortefrio"
 

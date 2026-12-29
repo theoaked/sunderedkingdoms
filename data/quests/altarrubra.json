@@ -334,7 +334,7 @@
 		"name": "Espantalhos de verdade",
 		"description": "Arme quatro espantalhos da guilda nos campos em volta de Altarrubra.",
 		"giver_npc_id": "market_guilda_altarrubra",
-		"return_to": "Guilda, Altarrubra",
+		"return_to": "Mestre Wendell, Altarrubra",
 		"requires": "market_guilda_altarrubra_2",
 		"offer": [
 			"Os corvos aprenderam que palha não morde. Os goblins aprenderam antes.",
@@ -402,7 +402,7 @@
 		"name": "A carroça das sementes",
 		"description": "Escolte o carroceiro Alban e suas sementes pela estrada ao sul de Altarrubra.",
 		"giver_npc_id": "market_guilda_altarrubra",
-		"return_to": "Guilda, Altarrubra",
+		"return_to": "Mestre Wendell, Altarrubra",
 		"requires": "market_guilda_altarrubra_3",
 		"offer": [
 			"Semente é a única carga que vale mais daqui a seis meses. Os bandoleiros não sabem disso, mas roubam assim mesmo.",
@@ -457,7 +457,7 @@
 		"name": "Presa-Quebrada",
 		"description": "Cace Presa-Quebrada, o javali que destruiu três colheitas.",
 		"giver_npc_id": "market_guilda_altarrubra",
-		"return_to": "Guilda, Altarrubra",
+		"return_to": "Mestre Wendell, Altarrubra",
 		"requires": "market_guilda_altarrubra_4",
 		"offer": [
 			"Um javali do tamanho de uma mesa de doze lugares. Quebrou uma presa na parede do celeiro e voltou para quebrar a outra.",
@@ -527,7 +527,7 @@
 		"name": "A última ceifa",
 		"description": "Colha à tarde o trigo-de-cinza, defenda a colheita e acenda a fogueira da festa.",
 		"giver_npc_id": "market_guilda_altarrubra",
-		"return_to": "Guilda, Altarrubra",
+		"return_to": "Mestre Wendell, Altarrubra",
 		"requires": "market_guilda_altarrubra_5",
 		"offer": [
 			"Há um trigo que só amadurece quando a terra tem cinza suficiente. Um pão dele sustenta um homem por três dias.",
@@ -541,6 +541,7 @@
 			{
 				"type": "use",
 				"kind": "herbs",
+				"pickup": true,
 				"verb": "Colher",
 				"text": "Colha o trigo-de-cinza",
 				"points": [
@@ -733,6 +734,7 @@
 			{
 				"type": "use",
 				"kind": "herbs",
+				"pickup": true,
 				"verb": "Colher",
 				"text": "Colha flores-de-lua",
 				"points": [
@@ -1127,6 +1129,7 @@
 			{
 				"type": "use",
 				"kind": "crate",
+				"pickup": true,
 				"verb": "Recolher",
 				"text": "Recupere as tábuas roubadas",
 				"points": [

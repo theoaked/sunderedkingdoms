@@ -105,6 +105,7 @@ func _check_layout() -> void:
 	for b: String in EXPECTED:
 		_check(count.get(b, [0, 0]) == EXPECTED[b], "%s: cidades/vilarejos %s (esperado %s)" % [b, count.get(b, [0, 0]), EXPECTED[b]])
 	_check(ports == 1, "1 cidade portuária (%d)" % ports)
+	_check_labels()
 	var ruin_biome := ""
 	for s: Dictionary in _layout["settlements"]:
 		if String(s["type"]) == "ruin":
@@ -192,6 +193,39 @@ func _unpause() -> void:
 		lu.close()
 	paused = false
 
+## O nome de cada região fica ao lado da capital dela; o da cratera, dentro.
+func _check_labels() -> void:
+	var city := {}
+	for s: Dictionary in _layout["settlements"]:
+		city[s.id] = Vector2(s.cell[0], s.cell[1])
+	for e: Array in [["snow", "fortefrio", Vector2(0, 1)], ["forest", "bastiao", Vector2(1, 1)],
+			["desert", "solmorto", Vector2(1, 0)], ["plains", "altarrubra", Vector2(1, 0)]]:
+		var at: Array = _layout["biomes"][e[0]]["label"]
+		var way: Vector2 = (Vector2(at[0], at[1]) - city[e[1]]).normalized()
+		_check(way.dot((e[2] as Vector2).normalized()) > 0.95, "nome de %s no lado certo de %s" % [e[0], e[1]])
+	var crater: Dictionary = _layout["crater"]
+	var c: Array = _layout["biomes"]["cataclysm"]["label"]
+	_check(Vector2(c[0], c[1]).distance_to(Vector2(crater.center[0], crater.center[1])) < 25, "Cataclismo no meio da cratera")
+
+## Mata aberta: árvores com menos de duas células livres até a próxima são
+## exceção (jardins e acampamentos).
+func _check_trees(world: Node) -> void:
+	var layer: TileMapLayer = world.get_ground().get_node("../Objects")
+	var kinds := {0: [Vector2i(0, 4), Vector2i(1, 4)], 1: [Vector2i(4, 5), Vector2i(5, 5), Vector2i(2, 7), Vector2i(3, 7)]}
+	var trees := {}
+	for cell: Vector2i in layer.get_used_cells():
+		if layer.get_cell_atlas_coords(cell) in kinds.get(layer.get_cell_source_id(cell), []):
+			trees[cell] = true
+	var tight := 0
+	for cell: Vector2i in trees.keys():
+		for i in 25:
+			var other := cell + Vector2i(i % 5 - 2, i / 5 - 2)
+			if other != cell and trees.has(other):
+				tight += 1
+				break
+	_check(trees.size() > 8000, "ainda há floresta (%d árvores)" % trees.size())
+	_check(tight < trees.size() * 0.03, "árvores espaçadas (%d apertadas)" % tight)
+
 func _check_game() -> void:
 	await _new_game("knight")
 	var wm: Node = _g("WorldManager")
@@ -205,6 +239,7 @@ func _check_game() -> void:
 		and p.z_index == world.z_index + relief.z_index, "jogador e cenário compartilham a ordenação por Y")
 	var pc: Vector2i = grid.world_to_cell(p.global_position)
 	_check(String(wr.region_at("overworld", pc).get("id", "")) == "town_walls", "player nasce na cidade da Floresta (%s)" % [pc])
+	_check_trees(world)
 	var rect: Rect2i = grid.get_rect()
 	print("overworld: %s células" % rect.size)
 	_check(rect.size.x >= 550 and rect.size.y >= 400, "tamanho do overworld %s" % rect.size)

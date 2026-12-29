@@ -1,5 +1,6 @@
 {
 	"final_court_bastiao": {
+		"ending": true,
 		"name": "A Estrada de Dentro",
 		"description": "Leve a roda vermelha ao marco da neblina, na estrada do norte, e traga de volta quem a estrada engoliu.",
 		"giver_npc_id": "court_bastiao",
@@ -487,6 +488,7 @@
 		}
 	},
 	"final_guilda_bastiao": {
+		"ending": true,
 		"name": "O Canil das Vozes",
 		"description": "Encontre o cofre dos soldos e pare Whistler, o Mestre dos Cães.",
 		"giver_npc_id": "trilha_bia",

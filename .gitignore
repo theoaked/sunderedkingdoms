@@ -10,3 +10,6 @@
 # Builds exportados (distribuir via GitHub Releases)
 *.x86_64
 *.exe
+
+# Jogo baixado pelo iniciador (launcher/)
+sundered_kingdoms/

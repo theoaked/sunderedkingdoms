@@ -11,6 +11,9 @@ const QUESTS_DIR := "res://data/quests"
 var _quests: Dictionary = {}
 ## npc_id -> missões que ele oferece.
 var _by_giver: Dictionary = {}
+## Missões da história principal, as que levam a um final: id -> "main" ou
+## "star" (A estrela caída, com cor própria).
+var _main: Dictionary = {}
 
 func _ready() -> void:
 	var f := FileAccess.open(QUESTS_PATH, FileAccess.READ)
@@ -25,6 +28,34 @@ func _ready() -> void:
 	JsonDir.merge_into(_quests, QUESTS_DIR)
 	for id: String in _quests:
 		_prepare(id)
+	# A estrela por último: o que ela divide com outro final (o trono) fica "main".
+	for line: Array in [[true, "main"], ["star", "star"]]:
+		for id: String in _quests:
+			if is_same(_quests[id].get("ending"), line[0]):
+				_mark_main(id, line[1])
+
+## Um final (`ending` no JSON) e tudo que é preciso fazer antes dele, até as
+## missões que uma etapa espera.
+func _mark_main(id: String, line: String) -> void:
+	if _main.has(id) or not _quests.has(id):
+		return
+	_main[id] = line
+	var q: Dictionary = _quests[id]
+	var before: Variant = q.get("requires", [])
+	for r: String in (before if before is Array else [before]):
+		_mark_main(r, line)
+	for r: String in Story.quests_in(q.get("when", "")):
+		_mark_main(r, line)
+	for step: Dictionary in q.steps:
+		if step.get("event", "") == "quest":
+			_mark_main(step.detail, line)
+	# A rainha só volta no fim de "O trono vazio".
+	if "crown:rainha" in JSON.stringify(q.get("when", "")):
+		_mark_main(Story.CROWN_QUEST, line)
+
+## "star", "main" ou "" (secundária).
+func story_line(quest_id: String) -> String:
+	return _main.get(quest_id, "")
 
 func _prepare(id: String) -> void:
 	var q: Dictionary = _quests[id]

@@ -15,25 +15,39 @@ func _run() -> void:
 	var log := _g("QuestLog")
 	var reg := _g("LegendaryRegistry")
 	var herb := _main.get_node("World/HerbPickup1")
-	_check(herb.visible and log.start_quest("herbal_remedy"), "erva disponível antes da entrega")
+	_check(not herb.visible and not herb.monitoring, "erva oculta antes do aceite")
+	herb._on_body_entered(_player())
+	_check(not inv.has_item("healing_herb"), "sem coleta antecipada no chão")
+	_check_herb_drops(false)
+	inv.add_item("healing_herb", 3)
+	_check(saves.save_game() and saves.load_game(), "save com ervas antes do aceite")
+	await _wait(3)
+	inv = _player().get_node("Inventory")
+	herb = _main.get_node("World/HerbPickup1")
+	_check(not inv.has_item("healing_herb") and inv.bank.get("healing_herb") == 3, "ervas antigas preservadas no banco")
+	_check(log.start_quest("herbal_remedy") and herb.visible, "erva aparece ao aceitar")
+	_check_herb_drops(true)
+	_check(inv.withdraw("healing_herb", 3), "resgata ervas antigas")
+	herb._on_body_entered(_player())
+	_check(log.get_progress("herbal_remedy") == 4, "conta ervas do chão e do banco")
+	log.deserialize(log.serialize())
+	_check(inv.count_item("healing_herb") == 4 and not herb.visible, "mantém progresso e tempo de reaparecimento")
 	var corpse = load("res://scenes/combat/corpse.tscn").instantiate()
 	corpse.mob_id = "slime"
 	corpse.loot = [{"item_id":"healing_herb","count":1},{"item_id":"bone","count":1}]
 	_main.get_node("World").add_child(corpse)
-	inv.add_item("healing_herb", 7)
+	_check(corpse.loot.size() == 2, "erva disponível no corpo durante a coleta")
+	inv.add_item("healing_herb", 3)
+	await _wait(2)
+	_check(corpse.loot.size() == 1 and corpse.loot[0].item_id == "bone", "sem erva em corpo anterior à meta")
+	_check(not _main.get_node("World/HerbPickup2").visible, "sem novas ervas com a meta atingida")
+	_check_herb_drops(false)
 	_check(log.complete_quest("herbal_remedy"), "entrega com excedente")
-	herb._respawn()
-	_check(not herb.visible and not inv.has_item("healing_herb"), "sem sobras ou respawn")
+	var other := _main.get_node("World/HerbPickup2")
+	other._respawn()
+	_check(not other.visible and not inv.has_item("healing_herb"), "sem sobras ou respawn")
 	_check(corpse.loot.size() == 1 and corpse.loot[0].item_id == "bone", "limpa apenas a erva no corpo antigo")
-	var enemy = load("res://scripts/enemies/enemy.gd").new()
-	for mob in ["slime", "blighted_treant"]:
-		enemy.enemy_id = mob
-		var dropped := false
-		for i in 100:
-			for entry in enemy.roll_loot():
-				dropped = dropped or entry.item_id == "healing_herb"
-		_check(not dropped, "sem ervas em " + mob)
-	enemy.free()
+	_check_herb_drops(false)
 	# Simula um save antigo com ervas sobrando.
 	inv.add_item("healing_herb", 3)
 	_check(saves.save_game() and saves.load_game(), "carrega partida antiga")
@@ -155,6 +169,17 @@ func _run() -> void:
 	await _wait(4)
 	print("check_progression: %d ok, %d falha(s)" % [_oks, _fails.size()])
 	quit(0 if _fails.is_empty() else 1)
+
+func _check_herb_drops(expected: bool) -> void:
+	var enemy = load("res://scripts/enemies/enemy.gd").new()
+	for mob in ["slime", "blighted_treant"]:
+		enemy.enemy_id = mob
+		var dropped := false
+		for i in 100:
+			for entry in enemy.roll_loot():
+				dropped = dropped or entry.item_id == "healing_herb"
+		_check(dropped == expected, "erva em %s no estado %s" % [mob, _g("QuestLog").get_status_string("herbal_remedy")])
+	enemy.free()
 
 func _sale_ids(shop: Node) -> Array:
 	var ids := []

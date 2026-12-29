@@ -27,6 +27,7 @@
 %s (%ds)%s
 %s (%s)
 %s x%d
+%s · x%d
 %s · %d s
 %s · %s
 %s%d%% %s

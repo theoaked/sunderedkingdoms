@@ -216,7 +216,7 @@ quebra a invisibilidade.
 | Skills | só sobem por pontos (+1 por nível) | `Stats.spend_skill_point` |
 | XP para subir | `level × 100` | `Stats.xp_to_next_level` |
 | Máximos | base `adventurer` + crescimento por level + skills (`SKILL_GROWTH`) + `mod[max_*]` | `Stats._recompute_max_stats` |
-| Respawn automático | normal `clamp(20 + (level − 1) × 20/59, 20, 40)` (level real do último mob); elite 60; boss 600 | `EnemySpawner.get_respawn_delay` |
+| Respawn automático | normal `clamp(20 + (level − 1) × 20/59, 20, 40)` (level real do último mob); elite 60; boss 600; qualquer um em masmorra 2880 (dois dias do jogo), só ao entrar de novo | `EnemySpawner.get_respawn_delay` |
 | Reset da árvore | `max(100, level × 40)` de ouro | `PerkSystem.reset_cost` |
 
 ## Travar mira

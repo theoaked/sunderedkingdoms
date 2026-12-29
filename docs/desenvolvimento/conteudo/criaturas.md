@@ -38,7 +38,8 @@ entrada em `data/mobs.json`.
      Também alonga o respawn (de 20 a 40 s). A placa mostra o level
      real e a **cor** do nome compara com o level do player.
    - `rank`: `normal`, `elite` (placa prateada, respawn 60 s) ou `boss`
-     (placa dourada, barra de chefe no topo, respawn só ao reentrar no mapa).
+     (placa dourada, barra de chefe no topo, respawn 600 s).
+     Em masmorra, todos voltam só dois dias do jogo depois.
    - `neutral` (bool, opcional): no mundo aberto o mob só reage depois de
      sofrer dano. Em masmorras é ignorado.
    - `max_hp`, `move_speed` (px/s; ÷ 32 = tiles por segundo — 64 = 2

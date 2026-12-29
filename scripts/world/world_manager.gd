@@ -12,7 +12,7 @@ extends Node
 ##   mark_pickup_collected(id) / pickup_respawn_left(id) — itens de mapa
 ##     (ex: ervas) coletados ficam fora até PICKUP_RESPAWN s de jogo
 ##   schedule_respawn(key, delay) / respawn_left(key) — prazo de retorno de
-##     inimigo comum/elite morto; vale entre mapas e vai no save
+##     inimigo morto (chefe, só os de masmorra); vale entre mapas e vai no save
 ##   fade_through(acao)                — escurece, roda a ação e clareia
 ##   start_life() / life               — desde quando o jogador está vivo
 ##   serialize() / deserialize(data)   — chamados pelo SaveSystem
@@ -26,7 +26,8 @@ extends Node
 ## apelido (MAP_ALIASES) para saves antigos e saídas antigas.
 ## Ao trocar, o mapa antigo é liberado inteiro (mobs, corpos, drops e
 ## projéteis de inimigo moram nele) e os projéteis/FX do player soltos no
-## Main também são removidos. Mapa recarregado = mobs e chefe renascem.
+## Main também são removidos. Mapa recarregado = mobs renascem, menos os que
+## têm prazo em `pending_respawns` (nas masmorras, dois dias do jogo).
 ##
 ## v9 (Agente P) — carga do mapa grande: toda `TileMapLayer` com mais de
 ## `STREAM_MIN_CELLS` células no maior lado que entra na árvore (mapa do
@@ -464,6 +465,19 @@ func respawn_left(key: String) -> float:
 		pending_respawns.erase(key)
 		return 0.0
 	return left
+
+## Chefes de `map_id` ainda por voltar: mob_id -> segundos. Serve para avisar no
+## mapa antes de o jogador entrar na masmorra.
+func waiting_bosses(map_id: String) -> Dictionary:
+	var out := {}
+	for key: String in pending_respawns.keys():
+		if not key.begins_with(map_id + ":"):
+			continue
+		var mob_id := key.trim_prefix(map_id + ":").get_slice("@", 0)
+		var left := respawn_left(key)
+		if left > 0.0 and MobDB.get_mob(mob_id).get("rank", "") == "boss":
+			out[mob_id] = left
+	return out
 
 ## Adianta os prazos em `seconds` de partida (viagem, sono). O tempo de
 ## partida mostrado nos saves não muda.

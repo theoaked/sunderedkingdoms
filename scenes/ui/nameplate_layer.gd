@@ -28,6 +28,10 @@ const STACK_GAP := 2.0
 const MAX_STACK_PX := 84.0
 const ICON_AVAILABLE := Color(1.0, 0.9, 0.2)
 const ICON_TURN_IN := Color(1.0, 0.75, 0.15)
+## "!" de missão da história principal (a mesma cor do ícone "main" do mapa).
+const ICON_MAIN := Color(0.86, 0.47, 1.0)
+## A estrela caída (ícone "star").
+const ICON_STAR := Color(0.27, 0.9, 1.0)
 
 ## false = comportamento antigo (sem empilhar/esconder) — só para comparar.
 var declutter: bool = true
@@ -180,6 +184,16 @@ func layout_overlaps() -> int:
 static var _icons: Dictionary = {}
 static var _icons_until := 0
 
+## História do "!" deste NPC: "star" (vale mais), "main" ou "" (secundária).
+static func npc_story(npc_id: String) -> String:
+	var line := ""
+	if npc_quest_icon(npc_id) == "!":
+		for qid: String in QuestDB.given_by(npc_id):
+			var l := QuestDB.story_line(qid)
+			if not l.is_empty() and line != "star" and QuestLog.is_available(qid):
+				line = l
+	return line
+
 static func npc_quest_icon(npc_id: String) -> String:
 	if Time.get_ticks_msec() > _icons_until:
 		_icons.clear()
@@ -217,7 +231,8 @@ func _draw() -> void:
 		var pos: Vector2 = (npc as Node2D).get_global_transform_with_canvas() * Vector2(0, -44)
 		if not bounds.has_point(pos):
 			continue
-		var icon := npc_quest_icon(str(npc.get("npc_id")))
+		var npc_id := str(npc.get("npc_id"))
+		var icon := npc_quest_icon(npc_id)
 		if icon.is_empty():
 			continue
 		# Acima do NameLabel do NPC (~ -40 px de mundo).
@@ -225,6 +240,8 @@ func _draw() -> void:
 		var fsize := 22
 		var w := font.get_string_size(icon, HORIZONTAL_ALIGNMENT_LEFT, -1, fsize).x
 		var p := pos + Vector2(-w / 2.0, bob)
-		var col := ICON_AVAILABLE if icon == "!" else ICON_TURN_IN
+		var col := ICON_TURN_IN
+		if icon == "!":
+			col = {"star": ICON_STAR, "main": ICON_MAIN}.get(npc_story(npc_id), ICON_AVAILABLE)
 		draw_string_outline(font, p, icon, HORIZONTAL_ALIGNMENT_LEFT, -1, fsize, 5, Color(0, 0, 0, 0.9))
 		draw_string(font, p, icon, HORIZONTAL_ALIGNMENT_LEFT, -1, fsize, col)

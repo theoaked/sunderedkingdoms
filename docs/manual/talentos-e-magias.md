@@ -26,7 +26,7 @@ magia. Abra o arquivo no navegador.
   árvore pede para escolher um.
 - **Cadência** reduz a recarga da técnica ligada a ela em 15% por rank. Somada ao
   equipamento, a redução para em 70%.
-- **Esquecer tudo**: o botão da aba ou o Mestre Arcano devolvem todos os pontos por
+- **Esquecer tudo**: o botão da aba ou o Mestre Arcano Merrick devolvem todos os pontos por
   `max(100, nível × 40)` de ouro.
 
 Cores do nó: dourado = no máximo, âmbar = parcial, verde = dá para comprar, pedra

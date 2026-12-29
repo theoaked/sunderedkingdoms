@@ -336,7 +336,7 @@ static func _num(v) -> String:
 static func _pct(v) -> String:
 	return _num(float(v) * 100.0) + "%"
 
-## "restaura 25 HP e 20 de mana".
+## "restaura 25 HP e 20 de mana" / "deixa invisível por 10 s".
 func describe_use_effect(effect: Dictionary) -> String:
 	var parts: Array[String] = []
 	if effect.has("heal"):
@@ -345,7 +345,12 @@ func describe_use_effect(effect: Dictionary) -> String:
 		parts.append(Lang.t("%d de mana") % int(effect["mana"]))
 	if effect.has("stamina"):
 		parts.append(Lang.t("%d de stamina") % int(effect["stamina"]))
-	return Lang.t("restaura ") + Lang.t(" e ").join(parts) if not parts.is_empty() else "—"
+	var out: Array[String] = []
+	if not parts.is_empty():
+		out.append(Lang.t("restaura ") + Lang.t(" e ").join(parts))
+	if effect.has("invisible"):
+		out.append(Lang.t("deixa invisível por %d s") % int(effect["invisible"]))
+	return Lang.t(" e ").join(out) if not out.is_empty() else "—"
 
 ## Compara `item_id` com o item equipado no MESMO slot de `equipment`
 ## (Equipment do player). Devolve [{label, delta, current, value}] — uma

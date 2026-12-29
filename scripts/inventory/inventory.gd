@@ -9,6 +9,7 @@ class_name Inventory
 ## que também tenha um nó `Stats` irmão. Itens equipáveis são repassados
 ## ao `Equipment` irmão. (Magias vêm da árvore de perks, não de itens.)
 
+const Invisibility := preload("res://scripts/abilities/invisibility.gd")
 const SLOTS_COUNT := 20
 const EXPANSION_SIZE := 10
 const EXPANSION_PRICES := [500, 1500, 3500, 7500, 12000, 18000]
@@ -133,7 +134,8 @@ func use_quick(i: int) -> bool:
 	for idx in slots.size():
 		var s: Dictionary = slots[idx]
 		if not s.is_empty() and String(s["item_id"]) == id:
-			use_item(idx)
+			if not use_item(idx):
+				return false
 			_quick_ready_at = Time.get_ticks_msec() / 1000.0 + QUICK_COOLDOWN
 			return true
 	return false
@@ -314,12 +316,12 @@ func deserialize(data: Dictionary) -> void:
 	gold_changed.emit(gold)
 	changed.emit()
 
-func use_item(index: int) -> void:
+func use_item(index: int) -> bool:
 	if index < 0 or index >= slots.size():
-		return
+		return false
 	var slot: Dictionary = slots[index]
 	if slot.is_empty():
-		return
+		return false
 	var item_data := ItemDB.get_item(slot["item_id"])
 	# Equipável: "usar" = equipar. Equipment cuida de tirar do slot e
 	# devolver o item que estava equipado.
@@ -327,12 +329,14 @@ func use_item(index: int) -> void:
 		var equipment := get_parent().get_node_or_null("Equipment") as Equipment
 		if equipment:
 			equipment.equip_from_inventory(index)
-		return
+		return true
 	var effect: Dictionary = item_data.get("use_effect", {})
 	if effect.is_empty():
-		return
+		return false
 	var owner_stats: Stats = get_parent().get_node_or_null("Stats") as Stats
 	if owner_stats:
+		if effect.has("invisible") and not Invisibility.drink(get_parent(), item_data, owner_stats):
+			return false
 		if effect.has("heal"):
 			owner_stats.heal(int(effect["heal"]))
 		if effect.has("mana"):
@@ -348,3 +352,4 @@ func use_item(index: int) -> void:
 		slots[index] = {}
 	changed.emit()
 	EventBus.world_event.emit("potion")
+	return true

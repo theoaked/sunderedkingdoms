@@ -375,7 +375,7 @@
 		"name": "Fogo nos postos",
 		"description": "Reacenda os quatro postos avançados antes que o frio os tome.",
 		"giver_npc_id": "market_guilda_fortefrio",
-		"return_to": "Guilda, Fortefrio",
+		"return_to": "Mestre Halfdan, Fortefrio",
 		"requires": "market_guilda_fortefrio_2",
 		"again": [
 			"Apagaram todas. Acontece até comigo. Pegue mais lenha."
@@ -451,7 +451,7 @@
 		"name": "O sentinela que ficou",
 		"description": "Encontre o sentinela Leif na nevasca e traga-o de volta.",
 		"giver_npc_id": "market_guilda_fortefrio",
-		"return_to": "Guilda, Fortefrio",
+		"return_to": "Mestre Halfdan, Fortefrio",
 		"requires": "market_guilda_fortefrio_3",
 		"offer": [
 			"O Leif tocou a corneta uma vez, ontem. Uma vez quer dizer “estou bem”. Só que ele nunca toca quando está bem.",
@@ -520,7 +520,7 @@
 		"name": "A viúva do inverno",
 		"description": "Cace a espectra que canta nos ermos ao oeste, à noite.",
 		"giver_npc_id": "market_guilda_fortefrio",
-		"return_to": "Guilda, Fortefrio",
+		"return_to": "Mestre Halfdan, Fortefrio",
 		"requires": "market_guilda_fortefrio_4",
 		"offer": [
 			"Uma mulher canta nos ermos. Quem vai atrás da voz é encontrado de manhã, sorrindo, duro feito tábua.",
@@ -563,7 +563,7 @@
 		"name": "Até o último posto",
 		"description": "Leve o fogo das Sentinelas até o último posto e segure-o.",
 		"giver_npc_id": "market_guilda_fortefrio",
-		"return_to": "Guilda, Fortefrio",
+		"return_to": "Mestre Halfdan, Fortefrio",
 		"requires": "market_guilda_fortefrio_5",
 		"offer": [
 			"Há um posto além de todos, a caminho da cratera. Está apagado há vinte e três invernos.",
@@ -787,6 +787,7 @@
 			{
 				"type": "use",
 				"kind": "herbs",
+				"pickup": true,
 				"verb": "Desenterrar",
 				"text": "Desenterre raízes-de-gelo",
 				"points": [

@@ -18,7 +18,7 @@ static var NAMES := Lang.dict({
 	"stable": "Haras", "tavern": "Taverna", "store": "Loja geral", "weapons": "Armas", "armor": "Armaduras",
 	"potions": "Poções", "magic": "Magia", "bank": "Banco", "guild": "Guilda", "leather": "Coureiro",
 	"carpentry": "Carpintaria", "court": "Corte",
-	"available": "Missão disponível", "turn_in": "Falar ou entregar", "active": "Missão ativa",
+	"star": "A estrela caída", "main": "Missão principal", "available": "Missão disponível", "turn_in": "Falar ou entregar", "active": "Missão ativa",
 	"pin": "Seu marcador",
 })
 const MARKETS := {
@@ -82,6 +82,9 @@ static func points(tree: SceneTree, map_id: String, fog: bool, near := Vector2.Z
 			continue
 		var kind := service_of(npc)
 		var quest := String(QUESTS.get(NameplateLayer.npc_quest_icon(String(npc.get("npc_id"))), ""))
+		if quest == "available":
+			var line := NameplateLayer.npc_story(String(npc.get("npc_id")))
+			quest = quest if line.is_empty() else line
 		if not kind.is_empty() or not quest.is_empty():
 			out.append({"pos": pos, "kind": kind, "name": String(npc.get("npc_name")), "quest": quest, "node": npc})
 	if map_id == QuestTarget.HOME_MAP:
@@ -122,7 +125,7 @@ static func without_quest(point: Dictionary, busy: Array) -> Dictionary:
 	return point.merged({"quest": ""}, true)
 
 ## Selos que resumem um lugar visto de longe, na ordem em que aparecem.
-const BADGES := ["home", "house", "coach", "boat", "turn_in", "available"]
+const BADGES := ["home", "house", "coach", "boat", "turn_in", "star", "main", "available"]
 
 ## Junta os pontos aos lugares: {places: [[kind…] por lugar], loose: [pontos
 ## fora de qualquer lugar]}. `places` = [{kind, cell: Vector2}].

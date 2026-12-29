@@ -9,13 +9,16 @@ class_name EnemySpawner
 ## Respawn (`respawn_delay` < 0 = automático, pelo rank/level do mobs.json):
 ##   normal → 20 s no level 1, subindo até 40 s no level 60
 ##   elite  → 60 s, e só com o combate por perto encerrado
-##   boss   → 600 s (na prática renasce quando o jogador sai e volta à
-##            dungeon: o WorldManager recria o mapa inteiro).
+##   boss   → 600 s
+##   qualquer um em MASMORRA (`GameMap.is_dungeon`) → `DUNGEON_RESPAWN`, dois
+##            dias do jogo a partir do abate, e nunca com o jogador lá dentro:
+##            o ponto só repõe quando o mapa é montado de novo com o prazo
+##            vencido. Vale também para os chefes.
 ##
 ## O prazo conta da MORTE e fica no WorldManager (`schedule_respawn`): sair
 ## do mapa, voltar ou carregar o save continua a mesma espera, em tempo de
 ## jogo. Mob removido sem morrer (dormência, troca de mapa) não gera prazo.
-## Chefes ficam fora disso. O renascimento nunca acontece colado no jogador
+## Chefes do mundo aberto ficam fora disso. O renascimento nunca acontece colado no jogador
 ## (`RESPAWN_CLEARANCE`): escolhe outra célula do entorno ou espera.
 ## `availability()` diz ao mapa se o ponto tem mob vivo, pronto ou esperando.
 ##
@@ -63,6 +66,8 @@ const RESPAWN_RETRY := 3.0
 ## Elite espera não haver luta a até isto (células) do ponto.
 const ELITE_QUIET_RADIUS := 14
 const RESPAWN_BOSS := 600.0
+## Dois dias do jogo (1 s de partida = 1 min do relógio, ver GameClock.DAY).
+const DUNGEON_RESPAWN := 2.0 * 1440.0
 ## Volta pro spawn um pouco mais rápido do que anda.
 const RETURN_SPEED_MULT := 1.4
 ## v10: os mobs perseguem bem mais longe antes de voltar pro spawn
@@ -117,6 +122,9 @@ var _respawning := false
 var _killed := false
 var _killed_delay := 0.0
 var _key := ""
+## Morto nesta visita (ou antes, com prazo a vencer): não repõe até o mapa ser
+## montado de novo. Só em masmorra.
+var _cleared := false
 ## -1 = ainda não sabe; 0/1 = mapa pequeno/grande (cache).
 var _big_map: int = -1
 
@@ -138,8 +146,11 @@ func _ready() -> void:
 	EventBus.enemy_killed.connect(_on_enemy_killed)
 	GameClock.time_skipped.connect(_on_time_skipped)
 	set_physics_process(false)
-	var left := WorldManager.respawn_left(respawn_key()) if get_rank() != "boss" else 0.0
-	if left > 0.0:
+	var left := WorldManager.respawn_left(respawn_key()) if _keeps_deadline() else 0.0
+	if left > 0.0 and in_dungeon():
+		_cleared = true
+		dormant = false
+	elif left > 0.0:
 		_respawning = true
 		_timer.start(left)
 	elif spawn_on_ready:
@@ -153,22 +164,35 @@ func _ready() -> void:
 	else:
 		dormant = false
 
+func _game_map() -> GameMap:
+	var n := get_parent()
+	while n != null and not n is GameMap:
+		n = n.get_parent()
+	return n as GameMap
+
+func in_dungeon() -> bool:
+	var map := _game_map()
+	return map != null and map.is_dungeon
+
+## O prazo deste ponto vale entre mapas e vai no save?
+func _keeps_deadline() -> bool:
+	return get_rank() != "boss" or in_dungeon()
+
 ## Chave estável do ponto: mapa + espécie + célula de origem.
 func respawn_key() -> String:
 	if _key.is_empty():
-		var map_id := ""
-		var n := get_parent()
-		while n != null and map_id.is_empty():
-			if n is GameMap:
-				map_id = (n as GameMap).map_id
-			n = n.get_parent()
+		var map := _game_map()
+		var map_id := map.map_id if map else ""
 		var c := Grid.world_to_cell(global_position)
 		_key = "%s:%s@%d,%d" % [map_id, mob_id, c.x, c.y]
 	return _key
 
 ## Consulta leve para os mapas (não instancia nada):
 ## {state: "alive" | "ready" (surge quando o jogador chegar) | "waiting", left}.
+## Em masmorra, `left` 0 com "waiting" = só falta sair e entrar de novo.
 func availability() -> Dictionary:
+	if _cleared:
+		return {"state": "waiting", "left": WorldManager.respawn_left(respawn_key())}
 	var mob := get_current()
 	if mob != null and not _killed:
 		return {"state": "alive", "left": 0.0}
@@ -205,6 +229,8 @@ func roll_spawn_level() -> int:
 func get_respawn_delay() -> float:
 	if respawn_delay >= 0.0:
 		return respawn_delay
+	if in_dungeon():
+		return DUNGEON_RESPAWN
 	match get_rank():
 		"boss":
 			return RESPAWN_BOSS
@@ -296,6 +322,8 @@ func _on_time_skipped(hours: float) -> void:
 		_timer.start(maxf(0.05, _timer.time_left - seconds))
 
 func _on_respawn_due() -> void:
+	if _cleared:
+		return
 	_pending = true
 	update_activity()
 
@@ -388,6 +416,9 @@ func _on_enemy_freed() -> void:
 	if not is_inside_tree():
 		return
 	set_physics_process(false)
+	if in_dungeon():
+		_cleared = true
+		return
 	_respawning = killed
 	var delay := get_respawn_delay()
 	if killed and get_rank() != "boss":
@@ -402,7 +433,7 @@ func _on_enemy_killed(enemy: Node, _xp: int) -> void:
 	_killed_delay = get_respawn_delay()
 	if get_rank() == "boss":
 		WorldManager.register_boss_kill(mob_id)
-	else:
+	if _keeps_deadline():
 		WorldManager.schedule_respawn(respawn_key(), _killed_delay)
 
 # ------------------------------------------------------------------ leash

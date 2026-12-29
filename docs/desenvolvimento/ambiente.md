@@ -68,9 +68,16 @@ Partidas novas começam sem ouro ou pontos extras. O que você conceder entra no
 ## Exportar
 
 Os presets **Linux** e **Windows Desktop** estão em `export_presets.cfg`. No editor: *Project →
-Export*. Os executáveis ficam fora do git e devem ser distribuídos pelo GitHub Releases. No
-Linux e no Steam Deck, coloque o script `Linux_Sundered_Kingdoms_v8.sh` na mesma pasta do
-executável.
+Export*. Os executáveis ficam fora do git e devem ser distribuídos pelo GitHub Releases.
+
+**Publicar uma versão**: anexe à release o `.exe`, o `.x86_64` e os dois arquivos de `launcher/`,
+que são sempre os mesmos. Quem usa o iniciador recebe a versão ao abrir o jogo.
+
+- Vale a release marcada como *Latest*; rascunho e *pre-release* não chegam a ninguém.
+- O iniciador pega o primeiro `.exe` (menos o `.console.exe`) ou `.x86_64`, com qualquer nome, e
+  compara o SHA-256 que o GitHub calcula. Trocar o arquivo de uma release também atualiza.
+- Release sem o arquivo de um sistema não atualiza quem joga nele.
+- O iniciador não atualiza a si mesmo. Teste: `python tools/check_launcher.py`.
 
 ## Estrutura do projeto
 

@@ -1,5 +1,6 @@
 {
 	"final_court_altarrubra": {
+		"ending": true,
 		"name": "A Sala do Segundo Prato",
 		"description": "Descubra para quem o palácio de Altarrubra manda jantar toda noite pela escada atrás do forno real.",
 		"giver_npc_id": "court_altarrubra",
@@ -31,7 +32,7 @@
 				]
 			},
 			{
-				"type": "use", "map": "fin_segundo_prato", "kind": "plates", "verb": "Retirar a travessa", "ordered": true, "hold": 1.0,
+				"type": "use", "map": "fin_segundo_prato", "kind": "plates", "pickup": true, "verb": "Retirar a travessa", "ordered": true, "hold": 1.0,
 				"text": "Retire as travessas: semear, guardar, repartir",
 				"wrong": "Fora da ordem, a travessa volta sozinha para a mesa. Semear, guardar, repartir.",
 				"points": [
@@ -59,7 +60,7 @@
 				"text": "Quebre o cutelo e recolha o termo do cerco",
 				"points": [
 					{"cell": [24, 6], "label": "Cutelo do Trinchante", "verb": "Quebrar", "lines": ["A lâmina é de louça. Parte-se com um som de prato caindo, e desta vez ninguém vem varrer."]},
-					{"cell": [28, 6], "kind": "letters", "label": "Termo do cerco", "verb": "Recolher", "lines": [
+					{"cell": [28, 6], "kind": "letters", "label": "Termo do cerco", "pickup": true, "verb": "Recolher", "lines": [
 						"“Servir primeiro a mesa real, enquanto durar o cerco.” Embaixo, duas linhas para as assinaturas da paz. Nenhuma foi preenchida.",
 						"Uma testemunha assinou com a mão suja de farinha: “a pequena do forno”."]}
 				]
@@ -81,6 +82,7 @@
 		"reward": {"gold": 1900, "xp": 4600, "items": [{"item_id": "altar_elixir", "count": 3}, {"item_id": "health_potion", "count": 5}]}
 	},
 	"final_guilda_altarrubra": {
+		"ending": true,
 		"name": "Os Fornos da Fome",
 		"description": "Desça com Alban à cozinha soterrada sob a lavoura do sul e descubra quem pediu um lugar à mesa.",
 		"giver_npc_id": "anacleto",

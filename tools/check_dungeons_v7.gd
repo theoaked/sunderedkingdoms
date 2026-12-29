@@ -381,4 +381,8 @@ func _check_save_load() -> void:
 	if _only.is_empty() or "tumba" in _only:
 		_check(wm.is_chest_opened("dg_tumba_reward"), "save: baú aberto continua aberto")
 	var boss_sp: Node = wm.get_current_map().get_node_or_null("BossSpawn")
-	_check(boss_sp != null and boss_sp.get_current() != null, "save: chefe renasce ao recarregar o mapa")
+	# Dois dias do jogo até voltar: quem morreu antes do save continua morto.
+	var dead: bool = boss_sp != null and wm.respawn_left(boss_sp.respawn_key()) > 0.0
+	_check(boss_sp != null and (boss_sp.get_current() == null) == dead, "save: chefe só está na sala se o prazo venceu")
+	if _only.is_empty() or "tumba" in _only:
+		_check(dead, "save: chefe abatido continua morto ao recarregar o mapa")

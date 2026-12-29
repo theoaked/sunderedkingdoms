@@ -142,7 +142,7 @@ static func build(city: String, offer: Dictionary) -> Dictionary:
 			step = {"type": "bounty", "mob": card.mob, "name": card.name, "cell": card.cell, "power": float(card.get("power", 2.4))}
 	var pay := float(PAY[offer.kind]) * Reputation.contract_bonus(city)
 	return {
-		"name": name, "description": text, "city": city, "giver_npc_id": GIVER + city, "return_to": Lang.t("Guilda, %s") % Reputation.CITIES[city],
+		"name": name, "description": text, "city": city, "giver_npc_id": GIVER + city, "return_to": QuestDB.get_quest(GIVER + city + "_3").return_to,
 		"offer": [], "done": [Lang.t("Serviço conferido. A guilda paga na hora.")], "again": [Lang.t("Acontece. O cliente aceita esperar mais um pouco.")],
 		"steps": [step], "reward": {"gold": roundi(float(base.gold) * pay / 5.0) * 5, "xp": roundi(float(base.xp) * pay / 10.0) * 10},
 	}

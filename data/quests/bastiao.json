@@ -376,7 +376,7 @@
 		"name": "Ronda completa",
 		"description": "Acenda à noite os quatro braseiros da ronda em volta do Bastião.",
 		"giver_npc_id": "market_guilda_bastiao",
-		"return_to": "Guilda, Bastião do Carvalho",
+		"return_to": "Mestre Cedric, Bastião do Carvalho",
 		"requires": "market_guilda_bastiao_2",
 		"offer": [
 			"Vigia que dorme cedo não é vigia. A ronda se faz no escuro, com os quatro braseiros acesos.",
@@ -441,7 +441,7 @@
 		"name": "Dentes no mato",
 		"description": "Desarme as cinco armadilhas espalhadas a leste do Bastião.",
 		"giver_npc_id": "market_guilda_bastiao",
-		"return_to": "Guilda, Bastião do Carvalho",
+		"return_to": "Mestre Cedric, Bastião do Carvalho",
 		"requires": "market_guilda_bastiao_3",
 		"offer": [
 			"Encontramos um cervo com a pata presa num ferro. Ninguém da vila usa armadilha assim.",
@@ -519,7 +519,7 @@
 		"name": "Dente-Cinzento",
 		"description": "Cace o lobo Dente-Cinzento, que só sai à noite no Bosque dos Lobos.",
 		"giver_npc_id": "market_guilda_bastiao",
-		"return_to": "Guilda, Bastião do Carvalho",
+		"return_to": "Mestre Cedric, Bastião do Carvalho",
 		"requires": "market_guilda_bastiao_4",
 		"offer": [
 			"Tem um lobo velho que ensina os outros a abrir portão. Já o feriram quatro vezes e ele aprendeu com cada uma.",
@@ -562,7 +562,7 @@
 		"name": "O cerco ao corte",
 		"description": "Segure o Corte dos Lenhadores contra três ondas e recupere a caixa de meias talhas.",
 		"giver_npc_id": "market_guilda_bastiao",
-		"return_to": "Guilda, Bastião do Carvalho",
+		"return_to": "Mestre Cedric, Bastião do Carvalho",
 		"requires": "market_guilda_bastiao_5",
 		"offer": [
 			"Os goblins juntaram gente. Batedores contaram tochas de orc no meio.",
@@ -657,7 +657,7 @@
 		"name": "Flores para o cemitério",
 		"description": "Leve velas e flores aos quatro túmulos do Cemitério Esquecido, à tarde.",
 		"giver_npc_id": "villager",
-		"return_to": "Aldeã, Bastião do Carvalho",
+		"return_to": "Aldeã Rosalind, Bastião do Carvalho",
 		"requires": "rat_problem",
 		"offer": [
 			"Desde que a cripta reabriu, ninguém visita os túmulos do noroeste. Minha avó está lá, e não gosta de ficar sozinha.",
@@ -718,10 +718,10 @@
 		"name": "Minério de verdade",
 		"description": "Extraia minério de quatro veios perto da Mina dos Anões Perdidos.",
 		"giver_npc_id": "blacksmith",
-		"return_to": "Ferreiro, Bastião do Carvalho",
+		"return_to": "Ferreiro Garrick, Bastião do Carvalho",
 		"requires": "urgent_letter",
 		"offer": [
-			"As lanças do Guarda ficaram prontas. Metade entortou. O minério que me vendem tem mais areia que ferro.",
+			"As lanças do Edmund ficaram prontas. Metade entortou. O minério que me vendem tem mais areia que ferro.",
 			"Perto da mina dos anões há veios de verdade. Traga-me pedra que mereça a bigorna."
 		],
 		"done": [
@@ -785,7 +785,8 @@
 		"name": "Três runas mudas",
 		"description": "Acorde as três runas ao redor do Bastião na ordem certa.",
 		"giver_npc_id": "mage_trainer",
-		"return_to": "Mestre Arcano, Bastião do Carvalho",
+		"return_to": "Mestre Arcano Merrick, Bastião do Carvalho",
+		"requires": "inicio_carta",
 		"offer": [
 			"Há três pedras em volta da cidade que todos usam para amarrar cavalo. São runas. Dormem há séculos.",
 			"Acordam uma a uma, e têm ciúme: a mais velha primeiro. A mais velha fica onde o sol nasce. A do meio, onde ele se põe. A caçula olha para o norte."
@@ -844,11 +845,11 @@
 	},
 	"first_nail": {
 		"name": "O primeiro prego",
-		"description": "Mostre o prego torto de Titus ao Ferreiro e ao carpinteiro Tony.",
+		"description": "Mostre o prego torto de Titus ao Ferreiro Garrick e ao carpinteiro Tony.",
 		"giver_npc_id": "bastiao_tito",
 		"return_to": "Aprendiz Titus, Bastião do Carvalho",
 		"offer": [
-			"Fiz outro prego! Este ficou... quase reto. Você mostra ao Ferreiro? Se eu for, ele me manda varrer.",
+			"Fiz outro prego! Este ficou... quase reto. Você mostra ao Garrick? Se eu for, ele me manda varrer.",
 			"E depois ao Tony, da carpintaria. Ele entende de prego. Não diga que fui eu. Ou diga, se ele gostar."
 		],
 		"done": [
@@ -858,7 +859,7 @@
 			{
 				"type": "talk",
 				"target": "blacksmith",
-				"target_name": "Ferreiro (Bastião do Carvalho)",
+				"target_name": "Ferreiro Garrick (Bastião do Carvalho)",
 				"lines": [
 					"Hum. Cabeça gorda, corpo torto. Foi o Titus, não foi?",
 					"O meu primeiro saiu pior. Não conte a ele. Leve ao Tony, quero ver a cara dele."
@@ -1132,14 +1133,14 @@
 		"name": "Vigília no portão",
 		"description": "Segure o portão sul do Bastião durante a noite.",
 		"giver_npc_id": "guard",
-		"return_to": "Guarda, Bastião do Carvalho",
+		"return_to": "Guarda Edmund, Bastião do Carvalho",
 		"requires": "wolf_hunt",
 		"offer": [
 			"Três noites seguidas alguma coisa testou o portão sul. Não é lobo. Lobo não testa, lobo entra.",
 			"Meus homens estão gastos. Fique com o posto uma noite. Só uma."
 		],
 		"done": [
-			"Esqueletos? Subindo pelo sul? Vou precisar de mais lanças. E de mais coragem, mas essa o Ferreiro não faz."
+			"Esqueletos? Subindo pelo sul? Vou precisar de mais lanças. E de mais coragem, mas essa o Garrick não faz."
 		],
 		"steps": [
 			{
@@ -1191,9 +1192,9 @@
 	},
 	"forest_patient": {
 		"name": "O paciente da floresta",
-		"description": "Encontre o lenhador ferido a oeste e traga-o vivo até a Curandeira.",
+		"description": "Encontre o lenhador ferido a oeste e traga-o vivo até a Curandeira Elowen.",
 		"giver_npc_id": "healer",
-		"return_to": "Curandeira, Bastião do Carvalho",
+		"return_to": "Curandeira Elowen, Bastião do Carvalho",
 		"requires": "herbal_remedy",
 		"offer": [
 			"Um lenhador mandou recado por um corvo: perna machucada, a oeste, sem conseguir andar sozinho.",
@@ -1338,9 +1339,9 @@
 	},
 	"peddler_crates": {
 		"name": "Quem perde, acha",
-		"description": "Recupere as três caixas que caíram da carga do Vendedor.",
+		"description": "Recupere as três caixas que caíram da carga do Vendedor Percy.",
 		"giver_npc_id": "merchant",
-		"return_to": "Vendedor, Bastião do Carvalho",
+		"return_to": "Vendedor Percy, Bastião do Carvalho",
 		"offer": [
 			"Vim da estrada com doze caixas e cheguei com nove. Eu conto muito bem quando é prejuízo.",
 			"Devem ter caído ao sul e a oeste, onde a estrada sacode. Traga o que achar. Se abrir uma, finja que não abriu."
@@ -1352,6 +1353,7 @@
 			{
 				"type": "use",
 				"kind": "crate",
+				"pickup": true,
 				"verb": "Recolher",
 				"text": "Recolha as caixas perdidas",
 				"points": [
@@ -1445,7 +1447,7 @@
 		"name": "A última página",
 		"description": "Desça à Cripta e recupere as três páginas arrancadas do livro da loja.",
 		"giver_npc_id": "mage_trainer",
-		"return_to": "Mestre Arcano, Bastião do Carvalho",
+		"return_to": "Mestre Arcano Merrick, Bastião do Carvalho",
 		"requires": "rat_problem",
 		"offer": [
 			"Um cliente alugou um livro. Alugou! E devolveu sem as três últimas páginas. Foram parar na cripta, com o cliente.",
@@ -1458,6 +1460,7 @@
 			{
 				"type": "use",
 				"kind": "clue",
+				"pickup": true,
 				"verb": "Recolher",
 				"text": "Recolha as páginas na Cripta",
 				"points": [

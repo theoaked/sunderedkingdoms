@@ -106,6 +106,8 @@ var _dead := false
 var _time := 0.0
 var _foot_y := FOOT_Y
 var _rig_origin := Vector2.ZERO
+var _reach := Vector2.ZERO
+var _reach_left := 0.0
 var _static_base_y := 0.0
 var _flash_color := MOB_FLASH
 var _flash_tween: Tween
@@ -300,6 +302,13 @@ func face(dir: Vector2) -> void:
 		return
 	_row = _row_for(dir)
 	_apply_frame()
+
+func play_pickup(dir: Vector2) -> void:
+	if _dead or _ride or not _action.is_empty() or not _has_lpc:
+		return
+	face(dir)
+	_reach = dir.normalized() * 4.0 + Vector2.DOWN * 3.0
+	_reach_left = .32
 
 # ---------------------------------------------------------------------------
 # Montagem
@@ -530,6 +539,9 @@ func _process(delta: float) -> void:
 			var offset: Vector2 = relief.doorway_offset(p.global_position) if relief else Vector2.ZERO
 			# O rolamento gira o Visual, mas o desvio da escada segue o mapa.
 			_rig.position = _rig_origin + offset.rotated(-rotation)
+			if _reach_left > 0:
+				_reach_left = maxf(0, _reach_left - delta) if not _moving and _action.is_empty() and not _ride else 0.0
+				_rig.position += _reach * sin(PI * _reach_left / .32)
 			if _ride:
 				_ride.position = offset
 		_tick_lpc(delta)

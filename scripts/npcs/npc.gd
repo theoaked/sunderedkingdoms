@@ -73,7 +73,9 @@ func get_interact_label() -> String:
 				return Lang.t("Ampliar mochila") if inv and inv.expansion_price() else Lang.t("Falar com %s") % npc_name
 			"banco": return Lang.t("Acessar o banco")
 			"guilda": return Lang.t("Consultar a guilda")
-		return Lang.t("Ver %s") % npc_name.to_lower()
+		# "Armaduras · Hugh" vira "Ver armaduras · Hugh".
+		var trade := npc_name.get_slice(" · ", 0)
+		return Lang.t("Ver %s") % (trade.to_lower() + npc_name.trim_prefix(trade))
 	if npc_id.begins_with("stable_"):
 		return Lang.t("Ver montarias · %s") % npc_name.get_slice(" · ", 1)
 	return Lang.t("Falar com %s") % npc_name

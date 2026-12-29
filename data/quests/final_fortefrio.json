@@ -1,5 +1,6 @@
 {
 	"final_court_fortefrio": {
+		"ending": true,
 		"name": "A Hora sob Valgelo",
 		"description": "Desça pela porta azul de Valgelo e descubra quem ainda conta a respiração das crianças debaixo do gelo.",
 		"giver_npc_id": "court_fortefrio",
@@ -336,6 +337,7 @@
 		}
 	},
 	"final_guilda_fortefrio": {
+		"ending": true,
 		"name": "A Garganta do Eco",
 		"description": "Leve a segunda ração ao último posto e descubra o que a montanha devolve a quem chama.",
 		"giver_npc_id": "market_guilda_fortefrio",

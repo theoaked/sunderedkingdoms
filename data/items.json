@@ -254,6 +254,24 @@
 		"value": 60,
 		"stack": true
 	},
+	"small_invisibility_potion": {
+		"name": "Poção de Invisibilidade Pequena",
+		"description": "Some da vista por alguns passos. Os inimigos perdem você de vista até você atacar ou usar uma habilidade.",
+		"type": "potion", "stack": true, "value": 90, "rarity": "common",
+		"use_effect": { "invisible": 10 }
+	},
+	"invisibility_potion": {
+		"name": "Poção de Invisibilidade",
+		"description": "Dá para atravessar um acampamento inteiro sem ninguém virar a cabeça. Atacar ou usar uma habilidade revela você.",
+		"type": "potion", "stack": true, "value": 200, "rarity": "uncommon",
+		"use_effect": { "invisible": 20 }
+	},
+	"large_invisibility_potion": {
+		"name": "Poção de Invisibilidade Grande",
+		"description": "O vidro parece vazio até a rolha sair. Atacar ou usar uma habilidade revela você.",
+		"type": "potion", "stack": true, "value": 450, "rarity": "rare",
+		"use_effect": { "invisible": 40 }
+	},
 	"small_health_potion": {
 		"name": "Poção de Cura Pequena",
 		"description": "Gole rápido para emergências. Barata — leve várias para as primeiras caçadas.",
@@ -497,14 +515,14 @@
 	"healing_herb": {
 		"quest_until": "herbal_remedy",
 		"name": "Erva Curativa",
-		"description": "Folhas perfumadas que a Curandeira usa nos seus remédios. Leve-as até ela.",
+		"description": "Folhas perfumadas que a Curandeira Elowen usa nos seus remédios. Leve-as até ela.",
 		"type": "quest",
 		"value": 0,
 		"stack": true
 	},
 	"sealed_letter": {
 		"name": "Carta Lacrada",
-		"description": "Uma carta do Guarda com o selo da cidade. Entregue ao Ferreiro.",
+		"description": "Uma carta do Guarda Edmund com o selo da cidade. Entregue ao Ferreiro Garrick.",
 		"type": "quest",
 		"value": 0,
 		"stack": false

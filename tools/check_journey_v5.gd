@@ -105,6 +105,7 @@ func _new_game() -> void:
 	wm.opened_chests.clear()
 	wm.bosses_defeated.clear()
 	wm.collected_pickups.clear()
+	wm.pending_respawns.clear()
 	paused = false
 	_main = (load("res://scenes/main.tscn") as PackedScene).instantiate()
 	root.add_child(_main)

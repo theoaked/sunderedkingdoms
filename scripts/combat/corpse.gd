@@ -36,8 +36,11 @@ func _ready() -> void:
 	add_to_group("corpse")
 	for entry: Dictionary in loot:
 		if ItemDB.get_item(entry["item_id"]).has("quest_until"):
-			EventBus.quest_completed.connect(_remove_retired_items)
-			_remove_retired_items()
+			# A última unidade pode estar sendo transferida por take() neste instante.
+			EventBus.quest_completable.connect(_filter_quest_loot, CONNECT_DEFERRED)
+			EventBus.quest_completed.connect(_filter_quest_loot)
+			QuestLog.restored.connect(_filter_quest_loot)
+			_filter_quest_loot()
 			break
 	# z_index 0 (o chão do mapa também é 0; com -1 o corpo sumiria atrás
 	# dos tiles). O player fica fora do mapa, na Main, e é desenhado depois.
@@ -49,9 +52,9 @@ func _ready() -> void:
 	if not legendary_ids().is_empty():
 		_time_left = LEGENDARY_LIFETIME
 
-func _remove_retired_items(_quest: String = "") -> void:
+func _filter_quest_loot(_quest: String = "") -> void:
 	for i in range(loot.size() - 1, -1, -1):
-		if QuestLog.is_retired_item(loot[i]["item_id"]):
+		if not QuestLog.can_loot_item(loot[i]["item_id"]):
 			loot.remove_at(i)
 	_after_change()
 

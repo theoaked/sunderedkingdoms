@@ -1,7 +1,8 @@
 # Vida nas cidades
 
 Chegue perto de alguém e use `E`, `A` ou o clique. Lojas e conversas pausam o jogo.
-**"!" amarelo** sobre a cabeça indica missão disponível, e **"?"**, algo para entregar ou
+**"!" amarelo** sobre a cabeça indica missão disponível, **"!" roxo**, uma que leva a um dos
+finais, **"!" ciano**, uma da estrela caída, e **"?"**, algo para entregar ou
 alguém a procurar.
 
 ## Serviços
@@ -99,10 +100,11 @@ O haras mostra as montarias à venda no bioma e todas as que você já tem.
 | Deserto | Camelo da areia (45%, 2.200), Camelo das caravanas (60%, 7.500), Lagarto das dunas (70%, 14.000), Camelo branco (75%, 18.000), Lagarto esmeralda (85%, 28.000) |
 | Neve | Urso pardo, Lobo da neve (60%, 7.500), Lobo cinzento (70%, 14.000), Urso branco (70%, 15.000), Lobo da meia-noite (85%, 28.000) |
 
-Nove só vêm de missão:
+Dez só vêm de missão:
 
 | Missão | Montaria |
 |---|---|
+| O cavalo que sobrou (Nico, em Lenhafria) | Soneca (30%) |
 | A égua mais velha | Teimosa (55%) |
 | Um camelo chamado Rei | Rei (70%) |
 | Cães de trenó | Trovão, um lobo (70%) |

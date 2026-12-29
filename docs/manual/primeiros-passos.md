@@ -1,7 +1,7 @@
 # Primeiros passos
 
 Do menu inicial até a primeira cidade. Para instalar e abrir o jogo, veja o
-[README](../../README.md#como-rodar).
+[README](../../README.md#jogar).
 
 ## Menu inicial
 
@@ -52,12 +52,27 @@ elmo cobre o cabelo, as cores aparecem mais quando você tira essas peças.
   arquétipo mostrado é um destes, a arma e o ataque padrão são os dele, em
   vez dos da skill mais alta. Os outros seguem só o kit da skill.
 
+## Instalar e atualizar
+
+O iniciador verifica a última versão no GitHub, baixa se houver uma nova e abre o jogo. Só
+ele precisa ser baixado à mão.
+
+- **Windows**: dê dois cliques em `Sundered_Kingdoms.bat`. Na primeira vez o Windows pode avisar
+  que não conhece o arquivo: *Mais informações → Executar assim mesmo*.
+- **Linux**: `chmod +x Sundered_Kingdoms.sh` uma vez, depois abra por ele.
+- **Steam Deck**: adicione `Sundered_Kingdoms.sh` como jogo de fora da Steam. O atalho não muda
+  mais quando sai versão nova.
+
+O jogo fica na pasta `sundered_kingdoms`, ao lado do iniciador, e a versão antiga sai quando a
+nova termina de baixar. **Os saves ficam em outro lugar e não são tocados.** Sem internet, abre
+a versão instalada. Download interrompido continua na próxima vez.
+
 ## Chegando ao mundo
 
 A partida começa em **Lenhafria**, um vilarejo a sudoeste do **Bastião do
 Carvalho**: a carroça em que você viajava quebrou o eixo. Fale com a **Carreteira
-Zinnia**, ao lado da estrada. As cinco primeiras missões ensinam o jogo e terminam
-com uma carta para o Guarda do Bastião:
+Zinnia**, ao lado da estrada. As seis primeiras missões ensinam o jogo e abrem
+a história principal, que segue no Bastião com uma carta:
 
 | Missão | Com quem | O que apresenta |
 |---|---|---|
@@ -65,9 +80,12 @@ com uma carta para o Guarda do Bastião:
 | Dentes na carga | Carreteira Zinnia | Equipar, travar a mira, atacar e saquear |
 | Fôlego e juízo | Moradora Claire | Poção, habilidade e talento |
 | Cauda também é moeda | Lenhador Bruce | Vender e comprar |
-| A carta de Lenhafria | Carreteira Zinnia | Haras, mapa e a viagem até o Guarda do Bastião |
+| A carta de Lenhafria | Carreteira Zinnia | Mapa e a viagem até o Bastião: o Guarda Edmund lê a carta e manda a última página ao Mestre Arcano Merrick |
+| O cavalo que sobrou | Nico, no Estábulo do Toco | A primeira montaria: **Soneca**, 30% mais rápido que a pé. Começa no meio da carta |
 
-Nenhuma é obrigatória. A estrada sai pelo norte e segue para leste até o Bastião.
+**O eixo partido**, **Dentes na carga**, **A carta de Lenhafria** e **O cavalo que sobrou** são da
+história principal (em ciano): sem a carta, Merrick não oferece **Três runas mudas**. As outras
+duas são opcionais. Quem já entregou a carta ainda pode voltar a Nico e ganhar o cavalo. A estrada sai pelo norte e segue para leste até o Bastião.
 
 ## Salvar e carregar
 

@@ -28,6 +28,8 @@ const HERO_QUESTS := ["trono_8", "trono_memoria"]
 ## Lojas da praça antiga, sem o nome da cidade no id.
 const SHOP_CITIES := {"general_store": "bastiao", "blacksmith_shop": "bastiao", "healer_shop": "bastiao", "mage_shop": "bastiao"}
 
+var _quartermasters := {}
+
 func factions() -> Array[String]:
 	var ids: Array[String] = []
 	for city: String in CITIES:
@@ -39,6 +41,16 @@ func title(id: String) -> String:
 	if id.begins_with("court_"):
 		return CITIES[id.trim_prefix("court_")]
 	return Lang.t("Guilda · ") + String(CITIES[id.trim_prefix("market_guilda_")])
+
+## Quem vende as peças da sede (`quartermaster` em data/world_layout.json).
+func quartermaster(id: String) -> String:
+	if _quartermasters.is_empty():
+		for people: Variant in Lang.json("res://data/world_layout.json", false).npcs.values():
+			if people is Array:
+				for person: Dictionary in people:
+					if person.has("quartermaster"):
+						_quartermasters[person.id] = Lang.t(person.quartermaster)
+	return _quartermasters.get(id, "")
 
 func quest_ids(id: String) -> Array[String]:
 	var ids: Array[String] = []

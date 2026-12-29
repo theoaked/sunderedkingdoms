@@ -100,7 +100,8 @@ func _build(id: String, live: Dictionary) -> void:
 			for i: int in step.points.size():
 				var info: Dictionary = step.points[i]
 				live.nodes.append(_point(id, i, cell_of(info), {
-					"kind": info.get("kind", step.get("kind", "clue")), "label": info.get("label", ""),
+					"kind": info.get("kind", step.get("kind", "clue")), "label": info.get("label", ""), "mount": info.get("mount", ""),
+					"pickup": info.get("pickup", step.get("pickup", false)),
 					"verb": info.get("verb", step.get("verb", Lang.t("Examinar"))), "lines": info.get("lines", []), "hold": step.get("hold", 0.0)}))
 		"defend":
 			live.nodes.append(_point(id, -1, cell_of(step), {"kind": step.get("kind", "banner"),
@@ -138,6 +139,12 @@ func _on_point_used(index: int, id: String) -> void:
 			if not why.is_empty():
 				EventBus.toast_requested.emit(why)
 			else:
+				# A última coleta também anima, mesmo que _sync remova toda a etapa.
+				var point: QuestPoint = live.nodes[index]
+				if point.info.pickup:
+					point.play_pickup()
+				elif not String(point.info.mount).is_empty():
+					point.release_mount()
 				if info.has("ambush"):
 					_ambush(live, info.ambush, cell_of(info))
 				if info.has("lines"):
@@ -186,7 +193,7 @@ func _sync_kept() -> void:
 			if not QuestLog.step_applies(id, step):
 				continue
 			for info: Dictionary in step.points:
-				var p := _point(id, -1, cell_of(info), {"kind": info.get("kind", step.get("kind", "clue")), "label": "", "verb": ""})
+				var p := _point(id, -1, cell_of(info), {"kind": info.get("kind", step.get("kind", "clue")), "label": "", "verb": "", "pickup": false})
 				p.settle()
 				_kept.get_or_add(id, []).append(p)
 
