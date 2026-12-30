@@ -31,6 +31,7 @@ no navegador.
 | [Arquitetura](desenvolvimento/arquitetura/README.md) | Como o código funciona |
 | [Testes](desenvolvimento/testes.md) | Checagens automáticas e roteiros manuais |
 | [Pendências](desenvolvimento/pendencias.md) | O que falta e o que está em aberto |
+| [Análise das mecânicas](analise-mecanicas/index.html) | O que está certo, errado e a melhorar, com um plano de mudanças. Abra no navegador |
 
 ## Lore
 

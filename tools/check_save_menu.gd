@@ -18,6 +18,12 @@ func _check(ok: bool, what: String) -> void:
 		printerr("FALHOU: ", what)
 
 func _shot(file: String) -> void:
+	var tabs := get_first_node_in_group("character_menu")
+	if tabs and tabs.is_tab_open("system"):
+		await _wait_frames(2)
+		var box: Control = tabs.get_provider("system").get("_panel")
+		var page: Rect2 = tabs.get_page("system").get_parent().get_global_rect()
+		_check(page.encloses(box.get_global_rect()), "%s cabe na aba (%s em %s)" % [file, box.size, page.size])
 	if not shots.is_empty() and DisplayServer.get_name() != "headless":
 		await RenderingServer.frame_post_draw
 		root.get_texture().get_image().save_png(shots.path_join(file + ".png"))
@@ -33,10 +39,7 @@ func _key(code: Key) -> void:
 	await _wait_frames()
 
 func _click(text: String) -> void:
-	var menu := current_scene.get_node_or_null("SaveMenu")
-	if not menu:
-		menu = current_scene
-	for b in menu.find_children("*", "Button", true, false):
+	for b in _menu().find_children("*", "Button", true, false):
 		if b.is_visible_in_tree() and not b.disabled and (b.text == text or b.name == text):
 			b.pressed.emit()
 			await _wait_frames(9)
@@ -94,14 +97,23 @@ func _run() -> void:
 	var original := FileAccess.get_file_as_bytes(saves.save_path)
 	await _key(KEY_I)
 	var character := get_first_node_in_group("character_menu")
-	for b in character.find_children("*", "Button", true, false):
-		if b.text == "Partidas":
-			b.pressed.emit()
-			break
+	character.find_child("Tab_system", true, false).pressed.emit()
 	await _wait_frames()
-	_check(paused and not character.visible and _menu().visible, "pausa pelo menu de personagem")
+	_check(paused and character.current_tab() == "system" and _button("Continuar") != null, "a pausa é uma aba do menu")
 	await _key(KEY_ESCAPE)
-	_check(not paused, "retoma o jogo")
+	_check(not paused and not character.visible, "Esc retoma o jogo")
+	await _key(KEY_ESCAPE)
+	_check(paused and character.current_tab() == "system", "Esc abre direto na aba Sistema")
+	await _click("Opções")
+	await _key(KEY_ESCAPE)
+	_check(character.current_tab() == "system" and _button("Continuar") != null, "Esc nas opções volta uma página")
+	await _click("Opções")
+	await _key(KEY_Q)
+	_check(character.current_tab() == "ranks", "Q sai da aba Sistema")
+	await _key(KEY_E)
+	_check(character.current_tab() == "system" and _button("Continuar") != null, "a aba reabre na primeira página")
+	await _click("Continuar")
+	_check(not paused and not character.visible, "Continuar fecha o menu")
 	var world := root.get_node("WorldManager")
 	world.load_map_now("crypt")
 	await _wait_frames()
@@ -170,9 +182,10 @@ func _run() -> void:
 	print("check_save_menu: %d falha(s)" % failures)
 	quit(1 if failures else 0)
 
+## Aba Sistema dentro do jogo; fora dele, o menu inicial.
 func _menu() -> Node:
-	var menu := current_scene.get_node_or_null("SaveMenu")
-	return menu if menu else current_scene
+	var menu := get_first_node_in_group("character_menu")
+	return menu.get_page("system") if menu else current_scene
 
 func _button(text: String) -> Button:
 	for b in _menu().find_children("*", "Button", true, false):

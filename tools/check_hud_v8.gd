@@ -238,6 +238,9 @@ func _check_layout(res: Vector2i, suffix: String) -> void:
 	var old_scale := root.content_scale_size
 	# Tamanho lógico da tela = res (o HUD é ancorado; o stretch não esconde
 	# erro de âncora). Com janela, a janela também muda (screenshot real).
+	# O jogo ajustaria a escala de volta.
+	var fit: Callable = _g("GameOptions").screen._fit
+	root.size_changed.disconnect(fit)
 	root.content_scale_size = res
 	if DisplayServer.get_name() != "headless":
 		DisplayServer.window_set_size(res)
@@ -294,6 +297,7 @@ func _check_layout(res: Vector2i, suffix: String) -> void:
 	if not suffix.is_empty():
 		await _shot("hud%s.png" % suffix)
 	root.content_scale_size = old_scale
+	root.size_changed.connect(fit, CONNECT_DEFERRED)
 	if DisplayServer.get_name() != "headless":
 		DisplayServer.window_set_size(Vector2i(1280, 720))
 	await _wait(3)

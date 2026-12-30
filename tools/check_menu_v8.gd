@@ -144,7 +144,7 @@ func _check_shortcuts() -> void:
 		return
 	_check(m.get_parent() == _main.get_node("HUD"), "menu instanciado no HUD")
 	await _wait(2)
-	for id in ["inventory", "talents", "skills", "map", "quests", "ranks"]:
+	for id in ["inventory", "talents", "skills", "map", "quests", "ranks", "system"]:
 		_check(m.has_tab(id), "aba %s registrada" % id)
 	_check(InputMap.has_action("menu_tab_prev") and InputMap.has_action("menu_tab_next"), "ações menu_tab_prev/next existem")
 	_check(not paused and not m.is_open(), "jogo rodando, menu fechado")
@@ -180,16 +180,18 @@ func _check_tab_switch() -> void:
 	var m := _menu()
 	m.open_tab("inventory")
 	await _wait(2)
-	var order := ["inventory", "talents", "skills", "map", "quests", "ranks"]
+	var order := ["inventory", "talents", "skills", "map", "quests", "ranks", "system"]
 	for i in range(1, order.size()):
 		await _key(KEY_E)
 		_check(m.current_tab() == order[i], "E → %s (está em %s)" % [order[i], m.current_tab()])
 	await _key(KEY_E)
 	_check(m.current_tab() == "inventory", "E na última aba volta para a primeira")
 	await _key(KEY_Q)
-	_check(m.current_tab() == "ranks", "Q na primeira vai para a última")
+	_check(m.current_tab() == "system", "Q na primeira vai para a última")
 	await _pad(JOY_BUTTON_RIGHT_SHOULDER)
 	_check(m.current_tab() == "inventory", "RB → próxima aba")
+	await _pad(JOY_BUTTON_LEFT_SHOULDER)
+	_check(m.current_tab() == "system", "LB → Sistema")
 	await _pad(JOY_BUTTON_LEFT_SHOULDER)
 	_check(m.current_tab() == "ranks", "LB → Ranks")
 	var ranks: Control = m.get_provider("ranks")
@@ -634,7 +636,7 @@ func _screenshots() -> void:
 	_unpause()
 	var m := _menu()
 	var ip := _inv_panel()
-	for tab in ["inventory", "talents", "skills", "map", "quests", "ranks"]:
+	for tab in ["inventory", "talents", "skills", "map", "quests", "ranks", "system"]:
 		m.open_tab(tab)
 		if tab == "inventory":
 			await _wait(3)

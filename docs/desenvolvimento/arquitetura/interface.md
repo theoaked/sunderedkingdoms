@@ -83,6 +83,20 @@ Mantêm o foco do controle quando uma lista é refeita. Vender, por exemplo, emi
   muda (a comparação muda). É o que torna a comparação usável no controle,
   onde não há tooltip.
 
+## Tela e resolução
+
+`GameOptions.screen` (`scripts/globals/screen_options.gd`) cuida do modo da janela, da
+proporção e da resolução, gravados em `[display]` do `options.cfg`.
+
+- **Tela lógica**: nunca menor que 1280 × 720. 21:9 vira 1720 × 720; 4:3, 1280 × 960. Ancore
+  os Controls e use `get_viewport_rect()`; não suponha 1280 × 720 como tamanho exato.
+- **Resolução do desenho**: `_fit` troca o tamanho da textura da tela no `RenderingServer`,
+  porque o Godot não oferece isso em 2D. O `Window` não fica sabendo, então mouse e layout
+  não mudam. `_fit` roda adiado a cada `size_changed`.
+- **Sem preferência gravada**, a janela fica como o sistema ou o `--resolution` a abriu. No
+  editor com o jogo embutido só a escala é aplicada.
+- Uma proporção ou resolução nova entra em `SHAPES`.
+
 ## Menu de personagem
 
 `CharacterMenu` (`scenes/ui/character_menu.gd/.tscn`, `class_name
@@ -91,13 +105,14 @@ instanciado no `hud.tscn`, grupo `character_menu`) — **uma** janela com
 abas no lugar dos painéis separados de inventário, talentos e mapa.
 
 - **Abas** (`TAB_IDS`, nessa ordem): `inventory`, `talents`, `skills`,
-  `map`, `quests`, `ranks`. Botões de aba com `focus_mode = NONE` (o d-pad fica no
+  `map`, `quests`, `ranks`, `system`. Botões de aba com `focus_mode = NONE` (o d-pad fica no
   conteúdo; abas só por clique, `Q`/`E` ou LB/RB).
 - **Atalhos** (`SHORTCUTS`): `toggle_inventory` → `inventory`,
   `toggle_perks` → `talents`, `world_map` → `map`. Fechado: abre na aba.
   Aberto: atalho de outra aba troca; da aba atual fecha (`toggle_tab`).
   `menu_tab_prev`/`menu_tab_next` trocam (pulando abas que recusam);
   `ui_cancel` pergunta antes à aba (`tab_cancel`) e senão fecha.
+  `Esc` sem painel aberto cai no `main.gd`, que abre a `system`.
 - **API**: `CharacterMenu.open_at(id)` (estática; usa
   `CharacterMenu.instance()` = primeiro nó do grupo), `open_tab(id) ->
   bool` (false se a aba não existe, outro modal está aberto ou a aba
@@ -142,6 +157,12 @@ Sem menu (cena de teste sem HUD), os três painéis abrem sozinhos, pausando via
   em 4×, slots em `DOLL_SLOTS` em volta) e `ItemDetails` + ações. Soltar
   pede confirmação (`DROP_CONFIRM_TIME` 3 s) e cai num tile livre ao
   lado. Loja e saque continuam usando `ItemButton`/`ItemDetails`.
+- **Sistema** (`save_menu.gd`, nó `SaveMenu` criado pelo `main.gd`): pausa,
+  partidas e opções. O mesmo script desenha o menu inicial (`startup`),
+  com as cores da tela de título; na aba usa o tema. Cada página diz para
+  onde volta (`_page(back)`) e o `tab_cancel` segue esse caminho. A área
+  útil da aba tem 570 px em 1280×720 (`check_save_menu` e `check_options`
+  conferem se cada página cabe).
 - **Skills** (`skills_tab.gd`): lê tudo do `Stats` por `SkillUI` (`get_skill`, `skill_mult`, `skill_points`) — nenhum número
   copiado.
 - **Missões** (`quest_log_tab.gd`): só lê `QuestLog`/`QuestDB`.

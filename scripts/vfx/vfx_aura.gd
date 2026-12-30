@@ -16,6 +16,7 @@ extends Node2D
 ## size, speed}, tint [r,g,b] (modulate do nó `Visual` do alvo enquanto
 ## durar), particles (bloco do VFX.make_particles, contínuo), persistent.
 
+const VisualTint := preload("res://scripts/visual/visual_tint.gd")
 const FADE_TIME := 0.35
 const CHECK_EVERY := 0.2
 
@@ -31,7 +32,6 @@ var _left: float = 5.0
 var _check: float = 0.0
 var _ending: bool = false
 var _tinted: Node2D
-var _old_tint := Color.WHITE
 var _fade: Tween
 
 func setup(p_id: String, p_def: Dictionary, p_params: Dictionary, vfx: Node) -> void:
@@ -79,14 +79,12 @@ func _apply_tint() -> void:
 	var visual := get_parent().get_node_or_null("Visual") as Node2D
 	if visual == null:
 		return
-	if _tinted != visual:
-		_tinted = visual
-		_old_tint = visual.modulate
-	visual.modulate = _vfx.color_of(def["tint"])
+	_tinted = visual
+	VisualTint.put(visual, effect_id, _vfx.color_of(def["tint"]))
 
 func _restore_tint() -> void:
 	if is_instance_valid(_tinted):
-		_tinted.modulate = _old_tint
+		VisualTint.drop(_tinted, effect_id)
 	_tinted = null
 
 func _exit_tree() -> void:

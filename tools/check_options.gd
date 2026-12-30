@@ -40,7 +40,8 @@ func _run() -> void:
 	await _shot("opcoes")
 	await _click("Crosshair")
 	await _check_view(options)
-	_check(current_scene.get_node("SaveMenu").find_child("xp", true, false) == null, "XP saiu das opções")
+	_check(_menu().find_child("xp", true, false) == null, "XP saiu das opções")
+	await _check_video(options)
 	await _click("Recursos de teste")
 	await _shot("recursos")
 	await _click("less_xp")
@@ -111,32 +112,117 @@ func _run() -> void:
 	var legendary_ids = root.get_node("ItemDB").legendaries()
 	_check(legendary_ids.size() > 0 and inv.has_item(legendary_ids[0]), "lendários na mochila")
 	await _click("Itens lendários")
-	_check(current_scene.get_node("SaveMenu").find_child("Result", true, false).text == "Lendários  +0", "sem duplicar lendários")
+	_check(_menu().find_child("Result", true, false).text == "Lendários  +0", "sem duplicar lendários")
 	await _check_map_preview()
 	print("check_options: %d falha(s)" % failures)
 	quit(1 if failures else 0)
 
 func _check_view(options: Node) -> void:
 	var cam := current_scene.get_node("Player/Camera2D") as Camera2D
-	_check(options.view == 100 and cam.zoom == Vector2(2, 2), "visão normal")
+	_check(options.view == 100 and is_equal_approx(cam.zoom.x, 4.0 / 3.0), "visão normal")
 	await _click("more_view")
-	_check(options.view == 110 and is_equal_approx(cam.zoom.x, 2.0 / 1.1), "visão maior afasta a câmera")
+	_check(options.view == 110 and is_equal_approx(cam.zoom.x, 4.0 / 3.0 / 1.1), "visão maior afasta a câmera")
 	for i in 9:
 		await _click("more_view")
-	_check(options.view == 150 and is_equal_approx(cam.zoom.x, 2.0 / 1.5), "limite de afastar")
+	_check(options.view == 150 and is_equal_approx(cam.zoom.x, 4.0 / 3.0 / 1.5), "limite de afastar")
 	await _shot("visao_150")
 	for i in 12:
 		await _click("less_view")
-	_check(options.view == 70, "limite de aproximar")
+	_check(options.view == 50, "limite de aproximar")
 	options.view = 100
 	options.load_preferences()
-	_check(options.view == 70 and is_equal_approx(cam.zoom.x, 2.0 / 0.7), "visão persistente")
+	_check(options.view == 50 and is_equal_approx(cam.zoom.x, 4.0 / 3.0 / 0.5), "visão persistente")
 	options.view = 100
 	options.save_preferences()
-	_check(cam.zoom == Vector2(2, 2), "volta ao normal")
+	_check(is_equal_approx(cam.zoom.x, 4.0 / 3.0), "volta ao normal")
+	_check(not options.click_move, "andar com o mouse começa desligado")
+	await _click("ClickMove")
+	options.click_move = false
+	options.load_preferences()
+	_check(options.click_move, "andar com o mouse persiste")
+	await _click("ClickMove")
+	# O valor das versões anteriores media por outra escala.
+	var old := ConfigFile.new()
+	old.load(options.path)
+	old.erase_section_key("game", "fov")
+	old.set_value("game", "view", 150)
+	old.save(options.path)
+	options.load_preferences()
+	_check(options.view == 100 and not options.click_move, "campo de visão antigo volta a 100%")
+	options.save_preferences()
+
+## Nos testes sem janela só a escala muda; os modos de verdade ficam para
+## a execução com tela.
+func _check_video(options: Node) -> void:
+	var screen: Node = options.screen
+	await _click("Vídeo")
+	await _shot("video")
+	var apply := _button("Aplicar")
+	_check(apply.disabled and _text("mode") == "Janela" and _text("shape") == "Automática" and _text("resolution") == "Automática", "vídeo padrão")
+	await _click("less_mode")
+	await _click("less_mode")
+	_check(_text("mode") == "Tela cheia" and not apply.disabled and screen.mode == "window", "nada muda antes de aplicar")
+	await _click("Voltar")
+	await _click("Vídeo")
+	_check(_text("mode") == "Janela" and _button("Aplicar").disabled, "voltar descarta a escolha")
+	for wanted: String in ["16:9", "16:10", "21:9", "4:3"]:
+		await _click("more_shape")
+		_check(_text("shape") == wanted, "proporção " + wanted)
+		if wanted == "21:9":
+			for i in 3:
+				await _click("more_resolution")
+			_check(_text("resolution") == "2560 × 1080", "resolução ultralarga (%s)" % _text("resolution"))
+	_check(_text("resolution") == "1400 × 1050" , "a proporção nova pega a altura mais próxima (%s)" % _text("resolution"))
+	await _click("more_mode")
+	_check(_text("mode") == "Tela cheia", "a lista dá a volta")
+	await _click("Aplicar")
+	_check(screen.mode == "fullscreen" and screen.shape == "4:3" and screen.resolution == Vector2i(1400, 1050) and _button("Aplicar").disabled, "aplica")
+	if DisplayServer.get_name() == "headless":
+		await _check_shapes(screen)
+	screen.mode = "window"
+	screen.resolution = screen.AUTO
+	options.load_preferences()
+	_check(screen.mode == "fullscreen" and screen.resolution == Vector2i(1400, 1050), "vídeo persistente")
+	var broken := ConfigFile.new()
+	broken.set_value("display", "mode", 7)
+	broken.set_value("display", "shape", "1:1")
+	broken.set_value("display", "resolution", Vector2i(1, 1))
+	screen.read(broken)
+	_check(screen.mode == "window" and screen.shape == "auto" and screen.resolution == screen.AUTO, "arquivo estragado volta ao padrão")
+	await screen.apply()
+	options.save_preferences()
+	await _click("Voltar")
+
+## A tela lógica nunca fica menor que 1280 × 720, seja qual for a forma.
+func _check_shapes(screen: Node) -> void:
+	for c: Array in [
+		[Vector2i(1920, 1080), "auto", Vector2i.ZERO, Vector2(1280, 720)],
+		[Vector2i(1366, 768), "auto", Vector2i.ZERO, Vector2(1280, 720)],
+		[Vector2i(1280, 800), "auto", Vector2i.ZERO, Vector2(1280, 800)],
+		[Vector2i(3440, 1440), "auto", Vector2i.ZERO, Vector2(1720, 720)],
+		[Vector2i(5120, 1440), "auto", Vector2i.ZERO, Vector2(1728, 720)],
+		[Vector2i(1000, 1000), "auto", Vector2i.ZERO, Vector2(1280, 960)],
+		[Vector2i(1920, 1080), "4:3", Vector2i(1280, 960), Vector2(1280, 960)],
+		[Vector2i(1920, 1080), "21:9", Vector2i(2560, 1080), Vector2(1707, 720)],
+	]:
+		screen.shape = c[1]
+		screen.resolution = c[2]
+		root.size = c[0]
+		await screen.apply()
+		await _wait_frames(3)
+		var got := root.get_visible_rect().size
+		_check(absf(got.x - c[3].x) <= 1.0 and absf(got.y - c[3].y) <= 1.0, "%s em %s: tela lógica %s" % [c[1], c[0], got])
+		await _shot("video em %s" % c[0])
+	root.size = Vector2i(1280, 720)
+	screen.shape = "4:3"
+	screen.resolution = Vector2i(1400, 1050)
+	await _wait_frames(3)
+
+func _text(id: String) -> String:
+	return _menu().find_child(id, true, false).text
 
 func _hold(id: String, seconds: float) -> void:
-	var button := current_scene.get_node("SaveMenu").find_child(id, true, false) as Button
+	var button := _menu().find_child(id, true, false) as Button
 	for down in [true, false]:
 		var mouse := InputEventMouseButton.new()
 		mouse.position = button.get_global_rect().get_center()
@@ -152,7 +238,7 @@ func _check_map_preview() -> void:
 	var world := root.get_node("WorldManager")
 	var map := current_scene.get_node("HUD/WorldMap")
 	var mini := current_scene.get_node("HUD/Root/Minimap")
-	var toggle := current_scene.get_node("SaveMenu").find_child("RevealMap", true, false) as Button
+	var toggle := _menu().find_child("RevealMap", true, false) as Button
 	# A criação e o retorno de uma dungeon usam células vizinhas. Inclui o
 	# ponto de retorno antes da comparação para isolar o efeito da opção.
 	var spawn: Node2D = current_scene.get_node("World/PlayerSpawn")

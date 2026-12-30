@@ -113,6 +113,8 @@ func _check_mounts(player: Node2D) -> void:
 			if species == "horse":
 				var expected := [2, 7, 8] if direction == Vector2.DOWN else ([1, 2, 7] if direction == Vector2.UP else [1, 3, 7])
 				_check(contacts == expected, "apoios do cavalo %s" % direction)
+			elif species in ["bear", "stag", "wolf"]:
+				_check(contacts == ([1, 5] if species == "stag" else [3, 7]), "trote de %s em %s" % [species, direction])
 			else:
 				_check(contacts.size() == 2, "apoios de " + species)
 	player.velocity = Vector2.ZERO

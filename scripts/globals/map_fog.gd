@@ -23,8 +23,9 @@ signal revealed(map_id: String)
 
 ## Células por quadradinho de névoa.
 const CELL := 4
-## Raio (células) descoberto em volta do player — um pouco mais que meia tela.
-const REVEAL_RADIUS := 14
+## Raio (células) descoberto em volta do player — um pouco mais que meia tela
+## com o campo de visão em 100%.
+const REVEAL_RADIUS := 17
 const POLL := 0.2
 const SAVE_VERSION := 1
 

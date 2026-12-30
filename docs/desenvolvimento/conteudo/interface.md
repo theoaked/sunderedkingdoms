@@ -96,7 +96,7 @@ coisas:
 1. **O id e o nome** em `character_menu.gd`: acrescente em `TAB_IDS` (a
    ordem da lista é a ordem das abas e do Q/E) e em `TAB_NAMES`:
    ```gdscript
-   const TAB_IDS: Array[String] = ["inventory", "talents", "skills", "map", "quests", "ranks", "bestiary"]
+   const TAB_IDS: Array[String] = ["inventory", "talents", "skills", "map", "quests", "ranks", "system", "bestiary"]
    static var TAB_NAMES := Lang.dict({ ..., "bestiary": "Bestiário" })
    ```
 2. **O provedor**. Jeito mais simples (igual à aba Skills): um script que

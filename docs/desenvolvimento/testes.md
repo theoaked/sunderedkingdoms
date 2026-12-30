@@ -90,6 +90,7 @@ Rode as da área que você mudou. Antes de dar uma rodada por terminada, acresce
 | `check_hud_v8` | Orbes, barra, selo e sobreposições |
 | `check_menu_v8` | Menu com abas, inventário, loja e saque |
 | `check_controls_v8` | Ataque padrão, mira travada e teclas repetidas |
+| `check_click_move` | Andar com o mouse: cliques no chão, em pessoas e em inimigos |
 | `check_save_menu`, `check_options` | Menu inicial, espaços de save e preferências |
 | `check_i18n` | Sobras em português no jogo em inglês. Rode também `python tools/i18n.py check` |
 

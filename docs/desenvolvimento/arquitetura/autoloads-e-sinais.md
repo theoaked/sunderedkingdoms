@@ -64,6 +64,10 @@ Na ordem de `project.godot`:
     `[{label, delta, current, value}]`, uma linha por stat que o novo **ou**
     o equipado no mesmo slot tenham; `delta = novo − atual`; slot vazio
     compara com 0; vazio se não for equipável ou `equipment` for `null`.
+    No slot `weapon`, Ataque e Distância dão lugar a uma linha "Ataque por
+    segundo" (float, uma casa).
+  - `attack_per_second(item_id) -> float`: dano por golpe ÷ recarga da arma
+    sozinha; arco usa a `arrow_basic`; `""` = mãos vazias.
   - `compare_bbcode(item_id, equipment)`: o bloco "Comparado com: X" +
     `▲ +N` verde / `▼ -N` vermelho / `= (igual)`; "Equipado." se for o
     próprio item.

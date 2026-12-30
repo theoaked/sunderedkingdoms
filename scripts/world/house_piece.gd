@@ -180,6 +180,9 @@ func _on_hit_input(event: InputEvent) -> void:
 			behind = get_tree().get_first_node_in_group("house_world").piece_node(Housing.piece_at(city, cell))
 		if behind and not behind.verb().is_empty() and behind.beside(player):
 			behind.interact()
+		elif GameOptions.click_move:
+			var wanted := behind if behind and not behind.verb().is_empty() else self
+			player.click_move.use(wanted, wanted.piece.cell)
 		else:
 			EventBus.toast_requested.emit(Lang.t("Chegue mais perto para usar."))
 

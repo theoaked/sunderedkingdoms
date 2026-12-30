@@ -2796,3 +2796,32 @@ Regras, arte e cavaleiro em uma frente; construções e tratadores em um agente.
   script por versão (`Linux_Sundered_Kingdoms_v9.sh`), que obrigava a refazer o atalho da Steam.
 - `tools/check_launcher.py` testa os dois contra um servidor local: primeira vez, versão nova,
   arquivo com defeito, queda no meio, sem internet e janela de progresso pela Steam.
+
+## Aba Sistema, ataque por segundo e o Sumir que não saía — 2026-12-30
+
+- **Pausa virou aba**: salvar, carregar, opções e menu inicial ficam na aba **Sistema** do menu
+  de personagem, no lugar do botão Partidas. `Esc` abre direto nela.
+- **Armas comparadas por ataque por segundo** no inventário, na loja e no saque, com o valor
+  atual e o novo. O ataque sozinho enganava entre armas de velocidades diferentes.
+- **Sumir deixava o boneco translúcido para sempre** quando uma aura com cor (Muralha de
+  Escudo, gelo, sangramento) começava durante o efeito: ela guardava a cor já transparente e a
+  devolvia no fim. Duas auras juntas prendiam a cor uma da outra pelo mesmo motivo. Agora cada
+  efeito tem a sua camada (`visual_tint.gd`).
+
+## Opções de vídeo — 2026-12-30
+
+- **Página Vídeo** nas opções e no menu inicial: tela cheia, janela sem bordas ou janela;
+  proporção (automática, 16:9, 16:10, 21:9, 4:3) e resolução do desenho. Só muda ao **Aplicar**.
+- **Telas fora do 16:9** deixam de ter tarjas pretas: a tela lógica cresce na largura ou na
+  altura e mostra mais mapa. Os encontros de estrada contam essa área para surgir fora da vista.
+- **Desenho em resolução menor** direto pelo `RenderingServer`, com a interface e o mouse iguais.
+
+## Câmera mais longe, mapa descoberto e andar com o mouse — 2026-12-30
+
+- **Campo de visão**: o antigo 150% é o novo 100%, com faixa de 50% a 150%. O valor gravado
+  antes media por outra escala e é ignorado: todos começam em 100%.
+- **Descoberta do mapa** 20% maior, de 14 para 17 células em volta do jogador.
+- **Encontros de estrada** surgem mais longe, para continuar fora da tela. O fugitivo aguenta
+  mais, porque corre mais.
+- **Andar com o mouse**, opção em teste: esquerdo anda, persegue e interage; direito ataca parado.
+  Cantos discretos marcam a célula sob o cursor, com cor própria em inimigos e no que se usa.

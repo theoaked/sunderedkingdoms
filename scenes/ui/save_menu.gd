@@ -1,11 +1,15 @@
 extends CanvasLayer
-## O mesmo seletor atende à abertura do jogo e ao menu de pausa.
+## Partidas e opções. No menu inicial (`startup`) desenha a própria tela;
+## dentro do jogo é a aba "Sistema" do CharacterMenu (ver `get_tab_content`).
 
 const TITLE_FONT := preload("res://assets/ui/fonts/Jacquard24-Regular.ttf")
 const BODY_FONT := preload("res://assets/ui/fonts/Jersey10-Regular.ttf")
 const GOLD := Color("ffda87")
 const IVORY := Color("fff0cb")
 const MUTED := Color("b9c6c9")
+## Na aba, o texto fica sobre pergaminho: cada cor clara tem a sua do tema.
+const TAB_STYLE := {GOLD: &"HeaderLabel", IVORY: &"Label", MUTED: &"MutedLabel"}
+const TAB_ID := "system"
 const TITLE_SCENE := "res://scenes/ui/start_menu.tscn"
 
 @export var startup := false
@@ -13,34 +17,67 @@ var _panel := VBoxContainer.new()
 var _back: Callable
 var _busy := false
 var _center := CenterContainer.new()
+var _tabs: CharacterMenu
+## Página Vídeo: o que está escolhido e ainda não foi aplicado.
+var _picked := {}
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
+	_panel.add_theme_constant_override("separation", 12)
+	_center.add_child(_panel)
+	if not startup:
+		# O conteúdo fica na aba; este nó só guarda a lógica.
+		hide()
+		add_to_group("character_menu_tab")
+		return
 	layer = 90
 	var shade := ColorRect.new()
 	shade.set_anchors_preset(Control.PRESET_FULL_RECT)
 	shade.color = Color("07101dca")
 	add_child(shade)
-	if startup:
-		get_tree().paused = true
-		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
-		var valley := TextureRect.new()
-		valley.texture = load("res://assets/ui/textures/title_valley.png")
-		valley.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-		valley.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
-		valley.set_anchors_preset(Control.PRESET_FULL_RECT)
-		add_child(valley)
+	get_tree().paused = true
+	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	var valley := TextureRect.new()
+	valley.texture = load("res://assets/ui/textures/title_valley.png")
+	valley.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	valley.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+	valley.set_anchors_preset(Control.PRESET_FULL_RECT)
+	add_child(valley)
 	_center.set_anchors_preset(Control.PRESET_FULL_RECT)
 	add_child(_center)
-	_panel.add_theme_constant_override("separation", 12)
-	_center.add_child(_panel)
-	if startup:
-		_title()
-	else:
-		hide()
+	_title()
+
+# --- Aba do CharacterMenu ----------------------------------------------------
+
+func get_tab_content() -> Control:
+	return _center
+
+func attach_menu(menu: CharacterMenu) -> void:
+	_tabs = menu
+
+func can_show_tab() -> bool:
+	return not WorldManager.is_changing()
+
+func on_tab_shown() -> void:
+	if not _busy:
+		_pause_page()
+
+## Esc/B volta uma página; na primeira, o menu fecha.
+func tab_cancel(_event: InputEvent) -> bool:
+	if _busy:
+		return true
+	if not _back.is_valid():
+		return false
+	GameAudio.ui("back")
+	_back.call()
+	return true
+
+## A aba está na tela? Abre se der (false: outro painel segura a pausa).
+func _show_tab() -> bool:
+	return _tabs != null and (_tabs.is_tab_open(TAB_ID) or _tabs.open_tab(TAB_ID))
 
 func _unhandled_input(event: InputEvent) -> void:
-	if visible and event.is_action_pressed("ui_cancel"):
+	if startup and event.is_action_pressed("ui_cancel"):
 		get_viewport().set_input_as_handled()
 		if not _busy and _back.is_valid():
 			GameAudio.ui("back")
@@ -64,16 +101,19 @@ func _label(value: String, size: int, color: Color, title := false, parent: Cont
 	var label := Label.new()
 	label.text = value
 	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	(parent if parent else _panel).add_child(label)
 	label.add_theme_font_override("font", TITLE_FONT if title else BODY_FONT)
 	label.add_theme_font_size_override("font_size", size)
+	if not startup and not title and not parent is Button:
+		label.theme_type_variation = TAB_STYLE[color]
+		return label
 	label.add_theme_color_override("font_color", color)
 	label.add_theme_color_override("font_shadow_color", Color("060c16"))
 	label.add_theme_constant_override("shadow_offset_y", 4 if title else 2)
 	label.add_theme_constant_override("shadow_offset_x", 1)
 	label.add_theme_constant_override("outline_size", 4 if title else 2)
 	label.add_theme_color_override("font_outline_color", Color("06101e"))
-	label.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	(parent if parent else _panel).add_child(label)
 	return label
 
 func _ornament() -> void:
@@ -91,16 +131,20 @@ func _ornament() -> void:
 	)
 
 func _heading(value: String) -> void:
-	_label(value, 60, GOLD, true)
+	_label(value, 60 if startup else 46, GOLD, true)
 	_ornament()
 
 func _button(caption: String, action: Callable, disabled := false, parent: Control = null) -> Button:
 	var b := Button.new()
 	b.text = caption
-	b.custom_minimum_size.y = 54
 	b.disabled = disabled
+	b.pressed.connect(action)
+	(parent if parent else _panel).add_child(b)
+	b.custom_minimum_size.y = 54 if startup else 46
 	b.add_theme_font_override("font", BODY_FONT)
-	b.add_theme_font_size_override("font_size", 32)
+	b.add_theme_font_size_override("font_size", 32 if startup else 28)
+	if not startup:
+		return b
 	b.add_theme_color_override("font_color", IVORY)
 	b.add_theme_color_override("font_hover_color", GOLD)
 	b.add_theme_color_override("font_focus_color", GOLD)
@@ -116,8 +160,6 @@ func _button(caption: String, action: Callable, disabled := false, parent: Contr
 		style.set_corner_radius_all(3)
 		style.draw_center = state != "focus"
 		b.add_theme_stylebox_override(state, style)
-	b.pressed.connect(action)
-	(parent if parent else _panel).add_child(b)
 	return b
 
 func _title() -> void:
@@ -129,6 +171,7 @@ func _title() -> void:
 	_ornament()
 	var new_game := _button(Lang.t("Novo jogo"), _launch.bind(0))
 	var load_game := _button(Lang.t("Carregar"), open_slots.bind(false))
+	_button(Lang.t("Vídeo"), _video_options)
 	_button(Lang.t("Áudio"), _audio_options)
 	_button(Lang.t("Idioma: Português"), _switch_language).name = "Language"
 	_button(Lang.t("Sair"), GameAudio.quit_game)
@@ -149,17 +192,18 @@ func _switch_language() -> void:
 	UIFocus.grab_deferred(_panel.get_node("Language"))
 
 func open_pause() -> void:
-	GameAudio.ui("page")
-	show()
-	UIPause.acquire(self)
-	_page(_resume)
+	if _tabs != null:
+		_tabs.open_tab(TAB_ID)
+
+func _pause_page() -> void:
+	_page(Callable())
 	_heading(Lang.t("Jogo pausado"))
 	UIFocus.grab_deferred(_button(Lang.t("Continuar"), _resume))
 	var files := _pair()
 	_button(Lang.t("Salvar"), save_now, false, files)
 	_button(Lang.t("Carregar"), open_slots.bind(false), not _any_save(), files)
 	_button(Lang.t("Opções"), _options)
-	_button(Lang.t("Menu inicial"), _confirm.bind(Lang.t("Voltar ao início?"), Lang.t("O progresso não salvo será perdido."), Lang.t("Voltar ao início"), _return_to_title, open_pause))
+	_button(Lang.t("Menu inicial"), _confirm.bind(Lang.t("Voltar ao início?"), Lang.t("O progresso não salvo será perdido."), Lang.t("Voltar ao início"), _return_to_title, _pause_page))
 
 ## Linha com dois botões do mesmo tamanho.
 func _pair() -> HBoxContainer:
@@ -200,12 +244,12 @@ func _row(title: String) -> HBoxContainer:
 
 func _option_button(row: HBoxContainer, text: String, action: Callable, width: int) -> Button:
 	var b := _button(text, action, false, row)
-	b.custom_minimum_size = Vector2(width, 46)
+	b.custom_minimum_size = Vector2(width, 46 if startup else 38)
 	b.add_theme_font_size_override("font_size", 26)
 	return b
 
 func _options() -> void:
-	_page(open_pause)
+	_page(_pause_page)
 	_panel.custom_minimum_size.x = 544
 	_heading(Lang.t("Opções"))
 	var cross := _option_button(_row(Lang.t("Mostrar mira")), "", _toggle_crosshair, 210)
@@ -213,10 +257,14 @@ func _options() -> void:
 	UIFocus.grab_deferred(cross)
 	_stepper(Lang.t("Campo de visão"), "view", _change_view)
 	_label(Lang.t("Quanto do mapa cabe na tela. O normal é 100%."), 22, MUTED).name = "Status"
+	var walk := _option_button(_row(Lang.t("Andar com o mouse")), "", _toggle_click_move, 210)
+	walk.name = "ClickMove"
+	_label(Lang.t("Só mouse e teclado: esquerdo anda e persegue, direito ataca parado."), 22, MUTED)
+	_button(Lang.t("Vídeo"), _video_options)
 	_button(Lang.t("Áudio"), _audio_options)
 	if DebugMode.enabled():
 		_button(Lang.t("Recursos de teste"), _resources)
-	_button(Lang.t("Voltar"), open_pause)
+	_button(Lang.t("Voltar"), _pause_page)
 	_update_options()
 
 ## Linha com − valor +: os nós se chamam less_<id>, <id> e more_<id>.
@@ -230,6 +278,58 @@ func _stepper(title: String, id: String, action: Callable) -> void:
 			var value := _label("", 32, GOLD, false, row)
 			value.name = id
 			value.custom_minimum_size.x = 94
+
+## Nada muda na janela até Aplicar: percorrer as opções não pisca a tela.
+func _video_options() -> void:
+	var back := _title if startup else _options
+	var screen := GameOptions.screen
+	_picked = {"mode": screen.mode, "shape": screen.shape, "resolution": screen.resolution}
+	_page(back)
+	_width(600)
+	_heading(Lang.t("Vídeo"))
+	_choice(Lang.t("Modo de tela"), "mode")
+	_choice(Lang.t("Proporção"), "shape")
+	_choice(Lang.t("Resolução"), "resolution")
+	_label("", 22, MUTED).name = "VideoStatus"
+	_button(Lang.t("Aplicar"), _apply_video).name = "Apply"
+	_button(Lang.t("Voltar"), back)
+	_update_video()
+	UIFocus.grab_deferred(_panel.find_child("more_mode", true, false))
+
+## Linha com ‹ valor ›, que dá a volta nas pontas.
+func _choice(title: String, id: String) -> void:
+	var row := _row(title)
+	_option_button(row, "‹", _pick_video.bind(id, -1), 50).name = "less_" + id
+	var value := _label("", 28, GOLD, false, row)
+	value.name = id
+	value.custom_minimum_size.x = 240
+	_option_button(row, "›", _pick_video.bind(id, 1), 50).name = "more_" + id
+
+func _pick_video(id: String, step: int) -> void:
+	var screen := GameOptions.screen
+	var options: Array = {"mode": screen.MODES, "shape": screen.SHAPES.keys(),
+		"resolution": screen.sizes(_picked.mode, _picked.shape)}[id]
+	_picked[id] = options[posmod(options.find(_picked[id]) + step, options.size())]
+	_picked.resolution = screen.closest(_picked.resolution, _picked.mode, _picked.shape)
+	_update_video()
+
+func _update_video() -> void:
+	var screen := GameOptions.screen
+	_set_text("mode", {"fullscreen": Lang.t("Tela cheia"), "borderless": Lang.t("Janela sem bordas"), "window": Lang.t("Janela")}[_picked.mode])
+	_set_text("shape", Lang.t("Automática") if _picked.shape == "auto" else _picked.shape)
+	var size: Vector2i = _picked.resolution
+	_set_text("resolution", Lang.t("Automática") if size == screen.AUTO else "%d × %d" % [size.x, size.y])
+	_set_text("VideoStatus", Lang.t("Automática desenha no tamanho da tela: é a mais nítida."))
+	var same: bool = _picked.mode == screen.mode and _picked.shape == screen.shape and size == screen.resolution
+	(_panel.get_node("Apply") as Button).disabled = same
+
+func _apply_video() -> void:
+	GameOptions.screen.use(_picked.mode, _picked.shape, _picked.resolution)
+	var saved := GameOptions.save_preferences()
+	_update_video()
+	UIFocus.grab_deferred(_panel.find_child("more_mode", true, false))
+	if not saved:
+		_set_text("VideoStatus", Lang.t("Não foi possível gravar as preferências em disco."))
 
 func _audio_options() -> void:
 	var back := _title if startup else _options
@@ -260,6 +360,7 @@ func _change_volume(key: String, step: int) -> void:
 
 func _update_options() -> void:
 	_set_text("Crosshair", Lang.t("Sim") if GameOptions.show_crosshair else Lang.t("Não"))
+	_set_text("ClickMove", Lang.t("Sim") if GameOptions.click_move else Lang.t("Não"))
 	_set_text("view", "%d%%" % GameOptions.view)
 	_set_text("xp", GameOptions.rate_label())
 	_set_text("Example", Lang.t("A cada 100 XP de combate e missões, você recebe %d XP.") % roundi(100 * GameOptions.xp_multiplier))
@@ -284,6 +385,10 @@ func _toggle_map() -> void:
 
 func _toggle_crosshair() -> void:
 	GameOptions.show_crosshair = not GameOptions.show_crosshair
+	_save_options()
+
+func _toggle_click_move() -> void:
+	GameOptions.click_move = not GameOptions.click_move
 	_save_options()
 
 func _change_view(step: int) -> void:
@@ -331,7 +436,6 @@ func _resources() -> void:
 	var map := _option_button(_row(Lang.t("Revelar todo o mapa")), "", _toggle_map, 210)
 	map.name = "RevealMap"
 	map.tooltip_text = Lang.t("Mostra áreas ocultas sem alterar a exploração ou liberar viagens.")
-	_ornament()
 	for category in ["Ouro", "Skills", "Talentos", "Níveis"]:
 		var row := _row(Lang.t(category))
 		row.get_child(0).name = category
@@ -372,8 +476,7 @@ func _grant(category: String, amount: int) -> void:
 	_update_totals()
 
 func _resume() -> void:
-	hide()
-	UIPause.release(self)
+	_tabs.close()
 
 func _return_to_title() -> void:
 	get_tree().change_scene_to_file(TITLE_SCENE)
@@ -381,10 +484,9 @@ func _return_to_title() -> void:
 ## Um personagem por linha. `saving` só aparece com a lista cheia e um
 ## personagem novo: é preciso escolher quem sai.
 func open_slots(saving: bool) -> void:
-	if not startup:
-		show()
-		UIPause.acquire(self)
-	_page(_title if startup else open_pause)
+	if not startup and not _show_tab():
+		return
+	_page(_title if startup else _pause_page)
 	_width(680)
 	_heading(Lang.t("Salvar jogo") if saving else Lang.t("Carregar jogo"))
 	if saving:
@@ -463,7 +565,7 @@ func _scroll() -> VBoxContainer:
 	return rows
 
 func _fit_scroll(rows: VBoxContainer) -> void:
-	rows.get_parent().custom_minimum_size.y = minf(rows.get_child_count() * 90.0, 450.0)
+	rows.get_parent().custom_minimum_size.y = minf(rows.get_child_count() * 90.0, 450.0 if startup else 360.0)
 
 func _save_row(rows: Control, id: String, action: Callable, disabled: bool, remove: Callable) -> HBoxContainer:
 	var row := HBoxContainer.new()
@@ -545,7 +647,7 @@ func _erase(slot: int, auto: int) -> void:
 	elif startup:
 		_title()
 	else:
-		open_pause()
+		_pause_page()
 	if not ok:
 		_label(Lang.t("Não foi possível apagar o save."), 22, GOLD)
 
@@ -565,12 +667,13 @@ func save_now() -> void:
 		open_slots(true)
 
 func _save(slot: int) -> void:
+	var open := _tabs != null and _tabs.is_tab_open(TAB_ID)
 	if SaveSystem.save_game(slot):
-		if visible:
+		if open:
 			_resume()
 		EventBus.game_saved.emit()
-	elif visible:
-		open_pause()
+	elif open:
+		_pause_page()
 		_label(Lang.t("Falha ao gravar. Verifique a pasta de saves."), 22, GOLD)
 	else:
 		EventBus.toast_requested.emit(Lang.t("Não foi possível salvar o jogo."))

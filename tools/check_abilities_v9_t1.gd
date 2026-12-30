@@ -676,6 +676,27 @@ func _check_stealth() -> void:
 	p.get_node("V9Stealth").set("left", 0.05)
 	await _wait_s(0.3)
 	_check(not p.has_meta("v9_invisible") and is_equal_approx(float(p.get("speed")), 140.0), "Sumir: acaba no tempo e devolve a velocidade")
+	_check(vis.modulate == Color.WHITE, "Sumir: o boneco volta a ficar opaco (%s)" % vis.modulate)
+	# Aura com cor que começa durante o Sumir e acaba depois dele.
+	await _reset_spot()
+	_cast("thief_vanish")
+	await _wait(2)
+	var aura: Node = _g("VFX").spawn("frost_slow", p.global_position, {"target": p, "duration": 30.0})
+	await _wait(2)
+	_check(vis.modulate.a < 0.5, "Sumir: a cor da aura não revela o boneco")
+	p.get_node("V9Stealth").set("left", 0.05)
+	await _wait_s(0.3)
+	_check(is_equal_approx(vis.modulate.a, 1.0) and vis.modulate != Color.WHITE, "Sumir: acaba e a cor da aura continua (%s)" % vis.modulate)
+	aura.stop()
+	await _wait(2)
+	_check(vis.modulate == Color.WHITE, "Sumir: a aura acaba e não deixa o boneco translúcido (%s)" % vis.modulate)
+	# Duas auras: a primeira a acabar não deixa a cor da outra presa.
+	var first: Node = _g("VFX").spawn("frost_slow", p.global_position, {"target": p, "duration": 30.0})
+	var second: Node = _g("VFX").spawn("bleed", p.global_position, {"target": p, "duration": 30.0})
+	first.stop()
+	second.stop()
+	await _wait(2)
+	_check(vis.modulate == Color.WHITE, "auras sobrepostas devolvem a cor do boneco (%s)" % vis.modulate)
 
 # --- gritos, auras, contra-ataque -----------------------------------------------------
 

@@ -36,6 +36,7 @@ func _run() -> void:
 	quit(0 if _fails.is_empty() else 1)
 
 func _sheet(path: String, scene: Node2D, ids: Array) -> void:
+	root.size_changed.disconnect(root.get_node("GameOptions").screen._fit)
 	root.content_scale_size = Vector2i(600,480)
 	root.size = Vector2i(600,480)
 	RenderingServer.set_default_clear_color(Color("192331"))

@@ -169,3 +169,5 @@ UVWXYZÇÁÃÂ
 ÉÊÍÓÕÔÚ'-.
 Aa
 Control
+ (%s → %s)
+%d × %d

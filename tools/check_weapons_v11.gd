@@ -797,6 +797,26 @@ func _check_ui() -> void:
 	var t_f: String = db.describe("frost_orb")
 	_check(t_f.contains("Habilidades") and t_f.contains("Lança de Gelo") and t_f.contains("mão oposta"), "tooltip do foco: habilidades")
 	_check(String(db.describe("tower_shield")).contains("Bloqueia"), "tooltip do escudo pesado: bloqueio")
+	_check_comparison()
+
+## Entre armas, a comparação é por ataque por segundo (dano × velocidade).
+func _check_comparison() -> void:
+	var db := _g("ItemDB")
+	_reset_gear()
+	_check(is_equal_approx(db.attack_per_second("iron_dagger"), roundf(_hit("iron_dagger")) / WeaponTypes.cooldown("iron_dagger")), "ataque por segundo = dano por golpe ÷ recarga")
+	var empty: Array = db.compare_with_equipped("iron_dagger", _eq())
+	_check(is_equal_approx(empty[0].current, snappedf((BASE_HIT + 3) / 0.6, 0.1)), "mão vazia vale o soco (%s)" % empty[0].current)
+	_check(_equip("iron_dagger"), "equipa a faca")
+	for id: String in ["iron_sword", "battle_axe", "short_bow", "arcane_staff"]:
+		var rows: Array = db.compare_with_equipped(id, _eq())
+		var row: Dictionary = rows[0]
+		_check(row.label == "Ataque por segundo" and is_equal_approx(row.delta, snappedf(row.value - row.current, 0.1)), "%s: compara por segundo" % id)
+		_check(rows.all(func(r: Dictionary) -> bool: return r.label not in ["Ataque", "Distância"]), "%s: sem o ataque sozinho" % id)
+	# Mesmo ataque, armas de velocidade diferente: a diferença aparece.
+	var text: String = db.compare_bbcode("iron_sword", _eq())
+	_check(text.contains("▲ +") and text.contains("Ataque por segundo (36,8 → "), "texto da comparação (%s)" % text)
+	# Fora das armas nada muda.
+	_check(db.compare_with_equipped("iron_shield", _eq())[0].label == "Defesa", "escudo compara a defesa")
 
 func _check_shop() -> void:
 	print("=== loja")

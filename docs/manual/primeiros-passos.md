@@ -89,7 +89,7 @@ duas são opcionais. Quem já entregou a carta ainda pode voltar a Nico e ganhar
 
 ## Salvar e carregar
 
-- **Esc** abre a pausa: continuar, salvar, carregar, opções, voltar ao início.
+- **Esc** pausa e abre a aba **Sistema** do menu: continuar, salvar, carregar, opções, voltar ao início.
 - Cabem **dez personagens**. Cada um tem **um save manual e até três automáticos**.
 - **Salvar** e **F5** gravam o save manual do personagem. No primeiro save, ele ocupa
   um espaço livre; com a lista cheia, você escolhe quem sai.
@@ -112,8 +112,18 @@ então guarde uma cópia se pretende voltar.
 Em **Esc → Opções**, valem para todas as partidas:
 
 - **Mostrar mira**: sem ela, o cursor normal continua disponível.
-- **Campo de visão**: de 70% a 150%. Acima de 100% a câmera se afasta e cabe mais mapa na
+- **Campo de visão**: de 50% a 150%. Acima de 100% a câmera se afasta e cabe mais mapa na
   tela; abaixo, ela se aproxima.
+- **Andar com o mouse** (desligado no começo): veja os
+  [controles](controles.md#andar-com-o-mouse).
+- **Vídeo** (também no menu inicial): escolha e confirme em **Aplicar**.
+  - **Modo de tela**: tela cheia, janela sem bordas (ocupa a tela inteira e troca de programa
+    sem piscar) ou janela.
+  - **Proporção**: automática (a da sua tela), 16:9, 16:10, 21:9 ou 4:3. Telas mais largas ou
+    mais altas mostram mais mapa. Se a proporção não for a da tela, sobram tarjas pretas.
+  - **Resolução**: a do desenho do jogo. **Automática** usa a da tela e é a mais nítida; uma
+    menor pesa menos e é ampliada. No modo janela, é também o tamanho da janela. A lista só
+    traz as que cabem no seu monitor.
 - **Áudio**: em 0% a categoria fica muda. O jogo tem efeitos e ambientes, sem música.
 
 **Recursos de teste** reúne o que mexe no ritmo e nas regras. Só aparece com o modo de

@@ -478,6 +478,8 @@ func _check_target_lock() -> void:
 	_check(p.get_locked_target() == null, "alvo longe: mira solta")
 	# --- solta fora da tela (ainda dentro do alcance de quebra)
 	_tp(p, p.global_position) # garante grid sincronizado
+	# Câmera perto: em 100% a tela vai além do alcance da trava.
+	p.get_node("Camera2D").zoom = Vector2(2, 2)
 	p.cycle_target_lock()
 	t = p.get_locked_target()
 	_check(t != null, "trava pra testar a tela")

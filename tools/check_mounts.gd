@@ -100,6 +100,7 @@ func _check_catalog() -> void:
 		var img := tex.get_image()
 		if img.is_compressed():
 			img.decompress()
+		_check_cycle(id, img)
 		for i in 72:
 			var c: int = art.cell
 			var used := img.get_region(Rect2i(i % 9 * c, i / 9 * c, c, c)).get_used_rect()
@@ -123,6 +124,56 @@ func _check_catalog() -> void:
 		for ev in InputMap.action_get_events(action):
 			for mine in InputMap.action_get_events("mount"):
 				_check(not ev.is_match(mine), "atalho livre (%s)" % action)
+
+func _check_cycle(id: String, img: Image) -> void:
+	var animal: Node = load("res://scripts/visual/mount_sprite.gd").new()
+	animal.setup(id)
+	var species: Dictionary = M.species(id)
+	var trot := String(M.info(id).species) in ["bear", "stag", "wolf"]
+	var reference := []
+	for row in 4:
+		var cells := {}
+		var heights := []
+		for frame in range(1, 9):
+			animal.pose(row, frame, true)
+			var cell: Vector2i = animal._cell
+			cells[-cell.x if animal._mirrored else cell.x] = true
+			if M.info(id).species == "stag" and row == 2:
+				_check_stag_hooves(animal, img)
+			var lateral := row == 1 or row == 3
+			_check(cell.y == (row if trot and lateral else row + 4), "%s: faixa de corrida %d" % [id,row])
+			heights.append(animal.seat().y)
+		_check(cells.size() == 8 and not cells.has(0), "%s: ciclo inteiro %d" % [id,row])
+		if trot:
+			var low: float = heights.max()
+			var lift := heights.map(func(y): return low - y)
+			if row == 0:
+				reference = lift
+			_check(lift == reference and lift.slice(0,4) == lift.slice(4) and lift.max() > 0, "%s: dois apoios alinhados %d" % [id,row])
+			for beat in species.contacts[0]:
+				_check(lift[int(beat)-1] == 0, "%s: sela no apoio %d" % [id,beat])
+		animal.pose(row, 0, false)
+		_check(animal._cell == Vector2i(0,row) and animal._offset == Vector2.ZERO, "%s: repouso %d" % [id,row])
+	animal.free()
+
+func _check_stag_hooves(animal: Node, img: Image) -> void:
+	# Mede o último pixel de cada casco na faixa central, já na altura
+	# em que o animal aparece em cena. Os apoios devem alternar.
+	var c := int(animal.art.cell)
+	var origin: Vector2i = animal._cell * c
+	var soles := []
+	for x in [c / 2 - 8, c / 2]:
+		var strip := img.get_region(Rect2i(origin + Vector2i(x, 0), Vector2i(8, c)))
+		soles.append(strip.get_used_rect().end.y + animal._offset.y)
+	if animal._mirrored:
+		soles.reverse()
+	var at := "%s sul, quadro %d" % [animal.mount_id, animal.frame]
+	var ground := int(animal.art.ground) + 4
+	if animal.frame in [1, 5]:
+		var lead := 0 if animal.frame == 1 else 1
+		_check(soles[lead] == ground and soles[1-lead] < ground, at + ": casco de apoio")
+	else:
+		_check(soles.max() < ground, at + ": fora do apoio")
 
 func _check_owning() -> void:
 	print("=== compra")

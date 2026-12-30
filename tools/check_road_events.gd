@@ -351,7 +351,8 @@ func _ev_skirmish() -> void:
 
 func _ev_chase() -> void:
 	var e: Object = await _start("chase")
-	_expect(await _wait_until(func() -> bool: return e.met, 20.0), "fuga: chega ao jogador")
+	_expect(await _wait_until(func() -> bool: return e.met, 20.0), "fuga: chega ao jogador (%s, %d pessoas a %s células, %d feras)" % [e.phase, e.people.size(),
+		e.people.map(func(a: Node2D) -> int: return e.distance_to(a)), e.alive().size()])
 	Engine.time_scale = 1.0
 	await _shot("fuga")
 	Engine.time_scale = 6.0
@@ -630,7 +631,8 @@ func _riding() -> void:
 	_expect(riding.call_mount(), "montado: chama a montaria na estrada")
 	dir._heading = Vector2.ZERO
 	_expect(is_equal_approx(dir.pace(), 1.0), "montado: parado, o relógio anda igual")
-	dir._heading = Vector2.RIGHT
+	# Montado só vale o que está à frente: siga para onde a estrada vai.
+	dir._heading = Vector2(dir.far_street() - grid.cell_of(player)).normalized()
 	_expect(is_equal_approx(dir.pace(), 1.0 + riding.bonus()) and dir.pace() > 1.2, "montado: andando, o relógio acelera (%.2f)" % dir.pace())
 	Events.reset()
 	Events.enabled = true

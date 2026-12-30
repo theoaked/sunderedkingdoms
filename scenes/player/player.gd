@@ -71,6 +71,7 @@ const Footsteps := preload("res://scripts/audio/player_footsteps.gd")
 const AbilityUtil := preload("res://scripts/abilities/ability_util.gd")
 ## v14: Soco (ataque padrão básico, dano dos punhos — ver punch.gd).
 const Punch := preload("res://scripts/combat/punch.gd")
+const ClickMove := preload("res://scripts/player/click_move.gd")
 
 const UI_SCENES := {
 	"LootPanel": "res://scenes/ui/loot_panel.tscn",
@@ -136,6 +137,8 @@ var ailments: Ailments
 var triggers: ItemTriggers
 ## Retorno à residência (ação `recall`).
 var recall: Recall
+## Andar com o mouse (opção, desligada por padrão).
+var click_move: ClickMove
 
 func _ready() -> void:
 	add_to_group("player")
@@ -161,6 +164,8 @@ func _ready() -> void:
 	recall = Recall.new()
 	recall.name = "Recall"
 	add_child(recall)
+	click_move = ClickMove.new(self)
+	add_child(click_move)
 	call_deferred("_spawn_ui")
 	# O que os inimigos põem no jogador e os efeitos condicionais dos itens.
 	ailments = Ailments.new()
@@ -209,6 +214,7 @@ func _physics_process(delta: float) -> void:
 	_update_target_lock()
 	_grid_move(delta)
 	_visual_call("set_motion", [velocity])
+	var hunting := _mouse_walks() and click_move.tick(delta)
 	if _suppress_attack:
 		if not Input.is_action_pressed("attack"):
 			_suppress_attack = false
@@ -216,8 +222,17 @@ func _physics_process(delta: float) -> void:
 	# `attack` é lido por polling, então um clique na UI (slot do inventário,
 	# botão de equipamento...) também chegaria aqui — ignora se o mouse está
 	# sobre algum Control que captura clique.
-	if Input.is_action_pressed("attack") and get_viewport().gui_get_hovered_control() == null and not _pad_navigating_ui():
+	if hunting or (_wants_attack() and get_viewport().gui_get_hovered_control() == null and not _pad_navigating_ui()):
 		_primary_attack()
+
+## Andando com o mouse, o botão esquerdo anda e o direito ataca.
+func _wants_attack() -> bool:
+	if _mouse_walks():
+		return Input.is_mouse_button_pressed(MOUSE_BUTTON_RIGHT)
+	return Input.is_action_pressed("attack")
+
+func _mouse_walks() -> bool:
+	return ClickMove.enabled() and _aim_source == AimSource.MOUSE
 
 # --- Movimento em grade --------------------------------------------------------
 
@@ -247,12 +262,21 @@ func _grid_move(delta: float) -> void:
 		return
 	if not _mover.moving:
 		var d := get_input_dir()
+		var clicked := false
+		if click_move.active():
+			if d != Vector2i.ZERO or not _mouse_walks():
+				click_move.cancel()
+			elif ailments.can_move():
+				d = click_move.next_dir()
+				clicked = true
 		if d != Vector2i.ZERO:
 			_facing = d
 			_last_move_dir = Vector2(d).normalized()
 			if not _try_step(d):
 				# Bloqueado: só vira (instantâneo).
 				_visual_call("face", [Vector2(d)])
+				if clicked:
+					click_move.blocked()
 			elif left > 0.0:
 				# Encadeia: o tempo que sobrou do passo anterior já conta.
 				_mover.tick(left)
@@ -267,6 +291,8 @@ func start_dash(tiles: int, tiles_per_s: float, roll: bool) -> bool:
 	if is_dashing() or tiles <= 0 or riding.is_mounted() or not ailments.can_move():
 		return false
 	var d := get_input_dir()
+	if d == Vector2i.ZERO and _mouse_walks():
+		d = Grid.move_dir(mouse_world_position() - global_position)
 	if d == Vector2i.ZERO:
 		d = _facing if _facing != Vector2i.ZERO else Vector2i(0, 1)
 	var from_cell := _mover.cell
@@ -370,6 +396,8 @@ func is_moving() -> bool:
 func grid_sync() -> void:
 	if is_dashing():
 		_end_dash()
+	if click_move:
+		click_move.cancel()
 	if _mover:
 		_mover.sync()
 		velocity = Vector2.ZERO
@@ -428,6 +456,13 @@ func _unhandled_input(event: InputEvent) -> void:
 	# Clique esquerdo em cima de um interactable próximo (corpo, NPC...).
 	if event is InputEventMouseButton:
 		var mb := event as InputEventMouseButton
+		if ClickMove.enabled():
+			if mb.pressed and mb.button_index == MOUSE_BUTTON_LEFT:
+				click_move.press(mouse_world_position())
+				get_viewport().set_input_as_handled()
+			elif mb.pressed and mb.button_index == MOUSE_BUTTON_RIGHT:
+				click_move.cancel()
+			return
 		if mb.pressed and mb.button_index == MOUSE_BUTTON_LEFT and _try_click_interact():
 			get_viewport().set_input_as_handled()
 			return
@@ -874,6 +909,7 @@ func _on_leveled_up(new_level: int) -> void:
 ## Cai e espera a tela de morte (scenes/ui/death_screen.gd), que pausa o jogo
 ## e chama `revive_at`. Sem a tela (cena de teste solta), revive na hora.
 func _on_died() -> void:
+	click_move.cancel()
 	release_target_lock()
 	if is_dashing():
 		_end_dash()

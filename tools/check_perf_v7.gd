@@ -564,7 +564,8 @@ func _check_world_map_synthetic() -> void:
 	await _shot("world_map_synthetic_zoom.png")
 	wm.close()
 	await _wait(2)
-	_check(not paused, "fecha e despausa")
+	_check(not paused, "fecha e despausa (vida %d, pausa de %s)" % [_player().get_node("Stats").hp,
+		load("res://scenes/ui/ui_pause.gd")._holders.values().map(func(h: WeakRef) -> Variant: return h.get_ref())])
 	wm._layout_cache = null
 	wm.open()
 	await _wait(1)

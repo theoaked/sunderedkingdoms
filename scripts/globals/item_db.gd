@@ -279,7 +279,8 @@ func weapon_type_lines(item_id: String) -> Array[String]:
 		out.append(Lang.t("Velocidade do golpe: [b]%s[/b] (%s s · %s golpes/s)") % [speed_name(cd), _num(cd), _num(1.0 / cd)])
 		var atk := int(get_equip(item_id).get("attack", 0))
 		var base := int(PlayerClassDB.base_def().get("melee_damage", MELEE_BASE))
-		out.append(Lang.t("Dano por golpe: [b]~%d[/b] (sem skill)") % int(round((base + atk) * WeaponTypes.hit_mult(item_id))))
+		out.append(Lang.t("Dano por golpe: [b]~%d[/b] · por segundo: [b]~%s[/b]") % [
+			int(round((base + atk) * WeaponTypes.hit_mult(item_id))), _num(snappedf(attack_per_second(item_id), 0.1))])
 		var crit := float(t.get("crit_chance", 0.0))
 		if crit > 0.0:
 			var mult := float(t.get("crit_mult", 0.0))
@@ -291,6 +292,7 @@ func weapon_type_lines(item_id: String) -> Array[String]:
 			out.append(Lang.t("[color=%s]%s de chance de atordoar (%s s)[/color]") % [COLOR_EFFECT, _pct(t["stun_chance"]), _num(t.get("stun_time", 0.0))])
 	elif String(t.get("slot", "")) == "weapon":
 		out.append(Lang.t("[color=%s]Não golpeia: o ataque básico corpo a corpo vira soco.[/color]") % COLOR_MUTED)
+		out.append(Lang.t("Ataque por segundo: [b]~%s[/b]") % _num(snappedf(attack_per_second(item_id), 0.1)))
 	var cdm := float(t.get("cooldown_mult", 1.0))
 	if cdm > 1.0:
 		out.append(Lang.t("[color=%s]Golpes %s mais lentos[/color]") % [COLOR_BAD, _pct(cdm - 1.0)])
@@ -314,6 +316,24 @@ func weapon_type_lines(item_id: String) -> Array[String]:
 ## Golpe base do player (fallback; o valor real é o `melee_damage` da base
 ## `adventurer` em classes.json) usado na estimativa do tooltip.
 const MELEE_BASE := 16
+## Bônus do golpe sem arma (o mesmo `UNARMED_BONUS` do player).
+const UNARMED_BONUS := 3
+## Ataque básico do arco: é a cadência dele que conta para o arco.
+const BOW_ATTACK := "arrow_basic"
+
+## Dano por golpe × golpes por segundo da arma sozinha, sem skill, crítico
+## nem o item da outra mão. Arco conta a Flecha Simples; "" = mãos vazias.
+func attack_per_second(item_id: String) -> float:
+	var atk := int(get_equip(item_id).get("attack", 0))
+	if WeaponTypes.of_item(item_id) == "bow":
+		var arrow := SpellDB.get_spell(BOW_ATTACK)
+		var shot := int(arrow.get("damage", 0)) + roundi(atk * float(arrow.get("gear_scale", 1.0)))
+		return shot / float(arrow.get("cooldown", 1.0))
+	if item_id.is_empty():
+		atk = UNARMED_BONUS
+	var base := int(PlayerClassDB.base_def().get("melee_damage", MELEE_BASE))
+	return roundi((base + atk) * WeaponTypes.hit_mult(item_id)) / WeaponTypes.cooldown(item_id)
+
 
 ## Nome da velocidade pela recarga do golpe.
 static func speed_name(cooldown: float) -> String:
@@ -357,6 +377,8 @@ func describe_use_effect(effect: Dictionary) -> String:
 ## entrada por stat que o novo OU o atual tenham (Ataque, Distância,
 ## Defesa, Poder mágico); `delta` = novo − atual. Vazio se o item não for
 ## equipável ou não houver Equipment. Slot vazio compara com 0.
+## Armas trocam Ataque e Distância por "Ataque por segundo": o ataque
+## sozinho não diz qual arma é melhor quando a velocidade muda.
 func compare_with_equipped(item_id: String, equipment, slot := "") -> Array:
 	var out: Array = []
 	var eq := get_equip(item_id)
@@ -369,6 +391,12 @@ func compare_with_equipped(item_id: String, equipment, slot := "") -> Array:
 	var current_id := String(equipment.get_item(slot))
 	var new_st := equip_stats(item_id)
 	var cur_st := equip_stats(current_id) if not current_id.is_empty() else {}
+	if slot == "weapon":
+		var value := snappedf(attack_per_second(item_id), 0.1)
+		var current := snappedf(attack_per_second(current_id), 0.1)
+		out.append({"label": Lang.t("Ataque por segundo"), "delta": snappedf(value - current, 0.1), "current": current, "value": value})
+		for label in [Lang.t("Ataque"), Lang.t("Distância")]:
+			new_st.erase(label)
 	for label in new_st.keys():
 		var nv := int(new_st[label])
 		var cv := int(cur_st.get(label, 0))
@@ -403,11 +431,14 @@ func _compare_slot(item_id: String, equipment, slot: String) -> String:
 		var label := caption if ring else Lang.t("Comparado com")
 		lines.append("%s: [b]%s[/b]" % [label, _esc(String(get_item(current_id).get("name", current_id)))])
 	for row: Dictionary in compare_with_equipped(item_id, equipment, slot):
-		var d := int(row["delta"])
-		if d > 0:
-			lines.append("[color=%s]▲ +%d %s[/color]" % [COLOR_GOOD, d, row["label"]])
-		elif d < 0:
-			lines.append("[color=%s]▼ -%d %s[/color]" % [COLOR_BAD, -d, row["label"]])
+		var d := float(row["delta"])
+		var label := String(row["label"])
+		if row["value"] is float:
+			label += " (%s → %s)" % [_num(row["current"]), _num(row["value"])]
+		if d > 0.0:
+			lines.append("[color=%s]▲ +%s %s[/color]" % [COLOR_GOOD, _num(d), label])
+		elif d < 0.0:
+			lines.append("[color=%s]▼ -%s %s[/color]" % [COLOR_BAD, _num(-d), label])
 		else:
 			lines.append(Lang.t("[color=%s]= %s (igual)[/color]") % [COLOR_MUTED, row["label"]])
 	# v12: passivos (velocidade das botas, crítico das luvas, vida do cinto...).

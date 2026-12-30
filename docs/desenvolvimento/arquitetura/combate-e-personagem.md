@@ -331,3 +331,16 @@ dá erro de parse por citar autoloads).
 
 **Por quê corpos?** Além do estilo Tibia, evitam pegar itens sem querer e saque escondido debaixo de
 outras criaturas.
+
+## Andar com o mouse
+
+`ClickMove` (`scripts/player/click_move.gd`, filho do player) só decide; quem anda e ataca
+continua sendo o `player.gd`:
+
+- `press(ponto)` escolhe entre inimigo, interactable e chão. `next_dir()` dá a direção do
+  próximo passo ao `_grid_move`; `tick()` devolve true quando o ataque padrão deve sair.
+- Vale só com `GameOptions.click_move` e o mouse como último dispositivo. WASD, controle,
+  teleporte e morte chamam `cancel()`.
+- O caminho usa um `AStarGrid2D` do tamanho do trecho (até 40 células), não o do `Grid`: um
+  destino impossível no overworld faria a busca varrer o mapa todo.
+- O alvo clicado usa a trava de mira (`_set_lock_target`) ao entrar em `LOCK_RANGE`.

@@ -69,6 +69,8 @@ static func reveal(node: Node) -> void:
 		s.call("end", true)
 
 class Stealth extends Node:
+	const VisualTint := preload("res://scripts/visual/visual_tint.gd")
+	const VEIL := Color(1, 1, 1, 0.35)
 	const WATCH_EVERY := 0.2
 	var left: float = 0.0
 	var speed_pct: float = 0.0
@@ -76,7 +78,6 @@ class Stealth extends Node:
 	var spell_id: String = ""
 	var _ended := false
 	var _old_speed := -1.0
-	var _old_alpha := 1.0
 	var _armed := false
 	var _connected: Array = []
 	var _watched := {}
@@ -90,8 +91,7 @@ class Stealth extends Node:
 			owner_node.set("speed", _old_speed * (1.0 + speed_pct))
 		var v := owner_node.get_node_or_null("Visual") as CanvasItem
 		if v:
-			_old_alpha = v.modulate.a
-			v.modulate.a = 0.35
+			VisualTint.put(v, NODE_NAME, VEIL)
 		# O spell_cast desta própria conjuração chega logo depois: só arma
 		# a quebra-por-magia no próximo frame.
 		EventBus.spell_cast.connect(_on_spell_cast)
@@ -124,9 +124,6 @@ class Stealth extends Node:
 		if _next_watch <= 0.0:
 			_next_watch = WATCH_EVERY
 			_watch_enemies()
-		var v := get_parent().get_node_or_null("Visual") as CanvasItem
-		if v and v.modulate.a > 0.4:
-			v.modulate.a = 0.35  # flash de dano/tint repõe o alfa
 		if left <= 0.0:
 			end(true)
 
@@ -161,7 +158,7 @@ class Stealth extends Node:
 				owner_node.set("speed", _old_speed)
 			var v := owner_node.get_node_or_null("Visual") as CanvasItem
 			if v:
-				v.modulate.a = _old_alpha
+				VisualTint.drop(v, NODE_NAME)
 			if fx and owner_node is Node2D:
 				VFX.spawn("vanish_puff", (owner_node as Node2D).global_position)
 		if EventBus.spell_cast.is_connected(_on_spell_cast):

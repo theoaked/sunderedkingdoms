@@ -1,12 +1,13 @@
 extends CanvasLayer
 class_name CharacterMenu
 ## Menu de personagem (v8): UMA janela com abas — Inventário, Talentos,
-## Skills, Mapa, Missões e Ranks. Instanciado no `hud.tscn` (nó `CharacterMenu`).
+## Skills, Mapa, Missões, Ranks e Sistema (pausa). Instanciado no `hud.tscn` (nó `CharacterMenu`).
 ##
 ## Atalhos (todos abrem o menu já na aba certa; apertar de novo fecha):
 ##   toggle_inventory (I / Back) → "inventory"
 ##   toggle_perks     (P / Start) → "talents"
 ##   world_map        (M / R3)    → "map"
+##   Esc sem painel aberto        → "system" (main.gd → save_menu.gd)
 ## Dentro do menu: Q/E ou LB/RB (ações `menu_tab_prev`/`menu_tab_next`)
 ## trocam de aba; clique na aba também; Esc/B (`ui_cancel`) fecha.
 ##
@@ -20,7 +21,7 @@ class_name CharacterMenu
 ## o conteúdo (`get_tab_content() -> Control`) e é avisado quando a aba
 ## aparece/some. Inventário, Talentos e Mapa continuam sendo os painéis
 ## antigos (InventoryPanel no main.tscn, PerkTreePanel criado pelo player,
-## WorldMap no HUD): eles entram no grupo `character_menu_tab` e se
+## WorldMap no HUD) e Sistema é o SaveMenu do main.gd: eles entram no grupo `character_menu_tab` e se
 ## registram aqui (`register_tab`); o menu MUDA o conteúdo deles de lugar
 ## para dentro da página da aba. A lógica continua toda no painel original.
 ## Skills, Missões e Ranks são Controls criados pelo próprio menu.
@@ -42,7 +43,7 @@ signal tab_changed(tab_id: String)
 signal opened
 signal closed
 
-const TAB_IDS: Array[String] = ["inventory", "talents", "skills", "map", "quests", "ranks"]
+const TAB_IDS: Array[String] = ["inventory", "talents", "skills", "map", "quests", "ranks", "system"]
 static var TAB_NAMES := Lang.dict({
 	"inventory": "Inventário",
 	"talents": "Talentos",
@@ -50,6 +51,7 @@ static var TAB_NAMES := Lang.dict({
 	"map": "Mapa",
 	"quests": "Missões",
 	"ranks": "Ranks",
+	"system": "Sistema",
 })
 ## Ação de input -> aba que ela abre.
 const SHORTCUTS := {
@@ -364,6 +366,7 @@ func _build() -> void:
 		b.text = TAB_NAMES[id]
 		b.toggle_mode = true
 		b.button_group = _group
+		b.tooltip_text = Lang.t("Salvar, carregar, opções ou voltar ao menu inicial") if id == "system" else ""
 		b.focus_mode = Control.FOCUS_NONE  # d-pad fica no conteúdo; abas = LB/RB
 		b.custom_minimum_size = TAB_BUTTON_SIZE
 		b.disabled = true
@@ -388,16 +391,6 @@ func _build() -> void:
 	var spacer := Control.new()
 	spacer.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	header.add_child(spacer)
-	var saves := Button.new()
-	saves.text = Lang.t("Partidas")
-	saves.tooltip_text = Lang.t("Salvar, carregar ou voltar ao menu inicial")
-	saves.pressed.connect(func():
-		var menu := get_tree().current_scene.get_node_or_null("SaveMenu")
-		if menu and not WorldManager.is_changing():
-			close()
-			menu.open_pause()
-	)
-	header.add_child(saves)
 	_close_btn = Button.new()
 	_close_btn.text = Lang.t("Fechar (Esc / B)")
 	_close_btn.focus_mode = Control.FOCUS_NONE

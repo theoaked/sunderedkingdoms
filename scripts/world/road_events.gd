@@ -27,9 +27,10 @@ const RETRY := 12.0
 ## Sem apanhar nem ter inimigo perto por tanto tempo.
 const CALM := 8.0
 const QUIET := 9
-## Meia tela, em células (1280 × 720 com zoom 2, visão em 100%), e a folga para surgir fora dela.
-const VIEW := Vector2i(12, 8)
-const REACH := 30
+## Meia tela, em células (1280 × 720, visão em 100%), e a folga para surgir fora dela.
+const VIEW := Vector2i(17, 11)
+## Até onde ir pelas ruas, além da borda da tela.
+const PAST_VIEW := 18
 ## Células entre uma cidade ou vila e o primeiro encontro hostil.
 const TOWN_GAP := 10
 const STREETS := ["paving", "road_", "sandstone_floor", "dirt", "snow_path", "dock"]
@@ -286,7 +287,9 @@ func near_street(cell: Vector2i, radius := 3) -> Vector2i:
 	return Vector2i.MAX
 
 ## Rua ligada ao ponto mais próximo do jogador: célula -> passos.
-func streets(reach := REACH) -> Dictionary:
+func streets(reach := 0) -> Dictionary:
+	if reach == 0:
+		reach = _sight().x + PAST_VIEW
 	var from := near_street(Grid.cell_of(player))
 	if from == Vector2i.MAX:
 		return {}
@@ -310,9 +313,14 @@ func streets(reach := REACH) -> Dictionary:
 	_memo = steps
 	return steps
 
+## Células visíveis para cada lado. Telas 21:9 e 4:3 mostram mais mapa.
+func _sight() -> Vector2i:
+	var wider := player.get_viewport_rect().size / Vector2(1280, 720)
+	return Vector2i((Vector2(VIEW) * GameOptions.view / 100.0 * wider).ceil())
+
 func hidden(cell: Vector2i, spare := 0) -> bool:
 	var off := (cell - Grid.cell_of(player)).abs()
-	var seen := Vector2i((Vector2(VIEW) * GameOptions.view / 100.0).ceil())
+	var seen := _sight()
 	return off.x > seen.x + spare or off.y > seen.y + spare
 
 ## Trecho de rua fora da tela, de preferência para onde o jogador vai.
@@ -320,6 +328,8 @@ func hidden(cell: Vector2i, spare := 0) -> bool:
 func far_street(safe := false, near := 12, far := 26) -> Vector2i:
 	var ahead: Array[Vector2i] = []
 	var others: Array[Vector2i] = []
+	# As distâncias foram pensadas para meia tela de 12 células.
+	far += maxi(0, _sight().x - 12)
 	var me := Grid.cell_of(player)
 	var map := streets()
 	for c: Vector2i in map:
@@ -385,7 +395,7 @@ func ring(center: Vector2i, count: int, near := 1, far := 4) -> Array[Vector2i]:
 ## Rua que se afasta do jogador a partir de `from`, para sair de cena.
 func way_out(from: Vector2i) -> Array[Vector2i]:
 	var me := Grid.cell_of(player)
-	var map := streets(REACH + 6)
+	var map := streets(_sight().x + PAST_VIEW + 6)
 	var best := Vector2i.MAX
 	var score := -INF
 	for c: Vector2i in map:

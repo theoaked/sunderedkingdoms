@@ -41,6 +41,10 @@ O nome vem na cor da raridade: **Comum** (marrom), **Incomum** (verde), **Raro**
 Ao focar um item no inventário, na loja ou no saque, o painel mostra atributos, a skill
 com que ele escala e a comparação com o equipado: ▲ verde melhora, ▼ vermelho piora.
 
+Armas são comparadas por **ataque por segundo** (dano por golpe × golpes por segundo), com o
+valor atual e o novo: `▲ +22,1 Ataque por segundo (30,9 → 53)`. A conta usa só a arma, sem
+skill, crítico nem o item da outra mão. O arco conta a cadência da **Flecha Simples**.
+
 ## Tipos de arma
 
 O tipo define mãos, velocidade e força do golpe:

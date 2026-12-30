@@ -490,7 +490,7 @@ class Chase extends Base:
 		var path := Grid.find_path(from, Grid.cell_of(player()), null, true)
 		if path.size() < 8:
 			return false
-		var a := ally("runner", info.name, "folk_runner_" + style, path[5], 1.4)
+		var a := ally("runner", info.name, "folk_runner_" + style, path[5], 1.8)
 		a.fights = false
 		a.move_speed = 112.0
 		a.route = every(path.slice(5), 3)

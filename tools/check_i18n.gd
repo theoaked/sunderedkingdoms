@@ -197,12 +197,12 @@ func _playing(saves: Node) -> void:
 	_check(data.name == "Ana" and data.map_name == "Reinos Partidos", "save guarda o nome e o lugar em português")
 	var pause := current_scene.get_node("SaveMenu")
 	pause.open_slots(false)
-	_check(pause.find_children("*", "Label", true, false).any(func(l: Label) -> bool: return l.text.begins_with("Ana  ·  ")), "nome no espaço de save")
+	_check(pause.get_tab_content().find_children("*", "Label", true, false).any(func(l: Label) -> bool: return l.text.begins_with("Ana  ·  ")), "nome no espaço de save")
 	_screen("espaços")
 	pause._options()
 	_screen("opções")
 	pause._rename()
-	var again := pause.find_child("NameField", true, false) as LineEdit
+	var again := pause.get_tab_content().find_child("NameField", true, false) as LineEdit
 	again.text = "Léo"
 	again.text_submitted.emit(again.text)
 	await _wait()

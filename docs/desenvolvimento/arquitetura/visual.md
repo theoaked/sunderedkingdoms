@@ -304,7 +304,10 @@ efeito inexistente **não faz nada** (nunca quebra).
 - **`type: "aura"` / `"status"`** → `vfx_aura.gd`: filho do alvo; anel
   no chão atrás do personagem e um filho `Front` (z +1) com partículas,
   `bubble`, `halo`, `orbit`; `tint` muda o `modulate` do `Visual` do alvo
-  enquanto dura (azulado na lentidão, metálico na Pele de Ferro). Some
+  enquanto dura (azulado na lentidão, metálico na Pele de Ferro). Cor ou
+  transparência temporária do `Visual` passa sempre por
+  `scripts/visual/visual_tint.gd` (`put`/`drop`, uma camada por efeito):
+  guardar a cor anterior e devolvê-la depois prende a de outro efeito. Some
   quando `duration` acaba, quando o `Stats` do alvo não tem mais aquele
   modificador temporizado (`mods`: buff expirou ou foi limpo na morte)
   ou, com `persistent` (fúria do chefe), quando o alvo sai do grupo

@@ -23,13 +23,31 @@ Botões no padrão Xbox (no PlayStation: A = ✕, B = ○, X = □, Y = △).
 | Mapa-múndi | `M` | `R3` |
 | Minimapa (pequeno, grande, oculto) | `N` | `Share` |
 | Pausar, voltar ou fechar | `Esc` | `B` fecha painéis |
-| Salvar / carregar | `F5` / `F9` | Pelo botão **Partidas** do menu |
+| Salvar / carregar | `F5` / `F9` | Pela aba **Sistema** do menu |
 
 - **Poções rápidas**: por padrão são a melhor poção de vida e a melhor de mana da
   mochila. Para escolher, selecione a poção no inventário e use **Atalho 1** ou
   **Atalho 2**. As duas dividem 1 s de recarga.
 - **Interagir** vale para o que estiver mais perto nos 8 tiles em volta: pessoas,
   corpos, baús, camas, crônicas e escadas.
+
+## Andar com o mouse
+
+Opção em **Esc → Opções**, só para mouse e teclado. As outras teclas continuam valendo.
+
+| Ação | Como |
+|---|---|
+| Andar | Clique esquerdo no chão; segure para seguir o cursor |
+| Atacar | Clique esquerdo no inimigo: chega perto e ataca até ele cair ou você clicar em outro lugar |
+| Conversar, saquear, abrir, usar escadas e móveis | Clique esquerdo; o personagem vai até lá |
+| Atacar parado, na direção do cursor | Segure o botão direito |
+| Mudar de ideia | `W A S D` ou outro clique |
+
+Cantos discretos marcam a célula sob o cursor: brancos no chão (mais fracos onde não dá para
+andar), vermelhos em inimigos e dourados em quem ou no que você pode usar.
+
+O inimigo clicado fica com a mira travada, então as magias também vão nele. Rolamentos e
+investidas saem na direção do cursor.
 
 ## Menu de personagem
 
@@ -43,6 +61,7 @@ O menu pausa o jogo. `Q`/`E` ou `LB`/`RB` trocam de aba.
 | Mapa | Veja abaixo | Veja abaixo |
 | Missões | Clique ou `Enter` destaca a missão | `A` destaca a missão |
 | Ranks | Clique | Direcional |
+| Sistema | Clique; `Esc` volta uma página e, na primeira, fecha o menu | `A` escolhe; `B` volta |
 
 Em painéis com descrição longa, o **analógico direito** rola o texto.
 

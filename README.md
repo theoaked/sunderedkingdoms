@@ -39,7 +39,7 @@ Se algo der errado, veja os [problemas comuns](docs/desenvolvimento/ambiente.md#
 | Interagir | `E` | `A` |
 | Inventário | `I` | `Back` |
 | Mapa | `M` | `R3` |
-| Pausa, salvar e opções | `Esc` | Botão **Partidas** no menu |
+| Pausa, salvar e opções | `Esc` | Aba **Sistema** do menu |
 
 [Lista completa](docs/manual/controles.md).
 

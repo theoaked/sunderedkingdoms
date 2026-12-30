@@ -27,6 +27,7 @@ Uma janela com abas, que pausa o jogo:
 | **Mapa** | Mapa-múndi |
 | **Missões** | Diário, contratos e crônicas |
 | **Ranks** | Reputação nas cortes e guildas |
+| **Sistema** | Salvar, carregar, opções e volta ao menu inicial. `Esc` abre direto aqui |
 
 O atalho de outra aba troca para ela; o da aba atual fecha o menu. Veja os
 [controles](controles.md#menu-de-personagem).
