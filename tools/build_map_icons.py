@@ -1,9 +1,9 @@
-"""Ícones do mapa-múndi e do minimapa, e o do Retorno à residência.
+"""Ícones do mapa-múndi e do minimapa, o do Retorno à residência e o da esquiva.
 
     python tools/build_map_icons.py
 
 Gera assets/ui/map_icons.png (uma fileira de células de 20 × 20, na ordem de
-ORDER, a mesma de scenes/ui/map_icons.gd) e assets/ui/recall.png (32 × 32).
+ORDER, a mesma de scenes/ui/map_icons.gd) e assets/ui/recall.png e dodge.png (32 × 32).
 
 Três famílias, para reconhecer pela forma e pela cor:
   - lugares: desenho solto (castelo, casas, tenda, gruta);
@@ -395,6 +395,28 @@ def recall():
     return outline(im)
 
 
+def dodge():
+    """Pessoa inclinada saltando para o lado, com riscos de velocidade."""
+    im = Image.new("RGBA", (32, 32))
+    d = ImageDraw.Draw(im)
+    d.ellipse((1, 1, 30, 30), (34, 52, 40, 255))
+    d.ellipse((4, 4, 27, 27), (54, 86, 62, 255))
+    for y, x in ((11, 5), (16, 3), (21, 6)):
+        d.line((x, y, x + 5, y), (170, 214, 150, 255), 2)
+    body = Image.new("RGBA", (32, 32))
+    b = ImageDraw.Draw(body)
+    ink = (255, 236, 176, 255)
+    b.ellipse((20, 6, 25, 11), ink)
+    b.line((20, 12, 15, 18), ink, 4)
+    b.line((19, 13, 25, 16), ink, 2)
+    b.line((15, 18, 21, 21), ink, 3)
+    b.line((21, 21, 20, 26), ink, 2)
+    b.line((15, 18, 11, 22), ink, 3)
+    b.line((11, 22, 7, 23), ink, 2)
+    im.alpha_composite(outline(body))
+    return outline(im)
+
+
 DRAWN = {"city": city, "port": port, "village": village, "ruin": ruin, "camp": camp, "dungeon": dungeon,
          "exit": stairs, "star": lambda: mark("star"), "main": lambda: mark("main"), "available": lambda: mark("available"), "turn_in": lambda: mark("turn_in"),
          "active": lambda: mark("active"), "pin": pin}
@@ -407,6 +429,7 @@ def main():
         sheet.alpha_composite(icon, (i * CELL, 0))
     sheet.save(OUT / "map_icons.png")
     recall().save(OUT / "recall.png")
+    dodge().save(OUT / "dodge.png")
     print(f"{len(ORDER)} ícones")
 
 

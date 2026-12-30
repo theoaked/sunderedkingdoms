@@ -251,10 +251,12 @@ func _option_button(row: HBoxContainer, text: String, action: Callable, width: i
 func _options() -> void:
 	_page(_pause_page)
 	_panel.custom_minimum_size.x = 544
+	_panel.add_theme_constant_override("separation", 7)
 	_heading(Lang.t("Opções"))
 	var cross := _option_button(_row(Lang.t("Mostrar mira")), "", _toggle_crosshair, 210)
 	cross.name = "Crosshair"
 	UIFocus.grab_deferred(cross)
+	_option_button(_row(Lang.t("Tremor e pausa nos golpes")), "", _toggle_impact, 210).name = "Impact"
 	_stepper(Lang.t("Campo de visão"), "view", _change_view)
 	_label(Lang.t("Quanto do mapa cabe na tela. O normal é 100%."), 22, MUTED).name = "Status"
 	var walk := _option_button(_row(Lang.t("Andar com o mouse")), "", _toggle_click_move, 210)
@@ -360,6 +362,7 @@ func _change_volume(key: String, step: int) -> void:
 
 func _update_options() -> void:
 	_set_text("Crosshair", Lang.t("Sim") if GameOptions.show_crosshair else Lang.t("Não"))
+	_set_text("Impact", Lang.t("Sim") if GameOptions.impact else Lang.t("Não"))
 	_set_text("ClickMove", Lang.t("Sim") if GameOptions.click_move else Lang.t("Não"))
 	_set_text("view", "%d%%" % GameOptions.view)
 	_set_text("xp", GameOptions.rate_label())
@@ -385,6 +388,10 @@ func _toggle_map() -> void:
 
 func _toggle_crosshair() -> void:
 	GameOptions.show_crosshair = not GameOptions.show_crosshair
+	_save_options()
+
+func _toggle_impact() -> void:
+	GameOptions.impact = not GameOptions.impact
 	_save_options()
 
 func _toggle_click_move() -> void:

@@ -668,22 +668,31 @@
 		},
 		"keeps_stealth": true
 	},
-	"warrior_roll": {
-		"name": "Rolamento de Combate",
-		"description": "Rola até 3 tiles na direção em que você está andando (parado: para onde está virado). Durante o rolamento você não recebe dano.",
+	"warrior_pierce": {
+		"name": "Corte Transpassante",
+		"description": "Golpe à frente. Depois de uma esquiva perfeita, ela ou o golpe padrão atravessa o inimigo mirado, a até 5 tiles, e corta todos no caminho: não gasta vigor e faz sangrar 6 por segundo por 5 s.",
 		"type": "ability",
-		"script": "res://scripts/abilities/evade.gd",
+		"script": "res://scripts/abilities/pierce.gd",
 		"skill": "blades",
 		"skill_track": "melee",
 		"resource": "stamina",
-		"cost": 15,
-		"cooldown": 4.0,
-		"mode": "roll",
-		"tiles": 3,
-		"speed": 12.0,
-		"keeps_stealth": true,
-		"vfx": {
-			"cast": "dash_dust"
+		"cost": 18,
+		"cooldown": 5.0,
+		"counter_text": "atravessa o inimigo e faz sangrar",
+		"after_perfect": true,
+		"tiles": 5,
+		"range": 160,
+		"damage": 20,
+		"gear_scale": 0.9,
+		"color": [
+			1.0,
+			0.32,
+			0.36,
+			1.0
+		],
+		"bleed": {
+			"dps": 6,
+			"duration": 5
 		}
 	},
 	"archer_roll": {
@@ -704,23 +713,34 @@
 			"cast": "dash_dust"
 		}
 	},
-	"assassin_roll": {
-		"name": "Rolamento Furtivo",
-		"description": "Rola até 3 tiles na direção em que você está andando (parado: para onde está virado). Durante o rolamento você não recebe dano. Não quebra a invisibilidade.",
+	"assassin_pierce": {
+		"name": "Corte da Penumbra",
+		"description": "Golpe à frente. Depois de uma esquiva perfeita, ela ou o golpe padrão atravessa o inimigo mirado, a até 5 tiles, e corta todos no caminho: não gasta vigor, corrói com sombra 7 por segundo por 4 s, e o próximo Golpe pelas Costas em 3 s vale como pelas costas.",
 		"type": "ability",
-		"script": "res://scripts/abilities/evade.gd",
+		"script": "res://scripts/abilities/pierce.gd",
 		"skill": "stealth",
 		"skill_track": "melee",
 		"resource": "stamina",
-		"cost": 15,
-		"cooldown": 4.0,
-		"mode": "roll",
-		"tiles": 3,
-		"speed": 12.0,
-		"keeps_stealth": true,
-		"vfx": {
-			"cast": "dash_dust"
-		}
+		"cost": 18,
+		"cooldown": 5.0,
+		"counter_text": "atravessa o inimigo e corrói com sombra",
+		"after_perfect": true,
+		"tiles": 5,
+		"range": 160,
+		"damage": 16,
+		"gear_scale": 0.9,
+		"color": [
+			0.72,
+			0.45,
+			1.0,
+			1.0
+		],
+		"burn": {
+			"element": "shadow",
+			"dps": 7,
+			"duration": 4
+		},
+		"mark_back": 3.0
 	},
 	"knight_dash": {
 		"name": "Arremetida",

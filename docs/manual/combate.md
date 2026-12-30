@@ -15,6 +15,31 @@ O mapa é uma grade de tiles de 32 px. Você e as criaturas andam de centro em c
 - **À distância**: projéteis param em parede, árvore e água funda.
 - **Magias em ponto mirado** caem onde está a mira ou no alvo travado.
 
+### Esquivar
+
+`Espaço` ou `B` rola 2 passos para onde você anda, sem levar dano no caminho. Parado, você se
+afasta de quem está à frente; andando contra um inimigo, sai de lado. Gasta 12 de vigor e recarrega
+em 1 s. Com menos vigor que isso também funciona, mas a recarga sobe para 3 s.
+Os rolamentos dos talentos vão mais longe e têm recarga separada.
+
+**Esquiva perfeita**: rolar nos últimos 0,2 s do aviso não gasta vigor nem recarga e deixa seu
+próximo golpe 50% mais forte por 2,5 s. Um clarão dourado confirma.
+
+**Atravessar o inimigo**: o **Corte Transpassante** (Guerreiro) e o **Corte da Penumbra** (Assassino)
+são golpes comuns até você acertar uma esquiva perfeita. Aí o próximo **golpe padrão** corpo a corpo já
+sai como eles: leva você ao outro lado do inimigo, a até 5 tiles, cortando todos no caminho, sem gastar
+vigor. Qual deles sai é o que está em **Contragolpe**, no menu de talentos (veja
+[Contragolpe](talentos-e-magias.md#contragolpe)).
+
+- O slot do golpe acende e mostra o contragolpe que vai sair. Com a habilidade na barra, o botão dela
+  também funciona.
+- Apertar o ataque durante a esquiva vale: o corte sai assim que ela termina.
+
+- **Transpassante** faz sangrar.
+- **Penumbra** corrói com sombra, e o próximo Golpe pelas Costas em 3 s vale como pelas costas.
+- Um encantamento de arma também entra: com a Lâmina Flamejante, o corte queima e sangra.
+- Sem lugar livre do outro lado, sai o golpe comum.
+
 ### Travar a mira
 
 `Tab` ou `L3` trava no inimigo visível mais perto da mira, a até 10 tiles. De novo,
@@ -44,6 +69,24 @@ tela ou se afasta demais.
   precisa de linha de visão.
 - A perseguição termina se você se afastar bastante ou entrar numa cidade. O inimigo
   volta para casa e recupera a vida.
+- **Golpes com aviso**: toda criatura de corpo a corpo prepara o golpe antes de bater. Atordoar
+  durante a preparação cancela. Os chefes têm uma folga de 4 s entre um atordoamento e outro.
+  - **Leve**: só a pose. A criatura avança atrás de quem deu um passo só: afaste-se dois, esquive ou
+    deixe-a lenta.
+  - **Pesado**: pinta o chão de vermelho, tira de 1,6 a 2 vezes o dano e deixa a criatura parada logo
+    depois, que é a sua vez. Para sair andando, comece assim que a marca aparecer. No último instante,
+    só a esquiva salva.
+- **Cada tipo marca um desenho**, e a melhor saída muda:
+
+  | Criaturas | Marca | Saída |
+  |---|---|---|
+  | Ratos, aranhas, goblins, morcegos | O seu tile | Qualquer lado |
+  | Lobos, javalis, cães, escorpiões | Três tiles em linha reta | De lado |
+  | Esqueletos, orcs, bandidos, guardas | Duas fileiras à frente | De lado ou para trás dela |
+  | Trolls, golens, múmias, slimes | Tudo em volta dela | Para longe |
+
+- Arqueiros e magos não preparam: o projétil já é o aviso. Os chefes dos finais avisam os golpes
+  fortes, mas o golpe comum deles ainda sai na hora.
 - Alguns golpes podem ser críticos, prender, atordoar, retardar ou envenenar. Os
   efeitos aparecem ao lado do orbe de vida.
 - **Criaturas neutras** têm um anel âmbar na placa e só reagem se levarem dano: veja

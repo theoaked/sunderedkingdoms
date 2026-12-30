@@ -1,12 +1,14 @@
 class_name DebugMode
 extends RefCounted
-## Modo de teste (data/debug.json). Só funciona com `"enabled": true`.
+## Modo de teste (data/debug.json). Só funciona com `"enabled": true` e, no jogo
+## exportado, com `-- --test-mode` na linha de comando.
 ##  - godmode (F12): player não perde vida, mana nem vigor, e qualquer golpe
 ##    dele mata o alvo na hora. Não vai para o save (desliga ao reiniciar).
 ##  - teleporte: no mapa-múndi (M), clique com o botão DIREITO num ponto ou
 ##    aperte T / Y do gamepad para ir ao centro da vista.
 
 const DEBUG_PATH := "res://data/debug.json"
+const ARG := "--test-mode"
 
 static var godmode := false
 ## Apenas visual. MapFog continua registrando as áreas realmente visitadas.
@@ -24,7 +26,11 @@ static func config() -> Dictionary:
 	return data if data is Dictionary else {}
 
 static func enabled() -> bool:
-	return bool(config().get("enabled", false))
+	return allowed(OS.has_feature("template"), OS.get_cmdline_user_args()) and bool(config().get("enabled", false))
+
+## Quem recebe o jogo pronto não vê os recursos de teste.
+static func allowed(exported: bool, args: PackedStringArray) -> bool:
+	return not exported or ARG in args
 
 ## `node` é o player (ou um nó filho dele, ex.: Stats)?
 static func is_player(node: Node) -> bool:

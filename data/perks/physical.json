@@ -163,18 +163,17 @@
 					"path_split_edge"
 				]
 			},
-			"warrior_roll": {
-				"name": "Rolamento de Combate",
-				"description": "Rola até 3 tiles na direção em que você está andando (parado: para onde está virado). Durante o rolamento você não recebe dano. Cada rank acima do 1º: +6% de poder, +8% de duração, -7% de recarga.",
+			"warrior_pierce": {
+				"name": "Corte Transpassante",
+				"description": "Golpe à frente. Depois de uma esquiva perfeita, ela ou o golpe padrão atravessa o inimigo mirado, a até 5 tiles, e corta todos no caminho: não gasta vigor e faz sangrar 6 por segundo por 5 s. Cada rank acima do 1º: +10% de poder, -3% de recarga.",
 				"type": "active",
-				"spell": "warrior_roll",
+				"spell": "warrior_pierce",
 				"skill": "blades",
 				"max_rank": 5,
 				"cost": 2,
 				"rank_scaling": {
-					"power_pct": 0.06,
-					"duration_pct": 0.08,
-					"cooldown_pct": -0.07
+					"power_pct": 0.1,
+					"cooldown_pct": -0.03
 				},
 				"min_level": 2,
 				"col": 2,
@@ -192,7 +191,7 @@
 				"max_rank": 4,
 				"cost": 1,
 				"requires": [
-					"warrior_roll"
+					"warrior_pierce"
 				],
 				"col": 0,
 				"row": 4
@@ -208,7 +207,7 @@
 				"max_rank": 5,
 				"cost": 1,
 				"requires": [
-					"warrior_roll"
+					"warrior_pierce"
 				],
 				"col": 4,
 				"row": 4
@@ -4722,18 +4721,17 @@
 					"path_gloom_fangs"
 				]
 			},
-			"assassin_roll": {
-				"name": "Rolamento Furtivo",
-				"description": "Rola até 3 tiles na direção em que você está andando (parado: para onde está virado). Durante o rolamento você não recebe dano. Não quebra a invisibilidade. Cada rank acima do 1º: +6% de poder, +8% de duração, -7% de recarga.",
+			"assassin_pierce": {
+				"name": "Corte da Penumbra",
+				"description": "Golpe à frente. Depois de uma esquiva perfeita, ela ou o golpe padrão atravessa o inimigo mirado, a até 5 tiles, e corta todos no caminho: não gasta vigor, corrói com sombra 7 por segundo por 4 s, e o próximo Golpe pelas Costas em 3 s vale como pelas costas. Cada rank acima do 1º: +10% de poder, -3% de recarga.",
 				"type": "active",
-				"spell": "assassin_roll",
+				"spell": "assassin_pierce",
 				"skill": "stealth",
 				"max_rank": 5,
 				"cost": 2,
 				"rank_scaling": {
-					"power_pct": 0.06,
-					"duration_pct": 0.08,
-					"cooldown_pct": -0.07
+					"power_pct": 0.1,
+					"cooldown_pct": -0.03
 				},
 				"min_level": 2,
 				"col": 2,
@@ -4751,7 +4749,7 @@
 				"cost": 1,
 				"min_level": 3,
 				"requires": [
-					"assassin_roll"
+					"assassin_pierce"
 				],
 				"col": 0,
 				"row": 4
@@ -4767,7 +4765,7 @@
 				"max_rank": 4,
 				"cost": 1,
 				"requires": [
-					"assassin_roll"
+					"assassin_pierce"
 				],
 				"col": 4,
 				"row": 4

@@ -112,6 +112,8 @@ então guarde uma cópia se pretende voltar.
 Em **Esc → Opções**, valem para todas as partidas:
 
 - **Mostrar mira**: sem ela, o cursor normal continua disponível.
+- **Tremor e pausa nos golpes**: desligue se o tremor da câmera ou a pausa da esquiva perfeita
+  incomodar.
 - **Campo de visão**: de 50% a 150%. Acima de 100% a câmera se afasta e cabe mais mapa na
   tela; abaixo, ela se aproxima.
 - **Andar com o mouse** (desligado no começo): veja os

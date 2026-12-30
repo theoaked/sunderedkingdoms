@@ -90,6 +90,43 @@ entrada em `data/mobs.json`.
 A placa (nome, nível, vida), o ponto no minimapa, o corpo e o marcador de
 quest funcionam sozinhos para qualquer mob novo.
 
+### Golpe com aviso (`swing`)
+
+Sem este campo, o golpe corpo a corpo tira vida na hora. Com ele, a criatura prepara, bate e
+recupera. O normal é citar um estilo de `data/swings.json`: `"swing": "beast"`.
+
+| Estilo | Para | Área do pesado |
+|---|---|---|
+| `quick` | bichos pequenos e rápidos | `cell` |
+| `beast` | feras que saltam | `line` de 3 |
+| `sting` | ferrões, mais lentos e fortes que `beast` | `line` de 3 |
+| `blade` | quem usa arma | `front`, 2 fileiras |
+| `captain` | chefes com arma, pesado mais frequente | `front`, 2 fileiras |
+| `brute` | gigantes e golens | `around` |
+| `ooze` | slimes | `around` |
+
+Mudar um estilo muda todas as criaturas dele. Para uma só, escreva o bloco inteiro no lugar do nome:
+
+```json
+"swing": {
+	"windup": 0.5,
+	"recover": 0.2,
+	"heavy": { "every": 4, "windup": 0.9, "recover": 0.8, "power": 2.0, "area": "front", "depth": 2 }
+}
+```
+
+- `windup`: preparação (s). No fim dela, a criatura avança um passo se o alvo se afastou
+  só um. Erra quem deu dois, quem esquivou durante a preparação e, se ela estiver lenta, quem deu um.
+- `recover`: tempo parada depois do golpe.
+- `heavy`: um a cada `every` golpes marca o chão e tira `power` × `attack_damage` de quem estiver
+  nas células, jogador ou aliado. `area`: `cell` (a do alvo), `front` (três à frente, em `depth`
+  fileiras), `line` (reta de `depth` células) ou `around` (as oito em volta). Vale onde o corpo está, não o destino do passo.
+- `attack_cooldown` conta do início da preparação. Se `windup + recover` for maior, vale a soma.
+- Andar um tile leva 0,23 s: para dar tempo de reagir a pé, use ao menos 0,4 no leve e 0,8 no
+  pesado. `check_swing` confere esses mínimos.
+- Criatura com `ranged` ignora `swing`. Os chefes dos finais não o usam: a luta deles tem avisos próprios.
+- Em chefe com `swing`, um segundo atordoamento em 4 s vira só lentidão (`BOSS_STUN_GRACE`).
+
 ### Efeitos do golpe do mob no jogador
 
 Em `data/mobs.json`, campos opcionais. Use chance baixa e duração curta: há

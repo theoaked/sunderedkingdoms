@@ -85,7 +85,7 @@ class Trap extends Node2D:
 		if radius > 0.0:
 			targets = U.enemies_in_radius(get_tree(), global_position, radius)
 		for e in targets:
-			U.hit(owner_node, stats, e, U.damage(owner_node, spell, stats, bonus))
+			U.hit(owner_node, stats, e, U.damage(owner_node, spell, stats, bonus), spell)
 			U.stun(e, float(spell.get("stun", 0.0)))
 			var sl: Dictionary = spell.get("slow", {})
 			if not sl.is_empty():

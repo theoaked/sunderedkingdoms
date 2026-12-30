@@ -435,7 +435,24 @@ def hemorrhage():
     return im
 
 
+def pierce(face, rim, slash, hi, extra):
+    """Vulto do inimigo cortado por uma lâmina que passa de um lado ao outro."""
+    im = canvas()
+    disc(im, 16, 16, 14, rim)
+    disc(im, 16, 16, 12, face)
+    figure(im, 16, 16, (24, 20, 30, 255))
+    line(im, 3, 23, 29, 9, slash, 3)
+    line(im, 5, 22, 29, 9, hi, 1)
+    line(im, 29, 9, 24, 8, hi, 1)
+    line(im, 29, 9, 26, 14, hi, 1)
+    for x, y in ((12, 25), (17, 23), (21, 20)):
+        drop(im, x, y, 1, extra, extra)
+    return outline(im)
+
+
 ICONS = {
+    "warrior_pierce": lambda: pierce((70, 98, 132, 255), (104, 142, 184, 255), (208, 48, 62, 255), (255, 240, 236, 255), (232, 52, 62, 255)),
+    "assassin_pierce": lambda: pierce((92, 52, 116, 255), (138, 84, 168, 255), (150, 84, 232, 255), (246, 232, 255, 255), (190, 130, 255, 255)),
     "warrior_charge": charge,
     "warrior_flame_blade": lambda: enchant_icon("fire"),
     "warrior_riposte": counter,

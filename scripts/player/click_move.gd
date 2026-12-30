@@ -7,11 +7,14 @@ extends Node2D
 ##    ou até outro clique. O alvo usa a mira travada do jogador, então as
 ##    magias também vão nele.
 ##  - Clique em pessoa, corpo, baú, porta ou escada vai até lá e interage.
+##    Quem persegue sozinho não pisa em aviso de golpe: espera ele cair.
 ##  - Botão direito ataca na direção do cursor, sem sair do lugar.
 ##
 ## WASD, controle e teleporte cancelam. O jogador pergunta a direção de cada
 ## passo com `next_dir`; aqui só se decide o caminho.
 
+const Pierce := preload("res://scripts/abilities/pierce.gd")
+const Warnings := preload("res://scripts/combat/ground_warnings.gd")
 ## Segurar mais que isto (s) deixa de ser clique e passa a seguir o cursor.
 const HOLD := 0.3
 ## O caminho só procura até tantas células: um clique num telhado não pode
@@ -90,6 +93,14 @@ func press(point: Vector2) -> void:
 	_use_at = point
 	_go(Grid.world_to_cell(point))
 
+## Quem está sendo caçado, ou null.
+func prey() -> Node2D:
+	return _enemy if is_instance_valid(_enemy) else null
+
+func chase(enemy: Node2D) -> void:
+	cancel()
+	_enemy = enemy
+
 ## Móvel da casa clicado de longe: chega perto e usa.
 func use(piece: Node2D, cell: Vector2i) -> void:
 	cancel()
@@ -134,7 +145,11 @@ func next_dir() -> Vector2i:
 		if _in_range():
 			_path.clear()
 			return Vector2i.ZERO
-		return _step_to(Grid.cell_of(_enemy))
+		var step := _step_to(Grid.cell_of(_enemy))
+		if step != Vector2i.ZERO and Warnings.time_left(get_tree(), player.get_cell() + step) < INF:
+			_stuck = 0.0
+			return Vector2i.ZERO
+		return step
 	if is_instance_valid(_friend):
 		if _close_to(_friend):
 			return Vector2i.ZERO
@@ -236,6 +251,9 @@ func _hunt() -> bool:
 func _in_range() -> bool:
 	var cell: Vector2i = Grid.cell_of(_enemy)
 	var caster: SpellCaster = player.spell_caster
+	var follow := caster.follow_up()
+	if not follow.is_empty() and Pierce.reaches(player, SpellDB.get_spell(follow), _enemy):
+		return true
 	if caster.primary_is_melee():
 		var reach := 1 if player.Punch.is_punch(caster.get_primary()) else -1
 		return cell in player.melee_cells(_enemy.global_position - player.global_position, reach)

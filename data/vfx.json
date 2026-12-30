@@ -2683,6 +2683,14 @@
 				"speed": 0.0
 			}
 		},
+		"perfect_dodge": {
+			"follow": true,
+			"parts": [
+				{ "kind": "flash", "size": 64, "color": [1.0, 0.9, 0.55, 0.85], "time": 0.22 },
+				{ "kind": "ring", "radius": 34, "from": 0.2, "color": [1.0, 0.86, 0.45, 1.0], "width": 3, "time": 0.32 },
+				{ "kind": "particles", "texture": "star", "amount": 12, "life": 0.5, "speed": [50, 95], "damping": 120, "scale": [0.5, 0.9], "color": [1.0, 0.93, 0.6, 1.0], "additive": true }
+			]
+		},
 		"item_proc": {
 			"follow": true,
 			"parts": [

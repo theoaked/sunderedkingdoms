@@ -1,0 +1,104 @@
+extends "res://tools/check_save_menu.gd"
+
+func _layers(audio: Node) -> Array:
+	var layers := []
+	for voice in audio._spatial:
+		if voice.playing and voice.stream.resource_path.get_file().begins_with("impact_"):
+			layers.append(voice.stream.resource_path.get_file().get_basename().trim_prefix("impact_"))
+	layers.sort()
+	return layers
+
+func _skeleton_mix(audio: Node, player: Node2D) -> void:
+	var enemy = load("res://scenes/enemies/enemy.tscn").instantiate()
+	enemy.enemy_id = "skeleton"
+	enemy.position = player.global_position + Vector2(32, 0)
+	current_scene.add_child(enemy)
+	enemy.set_physics_process(false)
+	enemy._mover.sync()
+	player._set_lock_target(enemy)
+	audio.stop_all()
+	audio.playback_enabled = true
+	audio._last.clear()
+	# Meça o impacto separado, mantendo sua contribuição na mixagem de efeitos.
+	var bus := AudioServer.bus_count
+	AudioServer.add_bus()
+	AudioServer.set_bus_name(bus, "ImpactTest")
+	AudioServer.set_bus_send(bus, audio.BUSES.effects)
+	var capture := AudioEffectCapture.new()
+	capture.buffer_length = 1
+	AudioServer.add_bus_effect(bus, capture)
+	var mix := AudioEffectCapture.new()
+	mix.buffer_length = 1
+	var effects := AudioServer.get_bus_index(audio.BUSES.effects)
+	AudioServer.add_bus_effect(effects, mix)
+	player._try_attack()
+	_check(_layers(audio).has("bone"), "ataque normal acerta o esqueleto")
+	for voice in audio._spatial:
+		if voice.playing and voice.stream == audio._clip("impact_bone"):
+			voice.bus = "ImpactTest"
+	var stop := Time.get_ticks_msec() + 480
+	while Time.get_ticks_msec() < stop:
+		OS.delay_msec(4)
+		await process_frame
+	var bone_energy := _energy(capture)
+	var total := _energy(mix)
+	print("Energia dos ossos / efeitos: ", bone_energy, " / ", total)
+	_check(bone_energy > .1 and bone_energy > total * .15, "ossos audíveis junto ao golpe")
+	for voice in audio._spatial:
+		voice.bus = audio.BUSES.effects
+	AudioServer.remove_bus_effect(effects, AudioServer.get_bus_effect_count(effects) - 1)
+	AudioServer.remove_bus(bus)
+
+func _energy(capture: AudioEffectCapture) -> float:
+	var energy := 0.0
+	for frame in capture.get_buffer(capture.get_frames_available()):
+		energy += frame.length_squared()
+	return energy
+
+func _run() -> void:
+	if not _prepare():
+		return
+	var audio := root.get_node("GameAudio")
+	var voice = load("res://scripts/enemies/enemy_voice.gd")
+	var mobs: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/mobs.json"))
+	var clips := {}
+	for id in mobs:
+		clips[voice.new(id, false).impact_material()] = true
+	for id in audio._casts.keys() + ["sword", "spear", "mace", "axe", "fist"]:
+		clips[audio._impact_attack(id)] = true
+	for id in clips:
+		var clip: AudioStreamWAV = audio._clip("impact_" + id)
+		_check(clip and not clip.stereo and clip.get_length() >= .1, "impact_" + id)
+	change_scene_to_file("res://scenes/main.tscn")
+	await _wait_frames()
+	current_scene.get_node("ClassSelect")._on_chosen("knight")
+	await _wait_frames(12)
+	var player := current_scene.get_node("Player") as Node2D
+	await _skeleton_mix(audio, player)
+	var effects = load("res://scripts/combat/item_effects.gd")
+	for pair in [["skeleton", "sword", "bone", "blade"], ["slime", "sword", "slime", "blade"],
+			["slime", "fire_bolt", "slime", "fire"], ["orc", "arrow_basic", "armor", "arrow"]]:
+		var enemy = load("res://scenes/enemies/enemy.tscn").instantiate()
+		enemy.enemy_id = pair[0]
+		enemy.position = player.global_position + Vector2(36, 0)
+		current_scene.add_child(enemy)
+		audio.stop_all()
+		audio.playback_enabled = true
+		audio._last.erase("impact")
+		enemy.stats.invulnerable = true
+		enemy.stats.take_damage(2, player, false, "fist")
+		enemy.stats.invulnerable = false
+		enemy.stats.set_barrier("test", 10, 1.0)
+		enemy.stats.take_damage(2, player, false, "fist")
+		enemy.stats.clear_barriers()
+		_check(not audio._last.has("impact"), "esquiva e absorção sem impacto")
+		if pair[0] == "skeleton":
+			for i in audio._spatial.size():
+				audio._play_at("swing", player.global_position, -10.0, 1.0)
+			_check(audio._spatial.all(func(v): return v.playing), "fontes ocupadas antes do golpe")
+		effects.deal_hit(player, enemy, 100000, {"impact": pair[1]})
+		var expected: Array = pair.slice(2)
+		expected.sort()
+		_check(enemy.stats.is_dead and _layers(audio) == expected, str(pair) + " " + str(_layers(audio)))
+	print("check_impacts: %d sons, %d falha(s)" % [clips.size(), failures])
+	quit(0 if failures == 0 else 1)

@@ -36,14 +36,14 @@ clara = liberado sem pontos, cinza = bloqueado. O painel à direita explica o mo
 
 | Ramo | Skill principal | Habilidades ativas |
 |---|---|---|
-| Guerreiro | Lâminas | Investida, Fio Serrado, Rolamento de Combate, Lâmina Flamejante, Vendaval de Aço, Contra-ataque, Ciranda de Lâminas, Golpe Executor, Órbita de Aço |
+| Guerreiro | Lâminas | Investida, Fio Serrado, Corte Transpassante, Lâmina Flamejante, Vendaval de Aço, Contra-ataque, Ciranda de Lâminas, Golpe Executor, Órbita de Aço |
 | Cavaleiro | Defesa | Provocação, Abalo de Ferro, Arremetida, Marcha de Ferro, Golpe de Escudo, Campo de Escudos, Muralha de Escudo, Veredito |
 | Paladino | Sagrada | Arma Consagrada, Fio da Aurora, Martelo da Justiça, Martelos da Alvorada, Aura de Devoção, Pilar Solar, Escudo Divino, Solo Sacro |
 | Bárbaro | Armas Pesadas | Grito Bárbaro, Chuva de Aço, Arrancada Brutal, Turbilhão, Fenda da Fúria, Salto Esmagador, Chão em Fúria, Fúria Sangrenta, Terra Rasgada |
 | Monge | Punhos | Rajada de Golpes, Palma Serena, Passo do Vento, Onda de Ki, Punhos do Trovão, Mandala dos Punhos, Palma Refletora, Lótus de Aço |
 | Arqueiro | Arquearia | Disparo Múltiplo, Leque Polar, Cambalhota, Armadilha de Laço, Flecha Estilhaçante, Chuva de Flechas, Campo Incendiado, Flechas Congelantes, Lobo da Neve |
 | Ladrão | Furtividade | Furto, Dardos Tóxicos, Disparada, Sumir, Bomba de Estilhaços, Lâmina Envenenada, Nuvem Tóxica, Estrepes, Fio da Fortuna |
-| Assassino | Furtividade | Golpe pelas Costas, Presas Noturnas, Rolamento Furtivo, Hemorragia, Leque de Adagas, Passo Sombrio, Véu da Meia-Noite, Lâmina Sombria, Lua de Sangue |
+| Assassino | Furtividade | Golpe pelas Costas, Presas Noturnas, Corte da Penumbra, Hemorragia, Leque de Adagas, Passo Sombrio, Véu da Meia-Noite, Lâmina Sombria, Lua de Sangue |
 | Mago | Elemental | Seta de Fogo, Estilhaços, Lança de Gelo, Onda Flamejante, Meteoro, Mar de Chamas, Forma Ígnea, Selo de Brasas |
 | Mago de Batalha | Elemental | Golpe Arcano, Forja Rúnica, Escudo de Mana, Detonação Arcana, Lâmina Encantada, Órbita Rúnica, Armas Espectrais, Sentinela |
 | Feiticeiro | Elemental | Corrente de Raios, Três Sóis, Mimetismo, Chuva de Estrelas, Explosão em Cadeia, Tempestade Estática, Forma de Gárgula, Poço Astral |
@@ -120,6 +120,16 @@ básico ou habilidade que você conheça.
 | Faísca do Vento | Nenhum | 8, alcance 200 px | 0,45 s | Magias |
 
 Se a habilidade escolhida também estiver na barra, as duas dividem a recarga.
+
+## Contragolpe
+
+É o que o ataque padrão corpo a corpo solta depois de uma esquiva perfeita. O espaço fica ao lado do
+ataque padrão, na aba Talentos; clique nele para trocar.
+
+- Sem nenhum contragolpe liberado, é o próprio ataque padrão, 50% mais forte.
+- Ao comprar o **Corte Transpassante** ou o **Corte da Penumbra**, ele é equipado ali na hora, no lugar
+  do anterior, e não ocupa a barra.
+- Com os dois liberados, você escolhe. O golpe padrão continua entre as opções.
 
 ## Magias que não vêm da árvore
 

@@ -5,6 +5,10 @@ extends Node
 
 signal player_damaged(amount: int, source: Node)
 signal player_died()
+## Golpe preparado de uma criatura saiu. `hit` = pegou o jogador.
+signal enemy_swung(enemy: Node, heavy: bool, hit: bool)
+## Poção bebida pelo jogador, de qualquer tipo.
+signal potion_drunk(item_id: String)
 signal enemy_killed(enemy: Node, xp_reward: int)
 signal item_picked_up(item_id: String, amount: int)
 signal flag_changed(key: String, value: Variant)

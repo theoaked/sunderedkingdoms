@@ -5,7 +5,7 @@ const STYLES := {
 	"cut": "melee_strike warrior_execution warrior_riposte split_edge pilfer_blade steel_gale dagger_fan assassin_backstab assassin_hemorrhage gloom_fangs axe_storm iron_verdict dawn_edge arcane_strike",
 	"spin": "barbarian_whirl whirlwind blood_moon steel_orbit blade_circle lotus_kick",
 	"palm": "punch monk_flurry monk_counter_palm still_palm ki_wave fist_mandala",
-	"dash": "warrior_charge barbarian_leap warrior_roll archer_roll assassin_roll knight_dash barbarian_dash thief_dash monk_wind_step assassin_shadow_step",
+	"dash": "warrior_charge barbarian_leap warrior_pierce archer_roll assassin_pierce knight_dash barbarian_dash thief_dash monk_wind_step assassin_shadow_step",
 	"bow": "arrow_basic arrow_shot triple_shot arrow_rain archer_multishot archer_arrow_rain winter_fan burning_field holy_arrow splinter_arrow",
 	"guard": "iron_skin knight_shield_wall knight_shield_bash shield_quake iron_march bulwark_field arcane_shield mana_shield guardian_aura paladin_divine_shield paladin_devotion_aura",
 	"cry": "battle_cry barbarian_war_cry knight_taunt",
@@ -30,7 +30,7 @@ const PALETTE := {
 const ACCENTS := {
 	"assassin_hemorrhage": "ff4355", "blood_moon": "ef3153", "assassin_backstab": "b189ff",
 	"gloom_fangs": "b678ff", "pilfer_blade": "ffce68", "dawn_edge": "fff291",
-	"assassin_roll": "b888ff", "barbarian_dash": "ff8b53", "axe_storm": "ff984c",
+	"assassin_pierce": "b888ff", "warrior_pierce": "ff5560", "barbarian_dash": "ff8b53", "axe_storm": "ff984c",
 	"barbarian_blood_rage": "e62d40", "archer_frost_arrows": "63eaff",
 	"warrior_flame_blade": "ff6325", "thief_poison_blade": "86ed52",
 	"assassin_shadow_blade": "b267ff", "monk_thunder_fists": "9590ff",

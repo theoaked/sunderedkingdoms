@@ -344,3 +344,25 @@ continua sendo o `player.gd`:
 - O caminho usa um `AStarGrid2D` do tamanho do trecho (até 40 células), não o do `Grid`: um
   destino impossível no overworld faria a busca varrer o mapa todo.
 - O alvo clicado usa a trava de mira (`_set_lock_target`) ao entrar em `LOCK_RANGE`.
+
+## Golpes com aviso e esquiva
+
+- `EnemySwing` (`scripts/enemies/enemy_swing.gd`) existe só na criatura com `swing`; o `MobDB` troca
+  o nome do estilo pelo bloco de `data/swings.json`. Enquanto
+  `busy()`, o `enemy.gd` não pensa nem anda. No fim da preparação ele chama `swing_hit`, que aplica
+  o dano e emite `EventBus.enemy_swung`.
+- `GroundWarnings` (`scripts/combat/ground_warnings.gd`) desenha e conta os avisos no chão, para as
+  criaturas e para os finais. `time_left(tree, celula)` diz quanto falta para o golpe cair ali.
+- `Dodge` (`scripts/player/dodge.gd`, filho do player) usa o `start_dash`. A esquiva é perfeita se,
+  ao começar, faltarem até 0,2 s (a duração do rolamento) para o golpe mais próximo contra o jogador. O bônus entra em
+  `ItemEffects.deal_hit`, só em golpe direto. Ao começar, chama `shake` nas criaturas: o golpe leve em
+  preparação contra o jogador erra.
+- A pausa da esquiva perfeita mexe em `Engine.time_scale`. A opção **Tremor e pausa nos golpes**
+  (`GameOptions.impact`) desliga a pausa e todo tremor de câmera.
+- Magia com `"after_perfect": true` reage à esquiva perfeita: `Dodge` zera a recarga dela, o
+  `SpellCaster` tira o custo enquanto `Dodge.ready()` valer e a `SpellBar` acende o slot. O script
+  `Player._follow_perfect` troca o golpe padrão corpo a corpo pelo
+  contragolpe equipado (`SpellCaster.get_counter`, salvo em `spells.counter`). O script
+  `scripts/abilities/pierce.gd` usa isso para atravessar o alvo; `bleed`, `burn` e `mark_back` dizem o
+  efeito extra. Uma variante para outra árvore é só dado novo em `data/spells/`.
+- `FightLog` (`scripts/combat/fight_log.gd`) só é criado no modo de teste.

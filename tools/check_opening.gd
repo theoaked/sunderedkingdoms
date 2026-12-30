@@ -346,6 +346,10 @@ func _follow(id: String) -> void:
 						continue
 					var c := Vector2i(int(step.points[i].cell[0]), int(step.points[i].cell[1]))
 					_expect(await _walk(c), "caminho até o ponto %s" % c)
+					# Com uma criatura em cima, o ponto nasce na célula ao lado.
+					for q: Node2D in get_nodes_in_group("interactable"):
+						if q.get("anchor_cell") != null and q.index == i and grid.cell_distance(grid.world_to_cell(q.global_position), c) <= 3:
+							await _walk(grid.world_to_cell(q.global_position))
 					await create_timer(0.3).timeout
 					await _act("interact")
 					await _wait_frames(4)

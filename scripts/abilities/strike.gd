@@ -113,7 +113,7 @@ static func _apply(caster: Node, spell: Dictionary, stats: Stats, enemy: Node2D,
 	if ds > 0.0:
 		base = int(spell.get("damage", 0)) + int(round(stats.get_total_defense() * ds))
 	var dmg := U.damage(caster, spell, stats, m, base)
-	var dealt := U.hit(caster, stats, enemy, dmg)
+	var dealt := U.hit(caster, stats, enemy, dmg, spell)
 	var vh := String(spell.get("vfx_hit", ""))
 	if not vh.is_empty():
 		VFX.spawn(vh, enemy.global_position, {"dir": enemy.global_position - (caster as Node2D).global_position})

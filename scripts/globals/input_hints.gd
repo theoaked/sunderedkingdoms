@@ -25,7 +25,7 @@ static func key(action: String) -> String:
 		if e is InputEventKey:
 			var k := e as InputEventKey
 			var code := k.physical_keycode if k.physical_keycode != KEY_NONE else k.keycode
-			return OS.get_keycode_string(code)
+			return Lang.t("Espaço") if code == KEY_SPACE else OS.get_keycode_string(code)
 		if e is InputEventMouseButton:
 			return String(MOUSE_NAMES.get((e as InputEventMouseButton).button_index, "Mouse"))
 	return ""

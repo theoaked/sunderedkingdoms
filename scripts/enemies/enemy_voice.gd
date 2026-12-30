@@ -33,6 +33,17 @@ static func family(id: String) -> String:
 	# Mobs de data/mobs/*.json dizem a própria voz.
 	return String(MobDB.get_mob(id).get("voice", ""))
 
+func impact_material() -> String:
+	match _family:
+		"bones": return "bone"
+		"spider", "scorpion", "dragon": return "shell"
+		"wolf", "boar", "giant", "mummy": return "hide"
+		"raider", "orc": return "armor"
+		"tree": return "wood"
+		"wraith", "void": return "spirit"
+		"rock", "slime": return _family
+	return "flesh"
+
 func _init(id: String, boss: bool) -> void:
 	_family = family(id)
 	_boss = boss

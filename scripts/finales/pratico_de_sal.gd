@@ -89,7 +89,7 @@ func _reach(from: Vector2i, through: Vector2i) -> Vector2i:
 func _cover(_p: QuestPoint) -> void:
 	dark = true
 	_beams = []
-	_warns.clear()
+	_marks.clear()
 	var side := -1 if player_cell().x > center.x else 1
 	var end := Vector2i(center.x + side * randi_range(3, 7), randi_range(8, 10))
 	move_boss(end)
@@ -121,7 +121,7 @@ func on_shielded() -> void:
 	dark = false
 	_path = []
 	_buoys = []
-	_warns.clear()
+	_marks.clear()
 	_stunned = 0.0
 	boss.set_physics_process(true)
 	lens.rearm()

@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Resumo · Análise das mecânicas de Reinos Partidos</title>
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<header class="top"><nav aria-label="Páginas da análise"><a href="index.html" aria-current="page">Resumo</a><a href="relatorio.html">Relatório</a><a href="mecanicas.html">As 20 mecânicas</a><a href="plano.html">Plano</a></nav></header>
+<main class="page">
+<h1>Análise das mecânicas</h1>
+<p class="lead">O mundo, a história e a variedade de personagens de Reinos Partidos estão muito à frente do combate. O jogador tem 141 habilidades, mas quase sempre vence segurando um botão, e apanha de golpes que não tinha como ver chegando. A prioridade é fazer a luta avisar, responder e recompensar.</p>
+<p>Esta análise leu o manual, o código e os dados do jogo em 30/12/2026, rodou o simulador de balanceamento do projeto e comparou o resultado com as 20 mecânicas da skill <a href="https://github.com/luisMDev/game-mechanics-skill/blob/main/skills/game-mechanics/SKILL.md">game-mechanics</a>.</p>
+
+<section>
+<h2>O que mais pesa</h2>
+<div class="find"><h3><span class="st ok">Certo</span> O mapa já é uma boa aposta</h3><p>Quanto mais longe da estrada, mais forte a criatura e melhor o saque, com aviso antes de entrar. É a mecânica de risco e recompensa completa, e quase nada precisa mudar nela.</p></div>
+<div class="find"><h3><span class="st no">Errado</span> O golpe inimigo não avisa</h3><p>O dano corpo a corpo sai no mesmo quadro em que o ataque começa. O rolamento invencível existe, mas não há momento certo para usá-lo. Só os dez chefes dos finais avisam no chão.</p></div>
+<div class="find"><h3><span class="st no">Errado</span> Segurar o ataque resolve</h3><p>No nível 50, o ataque básico responde por 59% do dano médio. E deixa de custar qualquer coisa com 20 pontos em skills físicas, porque o vigor volta mais rápido do que gasta.</p></div>
+<div class="find"><h3><span class="st no">Errado</span> A mesma luta é impossível ou trivial conforme o personagem</h3><p>Trocando golpes com os chefes de masmorra, sem poção e sem esquiva, o mago cai antes de vencer nos 11 simulados. O necromante vence todos com folga, até 170 vezes maior que o necessário.</p></div>
+</section>
+
+<section>
+<h2>As três mudanças que eu faria primeiro</h2>
+<ol>
+<li><b>Golpes em três tempos e esquiva para todos.</b> Preparar, bater, recuperar. É a base das outras duas.</li>
+<li><b>Sinergia entre efeitos.</b> Fogo, gelo, raio, veneno e sangue passam a reagir entre si, e as famílias de criaturas ganham fraquezas.</li>
+<li><b>Derrota que convida a tentar de novo.</b> Mostrar quanto faltava para o chefe cair e renascer perto da porta dele.</li>
+</ol>
+<p>A prova pequena já está no jogo: a Cripta com golpes que avisam e a esquiva. Se ela ficar mais divertida, o resto do mundo segue o mesmo molde.</p>
+</section>
+
+<section>
+<h2>Onde está cada coisa</h2>
+<div class="scroll"><table>
+<tr><th>Página</th><th>O que responde</th></tr>
+<tr><td><a href="relatorio.html">Relatório</a></td><td>O que está certo, o que está errado e o que pode melhorar, com as medidas e os arquivos</td></tr>
+<tr><td><a href="mecanicas.html">As 20 mecânicas</a></td><td>Como o jogo se sai em cada uma e quais não valem a pena aqui</td></tr>
+<tr><td><a href="plano.html">Plano de mudanças</a></td><td>O cenário ideal, seis fases com tarefas para marcar e as decisões que são suas</td></tr>
+</table></div>
+</section>
+
+<section>
+<h2>Limites desta análise</h2>
+<ul>
+<li><b>Eu não joguei.</b> As conclusões vêm de código, dados e simulação. A sensação na mão precisa da sua confirmação.</li>
+<li><b>O simulador é pessimista com quem luta de longe.</b> Ele compara duas forças paradas, uma contra a outra. Não conta andar, esquivar nem beber poção.</li>
+<li><b>É o retrato de antes das mudanças.</b> A prova na Cripta já foi feita depois desta análise: veja o <a href="plano.html#mudou">plano</a>.</li>
+</ul>
+</section>
+<div class="next"><span></span><a href="relatorio.html">Ler o relatório</a></div>
+</main>
+
+<script src="pagina.js"></script>
+</body>
+</html>

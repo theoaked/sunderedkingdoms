@@ -25,6 +25,8 @@ var _progress: float = 0.0
 var _flip: bool = false
 var _tween: Tween
 var _base_color: Color
+var _combo := 0
+var _punch := false
 
 func _ready() -> void:
 	visible = false
@@ -35,7 +37,7 @@ func _ready() -> void:
 ## -1 = começa do lado DIREITO de quem golpeia (mão principal), +1 = do lado
 ## esquerdo (mão oposta). O lado direito de quem mira `direction` fica em
 ## `direction` girado +90° (tela, y para baixo).
-func play(direction: Vector2, sweep: int = 0) -> void:
+func play(direction: Vector2, sweep: int = 0, combo := 0, cooldown := 0.0, punch := false) -> void:
 	if direction.length() < 0.001:
 		return
 	# Player na grade (v4): o golpe acerta o tile mirado + os 2 vizinhos
@@ -44,6 +46,8 @@ func play(direction: Vector2, sweep: int = 0) -> void:
 	if get_parent() and get_parent().has_method("melee_cells"):
 		direction = Vector2.from_angle(snappedf(direction.angle(), PI / 4.0))
 	rotation = direction.angle()
+	_combo = combo
+	_punch = punch
 	var el := ItemEffects.attack_color(get_parent())
 	arc_color = Color(el.r, el.g, el.b, 0.95) if el.a > 0.0 else _base_color
 	_flip = sweep < 0 if sweep != 0 else not _flip
@@ -55,6 +59,8 @@ func play(direction: Vector2, sweep: int = 0) -> void:
 		_tween.kill()
 	# Golpe um pouco mais longo que o arco antigo, pra varredura aparecer.
 	var total := maxf(duration, 0.1) * 1.4
+	if combo > 0:
+		total = minf(cooldown, [0.0, .21, .18, .16, .30][combo])
 	_tween = create_tween()
 	_tween.tween_method(_set_progress, 0.0, 1.0, total * SWEEP_PART).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 	_tween.tween_method(_set_alpha, 1.0, 0.0, total * (1.0 - SWEEP_PART))
@@ -72,6 +78,11 @@ func _draw() -> void:
 	if not visible:
 		return
 	var half := deg_to_rad(arc_half_angle_deg)
+	var width := arc_thickness
+	match _combo:
+		2: width *= .8
+		3: half *= .32
+		4: width *= 1.45
 	var sgn := -1.0 if _flip else 1.0
 	# Ponta (lead) e cauda (tail) em fração do arco [0..1].
 	var lead := _progress
@@ -81,17 +92,32 @@ func _draw() -> void:
 		tail = lerpf(tail, lead, 1.0 - _alpha)
 	if lead - tail < 0.01:
 		return
+	if _punch and _combo != 3:
+		# Os dois diretos alternam os lados. O quarto concentra as linhas no centro.
+		var finish := _combo == 4
+		for i in range(-1, 2):
+			var y := i * 4.0 + (0.0 if finish else 5.0 * sgn)
+			var start := Vector2(9.0, y * 1.5)
+			var stop := Vector2(arc_radius - absf(i) * 6.0, y * .55)
+			var ink := arc_color.lerp(Color(1, .76, .33), .6) if finish else arc_color
+			ink.a *= _alpha
+			draw_line(start.lerp(stop, tail), start.lerp(stop, lead), ink, 3.0 if i == 0 else 1.0)
+		return
 	var outer := PackedVector2Array()
 	var inner := PackedVector2Array()
-	var cols := PackedColorArray()
 	for i in SEGMENTS + 1:
 		var f := float(i) / float(SEGMENTS)
 		var u := lerpf(tail, lead, f)  # 0 = cauda, 1 = ponta
 		var ang := sgn * lerpf(-half, half, u)
-		var thick := arc_thickness * 2.6 * pow(f, 0.8)
+		var thick := width * 2.6 * pow(f, 0.8)
 		var dir := Vector2.from_angle(ang)
-		outer.append(dir * (arc_radius + thick * 0.35))
-		inner.append(dir * (arc_radius - thick))
+		var radius := arc_radius
+		if _combo == 2:
+			radius -= 6.0 * (1.0 - u)
+		elif _combo == 3:
+			radius *= lerpf(.32, 1.08, u)
+		outer.append(dir * (radius + thick * 0.35))
+		inner.append(dir * (radius - thick))
 	# Crescente em quads (draw_primitive não triangula — a cauda tem
 	# espessura ~0 e um polígono único falharia).
 	for i in range(1, outer.size()):
@@ -110,6 +136,12 @@ func _draw() -> void:
 		var f := float(i) / float(SEGMENTS)
 		var c := Color(1, 1, 1, arc_color.a * _alpha * f)
 		draw_line(outer[i - 1], outer[i], c.lerp(arc_color, 0.35), maxf(1.0, arc_thickness * 0.5 * f), true)
+		if _combo == 4:
+			var edge := Color(1.0, .79, .39, _alpha * f)
+			draw_line(outer[i - 1] * .73, outer[i] * .73, edge, 2.0)
+			if i % 4 == 0:
+				var spark := outer[i] * (1.03 + .15 * (1.0 - _alpha))
+				draw_line(spark, spark * 1.09, edge, 1.5)
 	# Brilho na ponta.
 	var tip := outer[outer.size() - 1]
 	draw_circle(tip, arc_thickness * 0.6, Color(1, 1, 1, 0.8 * _alpha))

@@ -69,7 +69,7 @@
 		"aggro_range": 260.0,
 		"attack_range": 28.0,
 		"attack_damage": 42,
-		"attack_cooldown": 1.7,
+		"attack_cooldown": 1.7, "swing": "brute",
 		"xp_reward": 0,
 		"defense": 4,
 		"visual": {
@@ -156,7 +156,7 @@
 		"aggro_range": 260.0,
 		"attack_range": 28.0,
 		"attack_damage": 50,
-		"attack_cooldown": 1.5,
+		"attack_cooldown": 1.5, "swing": "blade",
 		"xp_reward": 0,
 		"defense": 9,
 		"visual": {

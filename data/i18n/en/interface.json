@@ -1,4 +1,11 @@
 {
+	"Contragolpe": "Counterstrike",
+	"pós-esquiva": "after dodge",
+	"Contragolpe: %s": "Counterstrike: %s",
+	"Contragolpe: %s\nÉ o que o ataque padrão corpo a corpo solta depois de uma esquiva perfeita. Aperte para trocar.": "Counterstrike: %s\nWhat your default melee attack does after a perfect dodge. Press to change it.",
+	"Depois de uma esquiva perfeita, o ataque padrão corpo a corpo solta o que estiver aqui.": "After a perfect dodge, your default melee attack does whatever is set here.",
+	"o seu ataque padrão, 50% mais forte": "your default attack, 50% stronger",
+	"talento da árvore %s": "talent in the %s tree",
 	"Cada missão entregue sobe um rank. Quem vende os itens: %s, %s.": "Each quest you hand in raises you one rank. Items sold by: %s, %s.",
 	"Não foi possível salvar o jogo.": "Could not save the game.",
 	"Não foi possível carregar a partida.": "Could not load the game.",
@@ -1390,5 +1397,8 @@
 	"Templo": "Temple",
 	"Tribunal": "Courthouse",
 	"Quartel": "Barracks",
-	"Cadeia": "Jail"
+	"Cadeia": "Jail",
+	"Tremor e pausa nos golpes": "Hit shake and pause",
+	"Esquiva\nTecla: %s\nRola 2 passos para onde você anda, sem levar dano. Recarga de %d s, ou %d s sem vigor.\nNo último instante antes do golpe, não gasta vigor nem recarga e deixa seu próximo golpe %d%% mais forte.": "Dodge\nKey: %s\nRolls 2 steps the way you are walking, taking no damage. %d s cooldown, or %d s without stamina.\nAt the last instant before a hit, it costs no stamina or cooldown and makes your next hit %d%% stronger.",
+	"Saia da área marcada antes do golpe ou role com %s.": "Leave the marked area before the hit, or roll with %s."
 }

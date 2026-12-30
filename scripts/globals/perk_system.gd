@@ -442,6 +442,11 @@ func _grant_spell(spell_id: String) -> void:
 	var caster := _player_caster()
 	if caster == null or spell_id.is_empty() or not SpellDB.has_spell(spell_id):
 		return
+	# Contragolpe: vai para o espaço dele, sem ocupar a barra.
+	if caster.is_counter(spell_id):
+		caster.set_counter(spell_id)
+		EventBus.toast_requested.emit(Lang.t("Contragolpe: %s") % String(SpellDB.get_spell(spell_id).get("name", spell_id)))
+		return
 	if caster.knows_spell(spell_id):
 		return
 	if caster.learn_spell(spell_id, true):

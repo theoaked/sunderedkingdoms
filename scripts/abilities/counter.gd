@@ -71,5 +71,5 @@ class Stance extends Node:
 	func _riposte(source: Node, dmg: int) -> void:
 		if not is_instance_valid(source) or not is_instance_valid(stats):
 			return
-		U.hit(get_parent(), stats, source, dmg)
+		U.hit(get_parent(), stats, source, dmg, spell)
 		U.stun(source, float(spell.get("stun", 0.0)))

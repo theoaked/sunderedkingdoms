@@ -2825,3 +2825,59 @@ Regras, arte e cavaleiro em uma frente; construções e tratadores em um agente.
   mais, porque corre mais.
 - **Andar com o mouse**, opção em teste: esquerdo anda, persegue e interage; direito ataca parado.
   Cantos discretos marcam a célula sob o cursor, com cor própria em inimigos e no que se usa.
+
+## Prova na Cripta: golpes com aviso e esquiva para todos — 2026-12-30
+
+Primeira parte do [plano de mecânicas](../analise-mecanicas/plano.html), para jogar antes de levar
+ao resto do mundo.
+
+- **Golpe em três tempos** no morcego, no slime, no esqueleto e no Guerreiro Esqueleto: prepara, bate
+  e recupera. Um pesado a cada três ou quatro golpes marca o chão e tira cerca do dobro.
+- **Esquiva** no `Espaço` e no `B`: 2 passos sem dano, recarga de 3 s. No último instante do aviso ela
+  devolve o vigor e deixa o próximo golpe 50% mais forte.
+- **Avisos no chão** saíram da luta dos finais e viraram peça comum. Os finais não mudaram.
+- **Atordoar** cancela a preparação e impede essas quatro criaturas de atacar; antes só as
+  deixava lentas.
+- **Registro de luta** em `lutas.csv` no modo de teste.
+- **Modo de teste** não aparece mais no jogo exportado, a não ser com `-- --test-mode`. Com ele somem
+  o ajuste de XP e a troca de nome.
+- Vida e dano das criaturas não foram recalibrados: ficam para depois da prova.
+
+## Esquiva que vale mais que andar — 2026-12-30
+
+Ajustes depois da primeira partida com os golpes com aviso: pouco tempo para reagir, recarga da
+esquiva pesada demais e andar melhor que esquivar.
+
+- **Mais tempo**: preparação leve de 0,4 a 0,55 s (era 0,25 a 0,35) e pesada de 0,8 a 1 s (era 0,5 a
+  0,7).
+- **Andar deixou de ser fuga instantânea**: começar um passo já contava como fora da área. Agora vale
+  onde o corpo está. O golpe leve acompanha quem deu um passo só, e o pesado dos esqueletos marca
+  duas fileiras. Quem lê cedo sai andando; quem lê tarde esquiva.
+- **Errar a esquiva custa pouco**: recarga de 1 s (era 3 s), ou 3 s sem vigor. Esquivar durante a
+  preparação de um golpe leve sempre o evita.
+- **Esquiva perfeita**: janela de 0,2 s (era 0,12 s), sem recarga, com bônus por 2,5 s (era 1,5 s).
+- Andando contra um inimigo, a esquiva sai de lado; antes não saía.
+
+## Toda criatura de corpo a corpo avisa — 2026-12-30
+
+A prova na Cripta foi aprovada jogando, e os avisos foram para o resto do mundo.
+
+- **Sete estilos de golpe** em `data/swings.json`, citados por nome em cada criatura. Feras atacam em
+  linha reta, gigantes batem em volta, quem usa arma varre duas fileiras.
+- **Fora da mudança**: criaturas à distância e os chefes dos finais.
+- **Nenhum pesado derruba alguém de vida cheia** no nível da criatura. O pior caso é o mago contra o
+  Coração da Estrela, com 89% da vida.
+- **Atordoar chefes** em sequência não os trava mais: há 4 s de folga.
+- **Simulador** conta o ritmo novo, sem esquiva: o mundo aberto fica cerca de 10% mais apertado para
+  quem não se defende.
+
+## Golpe que atravessa depois da esquiva perfeita — 2026-12-30
+
+- **Corte Transpassante** (Guerreiro, sangramento) e **Corte da Penumbra** (Assassino, sombra). Na janela
+  da esquiva perfeita, levam o personagem ao outro lado do inimigo e cortam quem está no caminho, sem
+  custo e com a recarga zerada. Fora dela, são golpes comuns.
+- **Saem sozinhos** no golpe padrão corpo a corpo depois da esquiva perfeita.
+- **Contragolpe** no menu de talentos: espaço próprio que diz qual sai. A compra do talento equipa na hora,
+  sem ocupar a barra; sem nenhum, vale o golpe padrão.
+- **Entraram no lugar** do Rolamento de Combate e do Rolamento Furtivo, que perderam a função quando
+  todo personagem ganhou esquiva. Quem os tinha recebe os pontos de volta.

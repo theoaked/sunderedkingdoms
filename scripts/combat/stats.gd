@@ -10,6 +10,7 @@ signal mana_changed(current: float, maximum: float)
 signal stamina_changed(current: float, maximum: float)
 signal xp_changed(current: int, level: int)
 signal damaged(amount: int, source: Node)
+signal impact_received(kind: String)
 signal healed(amount: int)
 signal died
 ## v9: alguma skill ou os pontos de skill livres mudaram (criação, ponto
@@ -390,7 +391,7 @@ func refresh() -> void:
 	stamina_changed.emit(stamina, max_stamina)
 	xp_changed.emit(xp, level)
 
-func take_damage(amount: int, source: Node = null, crit := false) -> void:
+func take_damage(amount: int, source: Node = null, crit := false, impact := "") -> void:
 	if is_dead or amount <= 0:
 		return
 	# v10: quadros de invencibilidade (rolamento do player).
@@ -413,6 +414,7 @@ func take_damage(amount: int, source: Node = null, crit := false) -> void:
 	var actual := mini(hp, amount - absorbed)
 	if actual > 0:
 		hp -= actual
+		impact_received.emit(impact)
 		damaged.emit(actual, source)
 		hp_changed.emit(hp, max_hp)
 	if hp == 0:

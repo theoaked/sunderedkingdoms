@@ -11,7 +11,8 @@ extends Node2D
 
 signal won
 
-const WARN := Color(1.0, 0.32, 0.2)
+const Warnings := preload("res://scripts/combat/ground_warnings.gd")
+const WARN := Warnings.COLOR
 
 var boss: Node2D
 var step: Dictionary = {}
@@ -24,12 +25,12 @@ var minions: Array = []
 var points: Array[QuestPoint] = []
 var time := 0.0
 
-var _warns: Array = []
 var _exposed := 0.0
 var _shielded := false
 var _stunned := 0.0
 var _over := false
-var _marks := Node2D.new()
+## Avisos no chão (os mesmos dos golpes pesados das criaturas).
+var _marks := Warnings.new()
 
 # ------------------------------------------------------------------ ganchos
 
@@ -59,7 +60,7 @@ func _ready() -> void:
 	# O piso das masmorras é pintado em -1 e cobriria os avisos; no mundo
 	# aberto, com células negativas, 0 ficaria por cima das pessoas.
 	_marks.z_index = 0 if arena.position.y >= 0 else -1
-	_marks.draw.connect(_draw_marks)
+	_marks.draw.connect(_draw_shield)
 	add_child(_marks)
 	boss.stats.died.connect(_finish)
 	boss.stats.hp_changed.connect(_on_hp)
@@ -74,7 +75,7 @@ func _finish() -> void:
 	won.emit()
 
 func _clear() -> void:
-	_warns.clear()
+	_marks.clear()
 	for m: Variant in minions:
 		if is_instance_valid(m) and not m._dying:
 			Grid.release_all(m)
@@ -84,7 +85,6 @@ func _clear() -> void:
 		if is_instance_valid(p):
 			p.queue_free()
 	points.clear()
-	_marks.queue_redraw()
 
 ## Desfaz a luta sem vitória.
 func cancel() -> void:
@@ -113,11 +113,7 @@ func _physics_process(delta: float) -> void:
 		_exposed -= delta
 		if _exposed <= 0.0:
 			shield(true)
-	for w: Dictionary in _warns.duplicate():
-		w.left -= delta
-		if w.left <= 0.0:
-			_warns.erase(w)
-			_land(w)
+	_marks.tick(delta, _land)
 	on_tick(delta)
 	_marks.queue_redraw()
 
@@ -166,11 +162,10 @@ func move_boss(cell: Vector2i) -> void:
 ## marca). opts: color, landed: Callable(hit: bool), who: Callable() -> bool
 ## (filtro extra de quem é atingido).
 func warn(cells: Array, delay: float, power := 1.0, opts := {}) -> void:
-	var inside := cells.filter(func(c: Vector2i) -> bool: return Grid.is_walkable(c))
-	_warns.append({"cells": inside, "left": delay, "delay": delay, "power": power, "opts": opts})
+	_marks.add(cells, delay, power, opts)
 
 func warnings() -> Array:
-	return _warns
+	return _marks.items
 
 func _land(w: Dictionary) -> void:
 	var hit: bool = player_cell() in w.cells and (not w.opts.has("who") or w.opts.who.call())
@@ -250,15 +245,7 @@ func column(x: int) -> Array:
 
 # ------------------------------------------------------------------ desenho
 
-func _draw_marks() -> void:
-	for w: Dictionary in _warns:
-		var color: Color = w.opts.get("color", WARN)
-		var ready: float = 1.0 - w.left / maxf(w.delay, 0.01)
-		for c: Vector2i in w.cells:
-			var r := Rect2(Vector2(c * Grid.TILE), Vector2(Grid.TILE, Grid.TILE)).grow(-1.0)
-			_marks.draw_rect(r, Color(color, 0.16 + 0.12 * ready))
-			_marks.draw_rect(Rect2(r.get_center() - r.size * ready * 0.5, r.size * ready), Color(color, 0.3))
-			_marks.draw_rect(r, Color(color, 0.85), false, 1.0)
+func _draw_shield() -> void:
 	if _shielded and is_instance_valid(boss):
 		var at := boss.position + Vector2(0, 4)
 		var turn := time * 1.5

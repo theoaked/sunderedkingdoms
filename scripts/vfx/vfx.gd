@@ -30,7 +30,7 @@ extends Node
 ## (SceneTree.node_added) e escutamos `damaged`/`healed`/`died`. O Stats não
 ## sabe que o VFX existe.
 ##
-## Tremor de tela: desligue com `VFX.screen_shake_enabled = false` ou com a
+## Tremor de tela: o jogador desliga nas opções (`GameOptions.impact`); em código, `VFX.screen_shake_enabled = false` ou com a
 ## configuração de projeto `game/vfx/screen_shake = false`.
 
 const DATA_PATH := "res://data/vfx.json"
@@ -189,7 +189,7 @@ func damage_number(pos: Vector2, amount: int, kind: String = "normal", color: Co
 	return n
 
 func screen_shake(strength: float, duration: float) -> void:
-	if not screen_shake_enabled or strength <= 0.0 or duration <= 0.0:
+	if not screen_shake_enabled or not GameOptions.impact or strength <= 0.0 or duration <= 0.0:
 		return
 	var cam := get_viewport().get_camera_2d()
 	if cam == null:

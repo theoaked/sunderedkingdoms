@@ -13,6 +13,7 @@ Botões no padrão Xbox (no PlayStation: A = ✕, B = ○, X = □, Y = △).
 | Mirar | Mouse | Analógico direito |
 | Ataque padrão (segurar) | Clique esquerdo | `RT` |
 | Magias dos slots 1 a 5 | `1` a `5` | `X` `Y` `LT` `LB` `RB` |
+| Esquivar | `Espaço` | `B` |
 | Travar mira / próximo alvo | `Tab` | `L3` |
 | Interagir | `E` ou clique no alvo próximo | `A` |
 | Poção rápida 1 e 2 | `Q` e `R` | Direcional `←` e `→` |
@@ -48,6 +49,9 @@ andar), vermelhos em inimigos e dourados em quem ou no que você pode usar.
 
 O inimigo clicado fica com a mira travada, então as magias também vão nele. Rolamentos e
 investidas saem na direção do cursor.
+
+Perseguindo um inimigo, o personagem não pisa numa área marcada: espera o golpe cair. Sair de
+dentro dela é com você.
 
 ## Menu de personagem
 

@@ -18,6 +18,8 @@ const DEFAULT_VOLUMES := {"master": 80, "effects": 85, "interface": 65, "ambienc
 var volumes := DEFAULT_VOLUMES.duplicate()
 var xp_multiplier := DEFAULT_XP
 var show_crosshair := true
+## Tremor da câmera e a pausa curta da esquiva perfeita.
+var impact := true
 var view := 100
 ## Andar clicando no chão (só com mouse e teclado, ver ClickMove).
 var click_move := false
@@ -41,6 +43,7 @@ func load_preferences() -> void:
 	var rate = config.get_value("game", "xp_multiplier", DEFAULT_XP)
 	xp_multiplier = clean_rate(rate) if rate is float or rate is int else DEFAULT_XP
 	show_crosshair = config.get_value("game", "show_crosshair", true) != false
+	impact = config.get_value("game", "impact", true) != false
 	click_move = config.get_value("game", "click_move", false) == true
 	# "view", das versões anteriores, media por outra escala: não vale mais.
 	var saved_view: Variant = config.get_value("game", "fov", 100)
@@ -58,6 +61,7 @@ func save_preferences() -> bool:
 	var config := ConfigFile.new()
 	config.set_value("game", "xp_multiplier", xp_multiplier)
 	config.set_value("game", "show_crosshair", show_crosshair)
+	config.set_value("game", "impact", impact)
 	config.set_value("game", "fov", view)
 	config.set_value("game", "click_move", click_move)
 	config.set_value("game", "language", language)

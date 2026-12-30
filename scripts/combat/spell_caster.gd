@@ -46,6 +46,8 @@ class_name SpellCaster
 ## escolha: com o arco de volta, ele volta a ser o ataque padrão (e vai
 ## assim no save). Dono sem `Equipment` irmão não tem trava.
 
+const Dodge := preload("res://scripts/player/dodge.gd")
+const Pierce := preload("res://scripts/abilities/pierce.gd")
 const PROJECTILE_SCENE := preload("res://scenes/combat/projectile.tscn")
 ## Quantidade de slots da barra (teclas 1..MAX_SLOTS no Input Map).
 const MAX_SLOTS := 5
@@ -53,11 +55,15 @@ const MAX_SLOTS := 5
 const DEFAULT_AIM_DISTANCE := 150.0
 ## v12: ataque padrão quando o escolhido exige uma arma que não está na mão.
 const FALLBACK_PRIMARY := "melee_strike"
+## `counter` de quem prefere o golpe padrão depois da esquiva perfeita.
+const COUNTER_BASIC := "basic"
 
 @export var loadout: Array[String] = ["magic_bolt", "arrow_shot", "heal_self", "", ""]
 
 ## Ataque padrão (spell_id). Vazio = padrão da classe (ver `get_primary`).
 var primary: String = ""
+## Contragolpe escolhido (ver `get_counter`). Vazio = o liberado, se houver.
+var counter: String = ""
 
 # Cooldown atual por slot (segundos restantes).
 var _cooldowns: Array[float] = []
@@ -310,6 +316,8 @@ func ranked_spell(spell_id: String, spell: Dictionary = {}) -> Dictionary:
 ## Custo efetivo (com redução de custo dos perks) — usado também pela UI.
 ## `skill` = false no ataque padrão, que não usa o desconto `skill_cost_pct`.
 func effective_cost(spell: Dictionary, skill := true) -> float:
+	if bool(spell.get("after_perfect", false)) and Dodge.ready(get_parent()):
+		return 0.0
 	var stats := get_parent().get_node_or_null("Stats") as Stats
 	if stats == null:
 		return float(spell.get("cost", 0))
@@ -317,6 +325,70 @@ func effective_cost(spell: Dictionary, skill := true) -> float:
 	if skill:
 		mult *= 1.0 - stats.get_mod("skill_cost_pct")
 	return float(spell.get("cost", 0)) * mult
+
+## Esquiva perfeita: as magias `after_perfect` da barra ficam prontas na hora.
+func refresh_after_perfect() -> void:
+	for i in loadout.size():
+		if not loadout[i].is_empty() and bool(SpellDB.get_spell(loadout[i]).get("after_perfect", false)):
+			_cooldowns[i] = 0.0
+
+# --- Contragolpe --------------------------------------------------------------
+
+## O que o golpe padrão solta depois da esquiva perfeita: uma habilidade
+## `after_perfect` ou "" = o próprio golpe. Escolhido no menu de talentos.
+func get_counter() -> String:
+	if counter == COUNTER_BASIC:
+		return ""
+	var options := counter_options()
+	if options.has(counter):
+		return counter
+	return options[0] if not options.is_empty() else ""
+
+## Habilidades `after_perfect` liberadas, a de maior rank primeiro.
+func counter_options() -> Array[String]:
+	var out: Array[String] = []
+	for id in PerkSystem.known_spells():
+		if is_counter(id):
+			out.append(id)
+	out.sort_custom(func(a: String, b: String) -> bool:
+		var ra := PerkSystem.spell_rank(a)
+		var rb := PerkSystem.spell_rank(b)
+		return a < b if ra == rb else ra > rb)
+	return out
+
+static func is_counter(spell_id: String) -> bool:
+	return SpellDB.has_spell(spell_id) and bool(SpellDB.get_spell(spell_id).get("after_perfect", false))
+
+## `spell_id` = COUNTER_BASIC deixa o golpe padrão. false = não liberada.
+func set_counter(spell_id: String) -> bool:
+	if spell_id != COUNTER_BASIC and not counter_options().has(spell_id):
+		return false
+	counter = spell_id
+	EventBus.loadout_changed.emit()
+	return true
+
+## O contragolpe que sai agora: só na janela da esquiva perfeita e com golpe
+## corpo a corpo como ataque padrão. "" = sai o golpe normal.
+func follow_up() -> String:
+	return get_counter() if Dodge.ready(get_parent()) and primary_is_melee() else ""
+
+## Solta o `follow_up`. false = não há, ou não há quem atravessar: sai o golpe.
+func cast_follow_up() -> bool:
+	var id := follow_up()
+	if id.is_empty():
+		return false
+	var spell := SpellDB.get_spell(id)
+	var body := get_parent() as Node2D
+	var target := _aim_point(body, body.global_position, _aim_direction(body), float(spell.get("range", 160)))
+	if not Pierce.can_cross(body, spell, target):
+		return false
+	var cd := _cast_spell(id)
+	if cd < 0.0:
+		return false
+	var slot := loadout.find(id)
+	if slot != -1:
+		_cooldowns[slot] = cd
+	return true
 
 ## Tenta lançar a spell do slot. Retorna false se em cooldown ou recurso
 ## insuficiente. `skill` = false quando é o ataque padrão que está na barra.
@@ -348,7 +420,9 @@ func _cast_spell(spell_id: String, skill := true) -> float:
 	if spell.is_empty() or String(spell.get("type", "")) == "melee":
 		return -1.0
 	# v14: rank da ativa (talento) escala dano/cura/buff/duração/recarga.
-	spell = ranked_spell(spell_id, spell)
+	# Preserva a origem em projéteis, armadilhas e pulsos atrasados.
+	spell = ranked_spell(spell_id, spell).duplicate()
+	spell["impact_sound"] = spell_id
 	if not weapon_ok(spell_id):
 		return -1.0
 	var owner_node := get_parent()
@@ -382,6 +456,8 @@ func _cast_spell(spell_id: String, skill := true) -> float:
 	# A sequência de arquearia já iniciou a animação de tiro no cast.
 	if spell.get("script", "") != "res://scripts/abilities/volley.gd":
 		_play_visual(owner_node, track, String(spell.get("type", "")), dir)
+	if not skill and spell.get("basic", false) and owner_node.has_method("link_basic"):
+		owner_node.link_basic(spell_id, float(spell.get("cooldown", 0.5)), dir)
 	# Efeito de conjuração (círculo/brilho no conjurador) — só visual.
 	VFX.spawn(VFX.spell_vfx(spell, "cast"), (owner_node as Node2D).global_position, {"dir": dir, "target": owner_node})
 	EventBus.spell_cast.emit(spell_id, owner_node)
@@ -485,6 +561,7 @@ func _cast_projectile(spell: Dictionary, owner_node: Node, stats: Stats, directi
 			proj.slow_factor = float(slow.get("factor", 1.0))
 			proj.slow_duration = float(slow.get("duration", 0.0))
 		proj.bonus_vs = spell.get("bonus_vs", {})
+		proj.impact_sound = String(spell.get("impact_sound", ""))
 		proj.fx_id = String(spell.get("fx", ""))
 		owner_node.get_tree().current_scene.add_child(proj)
 
@@ -555,7 +632,7 @@ func _apply_area_damage(spell: Dictionary, owner_node: Node, stats: Stats, origi
 			# do último alvo da corrente). v7: efeitos dos itens equipados
 			# (elemental/on_hit dos lendários), igual ao melee e ao projétil.
 			VFX.mark_hit_crit(enemy, stats.last_hit_crit)
-			ItemEffects.deal_hit(owner_node, enemy, dmg)
+			ItemEffects.deal_hit(owner_node, enemy, dmg, {"impact": spell.get("impact_sound", "arcane")})
 			if not slow.is_empty() and enemy.has_method("apply_slow"):
 				enemy.apply_slow(float(slow.get("factor", 1.0)), float(slow.get("duration", 0.0)))
 				VFX.spawn(status_fx, (enemy as Node2D).global_position, {"target": enemy, "duration": float(slow.get("duration", 0.0))})
@@ -620,11 +697,12 @@ func _magic_power() -> int:
 ## v12: `primary` = o escolhido (`chosen_primary`), mesmo sem o arco na mão
 ## agora — o loadout já guarda as magias de arco nos slots delas.
 func serialize() -> Dictionary:
-	return {"loadout": loadout.duplicate(), "primary": chosen_primary()}
+	return {"loadout": loadout.duplicate(), "primary": chosen_primary(), "counter": counter}
 
 ## Save antigo sem `primary` mantém o que estava (o padrão da classe, posto
 ## pelo apply_class antes do load).
 func deserialize(data: Dictionary) -> void:
+	counter = String(data.get("counter", ""))
 	if data.has("primary"):
 		var p := String(data["primary"])
 		primary = p if SpellDB.has_spell(p) else ""

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://djsdrq6t1wmii"
-path="res://.godot/imported/warrior_roll.png-201f9bea41161c9e8f65cdaec1dd79ea.ctex"
+uid="uid://cut5ux0vkvshd"
+path="res://.godot/imported/assassin_pierce.png-463cfdd11ce35086bf1cdf612a2108cf.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/sprites/spells/warrior_roll.png"
-dest_files=["res://.godot/imported/warrior_roll.png-201f9bea41161c9e8f65cdaec1dd79ea.ctex"]
+source_file="res://assets/sprites/spells/assassin_pierce.png"
+dest_files=["res://.godot/imported/assassin_pierce.png-463cfdd11ce35086bf1cdf612a2108cf.ctex"]
 
 [params]
 

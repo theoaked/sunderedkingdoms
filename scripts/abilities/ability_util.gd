@@ -90,11 +90,11 @@ static func nearest_enemy(tree: SceneTree, point: Vector2, max_d: float) -> Node
 
 ## Acerto do `caster` no alvo: crítico marcado + efeitos dos itens/encantos
 ## (ItemEffects.deal_hit). Devolve o dano tirado.
-static func hit(caster: Node, stats: Stats, target: Node, amount: int) -> int:
+static func hit(caster: Node, stats: Stats, target: Node, amount: int, spell: Dictionary = {}) -> int:
 	if not is_instance_valid(target):
 		return 0
 	VFX.mark_hit_crit(target, stats.last_hit_crit)
-	return ItemEffects.deal_hit(caster, target, amount)
+	return ItemEffects.deal_hit(caster, target, amount, {"impact": spell.get("impact_sound", "swing")})
 
 ## Tiles do arco frontal (tile mirado + 2 vizinhos), como o golpe do player.
 static func front_cells(caster: Node2D, dir: Vector2, wide: bool = true) -> Array[Vector2i]:

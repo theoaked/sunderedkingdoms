@@ -20,6 +20,9 @@ extends CanvasLayer
 
 const PANEL_WIDTH := 420.0
 
+## Escolhendo o contragolpe (SpellCaster.get_counter), não o ataque padrão.
+var _counter := false
+var _hint: Label
 var _list: VBoxContainer
 var _scroll: ScrollContainer
 var _title: Label
@@ -35,13 +38,17 @@ func _ready() -> void:
 func is_open() -> bool:
 	return visible
 
-func open_picker() -> void:
+func open_picker(counter := false) -> void:
 	var caster := _caster()
 	# v9: sem classe — basta existir o SpellCaster do player.
 	if caster == null:
 		return
 	var vp := get_viewport()
 	_prev_focus = vp.gui_get_focus_owner() if vp else null
+	_counter = counter
+	_title.text = Lang.t("Contragolpe") if counter else Lang.t("Ataque padrão")
+	_hint.text = Lang.t("Depois de uma esquiva perfeita, o ataque padrão corpo a corpo solta o que estiver aqui.") if counter \
+		else Lang.t("Sai no clique esquerdo / RT (segure para repetir). Escolha um ataque básico ou uma magia que você conhece.")
 	show()
 	UIPause.acquire(self)
 	_refresh()
@@ -80,16 +87,14 @@ func _build() -> void:
 	vbox.add_theme_constant_override("separation", 6)
 	panel.add_child(vbox)
 	_title = Label.new()
-	_title.text = Lang.t("Ataque padrão")
 	_title.theme_type_variation = &"TitleLabel"
 	_title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	vbox.add_child(_title)
-	var hint := Label.new()
-	hint.text = Lang.t("Sai no clique esquerdo / RT (segure para repetir). Escolha um ataque básico ou uma magia que você conhece.")
-	hint.theme_type_variation = &"MutedLabel"
-	hint.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	hint.custom_minimum_size = Vector2(PANEL_WIDTH - 24, 0)
-	vbox.add_child(hint)
+	_hint = Label.new()
+	_hint.theme_type_variation = &"MutedLabel"
+	_hint.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_hint.custom_minimum_size = Vector2(PANEL_WIDTH - 24, 0)
+	vbox.add_child(_hint)
 	# Com muitas magias aprendidas a lista passa da tela: rola (o foco do
 	# teclado/gamepad arrasta a rolagem junto — follow_focus).
 	_scroll = ScrollContainer.new()
@@ -111,6 +116,9 @@ func _refresh() -> void:
 		c.queue_free()
 	var caster := _caster()
 	if caster == null:
+		return
+	if _counter:
+		_list_counters(caster)
 		return
 	var current := caster.get_primary()
 	var focus_b: Button = null
@@ -145,6 +153,38 @@ func _refresh() -> void:
 	else:
 		UIFocus.focus_first(_list)
 
+## O golpe padrão, os contragolpes liberados e, apagados, os que faltam.
+func _list_counters(caster: SpellCaster) -> void:
+	var current := caster.get_counter()
+	var basic := caster.get_primary()
+	var focus_b := _counter_row(SpellCaster.COUNTER_BASIC, basic, Lang.t("o seu ataque padrão, 50% mais forte"), current.is_empty())
+	for id in caster.counter_options():
+		var b := _counter_row(id, id, String(SpellDB.get_spell(id).get("counter_text", "")), id == current)
+		if id == current:
+			focus_b = b
+	for id in SpellDB.all_ids():
+		if SpellCaster.is_counter(id) and not caster.counter_options().has(id):
+			var tree_id := PerkSystem.tree_of(id)
+			var tree := SkillUI.branch_name(tree_id, PerkSystem.get_tree_def(tree_id))
+			var locked := _counter_row(id, id, Lang.t("talento da árvore %s") % tree, false)
+			locked.disabled = true
+			locked.focus_mode = Control.FOCUS_NONE
+	_fit_scroll.call_deferred()
+	UIFocus.grab_deferred(focus_b)
+
+func _counter_row(choice: String, spell_id: String, text: String, current: bool) -> Button:
+	var b := Button.new()
+	b.alignment = HORIZONTAL_ALIGNMENT_LEFT
+	b.icon = SpriteLookup.for_spell(spell_id)
+	b.add_theme_constant_override("icon_max_width", 24)
+	b.text = "%s%s — %s" % [String(SpellDB.get_spell(spell_id).get("name", spell_id)), Lang.t("  (atual)") if current else "", text]
+	b.set_meta("spell_id", choice)
+	b.pressed.connect(_choose.bind(choice))
+	if current:
+		b.modulate = Color(1.0, 0.92, 0.55)
+	_list.add_child(b)
+	return b
+
 ## Altura da lista = conteúdo, até ~60% da tela (o resto rola).
 func _fit_scroll() -> void:
 	if not is_instance_valid(_scroll):
@@ -165,6 +205,12 @@ static func describe(sp: Dictionary, caster: SpellCaster) -> String:
 
 func _choose(spell_id: String) -> void:
 	var caster := _caster()
+	if _counter:
+		if caster and caster.set_counter(spell_id):
+			var shown := caster.get_counter() if not caster.get_counter().is_empty() else caster.get_primary()
+			EventBus.toast_requested.emit(Lang.t("Contragolpe: %s") % String(SpellDB.get_spell(shown).get("name", shown)))
+		close()
+		return
 	if caster and caster.set_primary(spell_id):
 		EventBus.toast_requested.emit(Lang.t("Ataque padrão: %s") % String(SpellDB.get_spell(spell_id).get("name", spell_id)))
 	close()

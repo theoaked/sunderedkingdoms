@@ -20,6 +20,7 @@ extends HBoxContainer
 ## vazio — o id continua no loadout (meta `hidden_spell`) e ela volta ao
 ## reequipar o arco.
 
+const Dodge := preload("res://scripts/player/dodge.gd")
 const SLOT_SIZE := Vector2(46, 46)
 const ICON_SIZE := Vector2(38, 38)
 const PRIMARY_BORDER := Color(0.95, 0.78, 0.35)
@@ -47,6 +48,8 @@ var _primary_panel: PanelContainer
 ## Slot da montaria: só existe depois da primeira.
 var _mount_panel: PanelContainer
 var _recall_panel: PanelContainer
+## Esquiva, ao lado do ataque padrão: todo personagem tem.
+var _dodge_panel: PanelContainer
 ## slot (PanelContainer) -> {"sweep", "cd_label", "icon", "spell", "max", "flash"}
 var _parts: Dictionary = {}
 
@@ -91,6 +94,7 @@ func _rebuild_slots() -> void:
 	_primary_panel = null
 	_mount_panel = null
 	_recall_panel = null
+	_dodge_panel = null
 	_slot_panels.clear()
 	_potion_panels.clear()
 	_parts.clear()
@@ -102,6 +106,7 @@ func _rebuild_slots() -> void:
 
 func _build_slots() -> void:
 	_build_primary_slot()
+	_build_dodge_slot()
 	if _primary_panel != null:
 		var gap := Control.new()
 		gap.name = "Gap"
@@ -267,6 +272,22 @@ func _build_primary_slot() -> void:
 	_primary_panel.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 	_primary_panel.gui_input.connect(_on_primary_gui_input)
 	add_child(_primary_panel)
+
+func _build_dodge_slot() -> void:
+	if _primary_panel == null or Dodge.of(_caster.get_parent()) == null:
+		return
+	_dodge_panel = _make_slot("", InputHints.key("dodge"), InputHints.pad("dodge"))
+	_dodge_panel.name = "DodgeSlot"
+	_dodge_panel.self_modulate = Color.WHITE
+	_dodge_panel.tooltip_text = Lang.t("Esquiva\nTecla: %s\nRola 2 passos para onde você anda, sem levar dano. Recarga de %d s, ou %d s sem vigor.\nNo último instante antes do golpe, não gasta vigor nem recarga e deixa seu próximo golpe %d%% mais forte.") % [
+		InputHints.hint("dodge"), int(Dodge.COOLDOWN), int(Dodge.TIRED), roundi(Dodge.BONUS * 100)]
+	(_parts[_dodge_panel]["icon"] as TextureRect).texture = preload("res://assets/ui/dodge.png")
+	add_child(_dodge_panel)
+
+func _update_dodge() -> void:
+	var dodge := Dodge.of(_caster.get_parent())
+	_update_cooldown(_parts[_dodge_panel], dodge.cooldown_left())
+	_dodge_panel.self_modulate = Color(1.5, 1.3, 0.8) if dodge.bonus_left() > 0.0 else Color.WHITE
 
 func _on_primary_gui_input(event: InputEvent) -> void:
 	if event is InputEventMouseButton:
@@ -443,6 +464,15 @@ func _process(delta: float) -> void:
 		_update_slot(_slot_panels[i], _caster.get_cooldown(i), stats, delta)
 	if _primary_panel != null and is_instance_valid(_primary_panel):
 		_update_slot(_primary_panel, _caster.get_primary_cooldown(), stats, delta)
+		# O golpe padrão também acende quando vai atravessar o inimigo.
+		if _caster.primary_is_melee():
+			var follow := _caster.follow_up()
+			_glow(_primary_panel, not follow.is_empty())
+			# E mostra qual contragolpe vai sair.
+			(_parts[_primary_panel]["icon"] as TextureRect).texture = SpriteLookup.for_spell(
+				follow if not follow.is_empty() else _caster.get_primary())
+	if _dodge_panel:
+		_update_dodge()
 	if _inventory != null:
 		for p in _potion_panels:
 			_update_potion(p, delta)
@@ -464,10 +494,20 @@ func _update_slot(panel: PanelContainer, cd: float, stats: Stats, delta: float) 
 		var have := float(stats.mana) if String(spell.get("resource", "mana")) == "mana" else float(stats.stamina)
 		if cost > have:
 			col = NO_RESOURCE_TINT
+	if bool(spell.get("after_perfect", false)):
+		# Acende na janela da esquiva perfeita.
+		col = _glow(panel, Dodge.ready(_caster.get_parent()), col)
 	if float(d["flash"]) > 0.0:
 		d["flash"] = maxf(0.0, float(d["flash"]) - delta)
 		col = col.lerp(Color(1.6, 1.5, 1.2), float(d["flash"]) / FLASH_TIME)
 	icon.modulate = col
+
+func _glow(panel: PanelContainer, lit: bool, idle := Color.WHITE) -> Color:
+	panel.self_modulate = Color(1.9, 1.5, 0.7) if lit else Color.WHITE
+	var col := Color.WHITE.lerp(Color(1.7, 1.5, 1.1), 0.5 + 0.5 * sin(Time.get_ticks_msec() * 0.014)) if lit else idle
+	if lit:
+		(_parts[panel]["icon"] as TextureRect).modulate = col
+	return col
 
 ## Selo do botão do controle: pílula colorida com o nome do botão.
 class PadBadge extends Control:

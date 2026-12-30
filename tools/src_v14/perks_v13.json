@@ -115,11 +115,11 @@
 				],
 				"min_level": 9
 			},
-			"warrior_roll": {
-				"name": "Rolamento de Combate",
-				"description": "Rola até 3 tiles na direção em que você está andando (parado: para onde está virado). Durante o rolamento você não recebe dano.",
+			"warrior_pierce": {
+				"name": "Corte Transpassante",
+				"description": "Golpe à frente. Depois de uma esquiva perfeita, ela ou o golpe padrão atravessa o inimigo mirado, a até 5 tiles, e corta todos no caminho: não gasta vigor e faz sangrar 6 por segundo por 5 s.",
 				"type": "active",
-				"spell": "warrior_roll",
+				"spell": "warrior_pierce",
 				"skill": "blades",
 				"max_rank": 1,
 				"cost": 1,
@@ -1012,11 +1012,11 @@
 				],
 				"min_level": 9
 			},
-			"assassin_roll": {
-				"name": "Rolamento Furtivo",
-				"description": "Rola até 3 tiles na direção em que você está andando (parado: para onde está virado). Durante o rolamento você não recebe dano. Não quebra a invisibilidade.",
+			"assassin_pierce": {
+				"name": "Corte da Penumbra",
+				"description": "Golpe à frente. Depois de uma esquiva perfeita, ela ou o golpe padrão atravessa o inimigo mirado, a até 5 tiles, e corta todos no caminho: não gasta vigor, corrói com sombra 7 por segundo por 4 s, e o próximo Golpe pelas Costas em 3 s vale como pelas costas.",
 				"type": "active",
-				"spell": "assassin_roll",
+				"spell": "assassin_pierce",
 				"skill": "stealth",
 				"max_rank": 1,
 				"cost": 1,

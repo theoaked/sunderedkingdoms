@@ -37,7 +37,7 @@ Para voltar ao normal sem fechar o terminal: `$env:APPDATA = $appdataReal`.
 
 - **Capturas de tela**: as checagens de interface e de mundo aceitam `--shots=<pasta>/` depois do
   `--`. Nesse caso, rode **sem** `--headless`.
-- **`check_perf_v7`** exige `--fixed-fps 60` antes do `--script`. Em `check_pending_v9` e
+- **`check_perf_v7`** e **`check_opening*`** exigem `--fixed-fps 60` antes do `--script`. Em `check_pending_v9` e
   `check_spell_release` a opção é recomendada.
 - As checagens que jogam se recusam a rodar no save padrão.
 
@@ -90,6 +90,8 @@ Rode as da área que você mudou. Antes de dar uma rodada por terminada, acresce
 | `check_hud_v8` | Orbes, barra, selo e sobreposições |
 | `check_menu_v8` | Menu com abas, inventário, loja e saque |
 | `check_controls_v8` | Ataque padrão, mira travada e teclas repetidas |
+| `check_swing` | Golpes com aviso, esquiva, esquiva perfeita e registro de luta, na Cripta |
+| `check_pierce` | Golpes que atravessam o inimigo depois da esquiva perfeita |
 | `check_click_move` | Andar com o mouse: cliques no chão, em pessoas e em inimigos |
 | `check_save_menu`, `check_options` | Menu inicial, espaços de save e preferências |
 | `check_i18n` | Sobras em português no jogo em inglês. Rode também `python tools/i18n.py check` |

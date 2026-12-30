@@ -101,6 +101,8 @@ var _moving := false
 var _anim := "walk"
 var _frame := 0
 var _frame_time := 0.0
+## Segundos que o quadro atual da ação ainda fica parado (`play_windup`).
+var _hold := 0.0
 var _action := ""                 # animação de ação em curso ("" = nenhuma)
 var _dead := false
 var _time := 0.0
@@ -195,6 +197,48 @@ func play_attack(dir: Vector2, hand: String = "", duration: float = 0.0) -> void
 		attack_style = "single"
 	if not _has_lpc:
 		_lunge(dir, 6.0 if hand != "off" else 4.0, 0.18)
+
+## Preparação de um golpe de criatura: recua o corpo e segura a arma no alto
+## por `seconds`. O golpe pesado recua mais. Termina em `play_swing`.
+func play_windup(dir: Vector2, seconds: float, heavy: bool) -> void:
+	wake()
+	if _dead:
+		return
+	_start_action(_attack_anim(), dir)
+	if _has_lpc:
+		_frame = mini(1, _frame_count(_anim) - 1)
+		_hold = seconds + 0.2
+		_apply_frame()
+	_shift(-dir.normalized() * (5.0 if heavy else 2.5), seconds * 0.6)
+
+## O golpe preparado sai: avança e completa a animação a partir do impacto.
+func play_swing(dir: Vector2, heavy: bool) -> void:
+	_hold = 0.0
+	if _dead:
+		return
+	_start_action(_attack_anim(), dir)
+	if _has_lpc:
+		_frame = _frame_count(_anim) / 2
+		_apply_frame()
+	_shift(dir.normalized() * (9.0 if heavy else 5.0), 0.05)
+	_fx_tween.tween_property(_rig, "position", _rest(), 0.18)
+
+func cancel_windup() -> void:
+	_hold = 0.0
+	if _dead:
+		return
+	if _has_lpc:
+		_action = ""
+	_shift(Vector2.ZERO, 0.1)
+
+func _rest() -> Vector2:
+	return _rig_origin if _has_lpc else Vector2(0, _static_base_y)
+
+func _shift(offset: Vector2, seconds: float) -> void:
+	if _fx_tween:
+		_fx_tween.kill()
+	_fx_tween = create_tween()
+	_fx_tween.tween_property(_rig, "position", _rest() + offset, seconds).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 
 ## Conjuração (spellcast).
 func play_cast(dir: Vector2) -> void:
@@ -525,6 +569,135 @@ func _row_for(v: Vector2) -> int:
 		return ROW_RIGHT if v.x > 0.0 else ROW_LEFT
 	return ROW_DOWN if v.y > 0.0 else ROW_UP
 
+## Os oito quadros nativos incluem braço levantado, extensão e guarda.
+## Os disparos começam na soltura porque o projétil já saiu neste quadro.
+const LINKS := {
+	"punch": [
+		[0, 3, 4, 5, 6, 6, 0, 0],
+		[0, 3, 3, 4, 5, 6, 6, 6],
+		[6, 5, 4, 3, 2, 1, 0, 0],
+		[0, 3, 3, 3, 4, 5, 6, 7]],
+	"slash": [
+		[0, 2, 3, 4, 5, 5, 6, 6],
+		[6, 5, 4, 3, 2, 1, 0, 0],
+		[0, 3, 3, 4, 5, 3, 1, 1],
+		[1, 2, 3, 3, 4, 5, 6, 7]],
+	"spellcast": [
+		[2, 3, 4, 5, 6, 2, 1, 1],
+		[1, 4, 5, 4, 3, 3, 2, 2],
+		[2, 4, 4, 5, 6, 2, 1, 1],
+		[1, 3, 4, 4, 5, 5, 6, 7]],
+	"shoot": [
+		[2, 3, 4, 5, 6, 0, 1, 1],
+		[2, 3, 5, 6, 7, 0, 1, 1],
+		[2, 3, 4, 3, 2, 1, 1, 1],
+		[2, 3, 3, 4, 5, 6, 7, 7]]
+}
+var _link := 0
+var _link_pose := ""
+var _link_dir := Vector2.ZERO
+var _link_duration := 0.0
+var _evade_dir := Vector2.ZERO
+var _evade_phase := 0.0
+var _echo_count := 0
+
+func link_basic(step: int, cooldown: float, dir: Vector2, punch: bool) -> void:
+	if _dead or not _has_lpc or not native or not LINKS.has(_action) or _frame_count(_action) != 8:
+		return
+	_link = step
+	_link_pose = "punch" if punch else _action
+	_link_dir = dir.normalized()
+	_link_duration = clampf(cooldown, .08, .85)
+	_frame_time = 0.0
+	_tick_link(0.0)
+
+func _tick_link(delta: float) -> void:
+	_frame_time += delta
+	var t := minf(_frame_time / _link_duration, 1.0)
+	if t >= 1.0:
+		_clear_dual()
+		_action = ""
+		_anim = "walk"
+		_frame = 0
+		_frame_time = 0.0
+	else:
+		# Deslocamento só visual. O recuo do arco é oposto ao avanço da lâmina.
+		var weight := sin(PI * minf(t / .67, 1.0))
+		var reach: float = [0, 3, 2, 5, 6][_link]
+		var side: float = [0, -2, 2, 0, 1][_link]
+		var drive := _link_dir * (-reach * .65 if _action == "shoot" else reach)
+		_rig.position += ((drive + _link_dir.orthogonal() * side) * weight).round()
+		# Os três primeiros quadros acompanham o arco até com armas lentas.
+		var contact := minf(.375, .12 / _link_duration)
+		var index := int(3.0 * t / contact) if t < contact else 3 + int(5.0 * (t - contact) / (1.0 - contact))
+		# A mão oposta de perfil usa sua própria sequência curta de estocada.
+		_frame = int(LINKS[_link_pose][_link - 1][mini(index, 7)]) if _seq.is_empty() else int(t * _seq.size())
+	_apply_frame()
+
+func begin_evade(dir: Vector2) -> void:
+	if _dead or not _has_lpc:
+		return
+	_clear_dual()
+	_action = ""
+	_anim = "walk"
+	_frame_time = 0.0
+	_evade_dir = dir
+	_evade_phase = 0.0
+	_echo_count = 0
+
+func advance_evade(t: float) -> void:
+	_evade_phase = t
+
+func end_evade() -> void:
+	if _evade_dir.is_zero_approx():
+		return
+	_evade_dir = Vector2.ZERO
+	_rig.skew = 0.0
+	_rig.scale = Vector2.ONE * lpc_scale
+	_rig.position = _rig_origin
+
+## Rastro de quem atravessa de `from` a `to` num instante (pierce.gd): cópias
+## do corpo pelo caminho, que somem da mais velha para a mais nova.
+func leave_echoes(from: Vector2, to: Vector2, tint: Color) -> void:
+	if _dead or not _has_lpc:
+		return
+	var count := clampi(roundi(from.distance_to(to) / 26.0), 2, 7)
+	for i in count:
+		var t := float(i) / count
+		var echo := _rig.duplicate(0) as Node2D
+		echo.top_level = true
+		echo.show_behind_parent = true
+		add_child(echo)
+		echo.global_transform = _rig.global_transform.translated(from.lerp(to, t) - from)
+		echo.modulate = Color(tint.r, tint.g, tint.b, 0.25 + 0.45 * t)
+		var fade := echo.create_tween()
+		fade.tween_property(echo, "modulate:a", 0.0, 0.16 + 0.22 * t)
+		fade.tween_callback(echo.queue_free)
+
+func _evade_pose() -> void:
+	var t := _evade_phase
+	var low := 1.0 - smoothstep(.62, 1.0, t)
+	var push := sin(PI * t)
+	_rig.scale = Vector2(1.0 + .06 * push, 1.0 - .22 * low) * lpc_scale
+	_rig.skew = _evade_dir.x * (.12 * low + .23 * push)
+	_rig.position += (_evade_dir * (4.0 * push) + Vector2.DOWN * (3.0 * low)).round()
+	if _action.is_empty():
+		_row = _row_for(_evade_dir)
+		_frame = mini(_frame_count("walk") - 1, [3, 4, 5, 5, 6, 7][mini(5, int(t * 6))])
+		_apply_frame()
+	if _echo_count < 2 and t >= .12 + .32 * _echo_count:
+		_echo_count += 1
+		# Congela as camadas já vestidas no ponto onde o passo passou.
+		var echo := _rig.duplicate(0) as Node2D
+		echo.top_level = true
+		echo.show_behind_parent = true
+		add_child(echo)
+		echo.global_transform = _rig.global_transform
+		echo.modulate = Color(.60, .85, 1.0, .32)
+		var fade := echo.create_tween()
+		fade.tween_property(echo, "modulate:a", 0.0, .135)
+		fade.tween_callback(echo.queue_free)
+
 func _process(delta: float) -> void:
 	wake()
 	_time += delta
@@ -537,14 +710,18 @@ func _process(delta: float) -> void:
 		if kind == "player" and not _dead and p.is_in_group("player"):
 			var relief := get_tree().get_first_node_in_group("overworld_relief")
 			var offset: Vector2 = relief.doorway_offset(p.global_position) if relief else Vector2.ZERO
-			# O rolamento gira o Visual, mas o desvio da escada segue o mapa.
-			_rig.position = _rig_origin + offset.rotated(-rotation)
+			_rig.position = _rig_origin + offset
 			if _reach_left > 0:
 				_reach_left = maxf(0, _reach_left - delta) if not _moving and _action.is_empty() and not _ride else 0.0
 				_rig.position += _reach * sin(PI * _reach_left / .32)
 			if _ride:
 				_ride.position = offset
-		_tick_lpc(delta)
+		if _link > 0:
+			_tick_link(delta)
+		elif _evade_dir.is_zero_approx() or not _action.is_empty():
+			_tick_lpc(delta)
+		if not _evade_dir.is_zero_approx() and not _dead:
+			_evade_pose()
 		if _ride and p is CharacterBody2D:
 			_ride.advance(delta, _row, p.velocity)
 	elif _static != null and not _dead:
@@ -570,6 +747,10 @@ func _tick_lpc(delta: float) -> void:
 			_anim = "walk"
 			_frame = 0
 			_frame_time = 0.0
+		_apply_frame()
+		return
+	if _hold > 0.0 and not _dead:
+		_hold -= delta
 		_apply_frame()
 		return
 	_frame_time += delta
@@ -767,6 +948,7 @@ func _setup_dual_strike(hand: String, duration: float) -> void:
 	_apply_frame()
 
 func _clear_dual() -> void:
+	_link = 0
 	_mirror = false
 	_swap = false
 	_seq = []
@@ -808,6 +990,7 @@ var _ride: RiderRig
 ## continua vindo do mesmo lugar.
 func mount(mount_id: String) -> void:
 	unmount()
+	_clear_dual()
 	_action = ""
 	_anim = "walk"
 	_ride = RiderRig.new()

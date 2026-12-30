@@ -678,6 +678,14 @@ func _duel(b: String, plv: int, mob_id: String, mlv: int) -> Dictionary:
 	var php := float(st.max_hp)
 	st.set_modifiers(saved)
 	var in_dps := hit / cd
+	# Golpe com aviso, sem esquiva: um pesado a cada `every`, e o ciclo nunca é
+	# menor que preparar + recuperar.
+	var swing: Dictionary = mob.get("swing", {})
+	if not swing.is_empty() and not mob.has("ranged"):
+		var heavy: Dictionary = swing.heavy
+		var n := int(heavy.every)
+		in_dps = hit * (n - 1 + float(heavy.power)) / ((n - 1) * maxf(cd, float(swing.windup) + float(swing.recover))
+			+ maxf(cd, float(heavy.windup) + float(heavy.recover)))
 	var ehp := php + float(o["summon_hp"]) * 0.5
 	var net := in_dps - float(o["hps"])
 	var t_die := 999.0 if net <= 0.01 else minf(999.0, ehp / net)

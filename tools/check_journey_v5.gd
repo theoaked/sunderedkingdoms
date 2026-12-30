@@ -155,7 +155,8 @@ func _journey(cls: String) -> void:
 	p._attack_cd = 0.0
 	p._try_attack()
 	_check(v._action == "slash", "%s: ataque toca slash (veio '%s')" % [cls, v._action])
-	await _wait_s(0.7)
+	# A sequência básica dura a recarga da arma, até 0,85 s.
+	await _wait_s(0.95)
 	_check(v._action == "", "%s: volta ao idle depois do ataque" % cls)
 
 	# --- magia

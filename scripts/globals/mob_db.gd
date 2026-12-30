@@ -6,6 +6,8 @@ extends Node
 ## sobrescreve os @export da cena; o @export só vale para mob sem entrada.
 
 const MOBS_PATH := "res://data/mobs.json"
+## Estilos de golpe com aviso (EnemySwing), citados por nome em `swing`.
+const SWINGS_PATH := "res://data/swings.json"
 
 var _mobs: Dictionary = {}
 
@@ -20,6 +22,18 @@ func _ready() -> void:
 		return
 	_mobs = parsed
 	JsonDir.merge_into(_mobs, "res://data/mobs")
+	_resolve_swings()
+
+func _resolve_swings() -> void:
+	var styles: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(SWINGS_PATH))
+	for id: String in _mobs:
+		var mob = _mobs[id]
+		if mob is Dictionary and mob.get("swing") is String:
+			if styles.has(mob.swing):
+				mob.swing = styles[mob.swing]
+			else:
+				push_error("%s: estilo de golpe desconhecido: %s" % [id, mob.swing])
+				mob.erase("swing")
 
 func get_mob(mob_id: String) -> Dictionary:
 	if not _mobs.has(mob_id):

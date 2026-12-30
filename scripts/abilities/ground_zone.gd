@@ -133,7 +133,7 @@ func _strike(enemy: Node2D, grow: float) -> int:
 	else:
 		VFX.mark_hit_dot(enemy)
 	var before := life.hp
-	life.take_damage(amount, source)
+	life.take_damage(amount, source, false, String(spell.get("impact_sound", "arcane")))
 	if life.is_dead:
 		return before
 	if spell.has("slow"):

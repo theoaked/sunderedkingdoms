@@ -24,6 +24,9 @@ class_name Enemy
 ## play_attack(dir), play_shoot(dir), play_hurt(), play_death() →
 ## signal death_finished.
 ##
+## GOLPE EM TRÊS TEMPOS: com o bloco `swing` no mobs.json, o golpe corpo a corpo
+## prepara, bate e recupera (EnemySwing). Sem o bloco, bate na hora.
+##
 ## NEUTRALIDADE: espécie com `"neutral": true` no mobs.json fica tranquila
 ## (`is_calm()`) e só passeia perto da origem. Dano de qualquer fonte provoca
 ## apenas ESTE animal, que reage ao autor. Volta a ficar tranquilo ao
@@ -108,7 +111,17 @@ var region: Dictionary = {}
 const HURT_FLASH_COLOR := Color(1, 1, 1, 1)
 const HURT_FLASH_DURATION := 0.12
 
+## Lentidão mais forte que isto é atordoamento (AbilityUtil.stun).
+const STUN_FACTOR := 0.1
+## Depois de um atordoamento, chefe com golpe preparado só fica lento por este
+## tempo (s): sem isto, atordoar em sequência o deixaria sem atacar.
+const BOSS_STUN_GRACE := 4.0
+
 const EnemyVoice := preload("res://scripts/enemies/enemy_voice.gd")
+const EnemySwing := preload("res://scripts/enemies/enemy_swing.gd")
+## null = golpe sem preparação.
+var swing: EnemySwing
+var _stun_guard := 0.0
 var _voice: EnemyVoice
 var _target: Node2D
 var _attack_cd: float = 0.0
@@ -152,6 +165,7 @@ func _ready() -> void:
 	stats.died.connect(_on_died)
 	stats.hp_changed.connect(_on_hp_changed)
 	stats.damaged.connect(_on_damaged)
+	stats.impact_received.connect(_on_impact)
 	# Aplicar config DEPOIS de conectar signals: _apply_mob_config chama
 	# stats.refresh() pra a HPBar receber os valores corretos.
 	_apply_mob_config()
@@ -188,6 +202,8 @@ func _apply_mob_config() -> void:
 	_ranged = mob.get("ranged", {})
 	_crit_chance = float(mob.get("crit_chance", 0.0))
 	_on_hit = mob.get("on_hit", [])
+	if mob.has("swing"):
+		swing = EnemySwing.new(self, mob["swing"])
 	stats.defense = int(round(float(mob.get("defense", 0)) * sqrt(ratio)))
 	stats.level = level
 	var max_hp_base := int(mob.get("max_hp", 0))
@@ -275,6 +291,7 @@ func _physics_process(delta: float) -> void:
 		velocity = Vector2.ZERO
 		return
 	_attack_cd = maxf(0.0, _attack_cd - delta)
+	_stun_guard = maxf(0.0, _stun_guard - delta)
 	_repath_wait = maxf(0.0, _repath_wait - delta)
 	_wander_wait = maxf(0.0, _wander_wait - delta)
 	if _slow_time > 0.0:
@@ -287,7 +304,9 @@ func _physics_process(delta: float) -> void:
 	if left >= 0.0:
 		_steps_since_path += 1
 		stepped.emit(_mover.cell)
-	if not _mover.moving:
+	if swing and swing.busy():
+		swing.tick(delta)
+	elif not _mover.moving:
 		_think(maxf(left, 0.0))
 	velocity = _mover.velocity()
 	_visual_call("set_motion", [velocity])
@@ -330,6 +349,16 @@ func provoke(source: Node) -> void:
 		_provoked = true
 		_voice.play(global_position, EnemyVoice.Cue.ALERT)
 	_engaged = true
+
+func is_slowed() -> bool:
+	return _slow_factor < 1.0
+
+## Passo do golpe leve (EnemySwing).
+func lunge(d: Vector2i, px_speed: float) -> bool:
+	return _mover.try_step(d, px_speed)
+
+func is_stunned() -> bool:
+	return _slow_time > 0.0 and _slow_factor <= STUN_FACTOR
 
 func calm_down() -> void:
 	_provoked = false
@@ -427,10 +456,14 @@ var _engaged := false
 
 func disengage() -> void:
 	_engaged = false
+	if swing:
+		swing.cancel()
 
 func _try_attack(to_target: Vector2) -> void:
 	if _attack_cd > 0.0:
 		_visual_call("face", [to_target])
+		return
+	if swing and is_stunned():
 		return
 	_attack_cd = attack_cooldown
 	_voice.play(global_position, EnemyVoice.Cue.ATTACK)
@@ -443,12 +476,28 @@ func _try_attack(to_target: Vector2) -> void:
 		GameAudio.at(shot, global_position, -6, .86)
 		_visual_call("play_shoot", [to_target])
 		_shoot(to_target)
+	elif swing:
+		swing.start(_target)
 	else:
 		GameAudio.at(_voice.melee_sound(), global_position, -7, .84)
 		_visual_call("play_attack", [to_target])
 		melee_fx.play(to_target)
 		if _target.has_node("Stats"):
 			strike(_target, attack_damage)
+
+## O golpe preparado saiu (EnemySwing) e pegou `victims` (vazio = errou).
+func swing_hit(aim: Vector2, victims: Array[Node2D], power: float, heavy: bool) -> void:
+	GameAudio.at("heavy" if heavy else _voice.melee_sound(), global_position, -4 if heavy else -7, .84)
+	_visual_call("play_swing", [aim, heavy])
+	melee_fx.play(aim)
+	if heavy:
+		VFX.screen_shake(2.0, 0.15)
+	var hit := false
+	for victim in victims:
+		if victim.has_node("Stats"):
+			hit = hit or (victim.is_in_group("player") and not victim.get_node("Stats").invulnerable)
+			strike(victim, roundi(attack_damage * power))
+	EventBus.enemy_swung.emit(self, heavy, hit)
 
 ## Golpe ou projétil deste mob: sorteia o crítico e, se tirou vida, aplica os
 ## efeitos do `on_hit` (veneno, lentidão... — ver Ailments).
@@ -565,6 +614,8 @@ func return_tick(delta: float, home: Vector2i, speed_mult: float) -> bool:
 ## Teleporta para o tile livre mais próximo de `pos` (leash travado etc.).
 func grid_teleport(pos: Vector2) -> void:
 	_path.clear()
+	if swing:
+		swing.cancel()
 	_mover.teleport(pos)
 	velocity = Vector2.ZERO
 	_visual_call("set_motion", [velocity])
@@ -600,14 +651,23 @@ func _shoot(to_target: Vector2) -> void:
 ## Lentidão temporária (chamada pelo Projectile de ice_lance). Se já está
 ## lento, mantém o efeito mais forte e renova a duração.
 func apply_slow(factor: float, duration: float) -> void:
+	if swing and rank == "boss" and factor <= STUN_FACTOR:
+		if _stun_guard > 0.0:
+			factor = 0.3
+		else:
+			_stun_guard = duration + BOSS_STUN_GRACE
 	_slow_factor = minf(_slow_factor, clampf(factor, 0.05, 1.0))
 	_slow_time = maxf(_slow_time, duration)
+	if swing and is_stunned() and swing.is_winding_up():
+		swing.cancel()
+
+func _on_impact(kind: String) -> void:
+	GameAudio.impact(_voice.impact_material(), kind, global_position)
 
 ## O Visual já escuta Stats.damaged e chama play_hurt sozinho; aqui só o
 ## flash do placeholder (Body) quando não há Visual/arte.
 func _on_damaged(_amount: int, source: Node) -> void:
 	provoke(source)
-	GameAudio.at("hit", global_position, -3)
 	if body == null or not body.visible:
 		return
 	if _hurt_tween:
@@ -625,6 +685,8 @@ func _on_died() -> void:
 	if _dying:
 		return
 	_dying = true
+	if swing:
+		swing.cancel()
 	_voice.play(global_position, EnemyVoice.Cue.DEATH)
 	# Rola o loot ANTES do enemy_killed: `only_during_quest` precisa ver a
 	# quest ainda ativa (o abate pode completá-la).

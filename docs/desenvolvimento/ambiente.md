@@ -63,7 +63,12 @@ Com ele ligado:
 Com `enabled` em `false`, esse submenu some, e com ele o ajuste de XP e a troca de nome.
 Partidas novas começam sem ouro ou pontos extras. O que você conceder entra no save.
 
-> ⚠️ **Antes de distribuir o jogo, troque para `"enabled": false`.**
+O **registro de luta** grava uma linha por combate em `lutas.csv`, ao lado do save: duração, golpes
+levados e evitados, esquivas, habilidades e poções. Serve para comparar antes e depois de mexer no
+combate.
+
+O jogo exportado ignora `enabled`: os recursos de teste só aparecem se ele for aberto com
+`-- --test-mode`.
 
 ## Exportar
 

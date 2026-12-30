@@ -135,6 +135,12 @@ func _check_view(options: Node) -> void:
 	options.view = 100
 	options.save_preferences()
 	_check(is_equal_approx(cam.zoom.x, 4.0 / 3.0), "volta ao normal")
+	_check(options.impact, "tremor e pausa começam ligados")
+	await _click("Impact")
+	options.impact = true
+	options.load_preferences()
+	_check(not options.impact, "tremor e pausa desligados persistem")
+	await _click("Impact")
 	_check(not options.click_move, "andar com o mouse começa desligado")
 	await _click("ClickMove")
 	options.click_move = false

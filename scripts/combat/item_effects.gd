@@ -49,6 +49,7 @@ static var ELEMENTS := Lang.dict({
 ## v9 (T1): efeitos temporários/passivos das habilidades (encantamento de
 ## arma, sangramento/veneno de passivos) somados aos dos itens equipados.
 const AbilityEffects := preload("res://scripts/abilities/ability_effects.gd")
+const Dodge := preload("res://scripts/player/dodge.gd")
 const COLOR_PASSIVE := "#1f4f9a"
 ## Intervalo dos tiques de queimadura/veneno (s).
 const BURN_TICK := 1.0
@@ -183,14 +184,14 @@ static func deal_hit(attacker: Node, target: Node, damage: int, hit := {}) -> in
 	if gear:
 		hit = hit.duplicate()
 		hit.crit = hit.get("crit", (src.get_node("Stats") as Stats).last_hit_crit)
-		damage = gear.before_hit(target, damage, hit)
+		damage = Dodge.boost(src, gear.before_hit(target, damage, hit))
 	var el := elemental(effects)
 	var element := String(el["element"])
 	var total := damage + int(round(damage * float(el["pct"]))) + int(el["flat"])
 	if not element.is_empty():
 		VFX.mark_hit_element(target, element)
 	var before := tstats.hp
-	tstats.take_damage(total, src)
+	tstats.take_damage(total, src, false, String(hit.get("impact", element)))
 	var dealt := before - tstats.hp
 	if gear:
 		hit.killed = tstats.is_dead
@@ -271,7 +272,7 @@ static func _chain(src: Node, from: Node, element: String, damage: int, pct: flo
 		VFX.spawn("chain_bolt", prev, {"to": n.global_position, "color": element_color(element)})
 		VFX.mark_hit_element(n, element)
 		VFX.mark_hit_crit(n, false)
-		(n.get_node("Stats") as Stats).take_damage(amount, src)
+		(n.get_node("Stats") as Stats).take_damage(amount, src, false, element)
 		prev = n.global_position
 
 # --- Texto (tooltip) ---------------------------------------------------------------
@@ -360,4 +361,4 @@ class Burn extends Node:
 		VFX.mark_hit_element(get_parent(), element)
 		VFX.mark_hit_crit(get_parent(), false)
 		VFX.mark_hit_dot(get_parent())
-		st.take_damage(amount, null)
+		st.take_damage(amount, null, false, element)

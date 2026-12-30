@@ -45,7 +45,7 @@ static func cast(caster: Node, spell: Dictionary, stats: Stats, dir: Vector2, ta
 				var front: Array[Vector2i] = [end_cell + step]
 				var hit_any := false
 				for e in U.enemies_in_cells(caster.get_tree(), front):
-					U.hit(caster, stats, e, U.damage(caster, spell, stats))
+					U.hit(caster, stats, e, U.damage(caster, spell, stats), spell)
 					U.stun(e, float(spell.get("stun", 1.0)))
 					hit_any = true
 				if hit_any:
@@ -63,7 +63,7 @@ static func cast(caster: Node, spell: Dictionary, stats: Stats, dir: Vector2, ta
 			var radius := float(spell.get("radius", 48.0))
 			var center := Grid.cell_to_world(end_cell)
 			for e in U.enemies_in_radius(caster.get_tree(), center, radius):
-				U.hit(caster, stats, e, U.damage(caster, spell, stats))
+				U.hit(caster, stats, e, U.damage(caster, spell, stats), spell)
 				var sl: Dictionary = spell.get("slow", {})
 				if not sl.is_empty():
 					U.slow(e, float(sl.get("factor", 0.5)), float(sl.get("duration", 2.0)))

@@ -35,6 +35,7 @@ static func cast(caster: Node, spell: Dictionary, stats: Stats, dir: Vector2, ta
 			off = spread * (float(i) / float(count - 1) - 0.5)
 		var proj := PROJECTILE_SCENE.instantiate() as Projectile
 		proj.vfx = spell.get("vfx", {})
+		proj.impact_sound = String(spell.get("impact_sound", "bow"))
 		proj.fx_id = String(spell.get("fx", "arrow_shot"))
 		proj.crit = false
 		var dmg := U.damage(caster, spell, stats)
@@ -62,7 +63,7 @@ static func _impact(caster: Node, spell: Dictionary, stats: Stats, center: Vecto
 	if serial != VFX.map_serial() or not is_instance_valid(caster) or not caster.is_inside_tree() or stats.is_dead:
 		return
 	for e in U.enemies_in_radius(caster.get_tree(), center, radius):
-		U.hit(caster, stats, e, U.damage(caster, spell, stats))
+		U.hit(caster, stats, e, U.damage(caster, spell, stats), spell)
 		var sl: Dictionary = spell.get("slow", {})
 		if not sl.is_empty():
 			U.slow(e, float(sl.get("factor", 0.6)), float(sl.get("duration", 1.5)))

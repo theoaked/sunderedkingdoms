@@ -8,13 +8,13 @@ const DUNGEONS := {
 	"dg_wyrm":"glacier", "dg_abismo":"abyss", "dg_coracao":"abyss"
 }
 const SPELLS := {
-	"swing": "melee_strike warrior_riposte warrior_execution assassin_backstab assassin_hemorrhage split_edge axe_storm pilfer_blade gloom_fangs blood_moon steel_gale blade_circle dagger_fan",
+	"swing": "melee_strike warrior_pierce assassin_pierce warrior_riposte warrior_execution assassin_backstab assassin_hemorrhage split_edge axe_storm pilfer_blade gloom_fangs blood_moon steel_gale blade_circle dagger_fan",
 	"fist": "punch monk_flurry monk_counter_palm still_palm lotus_kick ki_wave fist_mandala",
 	"bow": "arrow_basic arrow_shot",
 	"volley": "triple_shot arrow_rain archer_multishot archer_arrow_rain winter_fan burning_field",
 	"arcane": "magic_bolt arcane_strike spectral_blades spellblade mimic runic_forge astral_well arcane_burst rune_orbit star_shards",
 	"fire": "fire_bolt fire_form warrior_flame_blade hellhound_form ember_seal cinder_split forge_guard flame_wave sea_of_flames",
-	"wind": "wind_spark whirlwind warrior_charge barbarian_whirl monk_wind_step warrior_roll archer_roll assassin_roll knight_dash barbarian_dash thief_dash meteor ancestral_tornado",
+	"wind": "wind_spark whirlwind warrior_charge barbarian_whirl monk_wind_step archer_roll knight_dash barbarian_dash thief_dash meteor ancestral_tornado",
 	"heal": "heal_self great_heal healing_circle renew blessing paladin_consecrate oasis life_tree sanctum radiant_wave garden_of_light solar_pillar",
 	"ward": "holy_arrow arcane_shield mana_shield guardian_aura paladin_divine_shield paladin_devotion_aura dawn_edge star_light",
 	"earth": "ground_slam barbarian_leap paladin_hammer treant_form elder_root_form rupture_ground root_circle shield_quake iron_march earth_rift raging_ground thorn_eruption bramble_grove",
@@ -164,28 +164,67 @@ func _play(id: String, bus: StringName, db: float, pitch: float) -> void:
 			voice.play()
 			return
 
-func at(id: String, pos: Vector2, db := 0.0, pitch := 1.0) -> void:
+func _impact_attack(kind: String) -> String:
+	match kind:
+		"dagger", "spear", "assassin_backstab", "dagger_fan", "thief_caltrops": return "pierce"
+		"sword", "longsword", "katana", "spectral_blades": return "blade"
+		"axe", "greataxe", "axe_storm": return "chop"
+		"mace", "warhammer", "shield", "heavy_shield", "paladin_hammer", "dawn_hammers": return "blunt"
+		"winter_fan": return "ice"
+		"burning_field", "brimstone_rain", "meteor": return "fire"
+		"splinter_arrow": return "arrow"
+		"holy", "light": return "holy"
+		"dark": return "shadow"
+		"": return ""
+	var family := String(_casts.get(kind, kind))
+	match family:
+		"swing": return "blade"
+		"bow", "volley": return "arrow"
+		"curse", "shadow": return "shadow"
+		"heal", "ward": return "holy"
+		"metal", "meteor": return "blunt"
+		"fist", "fire", "ice", "lightning", "wind", "earth", "poison": return family
+	return "arcane"
+
+func impact(material: String, kind: String, pos: Vector2) -> void:
+	# Uma combinação por rajada, mesmo quando uma área atinge vários alvos.
+	if not _audible(pos) or not _allow("impact", 55):
+		return
+	# O chocalho compete com o balanço, o aço e a voz do esqueleto.
+	_play_at("impact_" + material, pos, 2.0 if material == "bone" else -5.0, 1.0, true)
+	var attack := _impact_attack(kind)
+	if not attack.is_empty():
+		_play_at("impact_" + attack, pos, -6.0, 1.0, true)
+
+func _audible(pos: Vector2) -> bool:
 	if not playback_enabled:
-		return
+		return false
 	var player := get_tree().get_first_node_in_group("player") as Node2D
-	if not player or pos.distance_squared_to(player.global_position) > 500*500:
-		return
-	if not _allow("at_" + id, 82):
-		return
+	return player != null and pos.distance_squared_to(player.global_position) <= 500*500
+
+func at(id: String, pos: Vector2, db := 0.0, pitch := 1.0) -> void:
+	if _audible(pos) and _allow("at_" + id, 82):
+		_play_at(id, pos, db, pitch)
+
+func _play_at(id: String, pos: Vector2, db: float, pitch: float, priority := false) -> void:
 	# Alterna as fontes para não reaproveitar a posição do último bloco
 	# de áudio quando dois sons vêm de lados opostos do jogador.
+	var index := _next_spatial
 	for i in _spatial.size():
-		var index := (_next_spatial + i) % _spatial.size()
-		var voice := _spatial[index]
-		if not voice.playing:
-			_next_spatial = (index + 1) % _spatial.size()
-			voice.global_position = pos
-			voice.reset_physics_interpolation()
-			voice.stream = _clip(id)
-			voice.volume_db = db
-			voice.pitch_scale = pitch * _rng.randf_range(.86, 1.12)
-			voice.play()
-			return
+		if not _spatial[index].playing:
+			break
+		index = (index + 1) % _spatial.size()
+	# Em combate lotado, substitui a fonte mais antiga para preservar o acerto.
+	var voice := _spatial[index]
+	if voice.playing and not priority:
+		return
+	_next_spatial = (index + 1) % _spatial.size()
+	voice.global_position = pos
+	voice.reset_physics_interpolation()
+	voice.stream = _clip(id)
+	voice.volume_db = db
+	voice.pitch_scale = pitch * _rng.randf_range(.86, 1.12)
+	voice.play()
 
 # Segunda camada curta de foley, com a identidade original por baixo.
 const DETAILS := {

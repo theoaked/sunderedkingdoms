@@ -145,7 +145,7 @@ func _check_data() -> void:
 	print("=== dados")
 	var sdb := _g("SpellDB")
 	var ps := _g("PerkSystem")
-	var want := {"warrior_roll": "roll", "archer_roll": "roll", "assassin_roll": "roll", "monk_wind_step": "roll",
+	var want := {"archer_roll": "roll", "monk_wind_step": "roll",
 		"knight_dash": "dash", "barbarian_dash": "dash", "thief_dash": "dash"}
 	for sid in want:
 		var sp: Dictionary = sdb.get_spell(sid)

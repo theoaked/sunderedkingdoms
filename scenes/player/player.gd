@@ -72,6 +72,7 @@ const AbilityUtil := preload("res://scripts/abilities/ability_util.gd")
 ## v14: Soco (ataque padrão básico, dano dos punhos — ver punch.gd).
 const Punch := preload("res://scripts/combat/punch.gd")
 const ClickMove := preload("res://scripts/player/click_move.gd")
+const Dodge := preload("res://scripts/player/dodge.gd")
 
 const UI_SCENES := {
 	"LootPanel": "res://scenes/ui/loot_panel.tscn",
@@ -96,6 +97,11 @@ const UNARMED_BONUS := 3
 @onready var equipment: Equipment = $Equipment
 @onready var melee_fx: Node2D = $MeleeFX
 var _attack_cd: float = 0.0
+## Ataque pedido durante a esquiva perfeita: sai quando ela acaba.
+var _follow_queued := false
+var _combo_step := 0
+var _combo_left := 0.0
+var _combo_key := ""
 ## v11 — dual wield: o próximo golpe é da mão oposta? / mão do último golpe
 ## ("main" | "off"; testes e visual).
 var _off_hand_next := false
@@ -139,6 +145,8 @@ var triggers: ItemTriggers
 var recall: Recall
 ## Andar com o mouse (opção, desligada por padrão).
 var click_move: ClickMove
+## Esquiva de todo personagem (ação `dodge`).
+var dodge: Dodge
 
 func _ready() -> void:
 	add_to_group("player")
@@ -161,11 +169,17 @@ func _ready() -> void:
 	riding = Riding.new()
 	riding.name = "Riding"
 	add_child(riding)
+	riding.toggled.connect(func(_mounted): _combo_left = 0.0)
 	recall = Recall.new()
 	recall.name = "Recall"
 	add_child(recall)
 	click_move = ClickMove.new(self)
 	add_child(click_move)
+	dodge = Dodge.new()
+	dodge.name = "Dodge"
+	add_child(dodge)
+	if DebugMode.enabled():
+		add_child(preload("res://scripts/combat/fight_log.gd").new())
 	call_deferred("_spawn_ui")
 	# O que os inimigos põem no jogador e os efeitos condicionais dos itens.
 	ailments = Ailments.new()
@@ -211,10 +225,15 @@ func _spawn_ui() -> void:
 
 func _physics_process(delta: float) -> void:
 	_attack_cd = maxf(0.0, _attack_cd - delta)
+	_combo_left = maxf(0.0, _combo_left - delta)
 	_update_target_lock()
 	_grid_move(delta)
 	_visual_call("set_motion", [velocity])
 	var hunting := _mouse_walks() and click_move.tick(delta)
+	if _follow_queued and not is_dashing():
+		_follow_queued = false
+		_primary_attack()
+		return
 	if _suppress_attack:
 		if not Input.is_action_pressed("attack"):
 			_suppress_attack = false
@@ -286,11 +305,12 @@ func _grid_move(delta: float) -> void:
 
 ## Começa um dash (ou rolamento, `roll`) de até `tiles` tiles a
 ## `tiles_per_s`, na direção em que o jogador está andando (parado: para
-## onde está virado). Para antes de parede/criatura. false = nem 1 tile livre.
-func start_dash(tiles: int, tiles_per_s: float, roll: bool) -> bool:
+## onde está virado) ou em `dir`. Para antes de parede/criatura. false = nem
+## 1 tile livre.
+func start_dash(tiles: int, tiles_per_s: float, roll: bool, dir := Vector2i.ZERO) -> bool:
 	if is_dashing() or tiles <= 0 or riding.is_mounted() or not ailments.can_move():
 		return false
-	var d := get_input_dir()
+	var d := dir if dir != Vector2i.ZERO else get_input_dir()
 	if d == Vector2i.ZERO and _mouse_walks():
 		d = Grid.move_dir(mouse_world_position() - global_position)
 	if d == Vector2i.ZERO:
@@ -308,6 +328,8 @@ func start_dash(tiles: int, tiles_per_s: float, roll: bool) -> bool:
 	_dash_dur = tiles / tiles_per_s * (Grid.DIAGONAL_COST if (d.x != 0 and d.y != 0) else 1.0)
 	if roll:
 		stats.invulnerable = true
+		_combo_left = 0.0
+		_visual_call("begin_evade", [Vector2(d).normalized()])
 	_visual_call("face", [Vector2(d)])
 	return true
 
@@ -335,35 +357,15 @@ func _dash_tick(delta: float, left: float) -> void:
 		_mover.tick(left)
 	_update_roll_visual()
 
-## Rolamento: o visual dá uma volta inteira em torno do centro do corpo.
+## A pose acompanha o passo, inclusive em diagonais e em câmera lenta.
 func _update_roll_visual() -> void:
-	if not _dash_roll:
-		return
-	var vis := get_node_or_null("Visual") as Node2D
-	if vis == null:
-		return
-	if not vis.has_meta("roll_base"):
-		vis.set_meta("roll_base", vis.position)
-		var top := float(vis.call("visual_top")) if vis.has_method("visual_top") else NAN
-		vis.set_meta("roll_h", 24.0 if is_nan(top) else clampf(absf(top - vis.position.y) * 0.5, 8.0, 40.0))
-	var base: Vector2 = vis.get_meta("roll_base")
-	var h: float = vis.get_meta("roll_h", 24.0)
-	var t := clampf(_dash_time / maxf(_dash_dur, 0.05), 0.0, 1.0)
-	var rot := t * TAU * (1.0 if _dash_dir.x >= 0 else -1.0)
-	var pivot := Vector2(0, -h)
-	vis.rotation = rot
-	vis.position = base + pivot - pivot.rotated(rot)
+	if _dash_roll:
+		_visual_call("advance_evade", [clampf(_dash_time / _dash_dur, 0.0, 1.0)])
 
 func _end_dash() -> void:
 	if _dash_roll:
 		stats.invulnerable = false
-		var vis := get_node_or_null("Visual") as Node2D
-		if vis:
-			vis.rotation = 0.0
-			if vis.has_meta("roll_base"):
-				vis.position = vis.get_meta("roll_base")
-				vis.remove_meta("roll_base")
-				vis.remove_meta("roll_h")
+		_visual_call("end_evade")
 	var roll := _dash_roll
 	_dash_dir = Vector2i.ZERO
 	_dash_left = 0
@@ -441,6 +443,10 @@ func _unhandled_input(event: InputEvent) -> void:
 		return
 	if event.is_action_pressed("mount") and not event.is_echo():
 		riding.toggle()
+		get_viewport().set_input_as_handled()
+		return
+	if event.is_action_pressed("dodge") and not event.is_echo():
+		dodge.start()
 		get_viewport().set_input_as_handled()
 		return
 	if event.is_action_pressed("recall") and not event.is_echo():
@@ -634,6 +640,8 @@ func _on_screen(n: Node2D) -> bool:
 func _primary_attack() -> void:
 	if Riding.blocks(self) or Ailments.blocks(self):
 		return
+	if _follow_perfect():
+		return
 	if spell_caster.primary_is_melee():
 		if _attack_cd <= 0.0:
 			if Punch.is_punch(spell_caster.get_primary()):
@@ -642,6 +650,35 @@ func _primary_attack() -> void:
 				_try_attack()
 	else:
 		spell_caster.cast_primary()
+
+## Depois da esquiva perfeita, o golpe padrão vira o que atravessa, para quem
+## o liberou (pierce.gd). true = nada mais a fazer agora.
+func _follow_perfect() -> bool:
+	if spell_caster.follow_up().is_empty():
+		return false
+	if is_dashing():
+		# Espera o fim da esquiva: cortar antes acabaria com a invencibilidade.
+		_follow_queued = true
+		return true
+	var prey := click_move.prey()
+	if not spell_caster.cast_follow_up():
+		return false
+	_attack_cd = float(equipment.melee_profile()["cooldown"])
+	# Mudar de lugar cancela a caçada com o mouse: retoma.
+	if prey and not _is_dead(prey):
+		click_move.chase(prey)
+	return true
+
+## Só avança depois do custo pago. A janela extra começa no fim da recarga.
+func link_basic(id: String, cd: float, dir: Vector2) -> int:
+	var key := id + "/" + equipment.get_item("weapon") + "/" + equipment.get_item("shield")
+	_combo_step = _combo_step % 4 + 1 if _combo_left > 0.0 and key == _combo_key else 1
+	_combo_left = cd + 0.30
+	_combo_key = key
+	_visual_call("link_basic", [_combo_step, cd, dir, id == "punch"])
+	if _combo_step == 4:
+		GameAudio.play_fx("combo_finish", -1.5)
+	return _combo_step
 
 func _try_attack() -> void:
 	# v11: recarga, dano por golpe, crítico, alcance e atordoar vêm do tipo
@@ -670,13 +707,13 @@ func _try_attack() -> void:
 	# v14 (W): no dual wield o golpe tem animação própria por mão (a da
 	# oposta espelha/troca as facas — CharacterVisual "Dual wield"), cabe na
 	# recarga e o arco do MeleeFX sai do lado da mão que golpeia.
-	if bool(prof["dual"]):
-		melee_fx.play(dir, -1 if hand == "main" else 1)
-		_visual_call("play_attack", [dir, hand, cd])
-	else:
-		melee_fx.play(dir)
-		_visual_call("play_attack", [dir])
-	var strike_id := "punch" if equipment.melee_skill() == "unarmed" else "melee_strike"
+	var dual := bool(prof["dual"])
+	_visual_call("play_attack", [dir, hand if dual else "", cd])
+	var bare := equipment.melee_skill() == "unarmed"
+	var strike_id := "punch" if bare else "melee_strike"
+	var step := link_basic(strike_id, cd, dir)
+	var from_right := hand == "main" if dual else step % 2 == 1
+	melee_fx.play(dir, -1 if from_right else 1, step, cd, bare)
 	VFX.release(strike_id, SpellDB.get_spell(strike_id), self, dir, -1.0 if hand == "off" else 1.0)
 	GameAudio.cast_detail(strike_id, self)
 	var hit_any := false
@@ -689,7 +726,9 @@ func _try_attack() -> void:
 			var dmg := stats.compute_damage(melee_base_damage(hand), "melee", true, equipment.melee_skill(),
 				float(prof["crit_chance"]), float(prof["crit_mult"]))
 			# v7: efeitos dos itens equipados (lendários) — ver ItemEffects.
-			ItemEffects.deal_hit(self, body, dmg, {"crit_chance": float(prof["crit_chance"]), "crit_mult": float(prof["crit_mult"])})
+			var weapon := WeaponTypes.of_item(equipment.offhand_weapon()) if hand == "off" else String(prof["type"])
+			ItemEffects.deal_hit(self, body, dmg, {"impact": weapon if not weapon.is_empty() else "fist",
+				"crit_chance": float(prof["crit_chance"]), "crit_mult": float(prof["crit_mult"])})
 			hit_any = true
 			# v11: martelo de batalha — chance de atordoar.
 			var stun_chance := float(prof["stun_chance"])
@@ -709,8 +748,9 @@ func _try_punch() -> void:
 	last_attack_hand = "main"
 	GameAudio.play_fx("fist")
 	var dir := get_aim_direction()
-	melee_fx.play(dir)
 	_visual_call("play_attack", [dir])
+	var step := link_basic("punch", cd, dir)
+	melee_fx.play(dir, -1 if step % 2 == 1 else 1, step, cd, true)
 	VFX.release("punch", SpellDB.get_spell("punch"), self, dir)
 	GameAudio.cast_detail("punch", self)
 	var cells := melee_cells(dir, 1)
@@ -718,7 +758,7 @@ func _try_punch() -> void:
 		if not (body is Node2D) or not body.has_node("Stats"):
 			continue
 		if Grid.cell_of(body) in cells:
-			ItemEffects.deal_hit(self, body, Punch.damage(self, stats, true))
+			ItemEffects.deal_hit(self, body, Punch.damage(self, stats, true), {"impact": "fist"})
 
 ## Dano base do golpe corpo a corpo (antes da skill): (base + ataque da arma)
 ## × fator do tipo (sem arma: + UNARMED_BONUS, fator 1). A skill é a da arma
@@ -786,6 +826,7 @@ func apply_class(class_id: String) -> void:
 	melee_damage = int(def.get("melee_damage", melee_damage))
 	# Ataque padrão volta pro padrão (o load do save restaura depois).
 	spell_caster.primary = ""
+	spell_caster.counter = ""
 	release_target_lock()
 	attack_stamina_cost = float(def.get("attack_stamina_cost", attack_stamina_cost))
 	var loadout_raw: Array = def.get("loadout", [])
@@ -909,6 +950,7 @@ func _on_leveled_up(new_level: int) -> void:
 ## Cai e espera a tela de morte (scenes/ui/death_screen.gd), que pausa o jogo
 ## e chama `revive_at`. Sem a tela (cena de teste solta), revive na hora.
 func _on_died() -> void:
+	_combo_left = 0.0
 	click_move.cancel()
 	release_target_lock()
 	if is_dashing():
@@ -944,6 +986,7 @@ func revive_at(pos: Vector2) -> void:
 			n.queue_free()
 	ailments.clear()
 	triggers.clear()
+	dodge.reset()
 	stats.clear_negative_effects()
 	stats.restore_full()
 	_stand_up()

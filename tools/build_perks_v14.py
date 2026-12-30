@@ -60,7 +60,7 @@ SCALING = {
 }
 ## Tipo de cada ativa (padrão "dmg").
 ACTIVE_KIND = {
-	"warrior_roll": "move", "archer_roll": "move", "assassin_roll": "move", "knight_dash": "move",
+	"archer_roll": "move", "knight_dash": "move",
 	"barbarian_dash": "move", "thief_dash": "move", "monk_wind_step": "move", "assassin_shadow_step": "move",
 	"warrior_flame_blade": "buff", "warrior_riposte": "dmg", "knight_taunt": "buff", "knight_shield_wall": "buff",
 	"paladin_consecrate": "buff", "paladin_devotion_aura": "buff", "paladin_divine_shield": "buff",
@@ -169,7 +169,7 @@ TREES["warrior"] = {
 		A("warrior_charge"),
 		N("warrior_drill", "Exercícios de Esgrima", {"melee_damage_pct": 0.02, "max_stamina": 4}, 4, "Golpes mais firmes e fôlego para a luta."),
 		N("warrior_footwork", "Trabalho de Pés", {"move_speed_pct": 0.01, "stamina_regen": 0.4, "hp_regen": 0.3}, 4, "Pés leves no campo de batalha."),
-		A("warrior_roll"),
+		A("warrior_pierce"),
 		N("warrior_tough_hide", "Couro Curtido", {"max_hp": 12, "defense": 1}, 4, "Calos de cem batalhas."),
 		N("warrior_keen_edge", "Brecha na Guarda", {"crit_chance": 0.008}, 5, "Você reconhece brechas na guarda inimiga em pleno movimento."),
 		A("warrior_flame_blade"),
@@ -393,7 +393,7 @@ TREES["assassin"] = {
 		A("assassin_backstab"),
 		N("assassin_poised", "Pronto para Matar", {"melee_damage_pct": 0.015}, 4, "Sempre no ponto."),
 		N("assassin_silent", "Silêncio", {"move_speed_pct": 0.01, "stealth_speed_pct": 0.04}, 4, "Sem um ruído."),
-		A("assassin_roll"),
+		A("assassin_pierce"),
 		O("assassin_serrated", {"bleed_chance": 0.05}, 5, "Lâmina serrilhada: chance de sangrar."),
 		N("assassin_anatomy", "Flanco Exposto", {"backstab_pct": 0.1}, 4, "Você sabe onde golpear ao passar para as costas do alvo."),
 		A("assassin_hemorrhage"),

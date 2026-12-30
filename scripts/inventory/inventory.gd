@@ -346,6 +346,8 @@ func use_item(index: int) -> bool:
 		var gear := ItemTriggers.of(get_parent())
 		if gear and item_data.get("type") == "potion":
 			gear.on_potion(effect)
+	if item_data.get("type") == "potion":
+		EventBus.potion_drunk.emit(String(slot["item_id"]))
 	slot["count"] -= 1
 	GameAudio.play_fx("potion", -4)
 	if slot["count"] <= 0:

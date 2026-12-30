@@ -381,6 +381,14 @@ func _check_movement() -> void:
 	_check(_g("Grid").cell_distance(cs, ec) == 1 and cs.x > ec.x, "Passo Sombrio: nas costas do mob (%s vs %s)" % [cs, ec])
 	_check(p.has_meta("v9_backstab") and _stats().get_mod("crit_chance") >= 0.25, "Passo Sombrio: marca golpe pelas costas + crítico")
 	await _shot("t1_shadow_step.png")
+	# Os que atravessam (sem esquiva perfeita: golpe comum; o resto em check_pierce).
+	for id: String in ["warrior_pierce", "assassin_pierce"]:
+		await _reset_spot()
+		var e4 := await _mob(Vector2(32, 0))
+		var h4 := _hp(e4)
+		_cast(id, e4)
+		await _wait(2)
+		_check(_hp(e4) < h4, "%s: golpe à frente" % id)
 
 # --- golpes ------------------------------------------------------------------------
 

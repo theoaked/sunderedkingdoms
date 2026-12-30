@@ -274,6 +274,7 @@ var _hint_label: Label
 var _slots_row: HBoxContainer
 var _extra_row: HBoxContainer
 var _primary_button: Button
+var _counter_button: Button
 var _close_button: Button
 var _menu: Node = null
 
@@ -818,6 +819,14 @@ func _build() -> void:
 		if picker:
 			picker.open_picker())
 	bar.add_child(_tile_section(Lang.t("Ataque padrão"), _primary_button))
+	bar.add_child(VSeparator.new())
+	# O que o golpe padrão faz depois da esquiva perfeita.
+	_counter_button = _make_tile("CounterTile")
+	_counter_button.pressed.connect(func():
+		var picker := get_tree().get_first_node_in_group("attack_picker")
+		if picker:
+			picker.open_picker(true))
+	bar.add_child(_tile_section(Lang.t("Contragolpe"), _counter_button))
 	bar.add_child(VSeparator.new())
 	_slots_row = HBoxContainer.new()
 	_slots_row.add_theme_constant_override("separation", 4)
@@ -1930,6 +1939,10 @@ func _refresh_loadout() -> void:
 	var prim_name := String(SpellDB.get_spell(prim).get("name", prim))
 	_set_tile(_primary_button, InputHints.hint("attack"), prim, prim_name)
 	_primary_button.tooltip_text = Lang.t("Ataque: %s\nAtaque padrão (%s). Aperte para trocar.") % [prim_name, InputHints.hint("attack")]
+	var counter := caster.get_counter()
+	var counter_name := prim_name if counter.is_empty() else String(SpellDB.get_spell(counter).get("name", counter))
+	_set_tile(_counter_button, Lang.t("pós-esquiva"), prim if counter.is_empty() else counter, counter_name)
+	_counter_button.tooltip_text = Lang.t("Contragolpe: %s\nÉ o que o ataque padrão corpo a corpo solta depois de uma esquiva perfeita. Aperte para trocar.") % counter_name
 	for i in _slots_row.get_child_count():
 		var b: Button = _slots_row.get_child(i)
 		var sid := caster.get_spell_id(i)
