@@ -6,8 +6,8 @@ são os da época. Para o estado atual, volte à [documentação](../README.md).
 - [Devlog](devlog.md): o que mudou em cada rodada e por quê. É o único que continua
   recebendo entradas.
 - [Decisões e porquês](decisoes.md): o resumo dos roadmaps e planos já cumpridos.
-- Notas das versões, prontas para colar na release: [v9.2.0](release_v9.2.0.md) e
-  [v9.1.0](release_v9.1.0.md).
+- Notas das versões, prontas para colar na release: [v10](release_v10.md) e [v9.1.0](release_v9.1.0.md). A
+  [v9.2.0](release_v9.2.0.md) não foi publicada: tudo dela entrou na v10.
 
 Ao ler um registro antigo:
 
