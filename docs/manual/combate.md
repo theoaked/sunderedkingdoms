@@ -18,8 +18,8 @@ O mapa é uma grade de tiles de 32 px. Você e as criaturas andam de centro em c
 ### Vigor, mana e ritmo
 
 - Todo golpe básico gasta vigor. Segurar o botão esvazia a barra em qualquer nível.
-- **A Faísca do Vento conjura por 0,3 s** antes de sair, e você anda a 40% da velocidade enquanto isso. Ela vai para onde
-  você mira no disparo. Esquivar ou usar uma técnica interrompe; levar um golpe, não.
+- **A Faísca do Vento e a Flecha Simples levam 0,3 s** para sair, e você anda a 40% da velocidade enquanto isso. Elas vão
+  para onde você mira no disparo. Esquivar ou usar uma técnica interrompe; levar um golpe, não.
 - **Quem é atingido de longe corre** até você, se lutar de perto. Chefes não correm.
 - **Sem vigor o básico ainda sai**, com metade da força.
 - **Acertar uma técnica de vigor devolve** 8 + 8% do vigor máximo, uma vez por uso. Acertar a
@@ -100,7 +100,8 @@ do elemento certo, causa uma **reação**:
   arbusto. Essas duram 3 s e não ferem você.
 - Áreas de fogo, como Meteoro, Onda Flamejante e Mar de Chamas, acendem até 3 arbustos por impacto.
 - Quem está na **água** conta como molhado e não queima.
-- **Marcado** recebe 10% mais dano de tudo.
+- **Marcado** recebe 10% mais dano de tudo. Marcam: as maldições do Bruxo, o dano sombrio ao longo do tempo e, com o
+  talento **Olho de Águia**, a flecha que acerta a 5 passos ou mais.
 - A mesma reação espera 1,5 s para se repetir no mesmo alvo.
 - **Vale contra você também**, com menos força. Se estiver queimando, procure água.
 

@@ -52,6 +52,7 @@ const Rhythm := preload("res://scripts/combat/rhythm.gd")
 const Dodge := preload("res://scripts/player/dodge.gd")
 const Shout := preload("res://scripts/abilities/shout.gd")
 const Pierce := preload("res://scripts/abilities/pierce.gd")
+const BowDraw := preload("res://scripts/vfx/bow_draw.gd")
 const PROJECTILE_SCENE := preload("res://scenes/combat/projectile.tscn")
 ## Espaços da barra (teclas 1..MAX_SLOTS no Input Map). Os que passam de
 ## BASE_SLOTS dependem do mod `bar_slots` (ver `open_slots`).
@@ -217,6 +218,9 @@ func get_primary_cooldown() -> float:
 func cast_primary() -> bool:
 	if Riding.blocks(get_parent()) or Ailments.blocks(get_parent()):
 		return false
+	# Segurar o ataque não desfaz a técnica que se prepara.
+	if _channel.get("skill", false):
+		return false
 	var id := get_primary()
 	if primary_is_melee():
 		return false
@@ -314,7 +318,7 @@ func _physics_process(delta: float) -> void:
 
 # --- Conjuração (campo `cast_time`) ---------------------------------------------
 
-## Passo de quem conjura, em parte do normal.
+## Passo de quem conjura, em parte do normal (`cast_walk` da magia muda).
 const CAST_WALK := 0.4
 ## Maior parte da recarga que a conjuração ocupa (recarga reduzida a encurta).
 const CAST_SHARE := 0.67
@@ -328,28 +332,46 @@ func is_channeling() -> bool:
 
 ## Fator do passo do dono agora.
 func walk_factor() -> float:
-	return CAST_WALK if is_channeling() else 1.0
+	return float(_channel.walk) if is_channeling() else 1.0
 
 ## O gesto começa já; o efeito sai em `_tick_channel`, para onde se mirar então.
 func _begin_channel(spell_id: String, spell: Dictionary, skill: bool) -> void:
-	cancel_channel()
+	# Trocar uma técnica que se preparava por outra não custa a recarga dela.
+	cancel_channel(bool(_channel.get("skill", false)))
 	var who := get_parent() as Node2D
 	var cd := float(spell.get("cooldown", 0.5))
 	var wait := minf(float(spell.cast_time), cd * CAST_SHARE)
 	var dir := _aim_direction(who)
 	_play_visual(who, String(spell.get("skill_track", "magic")), String(spell.get("type", "")), dir)
-	if not skill and spell.get("basic", false) and who.has_method("link_basic"):
-		who.link_basic(spell_id, cd, dir, wait)
+	var glow: Node2D
+	if spell.get("pierce", false):
+		var visual := who.get_node_or_null("Visual")
+		if visual and visual.has_method("play_draw"):
+			visual.play_draw(dir, wait)
+		GameAudio.play_fx("cast_string", -5.0, 0.62)
+		glow = BowDraw.start(who, _aim_direction, wait, float(spell.get("range", 300)))
+	else:
+		if not skill and spell.get("basic", false) and who.has_method("link_basic"):
+			who.link_basic(spell_id, cd, dir, wait)
+		glow = _hand_glow(who, spell, dir, wait)
+	_channel = {"id": spell_id, "skill": skill, "left": wait, "serial": VFX.map_serial(), "glow": glow, "walk": float(spell.get("cast_walk", CAST_WALK))}
+
+func _hand_glow(who: Node2D, spell: Dictionary, dir: Vector2, wait: float) -> Node2D:
+	var arrow := String(spell.get("skill_track", "")) == "ranged"
 	var glow := Sprite2D.new()
 	glow.texture = VFX.texture("glow")
 	glow.material = VFX.additive_material()
-	glow.modulate = Color(ArcaneUtil.color_of(spell.get("color", [])), 0.9)
+	# A flecha simples só acende de leve na ponta; o brilho forte é do tiro pesado.
+	glow.modulate = Color(ArcaneUtil.color_of(spell.get("color", [])), 0.45 if arrow else 0.9)
 	glow.scale = Vector2.ONE * 0.06
 	glow.position = dir * 13.0 + Vector2(0, -8)
+	var visual := who.get_node_or_null("Visual")
+	if arrow and visual and visual.has_method("bow_release_point"):
+		glow.position = visual.bow_release_point(dir) - who.global_position
 	glow.z_index = 1
 	who.add_child(glow)
-	glow.create_tween().tween_property(glow, "scale", Vector2.ONE * 0.42, wait).set_ease(Tween.EASE_IN).set_trans(Tween.TRANS_QUAD)
-	_channel = {"id": spell_id, "skill": skill, "left": wait, "serial": VFX.map_serial(), "glow": glow}
+	glow.create_tween().tween_property(glow, "scale", Vector2.ONE * (0.2 if arrow else 0.42), wait).set_ease(Tween.EASE_IN).set_trans(Tween.TRANS_QUAD)
+	return glow
 
 func _tick_channel(delta: float) -> void:
 	if _channel.is_empty():
@@ -367,7 +389,13 @@ func _tick_channel(delta: float) -> void:
 	_releasing = true
 	_cast_spell(now.id, now.skill)
 	_releasing = false
-	if not now.skill and who.has_method("finish_basic"):
+	var spell := SpellDB.get_spell(now.id)
+	if spell.get("pierce", false):
+		GameAudio.play_fx("heavy", -5.0, 1.15)
+		var visual := who.get_node_or_null("Visual")
+		if visual and visual.has_method("play_loose"):
+			visual.play_loose(_aim_direction(who))
+	if not now.skill and spell.get("basic", false) and who.has_method("finish_basic"):
 		who.finish_basic()
 
 ## Interrompe sem soltar nada. `refund` devolve a recarga: a esquiva não pune.
@@ -376,6 +404,9 @@ func cancel_channel(refund := false) -> void:
 		return
 	if is_instance_valid(_channel.glow):
 		_channel.glow.queue_free()
+		var visual := get_parent().get_node_or_null("Visual")
+		if _channel.glow is BowDraw and visual:
+			visual.end_draw()
 	if refund:
 		var slot := loadout.find(_channel.id)
 		if slot != -1:
@@ -546,10 +577,13 @@ func _cast_spell(spell_id: String, skill := true) -> float:
 		return -1.0
 	if not _releasing:
 		if spell.has("cast_time"):
+			# Sem recurso, nem começa a preparar.
+			if not spell.get("basic", false) and not _can_pay(stats, String(spell.get("resource", "mana")), effective_cost(spell, skill)):
+				return -1.0
 			_begin_channel(spell_id, spell, skill)
 			return float(spell.get("cooldown", 0.5))
 		# Uma técnica passa na frente da conjuração em curso.
-		cancel_channel()
+		cancel_channel(bool(_channel.get("skill", false)))
 	if not spell.get("basic", false):
 		spell = _clash(spell_id, spell, stats)
 	var cost := effective_cost(spell, skill)
@@ -731,6 +765,7 @@ func _cast_projectile(spell: Dictionary, owner_node: Node, stats: Stats, directi
 		if not slow.is_empty():
 			proj.slow_factor = float(slow.get("factor", 1.0))
 			proj.slow_duration = float(slow.get("duration", 0.0))
+		proj.pierce = spell.get("pierce", false)
 		proj.bonus_vs = spell.get("bonus_vs", {})
 		proj.impact_sound = String(spell.get("impact_sound", ""))
 		proj.info = States.spell_hit(spell)

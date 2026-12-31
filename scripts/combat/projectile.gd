@@ -54,6 +54,8 @@ var bush := NO_BUSH
 var flames := 0.0
 ## Segundos da mancha de gelo que fica onde ele termina (0 = nenhuma).
 var frost := 0.0
+## Atravessa quem acerta e segue até o alcance ou a parede (tiro pesado).
+var pierce := false
 const Patch := preload("res://scripts/combat/ground_patch.gd")
 ## Efeitos visuais (campo `vfx` da magia: `trail`, `impact`). Vazio = usa o
 ## padrão do `fx_id` em data/vfx.json → `projectiles` (projéteis de mob).
@@ -63,6 +65,7 @@ var vfx: Dictionary = {}
 var crit: bool = false
 
 var _traveled: float = 0.0
+var _born := Vector2.ZERO
 # Já acertou algo neste frame (queue_free só remove no fim do frame; sem
 # isto, 2 corpos sobrepostos recebem body_entered e os 2 levam dano).
 var _spent: bool = false
@@ -73,6 +76,7 @@ func _ready() -> void:
 	# O WorldManager limpa este grupo na troca de mapa (projéteis do player
 	# soltos no Main e hostis dentro do mapa).
 	add_to_group("projectile")
+	_born = global_position
 	if hostile:
 		collision_layer = ENEMY_PROJECTILE_LAYER
 		collision_mask = 2 | 1 | 64  # v9: 64 = aliados invocados (layer 7)
@@ -156,6 +160,8 @@ func _on_body_entered(body: Node) -> void:
 			ItemEffects.deal_hit(src, body, final_damage, {"crit": crit, "basic": not basic.is_empty(), "resource": basic,
 				"element": info.get("element", ""), "heavy": info.get("heavy", false),
 				"impact": impact_sound if not impact_sound.is_empty() else fx_id})
+			if not bow_aim.is_zero_approx() and body is Node2D:
+				States.far_shot(src, body, _born)
 		elif src is Enemy:
 			(src as Enemy).strike(body, final_damage)
 		else:
@@ -164,8 +170,12 @@ func _on_body_entered(body: Node) -> void:
 			body.apply_slow(slow_factor, slow_duration)
 			if body is Node2D:
 				VFX.spawn(_vfx_id("status"), (body as Node2D).global_position, {"target": body, "duration": slow_duration})
-		_spent = true
 		_struck = true
+		if pierce:
+			GameAudio.at("shaft", global_position, -2, 0.85)
+			VFX.spawn(_vfx_id("impact"), (body as Node2D).global_position + Vector2(0, -8), {"dir": direction})
+			return
+		_spent = true
 		_finish(_vfx_id("impact"))
 		return
 	# Bateu numa parede (layer 1) — só some. TileMapLayer = parede/água/
@@ -204,7 +214,7 @@ func _apply_fx_sprite(id: String) -> void:
 	var spr := Sprite2D.new()
 	spr.name = "FXSprite"
 	spr.texture = tex
-	spr.scale = Vector2(FX_SCALE, FX_SCALE)
+	spr.scale = Vector2(FX_SCALE, FX_SCALE) * (1.6 if pierce else 1.0)
 	add_child(spr)
 	var rect := get_node_or_null("Body") as CanvasItem
 	if rect:
@@ -249,6 +259,9 @@ func _start_trail() -> void:
 func _draw() -> void:
 	if _streak.a <= 0 or _traveled < 3:
 		return
+	if pierce:
+		_draw_power()
+		return
 	# O proj?til j? gira com a mira. O rastro cresce a partir do lan?amento.
 	var length := minf(_traveled, 24 if _thin else 37)
 	var width := .8 if _thin else 2.6
@@ -262,11 +275,24 @@ func _draw() -> void:
 				line.append(Vector2(-length*u,sin(u*6+_traveled*.1+i*PI)*4*u))
 			draw_polyline(line,Color(_streak,.65),1.0)
 
+## Tiro pesado: lança de luz comprida, com miolo claro e ondas de choque.
+func _draw_power() -> void:
+	var length := minf(_traveled, 120.0)
+	for band: Array in [[7.0, 0.35, _streak], [3.5, 0.8, _streak], [1.4, 1.0, Color(1, 0.98, 0.88)]]:
+		var ink: Color = band[2]
+		draw_polygon(PackedVector2Array([Vector2(-length, 0), Vector2(2, -band[0]), Vector2(12, 0), Vector2(2, band[0])]),
+			PackedColorArray([Color(ink, 0), Color(ink, band[1]), Color(ink, band[1]), Color(ink, band[1])]))
+	for i in 3:
+		var back := fmod(_traveled * 0.5 + i * 30.0, 90.0)
+		if back < length:
+			var wide := 4.0 + back * 0.12
+			draw_arc(Vector2(-back, 0), wide, -PI * 0.5, PI * 0.5, 10, Color(_streak, 0.7 * (1.0 - back / 90.0)), 1.5)
+
 ## Some do mundo: impacto (se houver), solta o rastro pra terminar sozinho.
 func _finish(impact_id: String) -> void:
 	if not impact_id.is_empty():
 		match impact_id:
-			"arrow_impact": GameAudio.at("shaft", global_position, -5)
+			"arrow_impact", "power_shot_impact": GameAudio.at("shaft", global_position, -5)
 			"fire_explosion": GameAudio.at("embers", global_position, -3)
 			"ice_shatter": GameAudio.at("shatter", global_position, -6)
 			_: GameAudio.at("burst", global_position, -6)

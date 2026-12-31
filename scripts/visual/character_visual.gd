@@ -290,6 +290,33 @@ func play_shoot(dir: Vector2) -> void:
 	if not _has_lpc:
 		_lunge(dir, 3.0, 0.14)
 
+## Corda puxada por `seconds` antes do tiro pesado. Termina em `play_loose`
+## ou, se interrompida, em `end_draw`.
+func play_draw(dir: Vector2, seconds: float) -> void:
+	wake()
+	_start_action("shoot" if _has_weapon_anim("shoot") else "spellcast", dir)
+	_hold = seconds + 0.2
+
+## A mira anda enquanto a corda está puxada. `k`: de 0 a 1.
+func aim_draw(dir: Vector2, k: float) -> void:
+	if _hold <= 0.0 or _dead or not _has_lpc:
+		return
+	_row = _row_for(dir)
+	_frame = 0 if k < 0.15 else (1 if k < 0.35 else 2)
+
+func end_draw() -> void:
+	_hold = 0.0
+	if _has_lpc and not _dead:
+		_action = ""
+
+func play_loose(dir: Vector2) -> void:
+	_hold = 0.0
+	if _dead or not _has_lpc:
+		return
+	_start_action("shoot" if _has_weapon_anim("shoot") else "spellcast", dir)
+	_frame = 4
+	_apply_frame()
+
 ## Feedback de dano: flash + tremidinha. (A animação "hurt" do LPC é a de
 ## morte, usada em play_death.)
 func play_hurt() -> void:
@@ -631,6 +658,12 @@ const CHANNEL_LINKS := [
 	[2, 3, 4, 5, 4, 3, 2, 2],
 	[2, 3, 4, 5, 6, 2, 1, 1],
 	[2, 3, 4, 5, 5, 6, 6, 7]]
+## O mesmo para o arco: ergue, puxa, segura no fim do curso e solta.
+const DRAW_LINKS := [
+	[0, 1, 2, 5, 5, 6, 6, 7],
+	[0, 1, 2, 5, 5, 5, 6, 6],
+	[0, 1, 2, 5, 5, 6, 6, 7],
+	[0, 1, 2, 5, 5, 6, 7, 7]]
 var _link := 0
 var _link_pose := ""
 var _link_dir := Vector2.ZERO
@@ -672,7 +705,9 @@ func _tick_link(delta: float) -> void:
 		var contact := minf(.375 if _link_contact <= .12 else .75, _link_contact / _link_duration)
 		var index := int(3.0 * t / contact) if t < contact else 3 + int(5.0 * (t - contact) / (1.0 - contact))
 		# A mão oposta de perfil usa sua própria sequência curta de estocada.
-		var poses: Array = CHANNEL_LINKS if _link_contact > .12 and _link_pose == "spellcast" else LINKS[_link_pose]
+		var poses: Array = LINKS[_link_pose]
+		if _link_contact > .12 and _link_pose in ["spellcast", "shoot"]:
+			poses = CHANNEL_LINKS if _link_pose == "spellcast" else DRAW_LINKS
 		_frame = int(poses[_link - 1][mini(index, 7)]) if _seq.is_empty() else int(t * _seq.size())
 	_apply_frame()
 

@@ -721,6 +721,8 @@ static var EFFECT_LABELS := Lang.dict({
 	"vs_poisoned_pct": "dano em quem está envenenado",
 	"vs_bleeding_pct": "dano em quem está sangrando",
 	"vs_marked_pct": "dano em quem está marcado",
+	"vs_slowed_pct": "dano em quem está lento",
+	"far_mark_time": "s de marca em quem sua flecha acerta a 5 passos ou mais",
 	"react_heal_pct": "da vida ao causar uma reação",
 	"react_barrier_pct": "da vida em barreira por 5 s ao causar uma reação",
 	"react_mana_pct": "da mana ao causar uma reação",

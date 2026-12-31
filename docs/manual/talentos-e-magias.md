@@ -43,7 +43,7 @@ mostra tudo. `/` busca pelo nome e `Y` ou `F` filtra por skill.
 ## Talentos que reagem
 
 Uns 60 talentos pequenos e notáveis dependem dos [estados e reações](combate.md#estados-e-reações), ao menos três por
-origem. Eles dão dano em quem está queimando, gelado, molhado, envenenado, sangrando ou marcado, ou devolvem vida,
+origem. Eles dão dano em quem está queimando, gelado, molhado, envenenado, sangrando, marcado ou lento, ou devolvem vida,
 barreira, mana, vigor ou velocidade quando você causa uma reação. Misturar duas origens vale mais que repetir um
 elemento só.
 
@@ -201,7 +201,7 @@ básico ou habilidade que você conheça.
 |---|---|---|---|---|
 | Golpe | 14 de vigor, +1,2% por nível | Da arma, nos 3 tiles à frente | Conforme a arma | Lâminas, Pesadas, Defesa, Furtividade |
 | Soco | Vigor, conforme a recarga | Dos punhos, sem contar a arma | 0,45 s | Punhos |
-| Flecha Simples | 10 de vigor, +1,2% por nível | 10, alcance 340 px | 0,55 s | Arquearia |
+| Flecha Simples | 12 de vigor, +1,2% por nível | 8, alcance 340 px | 0,55 s, com 0,3 s de corda puxada | Arquearia |
 | Faísca do Vento | Nenhum | 8, alcance 200 px | 0,45 s, com 0,3 s de conjuração | Magias |
 
 Se a habilidade escolhida também estiver na barra, as duas dividem a recarga.
@@ -219,7 +219,8 @@ ataque padrão, na aba Talentos; clique nele para trocar.
 ## Magias que não vêm da roda
 
 Todos conhecem **Cura** (18 de mana, +30 de vida), **Projétil Mágico** (15 de mana, 18
-de dano) e **Disparo** (12 de vigor, 14 de dano). Outras vêm de equipamento, como os
+de dano) e **Disparo** (22 de vigor, 25 de dano + 1,5 vez o do arco, recarga de 5 s). O Disparo é o tiro pesado do arco:
+puxa a corda por 0,8 s, a 20% do passo, e atravessa todos os inimigos em linha. Outras magias vêm de equipamento, como os
 focos e dois anéis, e só valem enquanto a peça estiver equipada: veja
 [Focos mágicos](equipamento.md#mãos-e-peso).
 

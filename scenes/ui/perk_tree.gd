@@ -61,6 +61,8 @@ const EFFECT_ICONS := {
 	"vs_poisoned_pct": "spell:toxic_cloud",
 	"vs_bleeding_pct": "spell:assassin_hemorrhage",
 	"vs_marked_pct": "spell:weakness_curse",
+	"vs_slowed_pct": "spell:star_light",
+	"far_mark_time": "item:short_bow",
 	"react_heal_pct": "spell:renew",
 	"react_barrier_pct": "spell:arcane_shield",
 	"react_mana_pct": "spell:mana_shield",

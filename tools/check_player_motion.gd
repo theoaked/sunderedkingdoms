@@ -51,7 +51,10 @@ func _run() -> void:
 		for spell in ["arrow_basic", "arrow_shot", "holy_arrow", "triple_shot", "archer_multishot"]:
 			_player().get_node("Stats").stamina = 9999
 			_player().get_node("Stats").mana = 9999
+			# A corda puxada tem teste próprio (check_cast): aqui importa a saída.
+			caster._releasing = true
 			_check(caster._cast_spell(spell) >= 0, "disparo: " + spell)
+			caster._releasing = false
 			var shots := get_nodes_in_group("projectile")
 			_check(shots.size() == int(_g("SpellDB").get_spell(spell).get("count",1)), "quantidade: " + spell)
 			for arrow in shots:

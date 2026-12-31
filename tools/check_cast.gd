@@ -1,5 +1,5 @@
 extends "res://tools/check_ground.gd"
-## Conjuração da Faísca do Vento, corrida de quem é atingido de longe e
+## Conjuração da Faísca do Vento, corda puxada do arco, corrida de quem é atingido de longe e
 ## sangramento da Maré de Ossos.
 ##
 ##   APPDATA=<tmp> godot --headless --path . --script res://tools/check_cast.gd -- --save-path=<tmp>/ [--shots=<pasta>]
@@ -11,6 +11,7 @@ func _ice() -> void:
 	C.set_primary("wind_spark")
 	await _cast_time()
 	await _cancel()
+	await _bow()
 	await _chase()
 	await _bones()
 
@@ -153,6 +154,94 @@ func _flee(id: String, rush: bool) -> int:
 	e.queue_free()
 	await _rest()
 	return near
+
+func _bow() -> void:
+	P.equipment.equip_direct("short_bow")
+	C.set_loadout(["arrow_shot"] as Array[String])
+	_check(C.set_primary("arrow_basic"), "Flecha Simples no ataque padrão")
+	await _rest()
+	# Flecha Simples: puxa como a Faísca.
+	S.stamina = S.max_stamina
+	_point(_at(6))
+	_check(C.cast_primary() and _shots_out().is_empty() and is_equal_approx(C.walk_factor(), 0.4), "a flecha espera a corda, a 40% do passo")
+	for i in 11:
+		await physics_frame
+	await _shot("flecha_puxada.png")
+	await _until_shot(30)
+	_check(_shots_out().size() == 1 and not _shots_out()[0].pierce, "e sai uma flecha comum")
+	await _wait(5)
+	await _shot("flecha_solta.png")
+	await _rest()
+	# Disparo: três inimigos em linha, um tiro só.
+	var foes := []
+	for step in [3, 5, 7]:
+		foes.append(await _target(step))
+	S.stamina = S.max_stamina
+	var full: float = S.stamina
+	_point(_at(7))
+	var hp := foes.map(func(e: Node) -> int: return e.stats.hp)
+	T.apply(foes[0], "cold", 6.0)
+	_check(C.cast(0) and C.is_channeling() and is_equal_approx(C.walk_factor(), 0.2), "Disparo puxa a corda quase parado")
+	_check(S.stamina == full, "o vigor só sai no tiro")
+	_check(not C.cast_primary() and C.is_channeling(), "segurar o ataque não desfaz o Disparo")
+	var start := Engine.get_physics_frames()
+	var loose := [0]
+	_g("EventBus").spell_cast.connect(func(_id: String, _who: Node) -> void: loose[0] = Engine.get_physics_frames(), CONNECT_ONE_SHOT)
+	for i in 4:
+		for j in 8:
+			await physics_frame
+		await _shot("disparo_%d.png" % i)
+	await _until_shot(40)
+	var took: int = loose[0] - start
+	_check(took >= 46 and took <= 51, "sai 0,8 s depois (%d quadros)" % took)
+	_check(_shots_out().size() == 1 and _shots_out()[0].pierce, "uma flecha que atravessa")
+	for i in 6:
+		await physics_frame
+	await _shot("disparo_voo_0.png")
+	for i in 7:
+		await physics_frame
+	await _shot("disparo_voo_1.png")
+	await create_timer(0.6).timeout
+	var lost := []
+	for i in 3:
+		lost.append(hp[i] - foes[i].stats.hp)
+	_check(lost.min() > 0, "fere os três em linha (%s)" % [lost])
+	_check(not T.has(foes[0], "cold"), "é golpe pesado: estilhaça o gelado")
+	_check(S.stamina < full and C._cooldowns[0] > 2.5, "cobra vigor e recarga")
+	# Contra a Flecha Simples.
+	C._cooldowns[0] = 0.0
+	hp[1] = foes[1].stats.hp
+	S.stamina = S.max_stamina
+	_point(_at(3))
+	foes[0].queue_free()
+	await _wait(3)
+	C.cast_primary()
+	await create_timer(1.0).timeout
+	var plain: int = hp[1] - foes[1].stats.hp
+	_check(plain > 0 and lost[2] > plain * 2.3 and lost[2] < plain * 3.8, "bate umas 3 vezes a Flecha Simples (%d e %d)" % [lost[2], plain])
+	# Esquivar devolve; sem vigor nem começa.
+	await _rest()
+	C._cooldowns[0] = 0.0
+	S.stamina = S.max_stamina
+	C.cast(0)
+	await _wait(6)
+	_check(D.start() and not C.is_channeling() and C._cooldowns[0] <= 0.0, "a esquiva interrompe e devolve a recarga")
+	await create_timer(0.6).timeout
+	_check(P.get_node("Visual")._hold <= 0.0, "a pose volta ao normal")
+	S.stamina = 1.0
+	_check(not C.cast(0) and not C.is_channeling(), "sem vigor, nem puxa")
+	for e in foes:
+		if is_instance_valid(e):
+			e.queue_free()
+	S.stamina = S.max_stamina
+	C.set_primary("wind_spark")
+	await _rest()
+	await _place(_corridor())
+
+func _until_shot(limit: int) -> void:
+	while _shots_out().is_empty() and limit > 0:
+		await physics_frame
+		limit -= 1
 
 ## Faixa livre: 14 passos à esquerda e 6 à direita.
 func _road() -> Vector2i:

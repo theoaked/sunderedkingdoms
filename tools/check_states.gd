@@ -38,6 +38,7 @@ func _run() -> void:
 	await _bush()
 	await _aimed_bush()
 	await _ember_trail()
+	await _eagle_eye()
 	await _plates()
 	_g("GameAudio").stop_all()
 	_main.queue_free()
@@ -314,6 +315,55 @@ func _ember_trail() -> void:
 	_check(_flames().is_empty(), "as chamas apagam em 3 s")
 	e.queue_free()
 	await _place(AT)
+
+## Flecha de verdade, a `steps` passos. Devolve o alvo e o dano levado.
+func _shoot(steps: int) -> Array:
+	for p in get_nodes_in_group("projectile"):
+		p.queue_free()
+	var e := await _dummy("troll", Vector2i(steps, 0))
+	return [e, await _arrow(e)]
+
+func _arrow(e: Node2D) -> int:
+	S.stamina = S.max_stamina
+	P._aim_source = P.AimSource.MOUSE
+	P._has_mouse_screen = true
+	P._mouse_screen = P.get_canvas_transform() * e.global_position
+	var hp: int = e.stats.hp
+	P.get_node("SpellCaster")._cast_spell("arrow_basic", false)
+	for i in 90:
+		await physics_frame
+		if e.stats.hp < hp:
+			break
+	return hp - e.stats.hp
+
+func _eagle_eye() -> void:
+	var w: Node = _g("PerkSystem")
+	_check(w.get_perk("archer_m3").effects == {"far_mark_time": 3.0, "vs_marked_pct": 0.03}, "Olho de Águia marca de longe (%s)" % w.get_perk("archer_m3").effects)
+	_check(w.get_perk("necromancer_l3").effects.has("vs_bleeding_pct") and w.get_perk("healer_m3").effects.has("vs_slowed_pct"), "Saber do Lich e Lança de Luz usam o que a classe causa")
+	# Quem tem o talento de marcados precisa conseguir marcar.
+	await _place(AT)
+	P.equipment.equip_direct("short_bow")
+	var shot := await _shoot(6)
+	_check(shot[1] > 0 and not T.has(shot[0], "marked"), "sem o talento, a flecha não marca (%d)" % shot[1])
+	shot[0].queue_free()
+	await _wait(3)
+	S.add_timed_modifier({"far_mark_time": 3.0, "vs_marked_pct": 0.03}, 600.0)
+	shot = await _shoot(3)
+	_check(shot[1] > 0 and not T.has(shot[0], "marked"), "de perto não marca (%d)" % shot[1])
+	shot[0].queue_free()
+	await _wait(3)
+	shot = await _shoot(6)
+	var e: Node2D = shot[0]
+	_check(shot[1] > 0 and T.has(e, "marked") and T.time_left(e, "marked") <= 3.0, "a 6 passos marca por 3 s (%.1f)" % T.time_left(e, "marked"))
+	var plain: int = T.before(null, e, 1000, "")
+	_check(absi(T.before(P, e, 1000, "") - roundi(plain * 1.03)) <= 1, "marcado: +10%% de todos e +3%% seu (%d e %d)" % [plain, T.before(P, e, 1000, "")])
+	T.clear(e)
+	S.add_timed_modifier({"vs_slowed_pct": 0.07}, 600.0)
+	plain = T.before(P, e, 1000, "")
+	e.apply_slow(0.6, 2.0)
+	_check(absi(T.before(P, e, 1000, "") - roundi(plain * 1.07)) <= 1, "lento: +7% com Lança de Luz")
+	e.queue_free()
+	await _wait(3)
 
 func _plates() -> void:
 	var e := await _dummy("troll", Vector2i(2, 0))

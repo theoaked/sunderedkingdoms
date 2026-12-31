@@ -3047,3 +3047,24 @@ reais em CC0 ou domínio público; a origem de cada uma está em `assets/audio/S
   mais curto custa 8.
 - Agora a rota só respeita uma profundidade: o anel do alvo ou o mais fundo já aberto. Se o anel está fechado, o botão
   mostra quantos pontos faltam gastar, e o jogador escolhe onde.
+
+## Olho de Águia funciona sozinho — 2026-12-31
+
+- Três talentos davam dano em marcados a classes que não marcam ninguém: Olho de Águia (arqueiro), Saber do Lich
+  (necromante) e Lança de Luz (curandeiro).
+- **Olho de Águia**: flecha que acerta a 5 passos ou mais marca por 3 s (`States.far_shot`), e o bônus próprio caiu de 7%
+  para 3%. O disparo que marca não ganha o bônus.
+- **Saber do Lich**: 7% em quem sangra. **Lança de Luz**: 7% em quem está lento (`vs_slowed_pct`), o que a Luz Guia causa.
+
+## Arco com peso — 2026-12-31
+
+- **Por quê**: em 7 lutas de arqueiro (níveis 1 a 8), 18 abates e 1,1 de vida perdida por abate, o mesmo que a Faísca do
+  Vento tinha antes da conjuração. E o Disparo era uma Flecha Simples um pouco melhor.
+- **Flecha Simples**: `cast_time` de 0,3 s, a 40% do passo. Dano de 10 para 8 (e de 60% para 50% do
+  arco), vigor de 10 para 12. Antes, segurar o botão nunca esvaziava o vigor do arqueiro; agora esvazia em uns 7,6 s no
+  nível 1, e o dano por segundo cai cerca de 20%.
+- **Disparo**: tiro pesado. 0,8 s de corda puxada (`cast_walk` 0,2), 25 de dano + 1,5 vez o do arco, atravessa quem está em
+  linha (`pierce`), estilhaça gelados, 22 de vigor e 5 s de recarga. Segurar o ataque não o desfaz.
+- **Visual**: `scripts/vfx/bow_draw.gd` fecha a mira e junta energia na ponta; a flecha voa como uma lança de luz
+  (`Projectile._draw_power`) com efeitos `power_shot_*`.
+- Trocar uma técnica que se preparava por outra devolve a recarga da primeira.

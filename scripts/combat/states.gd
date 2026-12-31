@@ -29,6 +29,9 @@ const TICK := 1.0
 const COLD_TIME := 4.0
 const WET_TIME := 6.0
 const MARK_TIME := 6.0
+## Flecha que acerta daqui para longe marca (talento Olho de Águia): 5 passos,
+## com meio passo de folga porque o alvo se mexe.
+const FAR_SHOT := 4.5 * 32.0
 ## Dano a mais que um marcado recebe.
 const MARK_BONUS := 0.1
 ## Um golpe de fogo sem queimadura própria deixa esta parte do dano por segundo.
@@ -203,6 +206,8 @@ static func before(attacker: Node, who: Node, damage: int, p_element: String) ->
 	if own:
 		for kind in list(who):
 			f *= 1.0 + own.get_mod("vs_%s_pct" % kind)
+		if who.has_method("is_slowed") and who.is_slowed():
+			f *= 1.0 + own.get_mod("vs_slowed_pct")
 	return maxi(1, roundi(damage * f))
 
 ## O golpe entrou: primeiro reage com o que havia, depois deixa o estado dele.
@@ -271,6 +276,14 @@ static func mob_hit(mob: Node, who: Node, damage: int, heavy: bool, p_element: S
 		clear(who, "poisoned")
 		_show("combust", who)
 		life.take_damage(life.past_defense(roundi(life.max_hp * ON_PLAYER.combust)), null, false, "fire")
+
+## Flecha solta em `from` acertou `who`: de longe, o Olho de Águia marca. O
+## próprio disparo que marca não ganha o bônus.
+static func far_shot(attacker: Node, who: Node2D, from: Vector2) -> void:
+	var own := attacker.get_node_or_null("Stats") as Stats if is_instance_valid(attacker) else null
+	var seconds := own.get_mod("far_mark_time") if own else 0.0
+	if seconds > 0.0 and from.distance_to(who.global_position) >= FAR_SHOT:
+		apply(who, "marked", seconds * _longer(attacker))
 
 # --- Reações -----------------------------------------------------------------
 

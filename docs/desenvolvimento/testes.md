@@ -62,7 +62,7 @@ Rode as da área que você mudou. Antes de dar uma rodada por terminada, acresce
 | `check_spell_release` | Momento em que a magia sai na animação |
 | `check_states` | Seis estados, seis reações, famílias e talentos ligados a eles |
 | `check_ground` | Gelo, poça e choque no chão, nuvem que explode, áreas de fogo nos arbustos |
-| `check_cast` | Conjuração da Faísca do Vento, corrida de quem é atingido de longe, sangramento da Maré de Ossos |
+| `check_cast` | Conjuração da Faísca do Vento, corda puxada da Flecha Simples e do Disparo, corrida de quem é atingido de longe, sangramento da Maré de Ossos |
 | `check_progress` | Curva de níveis, garantia de lendário em mil sorteios e revelação |
 | `check_v9_integration` | Cinco personagens jogando de verdade, com qualquer erro de script contando como falha |
 

@@ -537,6 +537,9 @@ func _crit_factor(st: Node) -> float:
 	var on_state := 0.0
 	for kind: String in _states.KINDS:
 		on_state += st.get_mod("vs_%s_pct" % kind)
+	on_state += st.get_mod("vs_slowed_pct")
+	if st.get_mod("far_mark_time") > 0.0:
+		on_state += _states.MARK_BONUS
 	return (1.0 + clampf(st.get_mod("crit_chance"), 0.0, 1.0) * (_S.CRIT_MULTIPLIER - 1.0)) * (1.0 + STATE_UPTIME * on_state)
 
 ## v14: dano de um Soco sem crítico (Punch.damage com o golpe base da

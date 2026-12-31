@@ -398,7 +398,11 @@ func _check_bow_rules() -> void:
 	_full()
 	var n0 := _projectiles()
 	_check(c.cast(1), "com arco: Disparo é lançado")
-	await _wait(1)
+	# A corda puxa por 0,8 s antes de soltar.
+	for i in 70:
+		await physics_frame
+		if _projectiles() > n0:
+			break
 	_check(_projectiles() > n0, "com arco: projétil criado")
 	_check(_eq().unequip("weapon"), "tira o arco")
 	await _wait(1)

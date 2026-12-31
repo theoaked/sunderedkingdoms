@@ -373,8 +373,13 @@ func _check_basic_attacks() -> void:
 	var sta0: float = st.stamina
 	var hpt := _hp(tgt)
 	p._primary_attack()
+	# O vigor sai com a flecha, depois de 0,3 s de corda.
+	for i in 40:
+		await physics_frame
+		if st.stamina < sta0:
+			break
 	var spent: float = sta0 - float(st.stamina)
-	await _wait_s(0.5)
+	await _wait_s(0.6)
 	_check(spent > 0.0 and spent <= 13.0, "Flecha Simples gasta menos vigor que o Golpe (%.1f)" % spent)
 	_check(_hp(tgt) < hpt, "Flecha Simples acerta o alvo travado")
 	p.release_target_lock()
