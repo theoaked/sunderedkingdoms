@@ -144,7 +144,7 @@ static func find_target(tree: SceneTree, quest_id: String, from: Vector2) -> Dic
 	return found
 
 ## Etapas com lugar marcado: `pos` no centro e `radius` quando é uma área.
-const PLACE_STEPS := ["visit", "use", "defend", "escort", "bounty", "boss", "decide"]
+const PLACE_STEPS := ["visit", "use", "defend", "escort", "chase", "bounty", "boss", "decide"]
 ## Pontos em ordem que cabem neste raio (células) viram uma área só. Mais
 ## espalhados que isso, a área não ajuda a achar nenhum.
 const PUZZLE_RADIUS := 12.0
@@ -180,6 +180,10 @@ static func _place(tree: SceneTree, quest_id: String, step: Dictionary, from: Ve
 						cell = c
 		"escort":
 			cell = QuestWorld.cell_of(step, "to" if QuestWorld.escort_running(tree, quest_id) else "cell")
+		"chase":
+			cell = QuestWorld.cell_of(step)
+			for runner: Node2D in tree.get_nodes_in_group("quest_chase"):
+				cell = runner.cell()
 		"bounty", "boss":
 			cell = QuestWorld.cell_of(step)
 			radius = 8.0

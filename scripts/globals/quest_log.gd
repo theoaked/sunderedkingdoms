@@ -65,7 +65,7 @@ func _ready() -> void:
 	EventBus.enemy_killed.connect(_on_enemy_killed)
 	EventBus.inventory_changed.connect(_refresh_collect_quests)
 	EventBus.world_event.connect(_on_world_event)
-	EventBus.chest_opened.connect(func(_id: String, _items: Array) -> void: _on_world_event("chest"))
+	EventBus.chest_opened.connect(func(id: String, _items: Array) -> void: _on_world_event("chest", id))
 	EventBus.loot_requested.connect(func(_corpse: Node) -> void: _on_world_event("loot"))
 	EventBus.perk_purchased.connect(func(id: String, _rank: int) -> void: _on_world_event("learn", id))
 	EventBus.equipment_changed.connect(func(slot: String, item_id: String) -> void:
@@ -100,7 +100,7 @@ static func total_of(step: Dictionary) -> int:
 	match String(step.get("type", "")):
 		"use": return int(step.get("count", step.points.size()))
 		"defend": return step.waves.size()
-		"deliver", "talk", "choice", "visit", "escort", "bounty", "boss", "decide": return 1
+		"deliver", "talk", "choice", "visit", "escort", "chase", "bounty", "boss", "decide": return 1
 	return int(step.get("count", 1))
 
 ## Etapa atual (a última, depois de cumprida).
@@ -396,7 +396,7 @@ func _on_world_event(event: String, detail := "") -> void:
 	for id in get_active_ids():
 		var step := objective(id)
 		if is_live(id) and step.get("type") == "event" and step.event == event and period_ok(step) \
-				and String(step.get("detail", detail)) == detail:
+				and String(step.get("detail", detail)) == detail:  # sem `detail`, qualquer um vale
 			_add_progress(id)
 
 ## Entrega a quest e aplica reward no player. Retorna true se entregou.
@@ -527,6 +527,7 @@ func _default_text(step: Dictionary) -> String:
 		"deliver":
 			var what := "ouro" if step.has("gold") else String(ItemDB.get_item(String(step.item)).get("name", step.item))
 			return Lang.t("Levar %s a %s") % [what, step.get("target_name", target)]
+		"chase": return Lang.t("Alcançar %s") % step.get("name", Lang.t("o fugitivo"))
 		"bounty", "boss": return Lang.t("Derrotar %s") % step.get("name", Lang.t("a criatura"))
 		"event": return EVENT_TEXT.get(step.event, "")
 	return ""
@@ -541,6 +542,8 @@ func _apply_reward(quest_id: String) -> void:
 		return
 	if reward.get("special_bag", false):
 		_player_inventory().fit_special_bag()
+	if reward.has("tool"):
+		preload("res://scripts/world/tools.gd").give(reward.tool)
 	if reward.has("gold"):
 		_give_item("gold_coin", int(reward["gold"]))
 	for entry in reward.get("items", []):
@@ -561,7 +564,7 @@ func _give_item(item_id: String, count: int) -> void:
 	var leftover := inv.add_item(item_id, count)
 	if leftover > 0:
 		var player := inv.get_parent() as Node2D
-		var pickup := preload("res://scenes/world/item_pickup.tscn").instantiate()
+		var pickup := (load("res://scenes/world/item_pickup.tscn") as PackedScene).instantiate()
 		pickup.item_id = item_id
 		pickup.count = leftover
 		pickup.position = player.global_position + Vector2(0, 20)

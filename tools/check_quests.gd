@@ -103,7 +103,7 @@ func _run() -> void:
 		panel.choices_box.get_child(0).pressed.emit()
 		_check(journal.get_status_string(id) == "completed" and not journal.complete_quest(id), "entrega única: " + id)
 		_check(inv.gold == gold + int(q.reward.gold), "pagamento: " + id)
-		base_xp += int(q.reward.xp)
+		base_xp += int(_g("QuestDB").reward(id).xp)
 		_check(panel.lines_label.text == _g("DialogueDB").get_dialogue(dest.node.dialogue_id).thanks, "agradecimento: " + id)
 		if obj.type == "collect":
 			_check(inv.count_item(obj.target) == 1, "excedente preservado: " + id)

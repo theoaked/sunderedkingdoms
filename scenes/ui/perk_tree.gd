@@ -35,6 +35,8 @@ const STANDALONE_SIZE := Vector2(1220, 640)
 const STICK_PAN_SPEED := 820.0
 const STICK_DEADZONE := 0.22
 
+const Summon := preload("res://scripts/abilities/summon.gd")
+const AttackPickerScript := preload("res://scenes/ui/attack_picker.gd")
 const SkillWheel := preload("res://scenes/ui/skill_wheel.gd")
 
 const COLOR_MAXED := Color(1.0, 0.82, 0.35)
@@ -53,6 +55,19 @@ static var KIND_NAMES := Lang.dict({
 
 ## Ícone da passiva pelo 1º efeito com ícone ("item:id" / "spell:id").
 const EFFECT_ICONS := {
+	"vs_burning_pct": "spell:fire_bolt",
+	"vs_cold_pct": "spell:ice_lance",
+	"vs_wet_pct": "spell:static_storm",
+	"vs_poisoned_pct": "spell:toxic_cloud",
+	"vs_bleeding_pct": "spell:assassin_hemorrhage",
+	"vs_marked_pct": "spell:weakness_curse",
+	"react_heal_pct": "spell:renew",
+	"react_barrier_pct": "spell:arcane_shield",
+	"react_mana_pct": "spell:mana_shield",
+	"react_stamina_pct": "spell:quick_recovery",
+	"react_speed_pct": "spell:monk_wind_step",
+	"react_power_pct": "spell:prism_shards",
+	"state_duration_pct": "spell:sea_of_flames",
 	"area_radius_pct": "spell:area_reach", "zone_duration_pct": "spell:zone_linger",
 	"zone_power_pct": "spell:zone_force", "zone_rate_pct": "spell:zone_pace",
 	"technique_cooldown_pct": "spell:quick_recovery",
@@ -116,6 +131,8 @@ var _slots_row: HBoxContainer
 var _extra_row: HBoxContainer
 var _primary_button: Button
 var _counter_button: Button
+var _orders_button: Button
+var _orders_section: Control
 var _close_button: Button
 var _menu: Node = null
 
@@ -532,6 +549,14 @@ func _build() -> void:
 		if picker:
 			picker.open_picker(true))
 	bar.add_child(_tile_section(Lang.t("Contragolpe"), _counter_button))
+	# O que as invocações fazem: só aparece para quem sabe invocar.
+	_orders_button = _make_tile("OrdersTile")
+	_orders_button.pressed.connect(func():
+		var picker := get_tree().get_first_node_in_group("attack_picker")
+		if picker:
+			picker.open_orders())
+	_orders_section = _tile_section(Lang.t("Invocações"), _orders_button)
+	bar.add_child(_orders_section)
 	bar.add_child(VSeparator.new())
 	_slots_row = HBoxContainer.new()
 	_slots_row.add_theme_constant_override("separation", 4)
@@ -921,6 +946,10 @@ func _refresh_loadout() -> void:
 	var counter_name := prim_name if counter.is_empty() else String(SpellDB.get_spell(counter).get("name", counter))
 	_set_tile(_counter_button, Lang.t("pós-esquiva"), prim if counter.is_empty() else counter, counter_name)
 	_counter_button.tooltip_text = Lang.t("Contragolpe: %s\nÉ o que o ataque padrão corpo a corpo solta depois de uma esquiva perfeita. Aperte para trocar.") % counter_name
+	_orders_section.visible = caster.has_summons()
+	var order: String = AttackPickerScript.order_name(Summon.order)
+	_set_tile(_orders_button, Lang.t("aliados"), "raise_skeleton", order)
+	_orders_button.tooltip_text = Lang.t("Invocações: %s\nEscolha se os aliados batem com força total ou se protegem você. Aperte para trocar.") % order
 	for i in _slots_row.get_child_count():
 		var b: Button = _slots_row.get_child(i)
 		b.visible = i < caster.open_slots()

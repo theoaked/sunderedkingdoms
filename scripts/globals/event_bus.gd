@@ -8,6 +8,8 @@ signal player_died()
 ## Golpe preparado de uma criatura saiu. `hit` = pegou o jogador.
 signal enemy_swung(enemy: Node, heavy: bool, hit: bool)
 ## Poção bebida pelo jogador, de qualquer tipo.
+## Uma reação entre estados causada pelo jogador (States).
+signal state_reaction(reaction: String, target: Node)
 signal potion_drunk(item_id: String)
 signal enemy_killed(enemy: Node, xp_reward: int)
 signal item_picked_up(item_id: String, amount: int)

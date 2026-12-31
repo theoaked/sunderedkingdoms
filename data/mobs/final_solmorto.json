@@ -1,5 +1,6 @@
 {
 	"escriba_mil_bocas": {
+		"family": "undead",
 		"name": "O Escriba das Mil Bocas",
 		"level": 54,
 		"rank": "boss",
@@ -60,6 +61,7 @@
 		]
 	},
 	"copia_fila": {
+		"family": "undead",
 		"name": "Cópia da Fila",
 		"level": 52,
 		"rank": "normal",
@@ -87,6 +89,7 @@
 		"loot": []
 	},
 	"tesoureiro_odres": {
+		"family": "folk",
 		"name": "O Tesoureiro",
 		"level": 53,
 		"rank": "boss",
@@ -147,6 +150,7 @@
 		]
 	},
 	"guarda_sepulta": {
+		"family": "undead",
 		"name": "Guarda Sepulta",
 		"level": 52,
 		"rank": "normal",
@@ -174,6 +178,7 @@
 		"loot": []
 	},
 	"bolsa_fichas": {
+		"family": "vermin",
 		"name": "a bolsa de fichas",
 		"level": 53,
 		"rank": "normal",

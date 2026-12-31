@@ -34,6 +34,7 @@ const StatsScript := preload("res://scripts/combat/stats.gd")
 const VisualScript := preload("res://scripts/visual/character_visual.gd")
 const ProjectileScene := preload("res://scenes/combat/projectile.tscn")
 const U := preload("res://scripts/abilities/arcane_util.gd")
+const Summon := preload("res://scripts/abilities/summon.gd")
 
 signal stepped(cell: Vector2i)
 signal dismissed
@@ -258,14 +259,18 @@ func _attack(to: Vector2) -> void:
 		return
 	if vis and vis.has_method("play_attack"):
 		vis.call("play_attack", to)
-	U.hit(self, _target, damage, element)
+	U.hit(self, _target, _force(), element)
+
+## Quem protege o dono bate mais fraco.
+func _force() -> int:
+	return maxi(1, roundi(damage * Summon.GUARD_DAMAGE)) if Summon.order == "guard" else damage
 
 func _shoot(to: Vector2) -> void:
 	var proj := ProjectileScene.instantiate()
 	proj.set("fx_id", String(ranged.get("fx", "magic_bolt")))
 	proj.global_position = global_position
 	var c := U.color_of(ranged.get("color", []), Color(0.7, 0.6, 1.0))
-	proj.call("setup", to, damage, float(ranged.get("speed", 300.0)), float(ranged.get("range", 240.0)) + 40.0, self, c)
+	proj.call("setup", to, _force(), float(ranged.get("speed", 300.0)), float(ranged.get("range", 240.0)) + 40.0, self, c)
 	U.world_parent(get_tree()).add_child(proj)
 
 func _speed() -> float:

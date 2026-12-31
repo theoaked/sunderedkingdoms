@@ -7,14 +7,14 @@ signal changed
 const XP_STEP := 0.05
 const XP_MIN := 0.05
 const XP_MAX := 10.0
-const DEFAULT_XP := 0.25
+const DEFAULT_XP := 1.0
 ## Campo de visão: quanto do mapa cabe na tela, em % do normal.
 const VIEW_STEP := 10
 const VIEW_MIN := 50
 const VIEW_MAX := 150
 ## 100% mostra 30 × 17 células em 1280 × 720.
 const BASE_ZOOM := 4.0 / 3.0
-const DEFAULT_VOLUMES := {"master": 80, "effects": 85, "interface": 65, "ambience": 60}
+const DEFAULT_VOLUMES := {"master": 80, "effects": 85, "interface": 65, "ambience": 60, "music": 45}
 var volumes := DEFAULT_VOLUMES.duplicate()
 var xp_multiplier := DEFAULT_XP
 var show_crosshair := true
@@ -40,7 +40,10 @@ func load_preferences() -> void:
 	var config := ConfigFile.new()
 	if FileAccess.file_exists(path) and config.load(path) != OK:
 		config.clear()
-	var rate = config.get_value("game", "xp_multiplier", DEFAULT_XP)
+	# "xp_multiplier", das versões anteriores, partia de 25%: a escolha vale na
+	# escala nova, em que o ritmo normal é 100%.
+	var old_rate: Variant = config.get_value("game", "xp_multiplier", 0.25)
+	var rate: Variant = config.get_value("game", "xp_rate", float(old_rate) * 4.0 if old_rate is float or old_rate is int else DEFAULT_XP)
 	xp_multiplier = clean_rate(rate) if rate is float or rate is int else DEFAULT_XP
 	show_crosshair = config.get_value("game", "show_crosshair", true) != false
 	impact = config.get_value("game", "impact", true) != false
@@ -59,7 +62,7 @@ func load_preferences() -> void:
 func save_preferences() -> bool:
 	changed.emit()
 	var config := ConfigFile.new()
-	config.set_value("game", "xp_multiplier", xp_multiplier)
+	config.set_value("game", "xp_rate", xp_multiplier)
 	config.set_value("game", "show_crosshair", show_crosshair)
 	config.set_value("game", "impact", impact)
 	config.set_value("game", "fov", view)

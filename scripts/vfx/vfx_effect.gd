@@ -52,6 +52,9 @@ func setup(p_id: String, p_def: Dictionary, p_params: Dictionary, vfx: Node) -> 
 		if typeof(part) != TYPE_DICTIONARY:
 			continue
 		var kind := String(part.get("kind", ""))
+		# A marca que fica (BigMoment) toma o lugar da que sumia em 1 s.
+		if kind == "spawn" and vfx.BigMoment.enabled and part.get("id", "") in def.get("moment", {}).get("replaces", []):
+			continue
 		var delay := float(part.get("delay", 0.0))
 		var dur := float(part.get("time", 0.4))
 		match kind:

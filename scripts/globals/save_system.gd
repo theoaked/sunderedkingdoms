@@ -241,6 +241,9 @@ func restore_game(parsed: Dictionary, slot: int) -> bool:
 	# Mapa primeiro (troca o World sem fade): o player.deserialize abaixo
 	# restaura a posição DENTRO desse mapa. Save antigo sem `world` = town.
 	WorldManager.deserialize(data.get("world", {}))
+	# Depois do mapa (sair do antigo mexe nas flags) e antes do jogador: as
+	# ferramentas decidem quais habilidades ficam na barra.
+	GameState.quest_flags = data.get("flags", {}).duplicate(true)
 	# Aplicar classe ANTES de deserialize do player: apply_class enche HP/
 	# mana/stamina cheios e ajusta max_*; em seguida deserialize sobrescreve
 	# os valores correntes (hp, mana etc) com o que foi salvo. A ordem
@@ -265,7 +268,6 @@ func restore_game(parsed: Dictionary, slot: int) -> bool:
 		last_load_notices.append(Lang.t("%s agora é sua montaria, pela missão que você já tinha concluído.") % Mounts.mount_name(id))
 	if int(parsed.get("version", 1)) < 6 and QuestLog.get_status_string("crow_satchel") in ["active", "completable"]:
 		last_load_notices.append(Lang.t(WORKSHOP_MOVED_NOTICE))
-	GameState.quest_flags = data.get("flags", {}).duplicate(true)
 	# v7: save antigo sem `legendaries` = nenhum lendário encontrado.
 	LegendaryRegistry.deserialize(data.get("legendaries", []))
 	MapFog.deserialize(data.get("map_fog", {}))

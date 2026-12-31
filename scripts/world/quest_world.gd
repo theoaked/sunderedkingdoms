@@ -12,6 +12,7 @@ const HUNT_FAR := 60
 ## Quem se afasta mais que isto além do raio abandona a defesa.
 const FLEE := 16
 const EnemyScene := preload("res://scenes/enemies/enemy.tscn")
+const QuestChase := preload("res://scripts/world/quest_chase.gd")
 
 var map_id := ""
 ## quest_id -> {step, nodes, mobs, wave, fight, escort, ambushed}
@@ -70,6 +71,7 @@ func _tick() -> void:
 			"defend": _tick_defend(id, live, cell)
 			"bounty": _tick_bounty(id, live, cell)
 			"escort": _tick_escort(id, live)
+			"chase": _tick_chase(id, live, cell)
 			"boss": _tick_boss(id, live, cell)
 
 func _sync() -> void:
@@ -77,7 +79,7 @@ func _sync() -> void:
 	var wanted := {}
 	for id in QuestLog.get_active_ids():
 		var step := QuestLog.objective(id)
-		if QuestLog.is_live(id) and here(step) and step.get("type") in ["visit", "use", "defend", "bounty", "escort", "boss", "decide"]:
+		if QuestLog.is_live(id) and here(step) and step.get("type") in ["visit", "use", "defend", "bounty", "escort", "chase", "boss", "decide"]:
 			wanted[id] = step
 	for id: String in _live.keys():
 		if not wanted.has(id) or not is_same(wanted[id], _live[id].step):
@@ -205,6 +207,8 @@ func _drop(id: String) -> void:
 	_clear_mobs(live)
 	if is_instance_valid(live.escort):
 		live.escort.dismiss()
+	if is_instance_valid(live.get("runner")):
+		live.runner.queue_free()
 	if is_instance_valid(live.get("battle")):
 		live.battle.cancel()
 
@@ -404,6 +408,40 @@ func _tick_escort(id: String, live: Dictionary) -> void:
 		live.escort = null
 		live.mobs.clear()
 		QuestLog.finish_step(id)
+
+## O fugitivo aparece quando o jogador está por perto e solta emboscadas no
+## caminho, como a escolta.
+func _tick_chase(id: String, live: Dictionary, cell: Vector2i) -> void:
+	var step: Dictionary = live.step
+	if not is_instance_valid(live.get("runner")):
+		if Grid.cell_distance(cell, cell_of(step)) > HUNT_NEAR or float(live.get("rest", 0.0)) > 0.0:
+			live["rest"] = maxf(0.0, float(live.get("rest", 0.0)) - TICK)
+			return
+		var route := Grid.find_path(cell_of(step), cell_of(step, "to"), null, true)
+		if route.is_empty():
+			push_warning("%s: perseguição sem caminho" % id)
+			return
+		var runner := QuestChase.new()
+		runner.setup(step, route)
+		runner.position = Grid.cell_to_world(cell_of(step))
+		runner.caught.connect(func() -> void:
+			_clear_mobs(live)
+			QuestLog.finish_step(id)
+			if step.has("lines"):
+				EventBus.note_requested.emit(String(step.name), step.lines))
+		runner.escaped.connect(func() -> void:
+			runner.queue_free()
+			_clear_mobs(live)
+			live["rest"] = 3.0
+			EventBus.toast_requested.emit(Lang.t("%s escapou. Volte ao começo para tentar de novo.") % step.name))
+		live["runner"] = runner
+		live.ambushed = 0
+		get_parent().add_child(runner)
+		return
+	var ambushes: Array = step.get("ambush", [])
+	if live.ambushed < ambushes.size() and live.runner.progress() >= float(ambushes[live.ambushed].at):
+		_ambush(live, ambushes[live.ambushed], live.runner.cell())
+		live.ambushed += 1
 
 ## Para onde apontar: o destino, se a escolta já começou.
 static func escort_running(tree: SceneTree, quest_id: String) -> bool:

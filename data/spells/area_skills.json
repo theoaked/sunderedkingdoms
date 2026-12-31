@@ -101,6 +101,7 @@
 		"gear_scale": 0.28
 	},
 	"dawn_hammers": {
+		"element": "holy",
 		"name": "Martelos da Alvorada",
 		"description": "Cinco martelos de luz caem na área mirada. Cada impacto causa 50% mais dano a mortos-vivos.",
 		"type": "ability",
@@ -572,6 +573,7 @@
 		"gear_scale": 0.7
 	},
 	"static_storm": {
+		"wets": true,
 		"name": "Tempestade Estática",
 		"description": "Uma tempestade permanece na mira por 8 s. A cada pulso, raios atingem até três inimigos.",
 		"type": "ability",
@@ -600,6 +602,7 @@
 		"light": true
 	},
 	"bone_wave": {
+		"element": "shadow",
 		"name": "Maré de Ossos",
 		"description": "Ossos irrompem em duas ondas ao redor. Os atingidos ficam 40% mais lentos por 2 s.",
 		"type": "ability",
@@ -788,6 +791,7 @@
 		"element": "lightning"
 	},
 	"ancestral_tornado": {
+		"element": "water",
 		"name": "Tornado Ancestral",
 		"description": "Um tornado nasce na mira e persegue inimigos por 7 s, ferindo tudo o que tocar.",
 		"type": "ability",

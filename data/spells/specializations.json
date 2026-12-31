@@ -67,6 +67,7 @@
 		"script": "res://scripts/abilities/strike.gd"
 	},
 	"dawn_edge": {
+		"element": "holy",
 		"name": "Fio da Aurora",
 		"description": "A lâmina sagrada cura 35% do dano do golpe frontal e atordoa por 0,7 s.",
 		"type": "ability",
@@ -338,6 +339,7 @@
 		"script": "res://scripts/abilities/strike.gd"
 	},
 	"prism_shards": {
+		"element": "ice",
 		"name": "Estilhaços",
 		"description": "Leque de cinco lascas de gelo. Reduz a velocidade em 50% por 2 s.",
 		"type": "projectile",
@@ -456,6 +458,7 @@
 		"script": "res://scripts/abilities/summon.gd"
 	},
 	"cinder_split": {
+		"element": "fire",
 		"name": "Três Sóis",
 		"description": "Arremessa três projéteis de fogo divergentes. Mire de perto para concentrar o dano.",
 		"type": "projectile",
@@ -746,6 +749,7 @@
 		"script": "res://scripts/abilities/summon.gd"
 	},
 	"star_light": {
+		"element": "holy",
 		"name": "Luz Guia",
 		"description": "Três estrelas sagradas ferem inimigos e reduzem a velocidade em 40% por 2 s.",
 		"type": "projectile",

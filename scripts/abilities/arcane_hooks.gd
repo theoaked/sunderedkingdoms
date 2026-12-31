@@ -19,6 +19,7 @@ extends Node
 ## stats.gd.
 
 const U := preload("res://scripts/abilities/arcane_util.gd")
+const Summon := preload("res://scripts/abilities/summon.gd")
 const MANA_PER_HP := 1.0
 const RESURRECT_CD := 300.0
 const RESURRECT_HP := 0.35
@@ -81,6 +82,12 @@ func _on_damaged(amount: int, source: Node) -> void:
 			stats.hp = mini(int(stats.max_hp), int(stats.hp) + absorb)
 			if me:
 				U.spawn_fx("mana_shield_hit", me.global_position, {"target": me})
+	var guard: Node2D = Summon.guard_of(me)
+	if guard:
+		var share := roundi(amount * Summon.GUARD_SHARE)
+		stats.hp = mini(int(stats.max_hp), int(stats.hp) + share)
+		(guard.get("stats") as Stats).take_damage(share, source)
+		U.spawn_fx("mana_shield_hit", guard.global_position, {"target": guard})
 	if int(stats.hp) <= 0 and _mod("self_resurrect") > 0.0 and resurrect_cd <= 0.0:
 		var pct := clampf(RESURRECT_HP + _mod("resurrect_hp_pct"), 0.1, 1.0)
 		stats.hp = maxi(1, int(round(stats.max_hp * pct)))

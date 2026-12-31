@@ -42,6 +42,11 @@ extends SceneTree
 const CAST_TIME := 0.35
 const FIGHT_SPAN := 60.0
 const MELEE_CD := 0.6
+## Parte das Faíscas que acerta e devolve mana.
+const SPARK_HITS := 0.8
+## Parte dos golpes que acha o alvo no estado que um talento pede. O dano das
+## reações em si fica de fora da conta: a folga real é um pouco maior.
+const STATE_UPTIME := 0.4
 ## Equipamento típico por level mínimo: [level, ataque (arma), poder mágico, defesa].
 const GEAR := {
 	"heavy": [[1, 3, 0, 6], [10, 7, 0, 14], [25, 12, 0, 18], [45, 16, 0, 22], [70, 22, 0, 28]],
@@ -56,8 +61,8 @@ const BUILDS := {
 		"goals": ["barbarian_war_cry", "barbarian_leap", "barbarian_n1", "barbarian_whirl", "f15_top", "warrior_execution", "p0_n1", "barbarian_blood_rage", "d3_n1", "heart"],
 		"rotation": ["barbarian_whirl", "barbarian_leap", "warrior_execution", "barbarian_war_cry", "barbarian_blood_rage"]},
 	"cavaleiro": {"arch": "knight", "levels": {"defense": 1, "blades": 1}, "gear": "heavy", "basic": "melee", "weapon_skill": "blades",
-		"goals": ["knight_taunt", "knight_shield_bash", "knight_n1", "warrior_riposte", "f0_top", "knight_shield_wall", "warrior_execution", "p0_n2", "d0_n1", "heart"],
-		"rotation": ["knight_shield_bash", "knight_taunt", "warrior_execution", "warrior_riposte", "knight_shield_wall"]},
+		"goals": ["knight_shield_bash", "shield_quake", "knight_taunt", "knight_n1", "warrior_riposte", "f0_top", "warrior_execution", "p0_n2", "d0_n1", "heart"],
+		"rotation": ["knight_shield_bash", "shield_quake", "warrior_execution", "warrior_riposte", "knight_taunt"]},
 	"assassino": {"arch": "assassin", "levels": {"blades": 1, "stealth": 1}, "gear": "light", "basic": "melee", "weapon_skill": "blades",
 		"goals": ["assassin_backstab", "assassin_n1", "assassin_shadow_blade", "assassin_hemorrhage", "f11_top", "thief_vanish", "thief_poison_blade", "p6_n1", "blood_moon", "heart"],
 		"rotation": ["assassin_backstab", "assassin_hemorrhage", "assassin_shadow_blade", "thief_poison_blade", "thief_vanish"]},
@@ -68,8 +73,8 @@ const BUILDS := {
 		"goals": ["archer_multishot", "archer_arrow_rain", "archer_n1", "archer_n2", "archer_frost_arrows", "archer_snare_trap", "f12_top", "p6_n1", "d3_n2", "heart"],
 		"rotation": ["archer_multishot", "archer_arrow_rain", "archer_frost_arrows", "archer_snare_trap"]},
 	"mago": {"arch": "mage", "levels": {"elemental": 1}, "gear": "caster", "basic": "wind_spark",
-		"goals": ["fire_bolt", "mage_n1", "chain_lightning", "mana_shield", "f8_top", "f9_top", "p5_n1", "meteor", "cataclysm", "d2_n1", "heart"],
-		"rotation": ["fire_bolt", "meteor", "chain_lightning", "cataclysm", "mana_shield"]},
+		"goals": ["fire_bolt", "mage_n1", "arcane_shield", "chain_lightning", "f8_top", "f9_top", "p5_n1", "meteor", "cataclysm", "d2_n1", "heart"],
+		"rotation": ["fire_bolt", "meteor", "chain_lightning", "cataclysm", "arcane_shield"]},
 	"necromante": {"arch": "necromancer", "levels": {"shadow": 1}, "gear": "caster", "basic": "wind_spark",
 		"goals": ["raise_skeleton", "necromancer_n1", "weakness_curse", "summon_spectre", "life_drain", "f5_top", "f6_top", "p3_n1", "grave_archon", "d1_n1", "heart"],
 		"rotation": ["raise_skeleton", "summon_spectre", "life_drain", "weakness_curse", "grave_archon"]},
@@ -77,8 +82,8 @@ const BUILDS := {
 		"goals": ["summon_wolf", "druid_n1", "lightning_call", "storm_totem", "f4_top", "spirit_crows", "summon_bear", "p2_n1", "d1_n1", "heart"],
 		"rotation": ["summon_wolf", "summon_bear", "lightning_call", "storm_totem", "spirit_crows"]},
 	"curandeiro": {"arch": "healer", "levels": {"holy": 1}, "gear": "caster", "basic": "wind_spark",
-		"goals": ["healing_circle", "paladin_hammer", "healer_n1", "renew", "guardian_aura", "paladin_consecrate", "f2_top", "p1_n1", "d0_n2", "heart"],
-		"rotation": ["paladin_hammer", "healing_circle", "renew", "guardian_aura", "paladin_consecrate"]},
+		"goals": ["healing_circle", "star_light", "healer_n1", "radiant_wave", "f2_top", "paladin_hammer", "solar_pillar", "p1_n1", "d0_n2", "heart"],
+		"rotation": ["star_light", "healing_circle", "radiant_wave", "paladin_hammer", "solar_pillar"]},
 }
 const MAX_LEVEL := 100
 const LEVELS := [5, 15, 30, 50, 70, 90]
@@ -96,7 +101,11 @@ const ATENTO := {"light": 0.55, "heavy": 0.85, "shot": 0.4, "rolls": 0.87, "perf
 ## Metas do plano: folga contra chefes, parte do dano que vem do ataque básico
 ## no nível 50 e segundos para derrubar uma criatura comum.
 const GOAL_BOSS := [0.8, 2.5]
-const GOAL_BASIC := 0.5
+const GOAL_BASIC := 0.45
+## Segundos de luta contra um chefe, para quem esquiva.
+const GOAL_BOSS_TIME := [45.0, 90.0]
+## Poções de vida que se bebe por luta de chefe e quanto cada uma cura.
+const POTIONS := 2
 const GOAL_KILL := [3.0, 6.0]
 
 var _started := false
@@ -107,10 +116,12 @@ var _S: Script
 ## v14: scripts/combat/punch.gd (Soco e "base do monge").
 var _P: GDScript
 var _summon: Script
+var _states: Script
 var _fake_eq: GDScript
 var _layout: Dictionary
 var _spells: Node
 var _perks: Node
+var _R: GDScript
 var _db: Node
 var _mobdb: Node
 var _verbose := false
@@ -139,8 +150,10 @@ func _run() -> void:
 	_E = load("res://scripts/enemies/enemy.gd")
 	_S = load("res://scripts/combat/stats.gd")
 	_P = load("res://scripts/combat/punch.gd")
+	_R = load("res://scripts/combat/rhythm.gd")
 	_dodge = load("res://scripts/player/dodge.gd")
 	_summon = load("res://scripts/abilities/summon.gd")
+	_states = load("res://scripts/combat/states.gd")
 	# Equipment falso só com o poder mágico (summon.gd lê get_magic_power).
 	_fake_eq = GDScript.new()
 	_fake_eq.source_code = "extends Node\nvar mp := 0\nfunc get_magic_power() -> int:\n\treturn mp\n"
@@ -247,12 +260,15 @@ func _bosses_awake() -> void:
 	print("| chefe | nv | %s |" % " | ".join(BUILDS.keys()))
 	var low := {}
 	var high := {}
+	var off := {}
 	for d: Dictionary in _layout["dungeons"]:
 		var lv := int(d["boss_level"])
 		var row: Array[String] = []
 		for b: String in BUILDS:
 			var a: Dictionary = _duel(b, lv, String(d["boss"]), lv)["awake"]
 			row.append("%.2f (%.0fs)" % [a["margin"], a["t_kill"]])
+			if a["t_kill"] < GOAL_BOSS_TIME[0] or a["t_kill"] > GOAL_BOSS_TIME[1]:
+				off.get_or_add(b, []).append(a["t_kill"])
 			if a["margin"] < GOAL_BOSS[0]:
 				low.get_or_add(b, []).append(a["margin"])
 			elif a["margin"] > GOAL_BOSS[1]:
@@ -262,6 +278,8 @@ func _bosses_awake() -> void:
 	for b: String in BUILDS:
 		if low.has(b):
 			_goals.append("%s perde de %d dos %d chefes mesmo esquivando (pior folga %.2f; meta %.1f)" % [b, low[b].size(), total, low[b].min(), GOAL_BOSS[0]])
+		if off.has(b):
+			_goals.append("%s: %d dos %d chefes duram fora de %d a %d s (de %.0f a %.0f s)" % [b, off[b].size(), total, GOAL_BOSS_TIME[0], GOAL_BOSS_TIME[1], off[b].min(), off[b].max()])
 		if high.has(b):
 			_goals.append("%s passa fácil por %d dos %d chefes (maior folga %.1f; meta %.1f)" % [b, high[b].size(), total, high[b].max(), GOAL_BOSS[1]])
 
@@ -497,7 +515,7 @@ func _spell(p: Dictionary, sid: String) -> Dictionary:
 	_perks.ranks = p["ranks"]
 	var pid: String = _perks.spell_perk(sid)
 	var sp: Dictionary = _perks.spell_at(pid, _perks.get_rank(pid), _spells.get_spell(sid))
-	return _perks.strengthen(sp, 1.0 + p.st.get_mod("skill_power_pct"))
+	return _perks.strengthen(sp, p.st.technique_mult(sp))
 
 func _skill_str(st: Node) -> String:
 	var parts: Array[String] = []
@@ -516,7 +534,10 @@ func _heal_mult(st: Node, id: String) -> float:
 	return float(st.heal_mult(id)) if st.has_method("heal_mult") else float(st.skill_mult(id))
 
 func _crit_factor(st: Node) -> float:
-	return 1.0 + clampf(st.get_mod("crit_chance"), 0.0, 1.0) * (_S.CRIT_MULTIPLIER - 1.0)
+	var on_state := 0.0
+	for kind: String in _states.KINDS:
+		on_state += st.get_mod("vs_%s_pct" % kind)
+	return (1.0 + clampf(st.get_mod("crit_chance"), 0.0, 1.0) * (_S.CRIT_MULTIPLIER - 1.0)) * (1.0 + STATE_UPTIME * on_state)
 
 ## v14: dano de um Soco sem crítico (Punch.damage com o golpe base da
 ## classe e o nível do Stats; sem luvas — o GEAR da simulação é arma).
@@ -564,6 +585,7 @@ func _ability_value(b: String, p: Dictionary, sid: String, mob: Dictionary) -> D
 			v["heal"] = (int(sp.get("amount", 0)) + mp) * _heal_mult(st, st.resolve_skill(sp.get("skill", ""), "holy"))
 		"buff":
 			v["mods"] = sp.get("buff", {})
+			v["barrier"] = st.max_hp * float(sp.get("barrier_hp", 0.0)) * float(sp.get("rank_power", 1.0)) / st.technique_mult(sp)
 			v["dur"] = float(sp.get("buff", {}).get("duration", 0.0))
 	if String(sp.get("type", "")) != "ability":
 		return v
@@ -599,7 +621,12 @@ func _ability_value(b: String, p: Dictionary, sid: String, mob: Dictionary) -> D
 			else:
 				# Leque: num alvo só, ~2 flechas acertam.
 				v["dmg"] = _phys(st, sp, atk) * 2.0
+		"area_burst", "ground_zone", "sigil":
+			v["dmg"] = _area_damage(st, sp, atk, mp)
+			v["aoe"] = true
 		"traps":
+			v["mods"] = sp.get("self_buff", {})
+			v["dur"] = float(sp.get("buff_duration", 0.0))
 			var tp: float = 1.0 + st.get_mod("trap_power_pct")
 			var d2: float = _phys(st, sp, atk) * tp
 			if sp.has("poison"):
@@ -690,6 +717,11 @@ func _ability_value(b: String, p: Dictionary, sid: String, mob: Dictionary) -> D
 			if f.has("attack"):
 				var a: Dictionary = f["attack"]
 				v["form_dps"] = _arc(st, sp, float(a.get("damage", 0)), mp) / float(a.get("every", 1.0))
+	# Fraqueza e resistência da família.
+	var family: Dictionary = _states.FAMILIES.get(mob.get("family", ""), {})
+	var element := String(_states.spell_hit(sp).element)
+	if not element.is_empty() and not family.is_empty():
+		v["dmg"] *= 1.0 + _states.WEAK if family.weak == element else (1.0 - _states.WEAK if family.strong == element else 1.0)
 	return v
 
 ## Ofensiva/sustento da build contra `mob` {hp, defense, cd}.
@@ -697,7 +729,12 @@ func _offense(b: String, p: Dictionary, lv: int, mob: Dictionary) -> Dictionary:
 	var st: Node = p["st"]
 	var def: Dictionary = BUILDS[b]
 	var cm: float = st.cost_multiplier()
-	var budget := {"mana": st.mana_regen_per_sec + st.max_mana / FIGHT_SPAN, "stamina": st.stamina_regen_per_sec + st.max_stamina / FIGHT_SPAN}
+	# Em luta a regeneração cai; o resto volta acertando (Rhythm).
+	var pace: float = _R.regen(lv)
+	var budget := {"mana": st.mana_regen_per_sec * pace + st.max_mana / FIGHT_SPAN, "stamina": st.stamina_regen_per_sec * pace + st.max_stamina / FIGHT_SPAN}
+	if String(def["basic"]) == "wind_spark":
+		# Metade do tempo na magia básica, que devolve mana.
+		budget["mana"] += 0.5 / 0.45 * float(_R.mana_back(st.max_mana)) * SPARK_HITS
 	# Vigor gasto esquivando sai do que sobra para bater.
 	budget["stamina"] = maxf(0.0, budget["stamina"] - float(mob.get("dodge_cost", 0.0)) * cm)
 	var mdef := int(mob.get("defense", 0))
@@ -709,6 +746,7 @@ func _offense(b: String, p: Dictionary, lv: int, mob: Dictionary) -> Dictionary:
 	var enchant := 0.0
 	var weaken := 0.0
 	var lifesteal := 0.0
+	var ward := 0.0
 	var time_frac := 0.0
 	var dr_extra := 0.0
 	var uptime_mods := {}
@@ -729,6 +767,8 @@ func _offense(b: String, p: Dictionary, lv: int, mob: Dictionary) -> Dictionary:
 			rate *= budget[res] / need
 			need = budget[res]
 		budget[res] -= need
+		if res == "stamina" and float(v["dmg"]) > 0.0:
+			budget[res] += rate * float(_R.stamina_back(st.max_stamina))
 		time_frac += rate * CAST_TIME
 		var dmg := float(v["dmg"])
 		if dmg > 0.0:
@@ -737,6 +777,7 @@ func _offense(b: String, p: Dictionary, lv: int, mob: Dictionary) -> Dictionary:
 		if v.get("aoe", false):
 			aoe_dps += dmg * rate
 		hps += float(v["heal"]) * rate
+		ward += float(v.get("barrier", 0.0)) * rate
 		var up := clampf(float(v.get("dur", 0.0)) * rate, 0.0, 1.0)
 		if v.get("persistent", false):
 			up = 1.0
@@ -767,27 +808,29 @@ func _offense(b: String, p: Dictionary, lv: int, mob: Dictionary) -> Dictionary:
 	if basic == "punch":
 		bdmg = _punch(st)
 		bcd = float(_P.cooldown(st))
-		bcost = float(_db.base_def().get("attack_stamina_cost", 14.0)) * bcd / MELEE_CD * st.cost_multiplier()
+		bcost = _R.attack_cost(float(_db.base_def().get("attack_stamina_cost", 14.0)), lv) * bcd / MELEE_CD * st.cost_multiplier()
 	elif basic == "melee":
 		var base_def: Dictionary = _db.base_def()
 		var unarmed := 0 if String(def.get("weapon_skill", "")) != "unarmed" else 4
 		bdmg = float(st.compute_damage(int(base_def.get("melee_damage", 16)) + int(p["atk"]) + unarmed, "melee", false, String(def.get("weapon_skill", "blades"))))
-		bcost = float(base_def.get("attack_stamina_cost", 14.0)) * st.cost_multiplier()
+		bcost = _R.attack_cost(float(base_def.get("attack_stamina_cost", 14.0)), lv) * st.cost_multiplier()
 	else:
 		var bsp: Dictionary = _spells.get_spell(basic)
 		bdmg = _classic(st, bsp, int(p["atk"]), int(p["mp"]))
 		bcd = float(bsp.get("cooldown", 0.6))
-		bcost = float(bsp.get("cost", 0)) * st.cost_multiplier()
+		bcost = _R.attack_cost(float(bsp.get("cost", 0)), lv) * st.cost_multiplier()
 		bres = String(bsp.get("resource", "mana"))
-	bdmg *= _crit_factor(st) * (1.0 + enchant)
+	bdmg *= _crit_factor(st) * (1.0 + enchant) * st.basic_mult()
 	bdmg = maxf(1.0, bdmg - floor(mdef * 0.5))
 	var brate := (1.0 - clampf(time_frac, 0.0, 0.9)) / bcd
 	if bcost > 0.0:
-		brate = minf(brate, maxf(0.0, budget[bres]) / bcost)
+		# O que o vigor não cobre sai com metade da força.
+		var full := minf(brate, maxf(0.0, budget[bres]) / bcost)
+		brate = full + (brate - full) * float(_R.TIRED)
 	var basic_dps := bdmg * brate
 	hps += basic_dps * lifesteal
 	var out := {"dps": ab_dps + basic_dps + summon_dps, "ab_dps": ab_dps, "basic_dps": basic_dps, "summon_dps": summon_dps,
-		"summon_hp": summon_hp, "hps": hps, "basic_hit": bdmg, "aoe_dps": aoe_dps, "weaken": weaken, "with_buffs": with_buffs}
+		"summon_hp": summon_hp, "hps": hps, "ward": ward, "basic_hit": bdmg, "aoe_dps": aoe_dps, "weaken": weaken, "with_buffs": with_buffs}
 	st.set_modifiers(saved)
 	return out
 
@@ -803,7 +846,7 @@ func _fight(b: String, plv: int, mob_id: String, mlv: int) -> Dictionary:
 	var cd := float(mob.get("attack_cooldown", 1.4))
 	var p := _make(b, plv)
 	var st: Node = p["st"]
-	var o := _offense(b, p, plv, {"hp": s["hp"], "defense": s["defense"], "cd": cd})
+	var o := _offense(b, p, plv, {"hp": s["hp"], "family": mob.get("family", ""), "defense": s["defense"], "cd": cd})
 	# Golpe recebido com os buffs médios ativos.
 	var saved: Dictionary = st.get_modifiers().duplicate()
 	st.set_modifiers(o["with_buffs"])
@@ -812,6 +855,8 @@ func _fight(b: String, plv: int, mob_id: String, mlv: int) -> Dictionary:
 	hit *= 1.0 - clampf(st.get_mod("mana_shield_pct"), 0.0, 0.9) * 0.5
 	var php := float(st.max_hp)
 	st.set_modifiers(saved)
+	# A barreira absorve antes da vida; o chefe abafa a cura (Stats.set_dread).
+	var boss: bool = mob.get("rank") == "boss"
 	var in_dps := hit / cd
 	# Golpe com aviso, sem esquiva: um pesado a cada `every`, e o ciclo nunca é
 	# menor que preparar + recuperar.
@@ -821,12 +866,12 @@ func _fight(b: String, plv: int, mob_id: String, mlv: int) -> Dictionary:
 		var n := int(heavy.every)
 		in_dps = hit * (n - 1 + float(heavy.power)) / ((n - 1) * maxf(cd, float(swing.windup) + float(swing.recover))
 			+ maxf(cd, float(heavy.windup) + float(heavy.recover)))
-	var ehp := php + float(o["summon_hp"]) * 0.5
-	var net := in_dps - float(o["hps"])
+	var ehp := _life(o, st, boss)
+	var net := in_dps - _mend(o, st, boss)
 	var t_die := 999.0 if net <= 0.01 else minf(999.0, ehp / net)
 	var t_kill := float(s["hp"]) / maxf(0.01, float(o["dps"]))
 	# Bando de 3 (mata um por vez: em média 2 batendo; invocações dividem os golpes).
-	var net3 := in_dps * 2.0 - float(o["hps"])
+	var net3 := in_dps * 2.0 - _mend(o, st, boss)
 	var t_die3 := 999.0 if net3 <= 0.01 else minf(999.0, ehp / net3)
 	# Área acerta em média 2 do bando: o DPS de área conta 2×.
 	var t_kill3 := float(s["hp"]) * 3.0 / maxf(0.01, float(o["dps"]) + float(o["aoe_dps"]))
@@ -852,13 +897,14 @@ func _awake(b: String, p: Dictionary, lv: int, mob: Dictionary, s: Dictionary, c
 	var rolls := minf(dodged * float(ATENTO.rolls) / cycle, 1.0 / float(_dodge.COOLDOWN))
 	var perfect := rolls * float(ATENTO.perfect)
 	p.erase("allies")
-	var o := _offense(b, p, lv, {"hp": s["hp"], "defense": s["defense"], "cd": cd, "dodge_cost": (rolls - perfect) * float(_dodge.COST)})
+	var o := _offense(b, p, lv, {"hp": s["hp"], "family": mob.get("family", ""), "defense": s["defense"], "cd": cd, "dodge_cost": (rolls - perfect) * float(_dodge.COST)})
 	var basic: Dictionary = _spells.get_spell(String(BUILDS[b]["basic"])) if not String(BUILDS[b]["basic"]) in ["melee", "punch"] else {}
 	var uptime := float(ATENTO.uptime if basic.is_empty() else ATENTO.uptime_far)
 	var hands: float = (float(o["dps"]) - float(o["summon_dps"])) * uptime
 	var dps: float = hands + float(o["summon_dps"]) + perfect * float(_dodge.BONUS) * float(o["basic_hit"])
 	var in_dps := hit * taken / cycle
-	var hps := float(o["hps"])
+	var boss: bool = mob.get("rank") == "boss"
+	var hps := _mend(o, p["st"], boss)
 	# De longe, bate-se de graça até a criatura chegar.
 	var free := 0.0
 	if not basic.is_empty() and not mob.has("ranged"):
@@ -870,6 +916,25 @@ func _awake(b: String, p: Dictionary, lv: int, mob: Dictionary, s: Dictionary, c
 	var t_kill3 := float(s["hp"]) * 3.0 / maxf(0.01, dps + float(o["aoe_dps"]) * uptime)
 	return {"t_kill": t_kill, "margin": t_die / maxf(0.01, t_kill), "lost": maxf(0.0, net) * maxf(0.0, t_kill - free) / php,
 		"lost3": maxf(0.0, in_dps * 2.0 - hps) * maxf(0.0, t_kill3 - free) / php}
+
+## Cura e barreira por segundo; diante de um chefe, a cura tem teto.
+func _mend(o: Dictionary, st: Node, boss: bool) -> float:
+	var heal := float(o["hps"])
+	if boss:
+		var room: float = st.max_hp * float(_S.DREAD_RATE)
+		heal = minf(heal, room) + maxf(0.0, heal - room) * float(_S.DREAD_LEAK)
+	return heal + float(o["ward"])
+
+## Vida que se tem para gastar: a sua, metade da dos aliados e, contra chefe,
+## a primeira leva de cura e POTIONS poções.
+func _life(o: Dictionary, st: Node, boss: bool) -> float:
+	var life := float(st.max_hp) + float(o["summon_hp"]) * 0.5
+	if boss:
+		if float(o["hps"]) > st.max_hp * float(_S.DREAD_RATE):
+			life += st.max_hp * float(_S.DREAD_BURST)
+		var drink: Dictionary = _g("ItemDB").get_item("health_potion").use_effect
+		life += POTIONS * (float(drink.heal) + st.max_hp * float(drink.heal_pct))
+	return life
 
 func _pool_level(pool: String) -> int:
 	var r := _pool_range(pool)

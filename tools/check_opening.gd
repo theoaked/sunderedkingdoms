@@ -383,7 +383,7 @@ func _follow(id: String) -> void:
 ## Vai ao mato marcado no mapa e luta com o bicho mais perto.
 func _hunt(mob: String) -> void:
 	var mark: Dictionary = load("res://scenes/ui/quest_target.gd").find_target(self, log_.get_active_id(), player.global_position)
-	if not _expect(not mark.is_empty(), "marcador da caçada"):
+	if not _expect(not mark.is_empty(), "marcador da caçada (%s, %s em %s, etapa %d)" % [mob, log_.get_active_id(), grid.cell_of(player), log_.step_index(log_.get_active_id())]):
 		return
 	var prey := _prey(mob)
 	if prey == null:

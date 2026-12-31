@@ -73,8 +73,8 @@ func _run() -> void:
 		inv.add_item(item, 1)
 		inv._quick_ready_at = 0
 		_check(inv.set_quick(0, item) and inv.use_quick(0), "atalho de " + item)
-		_check(st.hp == mini(st.max_hp, 1 + int(effect.get("heal", 0))), "cura de " + item)
-		_check(st.mana == minf(st.max_mana, effect.get("mana", 0)), "mana de " + item)
+		_check(st.hp == mini(st.max_hp, 1 + int(effect.get("heal", 0)) + roundi(st.max_hp * effect.get("heal_pct", 0.0))), "cura de " + item)
+		_check(st.mana == minf(st.max_mana, effect.get("mana", 0) + st.max_mana * effect.get("mana_pct", 0.0)), "mana de " + item)
 		_check(st.stamina == minf(st.max_stamina, effect.get("stamina", 0)), "vigor de " + item)
 	await _check_invisibility()
 	_g("SaveSystem").delete_save()
@@ -201,12 +201,8 @@ func _check_quick() -> void:
 	_check(st.hp > 10 and inv.quick_count(0) == 2, "curou e gastou 1 (hp %d, restam %d)" % [st.hp, inv.quick_count(0)])
 	_check(not inv.use_quick(0) and inv.quick_count(0) == 2, "recarga compartilhada segura o 2º gole")
 	_check(not inv.use_quick(1) and inv.quick_cooldown() > 0.0, "recarga vale para o atalho 2 também")
-	# O inventário usa o relógio real, inclusive quando o jogo está pausado
-	# ou o teste usa --fixed-fps e avança mais rápido que o relógio.
-	var deadline := Time.get_ticks_msec() + 1100
-	while inv.quick_cooldown() > 0.0 and Time.get_ticks_msec() < deadline:
-		OS.delay_msec(5)
-		await process_frame
+	_check(inv.quick_cooldown() > 8.0, "a recarga passa de 8 s")
+	inv._quick_ready_at = 0.0
 	_check(inv.use_quick(1) and inv.quick_count(1) == 3, "depois da recarga o atalho 2 bebe")
 	# Ação do Input Map chega no player.
 	inv._quick_ready_at = 0.0

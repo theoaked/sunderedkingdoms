@@ -407,7 +407,7 @@ func _check_effects() -> void:
 	var caster: Node = p.get_node("SpellCaster")
 	caster._apply_area_damage({"damage": 20, "skill_track": "melee"}, p, pst, p.global_position, 120.0)
 	await _wait(1)
-	_check(a1.has_node("ItemBurn") and a2.has_node("ItemBurn"), "área + sunscorch: queima os 2 alvos")
+	_check(a1.has_node("States") and a2.has_node("States"), "área + sunscorch: queima os 2 alvos")
 	_check(a1.get_node("Stats").hp < 100000 and a2.get_node("Stats").hp < 100000, "área causou dano")
 	eq.clear()
 	eq.equip_direct("legend_stormcaller")
@@ -434,14 +434,14 @@ func _check_effects() -> void:
 	var vpos := victim.global_position
 	_kills.clear()
 	IE.deal_hit(p, victim, 1)
-	var vb: Node = victim.get_node_or_null("ItemBurn")
+	var vb: Node = victim.get_node_or_null("States")
 	_check(vb != null, "queimadura aplicada na vítima")
 	var lvl_before: int = pst.level
 	var xp0: int = pst.xp
 	await _wait_s(1.0)
 	for i in 30:
 		if is_instance_valid(vb) and is_instance_valid(victim) and not victim.get_node("Stats").is_dead:
-			vb.tick(victim.get_node("Stats"))
+			vb.tick()
 	await _wait_s(2.6)
 	_unpause()
 	var n_kills := 0

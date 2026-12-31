@@ -103,6 +103,12 @@ func has_quest(quest_id: String) -> bool:
 func all_ids() -> Array:
 	return _quests.keys().filter(func(id: String) -> bool: return not _quests[id].has("dynamic"))
 
+## Parte do XP escrito nos arquivos que a missão paga: elas são um complemento
+## aos abates, cerca de um quinto do caminho até o nível 100.
+const QUEST_XP := 0.5
+## As primeiras missões pagam inteiro: a aula do talento pede o nível 2.
+const FULL_XP := "inicio_"
+
 ## A oferta e o diário usam a mesma taxa de XP que a entrega.
 ## A decisão tomada pode somar um extra à recompensa (`by_choice`).
 func reward(quest_id: String, option := "") -> Dictionary:
@@ -112,6 +118,8 @@ func reward(quest_id: String, option := "") -> Dictionary:
 	for key in ["gold", "xp"]:
 		if extra.has(key):
 			base[key] = int(base.get(key, 0)) + int(extra[key])
+	if base.has("xp"):
+		base["xp"] = roundi(int(base["xp"]) * (1.0 if quest_id.begins_with(FULL_XP) else QUEST_XP))
 	if extra.has("items"):
 		base["items"] = base.get("items", []) + extra.items
 	var animal := Mounts.quest_mount(quest_id)
@@ -124,6 +132,8 @@ func reward_text(quest_id: String, option := "") -> String:
 	var parts: Array[String] = []
 	if reward.get("special_bag", false):
 		parts.append(Lang.t("+%d espaços permanentes") % Inventory.SPECIAL_SLOTS)
+	if reward.has("tool"):
+		parts.append(String(preload("res://scripts/world/tools.gd").INFO[reward.tool].name))
 	if int(reward.get("gold", 0)) > 0:
 		parts.append(Lang.t("%d de ouro") % int(reward["gold"]))
 	if int(reward.get("xp", 0)) > 0:

@@ -1,0 +1,36 @@
+{
+	"overworld": [
+		{"a":[152,-150],"b":[160,-150],"id":"tool_cross_1","kind":"cross"},
+		{"a":[205,-107],"b":[212,-107],"id":"tool_cross_2","kind":"cross"},
+		{"a":[256,-74],"b":[256,-69],"id":"tool_cross_3","kind":"cross"},
+		{"a":[73,-84],"at":[78,-84],"b":[77,-84],"chest":[79,-84],"id":"tool_raft_1","kind":"raft"},
+		{"a":[-128,54],"at":[-133,54],"b":[-132,54],"chest":[-134,54],"id":"tool_raft_2","kind":"raft"},
+		{"a":[270,-64],"at":[279,-64],"b":[278,-64],"chest":[280,-64],"id":"tool_raft_3","kind":"raft"},
+		{"at":[714,-216],"id":"tool_lava_ow_1","kind":"lava"},
+		{"at":[597,-208],"id":"tool_lava_ow_2","kind":"lava"},
+		{"at":[572,-227],"id":"tool_lava_ow_3","kind":"lava"}
+	],
+	"crypt": [
+		{"a":[57,3],"b":[57,2],"id":"tool_niche_crypt","kind":"niche"}
+	],
+	"cave": [
+		{"a":[74,7],"b":[74,6],"id":"tool_niche_cave","kind":"niche"}
+	],
+	"dg_catacumbas": [
+		{"a":[13,8],"b":[13,15],"id":"tool_gap_dg_catacumbas","kind":"shortcut"},
+		{"a":[4,2],"b":[4,1],"id":"tool_niche_dg_catacumbas","kind":"niche"}
+	],
+	"dg_tumba": [
+		{"a":[26,20],"b":[30,20],"id":"tool_gap_dg_tumba","kind":"shortcut"},
+		{"a":[55,14],"b":[55,13],"id":"tool_niche_dg_tumba","kind":"niche"}
+	],
+	"dg_cripta_gelo": [
+		{"a":[6,23],"b":[6,27],"id":"tool_gap_dg_cripta_gelo","kind":"shortcut"}
+	],
+	"dg_coracao": [
+		{"at":[23,3],"id":"tool_lava_dg_coracao","kind":"lava"}
+	],
+	"dg_abismo": [
+		{"at":[20,14],"id":"tool_lava_dg_abismo","kind":"lava"}
+	]
+}

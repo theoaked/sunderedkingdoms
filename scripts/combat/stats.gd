@@ -5,6 +5,7 @@ class_name Stats
 ## globais (ex: player relaya `damaged` para `EventBus.player_damaged`)
 ## faz isso fora daqui. Stats não sabe se é player ou inimigo.
 
+const Rhythm := preload("res://scripts/combat/rhythm.gd")
 signal hp_changed(current: int, maximum: int)
 signal mana_changed(current: float, maximum: float)
 signal stamina_changed(current: float, maximum: float)
@@ -81,14 +82,14 @@ const SKILL_HEAL_PER_POINT := 0.025
 const SKILL_GROWTH := {
 	"blades": {"hp": 6, "mana": 1, "stamina": 6},
 	"heavy": {"hp": 7, "mana": 0, "stamina": 8},
-	"archery": {"hp": 3, "mana": 2, "stamina": 5},
+	"archery": {"hp": 6, "mana": 2, "stamina": 5},
 	"unarmed": {"hp": 6, "mana": 2, "stamina": 6},
 	"defense": {"hp": 9, "mana": 0, "stamina": 5},
-	"stealth": {"hp": 3, "mana": 1, "stamina": 6},
-	"elemental": {"hp": 2, "mana": 10, "stamina": 1},
-	"shadow": {"hp": 2, "mana": 10, "stamina": 1},
-	"holy": {"hp": 2, "mana": 8, "stamina": 1},
-	"nature": {"hp": 3, "mana": 8, "stamina": 1},
+	"stealth": {"hp": 9, "mana": 1, "stamina": 6},
+	"elemental": {"hp": 7, "mana": 6, "stamina": 1},
+	"shadow": {"hp": 3, "mana": 10, "stamina": 1},
+	"holy": {"hp": 6, "mana": 8, "stamina": 1},
+	"nature": {"hp": 4, "mana": 8, "stamina": 1},
 }
 ## Regeneração: base da classe + por ponto nas skills mágicas (mana) ou
 ## físicas (stamina), com teto do bônus.
@@ -215,14 +216,21 @@ func _ready() -> void:
 	mana = max_mana
 	stamina = max_stamina
 
+## Em luta (ItemTriggers): a regeneração cai (Rhythm.regen).
+var fighting := false
+
 func _process(delta: float) -> void:
 	_tick_timed_mods(delta)
 	_tick_barriers(delta)
+	if _dread > 0.0:
+		_dread -= delta
+		_dread_room = minf(max_hp * DREAD_BURST, _dread_room + max_hp * DREAD_RATE * delta)
+	var pace := Rhythm.regen(level) if fighting else 1.0
 	if mana < max_mana:
-		mana = minf(max_mana, mana + (mana_regen_per_sec + get_mod("mana_regen")) * delta)
+		mana = minf(max_mana, mana + (mana_regen_per_sec + get_mod("mana_regen")) * pace * delta)
 		mana_changed.emit(mana, max_mana)
 	if stamina < max_stamina:
-		stamina = minf(max_stamina, stamina + (stamina_regen_per_sec + get_mod("stamina_regen")) * delta)
+		stamina = minf(max_stamina, stamina + (stamina_regen_per_sec + get_mod("stamina_regen")) * pace * delta)
 		stamina_changed.emit(stamina, max_stamina)
 	var hp_regen := get_mod("hp_regen")
 	if hp_regen > 0.0 and not is_dead and hp < max_hp:
@@ -433,6 +441,39 @@ func take_damage(amount: int, source: Node = null, crit := false, impact := "") 
 ## v10: enquanto true, `take_damage` ignora todo dano (rolamento).
 var invulnerable := false
 
+## Diante de um chefe (BossBehavior liga), a cura de magia, dreno e roubo de
+## vida tem fôlego: `DREAD_BURST` da vida máxima de uma vez, que volta a
+## `DREAD_RATE` por segundo. O que passa disso cura `DREAD_LEAK`. Poção não conta.
+const DREAD_BURST := 0.3
+const DREAD_RATE := 0.008
+const DREAD_LEAK := 0.03
+var _dread := 0.0
+var _dread_room := 0.0
+static var _dread_told := false
+
+## Segundos sob a presença do chefe; renovado enquanto ele luta.
+func set_dread(time: float) -> void:
+	if _dread <= 0.0:
+		_dread_room = max_hp * DREAD_BURST
+	_dread = maxf(_dread, time)
+
+func _under_dread(amount: int) -> int:
+	if _dread <= 0.0:
+		return amount
+	var full := minf(amount, _dread_room)
+	_dread_room -= full
+	if full < amount and not _dread_told and get_parent() != null and get_parent().is_in_group("player"):
+		_dread_told = true
+		EventBus.toast_requested.emit(Lang.t("A presença do chefe abafa a sua cura. Poções continuam inteiras."))
+	return maxi(1, roundi(full + (amount - full) * DREAD_LEAK))
+
+## Cura de poção: inteira mesmo diante de um chefe.
+func drink(amount: int) -> void:
+	var held := _dread
+	_dread = 0.0
+	heal(amount)
+	_dread = held
+
 ## `direct` = false para roubo de vida, pulsos e curas dadas por itens.
 func heal(amount: int, direct := true) -> void:
 	if amount <= 0 or hp >= max_hp:
@@ -443,7 +484,7 @@ func heal(amount: int, direct := true) -> void:
 		var total := amount * maxf(0.0, 1.0 + bonus) + _heal_fraction
 		amount = floori(total + 0.0001)
 		_heal_fraction = maxf(0.0, total - amount)
-	mend(amount, direct)
+	mend(_under_dread(amount), direct)
 
 ## Cura exata, sem o bônus de cura recebida.
 func mend(amount: int, direct := false) -> void:
@@ -505,7 +546,9 @@ func gain_stamina(amount: float) -> void:
 func mitigate(amount: int) -> int:
 	var total_def := get_total_defense()
 	if total_def > 0:
-		amount = maxi(1, amount - int(floor(total_def * DEFENSE_REDUCTION_PER_POINT)))
+		# Contra golpe fraco a defesa rende cada vez menos: nunca chega a zerar.
+		var shave := total_def * DEFENSE_REDUCTION_PER_POINT
+		amount = maxi(1, roundi(amount * amount / (amount + shave)))
 	var red := clampf(get_mod("damage_reduction_pct"), 0.0, MAX_DAMAGE_REDUCTION)
 	if red > 0.0:
 		amount = maxi(1, int(round(amount * (1.0 - red))))
@@ -513,7 +556,8 @@ func mitigate(amount: int) -> int:
 
 ## Dano que, depois da defesa, sobra `amount` (queimadura, repetição de golpe).
 func past_defense(amount: int) -> int:
-	return amount + floori(get_total_defense() * DEFENSE_REDUCTION_PER_POINT)
+	var shave := maxf(0.0, get_total_defense() * DEFENSE_REDUCTION_PER_POINT)
+	return ceili((amount + sqrt(amount * amount + 4.0 * amount * shave)) / 2.0)
 
 func spend_stamina(amount: float) -> bool:
 	if DebugMode.godmode and DebugMode.is_player(self):
@@ -536,7 +580,10 @@ func reward_xp(base: int) -> void:
 
 ## XP acumulado desde o nível 1.
 func total_xp() -> int:
-	return xp_for_level(1) * level * (level - 1) / 2 + xp
+	var sum := xp
+	for lv in range(1, level):
+		sum += xp_for_level(lv)
+	return sum
 
 func add_xp(amount: int) -> void:
 	if amount <= 0:
@@ -563,8 +610,17 @@ func add_xp(amount: int) -> void:
 	for lv in gained_levels:
 		leveled_up.emit(lv)
 
+## XP que falta do nível `current_level` ao seguinte: tantas criaturas comuns do
+## mesmo nível (`kills_for_level`), pelo XP típico delas (mediana do mobs.json).
 static func xp_for_level(current_level: int) -> int:
-	return current_level * 100
+	var typical := 50.0 + 9.0 * current_level + 0.075 * current_level * current_level
+	return roundi(kills_for_level(current_level) * typical / 10.0) * 10
+
+## Perto de 10 abates por nível no começo, 15 no nível 20 e 25 no 100.
+static func kills_for_level(lv: int) -> float:
+	if lv <= 20:
+		return lerpf(10.5, 13.8, (lv - 1) / 19.0)
+	return lerpf(13.8, 25.0, minf(1.0, (lv - 20) / 80.0))
 
 func xp_to_next_level() -> int:
 	return xp_for_level(level)
@@ -605,7 +661,15 @@ func compute_damage(base: int, track: String, allow_crit: bool = true, skill_id:
 
 ## Fator do ataque básico (golpe, soco e magias `basic`).
 func basic_mult() -> float:
-	return maxf(0.0, 1.0 + get_mod("basic_damage_pct"))
+	return maxf(0.0, 1.0 + get_mod("basic_damage_pct")) * Rhythm.basic_power(level)
+
+## Fator das técnicas: talentos × ganho por nível.
+func technique_mult(spell: Dictionary) -> float:
+	return (1.0 + get_mod("skill_power_pct")) * Rhythm.technique_power(level, _track_of(spell))
+
+static func _track_of(spell: Dictionary) -> String:
+	var skill: Variant = spell.get("skill", "")
+	return String(SKILL_INFO[skill].track) if skill is String and SKILL_INFO.has(skill) else String(spell.get("skill_track", "magic"))
 
 ## Skill efetiva de um ataque: `skill_id` (String ou Array = a mais alta);
 ## vazio cai no `track` (se for skill) ou no padrão da trilha.

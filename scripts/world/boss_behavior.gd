@@ -12,10 +12,15 @@ extends Node
 ##               "max_alive": 4, "range": 300.0 }
 ##       invoca lacaios perto do chefe enquanto o player está a `range` px.
 
+const DREAD_RANGE := 420.0
 const ENEMY_SCENE := preload("res://scenes/enemies/enemy.tscn")
 
 var config: Dictionary = {}
 
+const Patterns := preload("res://scripts/world/boss_patterns.gd")
+
+## Golpes próprios (só chefes de masmorra; ver boss_patterns.gd).
+var patterns: Node2D
 var _boss: Node2D
 var _enraged: bool = false
 var _summon_cd: float = 0.0
@@ -28,6 +33,22 @@ func _ready() -> void:
 	var stats := _boss.get_node_or_null("Stats") as Stats
 	if stats:
 		stats.hp_changed.connect(_on_hp_changed)
+
+func _add_patterns() -> void:
+	if patterns != null or not _boss.is_inside_tree() or not Patterns.has_for(String(_boss.get("enemy_id"))):
+		return
+	patterns = Patterns.new()
+	patterns.name = "BossPatterns"
+	patterns.setup(_boss)
+	_boss.get_parent().add_child(patterns)
+
+## Enquanto o chefe luta, a cura de quem o enfrenta fica curta (Stats.set_dread).
+func _dread() -> void:
+	if _boss == null or not _boss.is_in_group("enemy") or Enemy.node_is_calm(_boss):
+		return
+	var player := get_tree().get_first_node_in_group("player") as Node2D
+	if player and player.global_position.distance_to(_boss.global_position) <= DREAD_RANGE:
+		(player.get_node("Stats") as Stats).set_dread(1.5)
 
 func _on_hp_changed(cur: int, mx: int) -> void:
 	if _enraged or not config.has("enrage_below") or mx <= 0:
@@ -46,6 +67,9 @@ func _on_hp_changed(cur: int, mx: int) -> void:
 	EventBus.toast_requested.emit(Lang.t("%s entra em fúria!") % mob_name)
 
 func _physics_process(delta: float) -> void:
+	if patterns == null and _boss != null:
+		_add_patterns()
+	_dread()
 	var summon: Dictionary = config.get("summon", {})
 	if summon.is_empty() or _boss == null or not _boss.is_physics_processing():
 		return
@@ -82,6 +106,21 @@ func _physics_process(delta: float) -> void:
 	GameAudio.at("portal", _boss.global_position, -4, .8)
 	var mob_name := String(MobDB.get_mob(String(_boss.get("enemy_id"))).get("name", Lang.t("O chefe")))
 	EventBus.toast_requested.emit(Lang.t("%s invoca lacaios!") % mob_name)
+
+## Nova tentativa: sai da fúria e perde os lacaios.
+func reset_fight() -> void:
+	if _enraged:
+		_enraged = false
+		_boss.move_speed /= float(config.get("enrage_speed_mult", 1.3))
+		_boss.attack_cooldown /= float(config.get("enrage_cooldown_mult", 0.6))
+		_boss.modulate = Color.WHITE
+	for m: Variant in _minions:
+		if is_instance_valid(m) and m.is_in_group("enemy"):
+			Grid.release_all(m)
+			m.queue_free()
+	_minions.clear()
+	if patterns:
+		patterns.stop()
 
 ## Até `n` tiles livres (andáveis e desocupados) em anéis em volta de `c`
 ## (raio 1 e depois 2), em ordem aleatória dentro de cada anel.

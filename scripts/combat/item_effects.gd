@@ -34,7 +34,8 @@ class_name ItemEffects
 ##  - MeleeFX e Projectile pedem `attack_color(atacante)` para a cor;
 ##  - LegendaryRegistry recalcula `passive_mods` a cada troca de equipamento
 ##    e empurra para `Stats.set_equip_modifiers`.
-## Nada aqui mexe no enemy.gd: queimadura é um nó filho (`ItemBurn`) no alvo.
+## Nada aqui mexe no enemy.gd: os estados são um nó filho no alvo
+## (scripts/combat/states.gd).
 
 static var ELEMENTS := Lang.dict({
 	"fire": {"name": "Fogo", "color": Color(1.0, 0.55, 0.15), "ui": "#c2410c", "hit": "hit_fire", "status": "burn_fire"},
@@ -44,15 +45,15 @@ static var ELEMENTS := Lang.dict({
 	"holy": {"name": "Sagrado", "color": Color(1.0, 0.88, 0.5), "ui": "#9a6b00", "hit": "hit_holy", "status": ""},
 	"shadow": {"name": "Sombra", "color": Color(0.72, 0.42, 1.0), "ui": "#5b2a8a", "hit": "hit_shadow", "status": "burn_shadow"},
 	# v9 (T1): sangue = sangramento/roubo de vida (encantamento e Hemorragia).
+	"water": {"name": "Água", "color": Color(0.4, 0.68, 1.0), "ui": "#24599c", "hit": "hit_ice", "status": ""},
 	"blood": {"name": "Sangue", "color": Color(0.9, 0.12, 0.18), "ui": "#8a1020", "hit": "hit_blood", "status": "bleed"},
 })
 ## v9 (T1): efeitos temporários/passivos das habilidades (encantamento de
 ## arma, sangramento/veneno de passivos) somados aos dos itens equipados.
 const AbilityEffects := preload("res://scripts/abilities/ability_effects.gd")
+const States := preload("res://scripts/combat/states.gd")
 const Dodge := preload("res://scripts/player/dodge.gd")
 const COLOR_PASSIVE := "#1f4f9a"
-## Intervalo dos tiques de queimadura/veneno (s).
-const BURN_TICK := 1.0
 ## Nomes legíveis dos modificadores passivos (tooltip).
 static var MOD_NAMES := Lang.dict({
 	"hp_regen": "Regeneração de vida +%s/s",
@@ -189,12 +190,23 @@ static func deal_hit(attacker: Node, target: Node, damage: int, hit := {}) -> in
 		damage = Dodge.boost(src, gear.before_hit(target, damage, hit))
 	var el := elemental(effects)
 	var element := String(el["element"])
-	var total := damage + int(round(damage * float(el["pct"]))) + int(el["flat"])
+	var kind_of_hit := String(hit.get("element", ""))
+	# O elemento veio só da arma: a fraqueza vale para o golpe inteiro, e a resistência só
+	# para o que o encantamento somou. Encantar nunca deixa o golpe mais fraco.
+	var gift := kind_of_hit.is_empty()
+	if gift:
+		kind_of_hit = element
+	var worth := States.factor(target, element)
+	damage = States.before(src, target, damage, "" if gift and worth < 1.0 else kind_of_hit)
+	var extra := damage * float(el["pct"]) + float(el["flat"])
+	var total := damage + roundi(extra * (worth if gift and worth < 1.0 else 1.0))
 	if not element.is_empty():
 		VFX.mark_hit_element(target, element)
 	var before := tstats.hp
 	tstats.take_damage(total, src, false, String(hit.get("impact", element)))
 	var dealt := before - tstats.hp
+	if hit.get("direct", true):
+		States.after(src, target, dealt, kind_of_hit, hit.get("heavy", false))
 	if gear:
 		hit.killed = tstats.is_dead
 		gear.after_hit(target, dealt, hit)
@@ -234,22 +246,15 @@ static func _apply_slow(target: Node, factor: float, duration: float) -> void:
 	if not target.has_method("apply_slow"):
 		return
 	target.apply_slow(factor, duration)
-	if target is Node2D:
-		VFX.spawn("frost_slow", (target as Node2D).global_position, {"target": target, "duration": duration})
+	States.apply(target, "cold", duration)
 
-## Queimadura/veneno no alvo (renova; fica o dps maior). Pausa com o jogo.
+## Dano por segundo no alvo, pelo estado daquele elemento (States). Renova; fica o
+## maior. Elemento sem estado próprio (raio, sagrado) queima.
 static func apply_burn(target: Node, element: String, dps: float, duration: float) -> void:
-	if not is_instance_valid(target) or dps <= 0.0 or duration <= 0.0:
+	if dps <= 0.0:
 		return
-	var node := target.get_node_or_null("ItemBurn") as Burn
-	if node == null:
-		node = Burn.new()
-		node.name = "ItemBurn"
-		target.add_child(node)
-	node.renew(element, dps, duration)
-	var status := String(ELEMENTS.get(element, {}).get("status", ""))
-	if target is Node2D and not status.is_empty():
-		VFX.spawn(status, (target as Node2D).global_position, {"target": target, "duration": duration})
+	var kind := States.kind_of(element)
+	States.apply(target, kind if not kind.is_empty() else "burning", duration, dps)
 
 ## Corrente: até `jumps` inimigos vivos mais perto do alvo (raio `radius`),
 ## cada um leva `pct` do dano (sem novos efeitos on_hit — não encadeia).
@@ -332,35 +337,3 @@ static func _pct(v) -> String:
 static func _num(v) -> String:
 	var f := float(v)
 	return str(int(round(f))) if is_equal_approx(f, round(f)) else ("%.2f" % f).rstrip("0").replace(".", ",")
-
-# --- Queimadura / veneno (nó filho do alvo) ---------------------------------------
-
-class Burn extends Node:
-	var element: String = "fire"
-	var dps: float = 0.0
-	var left: float = 0.0
-	var _acc: float = 0.0
-
-	func renew(p_element: String, p_dps: float, duration: float) -> void:
-		element = p_element
-		dps = maxf(dps, p_dps)
-		left = maxf(left, duration)
-
-	func _process(delta: float) -> void:
-		var st := get_parent().get_node_or_null("Stats") as Stats
-		if st == null or st.is_dead or left <= 0.0:
-			queue_free()
-			return
-		left -= delta
-		_acc += delta
-		if _acc >= ItemEffects.BURN_TICK:
-			_acc -= ItemEffects.BURN_TICK
-			tick(st)
-
-	## Um tique: dps × intervalo, compensando a defesa (DoT ignora armadura).
-	func tick(st: Stats) -> void:
-		var amount := st.past_defense(maxi(1, int(round(dps * ItemEffects.BURN_TICK))))
-		VFX.mark_hit_element(get_parent(), element)
-		VFX.mark_hit_crit(get_parent(), false)
-		VFX.mark_hit_dot(get_parent())
-		st.take_damage(amount, null, false, element)

@@ -40,6 +40,13 @@ navegador.
 Na roda: arraste ou use o analógico direito para andar, e a roda do mouse ou `LT`/`RT` para o zoom. `L3`
 mostra tudo. `/` busca pelo nome e `Y` ou `F` filtra por skill.
 
+## Talentos que reagem
+
+Uns 60 talentos pequenos e notáveis dependem dos [estados e reações](combate.md#estados-e-reações), ao menos três por
+origem. Eles dão dano em quem está queimando, gelado, molhado, envenenado, sangrando ou marcado, ou devolvem vida,
+barreira, mana, vigor ou velocidade quando você causa uma reação. Misturar duas origens vale mais que repetir um
+elemento só.
+
 ## Pedras-chave
 
 | Anel | Pedra-chave | O que muda | Preço |
@@ -138,7 +145,11 @@ rank 5. O painel do talento mostra.
 - **Movimento**: investidas, saltos e rolamentos seguem a direção em que você anda.
   Durante um rolamento você não recebe dano.
 - **Invocações**: seguem você e atacam o seu alvo. São no máximo 4 ao mesmo tempo (6 com
-  **Voz da Legião**) e somem ao trocar de mapa.
+  **Voz da Legião**) e somem ao trocar de mapa. A vida delas acompanha a sua. Em **Invocações**, no menu
+  de talentos, escolha a ordem: **Atacar** (dano inteiro) ou **Proteger** (metade do dano, e o aliado mais
+  perto recebe 35% de cada golpe que você levar).
+- **Defesas ativas**: o Escudo Arcano (Mago) ergue uma barreira de 16% da vida. A Armadilha de Laço
+  (Arqueiro) salta 2 passos para trás, deixa o laço no lugar e corta 40% do dano por 3 s.
 - **Transformações**: usar a mesma forma de novo desfaz, sem custo. Usar outra
   substitui. **Mimetismo** copia o inimigo mirado.
 - **Portal**: leva a cidades e vilas já visitadas, até de dentro de uma masmorra.
@@ -188,9 +199,9 @@ básico ou habilidade que você conheça.
 
 | Ataque | Custo | Dano | Recarga | Padrão para |
 |---|---|---|---|---|
-| Golpe | 14 de vigor | Da arma, nos 3 tiles à frente | Conforme a arma | Lâminas, Pesadas, Defesa, Furtividade |
+| Golpe | 14 de vigor, +1,2% por nível | Da arma, nos 3 tiles à frente | Conforme a arma | Lâminas, Pesadas, Defesa, Furtividade |
 | Soco | Vigor, conforme a recarga | Dos punhos, sem contar a arma | 0,45 s | Punhos |
-| Flecha Simples | 4 de vigor | 10, alcance 340 px | 0,55 s | Arquearia |
+| Flecha Simples | 10 de vigor, +1,2% por nível | 10, alcance 340 px | 0,55 s | Arquearia |
 | Faísca do Vento | Nenhum | 8, alcance 200 px | 0,45 s | Magias |
 
 Se a habilidade escolhida também estiver na barra, as duas dividem a recarga.

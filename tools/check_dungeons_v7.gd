@@ -281,7 +281,8 @@ func _check_dungeon(d: Dictionary) -> void:
 			var lr: Vector2i = wr.level_range(wr.region_at(mid, c))
 			if int(mob.level) < lr.x or int(mob.level) > lr.y:
 				bad_level += 1
-	_check(n_sp >= 12, "%s: %d spawners" % [id, n_sp])
+	# O ritmo da masmorra (dungeon_pace) tira os da entrada e do descanso.
+	_check(n_sp >= 10, "%s: %d spawners" % [id, n_sp])
 	_check(bad_walk == 0, "%s: spawners em tile andável e alcançável (%d fora)" % [id, bad_walk])
 	_check(bad_pool == 0, "%s: spawners com mob da população (%d fora)" % [id, bad_pool])
 	_check(alive > 0 and bad_level == 0, "%s: mobs vivos (%d) com level na faixa da região (%d fora)" % [id, alive, bad_level])

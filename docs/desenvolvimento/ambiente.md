@@ -53,6 +53,7 @@ Com ele ligado:
 
 | Atalho | Efeito |
 |---|---|
+| `F7` | Solta na mira, em rodízio, meteoro, pancada no chão e morte de chefe. `Shift+F7` liga e desliga as marcas |
 | `F8` | Os 15 lendários na mochila (pede espaços livres) |
 | `F10` | Ouro e pontos de talento |
 | `F11` | Sobe níveis, com os pontos de cada um |

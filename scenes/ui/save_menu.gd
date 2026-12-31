@@ -338,7 +338,7 @@ func _audio_options() -> void:
 	_page(back)
 	_panel.custom_minimum_size.x = 445
 	_heading(Lang.t("Áudio"))
-	var names := {"master": Lang.t("Geral"), "effects": Lang.t("Efeitos"), "interface": "Menus", "ambience": Lang.t("Ambiente")}
+	var names := {"master": Lang.t("Geral"), "music": Lang.t("Música"), "effects": Lang.t("Efeitos"), "interface": "Menus", "ambience": Lang.t("Ambiente")}
 	for key in names:
 		var row := _row(names[key])
 		var less := _option_button(row, "−", _change_volume.bind(key, -5), 50)
@@ -458,7 +458,9 @@ func _resources() -> void:
 	_button(Lang.t("Itens lendários"), _grant.bind("Lendários", 0), false, extras)
 	_button(Lang.t("Mudar o nome"), _rename, false, extras)
 	_label("", 24, GOLD).name = "Result"
-	_button(Lang.t("Voltar"), _options)
+	extras = _pair()
+	_button(Lang.t("Ferramentas"), _grant.bind("Ferramentas", 0), false, extras).name = "Tools"
+	_button(Lang.t("Voltar"), _options, false, extras)
 	_update_options()
 	_update_totals()
 	UIFocus.focus_first(_panel)
@@ -479,6 +481,11 @@ func _grant(category: String, amount: int) -> void:
 		"Talentos": main.debug_grant(player, 0, amount)
 		"Níveis": main.debug_add_levels(player, amount)
 		"Lendários": amount = main.debug_grant_legendaries(player)
+		"Ferramentas":
+			var tools := preload("res://scripts/world/tools.gd")
+			amount = tools.IDS.size() - tools.owned().size()
+			for id in tools.IDS:
+				tools.give(id)
 	_panel.get_node("Result").text = "%s  +%d" % [Lang.t(category), amount]
 	_update_totals()
 

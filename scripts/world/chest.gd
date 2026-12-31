@@ -7,10 +7,14 @@ class_name Chest
 ## Abrir: chegar perto e apertar `interact` (E). Os itens vão direto pro
 ## inventário (o que não couber cai no chão) + toast. Emite
 ## `EventBus.chest_opened(chest_id, items)`.
+##
+## Baú de chefe (`*_reward`): ouro e poções saem todos, mas das peças se leva
+## uma entre três (boss_reward.gd). Ele se enche de novo a cada vez que o chefe
+## cai, enquanto houver peça que o jogador não levou.
 
 const INTERACT_RANGE := 52.0
+const BossReward := preload("res://scripts/world/boss_reward.gd")
 const Art := preload("res://scripts/world/prop_art.gd")
-const PICKUP_SCENE := preload("res://scenes/world/item_pickup.tscn")
 
 @export var chest_id: String = ""
 
@@ -46,12 +50,19 @@ func _refresh_look() -> void:
 ## interact() (E / botão A / clique).
 var interact_range: float = INTERACT_RANGE
 
-func interact(_player: Node = null) -> void:
+func interact(player: Node = null) -> void:
+	if BossReward.is_boss_chest(chest_id) and not is_opened() and not BossReward.left(chest_id).is_empty():
+		BossReward.open_choice(get_tree(), self, player if player else get_tree().get_first_node_in_group("player"))
+		return
 	open()
+
+## Abre levando `item_id` entre as peças oferecidas.
+func take_piece(item_id: String) -> Array:
+	return open(item_id)
 
 ## Abre o baú (também usado pelos testes). Retorna os itens entregues
 ## (vazio se já estava aberto).
-func open() -> Array:
+func open(piece := "") -> Array:
 	if is_opened():
 		EventBus.toast_requested.emit(Lang.t("O baú está vazio."))
 		return []
@@ -60,6 +71,16 @@ func open() -> Array:
 	if inv == null:
 		return []
 	var items := WorldManager.get_chest_items(chest_id, PlayerClassDB.chest_class(GameState.player_class))
+	if BossReward.is_boss_chest(chest_id):
+		if piece.is_empty():
+			var three := BossReward.offer(chest_id, player.get_node("Stats"))
+			piece = three[0] if not three.is_empty() else ""
+		# Ouro e poções só na primeira vez.
+		var again := not BossReward.taken(chest_id).is_empty()
+		items = items.filter(func(e: Dictionary) -> bool: return not again and not BossReward.is_piece(e.item_id))
+		if not piece.is_empty():
+			items.append({"item_id": piece, "count": 1})
+			BossReward.take(chest_id, piece)
 	if WorldManager.get_chest(chest_id).has("cell") and not inv.can_fit_all(items):
 		EventBus.toast_requested.emit(Lang.t("Mochila cheia. Libere espaço e volte para abrir o baú."))
 		return []
@@ -75,13 +96,17 @@ func open() -> Array:
 		var item_name := String(ItemDB.get_item(item_id).get("name", item_id))
 		names.append(("%d %s" % [count, item_name]) if count > 1 else item_name)
 	WorldManager.mark_chest_opened(chest_id)
+	for e: Dictionary in items:
+		if ItemDB.is_legendary(e.item_id):
+			load("res://scenes/ui/legendary_reveal.gd").show_item(get_tree(), e.item_id, global_position)
 	EventBus.chest_opened.emit(chest_id, items)
 	EventBus.toast_requested.emit(Lang.t("Baú aberto: %s") % ", ".join(names))
 	_refresh_look()
 	return items
 
 func _drop(item_id: String, count: int) -> void:
-	var pickup := PICKUP_SCENE.instantiate()
+	# Carregada só aqui: como preload, a cena fecha um ciclo com o mapa e vem vazia.
+	var pickup := (load("res://scenes/world/item_pickup.tscn") as PackedScene).instantiate()
 	pickup.item_id = item_id
 	pickup.count = count
 	pickup.position = position + Vector2(randf_range(-10, 10), 26)

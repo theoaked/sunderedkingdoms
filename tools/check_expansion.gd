@@ -81,6 +81,9 @@ func _check_access() -> void:
 		_check(reached.call(_grid.world_to_cell(sp.global_position)), "acesso ao ponto %s" % sp.name)
 	var chests := 0
 	for c: Node2D in get_nodes_in_group("chest"):
+		# Os das ferramentas ficam fora de alcance de propósito (check_tools).
+		if String(c.chest_id).begins_with("tool_"):
+			continue
 		chests += 1
 		var cc: Vector2i = _grid.world_to_cell(c.global_position)
 		_check(reached.call(cc + Vector2i.DOWN), "baú %s pela célula ao sul" % c.name)

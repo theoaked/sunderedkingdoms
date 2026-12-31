@@ -534,6 +534,20 @@ Exemplo: uma dungeon `mine` (Mina). Todo mapa é uma cena
 3. Abre **uma vez por save** (`opened_chests`). Para testar de novo, apague
    o save.
 
+Os baús `*_reward`, na sala do chefe, passam por `scripts/world/boss_reward.gd`: as peças de equipamento viram uma
+escolha entre três, e o baú volta a abrir a cada morte do chefe. Basta listar peças de tipos variados.
+
+## Ritmo da masmorra e ferramentas
+
+Dois arquivos são **medidos nos mapas prontos**. Rode os geradores de novo se refizer as masmorras ou o mundo:
+
+| Arquivo | Gerador | O que guarda |
+|---|---|---|
+| `data/dungeon_pace.json` | `tools/build_dungeon_pace.gd` | Altares, campeão e criaturas que saem da entrada e do descanso |
+| `data/tool_spots.json` | `tools/build_tool_spots.gd` | Mourões, jangadas, paredes rachadas e baús na lava |
+
+O conteúdo dos baús `tool_*` fica em `data/chests.json`.
+
 ## Editar o mapa de tiles no editor
 
 Cada mapa tem uma cena de tiles com 2 camadas (`TileMapLayer`):

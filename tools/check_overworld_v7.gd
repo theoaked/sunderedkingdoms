@@ -253,7 +253,8 @@ func _check_game() -> void:
 				accessible = true
 				break
 		_check(accessible, "NPC acessível a pé: " + npc.npc_id)
-	var caches := get_nodes_in_group("chest")
+	# Os das ferramentas ficam fora de alcance a pé de propósito (check_tools).
+	var caches := get_nodes_in_group("chest").filter(func(c: Node) -> bool: return not String(c.chest_id).begins_with("tool_"))
 	_check(caches.size() == 25, "25 baús de exploração")
 	var unique := {}
 	for chest in caches:

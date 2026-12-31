@@ -34,6 +34,12 @@ func _resolve_swings() -> void:
 			else:
 				push_error("%s: estilo de golpe desconhecido: %s" % [id, mob.swing])
 				mob.erase("swing")
+		if mob is Dictionary and mob.get("reach") is String:
+			if styles.reach.has(mob.reach):
+				mob.reach = styles.reach[mob.reach]
+			else:
+				push_error("%s: golpe que alcança desconhecido: %s" % [id, mob.reach])
+				mob.erase("reach")
 
 func get_mob(mob_id: String) -> Dictionary:
 	if not _mobs.has(mob_id):

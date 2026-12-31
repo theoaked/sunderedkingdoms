@@ -274,5 +274,17 @@
 		"gold": 2000,
 		"legendary": true,
 		"items": [{"item_id": "star_belt", "count": 1}, {"item_id": "craft_cataclysm_sh_focus", "count": 1}]
-	}
+	},
+	"tool_raft_1": {"name": "Jangada do lago", "gold": 120, "items": [{"item_id": "health_potion", "count": 2}, {"item_id": "ring_fox", "count": 1}]},
+	"tool_raft_2": {"name": "Jangada dos salgueiros", "gold": 140, "items": [{"item_id": "mana_potion", "count": 2}, {"item_id": "craft_forest_armor_heavy", "count": 1}]},
+	"tool_raft_3": {"name": "Jangada do passo", "gold": 260, "items": [{"item_id": "stamina_potion", "count": 3}, {"item_id": "ring_sun", "count": 1}]},
+	"tool_niche_crypt": {"name": "Esconderijo da cripta", "gold": 90, "items": [{"item_id": "health_potion", "count": 1}, {"item_id": "ring_ink", "count": 1}]},
+	"tool_niche_cave": {"name": "Esconderijo da caverna", "gold": 130, "items": [{"item_id": "health_potion", "count": 2}, {"item_id": "craft_plains_w_mace", "count": 1}]},
+	"tool_niche_dg_catacumbas": {"name": "Esconderijo das catacumbas", "gold": 320, "items": [{"item_id": "health_potion", "count": 3}, {"item_id": "ring_oasis", "count": 1}]},
+	"tool_niche_dg_tumba": {"name": "Esconderijo da tumba", "gold": 480, "items": [{"item_id": "sun_elixir", "count": 1}, {"item_id": "ring_ice", "count": 1}]},
+	"tool_lava_ow_1": {"name": "Cofre dos vigias", "gold": 1500, "items": [{"item_id": "craft_cataclysm_helmet_hat", "count": 1}]},
+	"tool_lava_ow_2": {"name": "Cofre dos vigias", "gold": 1500, "items": [{"item_id": "craft_cataclysm_w_warhammer", "count": 1}]},
+	"tool_lava_ow_3": {"name": "Cofre dos vigias", "gold": 1200, "items": [{"item_id": "craft_cataclysm_shoulders_mantle", "count": 1}]},
+	"tool_lava_dg_coracao": {"name": "Cofre do coração", "gold": 1800, "items": [{"item_id": "craft_cataclysm_w_katana", "count": 1}]},
+	"tool_lava_dg_abismo": {"name": "Cofre do abismo", "gold": 1800, "items": [{"item_id": "ring_void", "count": 1}]}
 }

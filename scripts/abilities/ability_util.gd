@@ -20,6 +20,7 @@ extends RefCounted
 ##   aura_power_pct, whirl_ticks, bleed_pct, bleed_chance, backstab_pct,
 ##   blink_range (tiles), counter_pct.
 
+const States := preload("res://scripts/combat/states.gd")
 const TILE := 32.0
 ## v14: "base do monge" — magias com `"punch_base": true` usam o dano do Soco.
 const Punch := preload("res://scripts/combat/punch.gd")
@@ -94,7 +95,9 @@ static func hit(caster: Node, stats: Stats, target: Node, amount: int, spell: Di
 	if not is_instance_valid(target):
 		return 0
 	VFX.mark_hit_crit(target, stats.last_hit_crit)
-	return ItemEffects.deal_hit(caster, target, amount, {"impact": spell.get("impact_sound", "swing")})
+	var info := States.spell_hit(spell)
+	info.impact = spell.get("impact_sound", "swing")
+	return ItemEffects.deal_hit(caster, target, amount, info)
 
 ## Tiles do arco frontal (tile mirado + 2 vizinhos), como o golpe do player.
 static func front_cells(caster: Node2D, dir: Vector2, wide: bool = true) -> Array[Vector2i]:

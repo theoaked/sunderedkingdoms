@@ -14,7 +14,7 @@
 	},
 	"brute": {
 		"windup": 0.6, "recover": 0.3,
-		"heavy": { "every": 3, "windup": 1.0, "recover": 1.1, "power": 1.6, "area": "around" }
+		"heavy": { "ground": "heavy_blow", "every": 3, "windup": 1.0, "recover": 1.1, "power": 1.6, "area": "around" }
 	},
 	"ooze": {
 		"windup": 0.55, "recover": 0.2,
@@ -26,6 +26,17 @@
 	},
 	"captain": {
 		"windup": 0.55, "recover": 0.2,
-		"heavy": { "every": 3, "windup": 0.9, "recover": 0.9, "power": 2.0, "area": "front", "depth": 2 }
+		"heavy": { "ground": "heavy_blow", "every": 3, "windup": 0.9, "recover": 0.9, "power": 2.0, "area": "front", "depth": 2 }
+	},
+	"reach": {
+		"_doc": "Golpes que saem de longe, citados em \"reach\": \"nome\" no mobs.json. Ver EnemySwing.",
+		"charge": { "kind": "charge", "min": 3, "max": 6, "past": 1, "cooldown": 7, "windup": 0.85, "recover": 0.7, "miss": 1.4, "power": 1.5 },
+		"ram": { "kind": "charge", "min": 3, "max": 6, "past": 2, "cooldown": 8, "windup": 1.0, "recover": 0.8, "miss": 1.8, "power": 1.9, "ground": "heavy_blow" },
+		"pounce": { "kind": "pounce", "min": 2, "max": 5, "cooldown": 7, "windup": 0.8, "recover": 0.5, "miss": 1.2, "power": 1.3 },
+		"roots": { "kind": "pull", "min": 2, "max": 5, "cooldown": 8, "windup": 0.9, "recover": 0.6, "miss": 1.4, "power": 0.7, "cord": "7a5a34" },
+		"chain": { "kind": "pull", "min": 2, "max": 5, "cooldown": 8, "windup": 0.9, "recover": 0.6, "miss": 1.4, "power": 0.7, "cord": "a9a5a8" },
+		"bandage": { "kind": "pull", "min": 2, "max": 5, "cooldown": 8, "windup": 0.9, "recover": 0.6, "miss": 1.4, "power": 0.7, "cord": "d8c89a" },
+		"frost_chain": { "kind": "pull", "min": 2, "max": 5, "cooldown": 8, "windup": 0.9, "recover": 0.6, "miss": 1.4, "power": 0.7, "cord": "a8dcf4" },
+		"ember_chain": { "kind": "pull", "min": 2, "max": 5, "cooldown": 8, "windup": 0.9, "recover": 0.6, "miss": 1.4, "power": 0.7, "cord": "ff8a3c" }
 	}
 }

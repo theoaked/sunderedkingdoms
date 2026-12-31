@@ -143,12 +143,30 @@ func _unhandled_input(event: InputEvent) -> void:
 		if DebugMode.enabled() and player:
 			debug_grant_legendaries(player)
 	elif event is InputEventKey and event.pressed and not event.echo \
+			and event.physical_keycode == KEY_F7:
+		if DebugMode.enabled():
+			_debug_moment(event.shift_pressed)
+	elif event is InputEventKey and event.pressed and not event.echo \
 			and event.physical_keycode == KEY_F12:
 		if DebugMode.enabled():
 			DebugMode.toggle_godmode()
 			EventBus.toast_requested.emit("Godmode %s" % (Lang.t("LIGADO: imortal e mata com 1 golpe") if DebugMode.godmode else Lang.t("desligado")))
 
 # --- Modo de teste (data/debug.json) ------------------------------------------
+
+## F7: solta na mira, em rodízio, os efeitos que seguem a regra dos momentos
+## grandes. Shift+F7 liga e desliga a regra, para comparar com o jeito antigo.
+func _debug_moment(toggle: bool) -> void:
+	var rule := VFX.BigMoment
+	if toggle:
+		rule.enabled = not rule.enabled
+		EventBus.toast_requested.emit(Lang.t("Marcas dos momentos grandes: ligadas") if rule.enabled else Lang.t("Marcas dos momentos grandes: desligadas"))
+		return
+	var fx: Array = [["meteor", 80.0], ["ground_slam", 72.0], ["boss_death", 72.0]][_moment_turn % 3]
+	_moment_turn += 1
+	VFX.spawn(fx[0], get_global_mouse_position(), {"radius": fx[1], "debris": Color(0.55, 0.5, 0.5)})
+
+var _moment_turn := 0
 
 func debug_grant(player: Node, gold: int, perk_points: int, skill_points := 0) -> void:
 	if gold > 0 and "inventory" in player:

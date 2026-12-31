@@ -28,6 +28,8 @@ var loot: Array = []
 var _time_left: float = LIFETIME
 var _pool_frame := -1
 var _pool_center := Vector2(0, 3)
+## Como morreu, quando foi num momento grande: queimado, gelado... (BigMoment.SCARS).
+var _scar := ""
 
 @onready var sprite: Sprite2D = $Sprite
 
@@ -49,8 +51,34 @@ func _ready() -> void:
 		var spread := create_tween().set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 		spread.tween_method(_spread_blood, 0, BloodPool.RADII.size() - 1, 0.85)
 	_update_empty_visual()
+	if VFX.BigMoment.enabled:
+		scar(VFX.BigMoment.scar_at(global_position))
 	if not legendary_ids().is_empty():
 		_time_left = LEGENDARY_LIFETIME
+
+## O corpo guarda a marca do golpe: a cor, a fumaça e as faíscas que esfriam.
+func scar(kind: String) -> void:
+	if kind.is_empty() or not _scar.is_empty():
+		return
+	_scar = kind
+	_update_empty_visual()
+	var look: Dictionary = VFX.BigMoment.SCARS[kind]
+	var haze := Color(look.smoke)
+	var spark := Color(look.spark)
+	var smoke := VFX.make_particles({"texture": "smoke", "amount": 7, "life": 1.6, "one_shot": false, "direction": "up", "spread": 14,
+		"emission": "circle", "emission_radius": 7, "speed": [8, 18], "gravity": [3, -10], "scale": [0.16, 0.34], "scale_end": 1.6,
+		"color": [haze.r, haze.g, haze.b, haze.a], "color_end": [haze.r, haze.g, haze.b, 0]}, {})
+	var embers := VFX.make_particles({"texture": "", "amount": 9, "life": 1.1, "one_shot": false, "direction": "up", "spread": 26,
+		"emission": "circle", "emission_radius": 9, "speed": [6, 24], "gravity": [0, -14], "scale": [1, 1.8], "scale_end": 0.5,
+		"color": [spark.r, spark.g, spark.b, 1], "color_end": [spark.r * 0.7, spark.g * 0.4, spark.b * 0.5, 0]}, {})
+	for p: CPUParticles2D in [smoke, embers]:
+		add_child(p)
+		p.emitting = true
+	var cool := create_tween()
+	cool.tween_interval(4.0)
+	cool.tween_callback(func() -> void: embers.emitting = false)
+	cool.tween_interval(5.0)
+	cool.tween_callback(func() -> void: smoke.emitting = false)
 
 func _filter_quest_loot(_quest: String = "") -> void:
 	for i in range(loot.size() - 1, -1, -1):
@@ -136,6 +164,7 @@ func _after_change() -> void:
 func _update_empty_visual() -> void:
 	if sprite:
 		sprite.self_modulate = EMPTY_MODULATE if loot.is_empty() else FULL_MODULATE
+		sprite.self_modulate *= Color(VFX.BigMoment.SCARS.get(_scar, {}).get("body", "ffffff"))
 	queue_redraw()
 
 ## Visual: `SpriteLookup.for_corpse(mob_id)` (se o Agente de arte criou),

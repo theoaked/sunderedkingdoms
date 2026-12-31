@@ -323,6 +323,20 @@ efeito inexistente **não faz nada** (nunca quebra).
   novos são ignorados — melhor perder uma faísca que travar) e
   `MAX_NUMBERS` = 40 números (o mais antigo sai). Partículas por bloco
   limitadas a 64.
+- **Momentos grandes** (`scripts/vfx/big_moment.gd`, campo `moment` do efeito): todo efeito grande novo diz o que
+  deixa em três lugares. Vale para técnica de recarga longa, golpe pesado de criatura grande e morte de chefe; o
+  golpe comum fica de fora, para o grande continuar grande.
+
+  | Lugar | O que acontece | Campos |
+  |---|---|---|
+  | Personagem | é empurrado, fica com a cor do golpe por 2 s, e o corpo guarda a marca. O jogador perto se firma | `push`, `scar` (`BigMoment.SCARS`) |
+  | Luz | clarão que tinge tudo em volta, a qualquer hora e nas masmorras (`moment_light.gd`) | `light`, `strength`, `reach` (× raio), `time` |
+  | Chão | marca nas cores do piso, por vários segundos (`ground_mark.gd`). Água não guarda marca | `mark` (`GroundMark.KINDS`), `life`, `cracks`, `radius` |
+
+  `replaces` lista os `spawn` do efeito que a marca substitui. As zonas de recarga longa usam `BigMoment.ZONES`, pelo
+  tema. No máximo 16 marcas; a mais antiga sai. Os avisos de golpe ficam sempre por cima delas. Nada aqui muda dano
+  nem tempo. Animação segue os três tempos: preparar, bater, recuperar (`gather` e `brace` no `CharacterVisual`).
+  `F7` no modo de teste mostra os três principais, e `Shift+F7` desliga a regra para comparar.
 - **Grupo `vfx`**: todo efeito, número e rastro solto entra nele; o
   `WorldManager` libera o grupo na troca de mapa. Efeitos com atraso
   conferem `map_serial()` e não nascem no mapa novo.

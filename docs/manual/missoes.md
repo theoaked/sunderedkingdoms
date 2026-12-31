@@ -25,6 +25,7 @@ volta. As de caça só contam abates feitos depois do aceite.
 | Escoltar | A pessoa segue você. Se ela cair ou ficar longe demais, volte ao começo da escolta |
 | Defender | Segure um lugar por ondas. Sair de perto ou morrer reinicia a defesa |
 | Caçar | Uma criatura com nome próprio, mais forte, que aparece perto do covil |
+| Alcançar | Alguém foge quando você chega perto. É um pouco mais lento que você: corra sem parar até encostar. Se escapar, volte ao começo |
 | Decidir | Sua escolha muda a recompensa e, em três missões, abre uma missão que a outra escolha não abre |
 | Dormir, viajar | Use uma cama ou uma carroça, trenó ou barco |
 

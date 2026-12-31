@@ -257,7 +257,7 @@ func _check_keystones() -> void:
 	var spark: float = caster.ranked_spell("wind_spark").damage
 	_only({"key_technique": 1})
 	_check(_near(caster.ranked_spell("fire_bolt").damage, bolt * 1.25, 0.01), "Técnica Pura: habilidade +25%")
-	_check(_near(caster.ranked_spell("wind_spark").damage, spark * 0.6, 0.01) and _near(st.basic_mult(), 0.6), "Técnica Pura: básico −40%")
+	_check(_near(caster.ranked_spell("wind_spark").damage, spark * 0.6, 0.01) and _near(st.basic_mult(), 0.6 * load("res://scripts/combat/rhythm.gd").basic_power(st.level)), "Técnica Pura: básico −40%")
 	# Voz da Legião.
 	_only({"key_legion": 1})
 	st.add_timed_modifier({"crit_chance": -10.0}, 99.0)

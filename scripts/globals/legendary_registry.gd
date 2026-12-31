@@ -17,6 +17,10 @@ extends Node
 
 signal legendary_found(item_id: String)
 
+## Garantia: depois de tantos chefes da reta final sem lendário, o próximo dá um.
+const DRY_LIMIT := 8
+const DRY_FLAG := "chefes_sem_lendario"
+
 var _found: Dictionary = {}
 
 func _ready() -> void:
@@ -32,6 +36,32 @@ func mark_found(item_id: String) -> void:
 		return
 	_found[item_id] = true
 	legendary_found.emit(item_id)
+
+## Chefes da reta final seguidos sem lendário.
+func dry() -> int:
+	return int(GameState.get_flag(DRY_FLAG, 0))
+
+## O lendário deste chefe ("" = nenhum), contando a garantia. Quem chama põe
+## o item no corpo e marca como encontrado.
+func roll_boss(region: Dictionary, rank: String, mob_level: int, player_level: int, rng: RandomNumberGenerator = null) -> String:
+	var id: String = WorldRegions.roll_legendary(region, rank, mob_level, player_level, rng)
+	if rank != "boss" or mob_level < WorldRegions.LEGENDARY_MIN_LEVEL:
+		return id
+	var pool: Array = WorldRegions.late_legendary_pool(WorldRegions.loot_biome(region))
+	if pool.is_empty():
+		return id
+	if id.is_empty() and dry() >= DRY_LIMIT:
+		id = String(pool[rng.randi_range(0, pool.size() - 1) if rng else randi_range(0, pool.size() - 1)])
+	GameState.set_flag(DRY_FLAG, dry() + 1 if id.is_empty() else 0)
+	return id
+
+## O que falta para a garantia, em palavras.
+func promise() -> String:
+	var left := DRY_LIMIT - dry()
+	if left <= 0:
+		return Lang.t("O próximo chefe de nível 60 ou mais dará um lendário.")
+	return Lang.t("Lendário garantido depois de mais %d chefes de nível 60 ou mais.") % left if left > 1 \
+		else Lang.t("Lendário garantido depois de mais um chefe de nível 60 ou mais.")
 
 ## Devolve um lendário ao sorteio (o Corpse chama ao sumir com o lendário
 ## ainda dentro, sem ninguém ter pegado). Não mexe se o player já tem o item

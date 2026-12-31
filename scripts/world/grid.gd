@@ -231,6 +231,32 @@ func _near_props(cells: Array) -> bool:
 				return true
 	return false
 
+## Células que só o jogador pisa (tool_spots.gd): jangadas e, com as Botas de
+## Cinza, a lava. Para as criaturas elas continuam fechadas.
+var _player_map: Node
+var _player_open: Dictionary = {}
+var _lava_cells: Dictionary = {}
+
+func set_player_cells(map: Node, open: Dictionary, lava: Dictionary) -> void:
+	_player_map = map
+	_player_open = open
+	_lava_cells = lava
+
+func is_lava(cell: Vector2i) -> bool:
+	return _lava_cells.has(cell) and is_instance_valid(_player_map) and _player_map == _map
+
+func _only_player(cell: Vector2i, who: Node) -> bool:
+	if who == null or not who.is_in_group("player") or not is_instance_valid(_player_map) or _player_map != _map:
+		return false
+	if _player_open.has(cell):
+		return true
+	if not _lava_cells.has(cell) or not GameState.get_flag("ferramenta_boots", false):
+		return false
+	for chest: Node2D in get_tree().get_nodes_in_group("chest"):
+		if world_to_cell(chest.global_position) == cell:
+			return false
+	return true
+
 var _story_map: Node
 var _story_cells: Array[Vector2i] = []
 
@@ -493,7 +519,7 @@ func has_reservation(cell: Vector2i, who: Node) -> bool:
 
 ## Pode entrar: andável e livre (ignorando o próprio `who`).
 func can_enter(cell: Vector2i, who: Node = null) -> bool:
-	return is_walkable(cell) and not is_occupied(cell, who)
+	return (is_walkable(cell) or _only_player(cell, who)) and not is_occupied(cell, who)
 
 ## Passos diagonais, quando habilitados, exigem os dois ortogonais livres de paredes.
 func can_step(from: Vector2i, dir: Vector2i, who: Node = null) -> bool:

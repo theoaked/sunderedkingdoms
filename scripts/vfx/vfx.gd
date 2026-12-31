@@ -37,6 +37,8 @@ const DATA_PATH := "res://data/vfx.json"
 const Release := preload("res://scripts/vfx/spell_release.gd")
 const EffectScript := preload("res://scripts/vfx/vfx_effect.gd")
 const AuraScript := preload("res://scripts/vfx/vfx_aura.gd")
+const BigMoment := preload("res://scripts/vfx/big_moment.gd")
+const MomentLight := preload("res://scripts/vfx/moment_light.gd")
 const NumberScript := preload("res://scripts/vfx/damage_number.gd")
 
 ## Teto de efeitos simultâneos (fora números/auras). Acima disso, efeitos
@@ -80,6 +82,8 @@ var _shake_time: float = 0.0
 var _shake_total: float = 0.0
 var _shake_camera: Camera2D
 var _shake_base := Vector2.ZERO
+
+var _moment_light: MomentLight
 
 func _ready() -> void:
 	_load_data()
@@ -167,7 +171,17 @@ func spawn(effect_id: String, pos: Vector2, params: Dictionary = {}) -> Node:
 			if String(def.get("layer", "top")) == "ground":
 				place_on_ground(fx)
 			fx.global_position = pos
+			if def.has("moment") and BigMoment.enabled:
+				BigMoment.play(self, effect_id, def.moment, pos, params)
 			return fx
+
+## Clarão dos momentos grandes, criado no primeiro uso.
+func moment_light() -> MomentLight:
+	if _moment_light == null:
+		_moment_light = MomentLight.new()
+		_moment_light.process_mode = Node.PROCESS_MODE_PAUSABLE
+		add_child(_moment_light)
+	return _moment_light
 
 ## Número flutuante. `kind`: normal | crit | heal | player_hit | dot.
 ## `color` (alfa > 0) substitui a cor do estilo (dano elemental).
@@ -187,6 +201,31 @@ func damage_number(pos: Vector2, amount: int, kind: String = "normal", color: Co
 	n.global_position = pos + Vector2(randf_range(-2.0, 2.0), 0.0)
 	_numbers.append(n)
 	return n
+
+## Nome curto que sobe e some acima de `pos` (reações entre estados).
+func word(pos: Vector2, text: String, kind: String) -> void:
+	var parent := _layer("top")
+	if parent == null:
+		return
+	spawn_count += 1
+	var l := Label.new()
+	l.text = text
+	l.add_to_group("vfx")
+	l.add_theme_font_size_override("font_size", 11)
+	l.add_theme_constant_override("outline_size", 4)
+	l.add_theme_color_override("font_outline_color", Color(0.05, 0.03, 0.08, 0.95))
+	l.add_theme_color_override("font_color", WORD_COLORS.get(kind, Color.WHITE))
+	l.z_index = Z_NUMBERS
+	parent.add_child(l)
+	l.reset_size()
+	l.global_position = pos + Vector2(-l.size.x / 2.0, -76.0)
+	var t := l.create_tween()
+	t.tween_property(l, "position:y", l.position.y - 14.0, 0.9).set_ease(Tween.EASE_OUT)
+	t.parallel().tween_property(l, "modulate:a", 0.0, 0.35).set_delay(0.6)
+	t.tween_callback(l.queue_free)
+
+const WORD_COLORS := {"conduct": Color(0.8, 0.86, 1.0), "shatter": Color(0.65, 0.95, 1.0), "combust": Color(1.0, 0.65, 0.2),
+	"feast": Color(1.0, 0.4, 0.5), "thaw": Color(0.85, 0.92, 0.95), "wildfire": Color(1.0, 0.55, 0.15)}
 
 func screen_shake(strength: float, duration: float) -> void:
 	if not screen_shake_enabled or not GameOptions.impact or strength <= 0.0 or duration <= 0.0:
@@ -556,7 +595,8 @@ func _on_stats_died(st: Stats) -> void:
 	if mob_id == null:
 		return
 	if MobDB.get_mob(String(mob_id)).has("boss"):
-		spawn("boss_death", who.global_position)
+		var body: Array = MobDB.get_mob(String(mob_id)).get("visual", {}).get("body_color", [0.5, 0.45, 0.45])
+		spawn("boss_death", who.global_position, {"debris": Color(body[0], body[1], body[2])})
 	else:
 		spawn("death_puff", who.global_position)
 
@@ -592,12 +632,16 @@ func _number_height(who: Node2D) -> float:
 
 ## Tranco visual: empurra só o nó `Visual` alguns px pra longe da origem do
 ## golpe e volta. O corpo físico (e a grade) não se mexe.
-func _knock(who: Node2D, away: Vector2) -> void:
-	if away.length() < 0.001:
+func _knock(who: Node2D, away: Vector2, dist := KNOCK_DIST, time := KNOCK_TIME) -> void:
+	# O tranco de um momento grande não é cortado pelo do golpe que o acompanha.
+	var now := Time.get_ticks_msec() / 1000.0
+	if away.length() < 0.001 or (dist <= KNOCK_DIST and now < float(who.get_meta("_vfx_big_knock", 0.0))):
 		return
 	var visual := who.get_node_or_null("Visual") as Node2D
 	if visual == null:
 		return
+	if dist > KNOCK_DIST:
+		who.set_meta("_vfx_big_knock", now + time)
 	var old = visual.get_meta("_vfx_knock") if visual.has_meta("_vfx_knock") else null
 	if old is Tween and (old as Tween).is_valid():
 		(old as Tween).kill()
@@ -605,8 +649,8 @@ func _knock(who: Node2D, away: Vector2) -> void:
 	var base := visual.position
 	visual.set_meta("_vfx_knock_base", base)
 	var tw := visual.create_tween()
-	tw.tween_property(visual, "position", base + away * KNOCK_DIST, KNOCK_TIME * 0.35).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
-	tw.tween_property(visual, "position", base, KNOCK_TIME * 0.65).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	tw.tween_property(visual, "position", base + away * dist, time * 0.35).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	tw.tween_property(visual, "position", base, time * 0.65).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
 	visual.set_meta("_vfx_knock", tw)
 
 # --- Tremor de tela ------------------------------------------------------------
@@ -635,4 +679,6 @@ func _restore_camera() -> void:
 func _on_map_changed(_map_id: String) -> void:
 	_map_serial += 1
 	_restore_camera()
+	if _moment_light:
+		_moment_light.clear()
 	_numbers.clear()

@@ -390,7 +390,11 @@ func _check_game() -> void:
 			var lv := int(mob.level)
 			_check(lv >= lr.x and lv <= lr.y and lv == sp.last_level, "%s: %s nv %d na faixa %s" % [map_id, mob.enemy_id, lv, lr])
 			var exp: Dictionary = _E.stats_at_level(String(mob.enemy_id), lv)
-			_check(int(mob.get_node("Stats").max_hp) == exp["hp"], "%s: %s nv %d com %d HP (esperado %d)" % [map_id, mob.enemy_id, lv, mob.get_node("Stats").max_hp, exp["hp"]])
+			# Papel no grupo e campeão mexem na vida depois do nível.
+			exp["hp"] = roundi(int(exp["hp"]) * float(load("res://scripts/enemies/squad.gd").HP.get(sp.role, 1.0)))
+			if sp.champion:
+				exp["hp"] = roundi(exp["hp"] * 2.2)
+			_check(absi(int(mob.get_node("Stats").max_hp) - int(exp["hp"])) <= 1, "%s: %s nv %d com %d HP (esperado %d)" % [map_id, mob.enemy_id, lv, mob.get_node("Stats").max_hp, exp["hp"]])
 			if nameplates:
 				var plate: Node = nameplates.attach(mob)
 				_check(int(plate.level) == lv, "%s: placa de %s mostra nv %d (mob nv %d)" % [map_id, mob.enemy_id, plate.level, lv])

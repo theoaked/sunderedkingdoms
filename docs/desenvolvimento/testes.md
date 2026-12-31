@@ -60,6 +60,8 @@ Rode as da área que você mudou. Antes de dar uma rodada por terminada, acresce
 | `check_v10` | Transformações, dash e rolamento |
 | `check_v14_punch` | Soco, martelo de uma mão e paladino |
 | `check_spell_release` | Momento em que a magia sai na animação |
+| `check_states` | Seis estados, seis reações, famílias e talentos ligados a eles |
+| `check_progress` | Curva de níveis, garantia de lendário em mil sorteios e revelação |
 | `check_v9_integration` | Cinco personagens jogando de verdade, com qualquer erro de script contando como falha |
 
 ### Itens e equipamento
@@ -82,6 +84,7 @@ Rode as da área que você mudou. Antes de dar uma rodada por terminada, acresce
 | `check_appearance_v6` | Criador de personagem |
 | `check_player_motion`, `check_v14_dualwield` | Animações de movimento e de duas facas |
 | `check_audio`, `check_footsteps`, `check_enemy_sounds` | Sons do jogo, passos e criaturas |
+| `check_music` | Faixas, troca por intensidade e volume próprio. Rode **sem** `--headless` e com saída de áudio |
 | `check_impacts` | Material e arma no acerto, peso, crítico e golpe final |
 
 ### Interface e controles
@@ -107,6 +110,11 @@ Rode as da área que você mudou. Antes de dar uma rodada por terminada, acresce
 | `check_city_roads` | Portões, estradas e salas de chefe |
 | `check_houses`, `check_town_models`, `check_town_buildings`, `check_architecture` | Casas, cidades e bairro do sul |
 | `check_dungeons_v7` | As 11 masmorras de bioma |
+| `check_boss_patterns` | Os dois golpes de cada chefe. `--only=<id>` escolhe um; rode em partes |
+| `check_squads` | Trios: papéis, proteção, canto e ordem de derrubar |
+| `check_expedition` | Altares, campeão, aposta e nova tentativa |
+| `check_boss_reward` | Baú do chefe: três peças, escolha e reabertura |
+| `check_tools` | Gancho, lanterna e botas, e os lugares que abrem |
 | `check_mobs_v7_n1`, `check_mobs_v7_n2`, `check_mobs_v7_v` | Criaturas de bioma e variantes |
 | `check_hunt_sites`, `check_quest_areas` | Grupos e áreas de caça |
 | `check_travel_vehicles` | Carroças, trenós e barcos |

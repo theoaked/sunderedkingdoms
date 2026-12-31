@@ -1,5 +1,6 @@
 {
 	"rat": {
+		"family": "beast",
 		"name": "Rato",
 		"level": 1,
 		"rank": "normal",
@@ -21,6 +22,7 @@
 		]
 	},
 	"spider": {
+		"family": "vermin",
 		"name": "Aranha",
 		"level": 2,
 		"rank": "normal",
@@ -31,7 +33,7 @@
 		"attack_damage": 7,
 		"on_hit": [{"kind": "poison", "chance": 0.15, "pct": 0.2, "duration": 3}],
 		"attack_cooldown": 1.0,
-		"swing": "quick",
+		"reach": "pounce", "swing": "quick",
 		"xp_reward": 65,
 		"visual": {
 			"body_color": [0.18, 0.12, 0.22, 1.0],
@@ -43,6 +45,7 @@
 		]
 	},
 	"wolf": {
+		"family": "beast", "bleeds": 0.2,
 		"name": "Lobo",
 		"level": 3,
 		"rank": "normal",
@@ -53,7 +56,7 @@
 		"attack_damage": 9,
 		"crit_chance": 0.05,
 		"attack_cooldown": 1.2,
-		"swing": "beast",
+		"reach": "charge", "swing": "beast",
 		"xp_reward": 80,
 		"visual": {
 			"body_color": [0.5, 0.45, 0.4, 1.0],
@@ -65,6 +68,7 @@
 		]
 	},
 	"skeleton": {
+		"family": "undead",
 		"name": "Esqueleto",
 		"level": 6,
 		"rank": "normal",
@@ -87,6 +91,7 @@
 		]
 	},
 	"troll": {
+		"family": "beast",
 		"name": "Troll",
 		"level": 8,
 		"rank": "elite",
@@ -97,7 +102,7 @@
 		"attack_damage": 18,
 		"on_hit": [{"kind": "stun", "chance": 0.1, "duration": 0.7}],
 		"attack_cooldown": 1.6,
-		"swing": "brute",
+		"reach": "chain", "swing": "brute",
 		"xp_reward": 220,
 		"visual": {
 			"body_color": [0.32, 0.5, 0.28, 1.0],
@@ -110,6 +115,7 @@
 		]
 	},
 	"bat": {
+		"family": "beast",
 		"neutral": true,
 		"name": "Morcego",
 		"level": 2,
@@ -132,6 +138,7 @@
 		]
 	},
 	"slime": {
+		"family": "plant", "element": "water",
 		"neutral": true,
 		"name": "Slime",
 		"level": 2,
@@ -155,6 +162,7 @@
 		]
 	},
 	"goblin": {
+		"family": "folk",
 		"name": "Goblin",
 		"level": 6,
 		"rank": "normal",
@@ -177,6 +185,7 @@
 		]
 	},
 	"goblin_archer": {
+		"family": "folk",
 		"name": "Goblin Arqueiro",
 		"level": 7,
 		"rank": "normal",
@@ -204,6 +213,7 @@
 		]
 	},
 	"orc": {
+		"family": "folk",
 		"name": "Orc",
 		"level": 9,
 		"rank": "normal",
@@ -229,6 +239,7 @@
 		]
 	},
 	"necromancer": {
+		"family": "undead", "element": "shadow",
 		"name": "Necromante",
 		"level": 21,
 		"rank": "boss",
@@ -264,6 +275,7 @@
 		]
 	},
 	"skeleton_warrior": {
+		"family": "undead",
 		"name": "Guerreiro Esqueleto",
 		"level": 13,
 		"rank": "boss",
@@ -294,6 +306,7 @@
 		]
 	},
 	"orc_shaman": {
+		"family": "folk", "element": "fire",
 		"name": "Xamã Orc",
 		"level": 14,
 		"rank": "normal",
@@ -322,6 +335,7 @@
 		]
 	},
 	"cave_troll": {
+		"family": "beast",
 		"name": "Troll das Cavernas",
 		"level": 15,
 		"rank": "elite",
@@ -347,6 +361,7 @@
 		]
 	},
 	"snow_wolf": {
+		"family": "beast", "bleeds": 0.2,
 		"name": "Lobo da Neve",
 		"level": 55,
 		"rank": "normal",
@@ -357,7 +372,7 @@
 		"attack_damage": 65,
 		"crit_chance": 0.06,
 		"attack_cooldown": 1.2,
-		"swing": "beast",
+		"reach": "charge", "swing": "beast",
 		"xp_reward": 636,
 		"visual": {
 			"body_color": [0.85, 0.9, 0.96, 1.0],
@@ -369,6 +384,7 @@
 		]
 	},
 	"jackal": {
+		"family": "beast", "bleeds": 0.2,
 		"neutral": true,
 		"name": "Chacal",
 		"level": 37,
@@ -380,7 +396,7 @@
 		"attack_damage": 44,
 		"crit_chance": 0.06,
 		"attack_cooldown": 1.2,
-		"swing": "beast",
+		"reach": "charge", "swing": "beast",
 		"xp_reward": 425,
 		"visual": {
 			"body_color": [0.75, 0.55, 0.3, 1.0],
@@ -392,6 +408,7 @@
 		]
 	},
 	"plains_wolf": {
+		"family": "beast", "bleeds": 0.2,
 		"name": "Lobo Pardo",
 		"level": 22,
 		"rank": "normal",
@@ -402,7 +419,7 @@
 		"attack_damage": 25,
 		"crit_chance": 0.06,
 		"attack_cooldown": 1.2,
-		"swing": "beast",
+		"reach": "charge", "swing": "beast",
 		"xp_reward": 210,
 		"visual": {
 			"body_color": [0.55, 0.48, 0.38, 1.0],
@@ -414,6 +431,7 @@
 		]
 	},
 	"hellhound": {
+		"family": "flame", "element": "fire",
 		"name": "Cão Infernal",
 		"level": 85,
 		"rank": "normal",
@@ -424,7 +442,7 @@
 		"attack_damage": 153,
 		"crit_chance": 0.06,
 		"attack_cooldown": 1.2,
-		"swing": "beast",
+		"reach": "charge", "swing": "beast",
 		"xp_reward": 1295,
 		"visual": {
 			"body_color": [0.3, 0.2, 0.18, 1.0],
@@ -436,6 +454,7 @@
 		]
 	},
 	"frost_skeleton": {
+		"family": "frost", "element": "ice",
 		"name": "Esqueleto Gélido",
 		"level": 55,
 		"rank": "normal",
@@ -458,6 +477,7 @@
 		]
 	},
 	"sand_skeleton": {
+		"family": "undead",
 		"name": "Esqueleto das Areias",
 		"level": 37,
 		"rank": "normal",
@@ -479,6 +499,7 @@
 		]
 	},
 	"ash_skeleton": {
+		"family": "flame", "element": "fire",
 		"name": "Esqueleto de Cinzas",
 		"level": 85,
 		"rank": "normal",
@@ -500,6 +521,7 @@
 		]
 	},
 	"ice_troll": {
+		"family": "frost", "element": "ice",
 		"name": "Troll do Gelo",
 		"level": 55,
 		"rank": "elite",
@@ -523,6 +545,7 @@
 		]
 	},
 	"ash_troll": {
+		"family": "flame", "element": "fire",
 		"name": "Troll de Cinzas",
 		"level": 85,
 		"rank": "elite",
@@ -546,6 +569,7 @@
 		]
 	},
 	"sand_spider": {
+		"family": "vermin",
 		"name": "Aranha das Areias",
 		"level": 37,
 		"rank": "normal",
@@ -556,7 +580,7 @@
 		"attack_damage": 38,
 		"on_hit": [{"kind": "poison", "chance": 0.2, "pct": 0.15, "duration": 4}],
 		"attack_cooldown": 1.0,
-		"swing": "quick",
+		"reach": "pounce", "swing": "quick",
 		"xp_reward": 405,
 		"visual": {
 			"body_color": [0.7, 0.5, 0.25, 1.0],
@@ -568,6 +592,7 @@
 		]
 	},
 	"frost_spider": {
+		"family": "frost", "element": "ice",
 		"name": "Aranha Gélida",
 		"level": 55,
 		"rank": "normal",
@@ -578,7 +603,7 @@
 		"attack_damage": 66,
 		"on_hit": [{"kind": "slow", "chance": 0.2, "factor": 0.65, "duration": 2}],
 		"attack_cooldown": 1.0,
-		"swing": "quick",
+		"reach": "pounce", "swing": "quick",
 		"xp_reward": 650,
 		"visual": {
 			"body_color": [0.6, 0.72, 0.82, 1.0],
@@ -590,6 +615,7 @@
 		]
 	},
 	"ember_bat": {
+		"family": "flame", "element": "fire",
 		"name": "Morcego de Brasa",
 		"level": 85,
 		"rank": "normal",
@@ -611,6 +637,7 @@
 		]
 	},
 	"lava_slime": {
+		"family": "flame", "element": "fire",
 		"name": "Slime de Lava",
 		"level": 85,
 		"rank": "normal",
@@ -632,6 +659,7 @@
 		]
 	},
 	"ice_slime": {
+		"family": "frost", "element": "ice",
 		"neutral": true,
 		"name": "Slime de Gelo",
 		"level": 55,
@@ -655,6 +683,7 @@
 		]
 	},
 	"desert_orc": {
+		"family": "folk", "bleeds": 0.2,
 		"name": "Orc do Deserto",
 		"level": 37,
 		"rank": "normal",
@@ -678,6 +707,7 @@
 		]
 	},
 	"plains_goblin": {
+		"family": "folk",
 		"name": "Goblin Pardo",
 		"level": 22,
 		"rank": "normal",
@@ -699,6 +729,7 @@
 		]
 	},
 	"mummy": {
+		"family": "undead",
 		"name": "Múmia",
 		"level": 35,
 		"rank": "normal",
@@ -709,7 +740,7 @@
 		"attack_damage": 44,
 		"on_hit": [{"kind": "root", "chance": 0.12, "duration": 1.2}],
 		"attack_cooldown": 1.5,
-		"swing": "brute",
+		"reach": "bandage", "swing": "brute",
 		"xp_reward": 490,
 		"defense": 6,
 		"visual": {
@@ -741,6 +772,7 @@
 		]
 	},
 	"giant_scorpion": {
+		"family": "vermin",
 		"name": "Escorpião Gigante",
 		"level": 38,
 		"rank": "normal",
@@ -783,6 +815,7 @@
 		]
 	},
 	"yeti": {
+		"family": "frost", "element": "ice",
 		"name": "Yeti",
 		"level": 55,
 		"rank": "elite",
@@ -793,7 +826,7 @@
 		"attack_damage": 117,
 		"on_hit": [{"kind": "stun", "chance": 0.12, "duration": 0.8}],
 		"attack_cooldown": 1.7,
-		"swing": "brute",
+		"reach": "frost_chain", "swing": "brute",
 		"xp_reward": 1980,
 		"defense": 12,
 		"visual": {
@@ -825,6 +858,7 @@
 		]
 	},
 	"frost_wraith": {
+		"family": "frost", "element": "ice",
 		"name": "Espectro Gélido",
 		"level": 60,
 		"rank": "normal",
@@ -876,6 +910,7 @@
 		]
 	},
 	"magma_golem": {
+		"family": "flame", "element": "fire",
 		"name": "Golem de Magma",
 		"level": 85,
 		"rank": "elite",
@@ -886,7 +921,7 @@
 		"attack_damage": 220,
 		"on_hit": [{"kind": "stun", "chance": 0.12, "duration": 0.9}],
 		"attack_cooldown": 1.8,
-		"swing": "brute",
+		"reach": "ember_chain", "swing": "brute",
 		"xp_reward": 4250,
 		"defense": 18,
 		"visual": {
@@ -918,6 +953,7 @@
 		]
 	},
 	"void_horror": {
+		"family": "stone", "element": "shadow",
 		"name": "Horror do Vazio",
 		"level": 92,
 		"rank": "elite",
@@ -969,6 +1005,7 @@
 		]
 	},
 	"tribal_warrior": {
+		"family": "folk", "bleeds": 0.2,
 		"name": "Guerreiro Presa-Rubra",
 		"level": 15,
 		"rank": "normal",
@@ -1011,6 +1048,7 @@
 		]
 	},
 	"tribal_shaman": {
+		"family": "folk", "element": "fire",
 		"name": "Xamã Presa-Rubra",
 		"level": 16,
 		"rank": "normal",
@@ -1066,6 +1104,7 @@
 		]
 	},
 	"blighted_treant": {
+		"family": "plant",
 		"name": "Árvore Apodrecida",
 		"level": 18,
 		"rank": "normal",
@@ -1076,7 +1115,7 @@
 		"attack_damage": 29,
 		"on_hit": [{"kind": "root", "chance": 0.18, "duration": 1.4}],
 		"attack_cooldown": 2.2,
-		"swing": "brute",
+		"reach": "roots", "swing": "brute",
 		"xp_reward": 330,
 		"defense": 6,
 		"visual": {
@@ -1109,6 +1148,7 @@
 		]
 	},
 	"bandit": {
+		"family": "folk", "bleeds": 0.2,
 		"name": "Bandoleiro",
 		"level": 20,
 		"rank": "normal",
@@ -1151,6 +1191,7 @@
 		]
 	},
 	"wild_boar": {
+		"family": "beast", "bleeds": 0.25,
 		"neutral": true,
 		"name": "Javali Selvagem",
 		"level": 14,
@@ -1161,7 +1202,7 @@
 		"attack_range": 30.0,
 		"attack_damage": 18,
 		"attack_cooldown": 1.5,
-		"swing": "beast",
+		"reach": "ram", "swing": "beast",
 		"xp_reward": 175,
 		"defense": 3,
 		"visual": {
@@ -1188,6 +1229,7 @@
 		]
 	},
 	"nomad_raider": {
+		"family": "folk", "bleeds": 0.25,
 		"name": "Saqueador das Dunas",
 		"level": 42,
 		"rank": "normal",
@@ -1230,20 +1272,21 @@
 		]
 	},
 	"raiz_mae": {
+		"family": "plant",
 		"name": "Raiz-Mãe Apodrecida",
 		"level": 20,
 		"rank": "boss",
-		"max_hp": 1850,
+		"max_hp": 5013,
 		"move_speed": 35.7,
 		"aggro_range": 280.0,
 		"attack_range": 36.0,
-		"attack_damage": 43,
+		"attack_damage": 59,
 		"on_hit": [{"kind": "root", "chance": 0.2, "duration": 1.5}],
 		"attack_cooldown": 2.2,
 		"swing": "brute",
 		"xp_reward": 2180,
 		"defense": 10,
-		"boss": {"enrage_below": 0.4, "enrage_speed_mult": 1.25, "enrage_cooldown_mult": 0.65, "summon": {"mob_id": "spider", "count": 2, "interval": 14.0, "max_alive": 3, "range": 300.0}},
+		"boss": {"enrage_below": 0.4, "enrage_speed_mult": 1.25, "enrage_cooldown_mult": 0.65, "summon": {"mob_id": "spider", "count": 2, "interval": 24.0, "max_alive": 3, "range": 300.0}},
 		"visual": {
 			"body_color": [0.61, 0.3, 1.0, 1.0],
 			"body_size": [30, 38]
@@ -1259,20 +1302,21 @@
 		]
 	},
 	"capataz_pedra_negra": {
+		"family": "stone",
 		"name": "Capataz Pedra-Negra",
 		"level": 22,
 		"rank": "boss",
-		"max_hp": 990,
+		"max_hp": 5581,
 		"move_speed": 42.0,
 		"aggro_range": 280.0,
 		"attack_range": 34.0,
-		"attack_damage": 43,
+		"attack_damage": 51,
 		"on_hit": [{"kind": "stun", "chance": 0.12, "duration": 0.8}],
 		"attack_cooldown": 1.6,
 		"swing": "brute",
 		"xp_reward": 1300,
 		"defense": 3,
-		"boss": {"enrage_below": 0.4, "enrage_speed_mult": 1.25, "enrage_cooldown_mult": 0.65, "summon": {"mob_id": "goblin", "count": 2, "interval": 14.0, "max_alive": 3, "range": 300.0}},
+		"boss": {"enrage_below": 0.4, "enrage_speed_mult": 1.25, "enrage_cooldown_mult": 0.65, "summon": {"mob_id": "goblin", "count": 2, "interval": 24.0, "max_alive": 3, "range": 300.0}},
 		"visual": {
 			"body_color": [1.0, 0.6, 0.16, 1.0],
 			"body_size": [30, 38]
@@ -1287,19 +1331,20 @@
 		]
 	},
 	"bispo_ossudo": {
+		"family": "undead", "element": "shadow",
 		"name": "Bispo Ossudo de Altarrubra",
 		"level": 33,
 		"rank": "boss",
-		"max_hp": 3730,
+		"max_hp": 8433,
 		"move_speed": 52.5,
 		"aggro_range": 340.0,
 		"attack_range": 230.0,
-		"attack_damage": 37,
+		"attack_damage": 38,
 		"attack_cooldown": 1.4,
 		"xp_reward": 5330,
 		"defense": 8,
 		"ranged": {"projectile_speed": 250.0, "projectile_range": 330.0, "color": [0.9, 0.2, 0.15], "fx": "dark_bolt"},
-		"boss": {"enrage_below": 0.4, "enrage_speed_mult": 1.25, "enrage_cooldown_mult": 0.65, "summon": {"mob_id": "skeleton", "count": 2, "interval": 14.0, "max_alive": 3, "range": 300.0}},
+		"boss": {"enrage_below": 0.4, "enrage_speed_mult": 1.25, "enrage_cooldown_mult": 0.65, "summon": {"mob_id": "skeleton", "count": 2, "interval": 24.0, "max_alive": 3, "range": 300.0}},
 		"visual": {
 			"body_color": [1.0, 0.8, 0.2, 1.0],
 			"body_size": [30, 38]
@@ -1315,20 +1360,21 @@
 		]
 	},
 	"barao_corvo": {
+		"family": "folk", "bleeds": 0.3,
 		"name": "Barão Corvo, Senhor dos Bandidos",
 		"level": 35,
 		"rank": "boss",
-		"max_hp": 1960,
+		"max_hp": 8826,
 		"move_speed": 84.0,
 		"aggro_range": 280.0,
 		"attack_range": 28.0,
-		"attack_damage": 56,
+		"attack_damage": 55,
 		"crit_chance": 0.1,
 		"attack_cooldown": 1.2,
 		"swing": "captain",
 		"xp_reward": 2940,
 		"defense": 11,
-		"boss": {"enrage_below": 0.4, "enrage_speed_mult": 1.25, "enrage_cooldown_mult": 0.65, "summon": {"mob_id": "bandit", "count": 2, "interval": 14.0, "max_alive": 3, "range": 300.0}},
+		"boss": {"enrage_below": 0.4, "enrage_speed_mult": 1.25, "enrage_cooldown_mult": 0.65, "summon": {"mob_id": "bandit", "count": 2, "interval": 24.0, "max_alive": 3, "range": 300.0}},
 		"visual": {
 			"body_color": [0.88, 0.19, 0.23, 1.0],
 			"body_size": [30, 38]
@@ -1344,20 +1390,21 @@
 		]
 	},
 	"capitao_afogado": {
+		"family": "undead", "element": "water",
 		"name": "Capitão Afogado",
 		"level": 42,
 		"rank": "boss",
-		"max_hp": 2610,
+		"max_hp": 11041,
 		"move_speed": 63.0,
 		"aggro_range": 280.0,
 		"attack_range": 32.0,
-		"attack_damage": 45,
+		"attack_damage": 72,
 		"on_hit": [{"kind": "slow", "chance": 0.2, "factor": 0.65, "duration": 2}],
 		"attack_cooldown": 1.3,
 		"swing": "captain",
 		"xp_reward": 3800,
 		"defense": 11,
-		"boss": {"enrage_below": 0.4, "enrage_speed_mult": 1.25, "enrage_cooldown_mult": 0.65, "summon": {"mob_id": "skeleton", "count": 2, "interval": 14.0, "max_alive": 3, "range": 300.0}},
+		"boss": {"enrage_below": 0.4, "enrage_speed_mult": 1.25, "enrage_cooldown_mult": 0.65, "summon": {"mob_id": "skeleton", "count": 2, "interval": 24.0, "max_alive": 3, "range": 300.0}},
 		"visual": {
 			"body_color": [0.16, 0.84, 0.78, 1.0],
 			"body_size": [30, 38]
@@ -1372,20 +1419,21 @@
 		]
 	},
 	"rei_sem_nome": {
+		"family": "undead",
 		"name": "O Rei Sem Nome",
 		"level": 48,
 		"rank": "boss",
-		"max_hp": 3370,
+		"max_hp": 14382,
 		"move_speed": 47.2,
 		"aggro_range": 280.0,
 		"attack_range": 30.0,
-		"attack_damage": 93,
+		"attack_damage": 91,
 		"crit_chance": 0.08,
 		"attack_cooldown": 1.5,
 		"swing": "captain",
 		"xp_reward": 4590,
 		"defense": 11,
-		"boss": {"enrage_below": 0.4, "enrage_speed_mult": 1.25, "enrage_cooldown_mult": 0.65, "summon": {"mob_id": "mummy", "count": 2, "interval": 14.0, "max_alive": 3, "range": 300.0}},
+		"boss": {"enrage_below": 0.4, "enrage_speed_mult": 1.25, "enrage_cooldown_mult": 0.65, "summon": {"mob_id": "mummy", "count": 2, "interval": 24.0, "max_alive": 3, "range": 300.0}},
 		"visual": {
 			"body_color": [1.0, 0.76, 0.2, 1.0],
 			"body_size": [30, 38]
@@ -1400,20 +1448,21 @@
 		]
 	},
 	"rainha_escorpia": {
+		"family": "vermin",
 		"name": "Rainha Escorpiã",
 		"level": 52,
 		"rank": "boss",
-		"max_hp": 3290,
+		"max_hp": 15933,
 		"move_speed": 73.5,
 		"aggro_range": 280.0,
 		"attack_range": 30.0,
-		"attack_damage": 98,
+		"attack_damage": 95,
 		"on_hit": [{"kind": "poison", "chance": 0.25, "pct": 0.12, "duration": 5}],
 		"attack_cooldown": 1.2,
 		"swing": "sting",
 		"xp_reward": 5450,
 		"defense": 17,
-		"boss": {"enrage_below": 0.4, "enrage_speed_mult": 1.25, "enrage_cooldown_mult": 0.65, "summon": {"mob_id": "sand_spider", "count": 2, "interval": 14.0, "max_alive": 3, "range": 300.0}},
+		"boss": {"enrage_below": 0.4, "enrage_speed_mult": 1.25, "enrage_cooldown_mult": 0.65, "summon": {"mob_id": "sand_spider", "count": 2, "interval": 24.0, "max_alive": 3, "range": 300.0}},
 		"visual": {
 			"body_color": [1.0, 0.42, 0.1, 1.0],
 			"body_size": [30, 38]
@@ -1427,20 +1476,21 @@
 		]
 	},
 	"arquilich_gelido": {
+		"family": "frost", "element": "ice",
 		"name": "Arquilich Gélido",
 		"level": 78,
 		"rank": "boss",
-		"max_hp": 4790,
+		"max_hp": 26582,
 		"move_speed": 63.0,
 		"aggro_range": 300.0,
 		"attack_range": 220.0,
-		"attack_damage": 161,
+		"attack_damage": 146,
 		"on_hit": [{"kind": "slow", "chance": 0.25, "factor": 0.6, "duration": 2.5}, {"kind": "root", "chance": 0.08, "duration": 1.2}],
 		"attack_cooldown": 2.0,
 		"xp_reward": 9260,
 		"defense": 10,
 		"ranged": {"projectile_speed": 240.0, "projectile_range": 300.0, "color": [0.55, 0.9, 1.0], "fx": "ice_lance"},
-		"boss": {"enrage_below": 0.4, "enrage_speed_mult": 1.25, "enrage_cooldown_mult": 0.65, "summon": {"mob_id": "frost_skeleton", "count": 2, "interval": 14.0, "max_alive": 3, "range": 300.0}},
+		"boss": {"enrage_below": 0.4, "enrage_speed_mult": 1.25, "enrage_cooldown_mult": 0.65, "summon": {"mob_id": "frost_skeleton", "count": 2, "interval": 24.0, "max_alive": 3, "range": 300.0}},
 		"visual": {
 			"body_color": [0.35, 0.88, 1.0, 1.0],
 			"body_size": [30, 38]
@@ -1455,20 +1505,21 @@
 		]
 	},
 	"wyrm_branco": {
+		"family": "frost", "element": "ice",
 		"name": "Wyrm Branco",
 		"level": 80,
 		"rank": "boss",
-		"max_hp": 8330,
+		"max_hp": 27202,
 		"move_speed": 57.8,
 		"aggro_range": 280.0,
 		"attack_range": 36.0,
-		"attack_damage": 260,
+		"attack_damage": 206,
 		"on_hit": [{"kind": "slow", "chance": 0.25, "factor": 0.6, "duration": 2.5}],
 		"attack_cooldown": 1.7,
 		"swing": "brute",
 		"xp_reward": 10990,
 		"defense": 19,
-		"boss": {"enrage_below": 0.4, "enrage_speed_mult": 1.25, "enrage_cooldown_mult": 0.65, "summon": {"mob_id": "frost_spider", "count": 2, "interval": 14.0, "max_alive": 3, "range": 300.0}},
+		"boss": {"enrage_below": 0.4, "enrage_speed_mult": 1.25, "enrage_cooldown_mult": 0.65, "summon": {"mob_id": "frost_spider", "count": 2, "interval": 24.0, "max_alive": 3, "range": 300.0}},
 		"visual": {
 			"body_color": [0.85, 0.92, 1.0, 1.0],
 			"body_size": [34, 30]
@@ -1484,20 +1535,21 @@
 		]
 	},
 	"coracao_estrela": {
+		"family": "stone", "element": "fire",
 		"name": "Coração da Estrela Caída",
 		"level": 100,
 		"rank": "boss",
-		"max_hp": 13270,
+		"max_hp": 33200,
 		"move_speed": 42.0,
 		"aggro_range": 280.0,
 		"attack_range": 36.0,
-		"attack_damage": 351,
+		"attack_damage": 233,
 		"crit_chance": 0.06,
 		"attack_cooldown": 1.8,
 		"swing": "brute",
 		"xp_reward": 16950,
 		"defense": 24,
-		"boss": {"enrage_below": 0.4, "enrage_speed_mult": 1.25, "enrage_cooldown_mult": 0.65, "summon": {"mob_id": "lava_slime", "count": 2, "interval": 14.0, "max_alive": 3, "range": 300.0}},
+		"boss": {"enrage_below": 0.4, "enrage_speed_mult": 1.25, "enrage_cooldown_mult": 0.65, "summon": {"mob_id": "lava_slime", "count": 2, "interval": 24.0, "max_alive": 3, "range": 300.0}},
 		"visual": {
 			"body_color": [1.0, 0.35, 0.94, 1.0],
 			"body_size": [30, 38]
@@ -1514,19 +1566,20 @@
 		]
 	},
 	"arauto_cinzas": {
+		"family": "flame", "element": "shadow",
 		"name": "Arauto das Cinzas",
 		"level": 100,
 		"rank": "boss",
-		"max_hp": 7850,
+		"max_hp": 33493,
 		"move_speed": 52.5,
 		"aggro_range": 340.0,
 		"attack_range": 230.0,
-		"attack_damage": 295,
+		"attack_damage": 147,
 		"attack_cooldown": 1.8,
 		"xp_reward": 14700,
 		"defense": 14,
 		"ranged": {"projectile_speed": 250.0, "projectile_range": 330.0, "color": [1.0, 0.5, 0.15], "fx": "dark_bolt"},
-		"boss": {"enrage_below": 0.4, "enrage_speed_mult": 1.25, "enrage_cooldown_mult": 0.65, "summon": {"mob_id": "ash_skeleton", "count": 2, "interval": 14.0, "max_alive": 3, "range": 300.0}},
+		"boss": {"enrage_below": 0.4, "enrage_speed_mult": 1.25, "enrage_cooldown_mult": 0.65, "summon": {"mob_id": "ash_skeleton", "count": 2, "interval": 24.0, "max_alive": 3, "range": 300.0}},
 		"visual": {
 			"body_color": [1.0, 0.48, 0.1, 1.0],
 			"body_size": [30, 38]

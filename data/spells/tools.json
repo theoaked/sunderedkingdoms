@@ -1,0 +1,36 @@
+{
+	"tool_hook": {
+		"name": "Gancho",
+		"type": "ability",
+		"script": "res://scripts/abilities/tool_hook.gd",
+		"resource": "stamina",
+		"cost": 18,
+		"cooldown": 10,
+		"skill_track": "melee",
+		"damage": 10,
+		"gear_scale": 0.3,
+		"color": [
+			0.8,
+			0.66,
+			0.42
+		],
+		"range": 250,
+		"description": "Puxa uma criatura comum para perto e a atordoa por 0,8 s. Elites, campeões e chefes são pesados demais: quem voa até eles é você."
+	},
+	"tool_lantern": {
+		"name": "Clarão da Lanterna",
+		"type": "ability",
+		"script": "res://scripts/abilities/tool_lantern.gd",
+		"resource": "mana",
+		"cost": 14,
+		"cooldown": 16,
+		"skill_track": "magic",
+		"color": [
+			1.0,
+			0.86,
+			0.5
+		],
+		"range": 176,
+		"description": "Mortos-vivos em volta fogem por 3,5 s, e os chefes mortos-vivos ficam lentos. As outras criaturas perdem o golpe que preparavam."
+	}
+}

@@ -114,11 +114,23 @@ têm [masmorras próprias](missoes.md#a-história).
 
 **Masmorra limpa fica limpa.** Criaturas e chefes não voltam com você lá dentro, nem ao sair e
 entrar. Cada um volta **dois dias do jogo** depois de cair (48 minutos de partida; dormir e
-viajar também contam). O baú da sala do chefe abre uma vez só.
+viajar também contam). O baú da sala do chefe volta a oferecer uma peça cada vez que ele cai.
 
+- A entrada é calma. No caminho há um **campeão**: uma criatura maior, com 2,2 vezes a vida e o triplo do XP. Antes
+  do chefe há uma sala de descanso, sem inimigos. Ela não cura.
 - O chefe fica na última sala, com um baú e uma escada de saída.
 - Com pouca vida ele entra em **fúria**, e chama lacaios enquanto você está perto.
-- Morrer lá dentro leva você ao lugar conhecido mais próximo da entrada.
+- Morrer lá dentro leva você ao lugar conhecido mais próximo da entrada ou, se preferir, ao último altar aceso.
+
+### Altares e aposta
+
+Passar perto de um altar o acende, e ele vira um ponto de renascimento. Usar o altar (`E` / `A`) abre a **aposta da
+expedição**, um prêmio extra sobre o XP e o ouro das criaturas que você derrubou ali:
+
+- **Guardar agora** paga 10% no primeiro altar, e a conta recomeça.
+- **Seguir** faz a oferta dobrar no próximo: 20%, 40%, 80%. Vencer o chefe paga sozinho, e sair da masmorra guarda o
+  que já valia.
+- **Cair perde só o extra.** O que você já ganhou nunca entra na aposta, e a tela mostra os números antes.
 
 ### Quando as criaturas voltam
 
@@ -130,10 +142,23 @@ viajar também contam). O baú da sala do chefe abre uma vez só.
 
 ## Baús
 
-Cada baú abre uma única vez por save.
+Os baús de exploração abrem uma única vez por save.
 
 - **25 baús de exploração** nos biomas. Se a mochila não comportar tudo, ele continua
   fechado.
-- **13 baús de masmorra**, na sala do chefe. O que não couber cai no chão. Parte do
-  conteúdo é igual para todos, e parte depende do seu
-  [arquétipo](personagem.md#arquétipos).
+- **13 baús de masmorra**, na sala do chefe. O baú mostra **três peças de tipos diferentes e você leva uma**: duas
+  combinam com as suas skills, e a terceira é um convite a mudar. As outras ficam para quando o chefe cair de novo.
+  Ouro e poções só saem na primeira vez.
+- **12 baús de ferramenta**, em jangadas, atrás de paredes rachadas e no meio da lava.
+
+## Ferramentas
+
+São três, ganhas em missões. Não ocupam a mochila. Os lugares que elas abrem estão à vista desde o começo.
+
+| Ferramenta | Quem dá | No mundo | Na luta |
+|---|---|---|---|
+| **Lanterna do Coveiro** | O guarda do Bastião, em **A luz do coveiro** | Mostra paredes rachadas em criptas e tumbas | Mortos-vivos comuns fogem por 3,5 s |
+| **Gancho do Barqueiro** | Cocheiro Jacob, na Aldeia do Musgo, em **O gancho do barqueiro** | Atravessa rio e lago de um mourão a outro | Puxa uma criatura comum até você; você voa até as pesadas |
+| **Botas de Cinza** | Artífice Runa, na Borda da Cratera, em **Botas para o fim do mundo** | 5 s andando na lava; depois ela queima 8% da vida por segundo | A esquiva deixa um rastro de fogo |
+
+A missão seguinte de cada pessoa leva ao primeiro lugar que a ferramenta abre.

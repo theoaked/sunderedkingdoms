@@ -45,6 +45,7 @@ class_name ItemTriggers
 ## Dano periódico, corrente e repetições não contam como golpe direto
 ## (`"direct": false` no `ItemEffects.deal_hit`).
 
+const Rhythm := preload("res://scripts/combat/rhythm.gd")
 const TYPES: Array[String] = ["while", "strike", "trigger"]
 ## Sem dar nem levar golpe por este tempo, o combate acabou.
 const COMBAT_TIME := 6.0
@@ -69,6 +70,8 @@ var _barrier_keys: Array = []
 var _rested := {}     # chave → `safe` já rendeu desde a última perda de vida
 var _cast_buffs := {} # descontos que já valiam quando a habilidade começou
 var _refunded := false
+## A última técnica de vigor ainda não acertou ninguém (Rhythm.stamina_back).
+var _owed := false
 
 static func of(who: Node) -> ItemTriggers:
 	return who.get_node_or_null("ItemTriggers") as ItemTriggers if is_instance_valid(who) else null
@@ -125,6 +128,8 @@ func clear() -> void:
 		_stats.clear_barrier(key)
 	_barrier_keys.clear()
 	_combat = 0.0
+	_stats.fighting = false
+	_owed = false
 	_still = 0.0
 	_safe = 0.0
 	_dodged = INF
@@ -181,7 +186,12 @@ func _process(delta: float) -> void:
 	if _stats.barrier() > 0:
 		queue_redraw()
 
+func _enter_combat() -> void:
+	_combat = COMBAT_TIME
+	_stats.fighting = true
+
 func _leave_combat() -> void:
+	_stats.fighting = false
 	_once.clear()
 	for b in _blocks:
 		if b.fx.get("in_combat", false):
@@ -266,10 +276,15 @@ func before_hit(target: Node, damage: int, hit: Dictionary) -> int:
 
 ## Depois de um golpe direto que tirou `dealt` de vida.
 func after_hit(target: Node, dealt: int, hit: Dictionary) -> void:
-	_combat = COMBAT_TIME
+	_enter_combat()
 	if dealt <= 0:
 		return
 	var refund := _stats.get_mod("mana_on_hit")
+	if hit.get("basic", false):
+		if hit.get("resource", "stamina") == "mana":
+			refund += Rhythm.mana_back(_stats.max_mana)
+	else:
+		technique_landed()
 	if hit.crit:
 		refund += _stats.get_mod("mana_on_crit")
 	if refund > 0.0:
@@ -300,7 +315,7 @@ func launch(damage: int) -> int:
 func _on_hit_taken(info: Dictionary) -> void:
 	var foe: Node = info.source
 	if foe != null:
-		_combat = COMBAT_TIME
+		_enter_combat()
 		if info.crit:
 			_fire("crit_taken")
 		if _blocked(foe):
@@ -325,8 +340,16 @@ func _blocked(foe: Node) -> bool:
 func _on_mended(info: Dictionary) -> void:
 	_fire("healed", info)
 
-func begin_cast() -> void:
+## Uma técnica acertou: devolve vigor, uma vez por uso.
+func technique_landed() -> void:
+	if _owed:
+		_owed = false
+		_stats.gain_stamina(Rhythm.stamina_back(_stats.max_stamina))
+
+func begin_cast(spell := {}) -> void:
 	_refunded = false
+	if not spell.get("basic", false) and spell.get("resource", "mana") == "stamina":
+		_owed = true
 	_cast_buffs = _buffs.duplicate()
 
 ## A habilidade foi recusada e o custo voltou (ArcaneUtil.refund).

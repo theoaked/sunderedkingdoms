@@ -112,6 +112,9 @@ const HURT_FLASH_COLOR := Color(1, 1, 1, 1)
 const HURT_FLASH_DURATION := 0.12
 
 ## Lentidão mais forte que isto é atordoamento (AbilityUtil.stun).
+## Parte dos golpes leves e tiros que deixa o elemento da criatura no jogador.
+const ELEMENT_CHANCE := 0.35
+const States := preload("res://scripts/combat/states.gd")
 const STUN_FACTOR := 0.1
 ## Depois de um atordoamento, chefe com golpe preparado só fica lento por este
 ## tempo (s): sem isto, atordoar em sequência o deixaria sem atacar.
@@ -203,7 +206,7 @@ func _apply_mob_config() -> void:
 	_crit_chance = float(mob.get("crit_chance", 0.0))
 	_on_hit = mob.get("on_hit", [])
 	if mob.has("swing"):
-		swing = EnemySwing.new(self, mob["swing"])
+		swing = EnemySwing.new(self, mob["swing"], mob.get("reach", {}))
 	stats.defense = int(round(float(mob.get("defense", 0)) * sqrt(ratio)))
 	stats.level = level
 	var max_hp_base := int(mob.get("max_hp", 0))
@@ -292,12 +295,20 @@ func _physics_process(delta: float) -> void:
 		return
 	_attack_cd = maxf(0.0, _attack_cd - delta)
 	_stun_guard = maxf(0.0, _stun_guard - delta)
+	_fear = maxf(0.0, _fear - delta)
 	_repath_wait = maxf(0.0, _repath_wait - delta)
 	_wander_wait = maxf(0.0, _wander_wait - delta)
 	if _slow_time > 0.0:
 		_slow_time = maxf(0.0, _slow_time - delta)
 		if _slow_time == 0.0:
 			_slow_factor = 1.0
+	if swing:
+		if swing.is_flying():
+			swing.tick(delta)
+			if swing.is_flying():
+				return
+		else:
+			swing.rest(delta)
 	if _mover.needs_sync():
 		_mover.sync()
 	var left := _mover.tick(delta)
@@ -380,6 +391,10 @@ func _wander(left: float) -> void:
 
 ## Decide o próximo passo/ataque (só parado no centro de um tile).
 func _think(left: float) -> void:
+	if _fear > 0.0 and is_instance_valid(_fear_of):
+		_path.clear()
+		_step_away(Grid.cell_of(_fear_of), left)
+		return
 	if is_calm():
 		_wander(left)
 		return
@@ -414,6 +429,9 @@ func _think(left: float) -> void:
 	if _ranged.is_empty():
 		if cd <= 1:
 			_try_attack(to_target)
+		elif swing and _attack_cd <= 0.0 and swing.try_reach(_target):
+			_attack_cd = attack_cooldown
+			_voice.play(global_position, EnemyVoice.Cue.ATTACK)
 		else:
 			_advance_toward(tc, left, get_move_speed())
 		return
@@ -496,12 +514,14 @@ func swing_hit(aim: Vector2, victims: Array[Node2D], power: float, heavy: bool) 
 	for victim in victims:
 		if victim.has_node("Stats"):
 			hit = hit or (victim.is_in_group("player") and not victim.get_node("Stats").invulnerable)
-			strike(victim, roundi(attack_damage * power))
+			strike(victim, roundi(attack_damage * power), heavy)
 	EventBus.enemy_swung.emit(self, heavy, hit)
 
 ## Golpe ou projétil deste mob: sorteia o crítico e, se tirou vida, aplica os
 ## efeitos do `on_hit` (veneno, lentidão... — ver Ailments).
-func strike(target: Node, damage: int) -> void:
+func strike(target: Node, damage: int, heavy := false) -> void:
+	if _rally_until > Time.get_ticks_msec():
+		damage = roundi(damage * _rally)
 	var life := target.get_node("Stats") as Stats
 	var crit := _crit_chance > 0.0 and randf() < _crit_chance
 	var before := life.hp
@@ -510,6 +530,12 @@ func strike(target: Node, damage: int) -> void:
 		VFX.spawn("hit_crit", (target as Node2D).global_position, {"dir": (target as Node2D).global_position - global_position})
 	if life.hp < before and not life.is_dead:
 		Ailments.from_mob(_on_hit, damage, target)
+		if target.is_in_group("player"):
+			var mob := MobDB.get_mob(enemy_id)
+			var bites: bool = randf() < float(mob.get("bleeds", 0.0))
+			var el := String(mob.get("element", ""))
+			if heavy or bites or randf() < ELEMENT_CHANCE:
+				States.mob_hit(self, target, damage, heavy, el, bites)
 
 ## Um passo do caminho A* até `goal` (o tile do alvo pode estar ocupado por
 ## ele — o caminho termina ao lado). Sem mapa: passo guloso.
@@ -648,8 +674,57 @@ func _shoot(to_target: Vector2) -> void:
 	)
 	parent.add_child(proj)
 
+## O desafio do meio da masmorra: mais vida e força, prêmio maior e estrela de
+## elite na placa.
+func make_champion() -> void:
+	rank = "elite"
+	set_meta("champion", true)
+	set_meta("title", Lang.t("%s (campeão)") % MobDB.get_mob(enemy_id).get("name", enemy_id))
+	stats.max_hp = roundi(stats.max_hp * 2.2)
+	stats.hp = stats.max_hp
+	attack_damage = roundi(attack_damage * 1.2)
+	xp_reward *= 3
+	scale = Vector2.ONE * 1.18
+
+## Papel de atirador (Squad): troca o golpe por tiros.
+func take_bow(shot: Dictionary, reach: float) -> void:
+	if not _ranged.is_empty():
+		return
+	_ranged = shot
+	attack_range = reach
+	attack_damage = maxi(1, roundi(attack_damage * 0.8))
+	attack_cooldown = maxf(attack_cooldown, 1.7)
+	if swing:
+		swing.cancel()
+	swing = null
+
+var _rally := 1.0
+var _rally_until := 0
+
+## O suporte do grupo (Squad) fortaleceu: golpes × `power` por `seconds`.
+func rally(power: float, seconds: float) -> void:
+	_rally = power
+	_rally_until = Time.get_ticks_msec() + roundi(seconds * 1000.0)
+	VFX.spawn("battle_cry_aura", global_position, {"target": self, "duration": seconds})
+
+func is_rallied() -> bool:
+	return _rally_until > Time.get_ticks_msec()
+
 ## Lentidão temporária (chamada pelo Projectile de ice_lance). Se já está
 ## lento, mantém o efeito mais forte e renova a duração.
+var _fear := 0.0
+var _fear_of: Node2D
+
+## Foge de `who` por `seconds`, largando o golpe que preparava (lanterna).
+func scare(who: Node2D, seconds: float) -> void:
+	_fear = maxf(_fear, seconds)
+	_fear_of = who
+	if swing:
+		swing.cancel()
+
+func is_scared() -> bool:
+	return _fear > 0.0
+
 func apply_slow(factor: float, duration: float) -> void:
 	if swing and rank == "boss" and factor <= STUN_FACTOR:
 		if _stun_guard > 0.0:
@@ -695,6 +770,7 @@ func _on_died() -> void:
 	EventBus.enemy_killed.emit(self, xp_reward)
 	# Sai da IA/colisão/alvos durante a animação de morte.
 	remove_from_group("enemy")
+	add_to_group("dying")
 	velocity = Vector2.ZERO
 	# O tile fica livre na hora (corpo no chão não bloqueia).
 	Grid.release_all(self)
@@ -768,10 +844,13 @@ func _add_region_loot(out: Array) -> void:
 		return
 	var plv := _player_level()
 	var extra := WorldRegions.roll_tier_loot(WorldRegions.tier(region), rank, level, plv, null, WorldRegions.loot_biome(region))
-	var leg := WorldRegions.roll_legendary(region, rank, level, plv)
+	var leg := LegendaryRegistry.roll_boss(region, rank, level, plv)
 	if not leg.is_empty():
 		extra.append({"item_id": leg, "count": 1})
 		WorldRegions.mark_legendary_found(leg)
+		load("res://scenes/ui/legendary_reveal.gd").show_item(get_tree(), leg, global_position)
+	elif rank == "boss" and level >= WorldRegions.LEGENDARY_MIN_LEVEL and not WorldRegions.late_legendary_pool(WorldRegions.loot_biome(region)).is_empty():
+		EventBus.toast_requested.emit(LegendaryRegistry.promise())
 	for e: Dictionary in extra:
 		var merged := false
 		for ex: Dictionary in out:

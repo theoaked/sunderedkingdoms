@@ -360,3 +360,25 @@ continua sendo o `player.gd`:
   `scripts/abilities/pierce.gd` usa isso para atravessar o alvo; `bleed`, `burn` e `mark_back` dizem o
   efeito extra. Uma variante para outra árvore é só dado novo em `data/spells/`.
 - `FightLog` (`scripts/combat/fight_log.gd`) só é criado no modo de teste.
+
+## Estados, reações e famílias
+
+- `States` (`scripts/combat/states.gd`, nó filho criado na primeira vez) guarda os seis estados de uma criatura ou do
+  jogador. Todo efeito novo entra por `States.apply`; não crie outro nó de queimadura ou veneno.
+- `ItemEffects.deal_hit` chama `before` (família, marca e talentos mudam o dano) e `after` (reage e deixa o estado).
+  Golpe de criatura no jogador passa por `mob_hit`.
+- Elemento vindo só do encantamento da arma: a resistência corta o que ele soma, nunca o golpe inteiro.
+
+## Expedição, altares e nova tentativa
+
+- `DungeonPace` (`scripts/world/dungeon_pace.gd`) prepara a masmorra antes dos spawners e guarda a aposta na flag
+  `expedicao`. `Altar` acende por proximidade e abre a escolha.
+- A tela de morte chama `DungeonPace.retry`: criaturas em luta voltam para casa com a vida cheia, e as mortas continuam
+  mortas.
+
+## Música
+
+- `scripts/audio/music.gd`, filho do `GameAudio`, escolhe entre a faixa do lugar, `combat` e `boss`. A luta começa com
+  uma criatura em combate por perto e acaba 5 s depois da última. Só existe com saída de áudio.
+- Lugar novo: `PLACES` liga o ambiente à faixa; o que não estiver lá usa `dungeon`.
+- As faixas são escritas em notas em `tools/build_music.py`. Origem em `assets/audio/SOURCES.md`.

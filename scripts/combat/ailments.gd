@@ -5,7 +5,7 @@ class_name Ailments
 ##  - lentidão (`slow`): anda mais devagar;
 ##  - imobilização (`root`): não anda nem rola, mas ainda ataca e conjura;
 ##  - atordoamento (`stun`): não anda, não ataca e não usa habilidades;
-##  - veneno (`poison`): dano por segundo, o mesmo nó dos itens (`ItemBurn`).
+##  - veneno (`poison`): dano por segundo, um dos estados de States.
 ##
 ## Quem põe: `on_hit` do mob em data/mobs.json (ver `from_mob`) ou qualquer
 ## script pelos métodos daqui. `<tipo>_resist_pct` do Stats encurta a duração, e
@@ -14,6 +14,8 @@ class_name Ailments
 ## conseguem emendar um efeito no outro.
 
 signal ended(kind: String)
+
+const States := preload("res://scripts/combat/states.gd")
 
 const GRACE := 4.0
 const EVENTS := {"slow": "slowed", "root": "rooted", "stun": "stunned"}
@@ -45,7 +47,7 @@ func has(kind: String) -> bool:
 
 func left(kind: String) -> float:
 	if kind == "poison":
-		return _burn().left if is_poisoned() else 0.0
+		return States.time_left(get_parent(), "poisoned")
 	return float(_left[kind])
 
 func can_move() -> bool:
@@ -66,19 +68,16 @@ func stun(seconds: float) -> void:
 
 func poison(dps: float, seconds: float) -> void:
 	if not _stats.is_dead and not _stats.invulnerable:
-		ItemEffects.apply_burn(get_parent(), "poison", dps, seconds)
+		States.apply(get_parent(), "poisoned", seconds, dps)
 
 func is_poisoned() -> bool:
-	var burn := _burn()
-	return burn != null and burn.element == "poison" and burn.left > 0.0
+	return States.has(get_parent(), "poisoned")
 
 ## Tira o veneno. false = não havia.
 func cure_poison() -> bool:
 	if not is_poisoned():
 		return false
-	var burn := _burn()
-	burn.left = 0.0
-	burn.queue_free()
+	States.clear(get_parent(), "poisoned")
 	return true
 
 func clear() -> void:
@@ -87,11 +86,7 @@ func clear() -> void:
 	for kind: String in _grace:
 		_grace[kind] = 0.0
 	slow_factor = 1.0
-	cure_poison()
-
-func _burn() -> ItemEffects.Burn:
-	var burn := get_parent().get_node_or_null("ItemBurn") as ItemEffects.Burn
-	return burn if burn != null and not burn.is_queued_for_deletion() else null
+	States.clear(get_parent())
 
 func _put(kind: String, seconds: float) -> bool:
 	if seconds <= 0.0 or _stats.is_dead or _stats.invulnerable or float(_grace.get(kind, 0.0)) > 0.0:

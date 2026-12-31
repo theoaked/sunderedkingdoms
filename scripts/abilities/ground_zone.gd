@@ -15,6 +15,7 @@ extends Node2D
 ## muitos inimigos multiplicaria o bônus fixo de uma arma lendária.
 ## Mobs calmos não são provocados por uma zona que passa por eles.
 
+const States := preload("res://scripts/combat/states.gd")
 const U := preload("res://scripts/abilities/ability_util.gd")
 const Arcane := preload("res://scripts/abilities/arcane_util.gd")
 const Burst := preload("res://scripts/abilities/area_burst.gd")
@@ -57,6 +58,8 @@ static func cast(caster: Node, definition: Dictionary, attributes: Stats, dir: V
 	if definition.get("at_aim", false):
 		zone.global_position += (target - body.global_position).limit_length(float(definition.get("range", 200.0)))
 	zone._light = DayLight.add_light(zone, Vector2.ZERO, zone.radius * 1.5, Color.BLACK)
+	if not definition.get("follow", false) and not definition.has("seek"):
+		VFX.BigMoment.zone(VFX, definition, zone.global_position, zone.radius, zone.left)
 	var track := String(definition.get("skill_track", "magic"))
 	if track != "magic":
 		U.play(caster, "play_shoot" if track == "ranged" else "play_attack", dir)
@@ -129,14 +132,23 @@ func _strike(enemy: Node2D, grow: float) -> int:
 	if spell.has("defense_scale"):
 		base = roundi(float(spell.damage) + stats.get_total_defense() * float(spell.defense_scale))
 	var amount := U.damage(source, spell, stats, float(spell.get("mult", 1.0)) * grow, base)
+	var element := String(spell.get("element", ""))
+	amount = States.before(source, enemy, amount, element)
 	VFX.mark_hit_crit(enemy, stats.last_hit_crit)
-	VFX.mark_hit_element(enemy, String(spell.get("element", "")))
+	VFX.mark_hit_element(enemy, element)
 	if spell.has("targets"):
 		Arcane.bolt(enemy.global_position + Vector2(randf_range(-14, 14), -120), enemy.global_position, Arcane.color_of(spell.color))
 	else:
 		VFX.mark_hit_dot(enemy)
 	var before := life.hp
 	life.take_damage(amount, source, false, String(spell.get("impact_sound", "arcane")))
+	var gear := ItemTriggers.of(source)
+	if gear:
+		gear.technique_landed()
+	# A tempestade molha antes de o raio cair.
+	States.after(source, enemy, before - life.hp, element, false)
+	if spell.get("wets", false):
+		States.apply(enemy, "wet", States.WET_TIME)
 	if life.is_dead:
 		return before
 	if spell.has("slow"):

@@ -1,5 +1,6 @@
 {
 	"vigilia_osso": {
+		"family": "undead",
 		"name": "Vigília de Osso",
 		"level": 82,
 		"rank": "boss",
@@ -55,6 +56,7 @@
 		]
 	},
 	"batedor_amanha": {
+		"family": "folk",
 		"name": "Batedor de Amanhã",
 		"level": 82,
 		"rank": "boss",

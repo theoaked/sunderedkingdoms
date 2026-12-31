@@ -11,6 +11,9 @@ class_name GameMap
 ##  - spawn points = `Marker2D` no grupo `"spawn_point"` (nome do nó é o id).
 ##  - saídas = `MapExit` no grupo `"map_exit"`.
 
+const DungeonPace := preload("res://scripts/world/dungeon_pace.gd")
+const ToolSpots := preload("res://scripts/world/tool_spots.gd")
+
 @export var map_id: String = "overworld"
 ## Nome mostrado ao jogador na troca de mapa (toast).
 @export var display_name: String = "Cidade"
@@ -20,6 +23,12 @@ var source_name := ""
 ## lá dentro.)
 @export var is_dungeon: bool = false
 
+## Antes dos pontos de criatura ficarem prontos.
+func _enter_tree() -> void:
+	if is_dungeon:
+		DungeonPace.prepare(self, map_id)
+	load("res://scripts/enemies/squad.gd").plan(self, map_id, is_dungeon)
+
 func _ready() -> void:
 	add_to_group("game_map")
 	source_name = display_name
@@ -28,6 +37,10 @@ func _ready() -> void:
 	var quests := QuestWorld.new()
 	quests.name = "QuestWorld"
 	add_child(quests)
+	if not ToolSpots.list_of(map_id).is_empty():
+		var spots := ToolSpots.new()
+		spots.setup(self)
+		add_child(spots)
 	FinaleMap.add_entrances(self)
 	var tiles := get_node_or_null("OverworldTiles")
 	if tiles and tiles.has_node("Ground") and tiles.has_node("Objects"):
@@ -59,6 +72,10 @@ func _ready() -> void:
 			add_child(events)
 
 	elif is_dungeon:
+		if not DungeonPace.plan_of(map_id).is_empty():
+			var pace := DungeonPace.new()
+			pace.setup(self, map_id)
+			add_child(pace)
 		var framing := BossCamera.new()
 		framing.name = "BossCamera"
 		add_child(framing)
@@ -85,6 +102,19 @@ func get_ground() -> TileMapLayer:
 
 ## Retângulo do mapa em pixels globais (área pintada do chão). Usado pra
 ## limitar a câmera.
+## Tira o arbusto da célula (volta quando o mapa carregar de novo). false = não há.
+func burn_bush(cell: Vector2i) -> bool:
+	var ground := get_ground()
+	var objects := ground.get_node_or_null("../Objects") as TileMapLayer if ground else null
+	if objects == null or objects.tile_set.get_custom_data_layer_by_name("name") < 0:
+		return false
+	var data := objects.get_cell_tile_data(cell)
+	if data == null or not String(data.get_custom_data("name")).begins_with("bush"):
+		return false
+	objects.erase_cell(cell)
+	get_tree().call_group("overworld_relief", "forget", cell)
+	return true
+
 func get_world_rect() -> Rect2:
 	var ground := get_ground()
 	if ground == null:

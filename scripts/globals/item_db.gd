@@ -356,13 +356,16 @@ static func _num(v) -> String:
 static func _pct(v) -> String:
 	return _num(float(v) * 100.0) + "%"
 
-## "restaura 25 HP e 20 de mana" / "deixa invisível por 10 s".
+static func _plus_pct(effect: Dictionary, key: String) -> String:
+	return " + %s" % _pct(effect[key]) if effect.has(key) else ""
+
+## "restaura 25 + 15% HP e 20 de mana" / "deixa invisível por 10 s".
 func describe_use_effect(effect: Dictionary) -> String:
 	var parts: Array[String] = []
 	if effect.has("heal"):
-		parts.append("%d HP" % int(effect["heal"]))
+		parts.append("%d%s HP" % [int(effect["heal"]), _plus_pct(effect, "heal_pct")])
 	if effect.has("mana"):
-		parts.append(Lang.t("%d de mana") % int(effect["mana"]))
+		parts.append(Lang.t("%s de mana") % (str(int(effect["mana"])) + _plus_pct(effect, "mana_pct")))
 	if effect.has("stamina"):
 		parts.append(Lang.t("%d de stamina") % int(effect["stamina"]))
 	var out: Array[String] = []
@@ -395,7 +398,12 @@ func compare_with_equipped(item_id: String, equipment, slot := "") -> Array:
 		var value := snappedf(attack_per_second(item_id), 0.1)
 		var current := snappedf(attack_per_second(current_id), 0.1)
 		out.append({"label": Lang.t("Ataque por segundo"), "delta": snappedf(value - current, 0.1), "current": current, "value": value})
+		# O ataque escrito na arma entra nas técnicas, que não seguem a velocidade.
 		for label in [Lang.t("Ataque"), Lang.t("Distância")]:
+			var raw := int(new_st.get(label, 0))
+			var had := int(cur_st.get(label, 0))
+			if raw > 0:
+				out.append({"label": Lang.t("Força nas técnicas"), "delta": raw - had, "current": had, "value": raw})
 			new_st.erase(label)
 	for label in new_st.keys():
 		var nv := int(new_st[label])

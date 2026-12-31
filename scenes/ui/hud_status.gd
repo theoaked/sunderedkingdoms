@@ -5,6 +5,7 @@ extends VBoxContainer
 
 const BAD := Color(1.0, 0.62, 0.5)
 const GOOD := Color(0.75, 0.93, 1.0)
+const States := preload("res://scripts/combat/states.gd")
 static var KINDS := Lang.dict({"stun": "Atordoado", "root": "Preso", "slow": "Lento", "poison": "Envenenado"})
 
 var player: Node
@@ -43,6 +44,9 @@ static func lines_of(who: Node) -> Array:
 	for kind: String in KINDS:
 		if who.ailments.has(kind):
 			out.append(["%s · %d s" % [KINDS[kind], ceili(who.ailments.left(kind))], BAD])
+	for state in States.list(who):
+		if state != "poisoned":
+			out.append(["%s · %d s" % [States.NAMES[state], ceili(States.time_left(who, state))], BAD])
 	var shield: int = who.stats.barrier()
 	if shield > 0:
 		out.append([Lang.t("Barreira %d · %d s") % [shield, ceili(who.stats.barrier_left())], GOOD])

@@ -406,6 +406,10 @@ e `sim_balance_v9`, e traduza os textos novos (`python tools/i18n.py missing`).
 
 ### Efeitos possíveis (passivos e buffs)
 
+- **Ligados a estados**: `vs_<estado>_pct` (`burning`, `cold`, `wet`, `poisoned`, `bleeding`, `marked`),
+  `react_heal_pct`, `react_barrier_pct`, `react_mana_pct`, `react_stamina_pct`, `react_speed_pct`, `react_power_pct` e
+  `state_duration_pct`. Uma magia deixa o estado do seu `element`; `"heavy": true` a faz estilhaçar gelo.
+
 | Chave | Exemplo | Efeito |
 |---|---|---|
 | `melee_damage_pct` | `0.05` | +5% de dano corpo a corpo (golpe e magias `melee`) |

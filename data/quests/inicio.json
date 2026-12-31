@@ -126,7 +126,7 @@
 		],
 		"reward": {
 			"gold": 20,
-			"xp": 240,
+			"xp": 360,
 			"items": [
 				{
 					"item_id": "small_health_potion",

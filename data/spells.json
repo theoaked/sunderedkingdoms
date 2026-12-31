@@ -29,7 +29,7 @@
 		"requires_weapon": ["bow"],
 		"basic": true,
 		"resource": "stamina",
-		"cost": 4,
+		"cost": 10,
 		"damage": 10,
 		"gear_scale": 0.6,
 		"speed": 400,
@@ -99,6 +99,7 @@
 		"vfx": { "cast": "heal_cast", "self": "heal_glow" }
 	},
 	"fire_bolt": {
+		"element": "fire",
 		"name": "Seta de Fogo",
 		"type": "projectile",
 		"resource": "mana",
@@ -113,6 +114,7 @@
 		"vfx": { "cast": "fire_cast", "trail": "fire_trail", "impact": "fire_explosion" }
 	},
 	"ice_lance": {
+		"element": "ice",
 		"name": "Lança de Gelo",
 		"type": "projectile",
 		"resource": "mana",
@@ -221,6 +223,7 @@
 		"slow": { "factor": 0.4, "duration": 3.0 }
 	},
 	"meteor": {
+		"element": "fire",
 		"name": "Meteoro",
 		"type": "area",
 		"at_aim": true,
@@ -238,15 +241,17 @@
 	},
 	"arcane_shield": {
 		"name": "Escudo Arcano",
+		"description": "Uma barreira de 16% da sua vida máxima absorve os golpes por 8 s.",
 		"type": "buff",
 		"resource": "mana",
-		"cost": 35,
+		"cost": 30,
 		"cooldown": 16.0,
 		"skill_track": "magic",
 		"skill": "elemental",
 		"color": [0.6, 0.5, 1.0],
 		"vfx": { "cast": "arcane_cast", "aura": "arcane_shield_aura" },
-		"buff": { "duration": 8.0, "defense": 10 }
+		"barrier_hp": 0.16,
+		"buff": { "duration": 8.0, "defense": 6 }
 	},
 	"triple_shot": {
 		"name": "Tiro Triplo",

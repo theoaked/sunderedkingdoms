@@ -456,7 +456,7 @@
 		{ "id": "fogueira_soterrada", "name": "Fogueira Soterrada", "biome": "snow", "bands": ["wild", "deep"], "cell": [148, -297], "radius": 18, "quests": ["market_guilda_fortefrio_2"] },
 		{ "id": "ruinas_valgelo", "name": "Ruínas de Valgelo", "biome": "snow", "bands": ["ruin"], "cell": [473, -267], "radius": 18, "quests": ["ruin_lanterns"] },
 		{ "id": "cordas_partidas", "name": "Montanhas da Corda Partida", "biome": "snow", "bands": ["deep"], "cell": [291, -321], "radius": 18, "quests": ["fallen_ropes"] },
-		{ "id": "rastro_cinzas", "name": "Rastro nas Cinzas", "biome": "cataclysm", "bands": ["pass", "rim"], "cell": [563, -211], "radius": 17, "quests": ["ash_hounds"] }
+		{ "id": "rastro_cinzas", "name": "Rastro nas Cinzas", "biome": "cataclysm", "bands": ["pass", "rim"], "cell": [563, -211], "radius": 17, "quests": ["ash_hounds", "tool_boots_forge"] }
 	],
 	"spawn_min": { "cataclysm_core": 20, "cataclysm_pass": 9, "forest_deep": 32 },
 	"biome_mobs": {

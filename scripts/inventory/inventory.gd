@@ -26,9 +26,9 @@ signal quick_changed
 ## ←/→). Cada um guarda o id de uma poção, definido no inventário
 ## (`set_quick`). Vazio = padrão por efeito: atalho 1 a melhor poção de
 ## vida da mochila, atalho 2 a melhor de mana. Recarga compartilhada de
-## QUICK_COOLDOWN s entre os dois.
+## QUICK_COOLDOWN s entre os dois e com a poção bebida na mochila.
 const QUICK_COUNT := 2
-const QUICK_COOLDOWN := 1.0
+const QUICK_COOLDOWN := 9.0
 const QUICK_DEFAULT_EFFECT := ["heal", "mana"]
 ## Ícone mostrado no atalho vazio (sem poção daquele efeito na mochila).
 const QUICK_DEFAULT_ICON := ["health_potion", "mana_potion"]
@@ -134,10 +134,7 @@ func use_quick(i: int) -> bool:
 	for idx in slots.size():
 		var s: Dictionary = slots[idx]
 		if not s.is_empty() and String(s["item_id"]) == id:
-			if not use_item(idx):
-				return false
-			_quick_ready_at = Time.get_ticks_msec() / 1000.0 + QUICK_COOLDOWN
-			return true
+			return use_item(idx)
 	return false
 
 ## Simula a entrada do lote inteiro antes de consumir um baú único.
@@ -333,20 +330,25 @@ func use_item(index: int) -> bool:
 	var effect: Dictionary = item_data.get("use_effect", {})
 	if effect.is_empty():
 		return false
+	var potion: bool = item_data.get("type") == "potion"
+	if potion and quick_cooldown() > 0.0:
+		EventBus.toast_requested.emit(Lang.t("A próxima poção fica pronta em %d s.") % ceili(quick_cooldown()))
+		return false
 	var owner_stats: Stats = get_parent().get_node_or_null("Stats") as Stats
 	if owner_stats:
 		if effect.has("invisible") and not Invisibility.drink(get_parent(), item_data, owner_stats):
 			return false
 		if effect.has("heal"):
-			owner_stats.heal(int(effect["heal"]))
+			owner_stats.drink(int(effect["heal"]) + roundi(owner_stats.max_hp * float(effect.get("heal_pct", 0.0))))
 		if effect.has("mana"):
-			owner_stats.gain_mana(float(effect["mana"]))
+			owner_stats.gain_mana(float(effect["mana"]) + owner_stats.max_mana * float(effect.get("mana_pct", 0.0)))
 		if effect.has("stamina"):
 			owner_stats.gain_stamina(float(effect["stamina"]))
 		var gear := ItemTriggers.of(get_parent())
 		if gear and item_data.get("type") == "potion":
 			gear.on_potion(effect)
-	if item_data.get("type") == "potion":
+	if potion:
+		_quick_ready_at = Time.get_ticks_msec() / 1000.0 + QUICK_COOLDOWN
 		EventBus.potion_drunk.emit(String(slot["item_id"]))
 	slot["count"] -= 1
 	GameAudio.play_fx("potion", -4)

@@ -9,14 +9,14 @@ Todo personagem parte da mesma base (60 de vida, 30 de mana e 50 de vigor no ní
 |---|---|---|
 | Lâminas (`blades`) | espadas, adagas, cimitarras; +0,2% de crítico/ponto | 6 / 1 / 6 |
 | Armas Pesadas (`heavy`) | machados, maças, montantes | 7 / 0 / 8 |
-| Arquearia (`archery`) | arcos e flechas | 3 / 2 / 5 |
+| Arquearia (`archery`) | arcos e flechas | 6 / 2 / 5 |
 | Punhos (`unarmed`) | desarmado e manoplas | 6 / 2 / 6 |
 | Defesa (`defense`) | defesa do equipamento (+2%/ponto) e vida | 9 / 0 / 5 |
-| Furtividade (`stealth`) | +0,5% de crítico e +0,3% de velocidade/ponto | 3 / 1 / 6 |
-| Magia Elemental (`elemental`) | fogo, gelo, raio | 2 / 10 / 1 |
-| Magia Sombria (`shadow`) | necromancia, maldições, dreno | 2 / 10 / 1 |
-| Magia Sagrada (`holy`) | cura, luz, proteção | 2 / 8 / 1 |
-| Magia Natural (`nature`) | natureza, espíritos, invocações, veneno | 3 / 8 / 1 |
+| Furtividade (`stealth`) | +0,5% de crítico e +0,3% de velocidade/ponto | 9 / 1 / 6 |
+| Magia Elemental (`elemental`) | fogo, gelo, raio | 7 / 6 / 1 |
+| Magia Sombria (`shadow`) | necromancia, maldições, dreno | 3 / 10 / 1 |
+| Magia Sagrada (`holy`) | cura, luz, proteção | 6 / 8 / 1 |
+| Magia Natural (`nature`) | natureza, espíritos, invocações, veneno | 4 / 8 / 1 |
 
 O que um ponto rende:
 
@@ -33,7 +33,8 @@ uso, e esses pontos não podem ser redistribuídos.
 
 ## Subir de nível
 
-Custa `nível × 100` de XP. Cada nível dá **1 ponto de skill** e **2 pontos de
+Custa o XP de umas **10 criaturas comuns do seu nível** no começo, **15** no nível 20
+e **25** perto do 100. Missões encurtam o caminho. Cada nível dá **1 ponto de skill** e **2 pontos de
 talento**, aumenta vida, mana e vigor e enche as três barras. Os pontos ficam
 guardados: o selo acima do orbe de vida pulsa até você gastá-los.
 
@@ -41,7 +42,7 @@ guardados: o selo acima do orbe de vida pulsa até você gastá-los.
 - Pontos de talento: aba **Talentos**. Veja [Talentos e magias](talentos-e-magias.md).
 
 O XP das tabelas é o valor base; o que você recebe passa pelo
-[multiplicador](primeiros-passos.md#opções) (25% por padrão). Dormir
+[multiplicador](primeiros-passos.md#opções) (100% por padrão). Dormir
 rende +10% por um dia do jogo.
 
 ## Arquétipos

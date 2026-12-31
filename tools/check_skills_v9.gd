@@ -268,7 +268,7 @@ func _check_levels() -> void:
 	# Vários níveis de uma vez.
 	var need := 0
 	for i in 5:
-		need += (st.level + i) * 100
+		need += st.xp_for_level(st.level + i)
 	st.add_xp(need - st.xp)
 	_check(st.level == 7 and st.skill_points == 5, "5 níveis → 5 pontos (%d)" % st.skill_points)
 	# Teto.
@@ -373,7 +373,8 @@ func _check_damage_scaling() -> void:
 	_check(String(fb.get("skill", "")) == "elemental", "fire_bolt tem skill elemental")
 	var missing: Array[String] = []
 	for id in spells.all_ids():
-		if not spells.get_spell(String(id)).has("skill"):
+		# As das ferramentas usam a melhor skill de quem as tem.
+		if not spells.get_spell(String(id)).has("skill") and not String(id).begins_with("tool_"):
 			missing.append(String(id))
 	_check(missing.is_empty(), "toda magia existente tem `skill` (%s)" % [missing])
 	var d_el = caster._spell_damage(fb, st)

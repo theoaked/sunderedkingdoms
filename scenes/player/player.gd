@@ -44,6 +44,7 @@ extends CharacterBody2D
 ## grupo "target_locked" (placa de nome) e a Crosshair (fica no alvo).
 
 ## 1,5 tile: alcança os 8 tiles vizinhos (diagonal ≈ 45 px).
+const Rhythm := preload("res://scripts/combat/rhythm.gd")
 const INTERACT_RANGE := 48.0
 ## Inclinação mínima do analógico pra andar.
 const MOVE_DEADZONE := 0.3
@@ -181,6 +182,9 @@ func _ready() -> void:
 	dodge = Dodge.new()
 	dodge.name = "Dodge"
 	add_child(dodge)
+	var kit := preload("res://scripts/player/tool_kit.gd").new()
+	kit.name = "ToolKit"
+	add_child(kit)
 	if DebugMode.enabled():
 		add_child(preload("res://scripts/combat/fight_log.gd").new())
 	call_deferred("_spawn_ui")
@@ -709,14 +713,20 @@ func link_basic(id: String, cd: float, dir: Vector2) -> int:
 		GameAudio.weigh_next_hit()
 	return _combo_step
 
+## Cobra o vigor do golpe básico. Devolve a força que sobra (Rhythm.TIRED sem vigor).
+func _pay_attack(cd: float) -> float:
+	if stats.spend_stamina(Rhythm.attack_cost(attack_stamina_cost, stats.level) * cd / attack_cooldown * stats.cost_multiplier()):
+		return 1.0
+	Rhythm.teach()
+	return Rhythm.TIRED
+
 func _try_attack() -> void:
 	# v11: recarga, dano por golpe, crítico, alcance e atordoar vêm do tipo
 	# da arma (Equipment.melee_profile / data/weapon_types.json). O vigor do
 	# golpe escala com a recarga (mesmo vigor por segundo em toda arma).
 	var prof := equipment.melee_profile()
 	var cd := float(prof["cooldown"])
-	if not stats.spend_stamina(attack_stamina_cost * cd / attack_cooldown * stats.cost_multiplier()):
-		return
+	var force := stats.basic_mult() * _pay_attack(cd)
 	_attack_cd = cd
 	match equipment.melee_skill():
 		"unarmed": GameAudio.play_fx("fist", -5)
@@ -754,11 +764,11 @@ func _try_attack() -> void:
 			continue
 		if Grid.cell_of(body) in cells:
 			# Crítico sorteado por alvo (chance/multiplicador da arma somados).
-			var dmg := roundi(stats.basic_mult() * stats.compute_damage(melee_base_damage(hand), "melee", true, equipment.melee_skill(),
+			var dmg := roundi(force * stats.compute_damage(melee_base_damage(hand), "melee", true, equipment.melee_skill(),
 				float(prof["crit_chance"]), float(prof["crit_mult"])))
 			# v7: efeitos dos itens equipados (lendários) — ver ItemEffects.
 			var weapon := WeaponTypes.of_item(equipment.offhand_weapon()) if hand == "off" else String(prof["type"])
-			ItemEffects.deal_hit(self, body, dmg, {"impact": weapon if not weapon.is_empty() else "fist",
+			ItemEffects.deal_hit(self, body, dmg, {"basic": true, "heavy": equipment.melee_skill() == "heavy", "impact": weapon if not weapon.is_empty() else "fist",
 				"crit_chance": float(prof["crit_chance"]), "crit_mult": float(prof["crit_mult"])})
 			hit_any = true
 			# v11: martelo de batalha — chance de atordoar.
@@ -772,8 +782,7 @@ func _try_attack() -> void:
 ## Sem atordoar nem dual wield. Animação: o mesmo golpe (`play_attack`).
 func _try_punch() -> void:
 	var cd := Punch.cooldown(stats)
-	if not stats.spend_stamina(attack_stamina_cost * cd / attack_cooldown * stats.cost_multiplier()):
-		return
+	var force := stats.basic_mult() * _pay_attack(cd)
 	_attack_cd = cd
 	_off_hand_next = false
 	last_attack_hand = "main"
@@ -789,7 +798,7 @@ func _try_punch() -> void:
 		if not (body is Node2D) or not body.has_node("Stats"):
 			continue
 		if Grid.cell_of(body) in cells:
-			ItemEffects.deal_hit(self, body, Punch.damage(self, stats, true, stats.basic_mult()), {"impact": "fist"})
+			ItemEffects.deal_hit(self, body, Punch.damage(self, stats, true, force), {"basic": true, "impact": "fist"})
 
 ## Dano base do golpe corpo a corpo (antes da skill): (base + ataque da arma)
 ## × fator do tipo (sem arma: + UNARMED_BONUS, fator 1). A skill é a da arma
@@ -1014,9 +1023,6 @@ func begin_at(cell: Vector2i) -> void:
 ## Volta à vida em `pos`: barras cheias, de pé, sem alvo nem efeitos ruins.
 func revive_at(pos: Vector2) -> void:
 	release_target_lock()
-	for n in get_children():
-		if n is ItemEffects.Burn:
-			n.queue_free()
 	ailments.clear()
 	triggers.clear()
 	dodge.reset()

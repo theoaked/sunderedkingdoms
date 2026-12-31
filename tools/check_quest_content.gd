@@ -307,7 +307,7 @@ func _step(id: String, step: Dictionary, at: String) -> void:
 	var inv := player.get_node("Inventory")
 	var map := String(step.get("map", "overworld"))
 	var target: Script = load("res://scenes/ui/quest_target.gd")
-	if step.type in ["visit", "use", "defend", "escort", "bounty", "boss", "decide"]:
+	if step.type in ["visit", "use", "defend", "escort", "chase", "bounty", "boss", "decide"]:
 		await _close()
 		if world.current_map_id != map:
 			if world.current_map_id != "overworld":
@@ -361,6 +361,11 @@ func _step(id: String, step: Dictionary, at: String) -> void:
 					_reachable(point.approach_cell, at)
 					await _goto(point.approach_cell)
 				_expect(player.global_position.distance_to(point.global_position) <= point.interact_range, at + ": uso ao alcance")
+				# Quem segura o botão luta antes: há criatura que puxa o jogador e interrompe.
+				if float(step.get("hold", 0.0)) > 0.0:
+					for foe: Node2D in get_nodes_in_group("enemy"):
+						if foe.rank != "boss" and foe.global_position.distance_to(player.global_position) < 500.0:
+							foe.queue_free()
 				point.interact(player)
 				_expect(await _wait_until(func() -> bool: return log_.objective(id) != step or log_.get_status(id) != 1 or i in log_.used_points(id), 12.0), at + ": uso %d" % (i + 1))
 				await _close()
@@ -392,6 +397,25 @@ func _step(id: String, step: Dictionary, at: String) -> void:
 				_expect(String(live.prey.get_meta("title")) == step.name, at + ": nome")
 				_slay([live.prey])
 				await _wait_until(func() -> bool: return log_.objective(id) != step or log_.get_status(id) != 1)
+		"chase":
+			var c := Vector2i(int(step.cell[0]), int(step.cell[1]))
+			var goal := Vector2i(int(step.to[0]), int(step.to[1]))
+			_reachable(c, at)
+			_reachable(goal, at)
+			var path: Array = grid.find_path(c, goal, null, true)
+			_expect(path.size() >= 30, at + ": corrida curta (%d)" % path.size())
+			await _goto(c + Vector2i(9, 0))
+			await _wait_until(func() -> bool: return is_instance_valid(_quest_world().state_of(id).get("runner")))
+			var runner: Variant = _quest_world().state_of(id).get("runner")
+			if _expect(is_instance_valid(runner) and not runner.running, at + ": espera parado"):
+				await _goto(c + Vector2i(4, 0))
+				_expect(await _wait_until(func() -> bool: return is_instance_valid(runner) and runner.running), at + ": foge")
+				await create_timer(1.0).timeout
+				_expect(is_instance_valid(runner) and runner.progress() > 0.0, at + ": corre")
+				_slay(_quest_world().state_of(id).get("mobs", []))
+				await _goto(runner.cell())
+				await _wait_until(func() -> bool: return log_.objective(id) != step or log_.get_status(id) != 1)
+				await _close()
 		"decide":
 			var o: Dictionary = step.options[-1] if q_has_reward_for(id, step) else step.options[0]
 			if DECISIONS.has(id):

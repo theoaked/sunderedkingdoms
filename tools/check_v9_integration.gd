@@ -453,6 +453,14 @@ func _fight(bname: String, bid: String, loadout: Array[String], where: String) -
 			hp1 += int(m.get_node("Stats").hp)
 	_check(hp1 < hp0, "%s/%s: mobs com IA levaram dano (%d → %d)" % [bname, where, hp0, hp1])
 	if summoned:
+		# Contra dois do mesmo nível os aliados podem ter caído: chama de novo.
+		if _allies().is_empty():
+			_caster().set_loadout(loadout)
+			for i in loadout.size():
+				_full()
+				if _allies().is_empty():
+					_caster().cast(i)
+					await _wait_s(0.7)
 		var allies := _allies()
 		_check(not allies.is_empty(), "%s/%s: aliados invocados em campo (%d)" % [bname, where, allies.size()])
 		# O player anda; os aliados (não estáticos) acompanham.

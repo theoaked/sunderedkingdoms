@@ -19,9 +19,12 @@ extends CanvasLayer
 ## avisa que ele volta ao reequipar a arma (enquanto isso sai o Golpe).
 
 const PANEL_WIDTH := 420.0
+const Summon := preload("res://scripts/abilities/summon.gd")
 
 ## Escolhendo o contragolpe (SpellCaster.get_counter), não o ataque padrão.
 var _counter := false
+## Escolhendo a ordem das invocações (summon.gd).
+var _orders := false
 var _hint: Label
 var _list: VBoxContainer
 var _scroll: ScrollContainer
@@ -53,10 +56,20 @@ func open_picker(counter := false) -> void:
 	UIPause.acquire(self)
 	_refresh()
 
+func open_orders() -> void:
+	open_picker(true)
+	if not visible:
+		return
+	_orders = true
+	_title.text = Lang.t("Ordem das invocações")
+	_hint.text = Lang.t("Vale na hora para todos os aliados que você chamou.")
+	_refresh()
+
 func close() -> void:
 	if not visible:
 		return
 	hide()
+	_orders = false
 	UIPause.release(self)
 	if _prev_focus != null and is_instance_valid(_prev_focus) and _prev_focus.is_visible_in_tree():
 		UIFocus.grab_deferred(_prev_focus)
@@ -117,6 +130,9 @@ func _refresh() -> void:
 	var caster := _caster()
 	if caster == null:
 		return
+	if _orders:
+		_list_orders(caster)
+		return
 	if _counter:
 		_list_counters(caster)
 		return
@@ -152,6 +168,27 @@ func _refresh() -> void:
 		UIFocus.grab_deferred(focus_b)
 	else:
 		UIFocus.focus_first(_list)
+
+func _list_orders(caster: SpellCaster) -> void:
+	for order: String in Summon.ORDERS:
+		var b := Button.new()
+		b.alignment = HORIZONTAL_ALIGNMENT_LEFT
+		b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		b.text = "%s%s — %s" % [order_name(order), Lang.t("  (atual)") if order == Summon.order else "", Lang.t("dano inteiro, cada aliado por si") if order == "attack" \
+			else Lang.t("batem com metade da força, e o mais perto recebe 35% de cada golpe que você levar")]
+		b.set_meta("spell_id", order)
+		b.pressed.connect(func():
+			caster.set_order(order)
+			EventBus.toast_requested.emit(Lang.t("Invocações: %s") % order_name(order))
+			close())
+		_list.add_child(b)
+		if order == Summon.order:
+			b.modulate = Color(1.0, 0.92, 0.55)
+			UIFocus.grab_deferred(b)
+	_fit_scroll.call_deferred()
+
+static func order_name(order: String) -> String:
+	return Lang.t("Proteger") if order == "guard" else Lang.t("Atacar")
 
 ## O golpe padrão, os contragolpes liberados e, apagados, os que faltam.
 func _list_counters(caster: SpellCaster) -> void:

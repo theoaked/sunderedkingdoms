@@ -19,7 +19,8 @@ func _run() -> void:
 	var cross := current_scene.get_node("HUD/Root/Crosshair")
 	_check(st.total_skill_points() == 10 and st.skill_points == 0, "só os pontos de criação")
 	_check(perks.points == 0 and inv.gold == 0, "sem bônus automáticos")
-	_check(options.xp_multiplier == 0.25 and cross.visible and not debug.godmode, "opções iniciais")
+	_check(options.xp_multiplier == 1.0 and cross.visible and not debug.godmode, "opções iniciais")
+	options.xp_multiplier = 0.25
 	player._on_enemy_killed(null, 25)
 	_check(st.xp == 6, "um quarto de XP pendente")
 	_check(saves.save_game(), "salva fração")
@@ -31,9 +32,9 @@ func _run() -> void:
 		player._on_enemy_killed(null, 25)
 	_check(st.xp == 25, "fração preservada na carga")
 	root.get_node("QuestLog")._apply_reward("rat_problem")
-	_check(st.xp == 50, "missão concede um quarto do XP")
-	for i in 8:
-		player._on_enemy_killed(null, 25)
+	_check(st.xp == 25 + int(root.get_node("QuestDB").reward("rat_problem").xp / 4.0), "missão concede um quarto do XP")
+	st._xp_fraction = 0.0
+	player._on_enemy_killed(null, (st.xp_to_next_level() - st.xp) * 4)
 	_check(st.level == 2 and st.xp == 0 and st.skill_points == 1 and perks.points == 2, "nível normal")
 	await _key(KEY_ESCAPE)
 	await _click("Opções")

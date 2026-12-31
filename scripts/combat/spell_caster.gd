@@ -46,6 +46,9 @@ class_name SpellCaster
 ## escolha: com o arco de volta, ele volta a ser o ataque padrão (e vai
 ## assim no save). Dono sem `Equipment` irmão não tem trava.
 
+const States := preload("res://scripts/combat/states.gd")
+const Summon := preload("res://scripts/abilities/summon.gd")
+const Rhythm := preload("res://scripts/combat/rhythm.gd")
 const Dodge := preload("res://scripts/player/dodge.gd")
 const Shout := preload("res://scripts/abilities/shout.gd")
 const Pierce := preload("res://scripts/abilities/pierce.gd")
@@ -346,7 +349,8 @@ func effective_cost(spell: Dictionary, skill := true) -> float:
 	var mult := stats.cost_multiplier()
 	if skill:
 		mult *= 1.0 - stats.get_mod("skill_cost_pct")
-	return float(spell.get("cost", 0)) * mult
+	var cost := float(spell.get("cost", 0))
+	return (Rhythm.attack_cost(cost, stats.level) if spell.get("basic", false) else cost) * mult
 
 ## Esquiva perfeita: as magias `after_perfect` da barra ficam prontas na hora.
 func refresh_after_perfect() -> void:
@@ -388,6 +392,19 @@ func set_counter(spell_id: String) -> bool:
 	counter = spell_id
 	EventBus.loadout_changed.emit()
 	return true
+
+## A ordem das invocações (ver summon.gd), escolhida no menu de talentos.
+func set_order(order: String) -> void:
+	Summon.order = order
+	EventBus.loadout_changed.emit()
+
+## Há alguma magia de invocar entre as conhecidas?
+func has_summons() -> bool:
+	for id in PerkSystem.known_spells():
+		var spell := SpellDB.get_spell(id)
+		if spell.has("summon") and not spell.summon.get("static", false):
+			return true
+	return false
 
 ## O contragolpe que sai agora: só na janela da esquiva perfeita e com golpe
 ## corpo a corpo como ataque padrão. "" = sai o golpe normal.
@@ -470,7 +487,12 @@ func _cast_spell(spell_id: String, skill := true) -> float:
 			return -1.0
 		spell["chain_target"] = first
 	if not _spend_resource(stats, String(spell.get("resource", "mana")), cost):
-		return -1.0
+		if not spell.get("basic", false):
+			return -1.0
+		# Sem fôlego o básico ainda sai, mais fraco.
+		spell = PerkSystem.strengthen(spell, Rhythm.TIRED)
+		cost = 0.0
+		Rhythm.teach()
 	var element := PerkSystem.element_of(spell_id)
 	if not element.is_empty():
 		_last_element = element
@@ -478,7 +500,7 @@ func _cast_spell(spell_id: String, skill := true) -> float:
 		_discharge_left = DISCHARGE_DURATION
 	var gear := ItemTriggers.of(owner_node)
 	if gear:
-		gear.begin_cast()
+		gear.begin_cast(spell)
 	var track := String(spell.get("skill_track", "magic"))
 	var dir := _aim_direction(owner_node)
 	# O deslocamento instant?neo precisa do ponto de partida para o rastro.
@@ -499,6 +521,7 @@ func _cast_spell(spell_id: String, skill := true) -> float:
 	# A sequência de arquearia já iniciou a animação de tiro no cast.
 	if spell.get("script", "") != "res://scripts/abilities/volley.gd":
 		_play_visual(owner_node, track, String(spell.get("type", "")), dir)
+		_gather(owner_node, spell, dir)
 	if not skill and spell.get("basic", false) and owner_node.has_method("link_basic"):
 		owner_node.link_basic(spell_id, float(spell.get("cooldown", 0.5)), dir)
 	# Efeito de conjuração (círculo/brilho no conjurador) — só visual.
@@ -558,6 +581,12 @@ func _play_visual(owner_node: Node, track: String, type: String, dir: Vector2) -
 		method = "play_attack"
 	if visual.has_method(method):
 		visual.call(method, dir)
+
+## Magia que demora a cair (`impact_delay`): o corpo recua e empurra. Só visual.
+func _gather(owner_node: Node, spell: Dictionary, dir: Vector2) -> void:
+	var visual := owner_node.get_node_or_null("Visual")
+	if float(spell.get("impact_delay", 0.0)) > 0.0 and visual and visual.has_method("gather"):
+		visual.gather(dir)
 
 func _aim_direction(owner_node: Node) -> Vector2:
 	if owner_node.has_method("get_aim_direction"):
@@ -624,6 +653,9 @@ func _cast_projectile(spell: Dictionary, owner_node: Node, stats: Stats, directi
 			proj.slow_duration = float(slow.get("duration", 0.0))
 		proj.bonus_vs = spell.get("bonus_vs", {})
 		proj.impact_sound = String(spell.get("impact_sound", ""))
+		proj.info = States.spell_hit(spell)
+		if spell.get("basic", false):
+			proj.basic = String(spell.get("resource", "mana"))
 		proj.fx_id = String(spell.get("fx", ""))
 		owner_node.get_tree().current_scene.add_child(proj)
 
@@ -694,7 +726,9 @@ func _apply_area_damage(spell: Dictionary, owner_node: Node, stats: Stats, origi
 			# do último alvo da corrente). v7: efeitos dos itens equipados
 			# (elemental/on_hit dos lendários), igual ao melee e ao projétil.
 			VFX.mark_hit_crit(enemy, stats.last_hit_crit)
-			ItemEffects.deal_hit(owner_node, enemy, dmg, {"impact": spell.get("impact_sound", "arcane")})
+			var info := States.spell_hit(spell)
+			info.impact = spell.get("impact_sound", "arcane")
+			ItemEffects.deal_hit(owner_node, enemy, dmg, info)
 			if not slow.is_empty() and enemy.has_method("apply_slow"):
 				enemy.apply_slow(float(slow.get("factor", 1.0)), float(slow.get("duration", 0.0)))
 				VFX.spawn(status_fx, (enemy as Node2D).global_position, {"target": enemy, "duration": float(slow.get("duration", 0.0))})
@@ -713,6 +747,9 @@ func _cast_buff(spell: Dictionary, owner_node: Node, stats: Stats) -> void:
 	var duration := float(buff.get("duration", 5.0))
 	buff.erase("duration")
 	stats.add_timed_modifier(buff, duration)
+	# `barrier_hp`: uma barreira do tamanho de parte da vida máxima.
+	if spell.has("barrier_hp"):
+		stats.set_barrier(String(spell.get("name", "")), roundi(stats.max_hp * float(spell.barrier_hp) * float(spell.get("rank_power", 1.0)) / stats.technique_mult(spell)), duration)
 	# `party_radius`: os aliados perto também recebem.
 	if spell.has("party_radius"):
 		for ally in Shout.party(owner_node, float(spell.party_radius)):
@@ -765,12 +802,13 @@ func _magic_power() -> int:
 ## v12: `primary` = o escolhido (`chosen_primary`), mesmo sem o arco na mão
 ## agora — o loadout já guarda as magias de arco nos slots delas.
 func serialize() -> Dictionary:
-	return {"loadout": loadout.duplicate(), "primary": chosen_primary(), "counter": counter}
+	return {"loadout": loadout.duplicate(), "primary": chosen_primary(), "counter": counter, "allies": Summon.order}
 
 ## Save antigo sem `primary` mantém o que estava (o padrão da classe, posto
 ## pelo apply_class antes do load).
 func deserialize(data: Dictionary) -> void:
 	counter = String(data.get("counter", ""))
+	Summon.order = String(data.get("allies", "attack"))
 	if data.has("primary"):
 		var p := String(data["primary"])
 		primary = p if SpellDB.has_spell(p) else ""

@@ -118,7 +118,7 @@
 	},
 	"knight_shield_bash": {
 		"name": "Golpe de Escudo",
-		"description": "Bate com o escudo no arco à frente: 10 + sua defesa total de dano e atordoa por 1,5 s. Escala com Defesa.",
+		"description": "Bate com o escudo no arco à frente: 10 + o dobro da sua defesa total de dano e atordoa por 1,5 s. Escala com Defesa.",
 		"type": "ability",
 		"script": "res://scripts/abilities/strike.gd",
 		"skill": "defense",
@@ -128,7 +128,7 @@
 		"cooldown": 7,
 		"mode": "front",
 		"damage": 10,
-		"defense_scale": 1.0,
+		"defense_scale": 2.0,
 		"gear_scale": 0.0,
 		"stun": 1.5,
 		"vfx_swing": "shield_bash_swing",
@@ -178,6 +178,7 @@
 		}
 	},
 	"paladin_hammer": {
+		"element": "holy",
 		"name": "Martelo da Justiça",
 		"description": "Golpe sagrado no ponto mirado (até 5 tiles, raio 1,2 tile): 26 de dano + arma, cura 25% do dano causado; +50% contra mortos-vivos. Escala com Magia Sagrada.",
 		"type": "ability",
@@ -488,7 +489,7 @@
 	},
 	"archer_snare_trap": {
 		"name": "Armadilha de Laço",
-		"description": "Arma um laço no tile mirado (até 5 tiles; máx. 2, dura 40 s). Quem pisar leva 10 + arco de dano e fica preso por 3 s. Escala com Arquearia.",
+		"description": "Salta 2 tiles para trás, longe da mira, e deixa o laço onde você estava. Quem pisar leva 10 + arco de dano e fica preso por 3 s. Por 3 s depois do salto você recebe 40% menos dano. Escala com Arquearia.",
 		"type": "ability",
 		"script": "res://scripts/abilities/traps.gd",
 		"skill": "archery",
@@ -498,6 +499,9 @@
 		"cooldown": 8,
 		"kind": "snare",
 		"damage": 10,
+		"leap_back": 2,
+		"self_buff": {"damage_reduction_pct": 0.4},
+		"buff_duration": 3,
 		"stun": 3,
 		"lifetime": 40,
 		"max": 2,

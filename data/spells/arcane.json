@@ -427,7 +427,7 @@
    "name": "Fraqueza",
    "radius": 80,
    "duration": 8,
-   "weaken_pct": 0.3,
+   "weaken_pct": 0.22,
    "defense": -3,
    "fx": "curse_area",
    "status": "curse_status"

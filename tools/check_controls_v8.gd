@@ -371,7 +371,7 @@ func _check_basic_attacks() -> void:
 	p._primary_attack()
 	var spent: float = sta0 - float(st.stamina)
 	await _wait_s(0.5)
-	_check(spent > 0.0 and spent <= 6.0, "Flecha Simples gasta pouco vigor (%.1f)" % spent)
+	_check(spent > 0.0 and spent <= 13.0, "Flecha Simples gasta menos vigor que o Golpe (%.1f)" % spent)
 	_check(_hp(tgt) < hpt, "Flecha Simples acerta o alvo travado")
 	p.release_target_lock()
 	tgt.queue_free()

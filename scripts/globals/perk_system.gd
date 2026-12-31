@@ -425,7 +425,7 @@ func ranked_spell(spell_id: String, spell: Dictionary) -> Dictionary:
 	var out := spell_at(spell_perk(spell_id), spell_rank(spell_id), spell, rank_mods(spell_id))
 	var stats := _player_stats()
 	if stats:
-		var force := stats.basic_mult() if spell.get("basic", false) else 1.0 + stats.get_mod("skill_power_pct")
+		var force := stats.basic_mult() if spell.get("basic", false) else stats.technique_mult(spell)
 		if not is_equal_approx(force, 1.0):
 			out = strengthen(out, force)
 	return AreaMods.apply(out, area_factors())
@@ -552,7 +552,12 @@ func known_spells() -> Array[String]:
 		for sid in eq.granted_spells():
 			if not out.has(sid):
 				out.append(sid)
+	out.append_array(preload("res://scripts/world/tools.gd").spells())
 	return out
+
+## Põe na barra uma habilidade que não vem de talento (ferramentas).
+func put_on_bar(spell_id: String) -> void:
+	_grant_spell(spell_id)
 
 ## Soma dos efeitos dos passivos comprados (por rank).
 func compute_modifiers() -> Dictionary:
@@ -703,6 +708,20 @@ func describe_effects(effects: Dictionary, rank_mult: int = 1) -> String:
 	return ", ".join(parts)
 
 static var EFFECT_LABELS := Lang.dict({
+	# Estados e reações (scripts/combat/states.gd)
+	"vs_burning_pct": "dano em quem está queimando",
+	"vs_cold_pct": "dano em quem está gelado",
+	"vs_wet_pct": "dano em quem está molhado",
+	"vs_poisoned_pct": "dano em quem está envenenado",
+	"vs_bleeding_pct": "dano em quem está sangrando",
+	"vs_marked_pct": "dano em quem está marcado",
+	"react_heal_pct": "da vida ao causar uma reação",
+	"react_barrier_pct": "da vida em barreira por 5 s ao causar uma reação",
+	"react_mana_pct": "da mana ao causar uma reação",
+	"react_stamina_pct": "do vigor ao causar uma reação",
+	"react_speed_pct": "de velocidade por 3 s ao causar uma reação",
+	"react_power_pct": "de força nas reações",
+	"state_duration_pct": "de duração nos estados que você deixa",
 	# Área e efeitos que ficam no chão (scripts/abilities/area_mods.gd)
 	"area_radius_pct": "raio das habilidades em área",
 	"zone_duration_pct": "duração dos efeitos no chão",

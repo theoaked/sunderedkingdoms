@@ -24,6 +24,10 @@ class_name Nameplate
 ## (`suppressed`) as que passariam de `NameplateLayer.MAX_STACK_PX`. O alvo
 ## travado nunca é escondido nem deslocado.
 
+const States := preload("res://scripts/combat/states.gd")
+const Glyph := preload("res://scenes/ui/state_glyph.gd")
+## Estados mostrados ao mesmo tempo.
+const MAX_STATES := 3
 const SHOW_RANGE := 180.0        # px de mundo
 const HOVER_RADIUS := 26.0       # px de tela ao redor do inimigo
 const FADE_SPEED := 6.0
@@ -178,10 +182,13 @@ func local_rect() -> Rect2:
 		half += 14.0
 	if is_locked():
 		half += 10.0
-	half = maxf(half, bar_w / 2.0 + 5.0)
+	half = maxf(half, bar_w / 2.0 + 5.0 + (Glyph.STEP * _states().size() if is_instance_valid(enemy) else 0.0))
 	var base_y := -bar_h - 6.0 - (2.0 if is_boss() else 0.0)
 	var top := base_y - ThemeDB.fallback_font.get_ascent(fsize) - 2.0
 	return Rect2(-half, top, half * 2.0, -top + 1.0)
+
+func _states() -> Array[String]:
+	return States.list(enemy).slice(0, MAX_STATES) if is_instance_valid(enemy) else ([] as Array[String])
 
 func _plate_text() -> String:
 	return Lang.t("%s  Nv %d") % [mob_name, level]
@@ -234,6 +241,14 @@ func _draw() -> void:
 		draw_rect(bar.grow(1.5), CALM_COLOR, false, 1.0)
 	if is_locked():
 		draw_rect(bar.grow(2.0 if not is_boss() else 4.5), LOCK_COLOR, false, 1.5)
+	# Estados à direita da barra; à esquerda, o elemento que mais fere a família.
+	var mid := bar.get_center().y
+	var shown := _states()
+	for i in shown.size():
+		Glyph.draw(self, String(States.KINDS[shown[i]].element), Vector2(bar.end.x + 8.0 + i * Glyph.STEP, mid), 4.5)
+	var weak := String(States.family(enemy).get("weak", "")) if is_instance_valid(enemy) else ""
+	if not weak.is_empty():
+		Glyph.draw(self, weak, Vector2(bar.position.x - 8.0, mid), 3.5)
 	# Texto: "Nome  Nv X", centralizado acima da barra.
 	var text := _plate_text()
 	var tw := font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, fsize).x

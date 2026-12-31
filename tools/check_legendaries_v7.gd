@@ -251,7 +251,7 @@ func _check_combat(ids: Array) -> void:
 		for s: Node in [s1, s2, s3]:
 			s.hp = 100000
 		for e in [e1, e2, e3]:
-			var b: Node = e.get_node_or_null("ItemBurn")
+			var b: Node = e.get_node_or_null("States")
 			if b:
 				b.free()
 			e._slow_factor = 1.0
@@ -259,7 +259,10 @@ func _check_combat(ids: Array) -> void:
 		var hp_player: int = pst.hp
 		var base := 40
 		var dealt: int = IE.deal_hit(p, e1, base)
-		var expect = s1.mitigate(base + int(round(base * float(el["pct"]))))
+		# A família do boneco pesa: fraqueza no golpe todo, resistência só no que a arma soma.
+		var worth: float = load("res://scripts/combat/states.gd").factor(e1, element)
+		var hit := roundi(base * maxf(1.0, worth))
+		var expect = s1.mitigate(hit + roundi(hit * float(el["pct"]) * minf(1.0, worth)))
 		_check(dealt == expect, "%s: dano com elemental %d (esperado %d)" % [id, dealt, expect])
 		var num := _last_number()
 		if not element.is_empty():
@@ -286,12 +289,12 @@ func _check_combat(ids: Array) -> void:
 				continue
 			match String(ef["kind"]):
 				"burn":
-					var b: Node = e1.get_node_or_null("ItemBurn")
+					var b: Node = e1.get_node_or_null("States")
 					_check(b != null, "%s: queimadura aplicada" % id)
 					if b:
 						var h = s1.hp
-						b.tick(s1)
-						_check(s1.hp == h - int(round(float(ef["dps"]))), "%s: tique de queimadura %d" % [id, h - s1.hp])
+						b.tick()
+						_check(s1.hp == h - s1.past_defense(maxi(1, roundi(float(ef["dps"]) * worth))), "%s: tique de queimadura %d" % [id, h - s1.hp])
 				"slow":
 					_check(e1._slow_factor < 1.0, "%s: lentidão aplicada" % id)
 				"lifesteal":

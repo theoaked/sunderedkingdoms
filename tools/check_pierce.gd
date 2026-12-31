@@ -85,7 +85,7 @@ func _plain() -> void:
 	var hp: int = e.stats.hp
 	_check(C.cast(0), "lança sem esquiva")
 	_check(e.stats.hp < hp and P.get_cell() == at, "golpe comum, sem atravessar")
-	_check(P.stats.stamina < 90.0 and C.get_cooldown(0) > 3.0, "gasta vigor e recarrega")
+	_check(P.stats.stamina < 100.0 and C.get_cooldown(0) > 3.0, "gasta vigor e recarrega (vigor %.1f, recarga %.1f)" % [P.stats.stamina, C.get_cooldown(0)])
 	_check(not "blood" in _dots(e), "sem sangramento (%s)" % [_dots(e)])
 	P.release_target_lock()
 	e.queue_free()

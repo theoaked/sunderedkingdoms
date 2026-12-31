@@ -211,7 +211,7 @@ func _check_shapes() -> void:
 		# O disparo real acima usa a mira do sistema; deixa os impactos caírem.
 		await _sleep(1.4 if String(sp.get("shape", "")) == "scatter" else 0.75)
 		for e in [inside, outside]:
-			var burn: Node = e.get_node_or_null("ItemBurn")
+			var burn: Node = e.get_node_or_null("States")
 			if burn:
 				burn.free()
 			e.get_node("Stats").hp = 1000000
@@ -220,9 +220,9 @@ func _check_shapes() -> void:
 		var extra := ""
 		if sp.has("slow") and is_equal_approx(inside._slow_factor, 1.0):
 			extra += " sem lentidão"
-		if sp.has("dot") and not inside.has_node("ItemBurn"):
+		if sp.has("dot") and not inside.has_node("States"):
 			extra += " sem queimadura"
-		if (sp.has("bleed")) and not inside.has_node("ItemBurn"):
+		if (sp.has("bleed")) and not inside.has_node("States"):
 			extra += " sem sangramento"
 		if sp.has("stun") and inside._slow_factor > .1:
 			extra += " sem atordoar"

@@ -1,5 +1,6 @@
 {
 	"cervo_sete_invernos": {
+		"family": "beast",
 		"name": "Cervo de Sete Invernos",
 		"level": 24,
 		"rank": "boss",
@@ -20,6 +21,7 @@
 		]
 	},
 	"silvo_mestre_caes": {
+		"family": "folk",
 		"name": "Whistler, o Mestre dos Cães",
 		"level": 23,
 		"rank": "boss",

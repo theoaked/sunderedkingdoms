@@ -2941,3 +2941,66 @@ reais em CC0 ou domínio público; a origem de cada uma está em `assets/audio/S
   diante. O ataque básico caiu de 59% para 50% do dano no nível 50, a meta do plano.
 - **Saves antigos** (versão 9): os pontos voltam, e a origem vem das skills.
 - `check_skill_wheel` substitui `check_v14_trees` e `check_v14_talents_ui`.
+
+## Momentos grandes deixam marca — 2026-12-31
+
+- **Regra dos três lugares**: meteoro, pancada no chão, morte de chefe, nova de gelo, martelo sagrado, zonas de recarga
+  longa e pesados de gigantes marcam o personagem, a luz e o chão.
+- **Chão**: cova, rachadura, geada ou queimado nas cores do piso, de 8 a 30 s. Antes sumia em 1 s.
+- **Luz**: clarão que vale de dia e nas masmorras; o véu da noite só sabia escurecer.
+- **Personagem**: quem é atingido recua e fica chamuscado ou gelado, e o corpo mostra como a criatura morreu.
+- Desenho todo em código. `check_big_moments` é novo; `F7` e `Shift+F7` comparam no modo de teste.
+
+## Criaturas que alcançam — 2026-12-31
+
+- **Investida** (lobos, chacal, cão infernal, javali), **salto** (aranhas) e **puxão** (ente corrompido, troll, múmia, yeti e golem de
+  magma). Todos avisam por 0,8 s ou mais e começam dentro da tela mais fechada.
+- **Quem erra fica exposto** de 1,2 a 1,8 s. Sair de lado andando evita os três; a esquiva perfeita também vale.
+- **Só um por vez**: há 1,1 s entre dois golpes desses, mesmo de um bando.
+- `check_reach` é novo.
+
+## Ritmo, invocações e poções com peso — 2026-12-31
+
+- **Alternar vale mais que segurar.** `scripts/combat/rhythm.gd` junta as contas: o básico gasta vigor em qualquer
+  nível, a técnica que acerta devolve, e sem vigor o básico sai com metade da força. O básico ficou entre 23% e 47% do
+  dano no nível 50; antes chegava a 92%.
+- **Defesa** deixou de zerar golpe fraco: `dano² / (dano + defesa/2)`. Era o que separava o cavaleiro dos outros.
+- **Frágeis com mais vida** (Elemental, Sagrada, Natural, Arquearia, Furtividade). Elemental perdeu mana por ponto.
+- **Invocações** com ordem de atacar ou proteger. A vida segue a do dono e o dano caiu pela metade: um necromante
+  tinha 5.000 de vida em aliados no nível 52.
+- **Chefes abafam cura** de magia, dreno e roubo de vida (`Stats.set_dread`). Sem isso, três dos nove perfis não morriam.
+- **Defesas ativas**: Escudo Arcano voltou como quarta técnica do Mago, e o laço do Arqueiro agora recua.
+- **Poções**: recarga de 9 s e cura proporcional.
+- **Chefes** com vida para 45 a 90 s de luta e dano ajustado pelo simulador, que passou a contar cura abafada,
+  barreira e duas poções. Folga dos nove perfis: 0,8 a 2,5 em quase todos; o cavaleiro ainda leva perto de 100 s.
+- `check_build` é novo.
+
+## Estados, reações e grupos — 2026-12-31
+
+- **Um lugar só para os estados** (`scripts/combat/states.gd`). Antes havia um nó por habilidade e outro por item.
+- **Seis reações**, que valem nos dois sentidos, e **oito famílias** com fraqueza e resistência de 25%.
+- **Trios com papéis** em masmorras e acampamentos: escudo, tiro e canto.
+- **64 talentos** da roda passaram a depender de estados e reações, no lugar de números soltos.
+- Encantar a arma com um elemento ao qual o alvo resiste enfraquecia o golpe inteiro. Agora só o bônus cai.
+
+## Chefes e masmorras — 2026-12-31
+
+- **Dois golpes próprios em cada um dos 13 chefes**, ensinados um de cada vez antes de se misturarem.
+- **Altares** no caminho: tentar de novo sem refazer a masmorra. No teste, da morte ao controle passaram 1,7 s.
+- **Tela de morte** com a vida que faltava ao chefe e a melhor tentativa.
+- **Baú do chefe** com uma peça entre três, a cada vitória.
+- **Ritmo**: entrada calma, campeão no meio e descanso antes do chefe, medidos nos mapas prontos.
+
+## Mundo e longo prazo — 2026-12-31
+
+- **Níveis**: de 11 abates por nível no começo a 25 no fim. O multiplicador padrão de XP voltou a ser 100%, e o XP das
+  missões caiu pela metade para a curva valer.
+- **Aposta da expedição** nos altares, só com o prêmio extra em risco.
+- **Garantia de lendário** depois de oito chefes de nível 60 ou mais. Em mil sorteios, a pior sequência foi oito.
+- **Três ferramentas** com 12 baús e 6 missões. As missões estreiam a perseguição e a regra de no máximo metade das
+  etapas em conversar ou usar.
+- **Música por intensidade**: nove faixas próprias, escritas em código e tocadas com gravações CC0 da VSCO 2. Foram
+  conferidas por medição (afinação, volume e emenda), não de ouvido.
+- **Vida dos aliados** caiu mais um degrau (32% da do dono): no simulador, o necromante vencia 8 dos 11 chefes com folga
+  demais, e agora 3.
+- **Volta de masmorra**: a busca pela lava percorria o mapa todo e levou a troca a 1,24 s. Com o filtro do motor, 0,93 s.

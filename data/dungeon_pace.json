@@ -1,0 +1,15 @@
+{
+	"crypt": {"altars":[[23,8],[46,14],[52,23]],"boss":"BossSpawn","champion":"SkeletonSpawn3","quiet":["SkeletonSpawn2","BatSpawn1"]},
+	"cave": {"altars":[[28,37],[52,24],[73,35]],"boss":"BossSpawn","champion":"OrcSpawn1","quiet":[]},
+	"dg_raizes": {"altars":[[22,6],[26,30]],"boss":"BossSpawn","champion":"BlightedTreantSpawn2","quiet":["SpiderSpawn3","WolfSpawn2","SpiderSpawn5","SpiderSpawn6","SpiderSpawn7"]},
+	"dg_mina": {"altars":[[17,6]],"boss":"BossSpawn","champion":"GoblinSpawn1","quiet":["TrollSpawn1","GoblinSpawn2"]},
+	"dg_catacumbas": {"altars":[[33,32],[36,17],[40,6]],"boss":"BossSpawn","champion":"PlainsGoblinSpawn11","quiet":["PlainsGoblinSpawn6","BanditSpawn2","PlainsGoblinSpawn7","SkeletonSpawn5","PlainsGoblinSpawn9"]},
+	"dg_forte": {"altars":[[36,22],[48,13],[17,6]],"boss":"BossSpawn","champion":"BanditSpawn13","quiet":["BanditSpawn1","BanditSpawn2","PlainsGoblinSpawn2","BanditSpawn8"]},
+	"dg_farol": {"altars":[[17,30]],"boss":"BossSpawn","champion":"PlainsGoblinSpawn1","quiet":["SlimeSpawn2","PlainsGoblinSpawn3"]},
+	"dg_tumba": {"altars":[[17,29],[37,26],[52,22]],"boss":"BossSpawn","champion":"SandSpiderSpawn2","quiet":["SandSpiderSpawn1","MummySpawn10","MummySpawn11","MummySpawn12"]},
+	"dg_ninho": {"altars":[[20,6],[23,31],[33,15]],"boss":"BossSpawn","champion":"SandSpiderSpawn5","quiet":["SandSpiderSpawn4","SandSpiderSpawn6","GiantScorpionSpawn5","SandSpiderSpawn7","SandSpiderSpawn8"]},
+	"dg_cripta_gelo": {"altars":[[32,15],[17,6]],"boss":"BossSpawn","champion":"FrostSkeletonSpawn5","quiet":["FrostWraithSpawn3","FrostSkeletonSpawn1","IceSlimeSpawn3"]},
+	"dg_wyrm": {"altars":[[15,30],[26,18]],"boss":"BossSpawn","champion":"FrostSpiderSpawn1","quiet":["YetiSpawn2","SnowWolfSpawn3"]},
+	"dg_coracao": {"altars":[[29,20],[46,29],[45,6]],"boss":"BossSpawn","champion":"HellhoundSpawn4","quiet":["VoidHorrorSpawn1","MagmaGolemSpawn6","LavaSlimeSpawn6","EmberBatSpawn3","MagmaGolemSpawn7"]},
+	"dg_abismo": {"altars":[[22,27],[33,16],[17,8]],"boss":"BossSpawn","champion":"AshSkeletonSpawn1","quiet":["AshTrollSpawn1","AshSkeletonSpawn4","AshTrollSpawn2","EmberBatSpawn2","AshSkeletonSpawn5"]}
+}

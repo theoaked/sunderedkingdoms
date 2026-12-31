@@ -53,6 +53,7 @@ static func apply_to(enemy: Node, c: Dictionary, duration: float, dps := 0.0) ->
 	if dps > 0.0:
 		var ie: Script = load("res://scripts/combat/item_effects.gd")
 		ie.call("apply_burn", enemy, String(c.get("element", "shadow")), dps, duration)
+	load("res://scripts/combat/states.gd").apply(enemy, "marked", duration)
 	if enemy is Node2D:
 		U.spawn_fx(String(c.get("status", "curse_status")), (enemy as Node2D).global_position,
 			{"target": enemy, "duration": duration})

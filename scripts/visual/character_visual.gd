@@ -231,6 +231,37 @@ func cancel_windup() -> void:
 		_action = ""
 	_shift(Vector2.ZERO, 0.1)
 
+## Voo da investida e do salto: o nó já anda com a criatura; aqui só a altura e a pose.
+func play_leap(way: Vector2, seconds: float, height: float) -> void:
+	if _dead:
+		return
+	wake()
+	_hold = 0.0
+	_start_action(_attack_anim(), way)
+	_hold = seconds + 0.05
+	if _fx_tween:
+		_fx_tween.kill()
+	_fx_tween = create_tween()
+	_fx_tween.tween_method(func(k: float) -> void: _rig.position = _rest() - Vector2(0, height * sin(k * PI)), 0.0, 1.0, seconds)
+
+## Junta força e solta: para o que só cai um instante depois do gesto.
+func gather(dir: Vector2) -> void:
+	if _dead or _hold > 0.0:
+		return
+	wake()
+	_shift(-dir.normalized() * 3.0 + Vector2(0, 1), 0.14)
+	_fx_tween.tween_property(_rig, "position", _rest() + dir.normalized() * 4.0, 0.08)
+	_fx_tween.tween_property(_rig, "position", _rest(), 0.2).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+
+## Firma o corpo contra uma pancada próxima: cede para longe dela e volta.
+func brace(away: Vector2) -> void:
+	if _dead or _hold > 0.0:
+		return
+	wake()
+	_shift(away.normalized() * 4.0 + Vector2(0, 2), 0.07)
+	_fx_tween.tween_interval(0.1)
+	_fx_tween.tween_property(_rig, "position", _rest(), 0.24).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN_OUT)
+
 func _rest() -> Vector2:
 	return _rig_origin if _has_lpc else Vector2(0, _static_base_y)
 

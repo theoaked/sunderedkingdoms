@@ -15,6 +15,16 @@ O mapa é uma grade de tiles de 32 px. Você e as criaturas andam de centro em c
 - **À distância**: projéteis param em parede, árvore e água funda.
 - **Magias em ponto mirado** caem onde está a mira ou no alvo travado.
 
+### Vigor, mana e ritmo
+
+- Todo golpe básico gasta vigor. Segurar o botão esvazia a barra em qualquer nível.
+- **Sem vigor o básico ainda sai**, com metade da força.
+- **Acertar uma técnica de vigor devolve** 8 + 8% do vigor máximo, uma vez por uso. Acertar a
+  Faísca do Vento devolve mana.
+- Em luta, vigor e mana voltam mais devagar: 80% do normal no nível 1, 35% do nível 30 em diante.
+- Com o nível, as técnicas ganham força e o básico perde. No nível 50, uma técnica corpo a corpo bate
+  80% mais, e o básico, 36% menos. No nível 1 nada muda.
+
 ### Esquivar
 
 `Espaço` ou `B` rola 2 passos para onde você anda, sem levar dano no caminho. Parado, você se
@@ -52,7 +62,8 @@ tela ou se afasta demais.
 - **Golpe** = (16 + ataque da arma) × skill da arma × talentos e bônus. O tipo da arma
   ajusta velocidade e força: veja [Tipos de arma](equipamento.md#tipos-de-arma).
 - **Crítico** multiplica por 1,5 (katanas, por 2,25).
-- **Defesa**: cada 2 pontos tiram 1 do dano recebido. O mínimo é sempre 1.
+- **Defesa**: contra golpes fortes, cada 2 pontos tiram perto de 1 do dano. Contra golpes fracos ela rende
+  menos, e nunca zera o dano.
 - **Resistência a dano** entra depois da defesa e para em 60%.
 - **Queimadura e veneno** ignoram a defesa.
 
@@ -62,6 +73,50 @@ tela ou se afasta demais.
 | Amarelo, maior, com `!` | Crítico |
 | Verde, com `+` | Cura |
 | Vermelho | Dano que você recebeu |
+
+### Estados e reações
+
+Golpes de um elemento deixam um **estado** no alvo, mostrado na placa (três por vez, no máximo). Um segundo golpe,
+do elemento certo, causa uma **reação**:
+
+| Reação | Como | O que faz |
+|---|---|---|
+| **Descarga** | Raio em quem está molhado | Salta para até 3 vizinhos, com 60% do dano, e trava por 0,5 s |
+| **Estilhaço** | Golpe pesado em quem está gelado | O gelo quebra: 70% do dano nele e em volta |
+| **Combustão** | Fogo e veneno juntos | Explode o que faltava queimar, com sobra |
+| **Banquete** | Sombra em quem sangra | Cura você |
+| **Vapor** | Fogo em gelado, gelo em queimando | Apaga os dois e deixa o alvo molhado |
+| **Fogo no mato** | Fogo perto de um arbusto | O arbusto queima e fere quem ficar perto |
+
+- Quem está na **água** conta como molhado e não queima.
+- **Marcado** recebe 10% mais dano de tudo.
+- A mesma reação espera 1,5 s para se repetir no mesmo alvo.
+- **Vale contra você também**, com menos força. Se estiver queimando, procure água.
+
+### Famílias e fraquezas
+
+Toda criatura pertence a uma família. A fraqueza dá **25% mais dano**, e a resistência, **25% menos**; ninguém é
+imune. A placa mostra o símbolo da fraqueza.
+
+| Família | Exemplos | Fraca contra | Resiste a |
+|---|---|---|---|
+| Fera | Lobo, javali, troll, rato | Fogo | Gelo |
+| Morto-vivo | Esqueleto, múmia, necromante | Sagrado | Sombra |
+| Gelo | Yeti, espectro gélido | Fogo | Gelo |
+| Fogo | Cão infernal, slime de lava | Gelo | Fogo |
+| Planta | Slime, árvore apodrecida | Fogo | Raio |
+| Praga | Aranha, escorpião | Gelo | Veneno |
+| Gente | Goblin, orc, bandido | Veneno | Sagrado |
+| Pedra | Horror do vazio, Capataz | Raio | Veneno |
+
+Um encantamento de arma nunca enfraquece o golpe: contra quem resiste, só o dano que ele soma cai.
+
+### Cura e chefes
+
+- **Poções** curam uma parte fixa e uma parte da sua vida máxima, e têm **recarga de 9 s**, a mesma para
+  todas. Uma luta comum pede no máximo duas.
+- **Diante de um chefe**, cura de magia, dreno e roubo de vida têm fôlego curto: 30% da vida máxima de
+  uma vez, e depois 0,8% por segundo. Poções, barreiras e regeneração continuam inteiras.
 
 ## Como os inimigos agem
 
@@ -85,10 +140,19 @@ tela ou se afasta demais.
   | Esqueletos, orcs, bandidos, guardas | Duas fileiras à frente | De lado ou para trás dela |
   | Trolls, golens, múmias, slimes | Tudo em volta dela | Para longe |
 
+- **Golpes que alcançam**: fugir em linha reta não basta. Lobos, chacais e javalis investem, aranhas saltam sobre
+  você, e entes, trolls, múmias, yetis e golens de magma puxam quem está na linha. O chão se marca antes: dê um passo
+  para o lado ou role. Quem erra fica parado por mais de um segundo, sua melhor chance de bater.
 - Arqueiros e magos não preparam: o projétil já é o aviso. Os chefes dos finais avisam os golpes
   fortes, mas o golpe comum deles ainda sai na hora.
 - Alguns golpes podem ser críticos, prender, atordoar, retardar ou envenenar. Os
   efeitos aparecem ao lado do orbe de vida.
+- **Grupos de três**, em masmorras e acampamentos, dividem papéis. A ordem em que você os derruba muda a luta:
+  - **Escudo azul**: enquanto está de pé, os companheiros a até 4 tiles levam 45% menos dano.
+  - **Seta laranja**: atira de longe e tem menos vida.
+  - **Cruz verde**: a cada 6 s prepara um canto que cura ou fortalece os outros. Atordoar interrompe.
+- **Chefes de masmorra** têm dois golpes próprios cada um. O nome e a dica aparecem na primeira vez da luta. Eles
+  mostram um, depois o outro, e com menos de 45% da vida emendam os dois. Enquanto prepara, o chefe fica parado.
 - **Criaturas neutras** têm um anel âmbar na placa e só reagem se levarem dano: veja
   [Criaturas](criaturas.md#criaturas-neutras).
 
@@ -110,4 +174,8 @@ Vencer criaturas acima do seu nível rende mais.
 
 O jogo para e mostra quem derrubou você, os últimos golpes e o que ganhou desde o
 último renascimento. Você revive na cidade ou vila **conhecida** mais próxima, com as
-barras cheias. **Não perde itens, ouro nem XP.**
+barras cheias. **Não perde itens, ouro nem XP.** Qualquer tecla pula a animação.
+
+Em masmorra com um [altar](mundo.md#altares-e-aposta) aceso, você também pode **tentar de novo no altar**: quem você
+já derrubou continua no chão, e o chefe volta com a vida cheia. Contra chefes, a tela mostra quanto de vida
+faltava e a sua melhor tentativa.

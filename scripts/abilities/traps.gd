@@ -20,6 +20,8 @@ static func cast(caster: Node, spell: Dictionary, stats: Stats, _dir: Vector2, t
 	var cell := Grid.world_to_cell(aim)
 	if not Grid.is_walkable(cell):
 		cell = Grid.nearest_free(cell, null, 2)
+	if spell.has("leap_back"):
+		cell = _leap_back(caster as Node2D, spell, stats, target - origin)
 	var maxn := int(spell.get("max", 2)) + int(U.mod(stats, "trap_max"))
 	var mine: Array = []
 	for t in caster.get_tree().get_nodes_in_group(GROUP):
@@ -47,6 +49,21 @@ static func cast(caster: Node, spell: Dictionary, stats: Stats, _dir: Vector2, t
 	trap.global_position = Grid.cell_to_world(cell)
 	VFX.spawn("puff_small", trap.global_position)
 	U.toast(spell)
+
+## Recua `leap_back` tiles para longe da mira. Devolve onde fica a armadilha:
+## o tile de onde saltou, ou o da frente se não havia para onde recuar.
+static func _leap_back(body: Node2D, spell: Dictionary, stats: Stats, aim: Vector2) -> Vector2i:
+	var start := Grid.cell_of(body)
+	var away := Grid.move_dir(-aim)
+	if away == Vector2i.ZERO:
+		away = Vector2i(0, 1)
+	stats.add_timed_modifier(spell.get("self_buff", {}), float(spell.get("buff_duration", 3.0)))
+	var cells := U.line_cells(start, away, int(spell.leap_back), body)
+	if cells.is_empty():
+		return start - away if Grid.is_walkable(start - away) else start
+	VFX.spawn("dash_dust", Grid.cell_to_world(start), {"dir": -Vector2(away)})
+	U.move_to_cell(body, cells[-1])
+	return start
 
 class Trap extends Node2D:
 	var owner_node: Node = null

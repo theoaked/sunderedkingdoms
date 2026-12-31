@@ -1,6 +1,6 @@
 extends Node
 ## Som do jogo. Usa um gerador aleatório próprio para preservar a sequência de loot.
-const BUSES := {"effects": &"Efeitos", "interface": &"Interface", "ambience": &"Ambiente"}
+const BUSES := {"effects": &"Efeitos", "interface": &"Interface", "ambience": &"Ambiente", "music": &"Música"}
 const DUNGEONS := {
 	"crypt":"crypt", "cave":"cave", "dg_raizes":"roots", "dg_mina":"mine",
 	"dg_catacumbas":"crypt", "dg_forte":"fort", "dg_farol":"lighthouse",
@@ -16,12 +16,12 @@ const SPELLS := {
 	"fire": "fire_bolt fire_form warrior_flame_blade hellhound_form ember_seal cinder_split forge_guard flame_wave sea_of_flames",
 	"wind": "wind_spark whirlwind warrior_charge barbarian_whirl monk_wind_step archer_roll knight_dash barbarian_dash thief_dash meteor ancestral_tornado",
 	"heal": "heal_self great_heal healing_circle renew blessing paladin_consecrate oasis life_tree sanctum radiant_wave garden_of_light solar_pillar",
-	"ward": "holy_arrow arcane_shield mana_shield guardian_aura paladin_divine_shield paladin_devotion_aura dawn_edge star_light",
+	"ward": "holy_arrow arcane_shield mana_shield guardian_aura paladin_divine_shield paladin_devotion_aura dawn_edge star_light tool_lantern",
 	"earth": "ground_slam barbarian_leap paladin_hammer treant_form elder_root_form rupture_ground root_circle shield_quake iron_march earth_rift raging_ground thorn_eruption bramble_grove",
 	"ice": "ice_lance frost_nova archer_frost_arrows frost_slime_form prism_shards",
 	"lightning": "chain_lightning monk_thunder_fists lightning_call storm_totem static_storm thunder_stomp",
 	"roar": "battle_cry barbarian_war_cry barbarian_blood_rage knight_taunt wyrm_form",
-	"metal": "iron_skin knight_shield_wall knight_shield_bash archer_snare_trap thief_caltrops steel_orbit iron_verdict bulwark_field",
+	"metal": "iron_skin knight_shield_wall knight_shield_bash archer_snare_trap thief_caltrops steel_orbit iron_verdict bulwark_field tool_hook",
 	"beast": "wolf_form bear_form summon_bear summon_wolf gargoyle_form boar_form jackal_form snow_hunter pact_hound",
 	"shadow": "thief_vanish assassin_shadow_step assassin_shadow_blade shadow_form summon_spectre raven_form spirit_crows wraith_form grave_archon midnight_veil",
 	"curse": "weakness_curse slowing_hex life_drain mana_theft raise_skeleton ossuary bone_guard red_tithe bone_wave grasping_graves corruption_pool",
@@ -50,6 +50,7 @@ var _spatial: Array[AudioStreamPlayer2D] = []
 var _next_spatial := 0
 var _layers := {}
 var _events := preload("res://scripts/audio/ambient_events.gd").new()
+var music := preload("res://scripts/audio/music.gd").new()
 var _landscape := ""
 var _outdoors := ""
 var _fade := 1.0
@@ -71,6 +72,8 @@ func _ready() -> void:
 	_apply_volume()
 	_events.bus = BUSES.ambience
 	add_child(_events)
+	if playback_enabled:
+		add_child(music)
 	GameOptions.changed.connect(_apply_volume)
 	for sound in SPELLS:
 		for id in SPELLS[sound].split(" "):
@@ -144,6 +147,8 @@ func stop_all() -> void:
 		player.stop()
 	_landscape = ""
 	_outdoors = ""
+	music.stop_all()
+	music.set_process(false)
 
 func quit_game() -> void:
 	if _closing:
@@ -384,6 +389,7 @@ func set_ambience(id: String, outdoors := "") -> void:
 	_outdoors = outdoors
 	_set_room(id)
 	_events.configure(id, outdoors)
+	music.enter(id)
 	_start_layer(id)
 	_start_layer(outdoors)
 

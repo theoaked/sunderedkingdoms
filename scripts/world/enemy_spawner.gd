@@ -108,6 +108,12 @@ var dormant: bool = true
 ## Mob recolhidos por dormência (contador para testes/diagnóstico).
 var recalled_count: int = 0
 
+## Papel no grupo de três (scripts/enemies/squad.gd, que preenche os dois).
+var role := ""
+var team := ""
+## Criatura campeã do meio da masmorra (dungeon_pace.gd).
+var champion := false
+
 var _current: Node = null
 var _timer: Timer
 var _returning: bool = false
@@ -395,6 +401,14 @@ func _spawn(cell: Vector2i) -> void:
 		behavior.name = "BossBehavior"
 		behavior.config = MobDB.get_mob(mob_id)["boss"]
 		_current.add_child(behavior)
+	if champion:
+		_current.ready.connect(_current.make_champion, CONNECT_ONE_SHOT)
+	if not role.is_empty():
+		var squad: Node2D = load("res://scripts/enemies/squad.gd").new()
+		squad.name = "Squad"
+		squad.role = role
+		squad.team = team
+		_current.add_child(squad)
 	_returning = false
 	# Posição antes de entrar na árvore: o mob já nasce centralizado no tile
 	# (o GridMover dele pega o tile livre mais próximo, se este estiver
@@ -435,6 +449,18 @@ func _on_enemy_killed(enemy: Node, _xp: int) -> void:
 		WorldManager.register_boss_kill(mob_id)
 	if _keeps_deadline():
 		WorldManager.schedule_respawn(respawn_key(), _killed_delay)
+
+## Nova tentativa: o mob volta para casa inteiro, sem alvo.
+func reset_fight() -> void:
+	var mob := get_current() as CharacterBody2D
+	if mob == null or not mob.is_in_group("enemy"):
+		return
+	mob.disengage()
+	mob.grid_teleport(global_position)
+	_finish_return(mob)
+	var extra := mob.get_node_or_null("BossBehavior")
+	if extra:
+		extra.reset_fight()
 
 # ------------------------------------------------------------------ leash
 

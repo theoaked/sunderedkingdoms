@@ -124,7 +124,7 @@ func _check_bars() -> void:
 	_check(hud.hp_orb.arc_ratio() < 1.0, "arco de vigor baixa ao gastar")
 	st.add_xp(30)
 	await _wait(1)
-	_check(int(hud.xp_line.value) == st.xp and int(hud.xp_line.max_value) == st.level * 100, "linha de XP = XP (%d / %d)" % [st.xp, st.level * 100])
+	_check(int(hud.xp_line.value) == st.xp and int(hud.xp_line.max_value) == st.xp_to_next_level(), "linha de XP = XP (%d / %d)" % [st.xp, st.xp_to_next_level()])
 	_check(hud.level_label.text == str(st.level), "selo de nível mostra o nível")
 	_check(String(hud.xp_line.tooltip_text).begins_with("Nível %d" % st.level), "tooltip do XP mostra nível e XP")
 	var inv: Node = get_first_node_in_group("player").get_node("Inventory")
@@ -151,7 +151,7 @@ func _check_level_up() -> void:
 	await _wait(1)
 	_check(not hud.talent_seal.visible, "sem pontos = sem selo")
 	var lv0: int = st.level
-	st.add_xp(st.level * 100 - st.xp)  # exatamente 1 nível
+	st.add_xp(st.xp_to_next_level() - st.xp)  # exatamente 1 nível
 	await _wait(3)
 	_check(st.level == lv0 + 1, "subiu 1 nível")
 	_check(ps.points == ps.POINTS_PER_LEVEL, "PerkSystem deu %d pontos por nível (%d)" % [ps.POINTS_PER_LEVEL, ps.points])
@@ -163,9 +163,9 @@ func _check_level_up() -> void:
 	_check(_visible_modal() == "", "nenhuma janela modal aberta (%s)" % _visible_modal())
 	_check(root.gui_get_focus_owner() == null, "level-up não rouba o foco")
 	# 2 níveis de uma vez: o selo soma.
-	st.add_xp(st.level * 100 - st.xp)
+	st.add_xp(st.xp_to_next_level() - st.xp)
 	await _wait(1)
-	st.add_xp(st.level * 100 - st.xp)
+	st.add_xp(st.xp_to_next_level() - st.xp)
 	await _wait(3)
 	_check(ps.points == 3 * ps.POINTS_PER_LEVEL and hud.talent_count.text == str(3 * ps.POINTS_PER_LEVEL), "selo acumula pontos (%s, PerkSystem %d)" % [hud.talent_count.text, ps.points])
 	_check(not paused and _visible_modal() == "", "vários level-ups seguidos sem janela")

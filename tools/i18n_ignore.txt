@@ -112,7 +112,7 @@ World
 [color=%s]◆ %s[/color]
 [color=%s]✓ %s[/color]
 arrow_basic arrow_shot
-arrow_basic arrow_shot triple_shot arrow_rain archer_multishot archer_arrow_rain winter_fan burning_field holy_arrow splinter_arrow
+arrow_basic arrow_shot triple_shot arrow_rain archer_multishot archer_arrow_rain winter_fan burning_field holy_arrow splinter_arrow tool_hook
 barbarian_whirl whirlwind blood_moon steel_orbit blade_circle lotus_kick
 bats fracture bats groan
 battle_cry barbarian_war_cry barbarian_blood_rage knight_taunt wyrm_form
@@ -135,12 +135,12 @@ groan chains fracture groan bats
 groan fracture bats chains groan
 ground_slam barbarian_leap paladin_hammer treant_form elder_root_form rupture_ground root_circle shield_quake iron_march earth_rift raging_ground thorn_eruption bramble_grove
 heal_self great_heal healing_circle renew blessing paladin_consecrate oasis life_tree sanctum radiant_wave garden_of_light solar_pillar
-heal_self great_heal healing_circle renew blessing radiant_wave garden_of_light solar_pillar paladin_hammer sanctum oasis dawn_hammers star_light
-holy_arrow arcane_shield mana_shield guardian_aura paladin_divine_shield paladin_devotion_aura dawn_edge star_light
+heal_self great_heal healing_circle renew blessing radiant_wave garden_of_light solar_pillar paladin_hammer sanctum oasis dawn_hammers star_light tool_lantern
+holy_arrow arcane_shield mana_shield guardian_aura paladin_divine_shield paladin_devotion_aura dawn_edge star_light tool_lantern
 horse forge crowd horse crowd forge
 ice_lance frost_nova archer_frost_arrows frost_slime_form prism_shards
 ice_lance frost_nova prism_shards
-iron_skin knight_shield_wall knight_shield_bash archer_snare_trap thief_caltrops steel_orbit iron_verdict bulwark_field
+iron_skin knight_shield_wall knight_shield_bash archer_snare_trap thief_caltrops steel_orbit iron_verdict bulwark_field tool_hook
 iron_skin knight_shield_wall knight_shield_bash shield_quake iron_march bulwark_field arcane_shield mana_shield guardian_aura paladin_divine_shield paladin_devotion_aura
 magic_bolt arcane_strike spectral_blades spellblade mimic runic_forge astral_well arcane_burst rune_orbit star_shards
 melee_strike warrior_execution warrior_riposte split_edge pilfer_blade steel_gale dagger_fan assassin_backstab assassin_hemorrhage gloom_fangs axe_storm iron_verdict dawn_edge arcane_strike
@@ -172,3 +172,5 @@ Aa
 Control
  (%s → %s)
 %d × %d
+OrdersTile
+EnemySpawner

@@ -151,7 +151,7 @@
 		"name": "Tônico de Pinho",
 		"description": "A resina adocicada alivia as feridas e devolve o fôlego.",
 		"type": "potion", "stack": true, "value": 60, "rarity": "common",
-		"use_effect": { "heal": 35, "stamina": 30 }
+		"use_effect": { "heal": 35, "heal_pct": 0.2, "stamina": 30 }
 	},
 	"tide_elixir": {
 		"name": "Elixir da Maré",
@@ -163,19 +163,19 @@
 		"name": "Orvalho do Deserto",
 		"description": "Os alquimistas colhem uma gota por cacto antes que o sol nasça.",
 		"type": "potion", "stack": true, "value": 115, "rarity": "uncommon",
-		"use_effect": { "heal": 65, "mana": 45 }
+		"use_effect": { "heal": 65, "heal_pct": 0.25, "mana": 45 }
 	},
 	"rime_elixir": {
 		"name": "Sangue de Geada",
 		"description": "Uma infusão de raízes picantes para enfrentar caçadas longas no gelo.",
 		"type": "potion", "stack": true, "value": 135, "rarity": "rare",
-		"use_effect": { "heal": 85, "stamina": 70 }
+		"use_effect": { "heal": 85, "heal_pct": 0.3, "stamina": 70 }
 	},
 	"altar_elixir": {
 		"name": "Tríade Rubra",
 		"description": "Três essências permanecem separadas no frasco até o primeiro gole.",
 		"type": "potion", "stack": true, "value": 190, "rarity": "rare",
-		"use_effect": { "heal": 75, "mana": 65, "stamina": 50 }
+		"use_effect": { "heal": 75, "heal_pct": 0.3, "mana": 65, "stamina": 50 }
 	},
 	"gold_coin": {
 		"name": "Moeda de Ouro",
@@ -278,7 +278,7 @@
 		"type": "potion",
 		"value": 30,
 		"stack": true,
-		"use_effect": { "heal": 25 }
+		"use_effect": { "heal": 25, "heal_pct": 0.15 }
 	},
 	"small_mana_potion": {
 		"name": "Poção de Mana Pequena",
@@ -286,7 +286,7 @@
 		"type": "potion",
 		"value": 30,
 		"stack": true,
-		"use_effect": { "mana": 20 }
+		"use_effect": { "mana": 20, "mana_pct": 0.15 }
 	},
 	"health_potion": {
 		"name": "Poção de Cura",
@@ -294,7 +294,7 @@
 		"type": "potion",
 		"value": 60,
 		"stack": true,
-		"use_effect": { "heal": 60 }
+		"use_effect": { "heal": 60, "heal_pct": 0.3 }
 	},
 	"mana_potion": {
 		"name": "Poção de Mana",
@@ -302,7 +302,7 @@
 		"type": "potion",
 		"value": 60,
 		"stack": true,
-		"use_effect": { "mana": 50 }
+		"use_effect": { "mana": 50, "mana_pct": 0.3 }
 	},
 	"stamina_potion": {
 		"name": "Poção de Vigor",

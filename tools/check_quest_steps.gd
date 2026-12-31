@@ -191,7 +191,7 @@ func _choices() -> void:
 	var inv := player.get_node("Inventory")
 	_expect(inv.has_item("grove_totem", 1) and not inv.has_item("lumber_greataxe", 1), "decisão: recompensa certa")
 	var base: Dictionary = db.reward("ledger_ghost")
-	_expect(int(db.reward("ledger_ghost", "contar").xp) == int(base.xp) + 900, "decisão: extra soma")
+	_expect(int(db.reward("ledger_ghost", "contar").xp) == int(base.xp) + roundi(900 * db.QUEST_XP), "decisão: extra soma")
 
 func _contracts() -> void:
 	log_.deserialize({})

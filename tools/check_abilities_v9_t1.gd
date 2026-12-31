@@ -438,7 +438,7 @@ func _check_strikes() -> void:
 	var hm := await _mob(Vector2(32, 0))
 	_cast("assassin_hemorrhage", hm)
 	await _wait(2)
-	var burn: Node = hm.get_node_or_null("ItemBurn")
+	var burn: Node = hm.get_node_or_null("States")
 	_check(burn != null and String(burn.get("element")) == "blood", "Hemorragia: sangramento no alvo")
 	var h1 := _hp(hm)
 	await _wait_s(1.2)
@@ -546,7 +546,7 @@ func _check_volley_and_traps() -> void:
 	v2.grid_teleport(cal.global_position)
 	_check(v2.global_position == cal.global_position, "Estrepes: mob em cima da armadilha")
 	await _wait(4)
-	var pb: Node = v2.get_node_or_null("ItemBurn")
+	var pb: Node = v2.get_node_or_null("States")
 	_check(_hp(v2) < 100000 and _hp(v3) < 100000 and pb != null and String(pb.get("element")) == "poison", "Estrepes: dano em área + veneno")
 
 # --- encantamentos -----------------------------------------------------------------
@@ -573,7 +573,7 @@ func _check_enchants() -> void:
 		_check(dealt > 100, "%s: acerto com dano extra de %s (%d)" % [sid, el, dealt])
 		match el:
 			"fire", "poison", "shadow", "blood":
-				var burn: Node = e.get_node_or_null("ItemBurn")
+				var burn: Node = e.get_node_or_null("States")
 				_check(burn != null and String(burn.get("element")) == el, "%s: efeito no acerto (%s)" % [sid, el])
 			"ice":
 				_check(float(e.get("_slow_factor")) < 1.0, "%s: lentidão no acerto" % sid)
@@ -595,7 +595,7 @@ func _check_enchants() -> void:
 	# Lâmina Serrilhada (passivo bleed_chance): sangra sem encantamento.
 	_stats().call("add_timed_modifier", {"bleed_chance": 0.5}, 5.0)
 	IE.deal_hit(p, e2, 50)
-	var bb: Node = e2.get_node_or_null("ItemBurn")
+	var bb: Node = e2.get_node_or_null("States")
 	_check(bb != null and String(bb.get("element")) == "blood", "Lâminas Serrilhadas: acerto sangra")
 	IE.force_procs = false
 
@@ -630,7 +630,7 @@ func _check_stealth() -> void:
 	r.set_physics_process(false)
 	r.get_node("Stats").max_hp = 100000
 	r.get_node("Stats").hp = 100000
-	var burn := r.get_node_or_null("ItemBurn")
+	var burn := r.get_node_or_null("States")
 	if burn:
 		burn.queue_free()
 	var h0 := _hp(r)

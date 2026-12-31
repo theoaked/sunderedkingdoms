@@ -40,6 +40,9 @@ entrada em `data/mobs.json`.
    - `rank`: `normal`, `elite` (placa prateada, respawn 60 s) ou `boss`
      (placa dourada, barra de chefe no topo, respawn 600 s).
      Em masmorra, todos voltam só dois dias do jogo depois.
+   - `family`: `beast`, `undead`, `frost`, `flame`, `plant`, `vermin`, `folk` ou `stone`. Decide a fraqueza e a
+     resistência (`FAMILIES` em `scripts/combat/states.gd`). Sem o campo, nenhuma das duas.
+   - `element` e `bleeds` (opcionais): o estado que o golpe dela deixa no jogador.
    - `neutral` (bool, opcional): no mundo aberto o mob só reage depois de
      sofrer dano. Em masmorras é ignorado.
    - `max_hp`, `move_speed` (px/s; ÷ 32 = tiles por segundo — 64 = 2
@@ -121,11 +124,29 @@ Mudar um estilo muda todas as criaturas dele. Para uma só, escreva o bloco inte
 - `heavy`: um a cada `every` golpes marca o chão e tira `power` × `attack_damage` de quem estiver
   nas células, jogador ou aliado. `area`: `cell` (a do alvo), `front` (três à frente, em `depth`
   fileiras), `line` (reta de `depth` células) ou `around` (as oito em volta). Vale onde o corpo está, não o destino do passo.
+- `ground` (dentro de `heavy`): efeito de `data/vfx.json` que marca o chão, usado pelos estilos de criatura grande.
 - `attack_cooldown` conta do início da preparação. Se `windup + recover` for maior, vale a soma.
 - Andar um tile leva 0,23 s: para dar tempo de reagir a pé, use ao menos 0,4 no leve e 0,8 no
   pesado. `check_swing` confere esses mínimos.
 - Criatura com `ranged` ignora `swing`. Os chefes dos finais não o usam: a luta deles tem avisos próprios.
 - Em chefe com `swing`, um segundo atordoamento em 4 s vira só lentidão (`BOSS_STUN_GRACE`).
+
+### Golpe que alcança (`reach`)
+
+Um golpe pesado que sai de longe, contra quem só foge. Cita um estilo do bloco `reach` de `data/swings.json`:
+`"reach": "charge"`. Exige `swing`.
+
+| Estilo | `kind` | O que faz |
+|---|---|---|
+| `charge` | `charge` | corre em linha até o alvo e `past` células além |
+| `ram` | `charge` | o mesmo, mais lento e mais forte, com marca no chão |
+| `pounce` | `pounce` | salta na célula do alvo; pega também as quatro em volta |
+| `roots`, `chain`, `bandage`, `frost_chain`, `ember_chain` | `pull` | cordão reto que arrasta o jogador para perto; só muda a cor (`cord`) |
+
+- `min` e `max`: distância em células. Também precisa de linha de visão e de caber na tela mais fechada (`SCREEN`).
+- `cooldown` é só dele. Entre duas criaturas quaisquer há ao menos `TOGETHER` s, para o bando não investir junto.
+- `miss`: recuperação quando não acerta ninguém, a hora de revidar. `recover` vale quando acerta.
+- Atordoar cancela até no ar, e criatura lenta não começa. `check_reach` confere os três tipos.
 
 ### Efeitos do golpe do mob no jogador
 
@@ -167,6 +188,9 @@ chefe), chame direto o nó: `Ailments.of(player).root(1.5)`.
    - Efeitos visuais automáticos: aura vermelha na fúria (`boss_enrage`),
      portal no chão na invocação (`boss_summon`) e explosão na morte
      (`boss_death`) — qualquer mob com bloco `boss` ganha.
+   - **Golpes próprios**: `PATTERNS` em `scripts/world/boss_patterns.gd` dá dois a cada `enemy_id`. Um golpe novo é uma
+     função `_nome()` que agenda avisos com `_warn` e `_after`, mais o nome e a dica em `TEXTS`. Confira com
+     `check_boss_patterns.gd -- --only=<id>`.
 2. Coloque o spawner do chefe na última sala da dungeon (nome sugerido
    `BossSpawn`), com um [baú](mundo.md#baú-de-recompensa) e um `MapExit` de volta
    por perto.
@@ -207,6 +231,12 @@ chefe), chame direto o nó: `Ailments.of(player).root(1.5)`.
 8. Rode `check_tile_collisions` ([Validações](../testes.md)).
 9. Confira se o spawner caiu na **região** certa (a faixa de level vem
    dela) — ver a próxima receita.
+
+### Grupos de três (`Squad`)
+
+`scripts/enemies/squad.gd` lê os pontos do mapa e reparte trios com protetor, atirador e apoio, sempre do mesmo jeito.
+Vale em masmorras inteiras e nos acampamentos. Para uma criatura nova entrar, acrescente os papéis dela em `CAN`; se ela
+não atira, o elemento em `SHOTS` escolhe o tiro.
 
 ## Região nova (faixa de level)
 

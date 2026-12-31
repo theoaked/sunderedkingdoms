@@ -128,7 +128,7 @@ static func hit(caster: Node, target: Node, dmg: int, element := "", direct := t
 	if v and not element.is_empty():
 		v.call("mark_hit_element", target, element)
 	var ie: Script = load("res://scripts/combat/item_effects.gd")
-	return int(ie.call("deal_hit", caster, target, dmg, {"direct": direct,
+	return int(ie.call("deal_hit", caster, target, dmg, {"direct": direct, "element": element,
 		"impact": element if not element.is_empty() else "arcane"}))
 
 static func color_of(arr: Variant, fallback := Color.WHITE) -> Color:

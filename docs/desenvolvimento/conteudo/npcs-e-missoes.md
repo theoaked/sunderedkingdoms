@@ -95,6 +95,12 @@ de nada em `dialogues.json`. As antigas, de um objetivo só, ficam em
 - Qualquer etapa aceita `text` (objetivo no HUD), `map` (padrão `overworld`),
   `period` (`manha`, `tarde`, `noite`), `limit` (prazo em minutos do jogo) com
   `late` (motivo da falha) e `if` (só para quem tomou a decisão com esse `id`).
+- Etapa `chase`: o fugitivo espera o jogador chegar perto e corre pelo caminho até o destino
+  (`scripts/world/quest_chase.gd`); `ambush` põe criaturas no trajeto. Escapar recomeça a etapa.
+- Etapa de evento `chest` aceita `detail` com o id do baú.
+- `reward.tool` entrega uma ferramenta: `hook`, `lantern` ou `boots` (`scripts/world/tools.gd`).
+- **Regra para missões novas**: no máximo metade das etapas em conversar ou usar. O modelo é
+  `data/quests/ferramentas.json`.
 - `reward.by_choice.<id>` **soma** ouro, XP e itens à recompensa base.
 - `"ending": true` marca uma missão que termina num final. Ela e tudo que `requires`,
   `when` e as etapas `quest` pedem antes formam a história principal (`QuestDB.story_line`): "!" roxo e

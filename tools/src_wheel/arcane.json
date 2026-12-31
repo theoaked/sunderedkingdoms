@@ -264,6 +264,19 @@
 				"col": 3,
 				"row": 5
 			},
+			"mage_arcane_shield": {
+				"name": "Escudo Arcano",
+				"type": "active",
+				"description": "Uma barreira de 16% da sua vida máxima absorve os golpes por 8 s.",
+				"spell": "arcane_shield",
+				"skill": "elemental",
+				"max_rank": 5,
+				"cost": 2,
+				"rank_scaling": {"power_pct": 0.09, "cooldown_pct": -0.03},
+				"min_level": 4,
+				"row": 6,
+				"col": 4
+			},
 			"path_flame_wave": {
 				"name": "Onda Flamejante",
 				"type": "active",

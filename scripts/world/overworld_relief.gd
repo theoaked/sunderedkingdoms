@@ -690,5 +690,11 @@ func _draw_row(row: Node2D) -> void:
 		var size := 48 if _large(prop) else 32
 		row.draw_texture_rect_region(tex, Rect2(p + Vector2((32-size)/2.0, 32-size), Vector2(size, size)), src)
 
+## O objeto da célula saiu do mapa (arbusto queimado).
+func forget(cell: Vector2i) -> void:
+	if _props.erase(cell):
+		for row in _rows:
+			row.queue_redraw()
+
 func _large(prop: String) -> bool:
 	return prop in ["palm_tree", "dead_tree"]

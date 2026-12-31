@@ -110,7 +110,11 @@ func _check_trader(city: String) -> void:
 	_check(npc != null and _g("DialogueDB").has_dialogue(id) and shops.has_shop(id), "%s: comerciante viajante" % city)
 	var local := {}
 	for service in ["armas", "pocoes", "armaduras", "magia"]:
-		for e in shops.get_shop("market_%s_%s" % [service, city]).stock:
+		var shop := "market_%s_%s" % [service, city]
+		# Nem toda cidade tem os quatro ofícios no mercado.
+		if not shops.has_shop(shop):
+			continue
+		for e in shops.get_shop(shop).stock:
 			local[e.item_id] = true
 	var seen := {}
 	for d in 6:

@@ -198,9 +198,10 @@ func _check_dungeon() -> void:
 	await _wait(5)
 	var total := get_nodes_in_group("enemy_spawner").size()
 	_check(total > 0 and _alive() == total, "cripta: %d de %d vivos" % [_alive(), total])
-	_wm.mark_chest_opened("crypt_reward")
 	for sp: Node in get_nodes_in_group("enemy_spawner"):
 		sp.get_current().get_node("Stats").take_damage(999999, _player())
+	# A queda do chefe enche o baú; aberto depois dela, fica aberto.
+	_wm.mark_chest_opened("crypt_reward")
 	Engine.time_scale = 10.0
 	await create_timer(20.0).timeout
 	Engine.time_scale = 1.0

@@ -89,7 +89,7 @@ func _ready() -> void:
 	get_viewport().size_changed.connect(_fit)
 	_fit()
 	_score.stream = SCORE
-	_score.bus = GameAudio.BUSES.ambience
+	_score.bus = GameAudio.BUSES.music
 	add_child(_score)
 	if GameAudio.playback_enabled:
 		_score.play()

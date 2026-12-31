@@ -544,6 +544,7 @@ func _check_curses_heal_defense() -> void:
 	_check(_stats().hp > 10, "Círculo de Cura cura o player")
 	_check(_hp(wolf) > 5, "Círculo de Cura cura o aliado")
 	_stats().hp = 10
+	_stats().mana = _stats().max_mana
 	_caster()._cast_spell("renew")
 	await _wait_s(1.6)
 	_check(_stats().hp >= 14, "Renovar cura ao longo do tempo (%d)" % _stats().hp)

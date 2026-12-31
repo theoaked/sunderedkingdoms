@@ -101,7 +101,8 @@ As lojas iniciais vendem peças comuns. Fora do Bastião aparecem incomuns e rar
 
 São **15 itens únicos**, três por bioma, e cada um só existe uma vez por save. Caem de
 **chefes de nível 60 ou mais** (Cripta Congelada, Caverna do Wyrm Branco, Coração da
-Cratera e Abismo de Cinzas) e de dois baús da cratera. Se o corpo sumir sem você pegar
+Cratera e Abismo de Cinzas) e de dois baús da cratera. **Depois de oito desses chefes sem lendário, o próximo dá
+um**: um aviso conta quantos faltam. Se o corpo sumir sem você pegar
 o item, ele volta ao sorteio.
 
 | Lendário | Bioma | Slot | Bônus | Efeitos |
@@ -130,13 +131,13 @@ o item, ele volta ao sorteio.
 
 | Poção | Efeito | Preço no Bastião |
 |---|---|---|
-| Cura Pequena | +25 de vida | 20 |
-| Mana Pequena | +20 de mana | 20 |
-| Cura | +60 de vida | 50 |
-| Mana | +50 de mana | 50 |
+| Cura Pequena | +25 de vida e 15% da vida máxima | 20 |
+| Mana Pequena | +20 de mana e 15% da mana máxima | 20 |
+| Cura | +60 de vida e 30% da vida máxima | 50 |
+| Mana | +50 de mana e 30% da mana máxima | 50 |
 | Vigor | +60 de vigor | 35 |
 
-Outras poções, vendidas nas lojas regionais, restauram mais de um recurso.
+Outras poções, vendidas nas lojas regionais, restauram mais de um recurso. Todas dividem uma recarga de 9 s.
 
 ### Invisibilidade
 

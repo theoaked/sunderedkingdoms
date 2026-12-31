@@ -9,9 +9,13 @@ extends RefCounted
 ##              "pulse": {...}?, "draw": "totem"|"blade"?, "limit": 1}
 ##
 ## Números finais (aliado em ally.gd):
-##   escala  = skill_mult(skill da magia) × (1 + summon_power)
-##   vida    = hp × (1 + 0,02 × (level − 1)) × escala
-##   dano    = (damage + 0,25 × poder mágico) × escala   (sem fator de nível)
+##   vida    = hp / 100 × HP_SHARE × vida máxima do dono × (1 + summon_power)
+##   dano    = (damage + 0,25 × poder mágico) × skill_mult × (1 + summon_power / 2) × DAMAGE_SCALE
+##
+## ORDEM (`order`, escolhida no menu de talentos e guardada no save):
+##   "attack"  dano inteiro; cada um por si;
+##   "guard"   GUARD_DAMAGE do dano, e o aliado mais perto recebe GUARD_SHARE
+##             de cada golpe que o dono levar (arcane_hooks.gd).
 ## (QA v9: eram 0,10 e 0,06 por nível — somado à skill, que já sobe 1 ponto
 ## por nível, as invocações cresciam ao quadrado e um druida/necromante nv 50
 ## tinha 3–4× o dano de um mago; teto geral 10 → 4 aliados; poder mágico 0,5 → 0,25.)
@@ -24,8 +28,15 @@ extends RefCounted
 const ALLY_SCRIPT := preload("res://scripts/allies/ally.gd")
 const U := preload("res://scripts/abilities/arcane_util.gd")
 const MAX_ALLIES := 4
-const HP_PER_LEVEL := 0.02
-const DAMAGE_PER_LEVEL := 0.0
+const HP_SHARE := 0.32
+const DAMAGE_SCALE := 0.54
+const GUARD_DAMAGE := 0.5
+const GUARD_SHARE := 0.35
+const GUARD_RANGE := 160.0
+const ORDERS := ["attack", "guard"]
+
+static var order := "attack"
+
 const GEAR_SCALE := 0.25
 
 static func cast(caster: Node, spell: Dictionary, stats: Node, _dir: Vector2, target: Vector2) -> void:
@@ -56,10 +67,12 @@ static func cast(caster: Node, spell: Dictionary, stats: Node, _dir: Vector2, ta
 static func build_def(caster: Node, spell: Dictionary, stats: Node) -> Dictionary:
 	var def: Dictionary = spell.get("summon", {}).duplicate(true)
 	var lv := int(stats.get("level")) if stats and stats.get("level") != null else 1
-	var scale := U.skill_mult(stats, U.spell_skill(spell)) * (1.0 + _mod(stats, "summon_power"))
-	def["hp"] = maxi(1, int(round(float(def.get("hp", 50)) * (1.0 + HP_PER_LEVEL * (lv - 1)) * scale)))
+	var power := _mod(stats, "summon_power")
+	var scale := U.skill_mult(stats, U.spell_skill(spell)) * (1.0 + power * 0.5) * DAMAGE_SCALE
+	var owner_hp := float(stats.get("max_hp")) if stats else 100.0
+	def["hp"] = maxi(1, roundi(float(def.get("hp", 50)) / 100.0 * HP_SHARE * owner_hp * (1.0 + power)))
 	var base_dmg := float(def.get("damage", 6)) + GEAR_SCALE * U.magic_power(caster)
-	def["damage"] = maxi(1, int(round(base_dmg * (1.0 + DAMAGE_PER_LEVEL * (lv - 1)) * scale)))
+	def["damage"] = maxi(1, roundi(base_dmg * scale))
 	def["duration"] = float(def.get("duration", 60.0)) * (1.0 + _mod(stats, "summon_duration_pct"))
 	def["defense"] = int(def.get("defense", 0)) + int(_mod(stats, "summon_defense"))
 	if def.has("pulse"):
@@ -90,6 +103,18 @@ static func _enforce_limit(tree: SceneTree, kind: String, keep: int, cap := MAX_
 	while all.size() >= cap:
 		var o: Node = all.pop_front()
 		o.call("dismiss")
+
+## Quem fica na frente do dono: o aliado vivo mais perto, se a ordem é proteger.
+static func guard_of(owner_node: Node2D) -> Node2D:
+	if order != "guard" or owner_node == null:
+		return null
+	var best: Node2D = null
+	for a: Node in owner_node.get_tree().get_nodes_in_group("ally"):
+		if a is Node2D and a.has_method("is_alive") and a.call("is_alive") and not a.get("is_static"):
+			var d := (a as Node2D).global_position.distance_to(owner_node.global_position)
+			if d <= GUARD_RANGE and (best == null or d < best.global_position.distance_to(owner_node.global_position)):
+				best = a
+	return best
 
 ## Dispensa todos os aliados (troca de mapa, morte do player).
 static func dismiss_all(tree: SceneTree) -> void:

@@ -1,0 +1,430 @@
+{
+	"tool_lantern_thief": {
+		"name": "A luz do coveiro",
+		"description": "Alcance o ladrão que levou a lanterna do velho coveiro e tire o guarda-ossos da estrada da cripta.",
+		"giver_npc_id": "guard",
+		"return_to": "Guarda Edmund, Bastião do Carvalho",
+		"requires": "wolf_hunt",
+		"offer": [
+			"O coveiro velho morreu no inverno e deixou uma lanterna que nenhum morto encara. Hoje cedo um rapaz a levou.",
+			"Foi visto a oeste do muro, no caminho da cripta. Corre bem, mas cansa. Traga a lanterna, e ela fica com quem a merecer."
+		],
+		"done": [
+			"Acesa ainda? Então é sua. O coveiro dizia que parede de cripta respira. Encoste a luz numa rachadura e veja se era caduquice."
+		],
+		"steps": [
+			{
+				"type": "chase",
+				"text": "Alcance o ladrão da lanterna",
+				"npc": "folk_runner_solmorto",
+				"name": "Ladrão de túmulos",
+				"cell": [
+					-48,
+					-20
+				],
+				"to": [
+					-96,
+					-50
+				],
+				"ambush": [
+					{
+						"at": 0.45,
+						"mob": "skeleton",
+						"count": 2,
+						"cry": "Ele quebrou um túmulo ao passar!"
+					}
+				],
+				"lines": [
+					"“Pode levar! Ela não me deixa dormir. Fica apontando para as paredes.”"
+				]
+			},
+			{
+				"type": "bounty",
+				"text": "Derrote o que o ladrão acordou",
+				"mob": "skeleton",
+				"name": "Guarda-Ossos",
+				"cell": [
+					-60,
+					-60
+				],
+				"power": 2.4,
+				"guards": {
+					"mob": "skeleton",
+					"count": 2
+				}
+			}
+		],
+		"reward": {
+			"gold": 140,
+			"xp": 420,
+			"tool": "lantern"
+		}
+	},
+	"tool_lantern_wall": {
+		"name": "A parede que respira",
+		"description": "Use a Lanterna do Coveiro na cripta: abra o esconderijo atrás da parede rachada e acalme quem dorme ali.",
+		"giver_npc_id": "guard",
+		"return_to": "Guarda Edmund, Bastião do Carvalho",
+		"requires": "tool_lantern_thief",
+		"offer": [
+			"Pensei no que o coveiro dizia. A cripta tem uma sala que não está no mapa da guarda.",
+			"Procure rachaduras com a lanterna. Se achar as bacias dos antigos, a ordem é a da chuva: água, cobre e, por último, o raio."
+		],
+		"done": [
+			"Então a cripta respira mesmo. Vou parar de contar as paredes à noite. Há rachaduras assim em outras tumbas do reino, pode apostar."
+		],
+		"steps": [
+			{
+				"type": "event",
+				"event": "chest",
+				"detail": "tool_niche_crypt",
+				"map": "crypt",
+				"cell": [
+					57,
+					3
+				],
+				"text": "Abra a parede rachada no fundo da cripta"
+			},
+			{
+				"type": "use",
+				"map": "crypt",
+				"kind": "basin",
+				"verb": "Tocar",
+				"text": "Acorde as bacias na ordem da chuva",
+				"ordered": true,
+				"wrong": "A faísca se apaga. Primeiro molhe, depois o cobre, por último o raio.",
+				"points": [
+					{
+						"cell": [
+							36,
+							17
+						],
+						"label": "Bacia de água",
+						"lines": [
+							"A água sobe sozinha até a borda."
+						]
+					},
+					{
+						"cell": [
+							40,
+							17
+						],
+						"label": "Haste de cobre",
+						"kind": "totem"
+					},
+					{
+						"cell": [
+							44,
+							17
+						],
+						"label": "Pedra do raio",
+						"kind": "rune",
+						"lines": [
+							"O raio corre pela água e alcança todas as bacias de uma vez. Com criaturas molhadas é igual."
+						],
+						"ambush": {
+							"mob": "skeleton",
+							"count": 3,
+							"cry": "Os mortos levaram o choque e levantaram!"
+						}
+					}
+				]
+			},
+			{
+				"type": "kill",
+				"target": "skeleton",
+				"count": 5,
+				"map": "crypt",
+				"also": [
+					"skeleton_warrior"
+				],
+				"text": "Faça os esqueletos dormirem de novo"
+			}
+		],
+		"reward": {
+			"gold": 180,
+			"xp": 560,
+			"items": [
+				{
+					"item_id": "bulwark_bastiao",
+					"count": 1
+				}
+			]
+		}
+	},
+	"tool_hook_boar": {
+		"name": "O gancho do barqueiro",
+		"description": "Recupere o gancho engolido pelo javali e segure a margem do rio enquanto a corda seca.",
+		"giver_npc_id": "musgo_cocheiro",
+		"return_to": "Cocheiro Jacob, Aldeia do Musgo",
+		"requires": "tool_lantern_thief",
+		"offer": [
+			"Antes da ponte havia um barqueiro, meu avô. Ele jogava um gancho no mourão da outra margem e atravessava voando.",
+			"Um javali engoliu o gancho com corda e tudo. Se você o fizer devolver, seque a corda na beira do rio. O cheiro vai chamar bicho."
+		],
+		"done": [
+			"Olhe só, nem enferrujou. Leve. Mourão velho é o que não falta em rio e lago deste reino, e em luta ele puxa qualquer um que não seja grande demais."
+		],
+		"steps": [
+			{
+				"type": "bounty",
+				"text": "Derrote o javali que engoliu o gancho",
+				"mob": "wild_boar",
+				"name": "Engole-Corda",
+				"cell": [
+					128,
+					-148
+				],
+				"power": 2.6,
+				"guards": {
+					"mob": "wild_boar",
+					"count": 2
+				}
+			},
+			{
+				"type": "defend",
+				"text": "Proteja a corda enquanto ela seca",
+				"cell": [
+					146,
+					-146
+				],
+				"radius": 9,
+				"waves": [
+					[
+						{
+							"mob": "wolf",
+							"count": 3
+						}
+					],
+					[
+						{
+							"mob": "wild_boar",
+							"count": 2
+						},
+						{
+							"mob": "wolf",
+							"count": 2
+						}
+					]
+				]
+			}
+		],
+		"reward": {
+			"gold": 260,
+			"xp": 820,
+			"tool": "hook"
+		}
+	},
+	"tool_hook_bank": {
+		"name": "A outra margem",
+		"description": "Atravesse o rio pelo mourão, alcance quem roubava as balsas e recolha o que há na jangada do lago.",
+		"giver_npc_id": "musgo_cocheiro",
+		"return_to": "Cocheiro Jacob, Aldeia do Musgo",
+		"requires": "tool_hook_boar",
+		"offer": [
+			"O mourão do meu avô fica logo ao norte daqui, na beira do rio. Do outro lado mora o sujeito que desamarra as balsas dos outros.",
+			"Ele escondeu tudo numa jangada, num lago ao sul. Sem gancho ninguém chega lá. Por isso ele dorme tão bem."
+		],
+		"done": [
+			"A cara dele deve ter sido uma beleza. Fique com o que achou. Balsa sem dono é de quem alcança."
+		],
+		"steps": [
+			{
+				"type": "visit",
+				"cell": [
+					160,
+					-150
+				],
+				"radius": 3,
+				"text": "Atravesse o rio pelo mourão ao norte da vila"
+			},
+			{
+				"type": "chase",
+				"text": "Alcance o ladrão de balsas",
+				"npc": "folk_grower_fortefrio",
+				"name": "Ladrão de balsas",
+				"cell": [
+					172,
+					-148
+				],
+				"to": [
+					214,
+					-132
+				],
+				"ambush": [
+					{
+						"at": 0.35,
+						"mob": "bandit",
+						"count": 2,
+						"cry": "“Segurem esse aí!”"
+					}
+				],
+				"lines": [
+					"“Está bem, está bem! A jangada fica no lago a leste do Bastião. Ninguém nunca chegou nela.”"
+				]
+			},
+			{
+				"type": "event",
+				"event": "chest",
+				"detail": "tool_raft_1",
+				"cell": [
+					73,
+					-84
+				],
+				"text": "Use o mourão do lago e abra o baú da jangada"
+			}
+		],
+		"reward": {
+			"gold": 320,
+			"xp": 980,
+			"items": [
+				{
+					"item_id": "belt_first_sheaf",
+					"count": 1
+				}
+			]
+		}
+	},
+	"tool_boots_forge": {
+		"name": "Botas para o fim do mundo",
+		"description": "Reúna brasa viva dos cães infernais e derrube o que ronda a forja de Runa.",
+		"giver_npc_id": "borda_runa",
+		"return_to": "Artífice Runa, Borda da Cratera",
+		"offer": [
+			"Sola de cinza prensada com brasa viva. A cinza não queima duas vezes, entende? Quem calçar isso anda onde ninguém anda.",
+			"A brasa viva fica no peito dos cães infernais. E um deles tomou gosto por sola: já comeu dois pares. Sem ele por perto eu termino em uma noite."
+		],
+		"done": [
+			"Prontas. Você tem uns cinco segundos na lava antes de a sola abrir. E, se rolar com elas, o chão pega fogo atrás de você. Isso não é defeito."
+		],
+		"steps": [
+			{
+				"type": "kill",
+				"target": "hellhound",
+				"count": 4,
+				"text": "Tire a brasa dos cães infernais"
+			},
+			{
+				"type": "bounty",
+				"text": "Derrote o cão que come botas",
+				"mob": "hellhound",
+				"name": "Rói-Sola",
+				"cell": [
+					566,
+					-196
+				],
+				"power": 2.4,
+				"guards": {
+					"mob": "hellhound",
+					"count": 2
+				}
+			}
+		],
+		"reward": {
+			"gold": 1900,
+			"xp": 5200,
+			"tool": "boots"
+		}
+	},
+	"tool_boots_lava": {
+		"name": "O que a lava guarda",
+		"description": "Busque o cofre no meio da lava, defenda-o na volta e decida quem fica com o que há dentro.",
+		"giver_npc_id": "borda_runa",
+		"return_to": "Artífice Runa, Borda da Cratera",
+		"requires": "tool_boots_forge",
+		"offer": [
+			"No dia da queda, a ordem dos vigias jogou um cofre na lava para ninguém abrir. Dá para vê-lo da margem, rindo da gente.",
+			"Agora você tem as botas. Traga o que houver dentro. Só não pare no meio do caminho para admirar a vista."
+		],
+		"done": [
+			"Decidido, então. Escute: há mais cofres iguais, um perto do coração da cratera e outros nas covas. Ninguém vai chegar antes de você."
+		],
+		"steps": [
+			{
+				"type": "event",
+				"event": "chest",
+				"detail": "tool_lava_ow_3",
+				"cell": [
+					572,
+					-223
+				],
+				"text": "Alcance o cofre no meio da lava"
+			},
+			{
+				"type": "defend",
+				"text": "Segure a margem até o cofre esfriar",
+				"cell": [
+					572,
+					-216
+				],
+				"radius": 9,
+				"waves": [
+					[
+						{
+							"mob": "ember_bat",
+							"count": 3
+						}
+					],
+					[
+						{
+							"mob": "ash_skeleton",
+							"count": 3
+						},
+						{
+							"mob": "lava_slime",
+							"count": 2
+						}
+					]
+				]
+			},
+			{
+				"type": "choice",
+				"target": "cinzas_otto",
+				"target_name": "Sentinela Otto (Passagem das Cinzas)",
+				"ask": "Mostrar o selo do cofre",
+				"lines": [
+					"Esse selo é dos vigias. Meu mestre jurou que ninguém ia abrir isso. E você abriu, andando.",
+					"Há um mapa de fendas aí dentro. A guarda fecharia todas. Runa forjaria nelas. O que vai ser?"
+				],
+				"options": [
+					{
+						"id": "guarda",
+						"label": "Entregar o mapa à guarda.",
+						"reply": [
+							"Então as fendas se fecham. Menos calor para Runa, mais sono para mim."
+						]
+					},
+					{
+						"id": "runa",
+						"label": "Guardar o mapa para Runa.",
+						"reply": [
+							"Era o que eu temia. Pelo menos vai ser usado por alguém que sabe onde pisa."
+						]
+					}
+				]
+			}
+		],
+		"reward": {
+			"gold": 2100,
+			"xp": 6000,
+			"by_choice": {
+				"guarda": {
+					"items": [
+						{
+							"item_id": "obsidian_helm",
+							"count": 1
+						}
+					]
+				},
+				"runa": {
+					"items": [
+						{
+							"item_id": "craft_cataclysm_belt",
+							"count": 1
+						}
+					]
+				}
+			}
+		}
+	}
+}

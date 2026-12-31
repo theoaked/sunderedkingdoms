@@ -9,7 +9,7 @@ Do menu inicial até a primeira cidade. Para instalar e abrir o jogo, veja o
 |---|---|
 | **Novo jogo** | Mostra a abertura (`Esc` pula) e vai para a criação de personagem. Não apaga partidas salvas |
 | **Carregar** | Lista os personagens salvos, até dez. Também apaga saves |
-| **Áudio** | Volumes de geral, efeitos, menus e ambiente |
+| **Áudio** | Volumes de geral, música, efeitos, menus e ambiente |
 | **Idioma: Português** | Troca para inglês (e **Language: English** volta). Vale para todos os saves e só muda por aqui |
 
 ## Criar o personagem
@@ -126,13 +126,13 @@ Em **Esc → Opções**, valem para todas as partidas:
   - **Resolução**: a do desenho do jogo. **Automática** usa a da tela e é a mais nítida; uma
     menor pesa menos e é ampliada. No modo janela, é também o tamanho da janela. A lista só
     traz as que cabem no seu monitor.
-- **Áudio**: em 0% a categoria fica muda. O jogo tem efeitos e ambientes, sem música.
+- **Áudio**: em 0% a categoria fica muda. A música tem volume próprio: cada lugar tem a sua, que dá vez à de
+  combate ou à de chefe e volta uns segundos depois da luta.
 
 **Recursos de teste** reúne o que mexe no ritmo e nas regras. Só aparece com o modo de
 teste ligado:
 
-- **Multiplicador de XP**: de 5% a 1000%, de 5% em 5%. O padrão é **25%** (100 de XP
-  de combate ou missão rendem 25).
-- **Godmode**, **Revelar todo o mapa**, **Mudar o nome**, ouro, pontos, níveis e lendários.
+- **Multiplicador de XP**: de 5% a 1000%, de 5% em 5%. O padrão é **100%**.
+- **Godmode**, **Revelar todo o mapa**, **Mudar o nome**, ouro, pontos, níveis, lendários e ferramentas.
 
 Veja [Ambiente de desenvolvimento](../desenvolvimento/ambiente.md#modo-de-teste).

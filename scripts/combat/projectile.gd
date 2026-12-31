@@ -37,6 +37,10 @@ var bonus_vs: Dictionary = {}
 ## inimigo devem setar antes do add_child (ex: "enemy_arrow", "dark_bolt").
 var fx_id: String = ""
 var impact_sound := ""
+## Recurso do ataque básico que o disparou ("" = técnica). Ver Rhythm.
+var basic := ""
+## Elemento e peso da magia (States.spell_hit).
+var info := {}
 ## Efeitos visuais (campo `vfx` da magia: `trail`, `impact`). Vazio = usa o
 ## padrão do `fx_id` em data/vfx.json → `projectiles` (projéteis de mob).
 var vfx: Dictionary = {}
@@ -122,7 +126,8 @@ func _on_body_entered(body: Node) -> void:
 		if not hostile:
 			VFX.mark_hit_crit(body, crit)
 			# v7: dano elemental / efeitos on_hit dos itens do atirador.
-			ItemEffects.deal_hit(src, body, final_damage, {"crit": crit,
+			ItemEffects.deal_hit(src, body, final_damage, {"crit": crit, "basic": not basic.is_empty(), "resource": basic,
+				"element": info.get("element", ""), "heavy": info.get("heavy", false),
 				"impact": impact_sound if not impact_sound.is_empty() else fx_id})
 		elif src is Enemy:
 			(src as Enemy).strike(body, final_damage)

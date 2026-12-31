@@ -1,7 +1,10 @@
 extends CanvasLayer
 ## Tela de morte: quem derrubou o jogador, os últimos golpes, onde e quando
-## foi e o que ele fez desde o último renascimento. Um botão só: reviver no
-## assentamento conhecido mais próximo (scripts/world/respawn.gd).
+## foi e o que ele fez desde o último renascimento. Reviver leva ao
+## assentamento conhecido mais próximo (scripts/world/respawn.gd); com um altar
+## de masmorra aceso, "Tentar de novo" volta para ele (dungeon_pace.gd).
+## Caindo diante de um chefe, mostra a vida que faltava e a melhor tentativa,
+## guardada na flag BEST + id. Uma tecla durante a queda pula a animação.
 ##
 ## Criada pelo player (`_spawn_ui`), grupo "death_screen". `open()` pausa o
 ## jogo, mostra a queda por um instante e então a página. Testes:
@@ -13,7 +16,13 @@ extends CanvasLayer
 ## Carregar outra partida com a tela aberta fecha a tela e solta a pausa.
 
 const TITLE_FONT := preload("res://assets/ui/fonts/Jacquard24-Regular.ttf")
+const DungeonPace := preload("res://scripts/world/dungeon_pace.gd")
 const HITS := 5
+const BEST := "melhor_tentativa_"
+## Até onde o chefe conta como a luta em que se caiu (px).
+const BOSS_RANGE := 760.0
+## Pular a queda só depois disto: quem estava batendo não pula sem querer.
+const SKIP_AFTER := 0.3
 const FALL_TIME := 1.0
 const SHOW_TIME := 0.45
 static var SHOTS := Lang.dict({"enemy_arrow": "Flecha", "dark_bolt": "Projétil sombrio", "fire_bolt": "Projétil de fogo", "ice_lance": "Lança de gelo"})
@@ -39,6 +48,8 @@ var hits: Array = []
 ## Resumo mostrado (montado no `open`).
 var summary: Dictionary = {}
 var button: Button
+## "Tentar de novo" (null = sem altar aceso).
+var retry_button: Button
 
 var _stats: Stats
 var _hp := 0
@@ -47,6 +58,7 @@ var _shade := ColorRect.new()
 var _page := CenterContainer.new()
 var _tween: Tween
 var _busy := false
+var _opened_at := 0
 
 func _ready() -> void:
 	add_to_group("death_screen")
@@ -120,6 +132,7 @@ func open() -> void:
 	summary = _build_summary()
 	_build_page()
 	_busy = true
+	_opened_at = Time.get_ticks_msec()
 	_page.modulate.a = 0.0
 	_set_fade(0.0)
 	show()
@@ -140,7 +153,33 @@ func open() -> void:
 func _enable() -> void:
 	_busy = false
 	button.disabled = false
-	button.grab_focus()
+	if retry_button:
+		retry_button.disabled = false
+		retry_button.grab_focus()
+	else:
+		button.grab_focus()
+
+## Termina a queda na hora.
+func skip() -> void:
+	if visible and _busy and _tween and _tween.is_running() and Time.get_ticks_msec() - _opened_at > SKIP_AFTER * 1000.0:
+		_tween.custom_step(10.0)
+
+## O chefe que o jogador enfrentava: {id, name, left (% da vida), best, record}.
+func _boss_try() -> Dictionary:
+	var player := _stats.get_parent() as Node2D
+	var found: Node2D = null
+	for e: Node in get_tree().get_nodes_in_group("enemy"):
+		if e.get("rank") == "boss" and e.get("_engaged") and e.global_position.distance_to(player.global_position) <= BOSS_RANGE:
+			if found == null or e.global_position.distance_to(player.global_position) < found.global_position.distance_to(player.global_position):
+				found = e
+	if found == null:
+		return {}
+	var left := clampi(ceili(100.0 * found.stats.hp / maxf(1.0, found.stats.max_hp)), 1, 100)
+	var flag := BEST + String(found.enemy_id)
+	var before := int(GameState.get_flag(flag, 101))
+	if left < before:
+		GameState.set_flag(flag, left)
+	return {"id": found.enemy_id, "name": String(MobDB.get_mob(found.enemy_id).get("name", "")), "left": left, "best": mini(left, before), "record": left < before and before <= 100}
 
 func _set_fade(k: float) -> void:
 	(_shade.material as ShaderMaterial).set_shader_parameter("k", k)
@@ -176,6 +215,8 @@ func _build_summary() -> Dictionary:
 		"xp": maxi(0, _stats.total_xp() - int(life.xp)) if int(life.xp) >= 0 else 0,
 		"kills": int(life.kills),
 		"dest": Respawn.nearest(map_id, cell),
+		"boss": _boss_try(),
+		"altar": _altar() != null,
 	}
 
 # ------------------------------------------------------------------ fechar
@@ -188,6 +229,19 @@ func revive() -> bool:
 	var player := _stats.get_parent() as Node2D
 	close()
 	Respawn.go(player, dest)
+	return true
+
+func _altar() -> Node2D:
+	var pace := DungeonPace.here(get_tree())
+	return pace.lit if pace else null
+
+## Renasce no altar aceso, na mesma masmorra. false = não dá.
+func retry() -> bool:
+	if not visible or _altar() == null:
+		return false
+	var player := _stats.get_parent() as Node2D
+	close()
+	DungeonPace.here(get_tree()).retry(player)
 	return true
 
 ## Fecha sem renascer (outra partida carregada).
@@ -208,15 +262,27 @@ func close() -> void:
 func _on_revive_pressed() -> void:
 	if _busy:
 		return
+	_leave(revive)
+
+func _on_retry_pressed() -> void:
+	if not _busy:
+		_leave(retry)
+
+func _leave(how: Callable) -> void:
 	_busy = true
 	button.disabled = true
-	WorldManager.fade_through(revive)
+	if retry_button:
+		retry_button.disabled = true
+	WorldManager.fade_through(how)
 
 ## Só o botão fecha a tela: Esc, atalhos e cliques fora não passam adiante.
 func _unhandled_input(event: InputEvent) -> void:
 	if not visible:
 		return
 	get_viewport().set_input_as_handled()
+	if _busy and event.is_pressed() and not event.is_echo() and (event is InputEventKey or event is InputEventMouseButton or event is InputEventJoypadButton):
+		skip()
+		return
 	if not _busy and event.is_action_pressed("ui_accept") and not button.has_focus():
 		button.grab_focus()
 
@@ -233,6 +299,13 @@ func _build_page() -> void:
 	title.add_theme_font_override("font", TITLE_FONT)
 	title.add_theme_constant_override("outline_size", 10)
 	_text(box, _killer_line(), 28, IVORY).add_theme_constant_override("outline_size", 6)
+	retry_button = null
+	if not summary.boss.is_empty():
+		_build_almost(box)
+	if summary.altar:
+		retry_button = _big_button(Lang.t("Tentar de novo no altar"))
+		retry_button.pressed.connect(_on_retry_pressed)
+		box.add_child(retry_button)
 	var panel := PanelContainer.new()
 	box.add_child(panel)
 	var margin := MarginContainer.new()
@@ -248,19 +321,48 @@ func _build_page() -> void:
 	rule.custom_minimum_size.x = 2
 	columns.add_child(rule)
 	_build_life(_column(columns, Lang.t("Esta jornada"), 330))
-	button = Button.new()
-	button.text = Lang.t("Reviver em %s") % summary.dest.name
-	button.custom_minimum_size = Vector2(420, 54)
-	button.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
-	button.add_theme_font_size_override("font_size", 28)
-	button.disabled = true
+	button = _big_button(Lang.t("Reviver em %s") % summary.dest.name)
 	button.pressed.connect(_on_revive_pressed)
-	# As setas não têm para onde ir: o foco fica no botão.
-	for side in 4:
-		button.set_focus_neighbor(side, ^".")
-	button.focus_next = ^"."
-	button.focus_previous = ^"."
 	box.add_child(button)
+	if retry_button:
+		for pair in [[button, retry_button], [retry_button, button]]:
+			var to: NodePath = pair[0].get_path_to(pair[1])
+			pair[0].focus_next = to
+			pair[0].focus_previous = to
+			pair[0].focus_neighbor_top = to
+			pair[0].focus_neighbor_bottom = to
+
+## Botão da página. As setas não têm para onde ir: o foco fica nele.
+func _big_button(text: String) -> Button:
+	var b := Button.new()
+	b.text = text
+	b.custom_minimum_size = Vector2(420, 54)
+	b.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	b.add_theme_font_size_override("font_size", 28)
+	b.disabled = true
+	for side in 4:
+		b.set_focus_neighbor(side, ^".")
+	b.focus_next = ^"."
+	b.focus_previous = ^"."
+	return b
+
+## A vida que faltava ao chefe, com a marca da melhor tentativa.
+func _build_almost(box: Control) -> void:
+	var t: Dictionary = summary.boss
+	_text(box, Lang.t("%s: faltavam %d%% da vida") % [t.name, t.left], 26, GOLD).add_theme_constant_override("outline_size", 6)
+	var bar := Control.new()
+	bar.custom_minimum_size = Vector2(420, 20)
+	bar.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	bar.draw.connect(func() -> void:
+		var r := Rect2(Vector2.ZERO, bar.size)
+		bar.draw_rect(r, Color("1c0d08"))
+		bar.draw_rect(Rect2(3, 3, (r.size.x - 6) * t.left / 100.0, r.size.y - 6), Color("b3261e"))
+		var x := 3.0 + (r.size.x - 6.0) * int(t.best) / 100.0
+		bar.draw_rect(Rect2(x - 1.5, 0, 3, r.size.y), GOLD)
+		bar.draw_rect(r, Color("7a5a2e"), false, 2.0))
+	box.add_child(bar)
+	var note := Lang.t("Sua melhor tentativa até agora!") if t.record else Lang.t("Melhor tentativa: faltavam %d%%") % t.best
+	_text(box, note, 18, IVORY).add_theme_constant_override("outline_size", 5)
 
 func _killer_line() -> String:
 	var k: Dictionary = summary.killer

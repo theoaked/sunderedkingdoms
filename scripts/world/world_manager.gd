@@ -73,6 +73,9 @@ const TileStreamer := preload("res://scripts/world/tile_streamer.gd")
 ## Mapas cuja PackedScene fica em memória (carga pesada, volta frequente).
 const KEEP_SCENES: Array[String] = ["overworld"]
 
+## O jogador sai do mapa andando ou viajando (carregar partida não conta).
+signal leaving_map
+
 var current_map_id: String = DEFAULT_MAP
 ## chest_id -> true
 var opened_chests: Dictionary = {}
@@ -234,6 +237,8 @@ func _swap_map(map_id: String, spawn_point_name: String, force: bool = false) ->
 	var old := main.get_node_or_null("World")
 	var same_map: bool = old != null and old.get("map_id") == map_id and not force
 	if not same_map:
+		if old and not force:
+			leaving_map.emit()
 		_clear_loose_nodes(main, old)
 		var index: int = old.get_index() if old else 0
 		if old:
@@ -500,6 +505,15 @@ func register_boss_kill(mob_id: String) -> void:
 	var mob_name := String(MobDB.get_mob(mob_id).get("name", mob_id))
 	EventBus.toast_requested.emit(Lang.t("Chefe derrotado: %s!") % mob_name)
 	EventBus.boss_defeated.emit(mob_id, current_map_id)
+	_refill_boss_chest(current_map_id + "_reward")
+
+## O chefe caiu de novo: o baú volta com as peças que ficaram.
+func _refill_boss_chest(chest_id: String) -> void:
+	if not is_chest_opened(chest_id) or not _chests.has(chest_id) or load("res://scripts/world/boss_reward.gd").left(chest_id).is_empty():
+		return
+	opened_chests.erase(chest_id)
+	get_tree().call_group("chest", "_refresh_look")
+	EventBus.toast_requested.emit(Lang.t("O baú do chefe tem uma peça para você outra vez."))
 
 func boss_kills(mob_id: String) -> int:
 	return int(bosses_defeated.get(mob_id, 0))

@@ -1,8 +1,8 @@
 # Fontes dos sons
 
 Todo efeito e ambiente do jogo sai de gravações reais em **CC0** ou **domínio público**. Nenhuma pede crédito;
-a lista existe para provar a origem e permitir refazer os arquivos. A única exceção é a trilha do prólogo
-(`assets/intro/travessia.ogg`), que não faz parte desta lista.
+a lista existe para provar a origem e permitir refazer os arquivos. As exceções são a trilha do prólogo
+(`assets/intro/travessia.ogg`), que não faz parte desta lista, e a [música](#música).
 
 As receitas (quais gravações entram em cada som) estão em `tools/build_sounds.py` e `tools/build_ambience.py`.
 O endereço de cada gravação está em `tools/sound_sources.json`.
@@ -147,3 +147,10 @@ Nem tudo tem gravação do objeto real. Quando não achei, usei outro som real n
 | Relâmpago mágico | Trovão real e chiado de fogos |
 | Bigorna | Metal percutido e martelo em madeira |
 | Magias | Sinos, vidro, pratos, sussurros e trovão |
+
+## Música
+
+As nove faixas de `assets/audio/music/` são composições próprias, escritas em notas em
+`tools/build_music.py` e tocadas com gravações da
+[VSCO 2: Community Edition](https://github.com/sgossner/VSCO-2-CE), da Versilian Studios (**CC0 1.0**).
+Não pedem crédito. Para refazer uma: `python -X utf8 tools/build_music.py --samples <pasta> --only boss`.
