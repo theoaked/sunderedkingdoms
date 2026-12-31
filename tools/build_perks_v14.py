@@ -31,7 +31,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-OUT = {"physical": ROOT / "data/perks/physical.json", "arcane": ROOT / "data/perks/arcane.json"}
+OUT = {"physical": ROOT / "tools/src_wheel/physical.json", "arcane": ROOT / "tools/src_wheel/arcane.json"}
 ## Snapshot das árvores da v13 (gerado na 1ª execução; versionado).
 SRC_V13 = ROOT / "tools/src_v14/perks_v13.json"
 

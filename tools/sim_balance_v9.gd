@@ -1,5 +1,5 @@
 extends SceneTree
-## Simulação de balanceamento da v9 (personagem sem classe + árvore livre).
+## Simulação de balanceamento da v9 (personagem sem classe + roda de talentos).
 ## Não é checagem de regressão "exata": modela builds do sistema novo e
 ## imprime, por pool de mobs (data/world_layout.json → biome_mobs) e pelos
 ## chefes das dungeons, quanto tempo cada build leva para matar e para
@@ -20,9 +20,8 @@ extends SceneTree
 ##
 ## BUILDS: perfil do arquétipo na criação (10 pontos, data/archetypes.json) +
 ## 1 ponto de skill por nível nas skills `levels` da build (proporção) +
-## pontos de árvore (v14: PerkSystem.earned_points = 2 por nível) comprados
-## nos ramos `branches` (respeita requires/min_level/max_rank/portões; ver
-## `_buy_tree`). Habilidades usadas = os ativos comprados que estão em
+## pontos de talento (PerkSystem.earned_points = 2 por nível) gastos na roda, da
+## origem `arch` atrás de `goals` (com as regras do jogo; ver `_buy_wheel`). Habilidades usadas = os ativos comprados que estão em
 ## `rotation` (até 5, como a barra), com o rank deles aplicado (`_spell`).
 ##
 ## Modelo por segundo (números saem das MESMAS fórmulas do jogo: Stats real
@@ -54,33 +53,34 @@ const GEAR := {
 ## "punch" = Soco, punhos sem a arma — ver _punch).
 const BUILDS := {
 	"barbaro": {"arch": "barbarian", "levels": {"heavy": 3, "defense": 1}, "gear": "heavy", "basic": "melee", "weapon_skill": "heavy",
-		"branches": ["barbarian", "warrior", "knight"],
+		"goals": ["barbarian_war_cry", "barbarian_leap", "barbarian_n1", "barbarian_whirl", "f15_top", "warrior_execution", "p0_n1", "barbarian_blood_rage", "d3_n1", "heart"],
 		"rotation": ["barbarian_whirl", "barbarian_leap", "warrior_execution", "barbarian_war_cry", "barbarian_blood_rage"]},
 	"cavaleiro": {"arch": "knight", "levels": {"defense": 1, "blades": 1}, "gear": "heavy", "basic": "melee", "weapon_skill": "blades",
-		"branches": ["knight", "warrior", "paladin"],
+		"goals": ["knight_taunt", "knight_shield_bash", "knight_n1", "warrior_riposte", "f0_top", "knight_shield_wall", "warrior_execution", "p0_n2", "d0_n1", "heart"],
 		"rotation": ["knight_shield_bash", "knight_taunt", "warrior_execution", "warrior_riposte", "knight_shield_wall"]},
 	"assassino": {"arch": "assassin", "levels": {"blades": 1, "stealth": 1}, "gear": "light", "basic": "melee", "weapon_skill": "blades",
-		"branches": ["assassin", "thief"],
+		"goals": ["assassin_backstab", "assassin_n1", "assassin_shadow_blade", "assassin_hemorrhage", "f11_top", "thief_vanish", "thief_poison_blade", "p6_n1", "blood_moon", "heart"],
 		"rotation": ["assassin_backstab", "assassin_hemorrhage", "assassin_shadow_blade", "thief_poison_blade", "thief_vanish"]},
 	"monge": {"arch": "monk", "levels": {"unarmed": 3, "defense": 1}, "gear": "light", "basic": "punch", "weapon_skill": "unarmed",
-		"branches": ["monk", "warrior"],
-		"rotation": ["monk_flurry", "monk_thunder_fists", "monk_counter_palm", "warrior_charge"]},
+		"goals": ["monk_flurry", "monk_n1", "monk_thunder_fists", "f13_top", "warrior_riposte", "lotus_kick", "p7_n1", "d3_n1", "heart"],
+		"rotation": ["monk_flurry", "monk_thunder_fists", "warrior_riposte", "lotus_kick"]},
 	"arqueiro": {"arch": "archer", "levels": {"archery": 1}, "gear": "light", "basic": "arrow_basic", "weapon_skill": "archery",
-		"branches": ["archer", "thief"],
+		"goals": ["archer_multishot", "archer_arrow_rain", "archer_n1", "archer_n2", "archer_frost_arrows", "archer_snare_trap", "f12_top", "p6_n1", "d3_n2", "heart"],
 		"rotation": ["archer_multishot", "archer_arrow_rain", "archer_frost_arrows", "archer_snare_trap"]},
 	"mago": {"arch": "mage", "levels": {"elemental": 1}, "gear": "caster", "basic": "wind_spark",
-		"branches": ["mage", "sorcerer", "battlemage"],
+		"goals": ["fire_bolt", "mage_n1", "chain_lightning", "mana_shield", "f8_top", "f9_top", "p5_n1", "meteor", "cataclysm", "d2_n1", "heart"],
 		"rotation": ["fire_bolt", "meteor", "chain_lightning", "cataclysm", "mana_shield"]},
 	"necromante": {"arch": "necromancer", "levels": {"shadow": 1}, "gear": "caster", "basic": "wind_spark",
-		"branches": ["necromancer", "warlock"],
-		"rotation": ["raise_skeleton", "summon_spectre", "life_drain", "weakness_curse", "mana_theft"]},
+		"goals": ["raise_skeleton", "necromancer_n1", "weakness_curse", "summon_spectre", "life_drain", "f5_top", "f6_top", "p3_n1", "grave_archon", "d1_n1", "heart"],
+		"rotation": ["raise_skeleton", "summon_spectre", "life_drain", "weakness_curse", "grave_archon"]},
 	"druida": {"arch": "druid", "levels": {"nature": 1}, "gear": "caster", "basic": "wind_spark",
-		"branches": ["druid", "shaman"],
+		"goals": ["summon_wolf", "druid_n1", "lightning_call", "storm_totem", "f4_top", "spirit_crows", "summon_bear", "p2_n1", "d1_n1", "heart"],
 		"rotation": ["summon_wolf", "summon_bear", "lightning_call", "storm_totem", "spirit_crows"]},
 	"curandeiro": {"arch": "healer", "levels": {"holy": 1}, "gear": "caster", "basic": "wind_spark",
-		"branches": ["healer", "paladin"],
+		"goals": ["healing_circle", "paladin_hammer", "healer_n1", "renew", "guardian_aura", "paladin_consecrate", "f2_top", "p1_n1", "d0_n2", "heart"],
 		"rotation": ["paladin_hammer", "healing_circle", "renew", "guardian_aura", "paladin_consecrate"]},
 }
+const MAX_LEVEL := 100
 const LEVELS := [5, 15, 30, 50, 70, 90]
 ## Limites (sanidade): margem média das lutas de mesmo nível (fora do
 ## cataclismo): 1×1 abaixo de MIN = build inútil; contra bando de 3 acima de
@@ -100,6 +100,8 @@ const GOAL_BASIC := 0.5
 const GOAL_KILL := [3.0, 6.0]
 
 var _started := false
+## Compras de `_buy_wheel`, na ordem.
+var _order: Array[String] = []
 var _E: Script
 var _S: Script
 ## v14: scripts/combat/punch.gd (Soco e "base do monge").
@@ -369,28 +371,29 @@ func _area_report() -> void:
 	for lv: int in AREA_LEVELS:
 		var rate := {}
 		var best := {}
-		for tree: String in _perks.all_tree_ids():
-			for pid: String in _perks.get_nodes(tree):
-				var sid := String(_perks.get_perk(pid).get("spell", ""))
-				if sid.is_empty() or rate.has(sid):
-					continue
-				var sp: Dictionary = _spells.get_spell(sid)
-				var script := String(sp.get("script", "")).get_file()
-				var wide := script in ["area_burst.gd", "ground_zone.gd", "sigil.gd", "volley.gd"] or String(sp.get("type", "")) == "area" \
-					or String(sp.get("mode", "")) in ["spin", "aim_area", "leap"]
-				if not wide or (int(sp.get("damage", 0)) <= 0 and not sp.get("punch_base", false)):
-					continue
-				var st: Node = _S.new()
-				st.level = lv
-				st.set_skills({String(sp.skill): mini(int(_S.SKILL_CAP), 10 + lv)}, 0)
-				var g := _gear("caster" if String(sp.get("skill_track", "")) == "magic" else "heavy" if String(sp.skill) in ["blades", "defense", "heavy"] else "light", lv)
-				st.defense = int(g[3])
-				var dmg := _area_damage(st, sp, int(g[1]), int(g[2]))
-				st.free()
-				rate[sid] = [dmg, dmg / (float(sp.cooldown) + CAST_TIME), dmg / float(sp.cost)]
-				if not fresh.has(sid) and rate[sid][1] > float(best.get(sp.skill, [0.0])[0]):
-					best[sp.skill] = [rate[sid][1], sid]
+		for sid: String in _spells.all_ids():
+			var sp: Dictionary = _spells.get_spell(sid)
+			if not sp.has("skill") or not sp.has("cooldown") or sp.get("basic", false):
+				continue
+			var script := String(sp.get("script", "")).get_file()
+			var wide := script in ["area_burst.gd", "ground_zone.gd", "sigil.gd", "volley.gd"] or String(sp.get("type", "")) == "area" \
+				or String(sp.get("mode", "")) in ["spin", "aim_area", "leap"]
+			if not wide or (int(sp.get("damage", 0)) <= 0 and not sp.get("punch_base", false)):
+				continue
+			var st: Node = _S.new()
+			st.level = lv
+			st.set_skills({String(sp.skill): mini(int(_S.SKILL_CAP), 10 + lv)}, 0)
+			var g := _gear("caster" if String(sp.get("skill_track", "")) == "magic" else "heavy" if String(sp.skill) in ["blades", "defense", "heavy"] else "light", lv)
+			st.defense = int(g[3])
+			var dmg := _area_damage(st, sp, int(g[1]), int(g[2]))
+			st.free()
+			rate[sid] = [dmg, dmg / (float(sp.cooldown) + CAST_TIME), dmg / float(sp.cost)]
+			if not fresh.has(sid) and rate[sid][1] > float(best.get(sp.skill, [0.0])[0]):
+				best[sp.skill] = [rate[sid][1], sid]
 		for sid in fresh:
+			# As que se uniram a outra não estão mais na roda.
+			if _perks.spell_perk(sid).is_empty():
+				continue
 			var r: Array = rate[sid]
 			var top: Array = best.get(fresh[sid].skill, [0.0, "-"])
 			print("| %s | %d | %.0f | %.1f | %.1f | %s %.1f (%.2f×) |" % [sid, lv, r[0], r[1], r[2], top[1], top[0], r[1] / maxf(.1, top[0])])
@@ -427,18 +430,17 @@ func _make(b: String, lv: int) -> Dictionary:
 	var base: Dictionary = _db.base_def()
 	st.level = lv
 	st.set_skills(skills, 0)
-	# Árvore: compra em sequência nos ramos da build. v14: 2 pontos por nível
-	# (PerkSystem.earned_points), portões por ramo e ativas até rank 5.
-	var key := "%s %d" % [b, lv]
-	if not _bought.has(key):
-		_bought[key] = _buy_tree(def["branches"], _perks.earned_points(lv), lv)
-	var ranks: Dictionary = _bought[key]
-	var mods := {}
-	for pid: String in ranks:
-		var eff: Dictionary = _perks.get_perk(pid).get("effects", {})
-		for k in eff:
-			mods[k] = float(mods.get(k, 0.0)) + float(eff[k]) * int(ranks[pid])
-	st.set_modifiers(mods)
+	if not _bought.has(b):
+		_bought[b] = _buy_wheel(def, _perks.earned_points(MAX_LEVEL))
+	var ranks := {_perks.start_of(def.arch): 1}
+	var left: int = _perks.earned_points(lv)
+	for pid: String in _bought[b]:
+		left -= _perks.perk_cost(pid)
+		if left < 0:
+			break
+		ranks[pid] = int(ranks.get(pid, 0)) + 1
+	_perks.ranks = ranks
+	st.set_modifiers(_perks.compute_modifiers())
 	st.apply_class_stats(base["stats"], base.get("stats_per_level", {}))
 	var g := _gear(String(def["gear"]), lv)
 	st.defense = int(g[3])
@@ -449,71 +451,53 @@ func _make(b: String, lv: int) -> Dictionary:
 			active.append(sp)
 	return {"st": st, "active": active, "ranks": ranks, "atk": int(g[1]), "mp": int(g[2])}
 
-## v14: um rank por ramo por volta (como um jogador que alterna ramos). Em
-## cada ramo: primeiro abre um nó novo (o de menor linha — avança no tronco
-## e nas folhas); sem nó novo comprável (portão/requisito), aprofunda o nó de
-## menor rank relativo (rank/max). Respeita requires, min_level, max_rank,
-## custo por rank e os portões (pontos gastos no ramo).
-func _buy_tree(branches: Array, points: int, lv: int) -> Dictionary:
-	var ranks := {}
-	var spent := {}
-	var left := points
-	var progress := true
-	# O 1º ramo é o principal: com N ramos, ele recebe N ranks por volta, o
-	# 2º N−1… (com 2 pontos por nível e portões, espalhar igual entre 3
-	# ramos deixa todos rasos — um jogador de verdade foca o principal).
-	var order: Array[String] = []
-	for i in branches.size():
-		for k in branches.size() - i:
-			order.append(String(branches[i]))
-	while left > 0 and progress:
-		progress = false
-		for tree: String in order:
-			var best := ""
-			var best_key := 1e9
-			for pid: String in _perks.get_nodes(tree):
-				var n: Dictionary = _perks.get_perk(pid)
-				var r := int(ranks.get(pid, 0))
-				var mr := int(n.get("max_rank", 1))
-				if r >= mr or lv < int(n.get("min_level", 0)):
-					continue
-				var ok := true
-				for req in n.get("requires", []):
-					if int(ranks.get(String(req), 0)) < 1:
-						ok = false
-				var cost := int(n.get("cost", 1))
-				var gate: Dictionary = _perks.gate_for_row(tree, int(n.get("row", 0))) if _perks.has_method("gate_for_row") else {}
-				if int(spent.get(tree, 0)) < int(gate.get("points", 0)):
-					ok = false
-				if not ok or cost > left:
-					continue
-				# Folhas (bordas, col 0/4) ficam para depois do tronco próximo.
-				var row := float(int(n.get("row", 0))) + (4.0 if int(n.get("col", 2)) in [0, 4] else 0.0)
-				var key := row if r == 0 else 1000.0 + float(r) / mr * 100.0 + row * 0.01
-				if key < best_key:
-					best_key = key
-					best = pid
-			if not best.is_empty():
-				var c := int(_perks.get_perk(best).get("cost", 1))
-				ranks[best] = int(ranks.get(best, 0)) + 1
-				spent[tree] = int(spent.get(tree, 0)) + c
-				left -= c
-				progress = true
-			if left <= 0:
-				break
-	return ranks
+## A ordem de compra de um jogador com um plano: vai de meta em meta pelo caminho
+## mais barato, sobe os ranks da rotação no meio e, com o anel fechado ou sem
+## metas, compra ranks e depois os vizinhos que servem às skills dele.
+func _buy_wheel(def: Dictionary, points: int) -> Array[String]:
+	_order = []
+	_perks.ranks = {_perks.start_of(def.arch): 1}
+	_perks.points = points
+	var done := 0
+	for goal: String in def.goals:
+		while _perks.get_rank(goal) == 0:
+			_perks._routes.clear()
+			var next: String = _perks.path_to(goal)[0]
+			if not _take(next) and not _fill(def):
+				return _order
+		done += 1
+		for sid: String in def.rotation:
+			while _perks.spell_rank(sid) > 0 and _perks.spell_rank(sid) < mini(5, 1 + done / 2) and _take(_perks.spell_perk(sid)):
+				pass
+	while _fill(def):
+		pass
+	return _order
 
-## v14: a magia como a build a lança — com o rank da ativa que a concede
-## (PerkSystem.scale_spell/rank_mods_for, as mesmas do SpellCaster).
+func _take(pid: String) -> bool:
+	if not _perks.can_buy(pid):
+		return false
+	_perks.points -= _perks.perk_cost(pid)
+	_perks.ranks[pid] = _perks.get_rank(pid) + 1
+	_order.append(pid)
+	return true
+
+func _fill(def: Dictionary) -> bool:
+	for sid: String in def.rotation:
+		if _perks.spell_rank(sid) > 0 and _take(_perks.spell_perk(sid)):
+			return true
+	for pid: String in _perks.ranks.keys():
+		for to: String in _perks.neighbors(pid):
+			var n: Dictionary = _perks.get_perk(to)
+			if n.kind in ["small", "notable"] and (not n.has("skill") or def.levels.has(n.skill)) and _take(to):
+				return true
+	return false
+
+## A magia como a build a lança: rank, herança e `skill_power_pct`.
 func _spell(p: Dictionary, sid: String) -> Dictionary:
-	var sp: Dictionary = _spells.get_spell(sid)
-	if not _perks.has_method("rank_mods_for"):
-		return sp
-	for pid: String in p["ranks"]:
-		var n: Dictionary = _perks.get_perk(pid)
-		if String(n.get("spell", "")) == sid and String(n.get("type", "")) == "active":
-			return _perks.scale_spell(sp, _perks.rank_mods_for(pid, int(p["ranks"][pid])))
-	return sp
+	_perks.ranks = p["ranks"]
+	var pid: String = _perks.spell_perk(sid)
+	var sp: Dictionary = _perks.spell_at(pid, _perks.get_rank(pid), _spells.get_spell(sid))
+	return _perks.strengthen(sp, 1.0 + p.st.get_mod("skill_power_pct"))
 
 func _skill_str(st: Node) -> String:
 	var parts: Array[String] = []

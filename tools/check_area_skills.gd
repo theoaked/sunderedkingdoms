@@ -61,44 +61,31 @@ func _check_data() -> void:
 	for k in table:
 		for id in String(table[k]).split(" "):
 			sounds[id] = k
-	var seen := {}
-	for tree in ps.all_tree_ids():
-		var nodes: Dictionary = ps.get_nodes(tree)
-		var burst := 0
-		var zone := 0
-		var bad: Array[String] = []
-		var keys := {}
-		for pid in nodes:
-			var n: Dictionary = nodes[pid]
-			for k in n.get("effects", {}):
-				if _mods.CAPS.has(k):
-					keys[k] = true
-					if not String(ps.describe_effects({k: n.effects[k]})).contains("%"):
-						bad.append("%s sem texto de %s" % [pid, k])
-			if n.type != "active" or not _spells.has(n.spell):
-				continue
-			var sp: Dictionary = _spells[n.spell]
-			seen[n.spell] = true
-			burst += int(sp.has("shape"))
-			zone += int(sp.has("zone"))
-			var tid: String = n.get("cooldown_perk", "")
-			if not nodes.has(tid) or tid != pid + "_tempo":
-				bad.append("%s sem Cadência" % pid)
-			var grow := nodes.values().filter(func(p): return pid in p.get("requires", []) and p.get("effects", {}).has("area_radius_pct"))
-			if grow.is_empty():
-				bad.append("%s sem passiva de raio" % pid)
-			if sp.has("zone") and not nodes.values().any(func(p): return pid in p.get("requires", []) and p.get("effects", {}).has("zone_duration_pct")):
-				bad.append("%s sem passiva de duração" % pid)
-			if sp.has("zone") and not String(sp.description).contains("%d s" % int(sp.duration)):
-				bad.append("%s: duração fora da descrição" % n.spell)
-			if not sounds.has(n.spell):
-				bad.append("%s sem som" % n.spell)
-			if not ResourceLoader.exists("res://assets/sprites/spells/%s.png" % n.spell):
-				bad.append("%s sem ícone" % n.spell)
-			if (tree == "archer") != (sp.get("requires_weapon", []) == ["bow"]):
-				bad.append("%s: arma exigida errada" % n.spell)
-		_check(burst == 1 and zone == 1 and bad.is_empty() and keys.size() >= 3, "%s: uma área e uma zona novas, com passivas %s" % [tree, bad])
-	_check(seen.size() == 32 and _spells.size() == 32, "32 habilidades novas, todas numa árvore (%d)" % seen.size())
+	var bad: Array[String] = []
+	var count := 0
+	for sid in _spells:
+		var perk: Dictionary = ps.get_perk(ps.spell_perk(sid))
+		if perk.is_empty():
+			continue  # uniu-se a outra técnica na roda
+		count += 1
+		var sp: Dictionary = _spells[sid]
+		if sp.has("zone") and not String(sp.description).contains("%d s" % int(sp.duration)):
+			bad.append("%s: duração fora da descrição" % sid)
+		if not sounds.has(sid):
+			bad.append("%s sem som" % sid)
+		if not ResourceLoader.exists("res://assets/sprites/spells/%s.png" % sid):
+			bad.append("%s sem ícone" % sid)
+		if (perk.origins == ["archer"]) != (sp.get("requires_weapon", []) == ["bow"]):
+			bad.append("%s: arma exigida errada" % sid)
+	_check(count >= 20 and bad.is_empty(), "%d áreas e zonas na roda %s" % [count, bad])
+	var keys := {}
+	for id in ps.get_nodes():
+		for k in ps.get_perk(id).get("effects", {}):
+			if _mods.CAPS.has(k):
+				keys[k] = int(keys.get(k, 0)) + 1
+				if not String(ps.describe_effects({k: ps.get_perk(id).effects[k]})).contains("%"):
+					bad.append("%s sem texto de %s" % [id, k])
+	_check(keys.size() >= 3 and bad.is_empty(), "passivas de raio, duração e força da área %s %s" % [keys, bad])
 	for icon in ["area_reach", "zone_linger", "zone_force", "zone_pace"]:
 		_check(ResourceLoader.exists("res://assets/sprites/spells/%s.png" % icon), "ícone " + icon)
 
@@ -168,7 +155,8 @@ func _full() -> void:
 func _ready_for(sid: String) -> void:
 	var ps := _g("PerkSystem")
 	ps.ranks.clear()
-	ps.ranks[ps.spell_perk(sid)] = 1
+	if ps.has_perk(ps.spell_perk(sid)):
+		ps.ranks[ps.spell_perk(sid)] = 1
 	ps.apply_to_player()
 	_player().get_node("Equipment").equip_direct("short_bow" if _spells[sid].has("requires_weapon") else "iron_sword")
 	_full()
@@ -253,8 +241,8 @@ func _check_passives() -> void:
 	var far := _dummy(Vector2(0, 100))
 	_cast("ki_wave")
 	var before := _hurt(far)
-	for pid in ["path_ki_wave_gift", "path_fist_mandala_reach"]:
-		ps.ranks[pid] = 3
+	for pid in ["p7_a", "p7_b", "p7_e", "p0_b"]:
+		ps.ranks[pid] = 1
 	ps.apply_to_player()
 	_check(is_equal_approx(p.get_node("Stats").get_mod("area_radius_pct"), .27), "as passivas somam 27% de raio")
 	_cast("ki_wave")
@@ -273,19 +261,27 @@ func _check_passives() -> void:
 	load(spin.script)._spin_tick(p, spin, p.get_node("Stats"))
 	_check(near_only and _hurt(side), "o giro passa dos 8 quadrados com raio extra")
 	_drop([side])
-	# Compra real pela árvore: a passiva exige a ativa.
-	ps.ranks.clear()
+	# Compra real pela roda: o caminho chega à técnica e à passiva de duração.
+	ps.reset_state()
 	ps.points = 200
-	_check(not ps.can_buy("path_sea_of_flames_linger"), "a passiva espera a ativa")
-	for pid in ["path_prism_shards", "path_flame_wave", "path_flame_wave_gift", "path_sea_of_flames", "path_sea_of_flames_linger"]:
-		for n in ps.max_rank(pid):
-			if ps.can_buy(pid):
-				ps.buy(pid)
-	_check(ps.get_rank("path_sea_of_flames_linger") == 3, "Onda, Mar de Chamas e duração compráveis na ordem da árvore")
+	ps.set_origin("mage")
+	_check(not ps.can_buy("sea_of_flames"), "a técnica espera o caminho")
+	_check(_learn(ps, "sea_of_flames") and ps.get_rank("sea_of_flames") == 1, "o caminho compra Mar de Chamas")
+	ps.ranks["p4_a"] = 1
+	ps.ranks["p4_s"] = 1
+	ps.apply_to_player()
 	var sea: Dictionary = p.get_node("SpellCaster").ranked_spell("sea_of_flames")
-	_check(is_equal_approx(sea.duration, 7.0 * 1.3) and sea.radius > 84.0, "Mar de Chamas: %.1f s, raio %.0f" % [sea.duration, sea.radius])
+	_check(is_equal_approx(sea.duration, 7.0 * 1.15) and sea.radius > 84.0, "Mar de Chamas: %.1f s, raio %.0f" % [sea.duration, sea.radius])
 	ps.reset_state()
 	await _wait(2)
+
+## Aprende `id` como um jogador: gasta por perto até os anéis do caminho abrirem.
+func _learn(ps: Node, id: String) -> bool:
+	while not ps.path_block_reason(id).is_empty():
+		var near: Array = ps.available_perks()
+		if near.is_empty() or not ps.buy(near[0]):
+			return false
+	return ps.buy_path(id)
 
 # --- duração ------------------------------------------------------------------
 

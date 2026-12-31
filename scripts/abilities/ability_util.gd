@@ -45,12 +45,12 @@ static func damage(caster: Node, spell: Dictionary, stats: Stats, mult: float = 
 		# v14 (T): rank da ativa (PerkSystem.scale_spell grava `rank_power`).
 		return Punch.damage(caster, stats, true, mult * float(spell.get("rank_power", 1.0)))
 	var track := String(spell.get("skill_track", "melee"))
-	var base := int(spell.get("damage", 0)) if base_override < 0 else base_override
+	var base := float(spell.get("damage", 0)) if base_override < 0 else float(base_override)
 	var eq := caster.get_node_or_null("Equipment")
 	if eq:
 		var gear: float = float(eq.call("get_magic_power")) if track == "magic" else float(eq.call("get_attack", track))
-		base += int(round(gear * float(spell.get("gear_scale", 1.0))))
-	var dmg := stats.compute_damage(base, track)
+		base += gear * float(spell.get("gear_scale", 1.0))
+	var dmg := stats.compute_damage(roundi(base), track)
 	return maxi(1, int(round(dmg * power(stats, spell) * mult)))
 
 ## Inimigos vivos a até `radius` px de `origin`.

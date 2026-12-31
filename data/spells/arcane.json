@@ -342,10 +342,11 @@
    0.4
   ],
   "range": 240,
-  "description": "Feixe sombrio que fere o alvo e devolve 30% do dano como vida.",
+  "description": "Feixe sombrio que fere o alvo e devolve 30% do dano como vida e 25% como mana.",
   "drain": {
    "damage": 22,
    "heal_pct": 0.3,
+   "mana_pct": 0.25,
    "element": "shadow",
    "color": [
     0.75,
@@ -905,11 +906,12 @@
    0.92,
    0.6
   ],
-  "description": "Por 12 s: mais defesa, menos dano recebido e regeneração de vida.",
+  "description": "Por 12 s, para você e o grupo a até 5 passos: mais defesa, menos dano recebido e regeneração de vida.",
   "vfx": {
    "cast": "holy_cast",
    "aura": "guardian_aura"
   },
+  "party_radius": 160,
   "buff": {
    "duration": 12.0,
    "defense": 6,

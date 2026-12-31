@@ -52,9 +52,9 @@ Rode as da área que você mudou. Antes de dar uma rodada por terminada, acresce
 |---|---|
 | `check_skills_v9` | Skills, fórmulas, criação, arquétipo, kit e migração do save com classe |
 | `check_progression` | Progressão de nível e pontos |
-| `check_v14_trees`, `check_v14_talents_ui` | Dados e tela das árvores |
-| `check_ui_v9` | Busca, filtro e compra na árvore; aba Skills; selo |
-| `check_abilities_v9_t1`, `check_abilities_v9_t2` | Habilidades dos ramos físicos e mágicos |
+| `check_skill_wheel` | Roda de talentos: dados, origem, anéis, caminho, pedras-chave, save e tela |
+| `check_ui_v9` | Aba Skills, arquétipo e selo do HUD |
+| `check_abilities_v9_t1`, `check_abilities_v9_t2` | Técnicas físicas e mágicas |
 | `check_specializations`, `check_druid_forms` | Especializações e formas do Druida |
 | `check_area_skills` | As 32 habilidades de área |
 | `check_v10` | Transformações, dash e rolamento |

@@ -74,6 +74,7 @@ func _run() -> void:
 	_check_data()
 	await _new_game()
 	await _go_clear_spot()
+	await _check_arcane_passives()
 	await _check_all_cast()
 	await _check_summons()
 	await _check_transmutation()
@@ -219,43 +220,7 @@ func _cleanup() -> void:
 
 func _check_data() -> void:
 	print("=== dados")
-	var perks: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/perks/arcane.json"))
-	_check(perks is Dictionary, "data/perks/arcane.json é JSON válido")
-	var ps := _g("PerkSystem")
 	var sdb := _g("SpellDB")
-	var total := 0
-	for t in TREES:
-		_check(perks.has(t), "árvore %s no arcane.json" % t)
-		var def: Dictionary = ps.get_tree_def(t)
-		_check(not def.is_empty(), "PerkSystem carregou a árvore %s" % t)
-		var branches: Array = ps.get_branches(t)
-		_check(branches.size() == 1 and String(branches[0]).length() > 2, "%s: 1 ramo com nome (%s)" % [t, branches])
-		var nodes: Dictionary = ps.get_nodes(t)
-		total += nodes.size()
-		_check(nodes.size() >= (53 if t == "druid" else 29), "%s: %d nós" % [t, nodes.size()])
-		var actives := 0
-		var bad: Array = []
-		for id in nodes.keys():
-			var n: Dictionary = nodes[id]
-			if not SKILLS.has(String(n.get("skill", ""))):
-				bad.append("%s sem skill" % id)
-			if String(n.get("name", "")).is_empty() or String(n.get("description", "")).is_empty():
-				bad.append("%s sem nome/descrição" % id)
-			for r in n.get("requires", []):
-				if not nodes.has(String(r)):
-					bad.append("%s requer %s fora do ramo" % [id, r])
-			if String(n.get("type", "")) == "active":
-				actives += 1
-				var sid := String(n.get("spell", ""))
-				if not sdb.has_spell(sid):
-					bad.append("%s: magia %s não existe" % [id, sid])
-			elif (n.get("effects", {}) as Dictionary).is_empty():
-				bad.append("%s passivo sem effects" % id)
-		_check(actives >= (14 if t == "druid" else 6), "%s: %d ativas" % [t, actives])
-		var errors := preload("res://tools/ability_tree_rules.gd").problems(ps, t)
-		_check(errors.is_empty(), "%s: especializações e camadas alcançáveis %s" % [t, errors])
-		_check(bad.is_empty(), "%s: nós válidos %s" % [t, bad])
-	print("  (%d nós nos 8 ramos)" % total)
 	var bad_s: Array = []
 	for sid in _spells.keys():
 		var sp: Dictionary = _spells[sid]
@@ -668,6 +633,77 @@ func _check_damage_abilities() -> void:
 	await _wait(4)
 	_check(_hp(near) < hn, "Reação em Cadeia: inimigo morto explode")
 	hooks_script.set("force_procs", false)
+	await _cleanup()
+
+func _check_arcane_passives() -> void:
+	var ps := _g("PerkSystem")
+	var saved: Dictionary = ps.ranks.duplicate()
+	var s := _stats()
+	var caster := _caster()
+	var target := await _dummy(Vector2.RIGHT * 32)
+	_lock(target)
+	ps.ranks = {"chain_lightning": 1, "arcane_strike": 1}
+	var base: float = ps.rank_mods("chain_lightning").cooldown
+	var leaves: Array = ps.get_perk("chain_lightning").cooldown_perks
+	for pid in leaves:
+		ps.ranks[pid] = ps.max_rank(pid)
+	for pid in leaves:
+		ps.ranks[pid] -= 1
+		var partial: float = ps.rank_mods("chain_lightning").cooldown
+		_check(partial > 0 and partial < base, "Recarga parcial com " + pid)
+		ps.ranks[pid] += 1
+	_check(ps.rank_mods("chain_lightning").cooldown == 0.0, "Corrente de Raios sem recarga")
+	_check(ps.rank_mods("arcane_strike").cooldown == base, "Golpe Arcano mantém a recarga original")
+	ps.apply_to_player()
+	_full(_player())
+	var old: String = caster.get_spell_id(0)
+	caster.set_slot(0, "chain_lightning")
+	var press := InputEventAction.new()
+	press.action = "cast_1"
+	press.pressed = true
+	Input.action_press(press.action)
+	_player()._unhandled_input(press)
+	var initial := _hp(target)
+	Input.action_release(press.action)
+	await _wait(2)
+	Input.action_press(press.action)
+	_player()._unhandled_input(press)
+	_check(_hp(target) == initial, "Retomar durante a descarga não duplica o dano")
+	await _wait_s(0.65)
+	Input.action_release(press.action)
+	var final_hp := _hp(target)
+	_check(final_hp < initial and caster.get_cooldown(0) == 0.0, "Segurar repete a Corrente de Raios")
+	await _wait_s(0.35)
+	_check(_hp(target) == final_hp, "Soltar encerra a sequência")
+	_full(_player())
+	_player().release_target_lock()
+	target.global_position += Vector2.RIGHT * 600.0
+	var before: float = s.mana
+	_check(not caster.cast(0) and s.mana == before, "Sem alvo, a Corrente não gasta mana")
+	target.global_position -= Vector2.RIGHT * 600.0
+	caster.set_slot(0, old)
+	ps.ranks = {"mage_r1": 1, "sorcerer_r1": 1, "warlock_r2": 1}
+	var gain: Dictionary = ps.get_perk("mage_r1").effects
+	var on_hit: float = gain.mana_on_hit
+	var on_crit: float = ps.get_perk("sorcerer_r1").effects.mana_on_crit
+	var on_hurt: float = ps.get_perk("warlock_r2").effects.mana_on_hurt
+	ps.apply_to_player()
+	s.mana = 0.0
+	var effects: Script = load("res://scripts/combat/item_effects.gd")
+	effects.deal_hit(_player(), target, 10, {"crit": false})
+	_check(is_equal_approx(s.mana, on_hit), "Acerto direto devolve mana")
+	effects.deal_hit(_player(), target, 10, {"crit": true})
+	_check(is_equal_approx(s.mana, on_hit * 2 + on_crit), "Crítico soma os dois bônus")
+	effects.deal_hit(_player(), target, 10, {"direct": false})
+	_check(is_equal_approx(s.mana, on_hit * 2 + on_crit), "Dano indireto não recupera mana")
+	s.set_barrier("test", 100, 1.0)
+	s.take_damage(20, target)
+	_check(is_equal_approx(s.mana, on_hit * 2 + on_crit), "Barreira sem perda de vida não devolve mana")
+	s.clear_barrier("test")
+	s.take_damage(20, target)
+	_check(is_equal_approx(s.mana, on_hit * 2 + on_crit + on_hurt), "Dano inimigo devolve mana")
+	ps.ranks = saved
+	ps.apply_to_player()
 	await _cleanup()
 
 # --- 7. portal ---------------------------------------------------------------------------

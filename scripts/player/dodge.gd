@@ -1,13 +1,15 @@
 extends Node2D
 ## Esquiva de todo personagem (ação `dodge`): rolamento curto, invencível
-## enquanto dura. Nó filho "Dodge" do player. Os rolamentos dos ramos vão mais
-## longe e têm recarga própria: dá para usar um depois do outro.
+## enquanto dura. Nó filho "Dodge" do player.
 ##
 ##  - A recarga é curta, para um erro não custar o golpe seguinte. Quem limita
 ##    é o vigor: sem os `COST` ainda se esquiva, mas a recarga é `TIRED`.
 ##  - Esquivar durante a preparação de um golpe leve faz ele errar, mesmo cedo.
 ##  - ESQUIVA PERFEITA: sair no fim do aviso (`PERFECT` s) não gasta vigor nem
 ##    recarga e deixa o próximo golpe direto mais forte por `BONUS_TIME` s.
+##  - Talentos (Stats.get_mod): `dodge_tiles` (rola mais longe),
+##    `after_dodge_speed_pct` e `after_dodge_guard_pct` (por `AFTER` s),
+##    `perfect_dodge_pct` (soma ao `BONUS`) e `dodge_cost_pct` (vigor).
 
 const Warnings := preload("res://scripts/combat/ground_warnings.gd")
 const TILES := 2
@@ -19,6 +21,7 @@ const COST := 12.0
 const PERFECT := TILES / SPEED
 const BONUS := 0.5
 const BONUS_TIME := 2.5
+const AFTER := 1.5
 ## Pausa curta que marca a esquiva perfeita (s reais e ritmo).
 const FREEZE := 0.08
 const FREEZE_SCALE := 0.1
@@ -82,7 +85,7 @@ func start() -> bool:
 	for enemy in get_tree().get_nodes_in_group("enemy"):
 		if enemy.get("swing") != null:
 			enemy.swing.shake(_player)
-	var full: float = COST * _stats.cost_multiplier()
+	var full: float = COST * _stats.cost_multiplier() * (1.0 + _stats.get_mod("dodge_cost_pct"))
 	var cost := minf(_stats.stamina, full)
 	var perfect := left <= PERFECT
 	if perfect:
@@ -91,6 +94,10 @@ func start() -> bool:
 		_cooldown = COOLDOWN if cost >= full else TIRED
 		if cost > 0.0:
 			_stats.spend_stamina(cost)
+	var after := {"move_speed_pct": _stats.get_mod("after_dodge_speed_pct"), "damage_reduction_pct": _stats.get_mod("after_dodge_guard_pct")}
+	if after.values().any(func(v: float) -> bool: return v > 0.0):
+		_stats.add_timed_modifier(after, AFTER)
+		VFX.spawn("wind_step_aura", _player.global_position, {"target": _player, "duration": AFTER, "mods": after})
 	GameAudio.play_fx("dodge", -4)
 	dodged.emit(perfect)
 	return true
@@ -115,7 +122,7 @@ func _roll() -> bool:
 	if wanted != Vector2i.ZERO:
 		tries = [wanted, Vector2i(wanted.y, wanted.x), -Vector2i(wanted.y, wanted.x), -wanted]
 	for dir in tries:
-		if dir != Vector2i.ZERO and _player.start_dash(TILES, SPEED, true, dir):
+		if dir != Vector2i.ZERO and _player.start_dash(TILES + int(_stats.get_mod("dodge_tiles")), SPEED, true, dir):
 			return true
 	return false
 
@@ -145,7 +152,7 @@ static func boost(who: Node, damage: int) -> int:
 		me._bonus = 0.0
 		me._spent_at = frame
 		me.queue_redraw()
-	return roundi(damage * (1.0 + BONUS)) if me._spent_at == frame else damage
+	return roundi(damage * (1.0 + BONUS + me._stats.get_mod("perfect_dodge_pct"))) if me._spent_at == frame else damage
 
 ## Arco dourado aos pés: encolhe com o tempo do bônus.
 func _draw() -> void:

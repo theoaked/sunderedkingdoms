@@ -8927,23 +8927,11 @@ enemy_scene = ExtResource("1_enemy")
 mob_id = "blighted_treant"
 metadata/mob_pool = "forest_deep"
 
-[node name="Spawn_desert_wild_992" parent="." instance=ExtResource("3_spawner")]
-position = Vector2(-4752, 4208)
-enemy_scene = ExtResource("1_enemy")
-mob_id = "jackal"
-metadata/mob_pool = "desert_wild"
-
 [node name="Spawn_forest_wild_993" parent="." instance=ExtResource("3_spawner")]
 position = Vector2(-4176, 4112)
 enemy_scene = ExtResource("1_enemy")
 mob_id = "bat"
 metadata/mob_pool = "forest_wild"
-
-[node name="Spawn_desert_road_994" parent="." instance=ExtResource("3_spawner")]
-position = Vector2(-3312, 4432)
-enemy_scene = ExtResource("1_enemy")
-mob_id = "jackal"
-metadata/mob_pool = "desert_road"
 
 [node name="Spawn_forest_road_995" parent="." instance=ExtResource("3_spawner")]
 position = Vector2(-2800, 4368)

@@ -283,39 +283,51 @@ func _draw() -> void:
 	draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
 	_draw_fallers()
 
-## Raio da origem até `params.to` (global): zigue-zague que treme (novo
-## desenho a cada `flicker` s), mais fino e transparente no fim. Chaves:
-## width, segments, jitter, flicker, param_color (usa params.color).
+## O canal principal persiste entre pulsos. Só os filamentos finos tremulam.
 func _draw_bolt(part: Dictionary, k: float, c: Color) -> void:
 	var to_v = params.get("to")
 	if not (to_v is Vector2):
 		return
 	var end: Vector2 = (to_v as Vector2) - global_position
-	var segs := maxi(2, int(part.get("segments", 6)))
-	var jitter := float(part.get("jitter", 5.0))
+	var length := end.length()
+	if length < 1.0:
+		return
+	var axis := end / length
+	var normal := axis.orthogonal()
 	var rng := RandomNumberGenerator.new()
-	rng.seed = int(part.get("_seed", 0)) + int(_t / maxf(0.01, float(part.get("flicker", 0.05))))
-	var normal := end.orthogonal().normalized()
+	rng.seed = int(part.get("_seed", 0))
+	var jitter := minf(length * 0.16, float(part.get("jitter", 5.0)))
+	var segs := clampi(maxi(int(part.get("segments", 6)), ceili(length / 7.0)), 4, 48)
 	var pts := PackedVector2Array([Vector2.ZERO])
+	var bend := 0.0
 	for i in range(1, segs):
-		var f := float(i) / float(segs)
-		pts.append(end * f + normal * rng.randf_range(-jitter, jitter))
+		var f := (i + rng.randf_range(-0.3, 0.3)) / segs
+		bend = bend * 0.64 + rng.randf_range(-jitter, jitter)
+		pts.append(end * f + normal * bend * sin(PI * f))
 	pts.append(end)
-	var a := c.a * (1.0 - k * k)
-	var w := float(part.get("width", 2.0))
-	# Ramifica??es curtas com a mesma semente do canal principal.
-	for i in range(2, segs, 3):
-		var branch := PackedVector2Array([pts[i]])
-		var way := normal.rotated(rng.randf_range(-.6,.6)) * rng.randf_range(4,9)
-		if i%2 == 0:
-			way *= -1
-		for j in 3:
-			branch.append(branch[-1] + way.rotated(rng.randf_range(-.8,.8)))
-		draw_polyline(branch, Color(c,a*.65),1.2)
-	draw_polyline(pts, Color(c,a*.12),w*5)
-	draw_polyline(pts, Color(c.r, c.g, c.b, a * 0.45), w * 2.5, true)
-	draw_polyline(pts, Color(c.r, c.g, c.b, a), w, true)
-	draw_polyline(pts, Color(1, 1, 1, a), maxf(1.0, w * 0.4), true)
+
+	var tick := int(_t / maxf(0.01, float(part.get("flicker", 0.05))))
+	rng.seed = int(part.get("_seed", 0)) + 101 + tick
+	for i in range(1, segs):
+		pts[i] += normal * rng.randf_range(-0.38, 0.38) * jitter
+	# Descarga inicial e um segundo clarão no mesmo caminho.
+	var pulse := maxf(0.0, 1.0 - absf(k - 0.42) * 8.0)
+	var a := c.a * (1.0 - k * k) * (0.7 + 0.3 * maxf(pulse, 1.0 - k * 5.0))
+	var w := float(part.get("width", 2.0)) * (1.0 + 0.22 * pulse)
+	for i in range(2, segs - 1, 5):
+		var side := 1.0 if rng.randf() < 0.5 else -1.0
+		var way := axis.rotated(side * rng.randf_range(0.55, 1.25)) * minf(8.0, length * 0.12)
+		var tip := pts[i]
+		for j in 4:
+			var next := tip + way.rotated(rng.randf_range(-0.65, 0.65))
+			draw_line(tip, next, Color(c, a * (0.85 - j * 0.2)), w * (0.7 - j * 0.13), true)
+			tip = next
+	draw_polyline(pts, Color(c, a * 0.11), w * 5.0, true)
+	draw_polyline(pts, Color(c, a * 0.4), w * 2.5, true)
+	draw_polyline(pts, Color(c, a), w, true)
+	draw_polyline(pts, Color(1, 1, 1, a), maxf(1.0, w * 0.45), true)
+	draw_circle(end, w * 2.8, Color(c, a * 0.26))
+	draw_circle(end, w, Color(1, 1, 1, a))
 
 func _ease_out(k: float) -> float:
 	return 1.0 - (1.0 - k) * (1.0 - k)

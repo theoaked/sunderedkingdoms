@@ -131,14 +131,19 @@ const MAX_COST_REDUCTION := 0.6
 ##  - punch_damage_pct (v14: dano do Soco e das ativas de monge, somado
 ##    ao multiplicador como os outros `_damage_pct`) / punch_speed_pct
 ##    (v14: recarga do Soco ÷ (1 + valor)) — ver scripts/combat/punch.gd
-##  - healing_received_pct: toda cura recebida por `heal`
+##  - healing_received_pct: toda cura recebida por `heal` (negativo diminui)
+##  - all_damage_pct: multiplica todo o dano do dono, depois do resto
+##  - basic_damage_pct: idem, só no ataque básico (`basic_mult`)
+##  - max_hp_pct: multiplica a vida máxima, depois das somas
+##  - defense_to_damage: fração da defesa que soma aos golpes diretos
+##    (ItemEffects.deal_hit)
 ##  - skill_cost_pct: custo das habilidades da barra (não vale no ataque padrão)
 ##  - stun_resist_pct / slow_resist_pct / root_resist_pct: encurtam o que os
 ##    inimigos põem no jogador (Ailments)
 const MODIFIER_KEYS := [
 	"healing_received_pct", "skill_cost_pct",
 	"stun_resist_pct", "slow_resist_pct", "root_resist_pct",
-	"cooldown_reduction_pct",
+	"cooldown_reduction_pct", "mana_on_hit", "mana_on_crit", "mana_on_hurt",
 	"melee_damage_pct", "ranged_damage_pct", "magic_damage_pct", "crit_chance",
 	"defense", "max_hp", "max_mana", "max_stamina",
 	"hp_regen", "mana_regen", "stamina_regen",
@@ -433,9 +438,9 @@ func heal(amount: int, direct := true) -> void:
 	if amount <= 0 or hp >= max_hp:
 		return
 	var bonus := get_mod("healing_received_pct")
-	if bonus > 0.0:
+	if bonus != 0.0:
 		# A sobra de cada cura conta na próxima: 5% de um pulso de 6 não some.
-		var total := amount * (1.0 + bonus) + _heal_fraction
+		var total := amount * maxf(0.0, 1.0 + bonus) + _heal_fraction
 		amount = floori(total + 0.0001)
 		_heal_fraction = maxf(0.0, total - amount)
 	mend(amount, direct)
@@ -590,13 +595,17 @@ func compute_damage(base: int, track: String, allow_crit: bool = true, skill_id:
 	if explicit:
 		var sk := resolve_skill(skill_id, track)
 		mult += (skill_mult(sk) - 1.0) + get_mod(sk + "_damage_pct")
-	var dmg := float(base) * maxf(0.0, mult)
+	var dmg := float(base) * maxf(0.0, mult) * maxf(0.0, 1.0 + get_mod("all_damage_pct"))
 	last_hit_crit = false
 	var crit := get_mod("crit_chance") + crit_bonus
 	if allow_crit and crit > 0.0 and randf() < crit:
 		dmg *= crit_mult if crit_mult > 0.0 else CRIT_MULTIPLIER
 		last_hit_crit = true
 	return int(round(dmg))
+
+## Fator do ataque básico (golpe, soco e magias `basic`).
+func basic_mult() -> float:
+	return maxf(0.0, 1.0 + get_mod("basic_damage_pct"))
 
 ## Skill efetiva de um ataque: `skill_id` (String ou Array = a mais alta);
 ## vazio cai no `track` (se for skill) ou no padrão da trilha.
@@ -800,7 +809,7 @@ func _recompute_max_stats() -> void:
 	if not _has_growth:
 		return
 	var lv := maxi(0, level - 1)
-	max_hp = _base_max_hp + _hp_per_level * lv + int(_skill_growth("hp")) + int(get_mod("max_hp"))
+	max_hp = roundi((_base_max_hp + _hp_per_level * lv + int(_skill_growth("hp")) + int(get_mod("max_hp"))) * (1.0 + get_mod("max_hp_pct")))
 	max_mana = _base_max_mana + _mana_per_level * lv + _skill_growth("mana") + get_mod("max_mana")
 	max_stamina = _base_max_stamina + _stamina_per_level * lv + _skill_growth("stamina") + get_mod("max_stamina")
 	mana_regen_per_sec = _base_mana_regen + minf(MANA_REGEN_SKILL_CAP, _points_in(MAGIC_SKILLS) * MANA_REGEN_PER_MAGIC_POINT)

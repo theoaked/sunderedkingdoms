@@ -91,13 +91,11 @@ func _run() -> void:
 	await _check_specializations()
 	# Toda habilidade foi disparada e conferida.
 	var all_ids: Array = []
-	for t in TREES:
-		for nid in _g("PerkSystem").get_nodes(t):
-			var n: Dictionary = _g("PerkSystem").get_nodes(t)[nid]
-			# v10: dash/rolamento (evade.gd) são conferidos em check_v10.gd.
-			# Áreas e zonas (area_burst.gd, ground_zone.gd): check_area_skills.gd.
-			if String(n.get("type", "")) == "active" and not String(_g("SpellDB").get_spell(String(n["spell"])).get("script", "")).get_file() in ["evade.gd", "area_burst.gd", "ground_zone.gd"]:
-				all_ids.append(String(n["spell"]))
+	# v10: dash/rolamento (evade.gd) são conferidos em check_v10.gd.
+	# Áreas e zonas (area_burst.gd, ground_zone.gd): check_area_skills.gd.
+	for sid in _wheel_spells():
+		if not String(_g("SpellDB").get_spell(sid).get("script", "")).get_file() in ["evade.gd", "area_burst.gd", "ground_zone.gd"]:
+			all_ids.append(sid)
 	var missing: Array = all_ids.filter(func(s): return not _tested.has(s))
 	_check(missing.is_empty(), "todas as %d habilidades testadas (faltando: %s)" % [all_ids.size(), missing])
 	_g("SaveSystem").delete_save()
@@ -109,57 +107,34 @@ func _run() -> void:
 
 # --- dados -------------------------------------------------------------------------
 
+## Técnicas da roda que nascem nas origens físicas.
+func _wheel_spells() -> Array[String]:
+	var out: Array[String] = []
+	var nodes: Dictionary = _g("PerkSystem").get_nodes()
+	for id in nodes:
+		if nodes[id].type == "active" and nodes[id].origins.all(func(o): return o in TREES):
+			out.append(String(nodes[id].spell))
+	return out
+
 func _check_data() -> void:
-	var ps := _g("PerkSystem")
 	var sdb := _g("SpellDB")
-	var total := 0
-	for t in TREES:
-		var tree: Dictionary = ps.get_tree_def(t)
-		_check(not tree.is_empty(), "árvore %s carregada" % t)
-		var branches: Array = tree.get("branches", [])
-		_check(branches.size() == 1 and not String(branches[0]).is_empty(), "%s: 1 ramo nomeado (%s)" % [t, branches])
-		var nodes: Dictionary = tree.get("nodes", {})
-		_check(nodes.size() >= 29, "%s: %d nós" % [t, nodes.size()])
-		total += nodes.size()
-		var actives := 0
-		var bad: Array[String] = []
-		for nid in nodes:
-			var n: Dictionary = nodes[nid]
-			if String(n.get("name", "")).is_empty() or String(n.get("description", "")).length() < 15:
-				bad.append("%s sem nome/descrição" % nid)
-			if not SKILLS.has(String(n.get("skill", ""))):
-				bad.append("%s skill inválida" % nid)
-			for r in n.get("requires", []):
-				if not nodes.has(String(r)):
-					bad.append("%s requires fora da árvore: %s" % [nid, r])
-			match String(n.get("type", "")):
-				"active":
-					actives += 1
-					var sid := String(n.get("spell", ""))
-					if not sdb.has_spell(sid):
-						bad.append("%s magia inexistente %s" % [nid, sid])
-						continue
-					var sp: Dictionary = sdb.get_spell(sid)
-					if String(sp.get("type", "")) != "ability" or not SKILLS.has(String(sp.get("skill", ""))):
-						bad.append("%s magia sem type ability/skill" % sid)
-					if not (String(sp.get("resource", "")) in ["mana", "stamina"]) or float(sp.get("cooldown", 0)) <= 0.0:
-						bad.append("%s sem recurso/recarga" % sid)
-					var scr: Script = load(String(sp.get("script", ""))) if ResourceLoader.exists(String(sp.get("script", ""))) else null
-					if scr == null or not scr.has_method("cast"):
-						bad.append("%s script inválido" % sid)
-					if not ResourceLoader.exists("res://assets/sprites/spells/%s.png" % sid):
-						bad.append("%s sem ícone" % sid)
-				"passive":
-					var eff: Dictionary = n.get("effects", {})
-					if eff.is_empty():
-						bad.append("%s passivo sem efeitos" % nid)
-				_:
-					bad.append("%s tipo inválido" % nid)
-		_check(bad.is_empty(), "%s: nós válidos %s" % [t, bad])
-		_check(actives >= 6, "%s: %d ativas" % [t, actives])
-		var errors := preload("res://tools/ability_tree_rules.gd").problems(ps, t)
-		_check(errors.is_empty(), "%s: especializações e camadas alcançáveis %s" % [t, errors])
-	_check(total >= 29 * TREES.size(), "total de nós físicos: %d" % total)
+	var ids := _wheel_spells()
+	var bad: Array[String] = []
+	for sid in ids:
+		if not sdb.has_spell(sid):
+			bad.append("magia inexistente %s" % sid)
+			continue
+		var sp: Dictionary = sdb.get_spell(sid)
+		if String(sp.get("type", "")) != "ability" or not SKILLS.has(String(sp.get("skill", ""))):
+			bad.append("%s magia sem type ability/skill" % sid)
+		if not (String(sp.get("resource", "")) in ["mana", "stamina"]) or float(sp.get("cooldown", 0)) <= 0.0:
+			bad.append("%s sem recurso/recarga" % sid)
+		var scr: Script = load(String(sp.get("script", ""))) if ResourceLoader.exists(String(sp.get("script", ""))) else null
+		if scr == null or not scr.has_method("cast"):
+			bad.append("%s script inválido" % sid)
+		if not ResourceLoader.exists("res://assets/sprites/spells/%s.png" % sid):
+			bad.append("%s sem ícone" % sid)
+	_check(bad.is_empty() and ids.size() >= 45, "%d técnicas físicas válidas %s" % [ids.size(), bad])
 
 func _check_skill_mult() -> void:
 	var fake_src := GDScript.new()

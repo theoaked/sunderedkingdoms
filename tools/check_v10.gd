@@ -152,8 +152,7 @@ func _check_data() -> void:
 		_check(String(sp.get("script", "")).ends_with("evade.gd") and String(sp.get("mode", "")) == want[sid],
 			"%s = %s (evade.gd)" % [sid, want[sid]])
 		_check(ResourceLoader.exists("res://assets/sprites/spells/%s.png" % sid), "%s tem ícone" % sid)
-		if sid != "monk_wind_step":
-			_check(ps.has_perk(sid) and String(ps.get_perk(sid).get("spell", "")) == sid, "nó %s na árvore" % sid)
+	_check(ps.has_perk("barbarian_dash"), "a investida que ficou na roda")
 	_check(InputHints.hint("cast_1") == "1 · X", "InputHints cast_1 = '1 · X' (%s)" % InputHints.hint("cast_1"))
 	_check(InputHints.hint("cast_3") == "3 · LT", "InputHints cast_3 = '3 · LT' (%s)" % InputHints.hint("cast_3"))
 	_check(InputHints.hint("attack") == "Clique · RT", "InputHints attack = 'Clique · RT' (%s)" % InputHints.hint("attack"))
@@ -308,7 +307,7 @@ func _check_menu_tiles() -> void:
 	print("=== aba Talentos: blocos da barra")
 	var pt: Node = null
 	for n in _main.find_children("*", "", true, false):
-		if n.has_method("node_button") and "_slots_row" in n:
+		if n.has_method("select_node") and "_slots_row" in n:
 			pt = n
 			break
 	_check(pt != null, "achou a aba Talentos")

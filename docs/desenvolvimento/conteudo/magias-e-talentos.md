@@ -103,7 +103,7 @@
      ele. Regra no código: `SpellCaster.weapon_ok` / `is_spell_available`.
 3. **Como o jogador ganha a magia** (uma das duas):
    - **Inicial**: em `data/classes.json`, ponha o id em `skill_kits.<skill>.main.spells`. Só vale para partida nova.
-   - **Talento ativo**: crie um nó `active` com `"spell": "<spell_id>"` num ramo (ver [Talento](#talento-perk)). É o caminho padrão.
+   - **Talento ativo**: dê um lugar a ela na roda (ver [Talento](#talento-perk)). É o caminho padrão.
 4. (Opcional) arte:
    - sprite do projétil: `assets/sprites/fx/<spell_id>.png` (desenhado
      apontando para a **direita**);
@@ -255,15 +255,11 @@ copie um parecido (ex.: `arcane_impact`) e mude o nome e as cores:
 > `python tools/build_vfx_textures.py`, importe no Godot e registre em
 > `assets/CREDITS.md`.
 
-## Árvore livre: ramos, habilidades e arquétipos
+## Roda de talentos, habilidades e arquétipos
 
-Não há classe: os talentos ficam em **ramos** (um por
-arquétipo) em `data/perks/physical.json` e `data/perks/arcane.json`, e as
-habilidades em `data/spells/physical.json` e `data/spells/arcane.json`. O
-jogo lê **todos** os `.json` dessas pastas e soma as chaves — dá para
-criar um arquivo seu (ex.: `data/perks/meus.json`) sem mexer nos outros.
-A receita [Talento (perk)](#talento-perk)
-abaixo continua valendo para os campos de cada nó.
+Não há classe: os talentos ficam numa roda só, em `data/perks/wheel.json`, e as habilidades em
+`data/spells/*.json` (o jogo lê todos os arquivos dessa pasta). A receita [Talento (perk)](#talento-perk)
+mostra como mudar a roda.
 
 ### Habilidade nova com script (`"type": "ability"`)
 
@@ -316,13 +312,13 @@ em volta.
    da arma). `keeps_stealth: true` se não deve quebrar a invisibilidade.
    Ícone: `assets/sprites/spells/<id>.png` (32×32; gere por código como
    `tools/build_icons_v9_t1.py`).
-3. **Nó ativo** no ramo (ver abaixo) com `"spell": "frost_shout"`.
+3. **Lugar na roda** (ver [Talento](#talento-perk)).
 4. **Rótulo de efeito**: se um passivo usar uma **chave nova** (aqui
    `frost_shout_duration`), acrescente em `scripts/globals/perk_system.gd`
    → `EFFECT_LABELS` (`"frost_shout_duration": "s de Grito Gélido"`). Se
    for fração sem `_pct` no nome, ponha também em `PERCENT_KEYS`; se for
    liga/desliga, em `FLAG_LABELS`; se reduz algo, em `NEGATIVE_KEYS`.
-   **Sem rótulo, a árvore mostra o id cru.** `Stats.get_mod` já aceita
+   **Sem rótulo, a roda mostra o id cru.** `Stats.get_mod` já aceita
    qualquer chave — não precisa mexer no `stats.gd`.
 5. **Teste**: modo de teste ligado, save alternativo, F5, F10 (pontos),
    aba Talentos → busca "Grito" → compre → use na barra contra mobs. Rode
@@ -331,10 +327,10 @@ em volta.
 
 ### Área ou efeito no chão (sem script novo)
 
-As 32 áreas da árvore saem de `tools/build_area_skills.py`. Para mudar um
+As 32 áreas saem de `tools/build_area_skills.py`. Para mudar um
 número, um texto ou uma passiva, edite esse arquivo e rode
-`python tools/build_perks_v14.py`. Ele reescreve
-`data/spells/area_skills.json` e os nós em `data/perks/`. Não edite esses
+`python tools/build_perks_v14.py` e depois `python tools/build_skill_wheel.py`. O primeiro reescreve
+`data/spells/area_skills.json` e as fontes em `tools/src_wheel/`; o segundo, a roda. Não edite esses
 arquivos à mão: a próxima geração desfaz a mudança.
 
 - `burst(...)` usa `scripts/abilities/area_burst.gd`. O campo `shape` define a
@@ -357,31 +353,6 @@ aplica todas elas logo depois do rank, antes de chamar o script.
 Rode `check_area_skills.gd` (com `--shots=<pasta>` e janela, uma captura de
 cada habilidade) e `sim_balance_v9.gd`, que compara o dano por segundo com o
 das áreas antigas da mesma skill.
-
-### Ramo novo na árvore
-
-1. Escolha um id (de preferência o de um arquétipo; ramo sem arquétipo
-   também funciona) e crie o bloco num `data/perks/*.json`:
-   ```json
-   "frost_warden": {
-       "branches": ["Guardião Gélido"],
-       "skill": "defense",
-       "nodes": {
-           "fw_cold_skin": {"name": "Pele Fria", "description": "+1 de defesa e +5 HP por rank.",
-               "type": "passive", "skill": "defense", "effects": {"defense": 1, "max_hp": 5},
-               "max_rank": 3, "cost": 1, "col": 0, "row": 0},
-           "fw_frost_shout": {"name": "Grito Gélido", "description": "…",
-               "type": "active", "spell": "frost_shout", "skill": "defense",
-               "max_rank": 1, "cost": 1, "col": 0, "row": 1,
-               "requires": ["fw_cold_skin"], "min_level": 3}
-       }
-   }
-   ```
-2. `branches[0]` = nome mostrado na lista; `skill` do ramo = ícone/cor e
-   filtro; `skill` de cada nó = "Escala com". `col`/`row` = posição no
-   grafo (ramos longos viram 2 colunas sozinhos). `requires` só vale
-   dentro do ramo.
-3. Teste como acima e rode `check_ui_v9.gd` (árvore, busca, filtro).
 
 ### Arquétipo novo
 
@@ -413,51 +384,25 @@ ou trivial) e `check_skills_v9.gd`.
 
 ## Talento (perk)
 
-Os talentos ficam nos **ramos** de `data/perks/*.json` (ver
-[Árvore livre](#árvore-livre-ramos-habilidades-e-arquétipos)).
+`data/perks/wheel.json` é **gerado**: não edite à mão. A fonte é `tools/build_skill_wheel.py`, que junta os
+nomes e valores de `tools/src_wheel/*.json` (as 16 árvores antigas) com o desenho da roda.
 
-> Os ramos do jogo são gerados por `tools/build_perks_v14.py`. Para mudar um deles, edite o gerador;
-> um arquivo seu em `data/perks/` não é tocado.
-
-**Passivo** (bônus permanente):
-```json
-"k_thick_hide": {
-  "name": "Couro Grosso",
-  "description": "Aumenta o HP máximo e a defesa.",
-  "type": "passive",
-  "effects": { "max_hp": 10, "defense": 1 },
-  "max_rank": 3, "cost": 1,
-  "requires": ["k_toughness"], "min_level": 4,
-  "col": 1, "row": 2
-}
+```bash
+python tools/build_skill_wheel.py --check   # só confere
+python tools/build_skill_wheel.py           # escreve a roda e os dados do esquema em docs/
 ```
 
-**Ativo** (ensina uma magia de `spells.json`):
-```json
-"k_thunder_stomp": {
-  "name": "Trovão",
-  "description": "Golpeia o chão e atordoa os inimigos.",
-  "type": "active",
-  "spell": "thunder_stomp",
-  "max_rank": 1, "cost": 1,
-  "requires": ["k_thick_hide"], "min_level": 6,
-  "col": 1, "row": 3
-}
-```
+| Para mudar | Onde |
+|---|---|
+| Um valor ou texto de talento | `tools/src_wheel/*.json` (o rank antigo é multiplicado por `SMALL` ou `NOTABLE`) |
+| A força geral dos talentos | `SMALL` e `NOTABLE` |
+| Técnicas e passivas de uma origem | A lista do anel 1 |
+| Encontros entre vizinhas | A lista do anel 2 |
+| Caminhos, domínios e pedras-chave | `PATHS`, `DOMAINS` e `CENTER` |
 
-Campos:
-- `name`, `description`: texto da árvore/modal.
-- `type`: `passive` (soma `effects` × rank) ou `active` (concede `spell`).
-  Ativo deve ter `max_rank: 1`.
-- `max_rank` (padrão 1): quantas vezes dá pra comprar; cada rank soma os
-  `effects` de novo.
-- `cost` (padrão 1): pontos por rank. Lembre: o jogador ganha 2 pontos por level (no level 10, 18 pontos no total).
-- `requires` (opcional): lista de `perk_id` que precisam ter **rank ≥ 1**.
-  Vira uma linha ligando os nós na árvore.
-- `min_level` (opcional): level mínimo.
-- `col`, `row`: posição na tela.
-- `skill`: skill que o nó escala/mostra em "Escala com".
-- Qualquer personagem aprende qualquer magia.
+O gerador falha se uma habilidade, uma passiva citada ou um efeito ficar sem lugar. Pedra-chave precisa de
+`price`. Efeito novo precisa de rótulo e de alguém que o leia (ver abaixo). Depois rode `check_skill_wheel`
+e `sim_balance_v9`, e traduza os textos novos (`python tools/i18n.py missing`).
 
 ### Efeitos possíveis (passivos e buffs)
 
@@ -477,16 +422,16 @@ Campos:
 | `zone_power_pct` | `0.06` | +6% de dano e cura dos efeitos no chão e selos (teto +60%) |
 | `zone_rate_pct` | `0.05` | pulsos 5% mais rápidos, no mesmo tempo total (teto +40%) |
 
-Os ramos usam também chaves próprias (`stealth_duration`,
+A roda usa também chaves próprias (`stealth_duration`,
 `summon_limit`, `curse_power`, `self_resurrect`…; lista com o texto de
 cada uma em `PerkSystem.EFFECT_LABELS`/`FLAG_LABELS`). `Stats.get_mod(key)` aceita **qualquer** chave: para um efeito novo, leia-o
 com `stats.get_mod("chave")` (ou `U.mod(stats, "chave")` numa habilidade)
 onde fizer sentido e **dê um rótulo** em `PerkSystem.EFFECT_LABELS` (e
 `PERCENT_KEYS`/`FLAG_LABELS`/`NEGATIVE_KEYS` se for o caso) — sem rótulo
-ela aparece crua no texto da árvore.
+ela aparece crua no texto do talento.
 
 Teste: com o [modo de teste](../ambiente.md#modo-de-teste), F5, suba de level
-ou abra a árvore com `P`, compre e confira o efeito/toast.
+ou abra a roda com `P`, compre e confira o efeito/toast.
 
 ## Ajustar a base do personagem e os kits
 
@@ -501,7 +446,7 @@ ou abra a árvore com `P`, compre e confira o efeito/toast.
 `main` + `extra`; a segunda só `extra`.
 
 - "Classe nova" = [arquétipo novo](#arquétipo-novo) (só nome e
-  perfil) + [ramo novo](#ramo-novo-na-árvore) (as habilidades).
+  perfil) + uma origem em `tools/build_skill_wheel.py` (as habilidades).
 - A aparência do player continua em `data/appearance.json` → `classes`
   (a entrada `knight` é o boneco de todos).
 - Rode `check_skills_v9.gd` ao mexer aqui.

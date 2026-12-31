@@ -224,6 +224,9 @@ func _check_input_map() -> void:
 				key = "axis:%d:%d" % [m.axis, signi(int(m.axis_value))]
 			if key.is_empty():
 				continue
+			# D-pad para baixo: um toque lança o 6º espaço, segurar chama o Retorno.
+			if a == "cast_6" and key == "joy:%d" % JOY_BUTTON_DPAD_DOWN:
+				continue
 			if seen.has(key) and seen[key] != a:
 				dup.append("%s em %s e %s" % [key, seen[key], a])
 			seen[key] = a

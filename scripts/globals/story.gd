@@ -134,7 +134,7 @@ func check(cond: Variant) -> bool:
 			var player := get_tree().get_first_node_in_group("player")
 			var inv := player.get_node_or_null("Inventory") as Inventory if player else null
 			return inv != null and inv.has_item(p[1], int(p[2]) if p.size() > 2 else 1)
-		"perks_spent": return not PerkSystem.ranks.is_empty()
+		"perks_spent": return PerkSystem.spent_points() > 0
 	push_warning("Story: condição desconhecida: %s" % text)
 	return true
 

@@ -266,19 +266,18 @@ func _check_texts() -> void:
 	var perks := _g("PerkSystem")
 	var raw: Array[String] = []
 	var n := 0
-	for tree in perks.all_tree_ids():
-		for pid in perks.get_nodes(tree):
-			var eff: Dictionary = perks.get_perk(pid).get("effects", {})
-			if eff.is_empty():
+	for pid in perks.get_nodes():
+		var eff: Dictionary = perks.get_perk(pid).get("effects", {})
+		if eff.is_empty():
+			continue
+		n += 1
+		var txt: String = perks.describe_effects(eff)
+		for k in eff:
+			# v14: as chaves do Soco (punch_*) ganham rótulo do agente G em paralelo.
+			if String(k).begins_with("punch_") and not perks.EFFECT_LABELS.has(k):
 				continue
-			n += 1
-			var txt: String = perks.describe_effects(eff)
-			for k in eff:
-				# v14: as chaves do Soco (punch_*) ganham rótulo do agente G em paralelo.
-				if String(k).begins_with("punch_") and not perks.EFFECT_LABELS.has(k):
-					continue
-				if txt.contains(String(k)) or not (perks.EFFECT_LABELS.has(k) or perks.FLAG_LABELS.has(k)):
-					raw.append("%s:%s" % [pid, k])
+			if txt.contains(String(k)) or not (perks.EFFECT_LABELS.has(k) or perks.FLAG_LABELS.has(k)):
+				raw.append("%s:%s" % [pid, k])
 	_check(n > 50 and raw.is_empty(), "describe_effects com rótulo pt-BR para todo modificador (%d passivos; crus: %s)" % [n, raw])
 	_check(perks.describe_effects({"stealth_duration": 2, "summon_power": 0.1}) == "+2 s de invisibilidade, +10% força das invocações",
 		"exemplo de rótulo: %s" % perks.describe_effects({"stealth_duration": 2, "summon_power": 0.1}))
@@ -286,7 +285,7 @@ func _check_texts() -> void:
 	var bad: Array[String] = []
 	var rx := RegEx.create_from_string("(?i)\\bclasses?\\b")
 	for path in ["res://data/items.json", "res://data/spells.json", "res://data/spells/physical.json", "res://data/spells/arcane.json",
-			"res://data/perks/physical.json", "res://data/perks/arcane.json"]:
+			"res://data/perks/wheel.json"]:
 		var d: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(path))
 		_collect_class_texts(d, rx, path.get_file(), bad)
 	_check(bad.is_empty(), "nenhum texto de item/magia/talento fala em classe (%s)" % [bad])
@@ -354,49 +353,23 @@ func _play_build(b: Dictionary) -> void:
 	_check(after == before + st.level - 1 and st.skill_points == 0, "%s: pontos gastos em %s pela aba Skills (%d → %d)" % [bname, main_skill if alt == main_skill else main_skill + "/" + alt, before, after])
 	_check(String(st.get_archetype().get("id", "")) == bid, "%s: continua %s depois dos pontos (%s)" % [bname, db.archetype_name(bid), st.get_archetype().get("id", "")])
 	tab.queue_free()
-	# Árvore: compra os ramos da build em sequência; ativos na barra.
+	# Roda: segue os caminhos até as técnicas das origens da build.
 	var perks := _g("PerkSystem")
 	var actives: Array[String] = []
-	var bought_in := {}
-	# Alterna entre os ramos para distribuir os pontos, priorizando nós novos.
-	var gate_errors: Array[String] = []
-	var crossed_gates := {}
+	_check(perks.origin == bid, "%s: nasceu na própria origem (%s)" % [bname, perks.origin])
+	var goals: Array = perks.get_nodes().keys().filter(func(id): return perks.get_perk(id).type == "active" and b["branches"].any(func(c): return c in perks.get_perk(id).origins))
 	var progress := true
 	while progress:
 		progress = false
-		for tree: String in b["branches"]:
-			var pick := ""
-			var invested: int = perks.tree_points(tree)
-			for pid in perks.get_nodes(tree):
-				var node: Dictionary = perks.get_perk(pid)
-				if node.type == "active" and perks.get_rank(pid) == 0:
-					var gate: Dictionary = perks.gate_for_row(tree, int(node.row))
-					var missing := maxi(0, int(gate.points) - invested)
-					if perks.gate_points_missing(pid) != missing or (missing > 0 and perks.can_buy(pid)):
-						gate_errors.append("%s com %d pontos gastos" % [pid, invested])
-					# As técnicas sem pré-requisito ficam disponíveis assim que
-					# o nível, a camada e o saldo de pontos permitem a compra.
-					if int(gate.points) > 0 and missing == 0 and node.get("requires", []).is_empty() \
-							and st.level >= int(node.get("min_level", 0)) and perks.points >= perks.perk_cost(pid):
-						if not perks.can_buy(pid):
-							gate_errors.append("%s bloqueada: %s" % [pid, perks.buy_block_reason(pid)])
-						crossed_gates[tree] = true
-				if perks.can_buy(pid) and (pick.is_empty() or (perks.get_rank(pid) == 0 and perks.get_rank(pick) > 0)):
-					pick = String(pid)
-			for pid in ([pick] if not pick.is_empty() else []):
-				if perks.can_buy(pid):
-					perks.buy(pid)
-					bought_in[tree] = int(bought_in.get(tree, 0)) + 1
-					var sp := String(perks.get_perk(pid).get("spell", ""))
-					if not sp.is_empty() and not actives.has(sp):
-						actives.append(sp)
-					progress = true
-					break
+		goals.sort_custom(func(x, y): return perks.path_cost(x) < perks.path_cost(y))
+		for id in goals:
+			if perks.get_rank(id) == 0 and perks.path_block_reason(id).is_empty() and perks.buy_path(id):
+				actives.append(String(perks.get_perk(id).spell))
+				progress = true
+				break
 	await _wait(2)
 	_unpause()
-	_check(bought_in.size() >= 2, "%s: nós comprados em %d ramos (%s)" % [bname, bought_in.size(), bought_in])
-	_check(crossed_gates.size() == b["branches"].size() and gate_errors.is_empty(),
-		"%s: ativas liberadas por camada em cada ramo (%s)" % [bname, gate_errors])
+	_check(actives.size() >= 5 and perks.spent_points() <= perks.earned_points(st.level), "%s: %d técnicas com %d pontos (%s)" % [bname, actives.size(), perks.spent_points(), actives])
 	var loadout: Array[String] = []
 	for sp in actives:
 		if loadout.size() < 5:
@@ -404,7 +377,7 @@ func _play_build(b: Dictionary) -> void:
 	_caster().set_loadout(loadout)
 	_g("EventBus").loadout_changed.emit()
 	_check(loadout.size() >= 3, "%s: barra com %d habilidades da árvore (%s)" % [bname, loadout.size(), loadout])
-	await _shot_menus(bid, String(b["branches"][1]))
+	await _shot_menus(bid)
 	# Combate no overworld.
 	await _go_overworld_spot()
 	await _shot("%s_02_overworld" % bid)
@@ -503,8 +476,8 @@ func _clear_enemies_only() -> void:
 			e.queue_free()
 	await _wait(3)
 
-## Prints (só com janela) da árvore aberta num passivo do 2º ramo e da aba Skills.
-func _shot_menus(bid: String, tree: String) -> void:
+## Prints (só com janela) da roda aberta na origem e da aba Skills.
+func _shot_menus(bid: String) -> void:
 	if _shots.is_empty() or DisplayServer.get_name() == "headless":
 		return
 	var m := get_first_node_in_group("character_menu")
@@ -513,25 +486,23 @@ func _shot_menus(bid: String, tree: String) -> void:
 		return
 	m.open_tab("talents")
 	await _wait(3)
-	pt.select_branch(tree)
+	pt.select_node(_g("PerkSystem").start_of(bid))
 	await _wait(2)
-	var perks := _g("PerkSystem")
-	var pick := ""
-	for pid in perks.get_nodes(tree):
-		if not (perks.get_perk(pid).get("effects", {}) as Dictionary).is_empty():
-			pick = pid
-	if not pick.is_empty():
-		pt._select(pick)
-		var btn: Button = pt.node_button(pick)
-		if btn:
-			btn.grab_focus()
-	await _shot("%s_04_arvore_%s" % [bid, tree])
+	await _shot("%s_04_roda" % bid)
 	m.open_tab("skills")
 	await _wait(3)
 	await _shot("%s_05_skills" % bid)
 	m.close()
 	await _wait(2)
 	paused = false
+
+## Aprende `id` como um jogador: gasta por perto até os anéis do caminho abrirem.
+func _learn(ps: Node, id: String) -> bool:
+	while not ps.path_block_reason(id).is_empty():
+		var near: Array = ps.available_perks()
+		if near.is_empty() or not ps.buy(near[0]):
+			return false
+	return ps.buy_path(id)
 
 # --- 3. fluxos especiais --------------------------------------------------------
 
@@ -548,21 +519,9 @@ func _check_special() -> void:
 	_main.call("debug_add_levels", _player(), 24)
 	_unpause()
 	var perks := _g("PerkSystem")
-	var branches := ["sorcerer", "thief", "knight", "healer"]
-	perks.points = 0
-	for tree in branches:
-		for pid in perks.get_nodes(tree):
-			perks.points += perks.perk_cost(pid) * perks.max_rank(pid)
-	for tree in branches:
-		var progress := true
-		while progress:
-			progress = false
-			for pid in perks.get_nodes(tree):
-				if perks.can_buy(pid):
-					perks.buy(pid)
-					progress = true
-					break
-	_check(perks.points == 0, "todos os ranks dos quatro ramos compráveis no nível 25")
+	perks.points = 400
+	var closed: Array = ["mimic", "thief_vanish", "key_rebirth"].filter(func(id): return not _learn(perks, id))
+	_check(closed.is_empty(), "Mimetismo, Sumir e a ressurreição compráveis a partir da mesma origem %s" % [closed])
 	await _wait(2)
 	_unpause()
 	var caster := _caster()
@@ -727,7 +686,7 @@ func _check_migration() -> void:
 	var perks := _g("PerkSystem")
 	var caster := _caster()
 	_check(st.level == 30 and st.skill_points == 29, "nível 30 e 29 pontos de skill livres (%d)" % st.skill_points)
-	_check(perks.points == perks.earned_points(30) and perks.ranks.is_empty(), "todos os pontos de árvore devolvidos (%d; v14: 2 por nível)" % perks.points)
+	_check(perks.points == perks.earned_points(30) and perks.spent_points() == 0, "todos os pontos de árvore devolvidos (%d; v14: 2 por nível)" % perks.points)
 	_check(not caster.loadout.has("whirlwind") and not caster.loadout.has("ground_slam") and caster.loadout.has("heal_self"),
 		"magias dos talentos antigos saem da barra (%s)" % [caster.loadout])
 	var eq: Node = _player().get_node("Equipment")
@@ -741,7 +700,7 @@ func _check_migration() -> void:
 		tab.spend("blades")
 	tab.queue_free()
 	_check(st.get_skill("blades") == 13, "pontos de skill da migração podem ser gastos (Lâminas %d)" % st.get_skill("blades"))
-	_check(perks.buy("warrior_weapon_mastery") and perks.buy("warrior_charge"), "compra nós na árvore livre depois da migração")
+	_check(perks.origin == "knight" and perks.buy_path("knight_shield_bash"), "origem derivada e compra na roda depois da migração")
 	await _wait(2)
 	_unpause()
 	await _go_overworld_spot()

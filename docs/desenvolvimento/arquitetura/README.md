@@ -7,7 +7,7 @@ cada.
 |---|---|
 | [Autoloads e sinais](autoloads-e-sinais.md) | Serviços globais e a comunicação entre sistemas |
 | [Componentes](componentes.md) | Peças reutilizáveis de combate, HUD, mundo e painéis |
-| [Combate e personagem](combate-e-personagem.md) | Skills, árvore, magias, fórmulas, efeitos de itens, morte e saque |
+| [Combate e personagem](combate-e-personagem.md) | Skills, roda de talentos, magias, fórmulas, efeitos de itens, morte e saque |
 | [Mundo](mundo.md) | Grade, mapas, regiões, geração do mundo, masmorras, cidades e viagem |
 | [História e missões](historia-e-missoes.md) | Diálogos, missões, crônicas e finais |
 | [Vida no mundo](vida-no-mundo.md) | Relógio, morte, casas, encontros e montarias |

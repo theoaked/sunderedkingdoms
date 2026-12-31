@@ -14,7 +14,8 @@ extends RefCounted
 ##  `execute` {threshold, mult} (alvo com HP ≤ threshold leva × mult),
 ##  `backstab_mult` (× se o dono está invisível, acabou de usar Passo
 ##  Sombrio — meta v9_backstab — ou o alvo está lento/atordoado; + passivo
-##  `backstab_pct`), `defense_scale` (soma defesa total × k na base — Golpe
+##  `backstab_pct`), `ambush_poison` {dps, duration} (veneno só em emboscada),
+##  `defense_scale` (soma defesa total × k na base — Golpe
 ##  de Escudo), `heal_pct` (cura o dono em % do dano causado),
 ##  `bonus_vs_tag` {mob_ids: [...], mult} (ex.: sagrado vs mortos-vivos),
 ##  `steal_gold` {min, per_level} (Furto: 1 vez por mob), `vfx_hit`.
@@ -102,7 +103,8 @@ static func _apply(caster: Node, spell: Dictionary, stats: Stats, enemy: Node2D,
 	if not exe.is_empty() and float(est.hp) <= float(est.max_hp) * float(exe.get("threshold", 0.3)):
 		m *= float(exe.get("mult", 2.0))
 	var bs := float(spell.get("backstab_mult", 0.0))
-	if bs > 0.0 and _is_backstab(caster, enemy):
+	var ambush := bs > 0.0 and _is_backstab(caster, enemy)
+	if ambush:
 		m *= bs + U.mod(stats, "backstab_pct")
 		VFX.spawn("ambush_strike", enemy.global_position)
 	var bv: Dictionary = spell.get("bonus_vs_tag", {})
@@ -111,7 +113,7 @@ static func _apply(caster: Node, spell: Dictionary, stats: Stats, enemy: Node2D,
 	var base := -1
 	var ds := float(spell.get("defense_scale", 0.0))
 	if ds > 0.0:
-		base = int(spell.get("damage", 0)) + int(round(stats.get_total_defense() * ds))
+		base = roundi(float(spell.get("damage", 0)) + stats.get_total_defense() * ds)
 	var dmg := U.damage(caster, spell, stats, m, base)
 	var dealt := U.hit(caster, stats, enemy, dmg, spell)
 	var vh := String(spell.get("vfx_hit", ""))
@@ -128,7 +130,9 @@ static func _apply(caster: Node, spell: Dictionary, stats: Stats, enemy: Node2D,
 	var bl: Dictionary = spell.get("bleed", {})
 	if not bl.is_empty():
 		U.bleed(enemy, float(bl.get("dps", 4)) * p * (1.0 + U.mod(stats, "bleed_pct")), float(bl.get("duration", 5.0)))
-	var po: Dictionary = spell.get("poison", {})
+	var po: Dictionary = spell.get("ambush_poison", {}) if ambush else {}
+	if po.is_empty():
+		po = spell.get("poison", {})
 	if not po.is_empty():
 		ItemEffects.apply_burn(enemy, "poison", float(po.get("dps", 4)) * p, float(po.get("duration", 5.0)))
 	var hp := float(spell.get("heal_pct", 0.0))

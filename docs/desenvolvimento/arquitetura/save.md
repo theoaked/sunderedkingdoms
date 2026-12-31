@@ -57,6 +57,7 @@ save. Um arquivo de versão **maior** que a do jogo gera um aviso e tenta carreg
 | 6 | Mundo de 900 × 600: posição e névoa convertidas por `scripts/world/geography.gd` |
 | 7 | Relógio e casas. Quem ficaria dentro de uma parede nova vai para a célula livre mais próxima (`_unstick`) |
 | 8 | Cidades ampliadas (993 × 661): posição, névoa e móveis da casa própria andam com a cidade |
+| 9 | Roda única de talentos: pontos devolvidos, origem deduzida das skills |
 
 Campo novo e opcional não exige versão nova: leia com um padrão. Só aumente `SAVE_VERSION` se o
 formato antigo deixar de servir. O passo a passo está em

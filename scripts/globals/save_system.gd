@@ -32,7 +32,7 @@ var active_slot := 0
 ## 3 = v7 parte 2, mapa `overworld` no lugar de `town`; 4 = v9, personagem
 ## sem classe (skills em `player.stats.skills`/`skill_points`).
 ## 5 = v14, árvores de talentos refeitas (2 pontos por nível, ativas até
-## rank 5): save ≤ 4 tem os talentos devolvidos (ver `_migrate_v5`).
+## rank 5): save ≤ 4 tem os talentos devolvidos (ver `_refund_talents`).
 ## Save mais antigo carrega normalmente (sem `appearance` = aparência padrão;
 ## `town` vira `overworld`; classe vira skills — ver migrate()).
 ## 6 = mundo de 900 × 600: posição e névoa do overworld convertidas para a
@@ -41,11 +41,13 @@ var active_slot := 0
 ## novos podem ter coberto a célula salva (ver `_unstick`).
 ## 8 = cidades ampliadas: posição, névoa e móveis da casa própria mudam de
 ## lugar.
-const SAVE_VERSION := 8
+## 9 = a roda única de talentos no lugar das 16 árvores: os pontos voltam e a
+## origem sai das skills (Player.deserialize).
+const SAVE_VERSION := 9
 const WORKSHOP_MOVED_NOTICE := "O Coureiro Baltar mudou a oficina para Duna Partida, a leste de Solmorto."
 const WORLD_MOVED_NOTICE := "Os reinos cresceram: as cidades estão maiores e têm prédios novos."
-## v14: aviso mostrado ao carregar um save com as árvores antigas.
-const TALENTS_RESET_NOTICE := "As árvores de talentos foram refeitas: seus pontos foram devolvidos."
+## Aviso ao carregar um save com as árvores antigas.
+const TALENTS_RESET_NOTICE := "Os talentos agora são uma roda só: seus pontos foram devolvidos."
 ## Avisos do último load (migração), mostrados como toast; checagens leem.
 var last_load_notices: Array[String] = []
 ## v9: classe antiga (save ≤ 3) → distribuição equivalente de skills (10
@@ -304,8 +306,8 @@ static func migrate(data: Dictionary) -> Dictionary:
 		_migrate_v3(out)
 	if version < 4:
 		_migrate_v4(out)
-	if version < 5:
-		_migrate_v5(out)
+	if version < 9:
+		_refund_talents(out)
 	if version < 6:
 		_move_world(out, 5)
 	if version < 8:
@@ -340,12 +342,11 @@ static func _move_homes(out: Dictionary) -> void:
 			if cell.size() >= 2:
 				piece["cell"] = [int(cell[0]) + shift.x, int(cell[1]) + shift.y]
 
-## v5 (v14): árvores refeitas — os ids antigos continuam, mas custos, ranks e
-## portões mudaram. Todos os pontos voltam (ranks zerados, pontos =
-## PerkSystem.earned_points(nível), já com 2 por nível). As magias que vinham
-## de talentos saem da barra no load (PerkSystem.sanitize_loadout); as da
-## base (e o Soco) ficam. Marca `_talents_reset` para o aviso ao jogador.
-static func _migrate_v5(out: Dictionary) -> void:
+## Os talentos foram refeitos: todos os pontos voltam (ranks zerados, pontos =
+## PerkSystem.earned_points(nível)). As magias que vinham de talentos saem da
+## barra no load (PerkSystem.sanitize_loadout); as da base (e o Soco) ficam.
+## Marca `_talents_reset` para o aviso ao jogador.
+static func _refund_talents(out: Dictionary) -> void:
 	var player: Dictionary = out.get("player", {})
 	if player.is_empty():
 		return

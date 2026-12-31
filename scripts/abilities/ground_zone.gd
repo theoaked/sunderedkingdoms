@@ -9,7 +9,8 @@ extends Node2D
 ##  - `heal`: cura o dono e os aliados dentro; `drain`: devolve parte do dano;
 ##  - `guard`: modificadores do dono enquanto ele estiver dentro;
 ##  - `restore` {stamina, mana}: recurso por pulso em que atingiu alguém;
-##  - `ramp`: cada pulso soma essa fração ao dano.
+##  - `ramp`: cada pulso soma essa fração ao dano;
+##  - `opening`: multiplica o dano do primeiro pulso.
 ## O dano não passa pelos efeitos "ao acertar" dos itens: um pulso repetido em
 ## muitos inimigos multiplicaria o bônus fixo de uma arma lendária.
 ## Mobs calmos não são provocados por uma zona que passa por eles.
@@ -100,6 +101,8 @@ func _enemies(reach: float) -> Array[Node2D]:
 
 func pulse() -> void:
 	var grow := 1.0 + float(spell.get("ramp", 0.0)) * pulses
+	if pulses == 0:
+		grow *= float(spell.get("opening", 1.0))
 	pulses += 1
 	var inside := global_position.distance_to(source.global_position) <= radius
 	if inside and spell.has("guard"):

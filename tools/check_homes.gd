@@ -163,7 +163,8 @@ func _check_recall() -> void:
 	var hints: GDScript = load("res://scripts/globals/input_hints.gd")
 	_check(hints.key("recall") == "H" and hints.pad("recall") == "Dv", "atalhos H e D-pad para baixo (%s)" % hints.hint("recall"))
 	for a in InputMap.get_actions():
-		if a != "recall" and not String(a).begins_with("ui_"):
+		# O 6º espaço divide o D-pad: toque lança, segurar chama o Retorno.
+		if a not in [&"recall", &"cast_6"] and not String(a).begins_with("ui_"):
 			for e in InputMap.action_get_events(a):
 				_check(not (e is InputEventKey and e.physical_keycode == KEY_H) and not (e is InputEventJoypadButton and e.button_index == JOY_BUTTON_DPAD_DOWN), "%s não usa os mesmos botões" % a)
 	var bar: Node = _main.find_child("SpellBar", true, false)

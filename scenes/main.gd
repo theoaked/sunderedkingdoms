@@ -87,16 +87,16 @@ func _show_class_select() -> void:
 		add_child(intro)
 		await intro.finished
 	var panel := CLASS_SELECT_SCENE.instantiate()
-	panel.character_created.connect(_on_character_created)
+	panel.character_created.connect(func(skills: Dictionary) -> void: _on_character_created(skills, panel.chosen_origin()))
 	add_child(panel)
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 
 ## v9: personagem criado com a distribuição `skills` ({skill_id: pontos}).
 ## O Player aplica a base, as skills, o arquétipo e o kit inicial.
-func _on_character_created(skills: Dictionary) -> void:
+func _on_character_created(skills: Dictionary, origin := "") -> void:
 	var player := get_tree().get_first_node_in_group("player")
 	if player and player.has_method("start_new_character"):
-		player.start_new_character(skills)
+		player.start_new_character(skills, origin)
 	var opening := _opening()
 	get_tree().paused = false
 	if not opening.is_empty():

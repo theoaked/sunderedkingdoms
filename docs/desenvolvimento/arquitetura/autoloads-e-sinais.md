@@ -15,7 +15,7 @@ Na ordem de `project.godot`:
 | `Story` | Condições de história, crônicas lidas e quem governa Altarrubra |
 | `SaveSystem` | Salvar, carregar e migrar |
 | `GameOptions` | Preferências compartilhadas entre partidas (`user://options.cfg`) |
-| `PerkSystem` | Árvore de talentos |
+| `PerkSystem` | Roda de talentos |
 | `WorldManager` | Mapa atual, baús e chefes |
 | `Grid` | Grade de tiles, ocupação e caminhos |
 | `VFX` | Efeitos visuais, números de dano e tremor |
@@ -101,32 +101,29 @@ Na ordem de `project.godot`:
   `user://save_slot_<n>.json` e os automáticos (ver [Save / Load](save.md)).
 
 - **`PerkSystem`** (`scripts/globals/perk_system.gd`).
-  Árvores de talentos (`data/perks/*.json`), pontos livres e ranks comprados.
-  - Dados: `get_tree_def(class)`, `get_nodes(class)`, `get_branches(class)`,
-    `get_perk(id)`.
-  - Estado: `ranks` (perk_id → rank), `points`; `get_rank`, `max_rank`,
-    `perk_cost`, `spent_points`.
-  - Regras: `buy_block_reason(id)` (texto do motivo ou `""`), `can_buy`,
-    `is_unlocked` (requires + level, ignorando pontos), `available_perks()`.
+  Roda de talentos (`data/perks/wheel.json`), origem, pontos livres e ranks comprados.
+  - Dados: `get_nodes()`, `get_perk(id)`, `neighbors(id)`, `links()`, `rings()`, `start_of(classe)`,
+    `spell_perk(magia)`.
+  - Estado: `origin`, `ranks` (perk_id → rank), `points`; `get_rank`, `max_rank`, `perk_cost`,
+    `spent_points`. `set_origin(classe)` só vale sem pontos gastos.
+  - Regras: `buy_block_reason(id)` (texto do motivo ou `""`), `can_buy`, `ring_open`,
+    `is_unlocked` (ligação + anel, ignorando pontos), `available_perks()`.
+  - Caminho: `path_to(id)` devolve o mais barato até um nó; `path_cost`, `path_block_reason`, `buy_path`.
   - `buy(id)`: gasta pontos, soma 1 rank, reaplica passivos e, se ativo,
     ensina a magia (`SpellCaster.learn_spell`; barra cheia → signal local
-    `spell_needs_slot(spell_id)` para a árvore pedir o slot).
-  - `known_spells()` reúne as habilidades iniciais, as aprendidas na árvore
+    `spell_needs_slot(spell_id)` para a tela pedir o slot).
+  - `known_spells()` reúne as habilidades iniciais, as aprendidas na roda
     e as concedidas pelos equipamentos, incluindo os dois espaços de anéis.
   - `compute_modifiers()` soma os efeitos gerais das passivas por rank.
     `apply_to_player()` recalcula os modificadores de `Stats` ao comprar,
     carregar ou redefinir os talentos.
-  - `rank_mods_for()` consulta o campo `cooldown_perk` da ativa e aplica
-    `technique_cooldown_pct` apenas a ela. O fator de recarga do rank,
-    a Cadência e o bônus global de equipamento se multiplicam, com piso
-    de 30% do tempo original. Menu e lançamento usam o mesmo cálculo.
-  - Reset: `reset_cost()` = `max(100, level × 40)`, `reset_tree()`,
+  - `rank_mods_for()` consulta `cooldown_perks` da ativa e aplica `technique_cooldown_pct` apenas a ela.
+    Com todos comprados, a recarga some. O bônus global de equipamento multiplica o resto, com piso de 30%
+    do tempo original. Menu e lançamento usam o mesmo cálculo.
+  - Reset: `reset_cost()` = `max(100, level × 40)`, `reset_tree()` (mantém a origem),
     `reset_with_gold()` (ação de diálogo `reset_perks`), `reset_state()`
     (partida nova / `apply_class`).
   - Cada `EventBus.player_leveled_up` concede dois pontos.
-  - Além do `data/perks.json`, carrega e soma todo
-    `data/perks/*.json` (mesmo formato; um arquivo por grupo de ramos). O
-    `SpellDB` faz o mesmo com `data/spells/*.json`.
   - Signals locais: `points_changed`, `perks_changed`, `spell_needs_slot`.
   - `serialize()` / `deserialize(data, level)` (ver Save).
 

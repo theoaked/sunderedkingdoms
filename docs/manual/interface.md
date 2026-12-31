@@ -8,7 +8,7 @@
 | Acima do orbe de vida | **Selo de pontos**, só com pontos livres. O número são talentos; a bolinha azul, skills. Clique para abrir |
 | Canto inferior direito | **Orbe de mana** e, acima, o ouro |
 | Base da tela | Linha de XP até o próximo nível |
-| Centro de baixo | **Barra de ação**: ataque padrão (moldura dourada), 5 magias, poções, montaria e Retorno |
+| Centro de baixo | **Barra de ação**: ataque padrão (moldura dourada), 5 magias (6 com a pedra-chave Sexto Sentido), poções, montaria e Retorno |
 | Canto superior direito | **Minimapa**, relógio e missões acompanhadas |
 | Topo | Barra do chefe, avisos e regiões perigosas |
 
@@ -22,7 +22,7 @@ Uma janela com abas, que pausa o jogo:
 | Aba | Conteúdo |
 |---|---|
 | **Inventário** | Mochila, boneco com o equipamento, detalhes e comparação |
-| **Talentos** | Árvore de 16 ramos e barra de magias |
+| **Talentos** | [Roda de talentos](talentos-e-magias.md) e barra de magias |
 | **Skills** | Pontos de cada skill e o arquétipo atual |
 | **Mapa** | Mapa-múndi |
 | **Missões** | Diário, contratos e crônicas |

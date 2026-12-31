@@ -2913,3 +2913,31 @@ reais em CC0 ou domínio público; a origem de cada uma está em `assets/audio/S
 - **17 ambientes** de 48 s com gravações de campo, e eco em cada masmorra. O ambiente abaixa durante a luta.
 - **Sem gravação do objeto real**: o arco, entre outros, usa foley. A lista está em `SOURCES.md`.
 - A trilha do prólogo não mudou.
+
+## Planície, deserto, neve e Cataclismo mais resistentes — 2026-12-30
+
+- **Doze criaturas** com mais vida ou dano, no mesmo ritmo da floresta. As que mais mudaram eram as pequenas,
+  que caíam em 1 a 2 s: aranhas, slimes, o goblin pardo, o chacal e o morcego das brasas. O XP acompanha a vida.
+- **Borda do deserto**: dois chacais nasciam a cerca de 20 passos da primeira caçada e derrubavam quem estava no
+  nível 3. Saíram; `clear` em `world_layout.json` mantém a faixa livre ao gerar o mapa.
+
+## Esquema da árvore única — 2026-12-30
+
+- **Só o esquema, nada no jogo ainda.** `docs/analise-mecanicas/arvore.html` mostra as 16 árvores reunidas numa roda:
+  classes na borda, técnicas divididas entre vizinhas e as mais fortes no centro. Dá para montar um personagem e anotar.
+- `tools/build_skill_wheel.py` gera os dados a partir de `data/perks` e falha se uma habilidade, uma passiva citada ou
+  um efeito ficar sem lugar. Rode de novo se a árvore atual mudar.
+
+## Roda única de talentos no jogo — 2026-12-31
+
+- **As 16 árvores viraram uma roda.** Cada personagem nasce numa origem na borda e cresce por talentos ligados
+  até o centro, que abre no nível 61. O esquema foi aprovado antes; `data/perks/wheel.json` é gerado.
+- **520 talentos, 122 técnicas.** 17 técnicas gêmeas se uniram, e a que ficou herdou o efeito da outra. Os
+  dois rolamentos viraram talentos da esquiva.
+- **Dez pedras-chave com preço**, entre elas a Segunda Origem e o sexto espaço da barra.
+- **Tela nova**: a roda anda e aproxima, mostra o caminho mais barato até um talento e compra o caminho inteiro.
+- **Força**: a primeira versão deixava todos 30% a 90% mais fortes no nível 50. Notáveis e origens caíram de 5 para 3
+  ranks antigos. Ficou perto de 25% acima das árvores, e as criaturas comuns ganharam 20% de vida do nível 8 em
+  diante. O ataque básico caiu de 59% para 50% do dano no nível 50, a meta do plano.
+- **Saves antigos** (versão 9): os pontos voltam, e a origem vem das skills.
+- `check_skill_wheel` substitui `check_v14_trees` e `check_v14_talents_ui`.

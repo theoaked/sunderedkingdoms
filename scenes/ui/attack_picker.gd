@@ -164,9 +164,8 @@ func _list_counters(caster: SpellCaster) -> void:
 			focus_b = b
 	for id in SpellDB.all_ids():
 		if SpellCaster.is_counter(id) and not caster.counter_options().has(id):
-			var tree_id := PerkSystem.tree_of(id)
-			var tree := SkillUI.branch_name(tree_id, PerkSystem.get_tree_def(tree_id))
-			var locked := _counter_row(id, id, Lang.t("talento da árvore %s") % tree, false)
+			var area := String(PerkSystem.get_perk(PerkSystem.spell_perk(id)).get("area", ""))
+			var locked := _counter_row(id, id, Lang.t("talento em %s") % area, false)
 			locked.disabled = true
 			locked.focus_mode = Control.FOCUS_NONE
 	_fit_scroll.call_deferred()

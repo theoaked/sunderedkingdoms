@@ -205,6 +205,10 @@ func _sync() -> void:
 						near.append(ally)
 		for buff: Dictionary in _buffs.values():
 			_sum(mods, buff.mods)
+		# Preço da pedra-chave Ressurreição: vale só durante a luta.
+		var fighting := _stats.get_mod("combat_healing_pct") if in_combat() else 0.0
+		if fighting != 0.0:
+			_sum(mods, {"healing_received_pct": fighting})
 	_stats.set_state_modifiers(mods)
 	for ally: Variant in _shared:
 		if is_instance_valid(ally) and ally not in near:
@@ -265,6 +269,11 @@ func after_hit(target: Node, dealt: int, hit: Dictionary) -> void:
 	_combat = COMBAT_TIME
 	if dealt <= 0:
 		return
+	var refund := _stats.get_mod("mana_on_hit")
+	if hit.crit:
+		refund += _stats.get_mod("mana_on_crit")
+	if refund > 0.0:
+		_stats.gain_mana(refund)
 	var life := target.get_node("Stats") as Stats
 	for b in _blocks:
 		if b.fx.type == "strike" and b.fx.has("every"):
@@ -300,6 +309,9 @@ func _on_hit_taken(info: Dictionary) -> void:
 		return
 	_safe = 0.0
 	_rested.clear()
+	var refund := _stats.get_mod("mana_on_hurt")
+	if refund > 0.0 and is_instance_valid(foe) and foe.is_in_group("enemy"):
+		_stats.gain_mana(refund)
 	_fire("hurt", {"before": info.before})
 
 ## Escudo na mão e o golpe veio do lado para onde o jogador mira.

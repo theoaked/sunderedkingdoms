@@ -4,12 +4,14 @@ extends RefCounted
 ## spells/physical.json → `"mode"`:
 ##  - "multishot": leque de `count` flechas (+ passivo `multishot_extra`) em
 ##    `spread_deg`; cada uma com o dano × poder da skill. `speed`, `range`,
-##    `fx` (sprite), `vfx` (trail/impact), `slow` opcionais.
+##    `fx` (sprite), `vfx` (trail/impact), `slow` opcionais. `enchant_slow`
+##    {element, factor, duration}: a lentidão vale com aquele encantamento ativo.
 ##  - "rain": `waves` ondas (+ passivo `rain_waves`) a cada `interval` s no
 ##    ponto mirado (≤ `range`), raio `radius`; cada onda acerta todos no
 ##    raio depois de `impact_delay` s (queda das flechas).
 
 const U := preload("res://scripts/abilities/ability_util.gd")
+const AE := preload("res://scripts/abilities/ability_effects.gd")
 const PROJECTILE_SCENE := preload("res://scenes/combat/projectile.tscn")
 
 static func cast(caster: Node, spell: Dictionary, stats: Stats, dir: Vector2, target: Vector2) -> void:
@@ -29,6 +31,10 @@ static func cast(caster: Node, spell: Dictionary, stats: Stats, dir: Vector2, ta
 	var count := int(spell.get("count", 5)) + int(U.mod(stats, "multishot_extra"))
 	var spread := deg_to_rad(float(spell.get("spread_deg", 40.0)))
 	var c: Array = spell.get("color", [0.85, 0.7, 0.3])
+	var sl: Dictionary = spell.get("slow", {})
+	var chill: Dictionary = spell.get("enchant_slow", {})
+	if not chill.is_empty() and AE.active_enchant(caster) == String(chill.element):
+		sl = chill
 	for i in count:
 		var off := 0.0
 		if count > 1:
@@ -44,7 +50,6 @@ static func cast(caster: Node, spell: Dictionary, stats: Stats, dir: Vector2, ta
 		proj.global_position = (caster as Node2D).global_position
 		proj.setup(dir.rotated(off), dmg, float(spell.get("speed", 380)), float(spell.get("range", 320)), caster,
 			Color(float(c[0]), float(c[1]), float(c[2])))
-		var sl: Dictionary = spell.get("slow", {})
 		if not sl.is_empty():
 			proj.slow_factor = float(sl.get("factor", 1.0))
 			proj.slow_duration = float(sl.get("duration", 0.0))

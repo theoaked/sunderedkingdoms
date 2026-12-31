@@ -1,77 +1,57 @@
 extends Node
-## Árvore de talentos (perks). Autoload `PerkSystem`.
+## Talentos. Autoload `PerkSystem`.
 ##
-## Dados: `data/perks.json` — uma árvore por classe:
-##   { "<class_id>": { "branches": ["Nome col 0", ...],
-##                     "nodes": { "<perk_id>": { ...nó... } } } }
+## Uma roda só, em `data/perks/wheel.json` (gerada por
+## tools/build_skill_wheel.py): as 16 classes são os ramos da borda, e quanto
+## mais perto do centro, mais forte e menos ligado a uma classe é o talento.
+##
+## Regras:
+##  - o personagem nasce numa ORIGEM (`set_origin`), o nó inicial de uma classe;
+##  - só se compra o vizinho de um talento já comprado (`links`). A origem de
+##    outra classe não serve de passagem: só a pedra-chave Segunda Origem abre
+##    mais uma;
+##  - cada anel abre com um total de pontos gastos na roda (`rings`);
+##  - `POINTS_PER_LEVEL` pontos por nível. Pequeno custa 1, notável 2, técnica 2
+##    por rank, pedra-chave 3.
+##
 ## Campos do nó:
-##  - name, description (texto pro jogador)
-##  - type: "active" (concede a magia `spell`, de spells.json) ou
-##          "passive" (soma `effects` por rank — chaves em Stats.MODIFIER_KEYS)
-##  - max_rank (padrão 1), cost (pontos por rank, padrão 1)
-##  - requires (opcional): [perk_id] — todos precisam ter rank >= 1
-##  - min_level (opcional): level mínimo do player
-##  - col / row: posição na tela da árvore (col = ramo)
+##  - name, description, price (o preço da pedra-chave), area (nome do trecho)
+##  - kind: "start" | "small" | "notable" | "active" | "keystone"
+##  - type: "active" (concede a magia `spell`) ou "passive" (soma `effects`,
+##    chaves lidas por Stats.get_mod)
+##  - ring (1 na borda a 5 no centro), pos [x, y], cost, max_rank (padrão 1)
+##  - origins: classes de onde o talento veio; skill: a que ele mais usa
+##  - element: elemento da técnica (pedra-chave Elementos em Choque)
+##  - rank_scaling {power_pct, duration_pct, cooldown_pct}: por rank acima de 1
+##  - traits (textos) e rank_spell {rank: trecho da magia}: o que a técnica
+##    herdou das que foram unidas a ela
+##  - cooldown_perks: talentos que encurtam só esta técnica
 ##
-## Estado (vai no save, dentro de `player.perks`): ranks comprados e pontos
-## livres. Ganha POINTS_PER_LEVEL (v14: 2) pontos por level
-## (EventBus.player_leveled_up).
+## Estado (vai no save, em `player.perks`): origem, ranks e pontos livres.
 ##
-## v9 — ÁRVORE LIVRE: não há mais classe limitando. TODAS as árvores
-## (`all_class_ids()` / `all_tree_ids()`, cada uma = um ramo) estão
-## disponíveis; um ponto vale em qualquer uma. Dentro da árvore continuam
-## valendo `requires` e `min_level`. As APIs por classe (`get_nodes(id)`,
-## `get_branches(id)`, `get_tree_def(id)`) seguem iguais, só que `id` agora
-## é o id da árvore/ramo, não a classe do player. As árvores antigas
-## `knight`/`mage`/`paladin` antigas saíram do `data/perks.json` (QA v9: os
-## ramos de mesmo id em `data/perks/*.json` já as substituíam por merge); o
-## arquivo ficou `{}` e continua sendo lido (árvores extras podem voltar lá).
-## Campo opcional por nó: `"skill"` (id de Stats.SKILL_IDS) — informativo,
-## a habilidade escala por essa skill.
+## Magias conhecidas = as da base (classes.json) + as das técnicas compradas +
+## as dos focos mágicos equipados. A barra (SpellCaster.loadout) é um
+## subconjunto; se ela está cheia, `spell_needs_slot` pede um espaço à tela.
 ##
-## Magias: as conhecidas = magias da base (`known_spells` do
-## classes.json/adventurer) + magias dos perks ativos comprados + (v11) as
-## dos focos mágicos equipados (`grants_spells`). A barra (SpellCaster.loadout, 5 slots) é um subconjunto delas;
-## se a barra está cheia ao comprar um perk ativo, `spell_needs_slot` pede
-## pra UI (PerkTree) escolher o slot a substituir.
-##
-## Passivos: `compute_modifiers()` soma os efeitos e o resultado SUBSTITUI os
-## modificadores do Stats (Stats.set_modifiers) — recalculado do zero a cada
-## compra/reset/load, então não acumula erro.
-##
-## v14 — ÁRVORES MAIORES (dados gerados por tools/build_perks_v14.py):
-##  - `POINTS_PER_LEVEL` (2) pontos por level (`earned_points`).
-##  - Camadas/portões: a árvore tem `gates` = [{row, points, name}] (ordem de
-##    row). Para comprar um nó com `row >= gate.row` é preciso ter gasto ao
-##    menos `gate.points` pontos NAQUELA árvore (`tree_points`). Ver
-##    `get_gates`, `gate_for_row`, `layer_name`, `gate_block_reason`.
-##  - Ativas com `max_rank` 5: o rank 1 dá a magia; cada rank acima de 1 soma
-##    `rank_scaling` do nó ({power_pct, duration_pct, cooldown_pct}).
-##    `rank_mods(spell_id)` dá os fatores, `rank_power(spell_id)` o de poder
-##    (1.0 sem bônus) e `scale_spell` aplica no dicionário da magia — o
-##    SpellCaster do player lança a versão escalada (`ranked_spell`).
+## `compute_modifiers()` soma os efeitos e SUBSTITUI os modificadores do Stats a
+## cada compra, reset ou load: nada acumula.
 
 signal points_changed(points: int)
 signal perks_changed
-## Perk ativo comprado com a barra de magias cheia — a UI deve oferecer a
-## escolha do slot (PerkTree escuta e abre em modo "colocar na barra").
+## Técnica comprada com a barra cheia: a tela oferece a escolha do espaço.
 signal spell_needs_slot(spell_id: String)
 
-const PERKS_PATH := "res://data/perks.json"
-## v9: árvores extras, uma ou mais por arquivo (mesmo formato do perks.json),
-## somadas às do arquivo principal. Um arquivo por grupo de ramos evita que
-## agentes diferentes editem o mesmo JSON.
-const PERKS_DIR := "res://data/perks"
+const WHEEL_PATH := "res://data/perks/wheel.json"
 ## Custo do reset no Mestre Arcano: max(RESET_MIN_COST, level * RESET_COST_PER_LEVEL).
 const RESET_COST_PER_LEVEL := 40
 const RESET_MIN_COST := 100
-## v14: pontos de talento por level ganho.
 const POINTS_PER_LEVEL := 2
+const SECOND_ORIGIN := "key_origin"
 ## O rank sozinho não reduz mais que 50%. Especialização e equipamento
 ## multiplicam o tempo restante, com piso de 30% da recarga original.
 const MIN_COOLDOWN_MULT := 0.5
 const MIN_FINAL_COOLDOWN := 0.30
-## v14: o que o poder do rank escala dentro da magia (em qualquer nível do
+## O que o poder do rank escala dentro da magia (em qualquer nível do
 ## dicionário): dano, cura, dano por segundo, vida de invocação, frações de
 ## dano/cura (com teto 1.0) e enfraquecimento.
 const POWER_KEYS := ["damage", "amount", "heal", "dps", "flat", "hot", "hp", "mana_flat"]
@@ -81,7 +61,7 @@ const BUFF_BLOCKS := ["buff", "self_buff", "party_buff", "mods"]
 ## Durações escaladas por `duration_pct`.
 const DURATION_KEYS := ["duration", "buff_duration", "hot_duration", "slow_duration"]
 ## Blocos que nunca escalam (visual, cores, regras fixas).
-const SKIP_BLOCKS := ["vfx", "color", "tint", "requires_weapon", "bonus_vs_tag", "bonus_vs", "steal_gold", "execute", "pulse", "ranged", "portal"]
+const SKIP_BLOCKS := ["vfx", "color", "tint", "requires_weapon", "bonus_vs_tag", "bonus_vs", "steal_gold", "execute", "pulse", "ranged", "portal", "enchant_slow"]
 ## Chaves de modificador "liga/desliga" que nunca escalam.
 const NO_SCALE_KEYS := ["untargetable"]
 ## Tetos (frações) dos modificadores de buff escalados.
@@ -90,69 +70,72 @@ const BUFF_CAPS := {"damage_reduction_pct": 0.75, "dodge_chance": 0.75, "mana_sh
 ## Passivas que aumentam raio, duração, força e ritmo das magias em área.
 const AreaMods := preload("res://scripts/abilities/area_mods.gd")
 
-var _trees: Dictionary = {}
-## perk_id -> rank (só os comprados)
+var _wheel: Dictionary = {}
+var _nodes: Dictionary = {}
+var _around: Dictionary = {}    # perk_id -> Array[String] de vizinhos
+var _by_spell: Dictionary = {}  # spell_id -> perk_id
+## [só por anéis abertos, por qualquer anel]: nó -> anterior no caminho mais
+## barato. Refeito quando os ranks mudam.
+var _routes: Array[Dictionary] = []
+
+## Classe de origem ("" antes da criação do personagem).
+var origin: String = ""
+## perk_id -> rank (só os comprados; a origem conta como rank 1)
 var ranks: Dictionary = {}
 ## Pontos livres pra gastar.
 var points: int = 0
 
 func _ready() -> void:
-	var f := FileAccess.open(PERKS_PATH, FileAccess.READ)
-	if f == null:
-		push_error("PerkSystem: não consegui abrir %s" % PERKS_PATH)
-	else:
-		var parsed = Lang.json(PERKS_PATH)
-		if typeof(parsed) != TYPE_DICTIONARY:
-			push_error("PerkSystem: %s não é um JSON object válido" % PERKS_PATH)
-		else:
-			_trees = parsed
-	if DirAccess.dir_exists_absolute(PERKS_DIR):
-		for fname in DirAccess.get_files_at(PERKS_DIR):
-			if fname.get_extension() != "json":
-				continue
-			var extra = Lang.json(PERKS_DIR.path_join(fname))
-			if typeof(extra) == TYPE_DICTIONARY:
-				_trees.merge(extra, true)
-			else:
-				push_error("PerkSystem: %s não é um JSON object válido" % fname)
+	load_wheel(Lang.json(WHEEL_PATH))
+	perks_changed.connect(func(): _routes = [])
 	EventBus.player_leveled_up.connect(_on_player_leveled_up)
+
+func load_wheel(data: Dictionary) -> void:
+	_wheel = data
+	_nodes = data.get("nodes", {})
+	_around = {}
+	_by_spell = {}
+	_routes = []
+	for id: String in _nodes:
+		_around[id] = [] as Array[String]
+		if _nodes[id].has("spell"):
+			_by_spell[_nodes[id].spell] = id
+	for pair: Array in data.get("links", []):
+		_around[pair[0]].append(pair[1])
+		_around[pair[1]].append(pair[0])
 
 # --- Dados -------------------------------------------------------------------
 
-func get_tree_def(class_id: String) -> Dictionary:
-	return _trees.get(class_id, {})
+func get_nodes() -> Dictionary:
+	return _nodes
 
-## Nós da árvore da classe: {perk_id: def}.
-func get_nodes(class_id: String) -> Dictionary:
-	return get_tree_def(class_id).get("nodes", {})
-
-func get_branches(class_id: String) -> Array:
-	return get_tree_def(class_id).get("branches", [])
-
-## Definição do perk (procura em todas as árvores).
 func get_perk(perk_id: String) -> Dictionary:
-	for class_id in _trees.keys():
-		var nodes: Dictionary = _trees[class_id].get("nodes", {})
-		if nodes.has(perk_id):
-			return nodes[perk_id]
-	return {}
+	return _nodes.get(perk_id, {})
 
 func has_perk(perk_id: String) -> bool:
-	return not get_perk(perk_id).is_empty()
+	return _nodes.has(perk_id)
 
+func neighbors(perk_id: String) -> Array[String]:
+	return _around.get(perk_id, [] as Array[String])
+
+func links() -> Array:
+	return _wheel.get("links", [])
+
+func labels() -> Array:
+	return _wheel.get("labels", [])
+
+## As classes na ordem da borda, no sentido horário.
 func all_class_ids() -> Array:
-	return _trees.keys()
+	return _wheel.get("classes", [])
 
-## v9: ids de todas as árvores/ramos (= all_class_ids, nome mais claro).
-func all_tree_ids() -> Array:
-	return _trees.keys()
+func start_of(class_id: String) -> String:
+	return class_id + "_start"
 
-## Árvore/ramo que contém o perk ("" se nenhum).
-func tree_of(perk_id: String) -> String:
-	for tree_id in _trees.keys():
-		if (_trees[tree_id].get("nodes", {}) as Dictionary).has(perk_id):
-			return String(tree_id)
-	return ""
+func kind(perk_id: String) -> String:
+	return String(get_perk(perk_id).get("kind", ""))
+
+func ring_of(perk_id: String) -> int:
+	return int(get_perk(perk_id).get("ring", 1))
 
 # --- Estado ------------------------------------------------------------------
 
@@ -168,136 +151,238 @@ func perk_cost(perk_id: String) -> int:
 ## Pontos já gastos (soma rank × custo).
 func spent_points() -> int:
 	var total := 0
-	for id in ranks.keys():
-		total += int(ranks[id]) * perk_cost(String(id))
+	for id: String in ranks:
+		total += int(ranks[id]) * perk_cost(id)
 	return total
 
-## v14: pontos gastos numa árvore (soma rank × custo dos nós dela).
-func tree_points(tree_id: String) -> int:
-	var nodes := get_nodes(tree_id)
-	var total := 0
-	for id in ranks.keys():
-		if nodes.has(id):
-			total += int(ranks[id]) * perk_cost(String(id))
-	return total
+# --- Anéis -------------------------------------------------------------------
 
-# --- Portões / camadas (v14) -------------------------------------------------
+## [{ring, points, name}] da borda ao centro.
+func rings() -> Array:
+	return _wheel.get("rings", [])
 
-## Portões da árvore em ordem de `row`: [{row, points, name}]. Árvore sem o
-## campo = um portão só (row 0, 0 pontos).
-func get_gates(tree_id: String) -> Array:
-	var raw: Array = get_tree_def(tree_id).get("gates", [])
-	var out: Array = []
-	for g in raw:
-		if g is Dictionary:
-			out.append({"row": int(g.get("row", 0)), "points": int(g.get("points", 0)), "name": String(g.get("name", ""))})
-	if out.is_empty():
-		out.append({"row": 0, "points": 0, "name": ""})
-	out.sort_custom(func(a, b): return int(a["row"]) < int(b["row"]))
+func ring_def(ring: int) -> Dictionary:
+	for r: Dictionary in rings():
+		if int(r.ring) == ring:
+			return r
+	return {"ring": ring, "points": 0, "name": ""}
+
+func ring_open(ring: int) -> bool:
+	return spent_points() >= int(ring_def(ring).points)
+
+## Pontos que faltam gastar na roda para abrir o anel do nó (0 = aberto).
+func ring_points_missing(perk_id: String) -> int:
+	return maxi(0, int(ring_def(ring_of(perk_id)).points) - spent_points())
+
+# --- Origem ------------------------------------------------------------------
+
+## Nasce em `class_id`. Só antes de gastar o primeiro ponto.
+func set_origin(class_id: String) -> bool:
+	if not has_perk(start_of(class_id)) or spent_points() > 0:
+		return false
+	origin = class_id
+	ranks = {start_of(class_id): 1}
+	_changed()
+	return true
+
+## Origens que o personagem tem (duas com a Segunda Origem).
+func owned_starts() -> Array[String]:
+	var out: Array[String] = []
+	for id: String in ranks:
+		if kind(id) == "start":
+			out.append(id)
 	return out
 
-## Portão que vale para a linha `row` (o de maior `row` <= row).
-func gate_for_row(tree_id: String, row: int) -> Dictionary:
-	var best: Dictionary = {"row": 0, "points": 0, "name": ""}
-	for g in get_gates(tree_id):
-		if int(g["row"]) <= row:
-			best = g
-	return best
+# --- Compra ------------------------------------------------------------------
 
-## Índice da camada (0 = primeira) e nome dela para a linha `row`.
-func layer_index(tree_id: String, row: int) -> int:
-	var idx := 0
-	var gates := get_gates(tree_id)
-	for i in gates.size():
-		if int(gates[i]["row"]) <= row:
-			idx = i
-	return idx
+func _start_block_reason() -> String:
+	if get_rank(SECOND_ORIGIN) > 0:
+		return "" if owned_starts().size() < 2 else Lang.t("A Segunda Origem já foi escolhida.")
+	return Lang.t("Outra origem: só a pedra-chave Segunda Origem abre mais uma.")
 
-func layer_name(tree_id: String, row: int) -> String:
-	return String(gate_for_row(tree_id, row).get("name", ""))
-
-## Pontos que faltam gastar na árvore do nó para passar o portão dele (0 = livre).
-func gate_points_missing(perk_id: String) -> int:
-	var tree_id := tree_of(perk_id)
-	if tree_id.is_empty():
-		return 0
-	var g := gate_for_row(tree_id, int(get_perk(perk_id).get("row", 0)))
-	return maxi(0, int(g["points"]) - tree_points(tree_id))
-
-## "" se o portão da camada do nó está aberto; senão o motivo.
-func gate_block_reason(perk_id: String) -> String:
-	var missing := gate_points_missing(perk_id)
-	if missing <= 0:
-		return ""
-	var tree_id := tree_of(perk_id)
-	var g := gate_for_row(tree_id, int(get_perk(perk_id).get("row", 0)))
-	var layer := String(g.get("name", ""))
-	return Lang.t("Requer %d pontos gastos nesta árvore%s (faltam %d).") % [int(g["points"]),
-		(Lang.t(" para a camada %s") % layer) if not layer.is_empty() else "", missing]
+## Tem por onde chegar: algum vizinho comprado.
+func is_connected_to_owned(perk_id: String) -> bool:
+	return neighbors(perk_id).any(func(n: String) -> bool: return get_rank(n) > 0)
 
 ## "" se pode comprar 1 rank agora; senão o motivo (texto pro jogador).
 func buy_block_reason(perk_id: String) -> String:
-	var def := get_perk(perk_id)
-	if def.is_empty():
+	if not has_perk(perk_id):
 		return Lang.t("Talento desconhecido.")
 	if get_rank(perk_id) >= max_rank(perk_id):
 		return Lang.t("Já no máximo.")
-	var min_level := int(def.get("min_level", 0))
-	if _player_level() < min_level:
-		return Lang.t("Requer level %d.") % min_level
-	var gate := gate_block_reason(perk_id)
-	if not gate.is_empty():
-		return gate
-	var missing: Array[String] = []
-	for req in def.get("requires", []):
-		if get_rank(String(req)) < 1:
-			missing.append(String(get_perk(String(req)).get("name", req)))
-	if not missing.is_empty():
-		return Lang.t("Requer: %s.") % ", ".join(missing)
+	if kind(perk_id) == "start":
+		return _start_block_reason()
+	var missing := ring_points_missing(perk_id)
+	if missing > 0:
+		return ring_block_reason(perk_id, missing)
+	if get_rank(perk_id) == 0 and not is_connected_to_owned(perk_id):
+		return Lang.t("Compre antes um talento ligado a este.")
 	if points < perk_cost(perk_id):
 		return Lang.t("Pontos insuficientes.")
 	return ""
 
+func ring_block_reason(perk_id: String, missing: int) -> String:
+	return Lang.t("O anel %s abre com mais %d pontos gastos na roda.") % [String(ring_def(ring_of(perk_id)).name), missing]
+
 func can_buy(perk_id: String) -> bool:
 	return buy_block_reason(perk_id).is_empty()
 
-## Requisitos de árvore (requires + level) cumpridos, ignorando pontos e
-## rank máximo. A UI usa pra diferenciar "bloqueado" de "disponível".
+## Alcançável agora, tirando os pontos livres e o rank máximo.
 func is_unlocked(perk_id: String) -> bool:
+	if not has_perk(perk_id):
+		return false
+	if get_rank(perk_id) > 0:
+		return true
+	if kind(perk_id) == "start":
+		return _start_block_reason().is_empty()
+	return ring_points_missing(perk_id) == 0 and is_connected_to_owned(perk_id)
+
+## Estado de cada talento para a tela: "maxed" | "partial" | "available" (dá
+## para comprar) | "unlocked" (alcançável, sem pontos) | "locked".
+func states() -> Dictionary:
+	var spent := spent_points()
+	var open := {}
+	for r: Dictionary in rings():
+		open[int(r.ring)] = spent >= int(r.points)
+	var starts_open := _start_block_reason().is_empty()
+	var out := {}
+	for id: String in _nodes:
+		var rank := get_rank(id)
+		var state := "locked"
+		if rank >= max_rank(id):
+			state = "maxed"
+		elif starts_open if kind(id) == "start" else (open[ring_of(id)] and (rank > 0 or is_connected_to_owned(id))):
+			state = "available" if points >= perk_cost(id) else "partial" if rank > 0 else "unlocked"
+		elif rank > 0:
+			state = "partial"
+		out[id] = state
+	return out
+
+## O que dá pra comprar agora, da borda ao centro.
+func available_perks() -> Array[String]:
+	var out: Array[String] = []
+	for id: String in _nodes:
+		if can_buy(id):
+			out.append(id)
+	return out
+
+## Compra 1 rank. Aplica passivos; técnica nova ensina a magia (se a barra
+## estiver cheia, emite `spell_needs_slot`). Retorna false com toast.
+func buy(perk_id: String) -> bool:
+	var reason := buy_block_reason(perk_id)
+	if not reason.is_empty():
+		EventBus.toast_requested.emit(reason)
+		return false
+	points -= perk_cost(perk_id)
+	ranks[perk_id] = get_rank(perk_id) + 1
+	_routes = []
+	apply_to_player()
 	var def := get_perk(perk_id)
-	if def.is_empty():
-		return false
-	if _player_level() < int(def.get("min_level", 0)):
-		return false
-	if gate_points_missing(perk_id) > 0:
-		return false
-	for req in def.get("requires", []):
-		if get_rank(String(req)) < 1:
-			return false
+	if String(def.type) == "active" and get_rank(perk_id) == 1:
+		_grant_spell(String(def.spell))
+	else:
+		var perk_name := String(def.name)
+		EventBus.toast_requested.emit(Lang.t("Talento: %s (%d/%d)") % [perk_name, get_rank(perk_id), max_rank(perk_id)] if max_rank(perk_id) > 1 \
+			else Lang.t("Talento: %s") % perk_name)
+	EventBus.perk_purchased.emit(perk_id, get_rank(perk_id))
+	if perk_id in ["key_sixth", SECOND_ORIGIN]:
+		EventBus.loadout_changed.emit()
+	points_changed.emit(points)
+	perks_changed.emit()
 	return true
 
-# --- Rank das ativas (v14) ---------------------------------------------------
+# --- Caminho até um talento ----------------------------------------------------
 
-## Nó ativo que concede `spell_id` ("" se nenhum). Com mais de um, o de
-## maior rank comprado.
+## Talentos a comprar, na ordem, para chegar a `perk_id` pelo caminho mais
+## barato (ele incluso), de preferência só por anéis que já estarão abertos na
+## hora de cada compra. Vazio = já comprado ou sem caminho.
+func path_to(perk_id: String) -> Array[String]:
+	var out: Array[String] = []
+	if get_rank(perk_id) > 0 or not has_perk(perk_id) or kind(perk_id) == "start":
+		return out
+	if _routes.is_empty():
+		_routes = [_find_routes(true), _find_routes(false)]
+	var back := _routes[0] if _routes[0].has(perk_id) else _routes[1]
+	var at := perk_id
+	while back.has(at) and get_rank(at) == 0:
+		out.push_front(at)
+		at = back[at]
+	return out
+
+## Os custos são pequenos: uma fila por custo dispensa ordenar.
+func _find_routes(open_only: bool) -> Dictionary:
+	var spent := spent_points()
+	var routes := {}
+	var cost := {}
+	var queues: Array[Array] = [[]]
+	for id: String in ranks:
+		cost[id] = 0
+		routes[id] = id
+		queues[0].append(id)
+	var d := 0
+	while d < queues.size():
+		for id: String in queues[d]:
+			if cost[id] < d:
+				continue
+			for to in neighbors(id):
+				if get_rank(to) > 0 or kind(to) == "start" or (open_only and spent + d < int(ring_def(ring_of(to)).points)):
+					continue
+				var total := d + perk_cost(to)
+				if total < int(cost.get(to, 1 << 30)):
+					cost[to] = total
+					routes[to] = id
+					while queues.size() <= total:
+						queues.append([])
+					queues[total].append(to)
+		d += 1
+	return routes
+
+## Talento comprado de onde sai o caminho que começa em `first`.
+func entry_of(first: String) -> String:
+	for id in neighbors(first):
+		if get_rank(id) > 0:
+			return id
+	return first
+
+func path_cost(perk_id: String) -> int:
+	var total := 0
+	for id in path_to(perk_id):
+		total += perk_cost(id)
+	return total
+
+## "" se dá para comprar o caminho inteiro agora.
+func path_block_reason(perk_id: String) -> String:
+	var path := path_to(perk_id)
+	if path.is_empty():
+		return buy_block_reason(perk_id)
+	var spent := spent_points()
+	for id in path:
+		var need := int(ring_def(ring_of(id)).points)
+		if spent < need:
+			return ring_block_reason(id, need - spent)
+		spent += perk_cost(id)
+	var lack := path_cost(perk_id) - points
+	return Lang.t("Faltam %d pontos para o caminho.") % lack if lack > 0 else ""
+
+func buy_path(perk_id: String) -> bool:
+	var reason := path_block_reason(perk_id)
+	if not reason.is_empty():
+		EventBus.toast_requested.emit(reason)
+		return false
+	return path_to(perk_id).all(buy)
+
+# --- Rank das técnicas ---------------------------------------------------------
+
+## Nó que concede `spell_id` ("" se nenhum).
 func spell_perk(spell_id: String) -> String:
-	var best := ""
-	var best_rank := -1
-	for tree_id in _trees.keys():
-		var nodes: Dictionary = _trees[tree_id].get("nodes", {})
-		for pid in nodes.keys():
-			var n: Dictionary = nodes[pid]
-			if String(n.get("type", "")) == "active" and String(n.get("spell", "")) == spell_id:
-				var r := get_rank(String(pid))
-				if r > best_rank:
-					best = String(pid)
-					best_rank = r
-	return best
+	return String(_by_spell.get(spell_id, ""))
 
-## Rank comprado da ativa que concede a magia (0 = não vem de talento).
+## Rank comprado da técnica que concede a magia (0 = não vem de talento).
 func spell_rank(spell_id: String) -> int:
-	var pid := spell_perk(spell_id)
-	return get_rank(pid) if not pid.is_empty() else 0
+	return get_rank(spell_perk(spell_id))
+
+func element_of(spell_id: String) -> String:
+	return String(get_perk(spell_perk(spell_id)).get("element", ""))
 
 ## Escala por rank do nó ativo ({power_pct, duration_pct, cooldown_pct}).
 func rank_scaling(perk_id: String) -> Dictionary:
@@ -308,19 +393,18 @@ func rank_mods_for(perk_id: String, rank: int) -> Dictionary:
 	var sc := rank_scaling(perk_id)
 	var extra := maxi(0, rank - 1)
 	var cooldown := maxf(MIN_COOLDOWN_MULT, 1.0 + float(sc.get("cooldown_pct", 0.0)) * extra)
-	var tempo := String(get_perk(perk_id).get("cooldown_perk", ""))
-	if not tempo.is_empty() and get_rank(tempo) > 0:
-		var bonus := float(get_perk(tempo).effects.technique_cooldown_pct) * get_rank(tempo)
-		cooldown *= 1.0 - bonus
+	# Com todos os talentos vinculados a recarga some, sem o piso.
+	var reduction := 0.0
+	for pid: String in get_perk(perk_id).get("cooldown_perks", []):
+		reduction += float(get_perk(pid).effects.technique_cooldown_pct) * get_rank(pid)
 	return {
 		"power": maxf(0.0, 1.0 + float(sc.get("power_pct", 0.0)) * extra),
 		"duration": maxf(0.0, 1.0 + float(sc.get("duration_pct", 0.0)) * extra),
-		"cooldown": effective_cooldown_mult(cooldown),
+		"cooldown": 0.0 if is_equal_approx(reduction, 1.0) else effective_cooldown_mult(cooldown * (1.0 - reduction)),
 	}
 
 func effective_cooldown_mult(mult: float) -> float:
-	var player := _player()
-	var stats := player.get_node_or_null("Stats") as Stats if player else null
+	var stats := _player_stats()
 	var reduction := stats.get_mod("cooldown_reduction_pct") if stats else 0.0
 	return maxf(MIN_FINAL_COOLDOWN, mult * (1.0 - reduction))
 
@@ -335,19 +419,52 @@ func rank_mods(spell_id: String) -> Dictionary:
 func rank_power(spell_id: String) -> float:
 	return float(rank_mods(spell_id)["power"])
 
-## Magia com o rank aplicado (cópia; a original do SpellDB não muda).
+## Magia como o jogador a lança: rank, o que ela herdou, `skill_power_pct` (ou
+## `basic_damage_pct` nos ataques básicos) e as passivas de área. Cópia.
 func ranked_spell(spell_id: String, spell: Dictionary) -> Dictionary:
-	var m := rank_mods(spell_id)
-	var area := area_factors()
-	if is_equal_approx(float(m["power"]), 1.0) and is_equal_approx(float(m["duration"]), 1.0) \
-			and is_equal_approx(float(m["cooldown"]), 1.0):
-		return AreaMods.apply(spell, area)
-	return AreaMods.apply(scale_spell(spell, m), area)
+	var out := spell_at(spell_perk(spell_id), spell_rank(spell_id), spell, rank_mods(spell_id))
+	var stats := _player_stats()
+	if stats:
+		var force := stats.basic_mult() if spell.get("basic", false) else 1.0 + stats.get_mod("skill_power_pct")
+		if not is_equal_approx(force, 1.0):
+			out = strengthen(out, force)
+	return AreaMods.apply(out, area_factors())
+
+## A magia do nó num rank qualquer, sem os bônus do personagem.
+func spell_at(perk_id: String, rank: int, spell: Dictionary, mods := {}) -> Dictionary:
+	var m: Dictionary = mods if not mods.is_empty() else rank_mods_for(perk_id, rank)
+	var out := spell
+	if m.values().any(func(v: float) -> bool: return not is_equal_approx(v, 1.0)):
+		out = scale_spell(spell, m)
+	var gains: Dictionary = get_perk(perk_id).get("rank_spell", {})
+	for need: String in gains:
+		if rank >= int(need):
+			out = _merged(out, gains[need])
+	return out
+
+static func _merged(base: Dictionary, patch: Dictionary) -> Dictionary:
+	var out := base.duplicate()
+	for key: String in patch:
+		out[key] = _merged(out[key], patch[key]) if out.get(key) is Dictionary and patch[key] is Dictionary else patch[key]
+	return out
+
+## Dano e cura × `force`, sem mexer em buffs, frações nem durações.
+static func strengthen(spell: Dictionary, force: float) -> Dictionary:
+	var out := {}
+	for key: Variant in spell:
+		var v: Variant = spell[key]
+		if v is Dictionary and not SKIP_BLOCKS.has(key) and not BUFF_BLOCKS.has(key):
+			out[key] = strengthen(v, force)
+		elif POWER_KEYS.has(key) and (v is float or v is int):
+			out[key] = float(v) * force
+		else:
+			out[key] = v
+	out["rank_power"] = float(spell.get("rank_power", 1.0)) * force
+	return out
 
 ## Bônus de raio, duração, força e ritmo das áreas do player.
 func area_factors() -> Dictionary:
-	var player := _player()
-	return AreaMods.factors(player.get_node_or_null("Stats") if player else null)
+	return AreaMods.factors(_player_stats())
 
 ## Aplica {power, duration, cooldown} num dicionário de magia (puro; serve ao
 ## SpellCaster e ao sim_balance). Poder: POWER_KEYS (+ frações com teto 1.0)
@@ -396,47 +513,6 @@ static func _scale_value(k: String, v: float, power: float, duration: float, buf
 	if POWER_FRACTION_KEYS.has(k):
 		return minf(1.0, v * power) if v <= 1.0 else v * power
 	return v
-
-## Perks que dá pra comprar agora. v9: de todas as árvores (ou só de
-## `tree_id`, se dado). Ordem: árvore, depois (row, col).
-func available_perks(tree_id: String = "") -> Array[String]:
-	var out: Array[String] = []
-	var tree_ids: Array = [tree_id] if not tree_id.is_empty() else all_tree_ids()
-	for t in tree_ids:
-		var nodes := get_nodes(String(t))
-		var part: Array[String] = []
-		for id in nodes.keys():
-			if can_buy(String(id)):
-				part.append(String(id))
-		part.sort_custom(func(a, b):
-			var da: Dictionary = nodes[a]
-			var db: Dictionary = nodes[b]
-			var ka := int(da.get("row", 0)) * 10 + int(da.get("col", 0))
-			var kb := int(db.get("row", 0)) * 10 + int(db.get("col", 0))
-			return ka < kb)
-		out.append_array(part)
-	return out
-
-## Compra 1 rank. Aplica passivos; perk ativo ensina a magia (se a barra
-## estiver cheia, emite `spell_needs_slot`). Retorna false com toast.
-func buy(perk_id: String) -> bool:
-	var reason := buy_block_reason(perk_id)
-	if not reason.is_empty():
-		EventBus.toast_requested.emit(reason)
-		return false
-	var def := get_perk(perk_id)
-	points -= perk_cost(perk_id)
-	ranks[perk_id] = get_rank(perk_id) + 1
-	apply_to_player()
-	var perk_name := String(def.get("name", perk_id))
-	if String(def.get("type", "passive")) == "active" and get_rank(perk_id) == 1:
-		_grant_spell(String(def.get("spell", "")))
-	else:
-		EventBus.toast_requested.emit(Lang.t("Talento: %s (%d/%d)") % [perk_name, get_rank(perk_id), max_rank(perk_id)])
-	EventBus.perk_purchased.emit(perk_id, get_rank(perk_id))
-	points_changed.emit(points)
-	perks_changed.emit()
-	return true
 
 func _grant_spell(spell_id: String) -> void:
 	var caster := _player_caster()
@@ -489,7 +565,7 @@ func compute_modifiers() -> Dictionary:
 		var effects: Dictionary = p.get("effects", {})
 		for key in effects.keys():
 			if key == "technique_cooldown_pct":
-				continue # Só a ativa vizinha recebe este bônus em rank_mods_for.
+				continue # Só a técnica vinculada recebe este bônus (rank_mods_for).
 			mods[key] = float(mods.get(key, 0.0)) + float(effects[key]) * r
 	return mods
 
@@ -512,7 +588,7 @@ func sanitize_loadout() -> void:
 	var changed := false
 	var lo: Array[String] = caster.loadout.duplicate()
 	for i in lo.size():
-		if not lo[i].is_empty() and not known.has(lo[i]):
+		if not lo[i].is_empty() and (not known.has(lo[i]) or i >= caster.open_slots()):
 			lo[i] = ""
 			changed = true
 	if changed:
@@ -524,21 +600,19 @@ func sanitize_loadout() -> void:
 func reset_cost() -> int:
 	return maxi(RESET_MIN_COST, _player_level() * RESET_COST_PER_LEVEL)
 
-## Devolve todos os pontos, limpa os perks e tira da barra as magias que
-## vinham de talentos (as da base ficam). Não cobra nada (ver reset_with_gold).
+## Devolve todos os pontos e tira da barra as magias que vinham de talentos.
+## A origem fica, mas sem pontos gastos dá para escolher outra.
 func reset_tree() -> void:
 	points += spent_points()
-	ranks.clear()
-	apply_to_player()
+	ranks = {start_of(origin): 1} if not origin.is_empty() else {}
+	_changed()
 	sanitize_loadout()
 	EventBus.loadout_changed.emit()
-	points_changed.emit(points)
-	perks_changed.emit()
 
 ## Reset pago (ação de diálogo `reset_perks`). false + toast se não há
 ## nada pra resetar ou falta ouro.
 func reset_with_gold() -> bool:
-	if ranks.is_empty():
+	if spent_points() == 0:
 		EventBus.toast_requested.emit(Lang.t("Você não tem talentos para esquecer."))
 		return false
 	var player := _player()
@@ -553,60 +627,71 @@ func reset_with_gold() -> bool:
 
 # --- Ciclo de vida -----------------------------------------------------------
 
-## Partida nova / troca de classe: zera tudo.
-func reset_state() -> void:
-	ranks.clear()
-	points = 0
+func _changed() -> void:
+	_routes = []
 	apply_to_player()
 	points_changed.emit(points)
 	perks_changed.emit()
+
+## Partida nova: zera tudo, inclusive a origem.
+func reset_state() -> void:
+	ranks = {}
+	points = 0
+	origin = ""
+	_changed()
 
 func _on_player_leveled_up(_level: int) -> void:
 	points += POINTS_PER_LEVEL
 	points_changed.emit(points)
 
-## Pontos que o jogador deveria ter no total (v14: POINTS_PER_LEVEL por level
-## acima do 1).
+## Pontos que o jogador deveria ter no total.
 func earned_points(level: int) -> int:
 	return maxi(0, level - 1) * POINTS_PER_LEVEL
 
 func serialize() -> Dictionary:
-	return {"ranks": ranks.duplicate(), "points": points}
+	return {"origin": origin, "ranks": ranks.duplicate(), "points": points}
 
-## `data` vazio/sem "ranks" = save antigo (antes da árvore): dá level-1
-## pontos retroativamente. Perks removidos do JSON são ignorados e o custo
-## deles volta como ponto. Garante pontos + gastos >= level-1.
+## Talento que saiu da roda ou ficou sem ligação até a origem é ignorado e o
+## custo dele volta. Garante pontos + gastos >= os ganhos até `level`. Sem
+## origem no save, quem chama a escolhe depois (`set_origin`).
 func deserialize(data: Dictionary, level: int) -> void:
-	ranks.clear()
-	if data.has("ranks"):
-		for id in (data["ranks"] as Dictionary).keys():
-			var pid := String(id)
-			if has_perk(pid):
-				ranks[pid] = clampi(int(data["ranks"][id]), 0, max_rank(pid))
-				if ranks[pid] == 0:
-					ranks.erase(pid)
-		points = maxi(0, int(data.get("points", 0)))
-	else:
-		points = earned_points(level)
-	var missing := earned_points(level) - (points + spent_points())
-	if missing > 0:
-		points += missing
-	apply_to_player()
-	points_changed.emit(points)
-	perks_changed.emit()
+	ranks = {}
+	origin = String(data.get("origin", ""))
+	if not has_perk(start_of(origin)):
+		origin = ""
+	var saved: Dictionary = data.get("ranks", {})
+	var queue: Array[String] = []
+	if not origin.is_empty():
+		queue.append(start_of(origin))
+	if int(saved.get(SECOND_ORIGIN, 0)) > 0:
+		for id: String in saved:
+			if kind(id) == "start" and id not in queue and queue.size() < 2:
+				queue.append(id)
+	while not queue.is_empty():
+		var id: String = queue.pop_back()
+		ranks[id] = clampi(int(saved.get(id, 1)), 1, max_rank(id))
+		for to in neighbors(id):
+			if int(saved.get(to, 0)) > 0 and not ranks.has(to) and to not in queue and kind(to) != "start":
+				queue.append(to)
+	points = maxi(0, int(data.get("points", 0)))
+	points += maxi(0, earned_points(level) - points - spent_points())
+	_changed()
 
 # --- Helpers -----------------------------------------------------------------
 
 func _player() -> Node:
 	return get_tree().get_first_node_in_group("player")
 
+func _player_stats() -> Stats:
+	var p := _player()
+	return p.get_node_or_null("Stats") as Stats if p else null
+
 func _player_caster() -> SpellCaster:
 	var p := _player()
 	return (p.get_node_or_null("SpellCaster") as SpellCaster) if p else null
 
 func _player_level() -> int:
-	var p := _player()
-	var stats: Stats = (p.get_node_or_null("Stats") as Stats) if p else null
+	var stats := _player_stats()
 	return stats.level if stats else 1
 
 ## Texto legível dos efeitos de um passivo (por rank), ex: "+5% dano corpo a corpo".
@@ -624,6 +709,25 @@ static var EFFECT_LABELS := Lang.dict({
 	"zone_power_pct": "força dos efeitos no chão",
 	"zone_rate_pct": "ritmo dos efeitos no chão",
 	"technique_cooldown_pct": "recarga da técnica vinculada",
+	"skill_power_pct": "dano e cura das habilidades",
+	"basic_damage_pct": "dano do ataque básico",
+	"all_damage_pct": "seu próprio dano",
+	"defense_to_damage": "da defesa somada ao dano",
+	"ally_cap": "no limite de invocações",
+	"healing_received_pct": "cura recebida",
+	"combat_healing_pct": "cura recebida em combate",
+	"perfect_dodge_pct": "dano do golpe depois da esquiva perfeita",
+	"dodge_cost_pct": "vigor gasto na esquiva",
+	"dodge_tiles": "passo na esquiva",
+	"after_dodge_speed_pct": "velocidade por 1,5 s depois de esquivar",
+	"after_dodge_guard_pct": "dano recebido por 1,5 s depois de esquivar",
+	"bar_slots": "espaço na barra",
+	"element_shift_pct": "dano ao trocar de elemento",
+	"element_repeat_pct": "dano ao repetir o elemento",
+	"max_hp_pct": "vida máxima",
+	"mana_on_hit": "mana por acerto direto",
+	"mana_on_crit": "mana por crítico direto",
+	"mana_on_hurt": "mana ao perder vida por dano inimigo",
 	"cooldown_reduction_pct": "recarga das habilidades",
 	"melee_damage_pct": "dano corpo a corpo",
 	"ranged_damage_pct": "dano à distância",
@@ -682,14 +786,16 @@ static var EFFECT_LABELS := Lang.dict({
 ## Chaves sem `_pct` no nome que também são frações (mostradas em %).
 const PERCENT_KEYS := [
 	"crit_chance", "summon_power", "curse_power", "drain_power", "heal_power",
-	"death_explosion", "dodge_chance", "bleed_chance", "backstab_pct",
+	"death_explosion", "dodge_chance", "bleed_chance", "backstab_pct", "defense_to_damage",
 ]
 ## Chaves que reduzem algo (sinal de menos no texto).
-const NEGATIVE_KEYS := ["cost_reduction_pct", "damage_reduction_pct", "resurrect_cd_pct", "technique_cooldown_pct", "cooldown_reduction_pct"]
+const NEGATIVE_KEYS := ["cost_reduction_pct", "damage_reduction_pct", "resurrect_cd_pct", "technique_cooldown_pct", "cooldown_reduction_pct", "after_dodge_guard_pct"]
 ## Chaves "liga/desliga": só o texto, sem número.
 static var FLAG_LABELS := Lang.dict({
 	"self_resurrect": "ressurreição própria (1× a cada 5 min)",
 	"portal_return": "portal de volta ao ponto de partida",
+	"blood_cost": "habilidades gastam vida quando falta mana ou vigor",
+	"second_origin": "abre uma segunda origem",
 	"untargetable": "intangível (inimigos não miram você)",
 })
 
@@ -704,12 +810,14 @@ func _describe_effect(key: String, v: float) -> String:
 	if STEP_KEYS.has(key) and v > 0.0 and v < 1.0:
 		return Lang.t("+1 %s a cada %d ranks") % [label, int(round(1.0 / v))]
 	if key.ends_with("_pct") or PERCENT_KEYS.has(key):
-		var prefix := "-" if NEGATIVE_KEYS.has(key) else "+"
-		var pct := v * 100.0
+		var prefix := "-" if NEGATIVE_KEYS.has(key) != (v < 0.0) else "+"
+		var pct := absf(v) * 100.0
 		# v14: passivas mais fracas têm frações (1,5%): 1 casa decimal.
 		if absf(pct - round(pct)) < 0.05:
 			return "%s%d%% %s" % [prefix, int(round(pct)), label]
 		return "%s%s%% %s" % [prefix, ("%.1f" % pct).replace(".", ","), label]
+	if v < 0.0:
+		return "-%s %s" % [("%.1f" % -v).trim_suffix(".0").replace(".", ","), label]
 	if is_equal_approx(v, round(v)):
 		return "+%d %s" % [int(round(v)), label]
 	if absf(v * 10.0 - round(v * 10.0)) > 0.001:

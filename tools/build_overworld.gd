@@ -2028,6 +2028,13 @@ func _place_hunts(late := false) -> void:
 					var gap: Vector2i = (sp["cell"] - _v2(site["cell"])).abs()
 					if not sp.has("hunt") and maxi(gap.x, gap.y) <= int(site["radius"]):
 						sp["mob_id"] = String(site["neighbors"])
+			# `clear`: tantas células além da área ficam sem criatura de outro
+			# bioma (o deserto, nível 25, encosta no ponto de partida).
+			if site.has("clear"):
+				_spawners = _spawners.filter(func(sp: Dictionary) -> bool:
+					var gap: Vector2i = (sp["cell"] - _v2(site["cell"])).abs()
+					return sp.has("hunt") or String(sp["pool"]).begins_with(String(site["biome"])) \
+						or maxi(gap.x, gap.y) > int(site["radius"]) + int(site["clear"]))
 		return
 	var moved := {}
 	for site: Dictionary in _layout.get("hunt_sites", []):

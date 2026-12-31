@@ -268,11 +268,34 @@ def specialize(tree_id, tree, forms, passive_description):
     tree.pop("_doc",None)
 
 
+def arcane_passives(trees):
+    nodes = trees["sorcerer"]["nodes"]
+    chain = nodes["so_chain_lightning"]
+    reductions = {"so_chain_reaction": 5, "so_spark": 9, "so_static": 6, "so_wild_mana": 6}
+    assert sum(nodes[key]["max_rank"] * pct for key, pct in reductions.items()) == 100
+    chain["cooldown_perks"] = list(reductions)
+    chain["description"] += " Maximize as quatro passivas ligadas à Corrente de Raios e segure o botão para repetir sem recarga enquanto houver mana."
+    for key, pct in reductions.items():
+        leaf = nodes[key]
+        leaf["effects"]["technique_cooldown_pct"] = pct / 100
+        leaf["description"] += f" Cada rank reduz a recarga da Corrente de Raios em {pct}%."
+
+    for tree, key, effect, value, text in [
+        ("mage", "m_spark_study", "mana_on_hit", .5, "0,5 de mana por acerto direto"),
+        ("sorcerer", "so_wild_mana", "mana_on_crit", 2, "2 de mana por acerto crítico direto"),
+        ("warlock", "wa_pact_mark", "mana_on_hurt", 1, "1 de mana ao perder vida por dano inimigo"),
+    ]:
+        leaf = trees[tree]["nodes"][key]
+        leaf["effects"][effect] = value
+        leaf["description"] += f" Cada rank recupera {text}."
+
+
 def expand(trees, description_fn, check_only):
     forms = json.loads((ROOT/"data/spells/druid_forms.json").read_text(encoding="utf8"))
     assert set(SYNERGY) == set(TECH) | set(forms)
     for tree_id, tree in trees.items():
         specialize(tree_id,tree,forms,description_fn)
+    arcane_passives(trees)
     if not check_only:
         path = ROOT/"data/spells/specializations.json"
         path.write_text(json.dumps(TECH,ensure_ascii=False,indent="\t")+"\n",encoding="utf8")

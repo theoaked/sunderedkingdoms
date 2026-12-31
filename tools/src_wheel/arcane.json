@@ -82,12 +82,13 @@
 			},
 			"m_spark_study": {
 				"name": "Estudo das Faíscas",
-				"description": "Primeiras lições de magia. Por rank: +5 mana máxima, +0,15 mana/s.",
+				"description": "Primeiras lições de magia. Por rank: +5 mana máxima, +0,15 mana/s. Cada rank recupera 0,5 de mana por acerto direto.",
 				"type": "passive",
 				"skill": "elemental",
 				"effects": {
 					"max_mana": 5,
-					"mana_regen": 0.15
+					"mana_regen": 0.15,
+					"mana_on_hit": 0.5
 				},
 				"max_rank": 4,
 				"cost": 1,
@@ -1348,7 +1349,7 @@
 			},
 			"so_chain_lightning": {
 				"name": "Corrente de Raios",
-				"description": "Raio que salta entre inimigos. Cada rank acima do 1º: +10% de poder, -3% de recarga.",
+				"description": "Raio que salta entre inimigos. Cada rank acima do 1º: +10% de poder, -3% de recarga. Maximize as quatro passivas ligadas à Corrente de Raios e segure o botão para repetir sem recarga enquanto houver mana.",
 				"type": "active",
 				"spell": "chain_lightning",
 				"skill": "elemental",
@@ -1363,15 +1364,22 @@
 				"row": 1,
 				"requires": [
 					"so_volatile"
+				],
+				"cooldown_perks": [
+					"so_chain_reaction",
+					"so_spark",
+					"so_static",
+					"so_wild_mana"
 				]
 			},
 			"so_chain_reaction": {
 				"name": "Reação em Cadeia",
-				"description": "Inimigos mortos podem explodir. Por rank: +8% chance de inimigo morto explodir.",
+				"description": "Inimigos mortos podem explodir. Por rank: +8% chance de inimigo morto explodir. Cada rank reduz a recarga da Corrente de Raios em 5%.",
 				"type": "passive",
 				"skill": "elemental",
 				"effects": {
-					"death_explosion": 0.08
+					"death_explosion": 0.08,
+					"technique_cooldown_pct": 0.05
 				},
 				"max_rank": 5,
 				"cost": 1,
@@ -1384,11 +1392,12 @@
 			},
 			"so_spark": {
 				"name": "Centelha",
-				"description": "Começa pequeno. Por rank: +1% dano mágico.",
+				"description": "Começa pequeno. Por rank: +1% dano mágico. Cada rank reduz a recarga da Corrente de Raios em 9%.",
 				"type": "passive",
 				"skill": "elemental",
 				"effects": {
-					"magic_damage_pct": 0.01
+					"magic_damage_pct": 0.01,
+					"technique_cooldown_pct": 0.09
 				},
 				"max_rank": 3,
 				"cost": 1,
@@ -1400,12 +1409,13 @@
 			},
 			"so_static": {
 				"name": "Estática",
-				"description": "O ar estala. Por rank: +1,2% dano mágico, +0,5% chance de crítico.",
+				"description": "O ar estala. Por rank: +1,2% dano mágico, +0,5% chance de crítico. Cada rank reduz a recarga da Corrente de Raios em 6%.",
 				"type": "passive",
 				"skill": "elemental",
 				"effects": {
 					"magic_damage_pct": 0.012,
-					"crit_chance": 0.005
+					"crit_chance": 0.005,
+					"technique_cooldown_pct": 0.06
 				},
 				"max_rank": 4,
 				"cost": 1,
@@ -1417,12 +1427,14 @@
 			},
 			"so_wild_mana": {
 				"name": "Mana Selvagem",
-				"description": "Mana que transborda. Por rank: +6 mana máxima, +0,15 mana/s.",
+				"description": "Mana que transborda. Por rank: +6 mana máxima, +0,15 mana/s. Cada rank reduz a recarga da Corrente de Raios em 6%. Cada rank recupera 2 de mana por acerto crítico direto.",
 				"type": "passive",
 				"skill": "elemental",
 				"effects": {
 					"max_mana": 6,
-					"mana_regen": 0.15
+					"mana_regen": 0.15,
+					"technique_cooldown_pct": 0.06,
+					"mana_on_crit": 2
 				},
 				"max_rank": 4,
 				"cost": 1,
@@ -2752,12 +2764,13 @@
 			},
 			"wa_pact_mark": {
 				"name": "Marca do Pacto",
-				"description": "O demônio empresta mana. Por rank: +5 mana máxima, +0,15 mana/s.",
+				"description": "O demônio empresta mana. Por rank: +5 mana máxima, +0,15 mana/s. Cada rank recupera 1 de mana ao perder vida por dano inimigo.",
 				"type": "passive",
 				"skill": "shadow",
 				"effects": {
 					"max_mana": 5,
-					"mana_regen": 0.15
+					"mana_regen": 0.15,
+					"mana_on_hurt": 1
 				},
 				"max_rank": 4,
 				"cost": 1,

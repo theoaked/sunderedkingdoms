@@ -97,6 +97,7 @@ const UNARMED_BONUS := 3
 @onready var equipment: Equipment = $Equipment
 @onready var melee_fx: Node2D = $MeleeFX
 var _attack_cd: float = 0.0
+var _held_chain_slot := -1
 ## Ataque pedido durante a esquiva perfeita: sai quando ela acaba.
 var _follow_queued := false
 var _combo_step := 0
@@ -145,6 +146,8 @@ var triggers: ItemTriggers
 var recall: Recall
 ## Andar com o mouse (opção, desligada por padrão).
 var click_move: ClickMove
+const RECALL_HOLD := 0.45
+var _recall_hold := 0.0
 ## Esquiva de todo personagem (ação `dodge`).
 var dodge: Dodge
 
@@ -224,10 +227,22 @@ func _spawn_ui() -> void:
 		parent.add_child(death)
 
 func _physics_process(delta: float) -> void:
+	if _recall_hold > 0.0:
+		_recall_hold -= delta
+		if _recall_hold <= 0.0:
+			recall.toggle()
 	_attack_cd = maxf(0.0, _attack_cd - delta)
 	_combo_left = maxf(0.0, _combo_left - delta)
 	_update_target_lock()
 	_grid_move(delta)
+	if _held_chain_slot >= 0:
+		var slot := _held_chain_slot
+		if not Input.is_action_pressed("cast_%d" % (slot + 1)) or _pad_navigating_ui() \
+				or spell_caster.get_spell_id(slot) != "chain_lightning" \
+				or stats.is_dead:
+			_held_chain_slot = -1
+		elif spell_caster.cast(slot) and spell_caster.get_cooldown(slot) > 0.0:
+			_held_chain_slot = -1
 	_visual_call("set_motion", [velocity])
 	var hunting := _mouse_walks() and click_move.tick(delta)
 	if _follow_queued and not is_dashing():
@@ -449,6 +464,16 @@ func _unhandled_input(event: InputEvent) -> void:
 		dodge.start()
 		get_viewport().set_input_as_handled()
 		return
+	# No controle, o 6º espaço divide o botão com o retorno: um toque lança,
+	# segurar por RECALL_HOLD s volta.
+	if event is InputEventJoypadButton and event.is_action("recall") and not spell_caster.get_spell_id(5).is_empty():
+		if event.is_pressed():
+			_recall_hold = RECALL_HOLD
+		elif _recall_hold > 0.0:
+			_recall_hold = 0.0
+			spell_caster.cast(5)
+		get_viewport().set_input_as_handled()
+		return
 	if event.is_action_pressed("recall") and not event.is_echo():
 		recall.toggle()
 		get_viewport().set_input_as_handled()
@@ -480,6 +505,9 @@ func _unhandled_input(event: InputEvent) -> void:
 			# enquanto está apertado: só a borda de descida conta.
 			if event is InputEventJoypadMotion and not Input.is_action_just_pressed(action):
 				return
+			# Também aceita soltar e voltar a segurar durante a descarga.
+			if spell_caster.get_spell_id(i) == "chain_lightning" and PerkSystem.rank_mods("chain_lightning").cooldown == 0.0:
+				_held_chain_slot = i
 			spell_caster.cast(i)
 			return
 
@@ -726,8 +754,8 @@ func _try_attack() -> void:
 			continue
 		if Grid.cell_of(body) in cells:
 			# Crítico sorteado por alvo (chance/multiplicador da arma somados).
-			var dmg := stats.compute_damage(melee_base_damage(hand), "melee", true, equipment.melee_skill(),
-				float(prof["crit_chance"]), float(prof["crit_mult"]))
+			var dmg := roundi(stats.basic_mult() * stats.compute_damage(melee_base_damage(hand), "melee", true, equipment.melee_skill(),
+				float(prof["crit_chance"]), float(prof["crit_mult"])))
 			# v7: efeitos dos itens equipados (lendários) — ver ItemEffects.
 			var weapon := WeaponTypes.of_item(equipment.offhand_weapon()) if hand == "off" else String(prof["type"])
 			ItemEffects.deal_hit(self, body, dmg, {"impact": weapon if not weapon.is_empty() else "fist",
@@ -761,7 +789,7 @@ func _try_punch() -> void:
 		if not (body is Node2D) or not body.has_node("Stats"):
 			continue
 		if Grid.cell_of(body) in cells:
-			ItemEffects.deal_hit(self, body, Punch.damage(self, stats, true), {"impact": "fist"})
+			ItemEffects.deal_hit(self, body, Punch.damage(self, stats, true, stats.basic_mult()), {"impact": "fist"})
 
 ## Dano base do golpe corpo a corpo (antes da skill): (base + ataque da arma)
 ## × fator do tipo (sem arma: + UNARMED_BONUS, fator 1). A skill é a da arma
@@ -844,10 +872,12 @@ func apply_class(class_id: String) -> void:
 ## v9 — partida nova: aplica a base, as skills da criação (`skills` =
 ## {skill_id: pontos}, ver Stats.is_valid_creation), o arquétipo e o kit
 ## inicial (2 skills mais altas). Retorna o id do arquétipo.
-func start_new_character(skills: Dictionary) -> String:
+## `origin` = classe onde ele nasce na roda de talentos ("" = a mais parecida).
+func start_new_character(skills: Dictionary, origin := "") -> String:
 	var arch := PlayerClassDB.closest_archetype(skills)
 	GameState.set_archetype(arch)
 	apply_class(arch)
+	PerkSystem.set_origin(origin if not origin.is_empty() else arch)
 	stats.set_skills(skills, 0)
 	# Máximos novos (skills dão vida/mana/vigor): começa cheio.
 	stats.hp = stats.max_hp
@@ -1045,6 +1075,8 @@ func deserialize(data: Dictionary) -> void:
 	PerkSystem.deserialize(data.get("perks", {}), saved_level)
 	if data.has("stats"):
 		stats.deserialize(data["stats"])
+	if PerkSystem.origin.is_empty():
+		PerkSystem.set_origin(PlayerClassDB.closest_archetype(stats.get_skills()))
 	_stand_up()
 	if data.has("inventory"):
 		inventory.deserialize(data["inventory"])

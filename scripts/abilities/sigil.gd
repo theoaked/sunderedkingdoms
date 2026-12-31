@@ -1,6 +1,7 @@
 extends Node2D
 ## Um selo permanece no mapa no qual foi conjurado. Cada pulso consulta as
 ## criaturas ainda dentro do círculo, inclusive aliados recém-invocados.
+## `opening` multiplica o dano do primeiro pulso.
 
 const U := preload("res://scripts/abilities/arcane_util.gd")
 const INTERVAL := 0.85
@@ -60,11 +61,12 @@ func _pulse() -> void:
 					life.heal(amount, false)
 	if float(spell.damage) <= 0.0:
 		return
+	var first := remaining == int(spell.pulses) - 1
 	var base := float(spell.damage) + U.magic_power(source) * float(spell.gear_scale)
 	base += stats.get_total_defense() * float(spell.get("defense_scale", 0.0))
 	var drained := 0
 	for enemy in U.enemies_near(get_tree(), global_position, radius):
-		var dmg := stats.compute_damage(roundi(base), "magic", true, spell.skill)
+		var dmg := roundi(stats.compute_damage(roundi(base), "magic", true, spell.skill) * (float(spell.get("opening", 1.0)) if first else 1.0))
 		VFX.mark_hit_crit(enemy, stats.last_hit_crit)
 		drained += U.hit(source, enemy, dmg, "", false)
 		if spell.has("slow") and is_instance_valid(enemy) and enemy.has_method("apply_slow"):

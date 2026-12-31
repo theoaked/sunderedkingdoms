@@ -28,7 +28,9 @@ static func cast(caster: Node, spell: Dictionary, stats: Node, _dir: Vector2, ta
 	var base := float(c.get("damage", 20.0))
 	match String(c.get("mode", "chain")):
 		"chain":
-			var first := U.pick_target(caster as Node2D, target, float(spell.get("range", 260.0)))
+			var first: Node2D = spell.get("chain_target")
+			if not is_instance_valid(first):
+				first = U.pick_target(caster as Node2D, target, float(spell.get("range", 260.0)))
 			if first == null:
 				U.spawn_fx("puff_small", target)
 				return

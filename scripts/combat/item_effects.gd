@@ -184,6 +184,8 @@ static func deal_hit(attacker: Node, target: Node, damage: int, hit := {}) -> in
 	if gear:
 		hit = hit.duplicate()
 		hit.crit = hit.get("crit", (src.get_node("Stats") as Stats).last_hit_crit)
+		var own := src.get_node("Stats") as Stats
+		damage += roundi(own.get_total_defense() * own.get_mod("defense_to_damage"))
 		damage = Dodge.boost(src, gear.before_hit(target, damage, hit))
 	var el := elemental(effects)
 	var element := String(el["element"])

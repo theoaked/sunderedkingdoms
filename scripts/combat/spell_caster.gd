@@ -9,7 +9,7 @@ class_name SpellCaster
 ## `dono.get_aim_direction()` se existir (player: mouse, analógico direito
 ## ou última direção de movimento), senão do dono em direção ao mouse.
 ##
-## O loadout é a BARRA (5 slots). As magias conhecidas vêm da classe + perks
+## O loadout é a BARRA (5 espaços; o 6º abre com o talento Sexto Sentido). As magias conhecidas vêm da classe + perks
 ## ativos (PerkSystem.known_spells); comprar um perk ativo chama
 ## `learn_spell` (primeiro slot vazio) ou, com a barra cheia, a UI da árvore
 ## usa `set_slot` pra substituir. O loadout vai no save.
@@ -47,10 +47,15 @@ class_name SpellCaster
 ## assim no save). Dono sem `Equipment` irmão não tem trava.
 
 const Dodge := preload("res://scripts/player/dodge.gd")
+const Shout := preload("res://scripts/abilities/shout.gd")
 const Pierce := preload("res://scripts/abilities/pierce.gd")
 const PROJECTILE_SCENE := preload("res://scenes/combat/projectile.tscn")
-## Quantidade de slots da barra (teclas 1..MAX_SLOTS no Input Map).
-const MAX_SLOTS := 5
+## Espaços da barra (teclas 1..MAX_SLOTS no Input Map). Os que passam de
+## BASE_SLOTS dependem do mod `bar_slots` (ver `open_slots`).
+const MAX_SLOTS := 6
+const BASE_SLOTS := 5
+## Vida paga por ponto de mana ou vigor que falta (mod `blood_cost`).
+const BLOOD_PER_POINT := 1.0
 ## Distância padrão do alvo de magias `at_aim` quando a mira não é o mouse.
 const DEFAULT_AIM_DISTANCE := 150.0
 ## v12: ataque padrão quando o escolhido exige uma arma que não está na mão.
@@ -69,6 +74,12 @@ var counter: String = ""
 var _cooldowns: Array[float] = []
 # Cooldown do ataque padrão quando ele NÃO está na barra.
 var _primary_cd: float = 0.0
+# Duração da descarga (chain_bolt), compartilhada pela barra e ataque padrão.
+const DISCHARGE_DURATION := 0.28
+const ArcaneUtil := preload("res://scripts/abilities/arcane_util.gd")
+var _discharge_left := 0.0
+## Elemento da última habilidade (mods `element_shift_pct` / `element_repeat_pct`).
+var _last_element := ""
 ## Cache de `_try_toggle_off`: caminho do script → Script com toggle_off (ou null).
 var _toggle_scripts: Dictionary = {}
 
@@ -231,12 +242,20 @@ func set_loadout(new_loadout: Array[String]) -> void:
 	for i in loadout.size():
 		_cooldowns[i] = 0.0
 
+func open_slots() -> int:
+	var stats := get_parent().get_node_or_null("Stats") as Stats if get_parent() else null
+	return mini(MAX_SLOTS, BASE_SLOTS + (int(stats.get_mod("bar_slots")) if stats else 0))
+
+func _free_slot() -> int:
+	var slot := loadout.find("")
+	return slot if slot < open_slots() else -1
+
 ## Magia está na barra?
 func knows_spell(spell_id: String) -> bool:
 	return loadout.has(spell_id)
 
 func has_free_slot() -> bool:
-	return loadout.has("")
+	return _free_slot() != -1
 
 ## Coloca a magia no primeiro slot vazio. Retorna false (e avisa via toast,
 ## a menos que `silent`) se a magia não existe, a classe não pode usá-la,
@@ -250,7 +269,7 @@ func learn_spell(spell_id: String, silent: bool = false) -> bool:
 		if not silent:
 			EventBus.toast_requested.emit(Lang.t("%s já está na barra.") % spell_name)
 		return false
-	var slot := loadout.find("")
+	var slot := _free_slot()
 	if slot == -1:
 		if not silent:
 			EventBus.toast_requested.emit(Lang.t("Barra de magias cheia."))
@@ -264,7 +283,7 @@ func learn_spell(spell_id: String, silent: bool = false) -> bool:
 ## outro slot, os dois trocam (assim a barra nunca tem duplicata).
 ## Emite loadout_changed.
 func set_slot(slot: int, spell_id: String) -> void:
-	if slot < 0 or slot >= loadout.size():
+	if slot < 0 or slot >= open_slots():
 		return
 	var prev := loadout.find(spell_id) if not spell_id.is_empty() else -1
 	if prev != -1 and prev != slot:
@@ -276,7 +295,7 @@ func set_slot(slot: int, spell_id: String) -> void:
 
 ## Troca dois slots de lugar (reorganizar a barra).
 func swap_slots(a: int, b: int) -> void:
-	if a == b or a < 0 or b < 0 or a >= loadout.size() or b >= loadout.size():
+	if a == b or a < 0 or b < 0 or a >= loadout.size() or b >= loadout.size() or maxi(a, b) >= open_slots():
 		return
 	var tmp := loadout[a]
 	loadout[a] = loadout[b]
@@ -285,6 +304,9 @@ func swap_slots(a: int, b: int) -> void:
 	_cooldowns[a] = _cooldowns[b]
 	_cooldowns[b] = cd
 	EventBus.loadout_changed.emit()
+
+func _physics_process(delta: float) -> void:
+	_discharge_left = maxf(0.0, _discharge_left - delta)
 
 func _process(delta: float) -> void:
 	if _primary_cd > 0.0:
@@ -416,6 +438,8 @@ func cast(slot: int, skill := true) -> bool:
 ## cooldown da magia, ou -1 se não lançou (sem recurso, magia inválida ou
 ## do tipo `melee`, que é o golpe do player).
 func _cast_spell(spell_id: String, skill := true) -> float:
+	if spell_id == "chain_lightning" and _discharge_left > 0.0:
+		return -1.0
 	var spell := SpellDB.get_spell(spell_id)
 	if spell.is_empty() or String(spell.get("type", "")) == "melee":
 		return -1.0
@@ -430,9 +454,28 @@ func _cast_spell(spell_id: String, skill := true) -> float:
 	if stats == null:
 		push_warning("SpellCaster: dono sem Stats irmão.")
 		return -1.0
+	if not spell.get("basic", false):
+		spell = _clash(spell_id, spell, stats)
 	var cost := effective_cost(spell, skill)
+	var continuous := spell_id == "chain_lightning" and float(spell.cooldown) == 0.0
+	if continuous:
+		# Sem alvo, aguarda mantendo a mana e os efeitos de equipamento intactos.
+		if not _can_pay(stats, "mana", cost):
+			return -1.0
+		var source := owner_node as Node2D
+		var reach := float(spell.range)
+		var aim := _aim_point(source, source.global_position, _aim_direction(source), reach)
+		var first := ArcaneUtil.pick_target(source, aim, reach)
+		if first == null:
+			return -1.0
+		spell["chain_target"] = first
 	if not _spend_resource(stats, String(spell.get("resource", "mana")), cost):
 		return -1.0
+	var element := PerkSystem.element_of(spell_id)
+	if not element.is_empty():
+		_last_element = element
+	if continuous:
+		_discharge_left = DISCHARGE_DURATION
 	var gear := ItemTriggers.of(owner_node)
 	if gear:
 		gear.begin_cast()
@@ -527,7 +570,26 @@ func _aim_direction(owner_node: Node) -> Vector2:
 		direction = Vector2.RIGHT
 	return direction.normalized()
 
+## Pedra-chave Elementos em Choque: trocar de elemento fortalece, repetir enfraquece.
+func _clash(spell_id: String, spell: Dictionary, stats: Stats) -> Dictionary:
+	var element := PerkSystem.element_of(spell_id)
+	if element.is_empty() or _last_element.is_empty():
+		return spell
+	var change := stats.get_mod("element_repeat_pct" if element == _last_element else "element_shift_pct")
+	return PerkSystem.strengthen(spell, 1.0 + change) if change != 0.0 else spell
+
+func _can_pay(stats: Stats, resource: String, cost: float) -> bool:
+	var have := stats.mana if resource == "mana" else stats.stamina
+	return have >= cost or (stats.get_mod("blood_cost") > 0.0 and stats.hp > ceili((cost - have) * BLOOD_PER_POINT))
+
 func _spend_resource(stats: Stats, resource: String, cost: float) -> bool:
+	if not _can_pay(stats, resource, cost):
+		return false
+	var have := stats.mana if resource == "mana" else stats.stamina
+	if have < cost and not DebugMode.godmode:
+		stats.hp -= ceili((cost - have) * BLOOD_PER_POINT)
+		stats.hp_changed.emit(stats.hp, stats.max_hp)
+		cost = have
 	match resource:
 		"mana": return stats.spend_mana(cost)
 		"stamina": return stats.spend_stamina(cost)
@@ -651,6 +713,12 @@ func _cast_buff(spell: Dictionary, owner_node: Node, stats: Stats) -> void:
 	var duration := float(buff.get("duration", 5.0))
 	buff.erase("duration")
 	stats.add_timed_modifier(buff, duration)
+	# `party_radius`: os aliados perto também recebem.
+	if spell.has("party_radius"):
+		for ally in Shout.party(owner_node, float(spell.party_radius)):
+			if ally != owner_node:
+				(ally.get_node("Stats") as Stats).add_timed_modifier(buff, duration)
+				VFX.spawn(VFX.spell_vfx(spell, "aura"), ally.global_position, {"target": ally, "duration": duration, "mods": buff})
 	# Aura enquanto o buff durar (some quando o modificador expira).
 	var aura := VFX.spawn(VFX.spell_vfx(spell, "aura"), (owner_node as Node2D).global_position,
 		{"target": owner_node, "duration": duration, "mods": buff})
@@ -670,15 +738,15 @@ func _cast_buff(spell: Dictionary, owner_node: Node, stats: Stats) -> void:
 ## multiplicado pelo skill e modificadores (Stats.compute_damage).
 func _spell_damage(spell: Dictionary, stats: Stats) -> int:
 	var track := String(spell.get("skill_track", "magic"))
-	var base := int(spell.get("damage", 0))
+	var base := float(spell.get("damage", 0))
 	var equipment := get_parent().get_node_or_null("Equipment") as Equipment
 	if equipment:
 		# `gear_scale` (opcional, v8): fração do bônus do equipamento que
 		# entra — ataques básicos baratos (Faísca do Vento, Flecha Simples)
 		# não escalam tanto quanto as magias de verdade.
 		var gear := equipment.get_magic_power() if track == "magic" else equipment.get_attack(track)
-		base += int(round(gear * float(spell.get("gear_scale", 1.0))))
-	return stats.compute_damage(base, track, true, spell_skill(spell))
+		base += gear * float(spell.get("gear_scale", 1.0))
+	return stats.compute_damage(roundi(base), track, true, spell_skill(spell))
 
 ## Skill que escala a magia (`skill` do spells.json): String, Array (a mais
 ## alta) ou "weapon" (a da arma equipada — golpes como Redemoinho). Sem o

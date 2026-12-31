@@ -17,7 +17,7 @@ extends RefCounted
 ## tinha 3–4× o dano de um mago; teto geral 10 → 4 aliados; poder mágico 0,5 → 0,25.)
 ##   duração = duration × (1 + summon_duration_pct)
 ## Limite simultâneo POR MAGIA = `limit` (padrão = `count`) + mod
-## `summon_limit` (passivos); teto geral `MAX_ALLIES`. Passou do limite: o
+## `summon_limit` (passivos); teto geral `MAX_ALLIES` + mod `ally_cap`. Passou do limite: o
 ## aliado mais antigo daquele tipo some. Mod `summon_extra` (passivos de
 ## "habilidades extras"): +1 aliado a cada lançamento acima do `count`.
 
@@ -40,7 +40,7 @@ static func cast(caster: Node, spell: Dictionary, stats: Node, _dir: Vector2, ta
 	var parent := U.world_parent(caster.get_tree())
 	var spawned := 0
 	for i in count:
-		_enforce_limit(caster.get_tree(), kind, limit - 1)
+		_enforce_limit(caster.get_tree(), kind, limit - 1, MAX_ALLIES + int(_mod(stats, "ally_cap")))
 		var ally: Node2D = ALLY_SCRIPT.new()
 		ally.call("setup", built, caster)
 		var base_cell := Grid.world_to_cell(target if bool(def.get("at_aim", false)) else (caster as Node2D).global_position)
@@ -77,8 +77,8 @@ static func allies_of(tree: SceneTree, kind: String) -> Array:
 	return out
 
 ## Deixa no máximo `keep` aliados do tipo (dispensa os mais antigos) e o
-## total geral abaixo de MAX_ALLIES.
-static func _enforce_limit(tree: SceneTree, kind: String, keep: int) -> void:
+## total geral abaixo de `cap`.
+static func _enforce_limit(tree: SceneTree, kind: String, keep: int, cap := MAX_ALLIES) -> void:
 	var mine := allies_of(tree, kind)
 	while mine.size() > maxi(0, keep):
 		var old: Node = mine.pop_front()
@@ -87,7 +87,7 @@ static func _enforce_limit(tree: SceneTree, kind: String, keep: int) -> void:
 	for a in tree.get_nodes_in_group("ally"):
 		if is_instance_valid(a) and not a.is_queued_for_deletion():
 			all.append(a)
-	while all.size() >= MAX_ALLIES:
+	while all.size() >= cap:
 		var o: Node = all.pop_front()
 		o.call("dismiss")
 

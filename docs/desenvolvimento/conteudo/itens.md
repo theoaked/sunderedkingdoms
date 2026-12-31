@@ -22,7 +22,7 @@
    - `stack`: `true` empilha até 99 por slot.
    - `use_effect` (opcional): `heal` (HP), `mana`, `stamina`, `invisible` (segundos;
      usa o efeito de Sumir, `scripts/abilities/invisibility.gd`). Clicar no item
-     no inventário aplica e consome 1. (Magias novas vêm só da [árvore de talentos](magias-e-talentos.md#talento-perk).)
+     no inventário aplica e consome 1. (Magias novas vêm só da [roda de talentos](magias-e-talentos.md#talento-perk).)
 3. (Opcional) ícone: `assets/sprites/items/elixir.png` (ver
    [Sprite estático](arte.md#adicionar-um-sprite-estático)).
 4. Para o jogador conseguir o item: coloque numa loja

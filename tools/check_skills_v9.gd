@@ -350,6 +350,7 @@ func _check_damage_scaling() -> void:
 	var st := _stats()
 	var eq: Node = pl.get_node("Equipment")
 	var caster: Node = pl.get_node("SpellCaster")
+	st.set_modifiers({})  # a origem já dá um pouco de dano
 	_check(is_equal_approx(st.skill_mult("blades"), 1.25), "skill_mult(5) = 1,25 (%.2f)" % st.skill_mult("blades"))
 	_check(is_equal_approx(st.skill_mult("heavy"), 1.0), "skill_mult(0) = 1,0")
 	_check(st.compute_damage(100, "melee", false, "blades") == 125, "100 com Lâminas 5 → 125")
@@ -411,35 +412,32 @@ func _check_damage_scaling() -> void:
 func _check_free_tree() -> void:
 	await _new_game({"archery": 5, "stealth": 5})
 	var perks := _g("PerkSystem")
-	var trees: Array = perks.all_tree_ids()
-	_check(trees.size() >= 3, "várias árvores carregadas (%d)" % trees.size())
+	perks.reset_state()
 	perks.points = 50
+	perks.set_origin("archer")
+	var start: String = perks.start_of("archer")
+	_check(perks.get_rank(start) == 1 and perks.points == 50, "a origem é de graça")
+	_check(perks.all_class_ids().all(func(c): return c == "archer" or not perks.can_buy(perks.start_of(c))), "as outras origens ficam fechadas")
 	var bought := 0
-	for t in trees:
-		var nodes: Dictionary = perks.get_nodes(String(t))
-		for pid in nodes:
-			var d: Dictionary = nodes[pid]
-			if (d.get("requires", []) as Array).is_empty() and int(d.get("min_level", 0)) <= 1:
-				if perks.buy(String(pid)):
-					bought += 1
-				break
-	_check(bought == trees.size(), "comprou um talento de cada árvore (%d/%d)" % [bought, trees.size()])
+	for pid in perks.available_perks():
+		if perks.buy(pid):
+			bought += 1
+	_check(bought >= 2, "comprou os vizinhos da origem (%d)" % bought)
 	_check(not perks.buy_block_reason("___").is_empty(), "perk inexistente bloqueado")
 	perks.reset_tree()
-	_check(perks.ranks.is_empty(), "reset limpa")
+	_check(perks.ranks == {start: 1}, "reset devolve tudo menos a origem")
 
 # --- migração ------------------------------------------------------------------
 
 func _check_migration(cls: String) -> void:
 	var perks := _g("PerkSystem")
-	var nodes: Dictionary = perks.get_nodes(cls)
+	var nodes: Dictionary = perks.get_nodes()
 	var some_perk := ""
 	var some_spell := ""
 	for pid in nodes:
-		if some_perk.is_empty():
+		if nodes[pid].type == "active" and cls in nodes[pid].origins and some_spell.is_empty():
 			some_perk = String(pid)
-		if String(nodes[pid].get("type", "")) == "active" and some_spell.is_empty():
-			some_spell = String(nodes[pid].get("spell", ""))
+			some_spell = String(nodes[pid].spell)
 	var weapon: String = {"knight": "iron_sword", "mage": "arcane_staff", "paladin": "elven_bow"}[cls]
 	var primary: String = {"knight": "melee_strike", "mage": "wind_spark", "paladin": "arrow_basic"}[cls]
 	var v3 := {
@@ -489,7 +487,7 @@ func _check_migration(cls: String) -> void:
 	for s in save_s.LEGACY_CLASS_SKILLS[cls]:
 		_check(st.get_skill(s) == int(save_s.LEGACY_CLASS_SKILLS[cls][s]), "%s: skill %s" % [cls, s])
 	_check(st.skill_points == 7, "%s: 7 pontos de skill livres (%d)" % [cls, st.skill_points])
-	_check(perks.points == perks.earned_points(8) and perks.ranks.is_empty(), "%s: %d pontos de talento (2 por nível), nenhum gasto (%d)" % [cls, perks.earned_points(8), perks.points])
+	_check(perks.points == perks.earned_points(8) and perks.spent_points() == 0, "%s: %d pontos de talento (2 por nível), nenhum gasto (%d)" % [cls, perks.earned_points(8), perks.points])
 	_check(eq.get_item("weapon") == weapon and eq.get_item("armor") == "leather_armor", "%s: equipamento mantido" % cls)
 	_check(inv.count_item("small_health_potion") == 4 and inv.count_item("chain_mail") == 1 and inv.gold == 321, "%s: inventário mantido" % cls)
 	_check(not some_spell.is_empty() and not caster.loadout.has(some_spell), "%s: magia de talento saiu da barra" % cls)

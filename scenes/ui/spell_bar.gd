@@ -113,7 +113,7 @@ func _build_slots() -> void:
 		gap.custom_minimum_size = Vector2(PRIMARY_GAP, 0)
 		gap.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		add_child(gap)
-	for i in _caster.loadout.size():
+	for i in _caster.open_slots():
 		var spell_id: String = _caster.loadout[i]
 		var hidden_id := ""
 		if not spell_id.is_empty() and not _caster.is_spell_available(spell_id):

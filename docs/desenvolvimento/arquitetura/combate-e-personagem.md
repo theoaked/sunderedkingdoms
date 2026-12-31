@@ -44,22 +44,18 @@ antigo. `class` fica com o id antigo (também é um arquétipo; o load
 recalcula). Consequência conhecida: o personagem migrado começa com a vida
 das skills fixas até gastar os pontos livres.
 
-## Árvore livre e habilidades
+## Roda de talentos e habilidades
 
 ### Dados
 
-- `PerkSystem` e `SpellDB` leem o arquivo principal **e** todos os
-  `data/perks/*.json` / `data/spells/*.json` (mesmo formato; chaves
-  somadas). `data/perks.json` é `{}`; os ramos ficam em
-  `data/perks/physical.json` (warrior, knight, paladin, barbarian, monk,
-  archer, thief, assassin) e `data/perks/arcane.json` (mage, battlemage,
-  sorcerer, necromancer, warlock, druid, shaman, healer). Id do ramo = id
-  do arquétipo.
-- Formato do ramo: `{"branches": ["Nome"], "skill": "<skill>", "nodes":
-  {id: {name, description, type: active|passive, skill, spell?, effects?,
-  max_rank, cost, col, row, requires?, min_level?}}}`.
-- **Árvore livre**: `PerkSystem` trata todas as árvores como disponíveis;
-  `requires` só vale dentro do ramo.
+- `PerkSystem` lê `data/perks/wheel.json`, gerado por `tools/build_skill_wheel.py`. `SpellDB` lê
+  `data/spells.json` **e** todos os `data/spells/*.json` (chaves somadas).
+- `wheel.json`: `{nodes, links, rings, classes, labels}`. Um nó:
+  `{name, kind: start|small|notable|active|keystone, type: active|passive, ring, area, pos, cost, origins,
+  skill?, spell?, max_rank?, rank_scaling?, cooldown_perks?, traits?, effects?, price?, icon?}`.
+- `links` são pares de nós sem direção. Comprar pede um vizinho já comprado e o anel aberto
+  (`rings[].points` = total gasto na roda). Origem (`start`) não compra nem serve de passagem, salvo com
+  `key_origin`.
 - **Rótulos pt-BR dos efeitos** (`PerkSystem.describe_effects`):
   `EFFECT_LABELS` (chave → texto), `PERCENT_KEYS` (frações sem `_pct` no
   nome mostradas em %), `NEGATIVE_KEYS` (sinal de menos) e `FLAG_LABELS`
@@ -83,7 +79,7 @@ quebra a invisibilidade.
   `PerkSystem.ranked_spell`; por isso valem para qualquer script que leia
   `radius`, `pulses`, `lifetime` ou `duration` de uma zona.
 
-- **Ramos físicos** (`ability_util.gd`: `power`, `mod`, `damage`, `enemies_in_*`,
+- **Técnicas físicas** (`ability_util.gd`: `power`, `mod`, `damage`, `enemies_in_*`,
   `front_cells`, `stun`/`slow`/`bleed`, `set_flag`, `move_to_cell`…):
   `invisibility.gd` (meta `v9_invisible`; hook no `Enemy._think` tira o
   aggro), `weapon_enchant.gd` (7 elementos, inclusive `blood`; entra no
@@ -94,7 +90,7 @@ quebra a invisibilidade.
   (disparo múltiplo/chuva), `shout.gd` (gritos, provocação — meta
   `v9_taunted`: o mob persegue fora do aggro —, auras, posturas),
   `counter.gd` (contra-ataque/aparar), `ability_effects.gd`.
-- **Ramos mágicos** (`arcane_util.gd`): `summon.gd` + `scripts/allies/ally.gd`
+- **Técnicas mágicas** (`arcane_util.gd`): `summon.gd` + `scripts/allies/ally.gd`
   (aliados com IA na grade, layer 7 "Ally"; `MAX_ALLIES = 4` no total;
   hooks: `enemy.gd` escolhe entre player e aliados, `projectile.gd` hostil
   acerta aliados), `transmutation.gd` (`CharacterVisual.morph/unmorph`:
@@ -108,10 +104,8 @@ quebra a invisibilidade.
 
 ### Interface
 
-- `scenes/ui/perk_tree.gd`: lista dos ramos em 2 colunas, grafo do ramo,
-  busca, filtro por skill, tooltip com "Escala com", compra, barra,
-  botão de ataque, reset com confirmação dupla. `PerkTree.fit_font`
-  encolhe a fonte em vez de cortar nomes.
+- `scenes/ui/skill_wheel.gd` desenha a roda (pan, zoom, foco por D-pad) e `scenes/ui/perk_tree.gd` é a aba em
+  volta dela: detalhes, caminho, compra, busca, filtro e barra de magias.
 - `scenes/ui/skills_tab.gd` (aba Skills) e `scenes/ui/skill_ui.gd`
   (`SkillUI`: nomes/cores/ícones das skills, leitura defensiva da API do
   `Stats`, arquétipo).
@@ -217,7 +211,7 @@ quebra a invisibilidade.
 | XP para subir | `level × 100` | `Stats.xp_to_next_level` |
 | Máximos | base `adventurer` + crescimento por level + skills (`SKILL_GROWTH`) + `mod[max_*]` | `Stats._recompute_max_stats` |
 | Respawn automático | normal `clamp(20 + (level − 1) × 20/59, 20, 40)` (level real do último mob); elite 60; boss 600; qualquer um em masmorra 2880 (dois dias do jogo), só ao entrar de novo | `EnemySpawner.get_respawn_delay` |
-| Reset da árvore | `max(100, level × 40)` de ouro | `PerkSystem.reset_cost` |
+| Reset da roda | `max(100, level × 40)` de ouro | `PerkSystem.reset_cost` |
 
 ## Travar mira
 

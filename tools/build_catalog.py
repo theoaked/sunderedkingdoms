@@ -139,6 +139,22 @@ def passive_icons() -> dict:
 	        re.findall(r'"(\w+)":\s*"(item|spell):(\w+)"', mapping)}
 
 
+def perk_labels() -> dict:
+	"""Os mesmos rótulos que a roda mostra no jogo (PerkSystem.EFFECT_LABELS)."""
+	with open(os.path.join(ROOT, "scripts/globals/perk_system.gd"), encoding="utf8") as f:
+		block = f.read().split("EFFECT_LABELS", 1)[1].split("})", 1)[0]
+	return dict(re.findall(r'"(\w+)":\s*"([^"]+)"', block))
+
+
+def perk_text(k: str, v, labels: dict) -> str:
+	if k not in labels:
+		return mod_text(k, v)
+	if k.endswith("_reduction_pct") or k == "technique_cooldown_pct":
+		v = -float(v)
+	percent = k.endswith("_pct") or abs(float(v)) < 1 and not k.endswith(("_regen", "_on_hit"))
+	return "%s %s" % (pct(float(v)) if percent else ("+" if float(v) > 0 else "") + num(v), labels[k])
+
+
 def spell_type(sp: dict) -> str:
 	if "form" in sp:
 		return "Transformação"
@@ -163,9 +179,7 @@ def main() -> None:
 	spells = clean(load("data/spells.json"))
 	for f in sorted(glob.glob(os.path.join(ROOT, "data", "spells", "*.json"))):
 		spells.update(clean(json.load(open(f, encoding="utf-8"))))
-	perk_trees = clean(load("data/perks.json"))
-	for f in sorted(glob.glob(os.path.join(ROOT, "data", "perks", "*.json"))):
-		perk_trees.update(clean(json.load(open(f, encoding="utf-8"))))
+	wheel = load("data/perks/wheel.json")
 	biome_names = {k: v.get("name", k) if isinstance(v, dict) else k for k, v in clean(layout.get("biomes", {})).items()}
 
 	# --- onde encontrar ------------------------------------------------------
@@ -218,60 +232,42 @@ def main() -> None:
 	with open(os.path.join(ROOT, "scenes/ui/skill_ui.gd"), encoding="utf8") as f:
 		class_names = f.read().split("var CLASS_NAMES := Lang.dict({", 1)[1].split("}", 1)[0]
 		class_names = dict(re.findall(r'"(\w+)":\s*"([^"]+)"', class_names))
-	for tid, t in perk_trees.items():
-		branch = (t.get("branches") or [tid])[0]
-		title = t.get("name", class_names.get(tid, branch))
-		if title != branch:
-			branch = title + " · " + branch
-		gates = sorted(t.get("gates", []), key=lambda g: g.get("row", 0))
-		for nid, n in t.get("nodes", {}).items():
-			if n["type"] == "passive":
-				parents = [t["nodes"][r] for r in n.get("requires", [])]
-				req = ", ".join(node["name"] for node in parents)
-				gate = next(g for g in reversed(gates) if g["row"] <= n["row"])
-				desc = n.get("description", "")
-				image = next((icons[k] for k in n["effects"] if icons.get(k)), "")
-				if not image:
-					image = next((icon("spells", p["spell"]) for p in parents if p.get("spell")), "")
-				name = n["name"]
-				if "technique_cooldown_pct" in n["effects"]:
-					name += " · " + req
-				parts = [gate["name"], "%s pts no ramo" % gate["points"],
-				         "nível %s" % n.get("min_level", 1), "até rank %s" % n["max_rank"]]
-				if req:
-					parts.append("requer " + req)
-				passives.append(dict(id="perk_"+nid, name=name, icon=image, type="Passiva",
-					skill=skill_names(n["skill"]), cost="%d pt/rank" % n["cost"], cost_n=n["cost"],
-					cd=0, damage="", desc=desc, bow=False,
-					src=[dict(kind="Árvore", text="Ramo " + branch, detail=" · ".join(parts))]))
-				continue
-			if n.get("spell"):
-				req = ", ".join(t["nodes"][r].get("name", r) for r in n.get("requires", []) if r in t["nodes"])
-				# v14: camada (portão), custo por rank, rank máximo e escala por rank.
-				gate = None
-				for g in gates:
-					if g.get("row", 0) <= n.get("row", 0):
-						gate = g
-				parts = ["nível %s" % n.get("min_level", 1)]
-				if gate and gate.get("points", 0) > 0:
-					parts.append("camada %s (%s pts no ramo)" % (gate.get("name", "?"), gate["points"]))
-				parts.append("%s pt/rank, até rank %s" % (n.get("cost", 1), n.get("max_rank", 1)))
-				sc = n.get("rank_scaling") or {}
-				sc_txt = []
-				if sc.get("power_pct"):
-					sc_txt.append("%s poder" % pct(sc["power_pct"]))
-				if sc.get("duration_pct"):
-					sc_txt.append("%s duração" % pct(sc["duration_pct"]))
-				if sc.get("cooldown_pct"):
-					sc_txt.append("%s recarga" % pct(sc["cooldown_pct"]))
-				if sc_txt:
-					parts.append("por rank extra: " + ", ".join(sc_txt))
-				satellites = [leaf["name"] for leaf in t["nodes"].values()
-				              if leaf["type"] == "passive" and nid in leaf.get("requires", [])]
-				if satellites:
-					parts.append("passivas vinculadas · " + ", ".join(satellites))
-				spell_src[n["spell"]].append({"kind": "Árvore", "text": "Ramo %s" % branch,
-					"detail": ", ".join(parts) + ((" · depois de " + req) if req else "")})
+	nodes = wheel["nodes"]
+	labels = perk_labels()
+	rings = {i + 1: r for i, r in enumerate(wheel["rings"])}
+	kinds = {"start": "Origem", "notable": "Notável", "keystone": "Pedra-chave", "small": "Pequena"}
+	for nid, n in nodes.items():
+		ring = rings[n["ring"]]
+		place = "%s · %s" % (ring["name"], n.get("area", ""))
+		parts = ["anel " + ring["name"]]
+		if ring.get("points"):
+			parts.append("abre com %s pts gastos na roda" % ring["points"])
+		if n.get("origins"):
+			parts.append("perto de " + ", ".join(class_names.get(c, c) for c in n["origins"]))
+		if n["type"] == "passive":
+			parts.insert(0, kinds[n["kind"]])
+			effects = n.get("effects", {})
+			image = next((icons[k] for k in effects if icons.get(k)), "")
+			desc = n.get("description", "")
+			if n.get("price"):
+				desc += " Preço: " + n["price"]
+			if not desc:
+				desc = ", ".join(perk_text(k, v, labels) for k, v in effects.items())
+			passives.append(dict(id="perk_"+nid, name=n["name"], icon=image, type="Passiva",
+				skill=skill_names(n.get("skill", "")), cost="%d pt" % n["cost"], cost_n=n["cost"],
+				cd=0, damage="", desc=desc.strip(), bow=False,
+				src=[dict(kind="Roda", text=place, detail=" · ".join(parts))]))
+			continue
+		parts.append("%s pt/rank, até rank %s" % (n["cost"], n["max_rank"]))
+		sc = n.get("rank_scaling") or {}
+		sc_txt = [pct(sc[k]) + " " + label for k, label in
+		          (("power_pct", "poder"), ("duration_pct", "duração"), ("cooldown_pct", "recarga")) if sc.get(k)]
+		if sc_txt:
+			parts.append("por rank extra: " + ", ".join(sc_txt))
+		parts += n.get("traits", [])
+		if n.get("cooldown_perks"):
+			parts.append("recarga encurtada por " + ", ".join(nodes[p]["name"] for p in n["cooldown_perks"]))
+		spell_src[n["spell"]].append({"kind": "Roda", "text": place, "detail": " · ".join(parts)})
 	for iid, it in items.items():
 		for sid in (it.get("equip") or {}).get("grants_spells", []):
 			kind = "Anel" if it["equip"]["slot"] == "ring" else "Foco"

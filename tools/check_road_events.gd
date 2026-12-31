@@ -648,14 +648,19 @@ func _riding() -> void:
 		for p: Node in e.people:
 			p.route.clear()
 			p.follows = true
-		# O mais longe do soldado: de perto ele não precisa correr.
+		# O mais longe do soldado (de perto ele não precisa correr) sem passar
+		# de onde o encontro é deixado para trás.
 		var from: Vector2i = grid.cell_of(soldier)
-		var far: Vector2i = dir.ring(grid.cell_of(player), 60, 9, 12).reduce(func(a: Vector2i, b: Vector2i) -> Vector2i:
+		var limit: int = e.LEFT_BEHIND - 6
+		var far: Vector2i = dir.ring(grid.cell_of(player), 60, 9, 12).filter(func(c: Vector2i) -> bool:
+			return grid.cell_distance(c, from) <= limit).reduce(func(a: Vector2i, b: Vector2i) -> Vector2i:
 			return a if grid.cell_distance(a, from) >= grid.cell_distance(b, from) else b)
 		await _goto(far)
 		if not riding.is_mounted():
 			riding.call_mount()
 		await create_timer(0.6).timeout
+		if not _expect(is_instance_valid(soldier), "montado: a escolta continua no encontro"):
+			return
 		_expect(soldier.move_speed >= player.get_move_speed() - 1.0 and soldier.move_speed > 180.0, "montado: a escolta corre no passo da montaria (%.0f)" % soldier.move_speed)
 		await _wait_until(func() -> bool: return grid.cell_distance(grid.cell_of(soldier), grid.cell_of(player)) <= 4, 8.0)
 		await create_timer(0.4).timeout

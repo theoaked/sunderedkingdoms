@@ -21,8 +21,8 @@ pai.
     `xp_changed`, `damaged`, `healed`, `died`, `skill_changed`,
     `leveled_up`, `modifiers_changed`.
 
-- **`SpellCaster`** (`scripts/combat/spell_caster.gd`) — barra de 5 slots
-  (`loadout`, `MAX_SLOTS`). `cast(slot)`, `learn_spell(id, silent)` (primeiro
+- **`SpellCaster`** (`scripts/combat/spell_caster.gd`) — barra de 5 slots, 6 com
+  `bar_slots` (`loadout`, `open_slots()`). `cast(slot)`, `learn_spell(id, silent)` (primeiro
   slot vazio), `set_slot(slot, id)` (troca se já estava em outro slot),
   `swap_slots(a, b)`, `effective_cost(spell)`. Despacha por `type`:
   `projectile` (com `count`/`spread_deg`/`fx` opcionais), `self_heal`,
@@ -33,7 +33,7 @@ pai.
   `play_cast` no resto), com a direção da mira.
   - **ataque padrão (`primary`)**: um slot à parte, disparado pela
     ação `attack` (clique esquerdo / RT). Guarda um `spell_id`; vazio = padrão da base. API: `get_primary()` (valida: se a escolha deixou de
-    estar nas opções — reset da árvore, troca de classe — volta para
+    estar nas opções — reset da roda, troca de classe — volta para
     `class_default_primary(classe)`, que lê `primary_attack` do
     `classes.json`, com `melee_strike` de reserva), `set_primary(id)`
     (false se não está nas opções; emite `loadout_changed`),
@@ -285,8 +285,8 @@ pai.
   pausa; "Pegar" por item, "Pegar tudo", "Fechar" (B/Esc/E). Painel de
   detalhes ao lado e foco preservado ao pegar (`UIFocus.remember/restore`).
 
-- **`PerkTree`** (`scenes/ui/perk_tree.*`) — tela da árvore (P/Start),
-  nós por `col`/`row`, linhas de `requires`, painel de detalhes, barra de
+- **`PerkTree`** (`scenes/ui/perk_tree.*`) — aba da roda (P/Start).
+  A roda é o controle `skill_wheel.gd`; em volta ficam painel de detalhes, caminho, busca e barra de
   magias no rodapé (trocar slots / colocar magia conhecida). É a aba
   `talents` do CharacterMenu; botão "Ataque: …" abre o AttackPicker;
   `tab_cancel()` sai do modo "escolher slot".

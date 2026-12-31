@@ -16,50 +16,41 @@ func _run() -> void:
 	st.level = 40
 	ps.reset_state()
 	ps.points = 4000
-	for id in ps.all_tree_ids():
-		var nodes: Dictionary = ps.get_nodes(id)
-		var bought := {}
-		# Verifica os requisitos por camada. Simula os ranks sem reconstruir a
-		# interface milhares de vezes. Compras reais são exercitadas abaixo.
-		for gate in ps.get_gates(id):
-			for pid in nodes:
-				if int(ps.gate_for_row(id, int(nodes[pid].row)).row) != int(gate.row):
-					continue
-				if ps.can_buy(pid):
-					ps.ranks[pid] = ps.max_rank(pid)
-					bought[pid] = true
-		_check(bought.size() == nodes.size(), "todos os ramos alcançáveis em " + id)
-	ps.reset_state()
-	ps.points = 60
-	_check(ps.buy("path_prism_shards"), "ramo de gelo sem fogo")
-	for n in 3:
-		_check(ps.buy("path_prism_shards_tempo"), "Cadência de Estilhaços")
-	var base: Dictionary = db.get_spell("prism_shards")
+	ps.set_origin("sorcerer")
+	_check(ps.buy_path("chain_lightning"), "caminho até a Corrente de Raios")
+	var pid: String = ps.get_perk("chain_lightning").cooldown_perks.filter(func(id): return ps.get_rank(id) == 0)[0]
+	_check(ps.buy_path(pid), "a passiva que encurta a recarga")
+	var base: Dictionary = db.get_spell("chain_lightning")
 	var fire: Dictionary = db.get_spell("fire_bolt")
-	_check(is_equal_approx(caster.ranked_spell("prism_shards").cooldown, base.cooldown * .55), "redução local de 45%")
+	var cut: float = ps.rank_mods("chain_lightning").cooldown
+	_check(cut > 0.0 and cut < 1.0 and is_equal_approx(caster.ranked_spell("chain_lightning").cooldown, base.cooldown * cut), "redução só dela (%.2f)" % cut)
 	_check(is_equal_approx(caster.ranked_spell("fire_bolt").cooldown, fire.cooldown), "a outra magia não recebe a redução")
 	eq.equip_direct("ring_hour")
-	_check(is_equal_approx(caster.ranked_spell("prism_shards").cooldown, base.cooldown * .55 * .93), "anel e especialização multiplicam")
+	_check(is_equal_approx(caster.ranked_spell("chain_lightning").cooldown, base.cooldown * cut * .93), "anel e talento multiplicam")
 	var state: Dictionary = ps.serialize()
 	ps.reset_state()
 	ps.deserialize(state, 40)
-	_check(ps.get_rank("path_prism_shards_tempo") == 3, "save preserva a especialização")
+	_check(ps.get_rank(pid) == 1, "save preserva o talento")
+	ps.ranks["prism_shards"] = 1
 	st.mana = 100
-	_check(is_equal_approx(caster._cast_spell("prism_shards"), base.cooldown * .55 * .93), "recarga do disparo real")
+	_check(is_equal_approx(caster._cast_spell("prism_shards"), db.get_spell("prism_shards").cooldown * .93), "recarga do disparo real")
 	ps.reset_state()
 	eq.equip_direct("short_bow")
+	var wheel := 0
 	var seals := 0
 	var summons := 0
 	for sid in tech:
 		var key: String = ps.spell_perk(sid)
-		_check(not key.is_empty(), "ativa na árvore " + sid)
+		# As que se uniram a outra técnica continuam no SpellDB (chefes, itens).
+		wheel += int(not key.is_empty())
 		_check(ResourceLoader.exists("res://assets/sprites/spells/%s.png" % sid), "ícone " + sid)
-		ps.ranks[key] = 5
+		if not key.is_empty():
+			ps.ranks[key] = 5
 		var spell: Dictionary = caster.ranked_spell(sid)
 		st.mana = 500
 		st.stamina = 500
 		var cd: float = caster._cast_spell(sid)
-		_check(cd > 0.0 and cd < float(tech[sid].cooldown), "conjuração e recarga " + sid)
+		_check(cd > 0.0 and (cd < float(tech[sid].cooldown) or key.is_empty()), "conjuração e recarga " + sid)
 		if spell.has("pulses"):
 			seals += 1
 			var parent: Node = load("res://scripts/abilities/arcane_util.gd").world_parent(self)
@@ -90,6 +81,7 @@ func _run() -> void:
 			var allies: Array = load("res://scripts/abilities/summon.gd").allies_of(self, sid)
 			_check(allies.size() == int(spell.summon.get("count", 1)), "aliados " + sid)
 		await _wait(1)
+	_check(wheel == 20, "vinte especializações na roda (%d)" % wheel)
 	_check(seals == 8 and summons == 6, "oito selos e seis pactos")
 	await _wait(58)
 	_main.queue_free()

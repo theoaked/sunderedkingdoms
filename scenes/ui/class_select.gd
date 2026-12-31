@@ -13,7 +13,8 @@ extends CanvasLayer
 ##  3. **Resultado**: o arquétipo mais parecido (classe informativa, por
 ##     similaridade de cosseno — PlayerClassDB.closest_archetype), os 2
 ##     seguintes, a vida/mana/vigor do nível 1, o kit inicial (2 skills mais
-##     altas) e o botão "Começar aventura" (só com os 10 pontos gastos).
+##     altas), a ORIGEM na roda de talentos (a do arquétipo, se não escolher)
+##     e o botão "Começar aventura" (só com os 10 pontos gastos).
 ##
 ## Sinais: `character_created(skills)` (o Main cria o personagem) e, por
 ## compatibilidade, `class_chosen(archetype_id)` logo depois.
@@ -57,6 +58,8 @@ var name_field: NameEntry
 var _preview: CharacterVisual
 var _preview_label: Label
 var _show_gear := true
+var _origin: OptionButton
+var _origin_label: Label
 var _swatches: Dictionary = {}       # grupo -> Array[Button]
 var _value_labels: Dictionary = {}   # grupo -> Label
 var _rows: Dictionary = {}           # skill -> {value, minus, plus, pips}
@@ -145,6 +148,10 @@ func current_archetype() -> String:
 	if points_left() == Stats.CREATION_POINTS:
 		return ""
 	return PlayerClassDB.closest_archetype(_skills)
+
+## Classe onde o personagem nasce na roda de talentos.
+func chosen_origin() -> String:
+	return current_archetype() if _origin.selected <= 0 else String(PerkSystem.all_class_ids()[_origin.selected - 1])
 
 ## Pode começar? (10 pontos gastos, nenhuma skill acima de 5.)
 func can_confirm() -> bool:
@@ -353,6 +360,22 @@ func _build_result_panel() -> Control:
 	_kit_label.focus_mode = Control.FOCUS_NONE
 	_kit_label.custom_minimum_size = Vector2(RESULT_PANEL_W - 30, 0)
 	v.add_child(_kit_label)
+	v.add_child(HSeparator.new())
+	var origin_title := Label.new()
+	origin_title.text = Lang.t("Origem na roda de talentos")
+	v.add_child(origin_title)
+	_origin = OptionButton.new()
+	_origin.name = "Origin"
+	_origin.add_item("")
+	for id: String in PerkSystem.all_class_ids():
+		_origin.add_item(SkillUI.branch_name(id, {}))
+	_origin.item_selected.connect(func(_i: int): _refresh_origin())
+	v.add_child(_origin)
+	_origin_label = Label.new()
+	_origin_label.theme_type_variation = &"MutedLabel"
+	_origin_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_origin_label.custom_minimum_size = Vector2(RESULT_PANEL_W - 30, 0)
+	v.add_child(_origin_label)
 	var spacer := Control.new()
 	spacer.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	v.add_child(spacer)
@@ -360,7 +383,7 @@ func _build_result_panel() -> Control:
 	note.theme_type_variation = &"MutedLabel"
 	note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	note.custom_minimum_size = Vector2(RESULT_PANEL_W - 30, 0)
-	note.text = Lang.t("A classe é só um nome: muda conforme você distribui pontos. Qualquer item e qualquer talento servem para qualquer personagem.")
+	note.text = Lang.t("A classe é só um nome. A origem é o canto da roda onde você começa: de lá, os talentos levam a qualquer lugar.")
 	v.add_child(note)
 	_start_btn = Button.new()
 	_start_btn.text = Lang.t("Começar aventura")
@@ -517,8 +540,16 @@ func _refresh_result() -> void:
 				spell_names.append(String(SpellDB.get_spell(String(sid)).get("name", sid)))
 		lines.append(Lang.t("[color=#%s][b]Magias:[/b] %s[/color]") % [INK_BLUE.to_html(false), ", ".join(spell_names) if not spell_names.is_empty() else "—"])
 	_kit_label.text = "\n".join(lines)
+	_refresh_origin()
 	_start_btn.disabled = not can_confirm()
 	_start_btn.text = Lang.t("Começar aventura") if can_confirm() else Lang.t("Faltam %d pontos") % points_left()
+
+## A sugerida acompanha as skills; a escolhida fica.
+func _refresh_origin() -> void:
+	var arch := current_archetype()
+	_origin.set_item_text(0, Lang.t("Sugerida: %s") % (PlayerClassDB.archetype_name(arch) if not arch.is_empty() else "?"))
+	var start := PerkSystem.get_perk(PerkSystem.start_of(chosen_origin()))
+	_origin_label.text = "" if start.is_empty() else Lang.t("Começa com %s: %s.") % [start.name, PerkSystem.describe_effects(start.effects)]
 
 func _refresh_preview() -> void:
 	if _preview == null or not is_instance_valid(_preview) or not _preview.is_inside_tree():

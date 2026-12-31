@@ -423,6 +423,7 @@
 		"cost": 25,
 		"cooldown": 5,
 		"mode": "multishot",
+		"enchant_slow": { "element": "ice", "factor": 0.35, "duration": 3 },
 		"count": 5,
 		"spread_deg": 40,
 		"damage": 11,
@@ -466,7 +467,6 @@
 		"name": "Flechas Congelantes",
 		"description": "Pontas de gelo por 20 s: +15% do dano como gelo e 40% de chance de deixar o alvo 40% mais lento por 2 s. Escala com Arquearia.",
 		"type": "ability",
-		"requires_weapon": ["bow"],
 		"script": "res://scripts/abilities/weapon_enchant.gd",
 		"skill": "archery",
 		"skill_track": "ranged",
@@ -626,7 +626,7 @@
 	},
 	"assassin_hemorrhage": {
 		"name": "Hemorragia",
-		"description": "Corte profundo no arco à frente: 12 + arma de dano e sangramento forte (6/s por 6 s, ignora defesa). Escala com Furtividade.",
+		"description": "Corte profundo no arco à frente: 18 + arma de dano e sangramento forte (6/s por 6 s, ignora defesa). Escala com Furtividade.",
 		"type": "ability",
 		"script": "res://scripts/abilities/strike.gd",
 		"skill": "stealth",
@@ -635,7 +635,7 @@
 		"cost": 20,
 		"cooldown": 8,
 		"mode": "front",
-		"damage": 12,
+		"damage": 18,
 		"bleed": {
 			"dps": 6,
 			"duration": 6
