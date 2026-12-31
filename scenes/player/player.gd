@@ -291,6 +291,7 @@ func get_input_dir() -> Vector2i:
 func _grid_move(delta: float) -> void:
 	if _mover.needs_sync():
 		_mover.sync()
+	_mover.pace = 1.0 if is_dashing() else spell_caster.walk_factor()
 	var left := _mover.tick(delta)
 	if left >= 0.0:
 		stepped.emit(_mover.cell)
@@ -337,6 +338,7 @@ func start_dash(tiles: int, tiles_per_s: float, roll: bool, dir := Vector2i.ZERO
 	var from_cell := _mover.cell
 	if not Grid.can_step(from_cell, d, self):
 		return false
+	spell_caster.cancel_channel(true)
 	_facing = d
 	_last_move_dir = Vector2(d).normalized()
 	_dash_dir = d
@@ -702,16 +704,21 @@ func _follow_perfect() -> bool:
 	return true
 
 ## Só avança depois do custo pago. A janela extra começa no fim da recarga.
-func link_basic(id: String, cd: float, dir: Vector2) -> int:
+## `wait` = segundos de conjuração antes de o golpe sair (`finish_basic`).
+func link_basic(id: String, cd: float, dir: Vector2, wait := 0.0) -> int:
 	var key := id + "/" + equipment.get_item("weapon") + "/" + equipment.get_item("shield")
 	_combo_step = _combo_step % 4 + 1 if _combo_left > 0.0 and key == _combo_key else 1
 	_combo_left = cd + 0.30
 	_combo_key = key
-	_visual_call("link_basic", [_combo_step, cd, dir, id == "punch"])
+	_visual_call("link_basic", [_combo_step, cd, dir, id == "punch", wait])
+	if wait <= 0.0:
+		finish_basic()
+	return _combo_step
+
+func finish_basic() -> void:
 	if _combo_step == 4:
 		GameAudio.play_fx("combo_finish", -5.0)
 		GameAudio.weigh_next_hit()
-	return _combo_step
 
 ## Cobra o vigor do golpe básico. Devolve a força que sobra (Rhythm.TIRED sem vigor).
 func _pay_attack(cd: float) -> float:

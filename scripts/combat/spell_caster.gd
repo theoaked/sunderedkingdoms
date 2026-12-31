@@ -310,6 +310,79 @@ func swap_slots(a: int, b: int) -> void:
 
 func _physics_process(delta: float) -> void:
 	_discharge_left = maxf(0.0, _discharge_left - delta)
+	_tick_channel(delta)
+
+# --- Conjuração (campo `cast_time`) ---------------------------------------------
+
+## Passo de quem conjura, em parte do normal.
+const CAST_WALK := 0.4
+## Maior parte da recarga que a conjuração ocupa (recarga reduzida a encurta).
+const CAST_SHARE := 0.67
+
+## {id, skill, left, serial, glow}; vazio = nada em curso.
+var _channel := {}
+var _releasing := false
+
+func is_channeling() -> bool:
+	return not _channel.is_empty()
+
+## Fator do passo do dono agora.
+func walk_factor() -> float:
+	return CAST_WALK if is_channeling() else 1.0
+
+## O gesto começa já; o efeito sai em `_tick_channel`, para onde se mirar então.
+func _begin_channel(spell_id: String, spell: Dictionary, skill: bool) -> void:
+	cancel_channel()
+	var who := get_parent() as Node2D
+	var cd := float(spell.get("cooldown", 0.5))
+	var wait := minf(float(spell.cast_time), cd * CAST_SHARE)
+	var dir := _aim_direction(who)
+	_play_visual(who, String(spell.get("skill_track", "magic")), String(spell.get("type", "")), dir)
+	if not skill and spell.get("basic", false) and who.has_method("link_basic"):
+		who.link_basic(spell_id, cd, dir, wait)
+	var glow := Sprite2D.new()
+	glow.texture = VFX.texture("glow")
+	glow.material = VFX.additive_material()
+	glow.modulate = Color(ArcaneUtil.color_of(spell.get("color", [])), 0.9)
+	glow.scale = Vector2.ONE * 0.06
+	glow.position = dir * 13.0 + Vector2(0, -8)
+	glow.z_index = 1
+	who.add_child(glow)
+	glow.create_tween().tween_property(glow, "scale", Vector2.ONE * 0.42, wait).set_ease(Tween.EASE_IN).set_trans(Tween.TRANS_QUAD)
+	_channel = {"id": spell_id, "skill": skill, "left": wait, "serial": VFX.map_serial(), "glow": glow}
+
+func _tick_channel(delta: float) -> void:
+	if _channel.is_empty():
+		return
+	var who := get_parent()
+	if Riding.blocks(who) or Ailments.blocks(who) or _channel.serial != VFX.map_serial() \
+			or (who.get_node("Stats") as Stats).is_dead:
+		cancel_channel()
+		return
+	_channel.left -= delta
+	if _channel.left > 0.0:
+		return
+	var now := _channel
+	cancel_channel()
+	_releasing = true
+	_cast_spell(now.id, now.skill)
+	_releasing = false
+	if not now.skill and who.has_method("finish_basic"):
+		who.finish_basic()
+
+## Interrompe sem soltar nada. `refund` devolve a recarga: a esquiva não pune.
+func cancel_channel(refund := false) -> void:
+	if _channel.is_empty():
+		return
+	if is_instance_valid(_channel.glow):
+		_channel.glow.queue_free()
+	if refund:
+		var slot := loadout.find(_channel.id)
+		if slot != -1:
+			_cooldowns[slot] = 0.0
+		else:
+			_primary_cd = 0.0
+	_channel = {}
 
 func _process(delta: float) -> void:
 	if _primary_cd > 0.0:
@@ -471,6 +544,12 @@ func _cast_spell(spell_id: String, skill := true) -> float:
 	if stats == null:
 		push_warning("SpellCaster: dono sem Stats irmão.")
 		return -1.0
+	if not _releasing:
+		if spell.has("cast_time"):
+			_begin_channel(spell_id, spell, skill)
+			return float(spell.get("cooldown", 0.5))
+		# Uma técnica passa na frente da conjuração em curso.
+		cancel_channel()
 	if not spell.get("basic", false):
 		spell = _clash(spell_id, spell, stats)
 	var cost := effective_cost(spell, skill)
@@ -519,10 +598,11 @@ func _cast_spell(spell_id: String, skill := true) -> float:
 		_:
 			push_warning("SpellCaster: type desconhecido em %s" % spell_id)
 	# A sequência de arquearia já iniciou a animação de tiro no cast.
-	if spell.get("script", "") != "res://scripts/abilities/volley.gd":
+	# Na conjuração, o gesto e o combo começaram antes.
+	if not _releasing and spell.get("script", "") != "res://scripts/abilities/volley.gd":
 		_play_visual(owner_node, track, String(spell.get("type", "")), dir)
 		_gather(owner_node, spell, dir)
-	if not skill and spell.get("basic", false) and owner_node.has_method("link_basic"):
+	if not _releasing and not skill and spell.get("basic", false) and owner_node.has_method("link_basic"):
 		owner_node.link_basic(spell_id, float(spell.get("cooldown", 0.5)), dir)
 	# Efeito de conjuração (círculo/brilho no conjurador) — só visual.
 	VFX.spawn(VFX.spell_vfx(spell, "cast"), (owner_node as Node2D).global_position, {"dir": dir, "target": owner_node})

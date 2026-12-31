@@ -4,7 +4,7 @@ extends RefCounted
 ## `shape`:
 ##  - "circle": ao redor do dono, ou no ponto mirado com `at_aim`;
 ##    `waves` repete a cada `interval` s (com `echo`, as repetições valem só
-##    essa fração do dano e da cura);
+##    essa fração do dano e da cura; com `bleed_last`, só a última faz sangrar);
 ##  - "cone": leque de `angle` graus à frente, com `radius` de alcance;
 ##  - "line": faixa à frente com `radius` de comprimento e `width` de largura;
 ##  - "scatter": `count` impactos de `hit_radius` sorteados dentro de `radius`.
@@ -38,8 +38,13 @@ static func cast(caster: Node, spell: Dictionary, stats: Stats, dir: Vector2, ta
 			_later(caster, delay + step * i, _shard.bind(caster, spell, stats, center, i, serial))
 		return
 	var again := PerkSystem.strengthen(spell, float(spell.get("echo", 1.0))) if spell.has("echo") else spell
-	for i in int(spell.get("waves", 1)):
-		_later(caster, delay + step * i, _wave.bind(caster, spell if i == 0 else again, stats, center, dir, serial))
+	var waves := int(spell.get("waves", 1))
+	for i in waves:
+		var now: Dictionary = spell if i == 0 else again
+		if spell.get("bleed_last", false) and i < waves - 1:
+			now = now.duplicate()
+			now.erase("bleed")
+		_later(caster, delay + step * i, _wave.bind(caster, now, stats, center, dir, serial))
 
 static func _later(caster: Node, wait: float, what: Callable) -> void:
 	if wait <= 0.0:

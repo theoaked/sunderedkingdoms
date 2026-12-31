@@ -31,7 +31,7 @@ navegador.
 | Pedra-chave | 3 (Segunda Origem: 5) | Muda uma regra, com um preço |
 
 - **Caminho**: escolha um talento distante e a tela mostra o caminho mais barato e quanto falta. Dá para
-  comprar o caminho inteiro de uma vez.
+  comprar o caminho inteiro de uma vez. Se ele passa por um anel fechado, o botão diz quantos pontos faltam gastar.
 - A habilidade nova vai para o primeiro slot vazio da barra. Com a barra cheia, a tela pede para escolher um.
 - **Esquecer tudo**: o botão da aba ou o Mestre Arcano Merrick devolvem todos os pontos por
   `max(100, nível × 40)` de ouro. A origem continua a mesma. Sem nenhum ponto gasto, dá para trocar de
@@ -173,7 +173,7 @@ Cada origem inspira uma área instantânea e um efeito que permanece no chão:
 | Mago | **Onda Flamejante**: um leque de fogo avança à frente e deixa os inimigos queimando por 3 s. | **Mar de Chamas**: incendeia a área mirada por 7 s. Quem pisa nas chamas continua queimando por 2 s. |
 | Mago de Batalha | — | **Órbita Rúnica**: runas giram ao seu redor por 7 s, seguem seus passos e ferem inimigos próximos. |
 | Feiticeiro | **Chuva de Estrelas**: sete fragmentos caem na área mirada. Cada um explode em um pequeno raio. | **Tempestade Estática**: uma tempestade permanece na mira por 8 s. A cada pulso, raios atingem até três inimigos. |
-| Necromante | **Maré de Ossos**: ossos irrompem em duas ondas ao redor. Os atingidos ficam 40% mais lentos por 2 s. | **Covas Famintas**: mãos mortas brotam na mira por 8 s, seguram os inimigos (60% mais lentos) e drenam 10% do dano. |
+| Necromante | **Maré de Ossos**: ossos irrompem em duas ondas ao redor. Os atingidos ficam 40% mais lentos por 2 s, e a segunda onda faz sangrar por 4 s. | **Covas Famintas**: mãos mortas brotam na mira por 8 s, seguram os inimigos (60% mais lentos) e drenam 10% do dano. |
 | Bruxo | **Chuva de Enxofre**: cinco brasas profanas caem na área mirada e queimam por 3 s. | **Poça de Corrupção**: uma poça se espalha na mira por 8 s. O dano cresce 10% a cada pulso. |
 | Druida | **Erupção de Espinhos**: espinhos rompem o solo ao redor do druida e fazem sangrar por 4 s. | **Bosque de Espinheiros**: um espinheiro cresce na mira por 9 s. Fere, reduz a velocidade em 45% e cura aliados dentro dele. |
 | Xamã | **Pisada do Trovão**: o chão ressoa ao redor do xamã. Fere e atordoa por 0,9 s. | **Tornado Ancestral**: um tornado nasce na mira e persegue inimigos por 7 s, ferindo tudo o que tocar. |
@@ -202,7 +202,7 @@ básico ou habilidade que você conheça.
 | Golpe | 14 de vigor, +1,2% por nível | Da arma, nos 3 tiles à frente | Conforme a arma | Lâminas, Pesadas, Defesa, Furtividade |
 | Soco | Vigor, conforme a recarga | Dos punhos, sem contar a arma | 0,45 s | Punhos |
 | Flecha Simples | 10 de vigor, +1,2% por nível | 10, alcance 340 px | 0,55 s | Arquearia |
-| Faísca do Vento | Nenhum | 8, alcance 200 px | 0,45 s | Magias |
+| Faísca do Vento | Nenhum | 8, alcance 200 px | 0,45 s, com 0,3 s de conjuração | Magias |
 
 Se a habilidade escolhida também estiver na barra, as duas dividem a recarga.
 

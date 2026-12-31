@@ -74,9 +74,9 @@ var _wheel: Dictionary = {}
 var _nodes: Dictionary = {}
 var _around: Dictionary = {}    # perk_id -> Array[String] de vizinhos
 var _by_spell: Dictionary = {}  # spell_id -> perk_id
-## [só por anéis abertos, por qualquer anel]: nó -> anterior no caminho mais
-## barato. Refeito quando os ranks mudam.
-var _routes: Array[Dictionary] = []
+## Anel mais fundo permitido -> {nó -> anterior no caminho mais barato}.
+## Refeito quando os ranks mudam.
+var _routes := {}
 
 ## Classe de origem ("" antes da criação do personagem).
 var origin: String = ""
@@ -87,7 +87,7 @@ var points: int = 0
 
 func _ready() -> void:
 	load_wheel(Lang.json(WHEEL_PATH))
-	perks_changed.connect(func(): _routes = [])
+	perks_changed.connect(func(): _routes = {})
 	EventBus.player_leveled_up.connect(_on_player_leveled_up)
 
 func load_wheel(data: Dictionary) -> void:
@@ -95,7 +95,7 @@ func load_wheel(data: Dictionary) -> void:
 	_nodes = data.get("nodes", {})
 	_around = {}
 	_by_spell = {}
-	_routes = []
+	_routes = {}
 	for id: String in _nodes:
 		_around[id] = [] as Array[String]
 		if _nodes[id].has("spell"):
@@ -275,7 +275,7 @@ func buy(perk_id: String) -> bool:
 		return false
 	points -= perk_cost(perk_id)
 	ranks[perk_id] = get_rank(perk_id) + 1
-	_routes = []
+	_routes = {}
 	apply_to_player()
 	var def := get_perk(perk_id)
 	if String(def.type) == "active" and get_rank(perk_id) == 1:
@@ -294,15 +294,22 @@ func buy(perk_id: String) -> bool:
 # --- Caminho até um talento ----------------------------------------------------
 
 ## Talentos a comprar, na ordem, para chegar a `perk_id` pelo caminho mais
-## barato (ele incluso), de preferência só por anéis que já estarão abertos na
-## hora de cada compra. Vazio = já comprado ou sem caminho.
+## barato (ele incluso). Não passa por anel fechado mais fundo que o dele, a não
+## ser que só haja esse jeito. Vazio = já comprado ou sem caminho.
 func path_to(perk_id: String) -> Array[String]:
 	var out: Array[String] = []
 	if get_rank(perk_id) > 0 or not has_perk(perk_id) or kind(perk_id) == "start":
 		return out
-	if _routes.is_empty():
-		_routes = [_find_routes(true), _find_routes(false)]
-	var back := _routes[0] if _routes[0].has(perk_id) else _routes[1]
+	var deepest := ring_of(perk_id)
+	for r: Dictionary in rings():
+		if ring_open(int(r.ring)):
+			deepest = maxi(deepest, int(r.ring))
+	var back := {}
+	while not back.has(perk_id) and deepest <= rings().size():
+		if not _routes.has(deepest):
+			_routes[deepest] = _find_routes(deepest)
+		back = _routes[deepest]
+		deepest += 1
 	var at := perk_id
 	while back.has(at) and get_rank(at) == 0:
 		out.push_front(at)
@@ -310,8 +317,7 @@ func path_to(perk_id: String) -> Array[String]:
 	return out
 
 ## Os custos são pequenos: uma fila por custo dispensa ordenar.
-func _find_routes(open_only: bool) -> Dictionary:
-	var spent := spent_points()
+func _find_routes(deepest: int) -> Dictionary:
 	var routes := {}
 	var cost := {}
 	var queues: Array[Array] = [[]]
@@ -325,7 +331,7 @@ func _find_routes(open_only: bool) -> Dictionary:
 			if cost[id] < d:
 				continue
 			for to in neighbors(id):
-				if get_rank(to) > 0 or kind(to) == "start" or (open_only and spent + d < int(ring_def(ring_of(to)).points)):
+				if get_rank(to) > 0 or kind(to) == "start" or ring_of(to) > deepest:
 					continue
 				var total := d + perk_cost(to)
 				if total < int(cost.get(to, 1 << 30)):
@@ -633,7 +639,7 @@ func reset_with_gold() -> bool:
 # --- Ciclo de vida -----------------------------------------------------------
 
 func _changed() -> void:
-	_routes = []
+	_routes = {}
 	apply_to_player()
 	points_changed.emit(points)
 	perks_changed.emit()

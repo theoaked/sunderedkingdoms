@@ -3025,3 +3025,25 @@ reais em CC0 ou domínio público; a origem de cada uma está em `assets/audio/S
 - **Nova de Gelo** não tinha elemento e por isso não deixava ninguém gelado. Corrigido.
 - **Mensagens longas** na tela sumiam atrás do minimapa. Agora quebram em linhas e ficam o tempo de ler.
 - `check_ground` é novo.
+
+## Atirar tem custo — 2026-12-31
+
+- **Por quê**: nas lutas gravadas do nível 1 ao 8, quem usava a Faísca do Vento perdia 1,1 de vida por abate, contra 10,8
+  de quem usava espada. Atirar não custava nada nem atrapalhava andar.
+- **`cast_time`** (`spells.json`) faz qualquer magia conjurar antes de sair: `SpellCaster._begin_channel`. A conjuração
+  conta dentro da recarga, então o dano por segundo é o mesmo.
+- **Corrida** (`RUSH` em `enemy.gd`): 2,2 vezes o passo, até 132 px/s, por 2,5 s. No teste, um rato que ficava a 5 passos de
+  quem fugia atirando agora chega nele em menos de 4 s.
+- **Maré de Ossos** sangra na segunda onda, para o necromante ter o Banquete desde cedo. O Banquete ganhou folga de
+  0,6 s entre curas: uma área sobre um bando que sangrava enchia a vida de uma vez.
+- Segurando o botão, o gesto da Faísca parecia mais curto do segundo disparo em diante: a espera era a mesma, mas o braço já
+  subia quase esticado. `CHANNEL_LINKS` (`character_visual.gd`) usa o mesmo gesto em todos.
+- `check_cast` é novo.
+
+## Rotas curtas na roda de talentos — 2026-12-31
+
+- **Causa das voltas longas**: `path_to` preferia um caminho que desse para comprar de uma vez, e para isso rodeava a roda
+  até o anel do alvo abrir. O guerreiro com 8 pontos gastos recebia 53 pontos de rota até o Golpe Executor; o caminho
+  mais curto custa 8.
+- Agora a rota só respeita uma profundidade: o anel do alvo ou o mais fundo já aberto. Se o anel está fechado, o botão
+  mostra quantos pontos faltam gastar, e o jogador escolhe onde.

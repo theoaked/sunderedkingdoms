@@ -37,7 +37,9 @@ const EMBER_TIME := 3.0
 const CONDUCT := {"pct": 0.6, "targets": 3, "radius": 128.0, "stun": 0.5}
 const SHATTER := {"pct": 0.7, "radius": 72.0}
 const COMBUST := {"pct": 1.6, "radius": 80.0}
-const FEAST := {"pct": 0.25, "of_life": 0.06}
+## `gap`: folga entre duas curas de quem bate. Sem ela, uma área sobre um bando
+## que sangra enchia a vida de uma vez.
+const FEAST := {"pct": 0.25, "of_life": 0.06, "gap": 0.6}
 const WILDFIRE := {"time": 4.0, "aimed_time": 6.0, "trail_time": 3.0, "radius": 40.0, "pct": 0.1}
 ## Folga entre duas reações iguais no mesmo alvo.
 const REACT_GAP := 1.5
@@ -371,8 +373,12 @@ static func _combust(attacker: Node, who: Node2D, dealt: int) -> void:
 
 static func _feast(attacker: Node, who: Node2D, dealt: int) -> void:
 	var own := attacker.get_node_or_null("Stats") as Stats if is_instance_valid(attacker) else null
-	if own == null or not _ready_for(who, "feast"):
+	if own == null:
 		return
+	var now := Engine.get_physics_frames() / float(Engine.physics_ticks_per_second)
+	if now - float(attacker.get_meta(&"feast_at", -INF)) < FEAST.gap or not _ready_for(who, "feast"):
+		return
+	attacker.set_meta(&"feast_at", now)
 	var force := _react(attacker, who, "feast")
 	own.heal(roundi((dealt * FEAST.pct + own.max_hp * FEAST.of_life) * force), false)
 

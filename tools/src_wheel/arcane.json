@@ -2274,7 +2274,7 @@
 			"path_bone_wave": {
 				"name": "Maré de Ossos",
 				"type": "active",
-				"description": "Ossos irrompem em duas ondas ao redor. Os atingidos ficam 40% mais lentos por 2 s.",
+				"description": "Ossos irrompem em duas ondas ao redor. Os atingidos ficam 40% mais lentos por 2 s, e a segunda onda faz sangrar por 4 s.",
 				"spell": "bone_wave",
 				"skill": "shadow",
 				"max_rank": 5,

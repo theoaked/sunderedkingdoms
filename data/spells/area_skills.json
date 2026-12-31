@@ -605,7 +605,12 @@
 	"bone_wave": {
 		"element": "shadow",
 		"name": "Maré de Ossos",
-		"description": "Ossos irrompem em duas ondas ao redor. Os atingidos ficam 40% mais lentos por 2 s.",
+		"description": "Ossos irrompem em duas ondas ao redor. Os atingidos ficam 40% mais lentos por 2 s, e a segunda onda faz sangrar por 4 s.",
+		"bleed": {
+			"dps": 2,
+			"duration": 4
+		},
+		"bleed_last": true,
 		"type": "ability",
 		"skill": "shadow",
 		"skill_track": "magic",

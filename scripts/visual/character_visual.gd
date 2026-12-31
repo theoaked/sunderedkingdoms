@@ -624,21 +624,31 @@ const LINKS := {
 		[2, 3, 4, 3, 2, 1, 1, 1],
 		[2, 3, 3, 4, 5, 6, 7, 7]]
 }
+## Básico com conjuração: o braço sobe igual em todo disparo, para a espera
+## parecer sempre a mesma. Só a volta varia.
+const CHANNEL_LINKS := [
+	[2, 3, 4, 5, 6, 2, 1, 1],
+	[2, 3, 4, 5, 4, 3, 2, 2],
+	[2, 3, 4, 5, 6, 2, 1, 1],
+	[2, 3, 4, 5, 5, 6, 6, 7]]
 var _link := 0
 var _link_pose := ""
 var _link_dir := Vector2.ZERO
 var _link_duration := 0.0
+## Segundos até o golpe sair, dentro do combo.
+var _link_contact := 0.12
 var _evade_dir := Vector2.ZERO
 var _evade_phase := 0.0
 var _echo_count := 0
 
-func link_basic(step: int, cooldown: float, dir: Vector2, punch: bool) -> void:
+func link_basic(step: int, cooldown: float, dir: Vector2, punch: bool, wait := 0.0) -> void:
 	if _dead or not _has_lpc or not native or not LINKS.has(_action) or _frame_count(_action) != 8:
 		return
 	_link = step
 	_link_pose = "punch" if punch else _action
 	_link_dir = dir.normalized()
 	_link_duration = clampf(cooldown, .08, .85)
+	_link_contact = wait if wait > 0.0 else .12
 	_frame_time = 0.0
 	_tick_link(0.0)
 
@@ -659,10 +669,11 @@ func _tick_link(delta: float) -> void:
 		var drive := _link_dir * (-reach * .65 if _action == "shoot" else reach)
 		_rig.position += ((drive + _link_dir.orthogonal() * side) * weight).round()
 		# Os três primeiros quadros acompanham o arco até com armas lentas.
-		var contact := minf(.375, .12 / _link_duration)
+		var contact := minf(.375 if _link_contact <= .12 else .75, _link_contact / _link_duration)
 		var index := int(3.0 * t / contact) if t < contact else 3 + int(5.0 * (t - contact) / (1.0 - contact))
 		# A mão oposta de perfil usa sua própria sequência curta de estocada.
-		_frame = int(LINKS[_link_pose][_link - 1][mini(index, 7)]) if _seq.is_empty() else int(t * _seq.size())
+		var poses: Array = CHANNEL_LINKS if _link_contact > .12 and _link_pose == "spellcast" else LINKS[_link_pose]
+		_frame = int(poses[_link - 1][mini(index, 7)]) if _seq.is_empty() else int(t * _seq.size())
 	_apply_frame()
 
 func begin_evade(dir: Vector2) -> void:

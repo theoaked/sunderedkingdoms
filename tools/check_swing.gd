@@ -224,13 +224,17 @@ func _areas() -> void:
 		_check(at in cells and cells.size() == row[1], "%s marca %d célula(s) (%s)" % [row[0], row[1], cells])
 		if row[0] == "wolf":
 			_check(cells == [at, at + Vector2i(-1, 0), at + Vector2i(-2, 0)], "o lobo ataca em linha reta")
-		await create_timer(0.55).timeout
+		# Em quadros de física: com o computador cheio, o relógio corre na frente da luta.
+		for i in 33:
+			await physics_frame
 		await _shot("area_%s.png" % row[0])
+		# Os golpes leves de antes podem ter deixado sangramento.
+		P.ailments.clear()
 		var hp: int = P.stats.hp
 		D.reset()
 		_check(D.start(), "%s: esquiva" % row[0])
 		await _until(func() -> bool: return not e.swing.is_winding_up())
-		_check(P.stats.hp == hp, "%s: esquivar evita o pesado" % row[0])
+		_check(P.stats.hp >= hp, "%s: esquivar evita o pesado" % row[0])
 		e.queue_free()
 		await _wait(3)
 	D.reset()

@@ -18,6 +18,9 @@ O mapa é uma grade de tiles de 32 px. Você e as criaturas andam de centro em c
 ### Vigor, mana e ritmo
 
 - Todo golpe básico gasta vigor. Segurar o botão esvazia a barra em qualquer nível.
+- **A Faísca do Vento conjura por 0,3 s** antes de sair, e você anda a 40% da velocidade enquanto isso. Ela vai para onde
+  você mira no disparo. Esquivar ou usar uma técnica interrompe; levar um golpe, não.
+- **Quem é atingido de longe corre** até você, se lutar de perto. Chefes não correm.
 - **Sem vigor o básico ainda sai**, com metade da força.
 - **Acertar uma técnica de vigor devolve** 8 + 8% do vigor máximo, uma vez por uso. Acertar a
   Faísca do Vento devolve mana.
@@ -84,7 +87,7 @@ do elemento certo, causa uma **reação**:
 | **Descarga** | Raio em quem está molhado | Salta para até 3 vizinhos, com 60% do dano, e trava por 0,5 s |
 | **Estilhaço** | Golpe pesado em quem está gelado | O gelo quebra: 70% do dano nele e em volta |
 | **Combustão** | Fogo e veneno juntos | Explode o que faltava queimar, com sobra |
-| **Banquete** | Sombra em quem sangra | Cura você |
+| **Banquete** | Sombra em quem sangra | Cura você, no máximo uma vez a cada 0,6 s |
 | **Vapor** | Fogo em gelado, gelo em queimando | Apaga os dois e deixa o alvo molhado |
 | **Fogo no mato** | Fogo em quem está ao lado de um arbusto, ou mirado no próprio arbusto | O arbusto queima e fere quem ficar perto |
 | **Água eletrificada** | Raio numa poça ou em água rasa | Choque por 2,4 s em todo inimigo dentro da água: perto de 60% do golpe |

@@ -17,6 +17,8 @@ class_name GridMover
 var body: Node2D
 var cell := Vector2i.ZERO
 var moving := false
+## Ritmo do passo em curso (conjurar atrasa quem já saiu do lugar).
+var pace := 1.0
 var dir := Vector2i.ZERO
 var _synced := false
 var _from := Vector2.ZERO
@@ -78,9 +80,9 @@ func tick(delta: float) -> float:
 		moving = false
 		_synced = false
 		return -1.0
-	_t += delta
+	_t += delta * pace
 	if _t >= _dur:
-		var left := _t - _dur
+		var left := (_t - _dur) / pace
 		moving = false
 		body.global_position = _to
 		_last_pos = _to
@@ -93,7 +95,7 @@ func tick(delta: float) -> float:
 func velocity() -> Vector2:
 	if not moving or _dur <= 0.0:
 		return Vector2.ZERO
-	return (_to - _from) / _dur
+	return (_to - _from) / _dur * pace
 
 ## Teleporta para o tile livre mais próximo de `pos` (reserva).
 func teleport(pos: Vector2) -> void:

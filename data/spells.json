@@ -43,6 +43,7 @@
 	},
 	"wind_spark": {
 		"name": "Faísca do Vento",
+		"cast_time": 0.3,
 		"type": "projectile",
 		"basic": true,
 		"resource": "mana",

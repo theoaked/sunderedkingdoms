@@ -337,7 +337,11 @@ func _check_basic_attacks() -> void:
 	_check(p.get_locked_target() == near, "trava no rato perto")
 	p._primary_attack()
 	var mana_after: float = st.mana
-	await _wait(1)
+	# A Faísca conjura por 0,3 s antes de sair.
+	for i in 60:
+		await physics_frame
+		if not _projectiles().is_empty():
+			break
 	var projs := _projectiles()
 	_check(projs.size() == 1, "Faísca disparou 1 projétil sem mana (%d)" % projs.size())
 	var dmg := int(projs[0].damage) if projs.size() > 0 else 0

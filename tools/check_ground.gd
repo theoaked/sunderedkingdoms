@@ -45,7 +45,7 @@ func _run() -> void:
 	_g("GameAudio").stop_all()
 	_main.queue_free()
 	await _wait(4)
-	print("check_ground: %d ok, %d falha(s)" % [_oks, _fails.size()])
+	print("%s: %d ok, %d falha(s)" % [get_script().resource_path.get_file().get_basename(), _oks, _fails.size()])
 	quit(0 if _fails.is_empty() else 1)
 
 ## Lugar com nove passos livres à esquerda.

@@ -162,9 +162,10 @@ zone("sorcerer", "static_storm", "Tempestade Estática",
      ("Frente Fria", "Céu Fechado", "Alta Tensão"), dict(zone_rate_pct=.06, crit_chance=.004),
      at_aim=True, range=230, element="lightning", targets=3, gear_scale=.4, light=True)
 burst("necromancer", "bone_wave", "Maré de Ossos",
-      "Ossos irrompem em duas ondas ao redor. Os atingidos ficam 40% mais lentos por 2 s.",
+      "Ossos irrompem em duas ondas ao redor. Os atingidos ficam 40% mais lentos por 2 s, e a segunda onda faz sangrar por 4 s.",
       32, 8, 14, "hands", BONE, "circle", 96, ("Vala Comum", dict(max_hp=4)),
-      waves=2, interval=.34, slow=dict(factor=.6, duration=2), gear_scale=.4)
+      waves=2, interval=.34, slow=dict(factor=.6, duration=2), gear_scale=.4,
+      bleed=dict(dps=2, duration=4), bleed_last=True)
 zone("necromancer", "grasping_graves", "Covas Famintas",
      "Mãos mortas brotam na mira por 8 s, seguram os inimigos (60% mais lentos) e drenam 10% do dano.",
      42, 17, 8, "hands", BONE, 80, 8, .8,

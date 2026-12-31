@@ -197,6 +197,37 @@ func _check_path() -> void:
 			_check(false, "sem caminho até " + id)
 			break
 	_check(not ps.path_to("sorcerer_m1").has("sorcerer_start"), "o caminho não cruza origem alheia")
+	# Anel fechado não faz a rota dar a volta na roda para juntar pontos.
+	ps.reset_state()
+	ps.set_origin("warrior")
+	ps.points = 200
+	ps.buy_path("warrior_n2")
+	_check(not ps.ring_open(3) and ps.path_cost("warrior_execution") <= 12, "rota curta até um anel fechado (%d pontos)" % ps.path_cost("warrior_execution"))
+	_check(not ps.path_block_reason("warrior_execution").is_empty() and not ps.buy_path("warrior_execution"), "e o botão diz que o anel está fechado")
+	# Um talento do anel 3 ligado a um do 2: comprado o do 2, o alvo fica a um passo.
+	ps.reset_state()
+	ps.set_origin("warrior")
+	ps.points = 200
+	var gate := ""
+	var goal3 := ""
+	for id: String in ps.get_nodes():
+		if ps.ring_of(id) != 2 or ps.path_cost(id) > 12:
+			continue
+		var inner: Array = ps.neighbors(id).filter(func(n: String) -> bool: return ps.ring_of(n) == 3)
+		if not inner.is_empty():
+			gate = id
+			goal3 = inner[0]
+			break
+	for i in 40:
+		var route: Array = ps.path_to(gate)
+		if route.is_empty():
+			break
+		if ps.can_buy(route[0]):
+			ps.buy(route[0])
+		else:
+			var filler: Array = ps.get_nodes().keys().filter(func(id: String) -> bool: return ps.ring_of(id) == 1 and ps.kind(id) != "start" and ps.can_buy(id))
+			ps.buy(filler[0])
+	_check(ps.get_rank(gate) > 0 and not ps.ring_open(3) and ps.path_to(goal3) == ([goal3] as Array[String]), "ao lado de um anel fechado, a rota é um passo (%s > %s, %d gastos)" % [gate, goal3, ps.spent_points()])
 
 # --- rank das técnicas ------------------------------------------------------------
 

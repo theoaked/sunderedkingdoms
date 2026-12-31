@@ -298,6 +298,7 @@ func _physics_process(delta: float) -> void:
 	_fear = maxf(0.0, _fear - delta)
 	_repath_wait = maxf(0.0, _repath_wait - delta)
 	_wander_wait = maxf(0.0, _wander_wait - delta)
+	_rush_left = maxf(0.0, _rush_left - delta)
 	if _slow_time > 0.0:
 		_slow_time = maxf(0.0, _slow_time - delta)
 		if _slow_time == 0.0:
@@ -324,7 +325,27 @@ func _physics_process(delta: float) -> void:
 
 ## Velocidade atual (px/s) com lentidão.
 func get_move_speed() -> float:
-	return move_speed * _slow_factor
+	var pace := move_speed
+	if _rush_left > 0.0:
+		pace = maxf(pace, minf(pace * RUSH.mult, RUSH.top))
+	return pace * _slow_factor
+
+## Corpo a corpo atingido de longe corre até quem atirou. Chefes têm golpes
+## próprios para isso; `top` fica abaixo do passo do jogador (140).
+const RUSH := {"mult": 2.2, "top": 132.0, "time": 2.5, "from": 96.0}
+var _rush_left := 0.0
+
+func is_rushing() -> bool:
+	return _rush_left > 0.0
+
+func _rush_at(source: Node) -> void:
+	if not _ranged.is_empty() or rank == "boss" or not (source is Node2D) or not source.is_in_group("player") \
+			or global_position.distance_to(source.global_position) < RUSH.from:
+		return
+	if _rush_left <= 0.0:
+		_voice.play(global_position, EnemyVoice.Cue.ALERT)
+		VFX.spawn("dash_dust", global_position, {"dir": (global_position - source.global_position).normalized()})
+	_rush_left = RUSH.time
 
 ## Tile lógico (destino durante o passo).
 func get_cell() -> Vector2i:
@@ -428,6 +449,7 @@ func _think(left: float) -> void:
 	var cd := Grid.cell_distance(my, tc)
 	if _ranged.is_empty():
 		if cd <= 1:
+			_rush_left = 0.0
 			_try_attack(to_target)
 		elif swing and _attack_cd <= 0.0 and swing.try_reach(_target):
 			_attack_cd = attack_cooldown
@@ -743,6 +765,7 @@ func _on_impact(kind: String) -> void:
 ## flash do placeholder (Body) quando não há Visual/arte.
 func _on_damaged(_amount: int, source: Node) -> void:
 	provoke(source)
+	_rush_at(source)
 	if body == null or not body.visible:
 		return
 	if _hurt_tween:

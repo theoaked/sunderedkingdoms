@@ -556,6 +556,8 @@ func _check_special() -> void:
 	await _clear_area()
 	# Invisibilidade: mob com IA perde o aggro.
 	var troll := await _mob("troll", Vector2(160, 0), 20)
+	# Investida já anunciada termina mesmo com o alvo invisível; aqui só o passo conta.
+	troll.swing._reach_cd = 99.0
 	await _wait_s(1.5)
 	_full()
 	_check(caster._cast_spell("thief_vanish") >= 0.0, "Sumir lança")
