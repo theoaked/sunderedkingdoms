@@ -12,7 +12,7 @@ túnica são lidos, para medir e recortar.
 
 Grava `assets/chars/plb_<id>.png` + `plb_<id>.json` (mesmo quadro, pé,
 correção de pé e layout de animações do `plb_base`). Nenhuma sheet existente
-é reescrita. Ícones: `tools/build_icons_v12.py`. appearance.json: `--appearance`
+é reescrita. appearance.json: `--appearance`
 grava `"<id>": {"pl": ["plb_<id>"]}` dos 15.
 
 De onde vem cada peça (2026-12-23):

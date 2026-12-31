@@ -1,6 +1,6 @@
 extends SceneTree
-## Checagem da v12, parte I (variedade de itens; docs/historico/roadmaps/v12.md,
-## Agente I). Itens "de variedade" = equipáveis com `rarity` comum/incomum/
+## Variedade de itens da v12.
+## Itens "de variedade" = equipáveis com `rarity` comum/incomum/
 ## raro/épico e `biome` (gerados por tools/build_items_v12.py):
 ##  - dados: ids e nomes únicos (no items.json inteiro), raridade válida,
 ##    slot/type/weapon_type coerentes, skill válida, focos com magias que

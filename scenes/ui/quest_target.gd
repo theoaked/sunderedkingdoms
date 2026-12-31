@@ -1,7 +1,7 @@
 extends RefCounted
 class_name QuestTarget
 ## Resolve PARA ONDE o marcador de uma quest deve apontar (minimapa). Sem
-## campo novo de JSON — regra do contrato (docs/historico/roadmaps/v3.md):
+## campo novo de JSON:
 ##  - status `completable`     → NPC `giver_npc_id` (grupo "npc");
 ##  - objetivo `talk`          → NPC `objective.target`;
 ##  - objetivo `kill` (chefe)  → spawner do chefe (sem spawner: inimigo vivo

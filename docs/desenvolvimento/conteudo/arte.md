@@ -513,9 +513,9 @@ nome e o material. Exemplo: `swamp_spider` (aranha do pântano, base
    - `biome`: define o `level` base (meio da faixa: floresta 10,
      planícies 22, deserto 37, neve 55, cataclismo 85 — `BIOME_LEVEL`).
    - `mods`: multiplicadores de `hp`, `dmg`, `xp`, `speed` (e `defense`
-     somada) aplicados **depois** da escala pela fórmula. É aqui que se
-     balanceia uma variante — não edite os números direto no
-     `mobs.json`: a próxima execução sobrescreve.
+     somada) aplicados **depois** da escala pela fórmula. Valem só para
+     criar a variante. As que já existem foram balanceadas direto no
+     `mobs.json`: para refazer a arte delas, use `--no-data`.
    - `"rank": "elite"` se for elite (veja `ice_troll`).
    - `mat`: material novo (ícone recolorido a partir do ícone `base`).
 2. Rode só a nova, com prévia, e importe:
@@ -645,13 +645,32 @@ novo no PixelLab, veja a [receita (c)](#ícone-novo-3232).)
 | Arte | Comando |
 |---|---|
 | Personagens | `python tools/build_pixellab.py …` e depois `python tools/fix_sheets_v6.py` |
-| Peças equipadas | `python tools/build_equipped_models.py` |
-| Variantes de criatura | `python tools/build_variants_v7.py` |
+| Peças equipadas | `python tools/build_equipped_models.py` (quebrado, veja [Pendências](../pendencias.md#ferramentas)) |
+| Variantes de criatura | `python tools/build_variants_v7.py <id> --no-data` |
+| Chefes recoloridos | `python tools/build_bosses_v7.py <id> --no-data` |
 | Lendários | `python tools/build_legendaries.py` |
 | Montarias | `python tools/build_mounts.py` |
-| Atlas do mapa e dos biomas | `python tools/build_tiles_v6.py`, `python tools/build_biome_tiles.py` |
+| Atlas do mapa e dos biomas | `build_tiles_v6.py`, `build_biome_tiles.py` e, sempre no fim, `build_relief.py` |
+| Casas, palácios, templos | `build_houses.py`, `build_architecture.py`, `build_courts.py` |
+| Móveis | `python tools/build_furniture.py` |
+| Carroças e barcos | `python tools/build_vehicles.py` |
+| Objetos de missão | `python tools/build_quest_props.py` e `build_quest_props_<frente>.py` |
+| NPCs por cor | `build_npcs_v7.py`, `build_regional_npcs.py`, `build_inn_npcs.py`, `build_chars_<frente>.py` |
+| Ícones por código | `build_icons_v8.py`, `_v9_t1`, `_v9_t2`, `_v14`, `build_specialization_icons.py`, `build_ring_icons.py`, `build_elixir_icons.py`, `build_invisibility_icons.py`, `build_clock_icons.py`, `build_map_icons.py` |
+| Áreas no chão | `python tools/build_area_art.py` |
+| Formas do Druida | `python tools/build_druid_forms.py` |
 | Partículas | `python tools/build_vfx_textures.py` |
 | Texturas da interface | `python tools/build_ui_textures.py` |
 | Sons | `python tools/fetch_sounds.py <pasta>`, depois `build_sounds.py <pasta>` e `build_ambience.py <pasta>` |
+
+⚠️ Antes de rodar um gerador, veja o que ele escreve e confira com `git diff` depois. Vários foram seguidos de
+ajustes à mão ou de outro gerador, e rodá-los sozinhos desfaz esse trabalho:
+
+- `build_item_variants.py` e `build_legendaries.py` redesenham as peças antes do acabamento de
+  `build_unique_models.py`. No primeiro, passe só o id novo.
+- `build_items_v12.py` e `build_regional_gear.py` apagam itens e saques mais novos. Continuam na pasta porque
+  outros scripts usam as tabelas deles.
+- `build_variants_v7.py` e `build_bosses_v7.py` sem `--no-data` voltam a vida e o dano antigos de quem já existe.
+- `build_regional_npcs.py` troca a roupa de uma moradora de Lenhafria em `data/appearance.json`.
 
 Depois de gerar PNGs ou sons, importe: `& $godot --headless --path . --import`.

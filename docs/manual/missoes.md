@@ -1,6 +1,6 @@
 # Missões e história
 
-São **245 missões**: 58 pedidos simples e 187 por etapas. Dá para aceitar várias ao mesmo
+São **252 missões**: 58 pedidos simples e 194 por etapas. Dá para aceitar várias ao mesmo
 tempo.
 
 - **Procurar**: fale com quem tem **"!"** sobre a cabeça. O **roxo** é da história

@@ -106,7 +106,6 @@ data/            Todo o conteúdo do jogo, em JSON
 assets/          Arte, áudio, tema e fontes (ver CREDITS.md)
 tools/           Geradores (build_*), checagens (check_*) e simulações (sim_*)
 docs/            Esta documentação
-evidencias/      Capturas e dados de referência usados por alguns testes
 ```
 
 ## Problemas comuns

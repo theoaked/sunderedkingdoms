@@ -329,11 +329,10 @@ em volta.
 
 ### Área ou efeito no chão (sem script novo)
 
-As 32 áreas saem de `tools/build_area_skills.py`. Para mudar um
-número, um texto ou uma passiva, edite esse arquivo e rode
-`python tools/build_perks_v14.py` e depois `python tools/build_skill_wheel.py`. O primeiro reescreve
-`data/spells/area_skills.json` e as fontes em `tools/src_wheel/`; o segundo, a roda. Não edite esses
-arquivos à mão: a próxima geração desfaz a mudança.
+As 32 áreas ficam em `data/spells/area_skills.json`. Para mudar um número ou um texto, edite esse
+arquivo; o talento que ensina a área e as passivas dela ficam em `tools/src_wheel/`. Depois rode
+`python tools/build_skill_wheel.py`. `tools/build_area_skills.py` guarda só os valores da criação e serve
+aos desenhos: não o use para regravar os dados.
 
 - `burst(...)` usa `scripts/abilities/area_burst.gd`. O campo `shape` define a
   forma: `circle` (com `waves`), `cone` (`angle`), `line` (`width`) ou

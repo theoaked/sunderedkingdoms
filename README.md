@@ -6,9 +6,9 @@ jogo se chama *Sundered Kingdoms*; o projeto no Godot é `TibiaLikeRPG`.
 Você cria um personagem sem classe fixa, explora um mundo contínuo de cinco biomas, desce em masmorras,
 sobe na reputação de cortes e guildas e decide o destino de cinco reinos.
 
-- **Personagem livre**: 10 skills e 16 ramos de talentos, combinados como você quiser.
+- **Personagem livre**: 10 skills e uma roda de talentos com 16 origens.
 - **Mundo**: 5 cidades, 17 vilarejos, 13 masmorras, dia e noite, encontros nas estradas.
-- **Conteúdo**: 245 missões, contratos diários, dez finais, 655 itens e 15 lendários únicos.
+- **Conteúdo**: 252 missões, contratos diários, dez finais, 658 itens e 15 lendários únicos.
 - **Vida fora do combate**: casa própria, tavernas, 25 montarias.
 - **Teclado e mouse ou controle**, em português ou inglês.
 
@@ -53,6 +53,7 @@ Se algo der errado, veja os [problemas comuns](docs/desenvolvimento/ambiente.md#
 | Criar itens, missões, criaturas ou mapas | [Como adicionar conteúdo](docs/desenvolvimento/conteudo/README.md) |
 | Entender o código | [Arquitetura](docs/desenvolvimento/arquitetura/README.md) |
 | Rodar as checagens | [Testes](docs/desenvolvimento/testes.md) |
+| Conhecer os padrões do jogo | [Regras](docs/regras/README.md) |
 | Ver o que falta | [Pendências](docs/desenvolvimento/pendencias.md) |
 | Conhecer a história do mundo | [Livro da lore](docs/lore/livro_da_lore.md) (com spoilers) |
 

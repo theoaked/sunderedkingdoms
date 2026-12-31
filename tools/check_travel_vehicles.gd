@@ -13,7 +13,7 @@ extends "res://tools/check_menu_v8.gd"
 ##
 ##   APPDATA=<tmp> godot --headless --path . --script res://tools/check_travel_vehicles.gd -- --save-path=<tmp>/
 
-const BASELINE := "res://evidencias/expansao_mundo/passo_1/baseline.json"
+const BASELINE := "res://tools/fixtures/mundo_antes/baseline.json"
 const STOPS := ["cart/bastiao", "cart/altarrubra", "cart/porto_bruma", "cart/solmorto", "cart/fortefrio",
 	"boat/porto_bruma", "boat/enseada", "boat/cabo_gelado"]
 ## Carroças dos vilarejos, com a arte do bioma.

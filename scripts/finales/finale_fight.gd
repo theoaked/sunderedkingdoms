@@ -5,7 +5,7 @@ extends Node2D
 ## `fight`. O QuestWorld cria a luta quando o jogador entra na sala, desfaz se
 ## ele morre ou sai e fecha a etapa quando o chefe cai.
 ##
-## Regras do contrato (docs/historico/roadmaps/lore.md): todo golpe forte avisa antes no
+## Regras da luta (docs/desenvolvimento/conteudo/historia.md): todo golpe forte avisa antes no
 ## chão (`warn`), nada depende só de som, dá para vencer sozinho com qualquer
 ## classe, e `auto_play` resolve a mecânica nos testes.
 

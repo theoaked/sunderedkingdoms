@@ -1,6 +1,6 @@
 extends RefCounted
 class_name SpriteLookup
-## Lookup de sprites por convenção de caminho (ver docs/historico/roadmaps/v2.md).
+## Lookup de sprites por convenção de caminho (ver docs/desenvolvimento/arquitetura/visual.md).
 ## Todas as funções devolvem `null` se o PNG não existir — quem chama mantém
 ## o placeholder colorido (ColorRect / modulate). Assim, um mob/item novo sem
 ## arte nunca quebra o jogo.

@@ -1,4 +1,9 @@
-"""Gera as técnicas, os ícones e os ramos opcionais. Execute build_perks_v14.py."""
+"""Nomes, escolas e desenhos das técnicas, lidos por build_specialization_icons.py.
+
+Os números daqui são os da criação. O que o jogo usa está em
+data/spells/specializations.json e em tools/src_wheel/: mude lá. Não chame
+`expand` nem `write`, que regravariam os valores antigos por cima.
+"""
 from pathlib import Path
 import json
 

@@ -1,5 +1,5 @@
 extends Node
-## Autoload `Grid`: grade de tiles estilo Tibia (contrato: docs/historico/roadmaps/v4.md).
+## Autoload `Grid`: grade de tiles estilo Tibia (ver docs/desenvolvimento/arquitetura/mundo.md).
 ##
 ## - `TILE = 32`, alinhada ao TileMap dos mapas: a célula `c` vai de
 ##   `c * 32` a `c * 32 + 32` e o centro é `c * 32 + 16`.

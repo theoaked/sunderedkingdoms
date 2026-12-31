@@ -28,12 +28,11 @@ Personagens e criaturas andam sempre de tile em tile, como no Tibia. As peças:
   `reserve(cell, who)` (falha se outro ocupa; libera a célula anterior de
   `who`), `release(cell, who)`, `release_all(who)`, `is_occupied(cell,
   except)`, `occupant(cell)`, `can_enter(cell, who)` (andável + livre),
-  `can_step(from, dir, who)` (diagonal só com os dois ortogonais
-  andáveis — não corta quina), `nearest_free(cell, who)` (anéis até 8).
+  `can_step(from, dir, who)` (recusa diagonal: `ALLOW_DIAGONAL` é `false`), `nearest_free(cell, who)` (anéis até 8).
   Nó liberado/na fila de deleção não ocupa nada; a ocupação é zerada ao
   trocar de mapa.
 - **Pathfinding**: um `AStarGrid2D` por mapa (sólidos = não andáveis,
-  `DIAGONAL_MODE_ONLY_IF_NO_OBSTACLES`, heurística octile).
+  sem diagonal, heurística Manhattan).
   `find_path(from, to, who)` marca as células ocupadas por **outras**
   criaturas como sólidas só durante a busca e desfaz depois; se o destino
   é sólido/ocupado (o próprio player), o caminho termina ao lado.
@@ -56,8 +55,7 @@ velocity = mover.velocity()              # só pro Visual animar o walk
 
 - `try_step` reserva o tile de destino **no início do passo** (por isso
   duas criaturas nunca entram no mesmo tile) e interpola a posição de
-  centro a centro. Duração = `32 ÷ velocidade` (× `DIAGONAL_COST` 1,4 na
-  diagonal).
+  centro a centro. Duração = `32 ÷ velocidade`.
 - O tempo que sobrou do passo (`left`) é usado no passo seguinte —
   segurar a direção anda sem "soluço".
 - `needs_sync()` detecta posição mudada por fora (load, `change_map`,
@@ -70,9 +68,8 @@ velocity = mover.velocity()              # só pro Visual animar o walk
 ### Player e Enemy na grade
 
 - **Player** (`player.gd`): `get_input_dir()` lê teclado/analógico
-  (deadzone 0,3; analógico vira 8 direções com `Grid.dir8(v, 0.5)`, um
-  pouco a favor do ortogonal). Bloqueado = só vira (`Visual.face`).
-  Diagonal bloqueada tenta o ortogonal do eixo mais inclinado.
+  (deadzone 0,3; `Grid.move_dir` fica com o eixo mais inclinado, e no
+  empate com o último usado). Bloqueado = só vira (`Visual.face`).
   Velocidade `get_move_speed()` = `speed × (1 + move_speed_pct)`.
   `current_cell`/`get_cell()` = tile lógico (o **destino** durante o
   passo), `signal stepped(cell)`, `grid_sync()` (chamado em

@@ -1,9 +1,9 @@
 """Habilidades de área e zonas persistentes: duas ativas novas por árvore.
 
-Conteúdo (números, textos e passivas) das 32 ativas de
-data/spells/area_skills.json. `build_perks_v14.py` importa este módulo e
-encaixa os nós nas árvores (tools/build_specializations.py). Para mudar um
-número ou texto, edite aqui e execute `python tools/build_perks_v14.py`.
+Lido por build_area_art.py, que usa os ids e os temas daqui para desenhar os
+ícones e o atlas. Os números e textos são os da criação: o que o jogo usa está
+em data/spells/area_skills.json e em tools/src_wheel/, e é lá que se muda. Não
+chame `write`, que regravaria os valores antigos por cima.
 
 Cada árvore recebe:
  - uma área instantânea (`burst`, scripts/abilities/area_burst.gd) na 2ª

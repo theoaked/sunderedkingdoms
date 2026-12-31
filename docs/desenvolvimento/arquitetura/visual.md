@@ -164,6 +164,7 @@ Checagens: `tools/check_paperdoll.gd` (camadas, defaults, sincronia) e
   A face interna dos escudos fica em `plb_<id>_back.png`. Essa etapa
   só modifica as linhas norte e preserva a última linha de dano, inclusive
   nos atlas sem disparo. `python tools/build_unique_models.py --check`
+  (hoje quebrado, veja [Pendências](../pendencias.md#ferramentas))
   compara as silhuetas frontais e detecta costas vazias, idênticas à
   frente ou espelhadas em roupas, elmos e escudos.
   `tools/check_equipped_designs.gd` valida os atlas no Godot e exercita

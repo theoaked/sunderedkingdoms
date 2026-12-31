@@ -47,9 +47,8 @@ O visual do jogo vem de:
   frost_orb,ember_stone,necro_tome,sun_relic}.png` = arte própria gerada com
   **PixelLab** na mesma conta, em 2026-12-23 — um lote de
   `create_1_direction_object` (64 candidatos 32x32, 10 gerações, 4 ícones da
-  v5 como referência de estilo), escolhidos e copiados por
-  `tools/build_icons_v11.py` (alfa parcial zerado). Mesmos termos de serviço
-  do PixelLab. As camadas de mão `chars/plb_<id>.png` (+ `_back`) desses 25
+  v5 como referência de estilo), escolhidos à mão, com o
+  alfa parcial zerado por código. Mesmos termos de serviço do PixelLab. As camadas de mão `chars/plb_<id>.png` (+ `_back`) desses 25
   itens e as facas na mão esquerda para o dual wield
   (`chars/plb_{rusty_dagger,iron_dagger,shadow_fang}_off.png`) são pixel art
   desenhada à mão no próprio projeto (`pixellab_held.V11_HELD`, CC0),
@@ -62,8 +61,8 @@ O visual do jogo vem de:
     leather_belt,warlord_belt}.png` = arte própria gerada com **PixelLab** na
     mesma conta — um lote de `create_1_direction_object` (64 candidatos
     32x32, 10 gerações, objeto `d27ad6ca-ba96-4728-a94a-92c34a1dc292`, 4
-    ícones da v5 como referência de estilo), escolhidos e copiados por
-    `tools/build_icons_v12.py` (alfa parcial zerado).
+    ícones da v5 como referência de estilo), escolhidos à mão, com o
+    alfa parcial zerado por código.
   - Ombreiras e cintos: UMA peça base de cada gerada com **PixelLab**
     (`character_equipment` make_item no personagem base
     `5c623572-6924-4f41-8df4-4c3e10168332`, slots shoulders e waist, 6

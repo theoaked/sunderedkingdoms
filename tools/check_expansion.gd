@@ -1,5 +1,5 @@
 extends "res://tools/check_menu_v8.gd"
-## Expansão do mundo (docs/historico/planos/expansao-mundo-e-cacadas.md, passo 2):
+## Expansão do mundo:
 ##  - 900 × 600; cidades, entradas, baús (célula ao sul), NPCs de campo e
 ##    paradas de viagem ligados a pé, só com passos ortogonais;
 ##  - migração dos cinco saves de referência (formato 5): posição, missão,
@@ -9,7 +9,7 @@ extends "res://tools/check_menu_v8.gd"
 ##
 ##   APPDATA=<tmp> godot --headless --path . --script res://tools/check_expansion.gd -- --save-path=<tmp>/
 
-const FIXTURES := "res://evidencias/expansao_mundo/passo_1/"
+const FIXTURES := "res://tools/fixtures/mundo_antes/"
 const QUEST := "crow_satchel"
 var _grid: Node
 var _wm: Node

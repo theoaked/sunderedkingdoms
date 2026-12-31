@@ -5,7 +5,7 @@
 O mapa é uma grade de tiles de 32 px. Você e as criaturas andam de centro em centro.
 
 - **Uma criatura por tile.** Se o caminho estiver ocupado, você só vira para ele.
-- **Diagonal** leva 1,4 vez o tempo de um passo reto e não corta quina de parede.
+- **Só em quatro direções**: cima, baixo, esquerda e direita. Não há passo na diagonal.
 - Projéteis e áreas de magia não ficam presos à grade.
 
 ## Atacar

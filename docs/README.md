@@ -10,7 +10,7 @@ O [manual do jogador](manual/primeiros-passos.md), nesta ordem ou direto no assu
 | [Controles](manual/controles.md) | Teclado, mouse e controle |
 | [Interface](manual/interface.md) | Tela de jogo, menu, minimapa e mapa-múndi |
 | [Personagem](manual/personagem.md) | Skills, níveis e arquétipos |
-| [Talentos e magias](manual/talentos-e-magias.md) | Os 16 ramos e os ataques básicos |
+| [Talentos e magias](manual/talentos-e-magias.md) | A roda de talentos e os ataques básicos |
 | [Combate](manual/combate.md) | Movimento, dano, saque e morte |
 | [Equipamento](manual/equipamento.md) | Mochila, armas, lendários e poções |
 | [Mundo](manual/mundo.md) | Biomas, regiões, viagens, masmorras e baús |
@@ -26,6 +26,7 @@ no navegador.
 
 | Página | Assunto |
 |---|---|
+| [Regras do jogo](regras/README.md) | Padrões de estética, lore, gameplay, som e processo |
 | [Ambiente](desenvolvimento/ambiente.md) | Rodar, isolar o save, modo de teste, exportar e estrutura de pastas |
 | [Como adicionar conteúdo](desenvolvimento/conteudo/README.md) | Receitas: itens, magias, criaturas, missões, mapas, arte |
 | [Arquitetura](desenvolvimento/arquitetura/README.md) | Como o código funciona |
@@ -40,15 +41,15 @@ no navegador.
 
 ## Histórico
 
-O [histórico](historico/README.md) guarda o devlog, os roadmaps e os planos de cada rodada. Eles
-descrevem o jogo **da época em que foram escritos**; para o estado atual, use as páginas acima.
+O [histórico](historico/README.md) guarda o devlog, as notas das versões e as
+[decisões e porquês](historico/decisoes.md) das rodadas já cumpridas. O devlog descreve o jogo **da época em que
+foi escrito**; para o estado atual, use as páginas acima.
 
 ## Como manter
 
-- **Um assunto, um lugar.** Regra do jogo vai no manual, funcionamento do código na arquitetura e passo
+- **Um assunto, um lugar.** Regra do jogo vai no manual, padrão que toda mudança respeita em `regras/`, funcionamento do código na arquitetura e passo
   a passo nas receitas. As outras páginas só apontam para lá.
 - **Descreva o estado atual**, sem "desde a v9" ou "antes era assim". A mudança e o motivo vão no
   [devlog](historico/devlog.md).
 - **Página nova** entra neste índice.
-- `catalogo.html` é gerado por `python tools/build_catalog.py`. `missoes_fontes/` guarda os scripts que
-  escreveram as missões; a fonte final é o JSON em `data/quests/`.
+- `catalogo.html` é gerado por `python tools/build_catalog.py`.

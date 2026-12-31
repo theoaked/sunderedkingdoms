@@ -91,6 +91,8 @@ Rode as da área que você mudou. Antes de dar uma rodada por terminada, acresce
 | `check_audio`, `check_footsteps`, `check_enemy_sounds` | Sons do jogo, passos e criaturas |
 | `check_music` | Faixas, troca por intensidade e volume próprio. Rode **sem** `--headless` e com saída de áudio |
 | `check_impacts` | Material e arma no acerto, peso, crítico e golpe final |
+| `check_impact_particles` | Partículas do acerto, sem abrir partida |
+| `check_big_moments` | Momentos grandes: personagem, luz e chão, sem mudar regra |
 
 ### Interface e controles
 
@@ -100,6 +102,8 @@ Rode as da área que você mudou. Antes de dar uma rodada por terminada, acresce
 | `check_menu_v8` | Menu com abas, inventário, loja e saque |
 | `check_controls_v8` | Ataque padrão, mira travada e teclas repetidas |
 | `check_swing` | Golpes com aviso, esquiva, esquiva perfeita e registro de luta, na Cripta |
+| `check_basic_combo` | Sequência de quatro golpes do ataque básico, com o avanço e o som de cada um |
+| `check_reach` | Golpes que alcançam: investida, salto e puxão |
 | `check_pierce` | Golpes que atravessam o inimigo depois da esquiva perfeita |
 | `check_click_move` | Andar com o mouse: cliques no chão, em pessoas e em inimigos |
 | `check_save_menu`, `check_options` | Menu inicial, espaços de save e preferências |
@@ -122,9 +126,9 @@ Rode as da área que você mudou. Antes de dar uma rodada por terminada, acresce
 | `check_tools` | Gancho, lanterna e botas, e os lugares que abrem |
 | `check_mobs_v7_n1`, `check_mobs_v7_n2`, `check_mobs_v7_v` | Criaturas de bioma e variantes |
 | `check_hunt_sites`, `check_quest_areas` | Grupos e áreas de caça |
+| `check_prop_layout` | Objetos de história e de missão cabem no lugar e não se sobrepõem |
 | `check_travel_vehicles` | Carroças, trenós e barcos |
 | `check_perf_v7`, `check_pending_v9` | Desempenho, carga, cache e placas |
-| `check_world_baseline` | Diagnóstico do mundo, sem alterá-lo. Pede `--baseline` |
 
 ### Cidades e vida no mundo
 
@@ -148,6 +152,8 @@ Rode as da área que você mudou. Antes de dar uma rodada por terminada, acresce
 | `check_quest_content` | Joga todas as missões por etapas. `--only=<parte do id>` filtra |
 | `check_quest_content_<arquivo>` | O mesmo, só para um arquivo de `data/quests/` |
 | `check_contracts` | Todas as fichas de contratos |
+| `check_quest_pickups` | Objetos que a missão manda recolher |
+| `check_trono_caminho`, `check_guarda_palacio` | O trono vazio com caminhada e luta de verdade, sem os atalhos do `check_quest_content` |
 | `check_story` | Condições, elenco, crônicas, variantes e finais |
 | `check_opening` | O começo do jogo. `_mage`, `_monk` e `_archer` trocam o personagem; `_direto` vai à cidade sem missões |
 | `check_launcher.py` | O iniciador de `launcher/`: `python tools/check_launcher.py`, sem Godot |
@@ -155,9 +161,10 @@ Rode as da área que você mudou. Antes de dar uma rodada por terminada, acresce
 
 ### Balanceamento
 
-`sim_balance_v7` (criaturas) e `sim_balance_v9` (9 builds contra criaturas e chefes) imprimem uma
-tabela para você ler e só saem com 1 se um limite de sanidade falhar. Como interpretar:
-[Rodar a simulação](conteudo/mundo.md#rodar-a-simulação-de-balanceamento-sim_balance_v7gd).
+`sim_balance_v9` (9 builds contra criaturas e chefes) é a régua do jogo. Imprime uma tabela para você ler
+e só sai com 1 se um limite de sanidade falhar. `sim_balance_v7` é mais antigo e mais simples: serve para
+conferir se o cataclismo continua proibitivo abaixo da faixa
+([como ler](conteudo/mundo.md#rodar-a-simulação-de-balanceamento)).
 
 O `sim_balance_v9` mostra cada luta de dois jeitos: **parado**, que leva todos os golpes, e **atento**,
 que esquiva. As taxas do atento (`ATENTO`, no começo do script) vêm do `lutas.csv`; atualize-as quando
@@ -172,10 +179,19 @@ houver lutas novas.
 ### Dados e geradores
 
 ```powershell
-python -B tools/build_perks_v14.py --check
-python -B tools/build_unique_models.py --check
-python tools/i18n.py check
+python -X utf8 -B tools/build_skill_wheel.py --check
+python -X utf8 tools/i18n.py check
 ```
+
+`tools/build_unique_models.py --check` está quebrado: veja [Pendências](pendencias.md#ferramentas).
+
+### Dados de apoio e bases
+
+- `tools/fixtures/mundo_antes/`: o mundo antigo (`baseline.json`) e cinco saves de formato 5. São lidos por
+  `check_expansion`, `check_duna_workshop` e `check_travel_vehicles`.
+- `check_build.gd` não é uma checagem: é a base das que montam personagem. `check_menu_v8`, `check_save_menu` e
+  `check_ground` também são estendidas por outras. Antes de apagar uma, procure `extends` com o nome dela.
+- `preview_city.gd` e `preview_relics.gd` não conferem nada: gravam uma imagem de cidade ou de objetos.
 
 ## Testar jogando
 

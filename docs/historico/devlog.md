@@ -3108,7 +3108,7 @@ reais em CC0 ou domínio público; a origem de cada uma está em `assets/audio/S
 - Fica **debaixo dos pés**; o fundo dos impactos cobria o inimigo.
 - É desenhada na placa de vídeo: pintar a mancha ponto a ponto no código travaria a cada conjuração.
 - As oito pontas dos selos ficaram (são a marca deles), assim como os avisos de golpe e os rastros do que gira.
-- Antes e depois em `docs/analise-mecanicas/contornos/index.html`. `check_ground_stain` é novo.
+- `check_ground_stain` é novo.
 
 ## Templos das cinco cidades — 2026-12-31
 
@@ -3117,3 +3117,17 @@ reais em CC0 ou domínio público; a origem de cada uma está em `assets/audio/S
 - Santuário de Kaelor e marco dos Nove no campo. As colisões ficam em `scripts/world/sacred_layout.gd`, lidas também
   pelo `build_overworld.gd`.
 - O ponto de leitura "Os nomes das testemunhas" desceu uma casa: o candelabro novo ocupava o lugar.
+
+## Limpeza do projeto e regras para as próximas sessões — 2026-12-31
+
+- **Saíram** `evidencias/`, `inspiracoes/`, as imagens de comparação dos contornos e 19 scripts sem uso (os
+  sintetizadores de som antigos, geradores que apagariam dados mais novos e os scripts que escreveram as missões). Está
+  tudo no commit `7eeb826`.
+- **Seis arquivos de evidência** eram usados por testes e foram para `tools/fixtures/mundo_antes/`.
+- **Roadmaps e planos cumpridos** viraram uma página: [Decisões e porquês](decisoes.md). O formato dos arquivos da
+  história, que só existia no roadmap da lore, foi para
+  [Arquivos da história](../desenvolvimento/conteudo/historia.md).
+- **Regras**: `CLAUDE.md` na raiz e `docs/regras/`, com estética, lore, gameplay, som e processo.
+- **Corrigido no manual**: não existe passo na diagonal; eram 245 missões e 655 itens, são 252 e 658.
+- Nada muda no jogo. O gerador das peças equipadas já estava quebrado e ficou em
+  [Pendências](../desenvolvimento/pendencias.md#ferramentas).

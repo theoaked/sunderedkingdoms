@@ -205,8 +205,13 @@ Teste: F5 → `I` (ou uma loja) → passe o mouse/foco no item.
 
 ## Variedade de itens por bioma
 
+> ⚠️ **Não rode `build_items_v12.py`.** Ele regrava `data/items.json`, lojas, baús e saques como eram na criação e
+> apaga itens feitos depois. Item novo: acrescente direto em `data/items.json` ou em um arquivo de `data/items/`,
+> com loja, baú ou saque, e gere a arte com `python tools/build_item_variants.py <id>`. O texto abaixo explica os
+> campos e a origem dos números dos itens atuais.
+
 Os itens de variedade (armas de todos os tipos, mão oposta, armadura, elmo
-calças, botas, luvas, ombros e cinto) saem de UMA tabela em `tools/build_items_v12.py`.
+calças, botas, luvas, ombros e cinto) saíram de UMA tabela em `tools/build_items_v12.py`.
 Cada linha:
 
 ```python
@@ -236,18 +241,10 @@ I("glacial_greaves", "Grevas Glaciais", "legs:heavy", "snow", 4, "uncommon",
   Em `data/shops.json`, lojas fora de Bastião podem ter equipamentos
   incomuns e raros. O filtro de `ShopDB` reserva épicos e lendários para loot.
 
-Rodar:
-
-```
-python tools/build_items_v12.py --cands <pasta com cNN.png>   # tudo
-python tools/build_items_v12.py --no-art                       # só dados
-```
-
-Depois `godot --headless --path . --import` (2×) e
+A especificação da arte fica em `tools/item_variants.json`:
+`python tools/build_item_variants.py <id>` faz a camada e o ícone de um
+item. Depois rode `godot --headless --path . --import` (2×) e
 `tools/check_v12_items.gd` (faixas, origem, arte, resumo por slot/bioma).
-A especificação da arte também vai para `tools/item_variants.json`, então
-`python tools/build_item_variants.py <id>` refaz só a camada/ícone de um
-item.
 
 ## Item lendário (efeitos + arte por código)
 

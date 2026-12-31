@@ -219,12 +219,16 @@ Exemplo: pôr a `swamp_spider` nas profundezas da Floresta.
 4. **Gere o mundo de novo** ([Rodar o gerador](#rodar-o-gerador)) — sem
    isso nada muda no jogo.
 5. Rode `check_overworld_v7.gd`, `check_tile_collisions.gd` e a
-   [simulação de balanceamento](#rodar-a-simulação-de-balanceamento-sim_balance_v7gd)
+   [simulação de balanceamento](#rodar-a-simulação-de-balanceamento)
    para ver se o mob cabe na faixa.
 6. Teste jogando: modo de teste, **F12** (godmode) e teleporte com o
    **botão direito** no mapa-múndi.
 
-### Rodar a simulação de balanceamento (`sim_balance_v7.gd`)
+### Rodar a simulação de balanceamento
+
+A régua é o `sim_balance_v9.gd -- --bioma=<bioma>`, que joga com as regras atuais e mostra criatura por
+criatura ([como usar](../testes.md#balanceamento)). O `sim_balance_v7.gd`, abaixo, usa um golpe fixo e nenhuma
+esquiva: fica para a conferência do cataclismo.
 
 Mostra, sem abrir o jogo, se cada mob de cada pool está forte ou fraco
 demais para um player do mesmo level. Rode depois de mexer em
@@ -251,8 +255,7 @@ morrer (s), tempo para matar o mob (s) e a **margem** (morrer ÷ matar).
   normal (< 0,5 num elite) do mesmo level; coração da cratera vencível na
   média por um nv 55; borda com todos os mobs vencíveis por um nv 55.
   Fim sem problema: `sim_balance_v7: 0 alerta(s)`.
-- Para ajustar: variante → `mods` no `build_variants_v7.py` e rode-o de
-  novo; mob novo → `attack_damage`/`max_hp` no `mobs.json` (valem no
+- Para ajustar: `attack_damage`/`max_hp` no `mobs.json` (valem no
   `level` base). O mago sai mais frágil que o cavaleiro; no cataclismo
   isso é uma pendência conhecida.
 
@@ -592,9 +595,8 @@ Passo a passo:
      `build_overworld.gd`). Se mudar a muralha, ajuste o `size` dela lá.
    - **Por onde se anda** sai destes tiles: tile com colisão (em
      qualquer camada) ou sem chão em `Ground` = bloqueado para player e
-     mobs. Uma passagem precisa ter **1 tile inteiro** livre; na
-     diagonal, os dois tiles do lado também precisam estar livres (não dá
-     para passar "espremido" entre duas quinas).
+     mobs. Uma passagem precisa ter **1 tile inteiro** livre. Dois tiles que só se
+     tocam pela quina não formam passagem: ninguém anda na diagonal.
 7. **Ctrl+S**.
 8. Para ver NPCs/spawners junto, abra `world_<mapa>.tscn` e mova os nós
    **nessa** cena, não na de tiles.

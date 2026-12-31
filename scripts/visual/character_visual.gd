@@ -1,7 +1,7 @@
 extends Node2D
 class_name CharacterVisual
 ## Visual animado de personagem (player, inimigo, NPC). Nó filho `Visual`.
-## Contrato: docs/historico/roadmaps/v3.md ("Visual de personagem").
+## Ver docs/desenvolvimento/arquitetura/visual.md.
 ##
 ## Dois modos, escolhidos sozinhos no _ready:
 ##  - **Sheets** (paper doll): várias camadas `Sprite2D` (corpo, roupa,

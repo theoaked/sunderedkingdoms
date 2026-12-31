@@ -131,8 +131,7 @@ de nada em `dialogues.json`. As antigas, de um objetivo só, ficam em
 Depois rode `check_quest_content.gd -- --save-path=<pasta>/ --only=<id>`: ele joga
 a missão e acusa célula bloqueada, NPC, item ou criatura que não existe.
 
-Os textos foram escritos com os scripts de `docs/missoes_fontes/`, que encaixam
-cada ponto em uma célula alcançável. O JSON é a fonte final.
+O JSON é a fonte das missões: edite-o à mão.
 
 ### Missão de um objetivo só
 
@@ -324,7 +323,7 @@ Condição com nome errado gera warning no console e é tratada como verdadeira.
 
 ## História: crônicas, elenco, variantes e finais
 
-O formato completo de cada arquivo está no [roadmap da lore](../../historico/roadmaps/lore.md). Resumo:
+O formato completo de cada arquivo está em [Arquivos da história](historia.md). Resumo:
 
 | Quero… | Onde |
 |---|---|

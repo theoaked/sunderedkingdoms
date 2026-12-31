@@ -4,7 +4,7 @@ class_name GameMap
 ## instancia a cena como nó `World` dentro de `main.tscn` e troca quando o
 ## player passa por um `MapExit`.
 ##
-## Contrato (ver docs/historico/roadmaps/v3.md → "Mapas"):
+## Contrato (ver docs/desenvolvimento/arquitetura/mundo.md):
 ##  - `map_id` estável ("overworld", "crypt", "cave") — é o que vai no save.
 ##    ("town" = mapa antigo, hoje apelido de "overworld" no WorldManager.)
 ##  - um `TileMapLayer` de chão no grupo `"minimap_ground"` (minimapa).

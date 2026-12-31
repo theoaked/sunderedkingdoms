@@ -17,7 +17,7 @@ Uso (na raiz do repo):
 Depois rode o import do Godot (ver assets/CREDITS.md). O script é
 determinístico: rodar de novo sobrescreve os PNGs com o mesmo resultado.
 
-Convenção de saída (ver docs/historico/roadmaps/v2.md):
+Convenção de saída (ver docs/desenvolvimento/arquitetura/visual.md):
     assets/sprites/{mobs,player,npcs,fx}/<id>.png
 """
 from __future__ import annotations

@@ -205,7 +205,7 @@ quebra a invisibilidade.
 | Level do mob | `f(L) = 1 + 0,04(L−1) + 0,002(L−1)²`; razão = `f(level)/f(base)`; HP/dano/XP × razão, defesa × √razão, velocidade × `clamp(1 + 0,003(level − base), 0,9, 1,15)` | `Enemy.level_ratio` / `_apply_mob_config` |
 | Bônus de level no loot | `1 + min(0,05 × max(0, mob − player), 1,5)` | `WorldRegions.level_bonus_mult` |
 | Velocidade do player | `speed × (1 + mod[move_speed_pct])` px/s (mín. 10%); ÷ 32 = tiles/s | `Player.get_move_speed` |
-| Duração de um passo | `32 ÷ velocidade` (× 1,4 na diagonal) | `GridMover.try_step` |
+| Duração de um passo | `32 ÷ velocidade` | `GridMover.try_step` |
 | Alcance melee | tile mirado + 2 vizinhos (mobs: 8 vizinhos) | `Player.melee_cells`, `Enemy._think` |
 | Skills | só sobem por pontos (+1 por nível) | `Stats.spend_skill_point` |
 | XP para subir | `level × 100` | `Stats.xp_to_next_level` |

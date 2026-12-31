@@ -1,5 +1,5 @@
 extends "res://tools/check_menu_v8.gd"
-## Oficina de Duna Partida (docs/historico/planos/expansao-mundo-e-cacadas.md, seção 8):
+## Oficina de Duna Partida:
 ##  - Baltar (market_couro_duna) atende em Duna; David assume o Bastião;
 ##  - 70, 80 e 100 espaços, com reforços comprados em cidades diferentes;
 ##  - com 80 espaços, os outros coureiros indicam Duna e só Baltar tem o contrato;
@@ -7,7 +7,7 @@ extends "res://tools/check_menu_v8.gd"
 ##
 ##   APPDATA=<tmp> godot --headless --path . --script res://tools/check_duna_workshop.gd -- --save-path=<tmp>/ [--shots=<pasta>]
 
-const SAVES := "res://evidencias/expansao_mundo/passo_1/saves/"
+const SAVES := "res://tools/fixtures/mundo_antes/saves/"
 const QUEST := "crow_satchel"
 const BAG := "folded_satchel"
 const MASTER := "market_couro_duna"

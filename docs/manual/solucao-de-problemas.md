@@ -4,7 +4,7 @@
 
 | Situação | Explicação |
 |---|---|
-| O personagem vira, mas não anda | O tile da frente está ocupado. Diagonal entre duas paredes também não passa |
+| O personagem vira, mas não anda | O tile da frente está ocupado |
 | O ataque do clique mudou | O [ataque padrão](talentos-e-magias.md#ataques-básicos) foi trocado. Clique no slot dourado para escolher |
 | Magias de flecha sumiram da barra | Elas pedem um arco na mão. Equipe um e voltam ao mesmo slot |
 | Uma invocação sumiu | O tempo acabou, ela morreu ou você trocou de mapa |

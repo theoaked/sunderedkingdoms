@@ -2,7 +2,7 @@
 docs/analise-mecanicas/arvore-dados.js (o esquema navegável, arvore.html).
 
 A matéria-prima são as 16 árvores de antes da roda, em tools/src_wheel/
-(geradas por build_perks_v14.py), e as magias de data/spells.
+(editadas à mão), e as magias de data/spells.
 
     python tools/build_skill_wheel.py            grava
     python tools/build_skill_wheel.py --check    só confere

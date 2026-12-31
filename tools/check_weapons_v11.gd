@@ -1,5 +1,5 @@
 extends SceneTree
-## Checagem da v11 — classes de armas (docs/historico/roadmaps/v11.md, Agente W):
+## Checagem da v11 — classes de armas:
 ##  - dados: data/weapon_types.json, `equip.weapon_type` em toda arma/mão
 ##    oposta, reclassificação dos itens antigos, os 25 itens novos (ids da
 ##    tabela do roadmap), focos com magias existentes, lojas/baús/loot;

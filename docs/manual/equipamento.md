@@ -1,6 +1,6 @@
 # Equipamento e inventário
 
-O [catálogo](../catalogo.html) mostra os 655 itens com atributos e onde encontrar
+O [catálogo](../catalogo.html) mostra os 658 itens com atributos e onde encontrar
 cada um. Abra o arquivo no navegador. Esta página explica as regras.
 
 ## Mochila

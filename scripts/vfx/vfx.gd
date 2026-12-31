@@ -1,6 +1,6 @@
 extends Node
-## Autoload `VFX` — efeitos visuais de magias e combate (contrato em
-## docs/historico/roadmaps/v4.md). Tudo é só visual: nada aqui muda dano, custo,
+## Autoload `VFX` — efeitos visuais de magias e combate (ver
+## docs/desenvolvimento/arquitetura/visual.md). Tudo é só visual: nada aqui muda dano, custo,
 ## cooldown ou posição física de ninguém.
 ##
 ## API:

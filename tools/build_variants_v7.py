@@ -49,7 +49,7 @@ ITEMS_DIR = os.path.join(ROOT, "assets", "sprites", "items")
 SRC_REV = "0564d68"  # main no início da parte 3 da v7 (sheets base com as correções da v6)
 TRANSPARENT = (0, 0, 0, 0)
 
-# Meio da faixa de level de cada bioma (roadmap_v7, tabela da parte 2).
+# Meio da faixa de level de cada bioma (data/world_layout.json).
 BIOME_LEVEL = {"forest": 10, "plains": 22, "desert": 37, "snow": 55, "cataclysm": 85}
 
 # ---------------------------------------------------------------------------
