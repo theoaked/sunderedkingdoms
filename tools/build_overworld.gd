@@ -2021,6 +2021,13 @@ func _place_hunts(late := false) -> void:
 		for site: Dictionary in _layout.get("hunt_sites", []):
 			if site.get("late", false):
 				_place_hunt(site, quests, mobs, {})
+			# `neighbors`: a fauna sorteada dentro da área vira esta criatura
+			# (a primeira caçada do jogo não pode ter um lobo no meio).
+			if site.has("neighbors"):
+				for sp: Dictionary in _spawners:
+					var gap: Vector2i = (sp["cell"] - _v2(site["cell"])).abs()
+					if not sp.has("hunt") and maxi(gap.x, gap.y) <= int(site["radius"]):
+						sp["mob_id"] = String(site["neighbors"])
 		return
 	var moved := {}
 	for site: Dictionary in _layout.get("hunt_sites", []):

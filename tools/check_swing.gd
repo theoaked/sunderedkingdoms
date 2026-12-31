@@ -442,3 +442,10 @@ func _check_log() -> void:
 			total[key] = int(total.get(key, 0)) + int(row[key])
 	print("  registro: ", total)
 	_check(total.golpes_levados > 0 and total.golpes_evitados > 0 and total.perfeitas >= 2 and total.pesados_levados > 0 and total.abates == 2, "conta o que aconteceu (%s)" % total)
+	# Sair no meio da luta não perde a linha.
+	var before: int = log.rows.size()
+	P.triggers._combat = 5.0
+	log._add("golpes_levados")
+	P.remove_child(log)
+	_check(log.rows.size() == before + 1 and log.rows[-1].ataque == P.spell_caster.get_primary(), "sair registra a luta em andamento")
+	log.free()

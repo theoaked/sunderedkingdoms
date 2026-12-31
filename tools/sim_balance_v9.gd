@@ -7,7 +7,16 @@ extends SceneTree
 ## LIMITES no fim).
 ##
 ##   APPDATA=<tmp> godot --headless --path . --script res://tools/sim_balance_v9.gd -- --save-path=<tmp>/
-##   (--verbose imprime cada luta)
+##   (--verbose imprime cada luta; --metas também falha pelas metas do plano;
+##   --luta=cavaleiro,3,skeleton,6 mostra só essa luta e sai;
+##   --bioma=forest mostra criatura por criatura daquele bioma e sai)
+##
+## Cada luta sai em dois jeitos de jogar:
+##  - PARADO: bate sem parar e leva todos os golpes. É a conta de sempre;
+##  - ATENTO: esquiva, anda e por isso bate menos. As taxas (ATENTO) vêm do
+##    registro de luta (lutas.csv, scripts/combat/fight_log.gd).
+## As METAS do plano (docs/analise-mecanicas/plano.html) usam o ATENTO e só
+## avisam, para uma quebra de verdade não se perder no meio delas.
 ##
 ## BUILDS: perfil do arquétipo na criação (10 pontos, data/archetypes.json) +
 ## 1 ponto de skill por nível nas skills `levels` da build (proporção) +
@@ -78,6 +87,17 @@ const LEVELS := [5, 15, 30, 50, 70, 90]
 ## MAX3 = a build não morre nem para 3 mobs de uma vez (trivializa).
 const MIN_AVG_MARGIN := 1.0
 const MAX_AVG_MARGIN3 := 20.0
+## Quem presta atenção. Do lutas.csv de 30/12/2026 (Cripta, níveis 2 e 3, um
+## personagem de perto): 62% a 77% dos golpes evitados, quase nenhum pesado,
+## 0,87 esquiva por golpe evitado, 35% delas perfeitas e 1 ataque por segundo
+## onde caberiam 1,67. `shot` e `uptime_far` são estimativa: não há luta de
+## arqueiro, de mago nem contra atirador no registro.
+const ATENTO := {"light": 0.55, "heavy": 0.85, "shot": 0.4, "rolls": 0.87, "perfect": 0.35, "uptime": 0.62, "uptime_far": 0.75}
+## Metas do plano: folga contra chefes, parte do dano que vem do ataque básico
+## no nível 50 e segundos para derrubar uma criatura comum.
+const GOAL_BOSS := [0.8, 2.5]
+const GOAL_BASIC := 0.5
+const GOAL_KILL := [3.0, 6.0]
 
 var _started := false
 var _E: Script
@@ -93,6 +113,11 @@ var _db: Node
 var _mobdb: Node
 var _verbose := false
 var _fails: Array[String] = []
+var _goals: Array[String] = []
+## Contas repetidas: talentos comprados por build e nível, e lutas já feitas.
+var _bought := {}
+var _duels := {}
+var _dodge: GDScript
 
 func _process(_delta: float) -> bool:
 	if not _started:
@@ -112,6 +137,7 @@ func _run() -> void:
 	_E = load("res://scripts/enemies/enemy.gd")
 	_S = load("res://scripts/combat/stats.gd")
 	_P = load("res://scripts/combat/punch.gd")
+	_dodge = load("res://scripts/player/dodge.gd")
 	_summon = load("res://scripts/abilities/summon.gd")
 	# Equipment falso só com o poder mágico (summon.gd lê get_magic_power).
 	_fake_eq = GDScript.new()
@@ -122,6 +148,18 @@ func _run() -> void:
 	_db = _g("PlayerClassDB")
 	_mobdb = _g("MobDB")
 	_layout = JSON.parse_string(FileAccess.get_file_as_string("res://data/world_layout.json"))
+	for arg in OS.get_cmdline_user_args():
+		if arg.begins_with("--luta="):
+			var f := arg.substr(7).split(",")
+			var one := _duel(f[0], int(f[1]), f[2], int(f[3]))
+			print("%s nv%s contra %s nv%s | parado: %.1f s, perde %.0f%% | atento: %.1f s, perde %.0f%% | %s" % [f[0], f[1], f[2], f[3],
+				one["t_kill"], one["lost"] * 100.0, one["awake"]["t_kill"], one["awake"]["lost"] * 100.0, one["info"]])
+			quit()
+			return
+		if arg.begins_with("--bioma="):
+			_creatures(arg.substr(8))
+			quit()
+			return
 	# 1) Retrato de cada build por nível (sem mob).
 	print("| build | nv | skills principais | HP | mana | vigor | DPS (hab+básico+invoc) | cura/s | habilidades |")
 	for b: String in BUILDS:
@@ -168,6 +206,9 @@ func _run() -> void:
 			var r := _duel(b, blv, boss, blv)
 			row.append("%.2f (%.0fs)" % [r["margin"], r["t_kill"]])
 		print("| %s | %d | %s |" % [boss, blv, " | ".join(row)])
+	_bosses_awake()
+	_pace_report()
+	_basic_share()
 	_area_report()
 	# 4) Resumo + limites.
 	print("\n| build | margem média 1x1 (fora do cataclismo) | pior | melhor | média vs bando de 3 | pior vs 3 |")
@@ -189,8 +230,107 @@ func _run() -> void:
 			_fails.append("%s: margem média contra bando de 3 %.2f > %.2f (trivializa)" % [b, avg3, MAX_AVG_MARGIN3])
 	for f in _fails:
 		printerr("FALHOU: ", f)
-	print("sim_balance_v9: %d alerta(s)" % _fails.size())
-	quit(1 if not _fails.is_empty() else 0)
+	if not _goals.is_empty():
+		print("\nMetas do plano por cumprir:")
+	for g in _goals:
+		print("META: ", g)
+	print("sim_balance_v9: %d alerta(s), %d meta(s) por cumprir" % [_fails.size(), _goals.size()])
+	quit(1 if not _fails.is_empty() or (OS.get_cmdline_user_args().has("--metas") and not _goals.is_empty()) else 0)
+
+# --- Metas do plano ----------------------------------------------------------------
+
+## Folga contra os chefes para quem esquiva.
+func _bosses_awake() -> void:
+	print("\n(quem esquiva: folga e segundos de luta)")
+	print("| chefe | nv | %s |" % " | ".join(BUILDS.keys()))
+	var low := {}
+	var high := {}
+	for d: Dictionary in _layout["dungeons"]:
+		var lv := int(d["boss_level"])
+		var row: Array[String] = []
+		for b: String in BUILDS:
+			var a: Dictionary = _duel(b, lv, String(d["boss"]), lv)["awake"]
+			row.append("%.2f (%.0fs)" % [a["margin"], a["t_kill"]])
+			if a["margin"] < GOAL_BOSS[0]:
+				low.get_or_add(b, []).append(a["margin"])
+			elif a["margin"] > GOAL_BOSS[1]:
+				high.get_or_add(b, []).append(a["margin"])
+		print("| %s | %d | %s |" % [d["boss"], lv, " | ".join(row)])
+	var total: int = _layout["dungeons"].size()
+	for b: String in BUILDS:
+		if low.has(b):
+			_goals.append("%s perde de %d dos %d chefes mesmo esquivando (pior folga %.2f; meta %.1f)" % [b, low[b].size(), total, low[b].min(), GOAL_BOSS[0]])
+		if high.has(b):
+			_goals.append("%s passa fácil por %d dos %d chefes (maior folga %.1f; meta %.1f)" % [b, high[b].size(), total, high[b].max(), GOAL_BOSS[1]])
+
+## Ritmo contra uma criatura comum do mesmo nível: segundos até derrubar e
+## vida que se perde. É a tabela para recalibrar vida e dano por bioma (1.5).
+func _pace_report() -> void:
+	print("\n(uma criatura do mesmo nível: mediana e extremos entre builds e criaturas)")
+	print("| pool | nv | segundos para derrubar, atento | vida perdida, atento | vida perdida, parado | perdida contra 3, atento |")
+	for pool: String in _layout["biome_mobs"]:
+		var lv := _pool_level(pool)
+		var t: Array[float] = []
+		var awake: Array[float] = []
+		var still: Array[float] = []
+		var pack: Array[float] = []
+		for e: Dictionary in _layout["biome_mobs"][pool]:
+			for b: String in BUILDS:
+				var r := _duel(b, lv, String(e["mob_id"]), lv)
+				t.append(r["awake"]["t_kill"])
+				awake.append(r["awake"]["lost"])
+				still.append(r["lost"])
+				pack.append(r["awake"]["lost3"])
+		for list in [t, awake, still, pack]:
+			list.sort()
+		var mid := snappedf(_median(t), 0.1)
+		print("| %s | %d | %.1f (%.1f a %.1f) | %.0f%% | %.0f%% (até %.0f%%) | %.0f%% |" % [pool, lv, mid, t[0], t[-1],
+			_median(awake) * 100.0, _median(still) * 100.0, still[-1] * 100.0, _median(pack) * 100.0])
+		if not pool.begins_with("cataclysm") and (mid < GOAL_KILL[0] or mid > GOAL_KILL[1]):
+			_goals.append("%s (nv %d): criatura comum cai em %.1f s (meta %d a %d)" % [pool, lv, mid, GOAL_KILL[0], GOAL_KILL[1]])
+
+## Cada criatura do bioma no começo, no meio e no fim da faixa dela. Mediana
+## entre as builds e, entre parênteses, a que mais sofre.
+func _creatures(biome: String) -> void:
+	print("| pool | nv | criatura | vida | dano | segundos, atento | perde parado | perde atento | contra 3, atento |")
+	for pool: String in _layout["biome_mobs"]:
+		if not pool.begins_with(biome + "_"):
+			continue
+		var band := _pool_range(pool)
+		for e: Dictionary in _layout["biome_mobs"][pool]:
+			for lv: int in [band.x, _pool_level(pool), band.y]:
+				var cols: Array[Array] = [[], [], [], []]
+				for b: String in BUILDS:
+					var r := _duel(b, lv, String(e["mob_id"]), lv)
+					cols[0].append(r["awake"]["t_kill"])
+					cols[1].append(r["lost"] * 100.0)
+					cols[2].append(r["awake"]["lost"] * 100.0)
+					cols[3].append(r["awake"]["lost3"] * 100.0)
+				var s: Dictionary = _E.stats_at_level(String(e["mob_id"]), lv)
+				var text: Array[String] = []
+				for i in 4:
+					cols[i].sort()
+					text.append(("%.1f (%.1f)" if i == 0 else "%.0f%% (%.0f%%)") % [cols[i][cols[i].size() / 2], cols[i][-1]])
+				print("| %s | %d | %s | %d | %d | %s |" % [pool, lv, e["mob_id"], s["hp"], s["damage"], " | ".join(text)])
+
+func _median(sorted: Array[float]) -> float:
+	return sorted[sorted.size() / 2] if not sorted.is_empty() else 0.0
+
+func _basic_share() -> void:
+	print("\n| build | parte do dano que vem do ataque básico, nv 50 |")
+	var basic := 0.0
+	var total := 0.0
+	for b: String in BUILDS:
+		var p := _make(b, 50)
+		var o := _offense(b, p, 50, {"hp": 1000000, "defense": 0})
+		p["st"].free()
+		var share: float = o["basic_dps"] / maxf(0.01, o["dps"])
+		basic += float(o["basic_dps"])
+		total += float(o["dps"])
+		print("| %s | %.0f%% |" % [b, share * 100.0])
+		if share > GOAL_BASIC:
+			_goals.append("%s: %.0f%% do dano vem do ataque básico no nv 50 (meta até %.0f%%)" % [b, share * 100.0, GOAL_BASIC * 100.0])
+	print("| todas somadas | %.0f%% |" % (basic / total * 100.0))
 
 # --- Áreas -----------------------------------------------------------------------
 
@@ -289,7 +429,10 @@ func _make(b: String, lv: int) -> Dictionary:
 	st.set_skills(skills, 0)
 	# Árvore: compra em sequência nos ramos da build. v14: 2 pontos por nível
 	# (PerkSystem.earned_points), portões por ramo e ativas até rank 5.
-	var ranks := _buy_tree(def["branches"], _perks.earned_points(lv), lv)
+	var key := "%s %d" % [b, lv]
+	if not _bought.has(key):
+		_bought[key] = _buy_tree(def["branches"], _perks.earned_points(lv), lv)
+	var ranks: Dictionary = _bought[key]
 	var mods := {}
 	for pid: String in ranks:
 		var eff: Dictionary = _perks.get_perk(pid).get("effects", {})
@@ -571,6 +714,8 @@ func _offense(b: String, p: Dictionary, lv: int, mob: Dictionary) -> Dictionary:
 	var def: Dictionary = BUILDS[b]
 	var cm: float = st.cost_multiplier()
 	var budget := {"mana": st.mana_regen_per_sec + st.max_mana / FIGHT_SPAN, "stamina": st.stamina_regen_per_sec + st.max_stamina / FIGHT_SPAN}
+	# Vigor gasto esquivando sai do que sobra para bater.
+	budget["stamina"] = maxf(0.0, budget["stamina"] - float(mob.get("dodge_cost", 0.0)) * cm)
 	var mdef := int(mob.get("defense", 0))
 	var ab_dps := 0.0
 	var aoe_dps := 0.0
@@ -658,11 +803,17 @@ func _offense(b: String, p: Dictionary, lv: int, mob: Dictionary) -> Dictionary:
 	var basic_dps := bdmg * brate
 	hps += basic_dps * lifesteal
 	var out := {"dps": ab_dps + basic_dps + summon_dps, "ab_dps": ab_dps, "basic_dps": basic_dps, "summon_dps": summon_dps,
-		"summon_hp": summon_hp, "hps": hps, "aoe_dps": aoe_dps, "weaken": weaken, "with_buffs": with_buffs}
+		"summon_hp": summon_hp, "hps": hps, "basic_hit": bdmg, "aoe_dps": aoe_dps, "weaken": weaken, "with_buffs": with_buffs}
 	st.set_modifiers(saved)
 	return out
 
 func _duel(b: String, plv: int, mob_id: String, mlv: int) -> Dictionary:
+	var key := "%s %d %s %d" % [b, plv, mob_id, mlv]
+	if not _duels.has(key):
+		_duels[key] = _fight(b, plv, mob_id, mlv)
+	return _duels[key]
+
+func _fight(b: String, plv: int, mob_id: String, mlv: int) -> Dictionary:
 	var s: Dictionary = _E.stats_at_level(mob_id, mlv)
 	var mob: Dictionary = _mobdb.get_mob(mob_id)
 	var cd := float(mob.get("attack_cooldown", 1.4))
@@ -695,9 +846,46 @@ func _duel(b: String, plv: int, mob_id: String, mlv: int) -> Dictionary:
 	var t_die3 := 999.0 if net3 <= 0.01 else minf(999.0, ehp / net3)
 	# Área acerta em média 2 do bando: o DPS de área conta 2×.
 	var t_kill3 := float(s["hp"]) * 3.0 / maxf(0.01, float(o["dps"]) + float(o["aoe_dps"]))
+	var awake := _awake(b, p, plv, mob, s, cd, hit, ehp)
 	st.free()
-	return {"t_kill": t_kill, "t_die": t_die, "margin": t_die / maxf(0.01, t_kill), "margin3": t_die3 / maxf(0.01, t_kill3),
+	return {"awake": awake, "lost": maxf(0.0, net) * t_kill / php, "t_kill": t_kill, "t_die": t_die, "margin": t_die / maxf(0.01, t_kill), "margin3": t_die3 / maxf(0.01, t_kill3),
 		"info": "mob hp %d dano %d def %d | golpe %.0f/%.1fs vs HP %.0f(+%.0f invoc) cura %.1f/s | dps %.0f" % [s["hp"], s["damage"], s["defense"], hit, cd, php, float(o["summon_hp"]), float(o["hps"]), float(o["dps"])]}
+
+## A mesma luta para quem esquiva e anda. Sem o alcance dos padrões próprios de
+## chefe (boss_behavior.gd), que não entram em nenhuma das duas contas.
+func _awake(b: String, p: Dictionary, lv: int, mob: Dictionary, s: Dictionary, cd: float, hit: float, ehp: float) -> Dictionary:
+	var swing: Dictionary = mob.get("swing", {})
+	var taken := 1.0 - float(ATENTO.shot)
+	var dodged := float(ATENTO.shot)
+	var cycle := cd
+	if not mob.has("ranged") and not swing.is_empty():
+		var heavy: Dictionary = swing.heavy
+		var light := int(heavy.every) - 1
+		cycle = light * maxf(cd, float(swing.windup) + float(swing.recover)) + maxf(cd, float(heavy.windup) + float(heavy.recover))
+		taken = light * (1.0 - float(ATENTO.light)) + float(heavy.power) * (1.0 - float(ATENTO.heavy))
+		dodged = light * float(ATENTO.light) + float(ATENTO.heavy)
+	# Ninguém rola mais que a recarga permite.
+	var rolls := minf(dodged * float(ATENTO.rolls) / cycle, 1.0 / float(_dodge.COOLDOWN))
+	var perfect := rolls * float(ATENTO.perfect)
+	p.erase("allies")
+	var o := _offense(b, p, lv, {"hp": s["hp"], "defense": s["defense"], "cd": cd, "dodge_cost": (rolls - perfect) * float(_dodge.COST)})
+	var basic: Dictionary = _spells.get_spell(String(BUILDS[b]["basic"])) if not String(BUILDS[b]["basic"]) in ["melee", "punch"] else {}
+	var uptime := float(ATENTO.uptime if basic.is_empty() else ATENTO.uptime_far)
+	var hands: float = (float(o["dps"]) - float(o["summon_dps"])) * uptime
+	var dps: float = hands + float(o["summon_dps"]) + perfect * float(_dodge.BONUS) * float(o["basic_hit"])
+	var in_dps := hit * taken / cycle
+	var hps := float(o["hps"])
+	# De longe, bate-se de graça até a criatura chegar.
+	var free := 0.0
+	if not basic.is_empty() and not mob.has("ranged"):
+		free = maxf(0.0, float(basic.get("range", 200.0)) - 48.0) / maxf(20.0, float(mob.get("move_speed", 60.0)))
+	var php := float(p["st"].max_hp)
+	var t_kill := float(s["hp"]) / maxf(0.01, dps)
+	var net := in_dps - hps
+	var t_die := 999.0 if net <= 0.01 else minf(999.0, free + ehp / net)
+	var t_kill3 := float(s["hp"]) * 3.0 / maxf(0.01, dps + float(o["aoe_dps"]) * uptime)
+	return {"t_kill": t_kill, "margin": t_die / maxf(0.01, t_kill), "lost": maxf(0.0, net) * maxf(0.0, t_kill - free) / php,
+		"lost3": maxf(0.0, in_dps * 2.0 - hps) * maxf(0.0, t_kill3 - free) / php}
 
 func _pool_level(pool: String) -> int:
 	var r := _pool_range(pool)

@@ -12,7 +12,7 @@ extends SceneTree
 const LEVELS := [1, 10, 30, 60, 100]
 ## Valores esperados da tabela (fórmula do enemy.gd) — mob: {level: [hp, dano, xp]}.
 const TABLE := {
-	"rat": {1: [30, 4, 25], 10: [46, 6, 38], 30: [115, 15, 96], 60: [310, 41, 258], 100: [737, 98, 614]},
+	"rat": {1: [62, 6, 50], 10: [94, 9, 76], 30: [238, 23, 192], 60: [640, 62, 516], 100: [1523, 147, 1228]},
 	"troll": {1: [181, 13, 160], 10: [276, 20, 243], 30: [697, 50, 613], 60: [1873, 135, 1648], 100: [4456, 321, 3921]},
 	"necromancer": {1: [538, 8, 769], 10: [820, 12, 1171], 30: [2069, 30, 2955], 60: [5558, 79, 7940], 100: [13226, 189, 18894]},
 }
@@ -181,7 +181,7 @@ func _check_scaling() -> void:
 	var e2: Node = (load("res://scenes/enemies/enemy.tscn") as PackedScene).instantiate()
 	e2.set("enemy_id", "rat")
 	root.add_child(e2)
-	_check(int(e2.level) == 1 and int(e2.get_node("Stats").max_hp) == 30 and int(e2.attack_damage) == 4, "rato sem região = nv 1, 30 HP, 4 dano")
+	_check(int(e2.level) == 1 and int(e2.get_node("Stats").max_hp) == 62 and int(e2.attack_damage) == 6, "rato sem região = nv 1, 62 HP, 6 dano")
 	e2.free()
 
 ## v9: sem classe — HP de um personagem com o perfil do arquétipo `cls` na

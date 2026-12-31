@@ -8690,7 +8690,7 @@ metadata/mob_pool = "forest_road"
 [node name="Spawn_forest_wild_952" parent="." instance=ExtResource("3_spawner")]
 position = Vector2(-4048, 3856)
 enemy_scene = ExtResource("1_enemy")
-mob_id = "wolf"
+mob_id = "bat"
 metadata/mob_pool = "forest_wild"
 
 [node name="Spawn_forest_road_953" parent="." instance=ExtResource("3_spawner")]

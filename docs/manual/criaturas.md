@@ -27,15 +27,15 @@ Nas masmorras, são agressivos.
 
 | Mob | Nv base | Rank | HP | Dano | XP | Onde | Observação | Loot fixo |
 |---|---|---|---|---|---|---|---|---|
-| Rato | 1 | normal | 30 | 4 | 25 | clareira sul | — | Cauda de Rato, 5 ouro |
-| Morcego | 2 | normal | 22 | 3 | 18 | sudoeste, cemitério; Cripta | rápido | Asa de Morcego (60%), 3 ouro |
-| Slime | 2 | normal | 45 | 5 | 30 | sudoeste; Cripta | lento | Gel de Slime (70%), Erva Curativa (50%), 4 ouro |
-| Aranha | 2 | normal | 40 | 5 | 35 | norte, oeste, sudeste | — | Seda de Aranha, 6 ouro |
-| Lobo | 3 | normal | 80 | 9 | 70 | clareira norte | — | Pele de Lobo, 12 ouro |
-| Goblin | 6 | normal | 60 | 7 | 50 | nordeste, sudeste; Caverna | — | Orelha de Goblin, 10 ouro, Gorro de Couro (5%) |
-| Goblin Arqueiro | 7 | normal | 45 | 6 | 60 | nordeste; Caverna | **atira à distância** | Orelha de Goblin, 12 ouro, Arco Curto (5%) |
+| Rato | 1 | normal | 62 | 6 | 50 | clareira sul | — | Cauda de Rato, 5 ouro |
+| Morcego | 2 | normal | 50 | 6 | 40 | sudoeste, cemitério; Cripta | rápido | Asa de Morcego (60%), 3 ouro |
+| Slime | 2 | normal | 80 | 9 | 55 | sudoeste; Cripta | lento | Gel de Slime (70%), Erva Curativa (50%), 4 ouro |
+| Aranha | 2 | normal | 75 | 7 | 65 | norte, oeste, sudeste | — | Seda de Aranha, 6 ouro |
+| Lobo | 3 | normal | 92 | 9 | 80 | clareira norte | — | Pele de Lobo, 12 ouro |
+| Goblin | 6 | normal | 115 | 11 | 95 | nordeste, sudeste; Caverna | — | Orelha de Goblin, 10 ouro, Gorro de Couro (5%) |
+| Goblin Arqueiro | 7 | normal | 95 | 10 | 125 | nordeste; Caverna | **atira à distância** | Orelha de Goblin, 12 ouro, Arco Curto (5%) |
 | Esqueleto | 6 | normal | 110 | 8 | 90 | cemitério (noroeste); Cripta | morto-vivo (Flecha Sagrada ×2) | Osso, 15 ouro, Escudo de Ferro (4%) |
-| Orc | 9 | normal | 160 | 13 | 150 | clareira leste; Caverna | defesa 4 | Presa de Orc, 30 ouro, Elmo de Ferro (5%), Machado de Batalha (2%) |
+| Orc | 9 | normal | 185 | 17 | 175 | clareira leste; Caverna | defesa 4 | Presa de Orc, 30 ouro, Elmo de Ferro (5%), Machado de Batalha (2%) |
 | Troll | 8 | **elite** | 250 | 18 | 220 | clareira leste | — | Couro de Troll, 50 ouro, Amuleto Perdido (só durante a quest) |
 | Xamã Orc | 14 | normal | 140 | 14 | 180 | Caverna | **atira bolas de fogo**, defesa 2 | Presa de Orc, 35 ouro, Poção de Mana (15%) |
 | Troll das Cavernas | 15 | **elite** | 520 | 24 | 450 | Caverna | defesa 6 | 2 Couro de Troll, 80 ouro, Poção de Cura (30%), Armadura de Placas (3%) |
@@ -53,8 +53,8 @@ Nas masmorras, são agressivos.
 | Criatura | Nível | Rank | Vida | Dano | XP | Onde (nível) | Saque |
 |---|---|---|---|---|---|---|---|
 | Árvore Apodrecida | 18 | normal | 420 | 29 | 330 | profundezas (11–20) | 2 Casca Apodrecida, 45 ouro, Erva Curativa (40%) |
-| Guerreiro Presa-Rubra | 15 | normal | 220 | 17 | 210 | acampamentos (13–20) | Presa Rubra, 34 ouro, Poção de Cura (10%) |
-| Xamã Presa-Rubra (atira) | 16 | normal | 150 | 16 | 200 | acampamentos (13–20) | Osso Ritual, Presa Rubra (50%), 38 ouro, Poção de Mana (15%) |
+| Guerreiro Presa-Rubra | 15 | normal | 240 | 20 | 230 | acampamentos (13–20) | Presa Rubra, 34 ouro, Poção de Cura (10%) |
+| Xamã Presa-Rubra (atira) | 16 | normal | 200 | 17 | 265 | acampamentos (13–20) | Osso Ritual, Presa Rubra (50%), 38 ouro, Poção de Mana (15%) |
 
 ### Planícies
 
