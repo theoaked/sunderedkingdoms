@@ -507,7 +507,7 @@ func _cast_spell(spell_id: String, skill := true) -> float:
 	VFX.release(spell_id, spell, owner_node, dir)
 	match String(spell.get("type", "")):
 		"projectile":
-			_cast_projectile(spell, owner_node, stats, dir)
+			_cast_projectile(spell, owner_node, stats, dir, spell_id)
 		"self_heal":
 			_cast_self_heal(spell, stats)
 		"area":
@@ -626,7 +626,7 @@ func _spend_resource(stats: Stats, resource: String, cost: float) -> bool:
 
 ## Projétil. Opcionais: `count` + `spread_deg` (leque, ex: Tiro Triplo),
 ## `fx` (sprite de outro id), `slow`, `bonus_vs`.
-func _cast_projectile(spell: Dictionary, owner_node: Node, stats: Stats, direction: Vector2) -> void:
+func _cast_projectile(spell: Dictionary, owner_node: Node, stats: Stats, direction: Vector2, spell_id := "") -> void:
 	var origin: Vector2 = (owner_node as Node2D).global_position
 	var color_arr: Array = spell.get("color", [1.0, 1.0, 1.0])
 	var color := Color(color_arr[0], color_arr[1], color_arr[2])
@@ -654,10 +654,21 @@ func _cast_projectile(spell: Dictionary, owner_node: Node, stats: Stats, directi
 		proj.bonus_vs = spell.get("bonus_vs", {})
 		proj.impact_sound = String(spell.get("impact_sound", ""))
 		proj.info = States.spell_hit(spell)
+		if proj.info.element == "fire" and owner_node.is_in_group("player"):
+			proj.bush = _aimed_bush(owner_node)
+		if spell_id == "fire_bolt":
+			proj.flames = damage * stats.get_mod("fire_bolt_ground_pct")
 		if spell.get("basic", false):
 			proj.basic = String(spell.get("resource", "mana"))
 		proj.fx_id = String(spell.get("fx", ""))
 		owner_node.get_tree().current_scene.add_child(proj)
+
+## Com o ponteiro, o arbusto sob ele; sem ponteiro, o primeiro do caminho.
+## Com a mira travada o alvo é a criatura, e o mato fica em paz.
+func _aimed_bush(who: Node) -> Vector2i:
+	if not who.has_method("get_locked_target") or who.get_locked_target() != null:
+		return Projectile.NO_BUSH
+	return Grid.world_to_cell(who.mouse_world_position()) if who.is_aiming_with_mouse() else Projectile.FIRST_BUSH
 
 func _cast_self_heal(spell: Dictionary, stats: Stats) -> void:
 	# Poder mágico do equipamento também fortalece curas; v9: × skill da

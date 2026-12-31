@@ -722,6 +722,7 @@ static var EFFECT_LABELS := Lang.dict({
 	"react_speed_pct": "de velocidade por 3 s ao causar uma reação",
 	"react_power_pct": "de força nas reações",
 	"state_duration_pct": "de duração nos estados que você deixa",
+	"fire_bolt_ground_pct": "do dano da Seta de Fogo por segundo em chamas no chão",
 	# Área e efeitos que ficam no chão (scripts/abilities/area_mods.gd)
 	"area_radius_pct": "raio das habilidades em área",
 	"zone_duration_pct": "duração dos efeitos no chão",

@@ -35,7 +35,7 @@ const CONDUCT := {"pct": 0.6, "targets": 3, "radius": 128.0, "stun": 0.5}
 const SHATTER := {"pct": 0.7, "radius": 72.0}
 const COMBUST := {"pct": 1.6, "radius": 80.0}
 const FEAST := {"pct": 0.25, "of_life": 0.06}
-const WILDFIRE := {"time": 4.0, "radius": 40.0, "pct": 0.1}
+const WILDFIRE := {"time": 4.0, "aimed_time": 6.0, "trail_time": 3.0, "radius": 40.0, "pct": 0.1}
 ## Folga entre duas reações iguais no mesmo alvo.
 const REACT_GAP := 1.5
 ## O jogador sofre reações mais fracas: parte da vida máxima.
@@ -62,7 +62,7 @@ static var LESSONS := Lang.dict({
 	"combust": "Combustão: fogo e veneno juntos explodem.",
 	"feast": "Banquete: sombra em quem sangra cura quem bateu.",
 	"thaw": "Vapor: fogo e gelo se apagam e deixam o alvo molhado.",
-	"wildfire": "Fogo no mato: arbustos queimam e ferem quem estiver perto."})
+	"wildfire": "Fogo no mato: arbustos queimam e ferem quem estiver perto. Mire num arbusto com uma magia de fogo para acendê-lo."})
 const FX := {"conduct": "hit_lightning", "shatter": "ice_shatter", "combust": "chain_explosion", "feast": "lifesteal", "thaw": "puff_small"}
 
 const FAMILIES := {
@@ -280,9 +280,7 @@ static func _react(attacker: Node, who: Node, reaction: String) -> float:
 	if own == null:
 		return 1.0
 	if attacker.is_in_group("player"):
-		if not GameState.get_flag("reacao_" + reaction, false):
-			GameState.set_flag("reacao_" + reaction, true)
-			EventBus.toast_requested.emit(String(LESSONS[reaction]))
+		_teach(reaction)
 		EventBus.state_reaction.emit(reaction, who)
 		if own.get_mod("react_heal_pct") > 0.0:
 			own.heal(roundi(own.max_hp * own.get_mod("react_heal_pct")), false)
@@ -293,6 +291,12 @@ static func _react(attacker: Node, who: Node, reaction: String) -> float:
 		if own.get_mod("react_speed_pct") > 0.0:
 			own.add_timed_modifier({"move_speed_pct": own.get_mod("react_speed_pct")}, 3.0)
 	return 1.0 + own.get_mod("react_power_pct")
+
+## A primeira vez de cada reação explica o que houve.
+static func _teach(reaction: String) -> void:
+	if not GameState.get_flag("reacao_" + reaction, false):
+		GameState.set_flag("reacao_" + reaction, true)
+		EventBus.toast_requested.emit(String(LESSONS[reaction]))
 
 static func _show(reaction: String, who: Node) -> void:
 	var at := (who as Node2D).global_position
@@ -389,35 +393,73 @@ static func _wildfire(attacker: Node, who: Node2D, dealt: int) -> void:
 			var cell := center + Vector2i(x, y)
 			if not map.burn_bush(cell):
 				continue
-			var fire := Wildfire.new()
-			fire.attacker = attacker
-			fire.force = _react(attacker, who, "wildfire") * maxf(1.0, dealt * WILDFIRE.pct)
-			fire.position = map.to_local(Grid.cell_to_world(cell))
-			map.add_child(fire)
+			_flames(map, attacker, Grid.cell_to_world(cell), _react(attacker, who, "wildfire") * maxf(1.0, dealt * WILDFIRE.pct), WILDFIRE.time)
 			return
 
-## Arbusto em chamas: queima quem ficar perto, jogador inclusive.
+## Magia de fogo mirada num arbusto, sem alvo por perto: acende e espera quem
+## chegar. Sem alvo não há reação: não rende vida, mana nem barreira.
+static func light_bush(attacker: Node, cell: Vector2i, damage: int) -> bool:
+	var map := WorldManager.get_current_map() as GameMap
+	if map == null or not map.burn_bush(cell):
+		return false
+	var own := attacker.get_node_or_null("Stats") as Stats if is_instance_valid(attacker) else null
+	var at := Grid.cell_to_world(cell)
+	_teach("wildfire")
+	VFX.word(at, String(REACTIONS.wildfire), "wildfire")
+	_flames(map, attacker, at, (1.0 + (own.get_mod("react_power_pct") if own else 0.0)) * maxf(1.0, damage * WILDFIRE.pct), WILDFIRE.aimed_time)
+	return true
+
+## Chamas que a Seta de Fogo deixa onde termina (talento Rastro de Brasas):
+## `per_second` já com a força; não queimam quem as fez nem pegam na água.
+static func leave_flames(attacker: Node, at: Vector2, per_second: float) -> void:
+	var map := WorldManager.get_current_map() as GameMap
+	if map == null or Footing.surface_at(at) == "water":
+		return
+	var own := attacker.get_node_or_null("Stats") as Stats if is_instance_valid(attacker) else null
+	var power := 1.0 + (own.get_mod("zone_power_pct") if own else 0.0)
+	var longer := 1.0 + (own.get_mod("zone_duration_pct") if own else 0.0)
+	_flames(map, attacker, at, maxf(1.0, per_second * power), WILDFIRE.trail_time * longer, true)
+
+static func _flames(map: Node2D, attacker: Node, at: Vector2, force: float, seconds: float, trail := false) -> void:
+	var fire := Wildfire.new()
+	fire.attacker = attacker
+	fire.force = force
+	fire.left = seconds
+	fire.trail = trail
+	fire.position = map.to_local(at)
+	map.add_child(fire)
+
+## Chamas no chão. As de um arbusto queimam quem ficar perto, jogador
+## inclusive; as do talento (`trail`) só ferem inimigos.
 class Wildfire extends Node2D:
 	var attacker: Node
 	var force := 1.0
-	var _left: float = WILDFIRE.time
+	var left: float = WILDFIRE.time
+	var trail := false
 	var _next := 0.0
 
 	func _ready() -> void:
+		add_to_group("ground_flames")
+		if trail:
+			BigMoment.play(VFX, "ember_trail", {"mark": "burn", "life": 6, "light": [1.0, 0.55, 0.2], "strength": 0.3, "reach": 1.2, "time": 0.4}, global_position, {"radius": 22.0})
+			return
 		VFX.spawn("fire_explosion_small", global_position)
 		BigMoment.play(VFX, "wildfire", {"mark": "burn", "life": 12, "light": [1.0, 0.55, 0.2], "strength": 0.5, "reach": 1.6, "time": 0.5}, global_position, {"radius": 30.0})
 
 	func _process(delta: float) -> void:
-		_left -= delta
+		left -= delta
 		_next -= delta
-		if _left <= 0.0:
+		if left <= 0.0:
 			queue_free()
 			return
 		if _next > 0.0:
 			return
 		_next = 0.5
 		VFX.spawn("burn_fire", global_position, {"duration": 0.6})
-		for n in get_tree().get_nodes_in_group("enemy") + get_tree().get_nodes_in_group("player"):
+		var near := get_tree().get_nodes_in_group("enemy")
+		if not trail:
+			near += get_tree().get_nodes_in_group("player")
+		for n in near:
 			if n is Node2D and n.has_node("Stats") and n.global_position.distance_to(global_position) <= WILDFIRE.radius \
 					and not Enemy.node_is_calm(n):
 				(load("res://scripts/combat/states.gd") as GDScript).apply(n, "burning", 2.5, force)

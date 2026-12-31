@@ -86,8 +86,13 @@ do elemento certo, causa uma **reação**:
 | **Combustão** | Fogo e veneno juntos | Explode o que faltava queimar, com sobra |
 | **Banquete** | Sombra em quem sangra | Cura você |
 | **Vapor** | Fogo em gelado, gelo em queimando | Apaga os dois e deixa o alvo molhado |
-| **Fogo no mato** | Fogo perto de um arbusto | O arbusto queima e fere quem ficar perto |
+| **Fogo no mato** | Fogo em quem está ao lado de um arbusto, ou mirado no próprio arbusto | O arbusto queima e fere quem ficar perto |
 
+- **Acenda o mato antes da luta**: mire num arbusto com um projétil de fogo, como a Seta de Fogo, e ele queima por 6 s. Com o
+  mouse, vale o arbusto sob o ponteiro; no controle, o primeiro do caminho. As chamas também queimam você. O arbusto
+  volta quando o mapa carrega de novo.
+- O talento **Rastro de Brasas**, ligado à Seta de Fogo na roda do Mago, deixa chamas onde a seta termina, com ou sem
+  arbusto. Essas duram 3 s e não ferem você.
 - Quem está na **água** conta como molhado e não queima.
 - **Marcado** recebe 10% mais dano de tudo.
 - A mesma reação espera 1,5 s para se repetir no mesmo alvo.

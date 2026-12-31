@@ -3004,3 +3004,13 @@ reais em CC0 ou domínio público; a origem de cada uma está em `assets/audio/S
 - **Vida dos aliados** caiu mais um degrau (32% da do dono): no simulador, o necromante vencia 8 dos 11 chefes com folga
   demais, e agora 3.
 - **Volta de masmorra**: a busca pela lava percorria o mapa todo e levou a troca a 1,24 s. Com o filtro do motor, 0,93 s.
+
+## Fogo no chão e altares mais claros — 2026-12-31
+
+- **Mirar no arbusto** com um projétil de fogo o acende sem precisar de inimigo ao lado. Só o arbusto sob o ponteiro
+  queima (no controle, o primeiro a dois passos ou mais), para a seta não limpar o mato no caminho. Não conta como
+  reação: sem alvo, não rende vida, mana nem barreira.
+- **Rastro de Brasas**: talento do Mago preso à Seta de Fogo. Os talentos desse tipo ficam em `TWISTS`, em
+  `tools/build_skill_wheel.py`.
+- **Altares**: "aposta", "guardar" e "extra" confundiam. Os textos agora dizem "bônus", "receber" e "arriscar", com o
+  que acontece ao cair e ao sair. As regras e os valores não mudaram.

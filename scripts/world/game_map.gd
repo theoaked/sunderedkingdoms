@@ -100,8 +100,6 @@ func get_ground() -> TileMapLayer:
 			return n
 	return null
 
-## Retângulo do mapa em pixels globais (área pintada do chão). Usado pra
-## limitar a câmera.
 ## Tira o arbusto da célula (volta quando o mapa carregar de novo). false = não há.
 func burn_bush(cell: Vector2i) -> bool:
 	var ground := get_ground()
@@ -115,6 +113,8 @@ func burn_bush(cell: Vector2i) -> bool:
 	get_tree().call_group("overworld_relief", "forget", cell)
 	return true
 
+## Retângulo do mapa em pixels globais (área pintada do chão). Usado pra
+## limitar a câmera.
 func get_world_rect() -> Rect2:
 	var ground := get_ground()
 	if ground == null:

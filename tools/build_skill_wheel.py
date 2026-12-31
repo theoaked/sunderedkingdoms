@@ -147,6 +147,13 @@ CONVERTED = {13: [
      {"after_dodge_speed_pct": .3, "after_dodge_guard_pct": .25}),
 ]}
 
+## Talentos que mudam uma técnica, colados nela: {técnica: (classe, nome, texto,
+## efeitos, desvio em voltas, raio)}. Só se chega a eles por ela.
+TWISTS = {
+    "fire_bolt": ("mage", "Rastro de Brasas", "A Seta de Fogo deixa chamas no chão onde termina, por 3 s. Elas queimam os inimigos que pisarem, não ferem você e não pegam na água.",
+                  {"fire_bolt_ground_pct": .1}, .16, 893),
+}
+
 # ------------------------------------------------------------------ anel 3: caminhos
 # O caminho k fica na direção da classe 2k e liga as duas fronteiras dela.
 PATHS = [
@@ -435,6 +442,11 @@ for i, (cid, cname, actives, mid, left, right, tops) in enumerate(CLASSES):
     if len(spells) > 3:
         add_active(spells[3], i - .2, 748, 1, cname)
         link(p + "n1", spells[3], p + "n2")
+    for spell in spells:
+        if spell in TWISTS:
+            tree, name, text, fx, off, r = TWISTS[spell]
+            add(p + "twist", "notable", i + off, r, 1, name, cname, d=text, fx=fx, o=[tree], new=1, of=spell)
+            link(spell, p + "twist")
 
 for i, (fname, actives, (tree, top), plus, _why) in enumerate(FRONTIERS):
     a, b = IDS[i], IDS[(i + 1) % 16]
@@ -552,6 +564,8 @@ for n in nodes.values():
     if "from_" in n:
         n["from"] = n.pop("from_")
         n["i"] = ICON_IDS["spell:" + next(s for s, to in where.items() if to == n["id"])]
+    if "of" in n:
+        n["i"] = ICON_IDS["spell:" + n["of"]]
     if n["k"] == "keystone":
         n["i"] = ICON_IDS[KEY_ICONS[n["n"]]]
 
@@ -697,7 +711,7 @@ def game_node(n):
         out["effects"] = dict(n.get("e") or n["fx"])
         if "fx" in n:
             out["description"] = n["d"]
-            out["icon"] = "spell:" + next(s for s, to in where.items() if to == n["id"])
+            out["icon"] = "spell:" + (n.get("of") or next(s for s, to in where.items() if to == n["id"]))
         if n["n"] in chain and "sorcerer" in n["o"]:
             out["effects"]["technique_cooldown_pct"] = chain[n["n"]]
     return out

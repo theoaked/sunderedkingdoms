@@ -36,6 +36,8 @@ func _run() -> void:
 	await _families()
 	await _on_player()
 	await _bush()
+	await _aimed_bush()
+	await _ember_trail()
 	await _plates()
 	_g("GameAudio").stop_all()
 	_main.queue_free()
@@ -203,6 +205,106 @@ func _bush() -> void:
 	await create_timer(0.3).timeout
 	await _shot("arbusto.png")
 	_check(T.has(e, "burning"), "e fere quem está perto")
+	e.queue_free()
+	await _place(AT)
+
+## Lança a Seta de Fogo no ponto `at` (Vector2.INF = sem ponteiro, para a
+## esquerda) e espera ela terminar.
+func _fire_bolt(at: Vector2) -> void:
+	if at == Vector2.INF:
+		P._aim_source = P.AimSource.PAD
+		P._stick_dir = Vector2.LEFT
+		P._stick_time = Time.get_ticks_msec() / 1000.0
+	else:
+		P._aim_source = P.AimSource.MOUSE
+		P._has_mouse_screen = true
+		P._mouse_screen = P.get_canvas_transform() * at
+	var caster: Node = P.get_node("SpellCaster")
+	S.mana = S.max_mana
+	caster.set_loadout(["fire_bolt"] as Array[String])
+	_check(caster.cast(0), "a seta sai")
+	for i in 120:
+		await physics_frame
+		if get_nodes_in_group("projectile").is_empty():
+			break
+
+func _flames() -> Array:
+	return get_nodes_in_group("ground_flames").filter(func(n: Node) -> bool: return not n.is_queued_for_deletion())
+
+func _clear_flames() -> void:
+	for n in _flames():
+		n.queue_free()
+	await _wait(2)
+
+func _is_bush(objects: TileMapLayer, c: Vector2i) -> bool:
+	var d := objects.get_cell_tile_data(c)
+	return d != null and String(d.get_custom_data("name")).begins_with("bush")
+
+func _aimed_bush() -> void:
+	await _clear_flames()
+	var map: Node = _g("WorldManager").get_current_map()
+	var objects: TileMapLayer = map.get_ground().get_node("../Objects")
+	# Dois arbustos postos num corredor livre, a 3 e a 5 passos do jogador.
+	var stand := Vector2i.MAX
+	for y in range(-14, 15):
+		for x in range(-20, 21):
+			var c := AT + Vector2i(x, y)
+			if stand == Vector2i.MAX and range(0, 9).all(func(i: int) -> bool: return G.is_walkable(c - Vector2i(i, 0)) and objects.get_cell_source_id(c - Vector2i(i, 0)) < 0):
+				stand = c
+	_check(stand != Vector2i.MAX, "há um corredor livre")
+	var model: Vector2i = objects.get_used_cells().filter(func(c: Vector2i) -> bool: return _is_bush(objects, c))[0]
+	var near := stand - Vector2i(3, 0)
+	var far := stand - Vector2i(5, 0)
+	var plant := func() -> void:
+		for c: Vector2i in [near, far]:
+			objects.set_cell(c, objects.get_cell_source_id(model), objects.get_cell_atlas_coords(model), objects.get_cell_alternative_tile(model))
+	await _place(stand)
+	S.hp = S.max_hp
+	plant.call()
+	await _fire_bolt(G.cell_to_world(far))
+	_check(_is_bush(objects, near) and not _is_bush(objects, far) and _flames().size() == 1, "com o ponteiro, só queima o arbusto mirado")
+	await _shot("arbusto_mirado.png")
+	var e := await _dummy("troll", far + Vector2i.DOWN - AT)
+	e._mover.teleport(G.cell_to_world(far) + Vector2(0, 32))
+	await create_timer(0.7).timeout
+	_check(T.has(e, "burning") and not T.has(P, "burning"), "quem chega depois queima")
+	e.queue_free()
+	await _clear_flames()
+	plant.call()
+	await create_timer(1.1).timeout
+	await _fire_bolt(G.cell_to_world(stand - Vector2i(4, 0)))
+	_check(_is_bush(objects, near) and _is_bush(objects, far), "passar por cima de um arbusto sem mirar nele não o acende")
+	await create_timer(1.1).timeout
+	await _fire_bolt(Vector2.INF)
+	_check(not _is_bush(objects, near) and _is_bush(objects, far) and _flames().size() == 1, "sem ponteiro, queima o primeiro do caminho")
+	await _clear_flames()
+	objects.set_cell(stand - Vector2i(1, 0), objects.get_cell_source_id(model), objects.get_cell_atlas_coords(model), objects.get_cell_alternative_tile(model))
+	objects.erase_cell(far)
+	await create_timer(1.1).timeout
+	await _fire_bolt(Vector2.INF)
+	_check(_is_bush(objects, stand - Vector2i(1, 0)), "sem ponteiro, o arbusto colado em você não acende")
+	objects.erase_cell(stand - Vector2i(1, 0))
+
+func _ember_trail() -> void:
+	await _clear_flames()
+	var here := G.world_to_cell(P.global_position) as Vector2i
+	await create_timer(1.1).timeout
+	await _fire_bolt(P.global_position + Vector2(-200, 0))
+	_check(_flames().is_empty(), "sem o talento a seta não deixa chamas")
+	S.add_timed_modifier({"fire_bolt_ground_pct": 0.1}, 60.0)
+	var e := await _dummy("troll", here - Vector2i(4, 0) - AT)
+	e._mover.teleport(G.cell_to_world(here - Vector2i(4, 0)))
+	await create_timer(1.1).timeout
+	await _fire_bolt(e.global_position)
+	_check(_flames().size() == 1 and _flames()[0].global_position.distance_to(e.global_position) < 40, "com o talento, chamas onde ela acertou")
+	await _wait(6)
+	await _shot("rastro_de_brasas.png")
+	P.global_position = _flames()[0].global_position
+	T.clear(P)
+	await create_timer(0.8).timeout
+	_check(T.has(e, "burning") and not T.has(P, "burning"), "queimam o inimigo e não quem atirou")
+	await create_timer(2.6).timeout
+	_check(_flames().is_empty(), "as chamas apagam em 3 s")
 	e.queue_free()
 	await _place(AT)
 

@@ -100,6 +100,10 @@ func offer() -> float:
 func next_offer() -> float:
 	return RATES[mini(int(state().get("step", 0)) + 1, RATES.size() - 1)]
 
+## Há bônus recusado num altar, esperando o próximo ou o chefe?
+func is_risking() -> bool:
+	return int(state().get("step", 0)) > 0
+
 func is_used(index: int) -> bool:
 	return index in Array(state().get("used", [])).map(func(v: Variant) -> int: return int(v))
 
@@ -131,7 +135,7 @@ func _pay(won: Dictionary) -> void:
 	(player.get_node("Stats") as Stats).reward_xp(int(won.xp))
 	if int(won.gold) > 0:
 		player.get_node("Inventory").add_item("gold_coin", int(won.gold))
-	EventBus.toast_requested.emit(Lang.t("Prêmio da expedição: +%d XP e %d de ouro.") % [won.xp, won.gold])
+	EventBus.toast_requested.emit(Lang.t("Bônus da expedição: +%d XP e %d de ouro.") % [won.xp, won.gold])
 
 func _on_boss(_id: String, _map: String) -> void:
 	var won := prize(offer())
@@ -141,7 +145,7 @@ func _on_boss(_id: String, _map: String) -> void:
 func _on_died() -> void:
 	if int(state().get("step", 0)) > 0:
 		var lost := prize(RATES[int(state().step) - 1])
-		EventBus.toast_requested.emit(Lang.t("O extra da expedição se perdeu: %d XP e %d de ouro.") % [lost.xp, lost.gold])
+		EventBus.toast_requested.emit(Lang.t("Você caiu e perdeu o bônus da expedição: %d XP e %d de ouro.") % [lost.xp, lost.gold])
 	# Os altares voltam a valer: a nova tentativa aposta do começo.
 	_save({})
 

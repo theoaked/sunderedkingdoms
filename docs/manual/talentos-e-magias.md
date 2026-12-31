@@ -1,7 +1,7 @@
 # Talentos e magias
 
 A roda de talentos (`P` ou `Start`) é a principal forma de aprender habilidades. É **uma só para todos**:
-520 talentos, dos quais 122 ensinam uma habilidade. As 16 classes são as **origens** na borda. Quanto mais
+522 talentos, dos quais 123 ensinam uma habilidade. As 16 classes são as **origens** na borda. Quanto mais
 perto do centro, mais fortes os talentos e menos ligados a uma classe.
 
 O [catálogo](../catalogo.html) lista cada habilidade, talento e item que concede magia. Abra o arquivo no

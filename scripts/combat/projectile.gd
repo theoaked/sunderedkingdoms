@@ -12,6 +12,7 @@ class_name Projectile
 ##    EnemyProjectile (layer 6); mask Player (2) + World (1); acerta o
 ##    grupo "player". Passa pelos outros mobs sem acertar.
 
+const States := preload("res://scripts/combat/states.gd")
 const PLAYER_PROJECTILE_LAYER := 16
 const ENEMY_PROJECTILE_LAYER := 32
 
@@ -41,6 +42,16 @@ var impact_sound := ""
 var basic := ""
 ## Elemento e peso da magia (States.spell_hit).
 var info := {}
+## Magia de fogo do jogador: o arbusto que ela acende ao passar, um por
+## projétil. NO_BUSH = nenhum; FIRST_BUSH = o primeiro do caminho (mira sem
+## ponteiro); outra célula = só o arbusto dela.
+const NO_BUSH := Vector2i.MAX
+const FIRST_BUSH := Vector2i.MIN
+## Distância mínima do primeiro arbusto: as chamas queimam quem atirou.
+const BUSH_GAP := 64.0
+var bush := NO_BUSH
+## Dano por segundo das chamas que ficam onde ele termina (0 = nenhuma).
+var flames := 0.0
 ## Efeitos visuais (campo `vfx` da magia: `trail`, `impact`). Vazio = usa o
 ## padrão do `fx_id` em data/vfx.json → `projectiles` (projéteis de mob).
 var vfx: Dictionary = {}
@@ -97,8 +108,16 @@ func _physics_process(delta: float) -> void:
 		position += direction * step
 	else:
 		_position_arrow()
+	if bush != NO_BUSH:
+		_light_bush()
 	if _traveled >= max_range:
 		_finish("")
+
+func _light_bush() -> void:
+	var cell := Grid.world_to_cell(global_position)
+	if (cell == bush or bush == FIRST_BUSH and _traveled >= BUSH_GAP) \
+			and States.light_bush(source if is_instance_valid(source) else null, cell, damage):
+		bush = NO_BUSH
 
 func _position_arrow() -> void:
 	# A arte e o rastro saem do arco. A colisão continua na linha da mira
@@ -243,5 +262,7 @@ func _finish(impact_id: String) -> void:
 			"ice_shatter": GameAudio.at("shatter", global_position, -6)
 			_: GameAudio.at("burst", global_position, -6)
 		VFX.spawn(impact_id, global_position, {"dir": direction})
+	if flames > 0.0:
+		States.leave_flames(source if is_instance_valid(source) else null, global_position, flames)
 	VFX.detach_trail(self)
 	queue_free()

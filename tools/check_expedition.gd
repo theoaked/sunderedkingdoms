@@ -89,7 +89,7 @@ func _bet() -> void:
 	await _wait(3)
 	var panel: Node = Choice.current(self)
 	_check(panel != null and paused, "a aposta abre e pausa")
-	_check("100 XP" in panel.options[0].title and "200 XP" in panel.options[1].title and "100 XP" in panel.options[1].text, "mostra ganho e perda antes (%s)" % [panel.options.map(func(o): return o.title)])
+	_check("100 XP" in panel.options[0].title and "200 XP" in panel.options[1].title and "10%" in panel.options[0].text and "20%" in panel.options[1].text, "mostra os dois valores antes (%s)" % [panel.options.map(func(o): return o.title)])
 	await create_timer(0.5).timeout
 	await _shot("aposta.png")
 	panel.choose(1)
@@ -97,6 +97,7 @@ func _bet() -> void:
 	_check(not paused and pace.is_used(0) and is_equal_approx(pace.offer(), 0.2), "seguir dobra a oferta")
 	pace.altars[0].interact(P)
 	_check(Choice.current(self) == null, "cada altar vale uma vez")
+	_check(pace.is_risking(), "o altar usado sabe que há bônus em jogo")
 	pace.press_on(1)
 	_check(is_equal_approx(pace.offer(), 0.4), "terceiro altar: 40%")
 	var saved: Dictionary = _g("GameState").get_flag(Pace.FLAG)

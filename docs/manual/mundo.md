@@ -124,13 +124,13 @@ viajar também contam). O baú da sala do chefe volta a oferecer uma peça cada 
 
 ### Altares e aposta
 
-Passar perto de um altar o acende, e ele vira um ponto de renascimento. Usar o altar (`E` / `A`) abre a **aposta da
-expedição**, um prêmio extra sobre o XP e o ouro das criaturas que você derrubou ali:
+Passar perto de um altar o acende: se cair na masmorra, você pode recomeçar dele. Usar o altar (`E` / `A`) abre o **bônus
+da expedição**, um extra de XP e ouro pelas criaturas que você derrubou ali:
 
-- **Guardar agora** paga 10% no primeiro altar, e a conta recomeça.
-- **Seguir** faz a oferta dobrar no próximo: 20%, 40%, 80%. Vencer o chefe paga sozinho, e sair da masmorra guarda o
-  que já valia.
-- **Cair perde só o extra.** O que você já ganhou nunca entra na aposta, e a tela mostra os números antes.
+- **Receber agora** paga 10% no primeiro altar. Depois disso, um novo bônus começa em 10%.
+- **Arriscar** dobra o bônus no próximo altar: 20%, 40%, 80%. Vencer o chefe paga o bônus na hora, e sair da masmorra
+  paga a porcentagem que você recusou por último.
+- **Cair perde só o bônus.** O XP e o ouro das lutas continuam seus. A tela mostra os valores antes da escolha.
 
 ### Quando as criaturas voltam
 
