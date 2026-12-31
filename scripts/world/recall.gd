@@ -65,7 +65,7 @@ func start() -> bool:
 	_ring = Ring.new()
 	_ring.recall = self
 	get_parent().add_child(_ring)
-	GameAudio.play_fx("focus", -6.0)
+	GameAudio.play_fx("recall", -3.0)
 	return true
 
 func cancel(why := "") -> void:

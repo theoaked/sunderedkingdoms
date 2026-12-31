@@ -2881,3 +2881,35 @@ A prova na Cripta foi aprovada jogando, e os avisos foram para o resto do mundo.
   sem ocupar a barra; sem nenhum, vale o golpe padrão.
 - **Entraram no lugar** do Rolamento de Combate e do Rolamento Furtivo, que perderam a função quando
   todo personagem ganhou esquiva. Quem os tinha recebe os pontos de volta.
+
+## Simulador que esquiva — 2026-12-30
+
+- `sim_balance_v9` calcula cada luta também para quem esquiva, com taxas medidas no registro de luta.
+  Contra um esqueleto só, prevê de 6,2 a 6,5 s; as lutas reais levaram 5,7 e 6,7 s.
+- **Metas do plano** numa lista à parte, com 25 por cumprir. As contas antigas não mudaram, e o script
+  ficou mais rápido (de 49 para cerca de 20 s).
+
+## Criaturas da floresta mais resistentes — 2026-12-30
+
+- **Dez criaturas** da floresta com mais vida e dano (rato 30/4 → 62/6). No nível delas, a típica dura
+  cerca de 3 s nas estradas, em vez de 1,5. O XP subiu junto com a vida. Chefes, trolls, ents e a Cripta
+  ficaram como estavam.
+- **Primeira caçada**: um lobo nascia no meio dos ratos e matava o mago que não esquivava. Virou morcego;
+  `neighbors` em `world_layout.json` mantém isso ao gerar o mapa.
+- **Registro de luta**: guarda o ataque padrão usado e não perde mais a luta em andamento ao sair.
+- **Simulador**: `--bioma=forest` mostra criatura por criatura.
+
+## Sons refeitos com gravações reais — 2026-12-30
+
+Todo efeito e ambiente era gerado por código, com uma única versão de cada. Trocamos tudo por gravações
+reais em CC0 ou domínio público; a origem de cada uma está em `assets/audio/SOURCES.md`.
+
+- **568 arquivos para 144 sons**, com 3 a 6 tomadas nos mais ouvidos e sem repetir a última.
+- **Combate em camadas**: balanço, material do alvo e arma. Machado, maça, martelo e o quarto golpe da
+  sequência ganham peso; crítico e golpe final têm som próprio.
+- **Acertar soa mais forte que errar** (4 dB). Antes desse ajuste, os dois saíam iguais nos sons novos.
+- **Sons próprios** para o aviso do golpe pesado, a esquiva, a esquiva perfeita e o retorno, que usavam
+  outros com o tom alterado. O dano recebido fica mais forte conforme a parte da vida perdida.
+- **17 ambientes** de 48 s com gravações de campo, e eco em cada masmorra. O ambiente abaixa durante a luta.
+- **Sem gravação do objeto real**: o arco, entre outros, usa foley. A lista está em `SOURCES.md`.
+- A trilha do prólogo não mudou.

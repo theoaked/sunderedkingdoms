@@ -81,6 +81,6 @@ func _run() -> void:
 	_check(audio._last.has("at_enemy/dragon"), "ataque de chefe próximo")
 	audio.stop_all()
 	await _energy(235)
-	AudioServer.remove_bus_effect(bus, 0)
+	AudioServer.remove_bus_effect(bus, AudioServer.get_bus_effect_count(bus) - 1)
 	print("check_enemy_sounds: %d inimigos, %d famílias, L %s, R %s, %d falha(s)" % [mobs.size(), families.size(), left, right, failures])
 	quit(0 if failures == 0 else 1)

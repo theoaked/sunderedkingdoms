@@ -77,7 +77,7 @@ func start(target: Node2D) -> void:
 		VisualTint.put(visual, TINT_ID, HEAVY_TINT)
 	if target.is_in_group("player"):
 		Dodge.teach()
-	GameAudio.at("heavy", _owner.global_position, -5, 0.6)
+	GameAudio.at("windup", _owner.global_position, 3)
 
 func tick(delta: float) -> void:
 	if _windup <= 0.0:

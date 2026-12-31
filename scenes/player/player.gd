@@ -677,7 +677,8 @@ func link_basic(id: String, cd: float, dir: Vector2) -> int:
 	_combo_key = key
 	_visual_call("link_basic", [_combo_step, cd, dir, id == "punch"])
 	if _combo_step == 4:
-		GameAudio.play_fx("combo_finish", -1.5)
+		GameAudio.play_fx("combo_finish", -5.0)
+		GameAudio.weigh_next_hit()
 	return _combo_step
 
 func _try_attack() -> void:
@@ -690,9 +691,9 @@ func _try_attack() -> void:
 		return
 	_attack_cd = cd
 	match equipment.melee_skill():
-		"unarmed": GameAudio.play_fx("fist")
-		"heavy": GameAudio.play_fx("heavy")
-		_: GameAudio.play_fx("swing")
+		"unarmed": GameAudio.play_fx("fist", -5)
+		"heavy": GameAudio.play_fx("heavy", -5)
+		_: GameAudio.play_fx("swing_light" if cd < 0.5 else "swing", -5)
 	# Dual wield: os golpes alternam as mãos; o da oposta usa o ataque dela.
 	var hand := "main"
 	if bool(prof["dual"]):
@@ -715,7 +716,9 @@ func _try_attack() -> void:
 	var from_right := hand == "main" if dual else step % 2 == 1
 	melee_fx.play(dir, -1 if from_right else 1, step, cd, bare)
 	VFX.release(strike_id, SpellDB.get_spell(strike_id), self, dir, -1.0 if hand == "off" else 1.0)
-	GameAudio.cast_detail(strike_id, self)
+	# O aço canta na lâmina leve. Machado e martelo só deslocam o ar.
+	if equipment.melee_skill() != "heavy":
+		GameAudio.cast_detail(strike_id, self)
 	var hit_any := false
 	var cells := melee_cells(dir)
 	for body in get_tree().get_nodes_in_group("enemy"):
@@ -746,7 +749,7 @@ func _try_punch() -> void:
 	_attack_cd = cd
 	_off_hand_next = false
 	last_attack_hand = "main"
-	GameAudio.play_fx("fist")
+	GameAudio.play_fx("fist", -5)
 	var dir := get_aim_direction()
 	_visual_call("play_attack", [dir])
 	var step := link_basic("punch", cd, dir)

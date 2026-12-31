@@ -473,13 +473,13 @@ func _try_attack(to_target: Vector2) -> void:
 			"dark_bolt": shot = "shadow"
 			"fire_bolt": shot = "fire"
 			"ice_lance": shot = "ice"
-		GameAudio.at(shot, global_position, -6, .86)
+		GameAudio.at(shot, global_position, -6, .95)
 		_visual_call("play_shoot", [to_target])
 		_shoot(to_target)
 	elif swing:
 		swing.start(_target)
 	else:
-		GameAudio.at(_voice.melee_sound(), global_position, -7, .84)
+		GameAudio.at(_voice.melee_sound(), global_position, -6, .92)
 		_visual_call("play_attack", [to_target])
 		melee_fx.play(to_target)
 		if _target.has_node("Stats"):
@@ -487,7 +487,7 @@ func _try_attack(to_target: Vector2) -> void:
 
 ## O golpe preparado saiu (EnemySwing) e pegou `victims` (vazio = errou).
 func swing_hit(aim: Vector2, victims: Array[Node2D], power: float, heavy: bool) -> void:
-	GameAudio.at("heavy" if heavy else _voice.melee_sound(), global_position, -4 if heavy else -7, .84)
+	GameAudio.at("heavy" if heavy else _voice.melee_sound(), global_position, -2 if heavy else -6, .92)
 	_visual_call("play_swing", [aim, heavy])
 	melee_fx.play(aim)
 	if heavy:
@@ -687,6 +687,7 @@ func _on_died() -> void:
 	_dying = true
 	if swing:
 		swing.cancel()
+	GameAudio.finishing_blow(global_position)
 	_voice.play(global_position, EnemyVoice.Cue.DEATH)
 	# Rola o loot ANTES do enemy_killed: `only_during_quest` precisa ver a
 	# quest ainda ativa (o abate pode completá-la).

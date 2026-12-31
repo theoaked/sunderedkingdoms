@@ -652,6 +652,6 @@ novo no PixelLab, veja a [receita (c)](#ícone-novo-3232).)
 | Atlas do mapa e dos biomas | `python tools/build_tiles_v6.py`, `python tools/build_biome_tiles.py` |
 | Partículas | `python tools/build_vfx_textures.py` |
 | Texturas da interface | `python tools/build_ui_textures.py` |
-| Sons | `python tools/build_audio.py`, `build_footsteps.py`, `build_enemy_sounds.py` |
+| Sons | `python tools/fetch_sounds.py <pasta>`, depois `build_sounds.py <pasta>` e `build_ambience.py <pasta>` |
 
 Depois de gerar PNGs ou sons, importe: `& $godot --headless --path . --import`.

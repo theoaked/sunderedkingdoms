@@ -15,6 +15,13 @@ func _peak(ms: int) -> float:
 		peak = maxf(peak, maxf(absf(frame.x), absf(frame.y)))
 	return peak
 
+func _echo(audio: Node) -> bool:
+	var bus := AudioServer.get_bus_index(audio.BUSES.effects)
+	for i in AudioServer.get_bus_effect_count(bus):
+		if AudioServer.get_bus_effect(bus, i) is AudioEffectReverb:
+			return AudioServer.is_bus_effect_enabled(bus, i)
+	return false
+
 func _run() -> void:
 	if not _prepare():
 		return
@@ -67,7 +74,7 @@ func _run() -> void:
 	for profile in events.PROFILES:
 		var sources := {}
 		for source in events.PROFILES[profile].split(" "):
-			for variant in 2:
+			for variant in 3:
 				var path := "res://assets/audio/events/%s_%d.ogg" % [source, variant]
 				var clip := load(path) as AudioStreamOggVorbis
 				_check(clip != null and not clip.loop and clip.get_length() > 3, path)
@@ -83,6 +90,15 @@ func _run() -> void:
 	events.stop()
 	events.advance(20, 1, false)
 	_check(events.playing and events._last != last, "sem repetição imediata")
+	_check(not _echo(audio), "sem eco ao ar livre")
+	_check(AudioServer.get_bus_effect(0, 0) is AudioEffectHardLimiter, "limitador na saída")
+	for id in ["swing", "heavy", "fist", "hurt", "step_stone", "impact_flesh", "impact_blade", "impact_crit", "impact_kill"]:
+		_check(audio.takes(id).size() >= 4, "tomadas de " + id)
+		var before_take = null
+		for i in 12:
+			var take = audio._take(id)
+			_check(take != before_take, id + " repetiu a tomada")
+			before_take = take
 	var clock := root.get_node("GameClock")
 	var before: float = clock.minutes
 	clock.minutes = 22 * 60
@@ -115,6 +131,7 @@ func _run() -> void:
 	root.get_node("WorldManager").load_map_now("dg_mina")
 	await _wait_frames(4)
 	_check(audio._landscape == "mine" and audio._layers.size() > 1, "transição com sobreposição")
+	_check(_echo(audio), "eco na mina")
 	await _wait_frames(110)
 	_check(audio._layers.size() == 1 and audio._layers.has("mine"), "liberou ambientes anteriores")
 	_check(events._profile == "mine" and events._choices.has("bats"), "morcegos na mina")
@@ -124,6 +141,6 @@ func _run() -> void:
 	audio.stop_all()
 	_check(not events.playing and events._profile.is_empty(), "encerrou eventos")
 	await _peak(220)
-	AudioServer.remove_bus_effect(0, 0)
+	AudioServer.remove_bus_effect(0, AudioServer.get_bus_effect_count(0) - 1)
 	print("check_audio: %d magias, %d ambientes, picos %.4f/%.4f/%.4f, %d falha(s)" % [db.all_ids().size(), loops.size(), silent, peak, combat, failures])
 	quit(0 if failures == 0 else 1)

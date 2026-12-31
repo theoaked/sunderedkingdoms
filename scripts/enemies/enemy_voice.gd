@@ -77,7 +77,7 @@ func play(pos: Vector2, cue: Cue) -> void:
 	_next_group_ms[dying] = now + (145 if dying else 285)
 	_next_family_ms[key] = now + (400 if dying else 1320)
 	_next_call_ms = now + (2850 if _boss else 3700)
-	var gain := -4.5 if cue == Cue.ATTACK else -1.0
+	var gain := -2.0 if cue == Cue.ATTACK else 0.0
 	if cue == Cue.ALERT and _family == "wolf":
 		key = "howl"
 		gain = -4.0

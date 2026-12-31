@@ -29,8 +29,20 @@ const SPELLS := {
 	"meteor": "cataclysm splinter_arrow shrapnel_bomb brimstone_rain dawn_hammers"
 }
 
+# Eco de cada lugar: tamanho da sala, abafamento e quanto do eco se ouve.
+const ROOMS := {
+	"cave": [.72, .45, .2], "roots": [.5, .75, .12], "mine": [.62, .55, .17],
+	"crypt": [.66, .4, .2], "tomb": [.8, .5, .22], "fort": [.5, .5, .12],
+	"lighthouse": [.58, .4, .16], "nest": [.55, .7, .14], "glacier": [.82, .2, .22], "abyss": [.95, .45, .26],
+}
+# Som que o golpe pesado ganha por baixo do acerto.
+const WEIGHTY := ["chop", "blunt"]
+
 var _rng := RandomNumberGenerator.new()
 var _sounds := {}
+var _turn := {}
+var _reverb := AudioEffectReverb.new()
+var _weight_until := 0
 var _casts := {}
 var _last := {}
 var _voices: Array[AudioStreamPlayer] = []
@@ -55,6 +67,7 @@ func _ready() -> void:
 		if AudioServer.get_bus_index(bus) == -1:
 			AudioServer.add_bus()
 			AudioServer.set_bus_name(AudioServer.bus_count - 1, bus)
+	_build_mix()
 	_apply_volume()
 	_events.bus = BUSES.ambience
 	add_child(_events)
@@ -62,11 +75,11 @@ func _ready() -> void:
 	for sound in SPELLS:
 		for id in SPELLS[sound].split(" "):
 			_casts[id] = sound
-	for i in 14:
+	for i in 16:
 		var voice := AudioStreamPlayer.new()
 		add_child(voice)
 		_voices.append(voice)
-	for i in 10:
+	for i in 18:
 		var voice := AudioStreamPlayer2D.new()
 		voice.bus = BUSES.effects
 		voice.max_distance = 500
@@ -78,7 +91,7 @@ func _ready() -> void:
 	EventBus.game_loaded.connect(_refresh_region)
 	EventBus.spell_cast.connect(_cast)
 	EventBus.enemy_killed.connect(_enemy_killed)
-	EventBus.player_damaged.connect(func(_n, _src): play_fx("hurt", -2))
+	EventBus.player_damaged.connect(_player_hurt)
 	EventBus.player_died.connect(play_fx.bind("death"))
 	EventBus.item_picked_up.connect(func(id, _n): play_fx("coin" if id == "gold_coin" else "bag", -7))
 	EventBus.chest_opened.connect(func(_id, _loot): play_fx("chest"))
@@ -93,6 +106,35 @@ func _ready() -> void:
 	EventBus.game_saved.connect(ui.bind("equip"))
 	get_tree().node_added.connect(_bind_button)
 	get_viewport().gui_focus_changed.connect(_focus)
+
+## Limitador na saída, ambiente que abre espaço para a luta e eco das masmorras.
+func _build_mix() -> void:
+	if AudioServer.get_bus_effect_count(0) == 0:
+		var limiter := AudioEffectHardLimiter.new()
+		limiter.ceiling_db = -1.0
+		AudioServer.add_bus_effect(0, limiter)
+	var duck := AudioEffectCompressor.new()
+	duck.sidechain = BUSES.effects
+	duck.threshold = -24.0
+	duck.ratio = 3.0
+	duck.attack_us = 15000
+	duck.release_ms = 420
+	AudioServer.add_bus_effect(AudioServer.get_bus_index(BUSES.ambience), duck)
+	_reverb.dry = 1.0
+	_reverb.hipass = .25
+	_reverb.predelay_msec = 28
+	AudioServer.add_bus_effect(AudioServer.get_bus_index(BUSES.effects), _reverb)
+	_set_room("")
+
+func _set_room(id: String) -> void:
+	var bus := AudioServer.get_bus_index(BUSES.effects)
+	for i in AudioServer.get_bus_effect_count(bus):
+		if AudioServer.get_bus_effect(bus, i) == _reverb:
+			AudioServer.set_bus_effect_enabled(bus, i, ROOMS.has(id))
+	if ROOMS.has(id):
+		_reverb.room_size = ROOMS[id][0]
+		_reverb.damping = ROOMS[id][1]
+		_reverb.wet = ROOMS[id][2]
 
 func stop_all() -> void:
 	playback_enabled = false
@@ -130,10 +172,28 @@ func _focus(node: Control) -> void:
 	if node is BaseButton and get_tree().paused:
 		ui("focus")
 
-func _clip(id: String) -> AudioStream:
+## As tomadas de um som: nome.wav, nome_v2.wav, nome_v3.wav...
+func takes(id: String) -> Array:
 	if not _sounds.has(id):
-		_sounds[id] = load("res://assets/audio/fx/%s.wav" % id)
+		var found := [load("res://assets/audio/fx/%s.wav" % id)]
+		while ResourceLoader.exists("res://assets/audio/fx/%s_v%d.wav" % [id, found.size() + 1]):
+			found.append(load("res://assets/audio/fx/%s_v%d.wav" % [id, found.size() + 1]))
+		_sounds[id] = found
 	return _sounds[id]
+
+func _clip(id: String) -> AudioStream:
+	return takes(id)[0]
+
+## Sorteia uma tomada, nunca a mesma duas vezes seguidas.
+func _take(id: String) -> AudioStream:
+	var all := takes(id)
+	if all.size() == 1:
+		return all[0]
+	var pick := _rng.randi_range(0, all.size() - 2)
+	if pick >= int(_turn.get(id, all.size())):
+		pick += 1
+	_turn[id] = pick
+	return all[pick]
 
 # Um mesmo golpe em área pode atingir dezenas de monstros no mesmo quadro.
 func _allow(key: String, gap: int) -> bool:
@@ -152,12 +212,12 @@ func ui(id: String) -> void:
 
 func play_fx(id: String, db := 0.0, pitch := 1.0) -> void:
 	if _allow(id, 65):
-		_play(id, BUSES.effects, db, pitch * _rng.randf_range(.94, 1.06))
+		_play(id, BUSES.effects, db + _rng.randf_range(-1, 1), pitch * _rng.randf_range(.97, 1.03))
 
 func _play(id: String, bus: StringName, db: float, pitch: float) -> void:
 	for voice in _voices:
 		if not voice.playing:
-			voice.stream = _clip(id)
+			voice.stream = _take(id)
 			voice.bus = bus
 			voice.volume_db = db
 			voice.pitch_scale = pitch
@@ -190,11 +250,35 @@ func impact(material: String, kind: String, pos: Vector2) -> void:
 	# Uma combinação por rajada, mesmo quando uma área atinge vários alvos.
 	if not _audible(pos) or not _allow("impact", 55):
 		return
-	# O chocalho compete com o balanço, o aço e a voz do esqueleto.
-	_play_at("impact_" + material, pos, 2.0 if material == "bone" else -5.0, 1.0, true)
+	# O osso é agudo e curto: precisa de mais volume para aparecer sob o aço.
+	_play_at("impact_" + material, pos, 4.5 if material == "bone" else -1.0, 1.0, true)
 	var attack := _impact_attack(kind)
 	if not attack.is_empty():
-		_play_at("impact_" + attack, pos, -6.0, 1.0, true)
+		_play_at("impact_" + attack, pos, 0.0, 1.0, true)
+	if attack in WEIGHTY or Time.get_ticks_msec() < _weight_until:
+		_play_at("impact_weight", pos, -1.0, 1.0, true)
+
+## O quarto golpe da sequência cai com mais peso.
+func weigh_next_hit() -> void:
+	_weight_until = Time.get_ticks_msec() + 90
+
+func critical(pos: Vector2) -> void:
+	if _audible(pos) and _allow("critical", 90):
+		_play_at("impact_crit", pos, 1.0, 1.0, true)
+
+## Golpe final: só acompanha um acerto que acabou de soar.
+func finishing_blow(pos: Vector2) -> void:
+	if Time.get_ticks_msec() - int(_last.get("impact", -1000)) < 60 and _audible(pos) and _allow("kill", 90):
+		_play_at("impact_kill", pos, 1.0, 1.0, true)
+
+## Quanto maior a parte da vida que saiu, mais forte se ouve.
+func _player_hurt(amount: int, _source: Node) -> void:
+	var player := get_tree().get_first_node_in_group("player")
+	var stats := player.get_node_or_null("Stats") as Stats if player else null
+	var share := clampf(float(amount) / maxf(1.0, stats.max_hp) if stats else 0.0, 0.0, 1.0)
+	play_fx("hurt", lerpf(-5.0, 1.0, minf(1.0, share * 4.0)))
+	if share >= .2:
+		play_fx("impact_weight", -2.0)
 
 func _audible(pos: Vector2) -> bool:
 	if not playback_enabled:
@@ -221,32 +305,32 @@ func _play_at(id: String, pos: Vector2, db: float, pitch: float, priority := fal
 	_next_spatial = (index + 1) % _spatial.size()
 	voice.global_position = pos
 	voice.reset_physics_interpolation()
-	voice.stream = _clip(id)
-	voice.volume_db = db
-	voice.pitch_scale = pitch * _rng.randf_range(.86, 1.12)
+	voice.stream = _take(id)
+	voice.volume_db = db + _rng.randf_range(-1, 1)
+	voice.pitch_scale = pitch * _rng.randf_range(.96, 1.04)
 	voice.play()
 
-# Segunda camada curta de foley, com a identidade original por baixo.
+# Segunda camada curta sobre a magia. Vazio = a gravação já basta sozinha.
 const DETAILS := {
 	"swing": "steel", "metal": "steel", "bow": "string", "volley": "string",
-	"fist": "stone", "earth": "stone", "beast": "stone", "roar": "stone",
-	"wind": "flame", "fire": "flame", "meteor": "flame", "ice": "crystal",
+	"fist": "", "earth": "stone", "beast": "", "roar": "",
+	"wind": "", "fire": "flame", "meteor": "flame", "ice": "crystal",
 	"lightning": "bolt", "heal": "grace", "ward": "grace", "portal": "grace",
-	"curse": "void", "shadow": "void", "poison": "void", "arcane": "crystal", "coin": "crystal",
+	"curse": "void", "shadow": "void", "poison": "", "arcane": "crystal", "coin": "",
 }
 
 func cast_detail(id: String, caster: Node) -> void:
 	if not playback_enabled:
 		return
 	var family: String = _casts.get(id, "arcane")
-	var clip := "cast_" + String(DETAILS.get(family, "crystal"))
-	var pitch := 1.0
-	match family:
-		"wind", "fist", "coin", "poison": pitch = 1.55
-		"arcane", "beast", "meteor", "roar", "portal": pitch = .74
-		"volley", "ward": pitch = 1.18
+	var detail := String(DETAILS.get(family, "crystal"))
+	if detail.is_empty():
+		return
+	var clip := "cast_" + detail
+	var pitch := .85 if family in ["arcane", "meteor", "portal"] else 1.0
 	var basic := bool(SpellDB.get_spell(id).get("basic", false)) if SpellDB.has_spell(id) else false
-	var db := -10.0 if basic else -5.0
+	# Errar soa como errar: no golpe básico o ar fica bem abaixo do acerto.
+	var db := -15.0 if basic else -6.0
 	if caster is Node2D and not caster.is_in_group("player"):
 		at(clip, caster.global_position, db - 4, pitch)
 	else:
@@ -256,9 +340,9 @@ func _cast(id: String, caster: Node) -> void:
 	var sound := String(_casts.get(id, "arcane"))
 	var pitch := 1.0
 	if id in ["frost_nova", "great_heal", "barbarian_whirl", "chain_lightning", "summon_bear"]:
-		pitch = .78
+		pitch = .86
 	elif id in ["wind_spark", "arrow_basic", "lightning_call", "holy_arrow", "monk_flurry"]:
-		pitch = 1.22
+		pitch = 1.12
 	if caster is Node2D and not caster.is_in_group("player"):
 		at(sound, caster.global_position, -8, pitch)
 	else:
@@ -298,6 +382,7 @@ func set_ambience(id: String, outdoors := "") -> void:
 		return
 	_landscape = id
 	_outdoors = outdoors
+	_set_room(id)
 	_events.configure(id, outdoors)
 	_start_layer(id)
 	_start_layer(outdoors)

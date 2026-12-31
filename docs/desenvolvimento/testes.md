@@ -82,6 +82,7 @@ Rode as da área que você mudou. Antes de dar uma rodada por terminada, acresce
 | `check_appearance_v6` | Criador de personagem |
 | `check_player_motion`, `check_v14_dualwield` | Animações de movimento e de duas facas |
 | `check_audio`, `check_footsteps`, `check_enemy_sounds` | Sons do jogo, passos e criaturas |
+| `check_impacts` | Material e arma no acerto, peso, crítico e golpe final |
 
 ### Interface e controles
 
@@ -144,6 +145,16 @@ Rode as da área que você mudou. Antes de dar uma rodada por terminada, acresce
 `sim_balance_v7` (criaturas) e `sim_balance_v9` (9 builds contra criaturas e chefes) imprimem uma
 tabela para você ler e só saem com 1 se um limite de sanidade falhar. Como interpretar:
 [Rodar a simulação](conteudo/mundo.md#rodar-a-simulação-de-balanceamento-sim_balance_v7gd).
+
+O `sim_balance_v9` mostra cada luta de dois jeitos: **parado**, que leva todos os golpes, e **atento**,
+que esquiva. As taxas do atento (`ATENTO`, no começo do script) vêm do `lutas.csv`; atualize-as quando
+houver lutas novas.
+
+- As linhas `META:` são as metas do [plano](../analise-mecanicas/plano.html) ainda por cumprir. Só
+  fazem o script sair com 1 se você passar `--metas`.
+- `--bioma=forest` mostra criatura por criatura: tempo para derrubar e vida perdida em cada jeito de jogar.
+  É a tabela para calibrar `data/mobs.json`.
+- `--luta=cavaleiro,3,skeleton,6` mostra uma luta só: build, nível dela, criatura e nível da criatura.
 
 ### Dados e geradores
 

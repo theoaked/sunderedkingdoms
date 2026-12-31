@@ -4,7 +4,11 @@ func _layers(audio: Node) -> Array:
 	var layers := []
 	for voice in audio._spatial:
 		if voice.playing and voice.stream.resource_path.get_file().begins_with("impact_"):
-			layers.append(voice.stream.resource_path.get_file().get_basename().trim_prefix("impact_"))
+			var id: String = voice.stream.resource_path.get_file().get_basename().trim_prefix("impact_")
+			id = id.get_slice("_v", 0)
+			# As camadas de peso e de golpe final são conferidas à parte.
+			if id not in ["weight", "crit", "kill"]:
+				layers.append(id)
 	layers.sort()
 	return layers
 
@@ -34,7 +38,7 @@ func _skeleton_mix(audio: Node, player: Node2D) -> void:
 	player._try_attack()
 	_check(_layers(audio).has("bone"), "ataque normal acerta o esqueleto")
 	for voice in audio._spatial:
-		if voice.playing and voice.stream == audio._clip("impact_bone"):
+		if voice.playing and voice.stream in audio.takes("impact_bone"):
 			voice.bus = "ImpactTest"
 	var stop := Time.get_ticks_msec() + 480
 	while Time.get_ticks_msec() < stop:
@@ -54,6 +58,29 @@ func _energy(capture: AudioEffectCapture) -> float:
 	for frame in capture.get_buffer(capture.get_frames_available()):
 		energy += frame.length_squared()
 	return energy
+
+func _playing(audio: Node, id: String) -> bool:
+	return audio._spatial.any(func(v): return v.playing and v.stream in audio.takes(id))
+
+## Peso, crítico e golpe final soam só quando devem.
+func _accents(audio: Node, player: Node2D) -> void:
+	for case in [["sword", false, 2, []], ["warhammer", false, 2, ["weight"]], ["sword", true, 2, ["crit"]], ["sword", false, 100000, ["kill"]]]:
+		var enemy = load("res://scenes/enemies/enemy.tscn").instantiate()
+		enemy.enemy_id = "orc"
+		enemy.position = player.global_position + Vector2(36, 0)
+		current_scene.add_child(enemy)
+		audio.stop_all()
+		audio.playback_enabled = true
+		audio._last.clear()
+		audio._weight_until = 0
+		player.get_node("Stats").last_hit_crit = case[1]
+		load("res://scripts/combat/item_effects.gd").deal_hit(player, enemy, case[2], {"impact": case[0]})
+		for id in ["weight", "crit", "kill"]:
+			_check(_playing(audio, "impact_" + id) == (id in case[3]), "camada %s em %s" % [id, case])
+		if is_instance_valid(enemy):
+			enemy.queue_free()
+		await process_frame
+	player.get_node("Stats").last_hit_crit = false
 
 func _run() -> void:
 	if not _prepare():
@@ -100,5 +127,6 @@ func _run() -> void:
 		var expected: Array = pair.slice(2)
 		expected.sort()
 		_check(enemy.stats.is_dead and _layers(audio) == expected, str(pair) + " " + str(_layers(audio)))
+	await _accents(audio, player)
 	print("check_impacts: %d sons, %d falha(s)" % [clips.size(), failures])
 	quit(0 if failures == 0 else 1)

@@ -190,11 +190,20 @@ Na ordem de `project.godot`:
   jogo e de `WorldRegions` aos canais Efeitos, Interface e Ambiente.
   `GameAudio.at()` posiciona efeitos no mundo e limita repetições em área.
   `SPELLS` agrupa as habilidades por som e `DUNGEONS` indica o ambiente
-  de cada mapa. Os volumes ficam em `GameOptions`. Os arquivos importados
-  em `assets/audio` podem ser recriados com `python tools/build_audio.py`,
-  `python tools/build_footsteps.py` e `python tools/build_enemy_sounds.py`
-  usando NumPy, SciPy e SoundFile. O sinal `gait_frame` do personagem
-  aciona `player_footsteps.gd` nos quadros de contato com a superfície.
+  de cada mapa. Os volumes ficam em `GameOptions`. O sinal `gait_frame` do
+  personagem aciona `player_footsteps.gd` nos quadros de contato com a superfície.
+  - **Origem**: só gravações reais, CC0 ou domínio público, listadas em
+    `assets/audio/SOURCES.md`. As receitas ficam em `tools/build_sounds.py`
+    (efeitos) e `tools/build_ambience.py` (ambientes), com a mesa de edição em
+    `tools/sound_kit.py`. Requerem NumPy, SciPy e SoundFile.
+  - **Tomadas**: `nome.wav`, `nome_v2.wav`... `takes()` as encontra e o sorteio
+    nunca repete a última. Para acrescentar uma, basta o arquivo com o número seguinte.
+  - **Acerto**: `impact()` toca o material do alvo e a arma. Somam-se
+    `impact_weight` (machado, maça, martelo e o quarto golpe da sequência),
+    `impact_crit` (`critical()`, chamado por `VFX`) e `impact_kill`
+    (`finishing_blow()`, chamado por `Enemy`).
+  - **Mixagem**: limitador na saída, ambiente que abaixa durante a luta e eco
+    por masmorra (`ROOMS`), que não alcança a interface.
   `enemy_voice.gd` limita sobreposições por criatura e por família.
   Valide com `tools/check_audio.gd`, `tools/check_footsteps.gd` e
   `tools/check_enemy_sounds.gd` usando uma pasta de save temporária.

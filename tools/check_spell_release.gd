@@ -24,7 +24,7 @@ func _run() -> void:
 		count += 1
 		if count % 20 == 0:
 			await create_timer(.15).timeout
-	for clip in audio.DETAILS.values():
+	for clip in audio.DETAILS.values().filter(func(c): return not c.is_empty()):
 		_check(audio._clip("cast_" + clip) is AudioStreamWAV, clip)
 	await create_timer(.85).timeout
 	_check(vfx.active_count() == 0, "efeitos encerrados")

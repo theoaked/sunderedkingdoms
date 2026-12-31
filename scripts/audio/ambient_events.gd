@@ -58,7 +58,7 @@ func advance(delta: float, fade: float, paused: bool) -> void:
 		if pool[i] == _last or (night and pool[i] == "forge"):
 			pool.remove_at(i)
 	_last = pool[_rng.randi_range(0, pool.size() - 1)]
-	stream = load("res://assets/audio/events/%s_%d.ogg" % [_last, _rng.randi_range(0, 1)])
+	stream = load("res://assets/audio/events/%s_%d.ogg" % [_last, _rng.randi_range(0, 2)])
 	pitch_scale = _rng.randf_range(.91, 1.07)
 	if _profile in ["abyss", "tomb"]:
 		pitch_scale *= .82

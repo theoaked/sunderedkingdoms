@@ -91,7 +91,7 @@ func start() -> bool:
 		_cooldown = COOLDOWN if cost >= full else TIRED
 		if cost > 0.0:
 			_stats.spend_stamina(cost)
-	GameAudio.play_fx("swing", -6, 1.4)
+	GameAudio.play_fx("dodge", -4)
 	dodged.emit(perfect)
 	return true
 
@@ -123,7 +123,7 @@ func _reward() -> void:
 	_bonus = BONUS_TIME
 	_player.get_node("SpellCaster").refresh_after_perfect()
 	VFX.spawn("perfect_dodge", _player.global_position, {"target": _player})
-	GameAudio.play_fx("focus", -2, 1.5)
+	GameAudio.play_fx("perfect", -1)
 	queue_redraw()
 	if GameOptions.impact and is_equal_approx(Engine.time_scale, 1.0):
 		Engine.time_scale = FREEZE_SCALE

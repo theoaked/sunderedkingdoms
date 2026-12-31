@@ -529,6 +529,7 @@ func _on_stats_damaged(amount: int, source: Node, st: Stats) -> void:
 		_blood_hit(pos, away, crit or st.hp == 0)
 	_knock(who, away)
 	if crit:
+		GameAudio.critical(pos)
 		screen_shake(1.5, 0.12)
 
 func _blood_hit(pos: Vector2, away: Vector2, heavy: bool) -> void:
