@@ -333,10 +333,15 @@ efeito inexistente **não faz nada** (nunca quebra).
   | Luz | clarão que tinge tudo em volta, a qualquer hora e nas masmorras (`moment_light.gd`) | `light`, `strength`, `reach` (× raio), `time` |
   | Chão | marca nas cores do piso, por vários segundos (`ground_mark.gd`). Água não guarda marca | `mark` (`GroundMark.KINDS`), `life`, `cracks`, `radius` |
 
+  Com `mark: burn` a luz fica até a última brasa apagar; `params.fire` (nó com `left`) a mantém inteira enquanto arde.
   `replaces` lista os `spawn` do efeito que a marca substitui. As zonas de recarga longa usam `BigMoment.ZONES`, pelo
   tema. No máximo 16 marcas; a mais antiga sai. Os avisos de golpe ficam sempre por cima delas. Nada aqui muda dano
   nem tempo. Animação segue os três tempos: preparar, bater, recuperar (`gather` e `brace` no `CharacterVisual`).
   `F7` no modo de teste mostra os três principais, e `Shift+F7` desliga a regra para comparar.
+- **Área no chão não tem contorno** (`scripts/vfx/ground_stain.gd`): `Stain.under(nó, tema, forma)` uma vez e
+  `paint(raio, cor)` a cada quadro. A borda irregular mostra até onde a área vai, debaixo dos personagens. Formas:
+  círculo, leque, faixa e onda de choque. Já usam: `area_art.gd`, `ground_zone.gd`, `sigil.gd` e os `ring` de
+  `vfx.json` com `radius_mult` e `width` de 2 ou mais. Linha fina só em aviso de golpe.
 - **Grupo `vfx`**: todo efeito, número e rastro solto entra nele; o
   `WorldManager` libera o grupo na troca de mapa. Efeitos com atraso
   conferem `map_serial()` e não nascem no mapa novo.

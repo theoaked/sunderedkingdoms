@@ -188,6 +188,10 @@ static func deal_hit(attacker: Node, target: Node, damage: int, hit := {}) -> in
 		var own := src.get_node("Stats") as Stats
 		damage += roundi(own.get_total_defense() * own.get_mod("defense_to_damage"))
 		damage = Dodge.boost(src, gear.before_hit(target, damage, hit))
+		# Investida e salto das formas valem no golpe básico corpo a corpo.
+		var form := src.get_node_or_null("Transmutation")
+		if form and hit.get("basic", false) and not hit.has("resource"):
+			damage = form.strike(target, damage)
 	var el := elemental(effects)
 	var element := String(el["element"])
 	var kind_of_hit := String(hit.get("element", ""))

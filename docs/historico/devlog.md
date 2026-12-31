@@ -3068,3 +3068,52 @@ reais em CC0 ou domínio público; a origem de cada uma está em `assets/audio/S
 - **Visual**: `scripts/vfx/bow_draw.gd` fecha a mira e junta energia na ponta; a flecha voa como uma lança de luz
   (`Projectile._draw_power`) com efeitos `power_shot_*`.
 - Trocar uma técnica que se preparava por outra devolve a recarga da primeira.
+
+## Talentos que servem à própria classe — 2026-12-31
+
+- **Por quê**: uma auditoria da roda achou 17 talentos presos a um estado ou bônus que a classe não tinha como usar.
+- **Trocados**: 7 agora pedem o que a classe causa (Brecha na Guarda, Contrapeso, Radiância, Carnificina, Mãos Rápidas,
+  Lâmina da Noite, Devorador de Almas); os do Paladino, do Curandeiro e parte do Cavaleiro voltaram a bônus diretos.
+- **Técnicas que ganharam o estado**: Forja Rúnica queima, Raízes molha, Erupção de Espinhos envenena, Chuva de Aço
+  sangra, Cão do Pacto queima, Lobo da Neve gela.
+- **Força das auras** só valia para gritos. Agora conta para buffs de grupo e proteções, sem piorar as penalidades.
+- `build_skill_wheel.py --check` reprova talento contra um estado que a origem não causa.
+- **Projétil Mágico**: conjura 0,35 s e faz curva (`homing`); dano de 18 para 20. Era igual à Faísca do Vento, mais caro.
+- **Formas do Druida**: javali investe, chacal salta, escorpião envenena, raiz prende. Só reagem ao que o jogador faz ou
+  sofre (`transmutation.gd`).
+- **Pares parecidos entre classes**: o Mar de Chamas se espalha, o Pilar Solar é estreito e explode, a Órbita Rúnica
+  dispara oito runas no fim e a Ciranda de Lâminas sangra. O simulador fez baixar a Ciranda (5 para 4 de dano) e manter o
+  dano do Pilar em 8.
+- `check_wheel_fit` é novo.
+
+## Fogo que ilumina até apagar — 2026-12-31
+
+- **Causa**: a luz das brasas durava 4,5 s fixos, mas as brasas brilham de 5 a 9 s. Agora a luz é da própria marca
+  (`GroundMark.glow`): inteira enquanto há chama e caindo junto com as brasas.
+- **Chamas invisíveis**: o fogo do arbusto e do Rastro de Brasas queimava sem aparecer (`burn_fire` só existe preso a
+  alguém). Agora são três ou quatro línguas de fogo baixas,
+  que deixam a marca queimada à vista.
+- Também iluminam até o fim: selos de fogo, o chão em chamas dos chefes, explosões e, à noite, quem está queimando.
+- `MomentLight` aceita até 16 luzes e, cheio, tira a mais fraca; antes um clarão novo apagava o fogo mais antigo.
+- **Efeitos de conjuração** (`follow` em `vfx.json`, `SpellRelease`) andam com quem lança: antes só 5 dos 19 estilos o
+  faziam. O chão rachado e a poeira do impulso continuam onde nasceram.
+- `check_fire_light` é novo.
+
+## Áreas no chão sem contorno — 2026-12-31
+
+- **Pedido**: tirar o contorno grosso da Chuva de Estrelas e de quem mais o tivesse, sem mexer na área atingida. Foram 43
+  efeitos: impactos, áreas que ficam no chão, selos e ondas de choque.
+- `scripts/vfx/ground_stain.gd` + `.gdshader`: mancha transparente que se desfaz em pontos numa borda irregular. O tema da
+  habilidade dá a forma da borda (`EDGES`). Em média ela termina no raio de verdade.
+- Fica **debaixo dos pés**; o fundo dos impactos cobria o inimigo.
+- É desenhada na placa de vídeo: pintar a mancha ponto a ponto no código travaria a cada conjuração.
+- As oito pontas dos selos ficaram (são a marca deles), assim como os avisos de golpe e os rastros do que gira.
+- Antes e depois em `docs/analise-mecanicas/contornos/index.html`. `check_ground_stain` é novo.
+
+## Templos das cinco cidades — 2026-12-31
+
+- Cada cidade tem templo com planta própria, altar-mor com a imagem do seu deus e porta de duas casas
+  (`scripts/world/sacred_art.gd`, arte em `assets/tiles/sacred/`). As estátuas de praças, ruínas e criptas mostram os Oito.
+- Santuário de Kaelor e marco dos Nove no campo. As colisões ficam em `scripts/world/sacred_layout.gd`, lidas também
+  pelo `build_overworld.gd`.
+- O ponto de leitura "Os nomes das testemunhas" desceu uma casa: o candelabro novo ocupava o lugar.

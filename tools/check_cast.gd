@@ -114,9 +114,16 @@ func _cancel() -> void:
 	_check(_shots_out().is_empty(), "e nada sai")
 	await _rest()
 	S.mana = S.max_mana
-	C.set_loadout(["magic_bolt"] as Array[String])
+	C.set_loadout(["heal_self", "magic_bolt"] as Array[String])
+	S.hp = S.max_hp / 2
+	var hp: int = S.hp
 	C.cast_primary()
-	_check(C.cast(0) and not C.is_channeling() and _shots_out().size() == 1, "uma técnica passa na frente")
+	_check(C.cast(0) and not C.is_channeling() and S.hp > hp, "uma técnica passa na frente")
+	await _rest()
+	C.cast_primary()
+	_check(C.cast(1) and C.is_channeling() and _shots_out().is_empty(), "a que se prepara toma o lugar do ataque")
+	await create_timer(0.45).timeout
+	_check(_shots_out().size() == 1, "e só ela sai (%d)" % _shots_out().size())
 	await _rest()
 	C.cast_primary()
 	P.ailments.stun(0.3)

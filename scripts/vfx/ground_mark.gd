@@ -33,6 +33,13 @@ const KINDS := {
 
 var radius := 60.0
 var life := 12.0
+## Chamas que ardem em cima da marca (`left` = segundos que faltam). Enquanto
+## vivem, a luz é inteira; depois ela cai junto com as brasas.
+var fire: Node2D
+var _embers := 0.0
+var _burnt := 0.0
+var _lamp: Node2D
+var _lamp_ink := Color.WHITE
 var _age := 0.0
 var _tick := 0.0
 var _cells: Array = []
@@ -47,7 +54,11 @@ static func ink(surface: String, index: int) -> Color:
 
 func setup(p_radius: float, spec: Dictionary, debris: Color) -> void:
 	radius = p_radius
-	life = float(spec.get("life", 12.0))
+	var burning := float(fire.left) if fire else 0.0
+	life = maxf(float(spec.get("life", 12.0)), burning + FADE)
+	var heat_time := maxf(maxf(5.0, life * 0.5), burning + 1.0)
+	# O shader apaga a última brasa neste instante.
+	_embers = 1.15 * heat_time
 	var m := ShaderMaterial.new()
 	m.shader = preload("res://scripts/vfx/ground_mark.gdshader")
 	var palette := PackedVector4Array()
@@ -64,7 +75,7 @@ func setup(p_radius: float, spec: Dictionary, debris: Color) -> void:
 	m.set_shader_parameter("stain", Vector4(stain.r, stain.g, stain.b, stain.a))
 	m.set_shader_parameter("heat_ink", Vector3(heat.r, heat.g, heat.b))
 	m.set_shader_parameter("heat_on", 1.0 if kind.has("heat") else 0.0)
-	m.set_shader_parameter("heat_time", maxf(5.0, life * 0.5))
+	m.set_shader_parameter("heat_time", heat_time)
 	m.set_shader_parameter("cracks", float(spec.get("cracks", 9)))
 	m.set_shader_parameter("debris", Vector4(debris.r, debris.g, debris.b, debris.a))
 	material = m
@@ -87,8 +98,25 @@ func _ready() -> void:
 			if not s.is_empty() and (Grid.is_walkable(Vector2i(x, y)) or not indoors):
 				_cells.append([Rect2(corner - global_position, Vector2.ONE * CELL), SURFACES.find(s)])
 
+## Raio do que arde: a chama que se espalha passa da marca.
+func reach() -> float:
+	return maxf(radius, float(fire.spell.radius) * float(fire.spell.spread[1])) if fire and "spell" in fire and fire.spell.has("spread") else radius
+
+## Força da luz: 1 enquanto há chama, 0 quando a última brasa apaga.
+func glow() -> float:
+	return pow(clampf((_embers - _age) / maxf(_embers - _burnt, 0.1), 0.0, 1.0), 0.7)
+
+## À noite a luz também abre o véu escuro (DayLight).
+func shine(color: Color) -> void:
+	_lamp_ink = color
+	_lamp = DayLight.add_light(self, Vector2.ZERO, reach() * 1.5 + 24.0, color * 0.45)
+
 func _process(delta: float) -> void:
 	_age += delta
+	if is_instance_valid(fire) and not fire.is_queued_for_deletion():
+		_burnt = minf(_age, _embers - 0.1)
+	if _lamp:
+		_lamp.color = _lamp_ink * (0.45 * glow())
 	if _age >= life:
 		queue_free()
 		return

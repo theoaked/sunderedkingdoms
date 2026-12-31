@@ -2,6 +2,7 @@
 	"_doc": [
 		"Biblioteca de efeitos visuais (autoload VFX, scripts/vfx/vfx.gd). So visual.",
 		"effects.<id>: efeito comum = {layer: top|ground, follow: bool, parts: [...]}; cada parte tem kind e delay opcional.",
+		"burst opcional: style (lightning, metal, embers, ice, healing, ward), count, speed, spread, area (usa params.radius).",
 		"kinds: flash {size, color, time, from, offset}, particles {ver VFX.make_particles}, ring {radius|radius_mult, from, width, fill, ellipse, time},",
 		"  sigil {radius, points, spin, ellipse}, cracks {radius|radius_mult, count}, swirl {radius_mult, arcs, turns, span},",
 		"  crystals {radius_mult, count}, shadow {radius_mult, ellipse}, pillar {height, width, bottom}, faller {sprite, size, count, radius_mult,",
@@ -14,6 +15,7 @@
 	],
 	"effects": {
 		"arcane_sigil": {
+			"follow": true,
 			"layer": "ground",
 			"parts": [
 				{
@@ -33,6 +35,7 @@
 			]
 		},
 		"fire_sigil": {
+			"follow": true,
 			"layer": "ground",
 			"parts": [
 				{
@@ -52,6 +55,7 @@
 			]
 		},
 		"ice_sigil": {
+			"follow": true,
 			"layer": "ground",
 			"parts": [
 				{
@@ -71,6 +75,7 @@
 			]
 		},
 		"holy_sigil": {
+			"follow": true,
 			"layer": "ground",
 			"parts": [
 				{
@@ -90,6 +95,7 @@
 			]
 		},
 		"heal_sigil": {
+			"follow": true,
 			"layer": "ground",
 			"parts": [
 				{
@@ -109,6 +115,7 @@
 			]
 		},
 		"heal_sigil_big": {
+			"follow": true,
 			"layer": "ground",
 			"parts": [
 				{
@@ -128,6 +135,7 @@
 			]
 		},
 		"dark_portal": {
+			"follow": true,
 			"layer": "ground",
 			"parts": [
 				{
@@ -162,6 +170,7 @@
 			]
 		},
 		"arcane_cast": {
+			"follow": true,
 			"parts": [
 				{
 					"kind": "spawn",
@@ -221,6 +230,7 @@
 			]
 		},
 		"fire_cast": {
+			"follow": true,
 			"parts": [
 				{
 					"kind": "spawn",
@@ -280,6 +290,7 @@
 			]
 		},
 		"ice_cast": {
+			"follow": true,
 			"parts": [
 				{
 					"kind": "spawn",
@@ -339,6 +350,7 @@
 			]
 		},
 		"holy_cast": {
+			"follow": true,
 			"parts": [
 				{
 					"kind": "spawn",
@@ -398,6 +410,7 @@
 			]
 		},
 		"heal_cast": {
+			"follow": true,
 			"parts": [
 				{
 					"kind": "spawn",
@@ -410,6 +423,7 @@
 			]
 		},
 		"great_heal_cast": {
+			"follow": true,
 			"parts": [
 				{
 					"kind": "spawn",
@@ -422,6 +436,7 @@
 			]
 		},
 		"bow_cast": {
+			"follow": true,
 			"parts": [
 				{
 					"kind": "particles",
@@ -473,6 +488,7 @@
 			]
 		},
 		"battle_cry_cast": {
+			"follow": true,
 			"parts": [
 				{
 					"kind": "ring",
@@ -544,6 +560,7 @@
 			]
 		},
 		"iron_skin_cast": {
+			"follow": true,
 			"parts": [
 				{
 					"kind": "ring",
@@ -597,6 +614,7 @@
 			]
 		},
 		"wind_spark_cast": {
+			"follow": true,
 			"parts": [
 				{
 					"kind": "swirl",
@@ -1015,6 +1033,7 @@
 			]
 		},
 		"fire_explosion": {
+			"burst": {"style": "embers", "count": 18},
 			"parts": [
 				{
 					"kind": "flash",
@@ -1030,7 +1049,7 @@
 				{
 					"kind": "particles",
 					"texture": "soft",
-					"amount": 20,
+					"amount": 15,
 					"life": 0.4,
 					"speed": [
 						40,
@@ -1092,7 +1111,7 @@
 				{
 					"kind": "particles",
 					"texture": "spark",
-					"amount": 8,
+					"amount": 4,
 					"life": 0.35,
 					"speed": [
 						80,
@@ -1115,6 +1134,7 @@
 			]
 		},
 		"fire_explosion_small": {
+			"burst": {"style": "embers", "count": 8, "speed": 0.65},
 			"parts": [
 				{
 					"kind": "flash",
@@ -1130,7 +1150,7 @@
 				{
 					"kind": "particles",
 					"texture": "soft",
-					"amount": 10,
+					"amount": 7,
 					"life": 0.4,
 					"speed": [
 						40,
@@ -1165,6 +1185,7 @@
 			]
 		},
 		"ice_shatter": {
+			"burst": {"style": "ice", "count": 16},
 			"parts": [
 				{
 					"kind": "flash",
@@ -1180,7 +1201,7 @@
 				{
 					"kind": "particles",
 					"texture": "shard",
-					"amount": 12,
+					"amount": 6,
 					"life": 0.4,
 					"speed": [
 						40,
@@ -1220,7 +1241,7 @@
 				{
 					"kind": "particles",
 					"texture": "soft",
-					"amount": 10,
+					"amount": 8,
 					"life": 0.6,
 					"speed": [
 						10,
@@ -1245,6 +1266,7 @@
 			]
 		},
 		"ice_shatter_small": {
+			"burst": {"style": "ice", "count": 8, "speed": 0.75},
 			"parts": [
 				{
 					"kind": "flash",
@@ -1260,7 +1282,7 @@
 				{
 					"kind": "particles",
 					"texture": "shard",
-					"amount": 8,
+					"amount": 4,
 					"life": 0.35,
 					"speed": [
 						40,
@@ -1373,6 +1395,7 @@
 			]
 		},
 		"power_shot_cast": {
+			"follow": true,
 			"parts": [
 				{"kind": "flash", "size": 64, "color": [1.0, 0.86, 0.5, 0.9], "time": 0.18},
 				{"kind": "ring", "radius": 34, "from": 0.2, "color": [1.0, 0.8, 0.35, 0.9], "time": 0.28, "ellipse": 0.6, "width": 3},
@@ -1539,6 +1562,7 @@
 			]
 		},
 		"heal_glow": {
+			"burst": {"style": "healing", "count": 10},
 			"follow": true,
 			"parts": [
 				{
@@ -1555,7 +1579,7 @@
 				{
 					"kind": "particles",
 					"texture": "plus",
-					"amount": 12,
+					"amount": 8,
 					"life": 0.85,
 					"emission": "rect",
 					"rect": [
@@ -1589,7 +1613,7 @@
 				{
 					"kind": "particles",
 					"texture": "soft",
-					"amount": 10,
+					"amount": 6,
 					"life": 0.7,
 					"emission": "rect",
 					"rect": [
@@ -1633,6 +1657,7 @@
 			]
 		},
 		"great_heal_glow": {
+			"burst": {"style": "healing", "count": 18, "spread": 21},
 			"follow": true,
 			"parts": [
 				{
@@ -1662,7 +1687,7 @@
 				{
 					"kind": "particles",
 					"texture": "plus",
-					"amount": 20,
+					"amount": 14,
 					"life": 1.0,
 					"emission": "rect",
 					"rect": [
@@ -1692,7 +1717,7 @@
 				{
 					"kind": "particles",
 					"texture": "star",
-					"amount": 12,
+					"amount": 6,
 					"life": 0.8,
 					"emission": "ring",
 					"emission_radius": 18,
@@ -1750,6 +1775,7 @@
 			]
 		},
 		"whirlwind": {
+			"follow": true,
 			"parts": [
 				{
 					"kind": "swirl",
@@ -1849,6 +1875,7 @@
 			]
 		},
 		"frost_nova": {
+			"burst": {"style": "ice", "count": 28, "speed": 1.4},
 			"moment": {"light": [0.6, 0.85, 1.0], "strength": 0.45, "reach": 1.6, "time": 0.45, "radius": 90, "mark": "frost", "life": 8, "cracks": 0, "scar": "frost", "push": 4},
 			"parts": [
 				{
@@ -1883,7 +1910,7 @@
 				{
 					"kind": "particles",
 					"texture": "shard",
-					"amount": 28,
+					"amount": 16,
 					"life": 0.5,
 					"speed": [
 						120,
@@ -1905,7 +1932,7 @@
 				{
 					"kind": "particles",
 					"texture": "soft",
-					"amount": 20,
+					"amount": 14,
 					"life": 0.8,
 					"emission": "circle",
 					"emission_radius_mult": 0.8,
@@ -2167,6 +2194,7 @@
 			]
 		},
 		"meteor_explosion": {
+			"burst": {"style": "embers", "count": 32, "speed": 1.65},
 			"moment": {"light": [1.0, 0.55, 0.2], "strength": 1.15, "reach": 2.6, "time": 0.85, "mark": "burn", "life": 14, "cracks": 9, "scar": "char", "push": 9, "replaces": ["scorch"]},
 			"parts": [
 				{
@@ -2201,7 +2229,7 @@
 				{
 					"kind": "particles",
 					"texture": "soft",
-					"amount": 40,
+					"amount": 30,
 					"life": 0.6,
 					"speed": [
 						60,
@@ -2838,11 +2866,12 @@
 			]
 		},
 		"hit_spark": {
+			"burst": {"style": "metal", "count": 5, "speed": 0.7},
 			"parts": [
 				{
 					"kind": "particles",
 					"texture": "spark",
-					"amount": 6,
+					"amount": 3,
 					"life": 0.2,
 					"direction": "param",
 					"spread": 55,
@@ -2878,11 +2907,12 @@
 			]
 		},
 		"hit_crit": {
+			"burst": {"style": "metal", "count": 10},
 			"parts": [
 				{
 					"kind": "particles",
 					"texture": "spark",
-					"amount": 12,
+					"amount": 6,
 					"life": 0.28,
 					"direction": "param",
 					"spread": 70,
@@ -2907,7 +2937,7 @@
 				{
 					"kind": "particles",
 					"texture": "star",
-					"amount": 4,
+					"amount": 3,
 					"life": 0.35,
 					"speed": [
 						20,
@@ -3235,11 +3265,12 @@
 			]
 		},
 		"hit_fire": {
+			"burst": {"style": "embers", "count": 9},
 			"parts": [
 				{
 					"kind": "particles",
 					"texture": "spark",
-					"amount": 9,
+					"amount": 4,
 					"life": 0.25,
 					"direction": "param",
 					"spread": 65,
@@ -3264,7 +3295,7 @@
 				{
 					"kind": "particles",
 					"texture": "soft",
-					"amount": 5,
+					"amount": 4,
 					"life": 0.35,
 					"speed": [
 						10,
@@ -3300,11 +3331,12 @@
 			]
 		},
 		"hit_ice": {
+			"burst": {"style": "ice", "count": 8, "speed": 0.75},
 			"parts": [
 				{
 					"kind": "particles",
 					"texture": "shard",
-					"amount": 9,
+					"amount": 4,
 					"life": 0.25,
 					"direction": "param",
 					"spread": 65,
@@ -3329,7 +3361,7 @@
 				{
 					"kind": "particles",
 					"texture": "soft",
-					"amount": 5,
+					"amount": 4,
 					"life": 0.35,
 					"speed": [
 						10,
@@ -3365,11 +3397,12 @@
 			]
 		},
 		"hit_lightning": {
+			"burst": {"style": "lightning", "count": 39, "jump_count": 19},
 			"parts": [
 				{
 					"kind": "particles",
 					"texture": "spark",
-					"amount": 9,
+					"amount": 4,
 					"life": 0.25,
 					"direction": "param",
 					"spread": 65,
@@ -3394,7 +3427,7 @@
 				{
 					"kind": "particles",
 					"texture": "soft",
-					"amount": 5,
+					"amount": 3,
 					"life": 0.35,
 					"speed": [
 						10,
@@ -3625,6 +3658,7 @@
 			]
 		},
 		"burn_fire": {
+			"lamp": 64,
 			"type": "status",
 			"color": [
 				1,
@@ -4418,6 +4452,7 @@
 			]
 		},
 		"taunt_shout": {
+			"follow": true,
 			"parts": [
 				{
 					"kind": "ring",
@@ -5262,6 +5297,7 @@
 			}
 		},
 		"dark_cast": {
+			"follow": true,
 			"parts": [
 				{
 					"kind": "spawn",
@@ -5312,6 +5348,7 @@
 			]
 		},
 		"nature_cast": {
+			"follow": true,
 			"parts": [
 				{
 					"kind": "ring",
@@ -5601,6 +5638,7 @@
 			]
 		},
 		"heal_circle": {
+			"burst": {"style": "healing", "count": 24, "spread": 44, "area": true},
 			"parts": [
 				{
 					"kind": "spawn",
@@ -5624,7 +5662,7 @@
 				{
 					"kind": "particles",
 					"texture": "plus",
-					"amount": 22,
+					"amount": 15,
 					"life": 0.9,
 					"speed": [
 						15,
@@ -5649,6 +5687,8 @@
 			]
 		},
 		"renew_burst": {
+			"follow": true,
+			"burst": {"style": "healing", "count": 9},
 			"parts": [
 				{
 					"kind": "ring",
@@ -5667,7 +5707,7 @@
 				{
 					"kind": "particles",
 					"texture": "soft",
-					"amount": 16,
+					"amount": 10,
 					"life": 0.8,
 					"speed": [
 						10,
@@ -5818,6 +5858,7 @@
 			}
 		},
 		"mana_shield_hit": {
+			"burst": {"style": "ward", "count": 12, "spread": 18},
 			"follow": true,
 			"parts": [
 				{
@@ -5836,7 +5877,7 @@
 				{
 					"kind": "particles",
 					"texture": "spark",
-					"amount": 6,
+					"amount": 4,
 					"life": 0.3,
 					"speed": [
 						40,
@@ -6165,6 +6206,7 @@
 			}
 		},
 		"transmute_burst": {
+			"follow": true,
 			"parts": [
 				{
 					"kind": "flash",
@@ -6202,6 +6244,7 @@
 			]
 		},
 		"fire_form_burst": {
+			"follow": true,
 			"parts": [
 				{
 					"kind": "spawn",
@@ -6267,6 +6310,7 @@
 			]
 		},
 		"shadow_burst": {
+			"follow": true,
 			"parts": [
 				{
 					"kind": "particles",
@@ -6304,6 +6348,7 @@
 			]
 		},
 		"nature_burst": {
+			"follow": true,
 			"parts": [
 				{
 					"kind": "particles",
@@ -6341,6 +6386,7 @@
 			]
 		},
 		"feather_burst": {
+			"follow": true,
 			"parts": [
 				{
 					"kind": "particles",
@@ -6411,6 +6457,7 @@
 			]
 		},
 		"resurrect_burst": {
+			"follow": true,
 			"parts": [
 				{
 					"kind": "pillar",

@@ -30,6 +30,31 @@ func _run() -> void:
 	check(relief._door_fronts.z_index > 0, "Parede da entrada atrás dos personagens")
 	var layout: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/world_layout.json"))
 	check(doors.size() == 17 * 8 + 5 * 21 + 13 + 17 and layouts.size() == 17 * 8, "Quantidade incorreta de entradas ou plantas")
+	var sacred := preload("res://scripts/world/sacred_layout.gd")
+	for offset: Vector2i in sacred.SHRINE_SOLIDS:
+		var cell: Vector2i = sacred.KAELOR + offset
+		check(relief._displays.get(cell) == "" and props.get_cell_source_id(cell) >= 0, "Base do santuário em %s" % cell)
+	for target in [Vector2i(407,-81), sacred.NINE + Vector2i.DOWN]:
+		var route: Array = grid.find_path(target + Vector2i(0,4), target, null, true)
+		check(not route.is_empty() and route.back() == target, "Acesso à leitura bloqueado em %s" % target)
+	var temples := 0
+	for b: Dictionary in relief._lots:
+		if b.kind != "temple":
+			continue
+		temples += 1
+		check(b.tex.get_size() == Vector2(b.rect.size * 32), "Planta de templo incorreta em %s" % b.door)
+		for x in 2:
+			var step: Vector2i = b.door + Vector2i(x, 0)
+			var lane := [step + Vector2i.DOWN, step, step + Vector2i.UP]
+			check(grid.find_path(lane[0], lane[2], null, true) == lane, "Templo inacessível em %s" % step)
+			lane.reverse()
+			check(grid.find_path(lane[0], lane[2], null, true) == lane, "Saída bloqueada em %s" % step)
+			check(relief.passage_cells().has(step) and relief.doorway_offset(ground.map_to_local(step)) == Vector2.ZERO,
+				"Degraus fora do eixo em %s" % step)
+		for offset: Vector2i in relief.Sacred.Layout.TEMPLE_SOLIDS:
+			var pos: Vector2i = b.rect.position + offset
+			check(relief._displays.get(pos) == "" and props.get_cell_source_id(pos) >= 0, "Base sem colisão em %s" % pos)
+	check(temples == 5, "Faltam templos")
 	var wings := 0
 	var finishes := {}
 	var counts := {}

@@ -1,4 +1,5 @@
 extends SceneTree
+const Sacred := preload("res://scripts/world/sacred_layout.gd")
 ## Gerador do OVERWORLD (v7 parte 2, Agente G). Determinístico (seed fixa
 ## em data/world_layout.json): rodar de novo com o mesmo layout gera
 ## exatamente o mesmo mapa.
@@ -343,6 +344,7 @@ func _run() -> int:
 	_expand_south()
 	_step("bairro do sul e mobília")
 	_space_trees()
+	_place_sacred_sites()
 	_step("árvores espaçadas")
 	_compute_blend()
 	_place_npcs()
@@ -1687,6 +1689,25 @@ func _decorate() -> void:
 ## nada mais no mundo sai do lugar. Jardins, vilas e acampamentos não contam.
 const TREE_GAP := 2
 const TREES := ["tree_0", "tree_1", "tall_tree_0", "tall_tree_1", "pine_snow_0", "pine_snow_1", "dead_tree", "stump"]
+
+func _place_sacred_sites() -> void:
+	# O pinheiro não deve encobrir o martelo da face sudoeste.
+	var tree := _idx(Sacred.NINE + Vector2i(-2, 1))
+	var west := _idx(Sacred.NINE + Vector2i(-4, 1))
+	if _obj[tree] >= 0 and "tree" in _names[_obj[tree]] and _obj[west] < 0:
+		_obj[west] = _obj[tree]
+		_obj[tree] = -1
+	for offset: Vector2i in Sacred.SHRINE_SOLIDS:
+		var cell := Sacred.KAELOR + offset
+		if not _story_cells.has(cell) and _obj[_idx(cell)] < 0:
+			_obj[_idx(cell)] = _c("crate")
+	for b: Dictionary in _buildings:
+		if b.kind == "temple":
+			# Uma única identificação de porta, com duas células de piso.
+			_ground[_idx(b.door + Vector2i.RIGHT)] = _ground[_idx(b.door)]
+			for offset: Vector2i in Sacred.TEMPLE_SOLIDS:
+				_obj[_idx(b.origin + offset)] = _c("crate")
+	_compute_walk_and_reach()
 
 func _space_trees() -> void:
 	var codes := {}
@@ -3102,14 +3123,17 @@ const USE_WISH := {
 	"carpintaria": ["workbench", "workbench", "wardrobe", "showcase", "table", "chair", "crate", "barrel"],
 	"banco": ["counter", "chest", "chest", "chest", "bookshelf", "lamp", "table", "chair", "plant"],
 	"guilda": ["weapon_rack", "table_long", "bench", "table_long", "bench", "bookshelf", "chest", "chest", "armor_stand", "fireplace", "lamp"],
-	"templo": ["lamp", "lamp", "bookshelf", "chest", "plant", "plant"],
 	"tribunal": ["bookshelf", "bookshelf", "bookshelf", "table", "chair", "chest", "plant", "lamp"],
 	"quartel": ["bed", "bed", "bed", "weapon_rack", "armor_stand", "armor_stand", "table_long", "stool", "stool", "chest"],
 	"masmorra": ["bed", "bed", "bed", "table", "chair", "weapon_rack", "chest", "stool"],
 }
 ## Peças em lugar certo: bancos do templo e do tribunal de frente para quem fala.
 const USE_SET := {
-	"templo": [[4, 1, "table_long", "s"], [2, 5, "bench", "n"], [8, 5, "bench", "n"], [2, 7, "bench", "n"], [8, 7, "bench", "n"]],
+	"templo": [
+		[2, 5, "bench", "n"], [8, 5, "bench", "n"], [2, 7, "bench", "n"], [8, 7, "bench", "n"],
+		[1, 1, "plant", "s"], [2, 1, "chest", "s"], [4, 1, "lamp", "s"],
+		[7, 1, "lamp", "s"], [8, 1, "bookshelf", "s"],
+	],
 	"tribunal": [[4, 3, "table_long", "s"], [2, 6, "bench", "n"], [5, 7, "bench", "n"], [2, 7, "bench", "n"]],
 }
 ## Jeitos de morar. Cada casa de um lugar recebe um diferente da vizinha.
@@ -3279,6 +3303,13 @@ func _furnish_house(b: Dictionary, clerks: Dictionary, style: String, index: int
 		if FURNITURE[e[2]][2]:
 			_groups.append(cells)
 		_add_furniture(cell, e[2], style, e[3])
+	if use == "templo":
+		# Em Altarrubra o vaso fica entre as fileiras, na lateral oeste.
+		if place == "altarrubra":
+			_add_furniture(b.origin + Vector2i(1,6), "plant", style, "e")
+		else:
+			_add_furniture(b.origin + Vector2i(10,1), "plant", style, "s")
+		return
 	if USE_WISH.has(use):
 		wish = USE_WISH[use]
 	else:

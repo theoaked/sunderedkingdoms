@@ -44,7 +44,8 @@ mostra tudo. `/` busca pelo nome e `Y` ou `F` filtra por skill.
 
 Uns 60 talentos pequenos e notáveis dependem dos [estados e reações](combate.md#estados-e-reações), ao menos três por
 origem. Eles dão dano em quem está queimando, gelado, molhado, envenenado, sangrando, marcado ou lento, ou devolvem vida,
-barreira, mana, vigor ou velocidade quando você causa uma reação. Misturar duas origens vale mais que repetir um
+barreira, mana, vigor ou velocidade quando você causa uma reação. A própria origem sempre tem como causar o estado que
+esses talentos pedem. Misturar duas origens vale mais que repetir um
 elemento só.
 
 ## Pedras-chave
@@ -162,22 +163,38 @@ Cada origem inspira uma área instantânea e um efeito que permanece no chão:
 
 | Inspirada em | Área instantânea | Efeito que permanece |
 |---|---|---|
-| Guerreiro | **Vendaval de Aço**: uma cutilada larga varre um leque à frente e faz sangrar por 4 s. | **Ciranda de Lâminas**: espadas giram ao seu redor por 6 s e acompanham seus passos, cortando quem chegar perto. |
+| Guerreiro | **Vendaval de Aço**: uma cutilada larga varre um leque à frente e faz sangrar por 4 s. | **Ciranda de Lâminas**: espadas giram ao seu redor por 6 s e acompanham seus passos, cortando quem chegar perto e fazendo sangrar por 3 s. |
 | Cavaleiro | **Marcha de Ferro**: uma onda de choque avança em linha reta. Soma 70% da defesa ao dano e atordoa por 1 s. | **Campo de Escudos**: finca escudos ao redor por 8 s. Inimigos dentro ficam 40% mais lentos; você sofre 12% menos dano enquanto pisar no campo. |
-| Paladino | **Martelos da Alvorada**: cinco martelos de luz caem na área mirada. Cada impacto causa 50% mais dano a mortos-vivos. | **Pilar Solar**: um pilar de luz queima a área mirada por 7 s e cura aliados dentro dele. |
+| Paladino | **Martelos da Alvorada**: cinco martelos de luz caem na área mirada. Cada impacto causa 50% mais dano a mortos-vivos. | **Pilar Solar**: um pilar estreito de luz queima a área mirada por 6 s e cura aliados dentro dele. No fim ele explode. |
 | Bárbaro | **Fenda da Fúria**: o machado racha o chão em uma linha à frente. Os atingidos ficam 50% mais lentos por 3 s. | **Chão em Fúria**: o solo ao redor treme por 6 s, fere e reduz a velocidade dos inimigos em 35%. |
 | Monge | **Onda de Ki**: duas ondas partem do monge em todas as direções. Cada uma causa 75% do dano do Soco. | **Mandala dos Punhos**: desenha uma mandala por 7 s. Punhos de ki golpeiam os inimigos dentro dela e você recupera 2 de stamina por pulso. |
 | Arqueiro | **Flecha Estilhaçante**: a flecha explode no ponto mirado e espalha farpas que sangram por 4 s. | **Campo Incendiado**: flechas em chamas cobrem a área mirada. O fogo permanece por 6 s e queima quem entrar. |
 | Ladrão | **Bomba de Estilhaços**: arremessa uma bomba que explode na mira e atordoa por 0,8 s. | **Nuvem Tóxica**: quebra um frasco na mira. A nuvem dura 7 s, envenena e reduz a velocidade em 30%. |
 | Assassino | **Leque de Adagas**: lança adagas em todas as direções. Causa 60% a mais em emboscadas ou contra vítimas lentas. | **Véu da Meia-Noite**: cobre a área mirada de sombras por 6 s. Fere, reduz a velocidade em 40% e abre a guarda para golpes pelas costas. |
-| Mago | **Onda Flamejante**: um leque de fogo avança à frente e deixa os inimigos queimando por 3 s. | **Mar de Chamas**: incendeia a área mirada por 7 s. Quem pisa nas chamas continua queimando por 2 s. |
-| Mago de Batalha | — | **Órbita Rúnica**: runas giram ao seu redor por 7 s, seguem seus passos e ferem inimigos próximos. |
+| Mago | **Onda Flamejante**: um leque de fogo avança à frente e deixa os inimigos queimando por 3 s. | **Mar de Chamas**: incendeia a área mirada por 7 s. O fogo nasce pequeno e se espalha. Quem pisa nas chamas continua queimando por 2 s. |
+| Mago de Batalha | — | **Órbita Rúnica**: runas giram ao seu redor por 7 s, seguem seus passos e ferem inimigos próximos. No fim, oito delas disparam para todos os lados. |
 | Feiticeiro | **Chuva de Estrelas**: sete fragmentos caem na área mirada. Cada um explode em um pequeno raio. | **Tempestade Estática**: uma tempestade permanece na mira por 8 s. A cada pulso, raios atingem até três inimigos. |
 | Necromante | **Maré de Ossos**: ossos irrompem em duas ondas ao redor. Os atingidos ficam 40% mais lentos por 2 s, e a segunda onda faz sangrar por 4 s. | **Covas Famintas**: mãos mortas brotam na mira por 8 s, seguram os inimigos (60% mais lentos) e drenam 10% do dano. |
 | Bruxo | **Chuva de Enxofre**: cinco brasas profanas caem na área mirada e queimam por 3 s. | **Poça de Corrupção**: uma poça se espalha na mira por 8 s. O dano cresce 10% a cada pulso. |
-| Druida | **Erupção de Espinhos**: espinhos rompem o solo ao redor do druida e fazem sangrar por 4 s. | **Bosque de Espinheiros**: um espinheiro cresce na mira por 9 s. Fere, reduz a velocidade em 45% e cura aliados dentro dele. |
+| Druida | **Erupção de Espinhos**: espinhos rompem o solo ao redor do druida, fazem sangrar e envenenam por 4 s. | **Bosque de Espinheiros**: um espinheiro cresce na mira por 9 s. Fere, reduz a velocidade em 45% e cura aliados dentro dele. |
 | Xamã | **Pisada do Trovão**: o chão ressoa ao redor do xamã. Fere e atordoa por 0,9 s. | **Tornado Ancestral**: um tornado nasce na mira e persegue inimigos por 7 s, ferindo tudo o que tocar. |
 | Curandeiro | **Onda Radiante**: uma onda de luz fere inimigos e cura todos os aliados ao redor. | **Jardim de Luz**: flores de luz cobrem a área mirada por 9 s. Ferem inimigos e curam aliados a cada pulso. |
+
+## Formas do Druida
+
+Cada forma muda o corpo e o jeito de lutar. Nenhuma ataca sozinha: o poder vem do que você faz ou sofre.
+
+| Forma | Poder |
+|---|---|
+| Javali | Depois de 3 passos sem parar, o próximo golpe básico corpo a corpo causa 60% mais dano e atordoa por 0,8 s |
+| Chacal | A cada 4 s, o golpe básico corpo a corpo salta até um inimigo a até 3 passos e causa 40% mais dano |
+| Escorpião | Metade dos acertos envenena por 4 s |
+| Raiz Ancestral | Ao surgir, e quando apanha de perto, prende os inimigos próximos por 1,5 s, no máximo a cada 5 s |
+
+## Passivas de área e de aura
+
+**Força das auras** aumenta gritos, auras e escudos em grupo, incluindo Aura Protetora, Muralha de Escudo e Escudo Divino.
+A redução de dano total para em 60%.
 
 Passivas de área valem para **todas** as habilidades em área do personagem:
 
@@ -218,8 +235,8 @@ ataque padrão, na aba Talentos; clique nele para trocar.
 
 ## Magias que não vêm da roda
 
-Todos conhecem **Cura** (18 de mana, +30 de vida), **Projétil Mágico** (15 de mana, 18
-de dano) e **Disparo** (22 de vigor, 25 de dano + 1,5 vez o do arco, recarga de 5 s). O Disparo é o tiro pesado do arco:
+Todos conhecem **Cura** (18 de mana, +30 de vida), **Projétil Mágico** (15 de mana, 20
+de dano, 0,35 s de conjuração; faz curva atrás do inimigo à frente dele) e **Disparo** (22 de vigor, 25 de dano + 1,5 vez o do arco, recarga de 5 s). O Disparo é o tiro pesado do arco:
 puxa a corda por 0,8 s, a 20% do passo, e atravessa todos os inimigos em linha. Outras magias vêm de equipamento, como os
 focos e dois anéis, e só valem enquanto a peça estiver equipada: veja
 [Focos mágicos](equipamento.md#mãos-e-peso).

@@ -1,9 +1,12 @@
 extends Node2D
 ## Um selo permanece no mapa no qual foi conjurado. Cada pulso consulta as
 ## criaturas ainda dentro do círculo, inclusive aliados recém-invocados.
-## `opening` multiplica o dano do primeiro pulso.
+## `opening` multiplica o dano do primeiro pulso. Com `element`, cada pulso
+## deixa o estado dele; `wets` molha quem estiver dentro.
 
+const Stain := preload("res://scripts/vfx/ground_stain.gd")
 const U := preload("res://scripts/abilities/arcane_util.gd")
+const States := preload("res://scripts/combat/states.gd")
 const INTERVAL := 0.85
 
 var source: Node2D
@@ -17,6 +20,7 @@ var radius: float
 var tint: Color
 var serial: int
 var _light: Node2D
+var _stain: Node2D
 
 static func cast(caster: Node2D, definition: Dictionary, attributes: Stats, _dir: Vector2, target: Vector2) -> void:
 	var seal := new()
@@ -29,12 +33,19 @@ static func cast(caster: Node2D, definition: Dictionary, attributes: Stats, _dir
 	seal.interval = float(definition.get("interval", INTERVAL))
 	seal.tint = U.color_of(definition.color)
 	seal.z_index = -1
+	seal._stain = Stain.under(seal, "runes")
 	U.world_parent(caster.get_tree()).add_child(seal)
 	seal.global_position = caster.global_position
 	if not definition.get("centered", false):
 		seal.global_position += (target - caster.global_position).limit_length(float(definition.range))
 	seal._light = DayLight.add_light(seal, Vector2.ZERO, seal.radius * 1.5, seal.tint * .45)
+	# Brasa no chão clareia também de dia.
+	if VFX.spell_vfx(definition, "cast") == "fire_cast":
+		VFX.moment_light().add(seal.global_position, seal.radius * 1.5, seal.tint, .4, 0.0, seal._glow)
 	seal._pulse()
+
+func _glow() -> float:
+	return clampf(1.0 - clock / interval, 0.0, 1.0) if remaining <= 0 else 1.0
 
 func _process(delta: float) -> void:
 	if not is_instance_valid(source) or not is_instance_valid(stats) or stats.is_dead or serial != VFX.map_serial():
@@ -65,10 +76,17 @@ func _pulse() -> void:
 	var base := float(spell.damage) + U.magic_power(source) * float(spell.gear_scale)
 	base += stats.get_total_defense() * float(spell.get("defense_scale", 0.0))
 	var drained := 0
+	var element := String(spell.get("element", ""))
+	if element in ["fire", "ice", "lightning"]:
+		States.strike_ground(source, element, roundi(base), global_position, radius)
 	for enemy in U.enemies_near(get_tree(), global_position, radius):
 		var dmg := roundi(stats.compute_damage(roundi(base), "magic", true, spell.skill) * (float(spell.get("opening", 1.0)) if first else 1.0))
 		VFX.mark_hit_crit(enemy, stats.last_hit_crit)
-		drained += U.hit(source, enemy, dmg, "", false)
+		var dealt := U.hit(source, enemy, dmg, element, false)
+		drained += dealt
+		States.after(source, enemy, dealt, element, false)
+		if spell.get("wets", false) and is_instance_valid(enemy):
+			States.apply(enemy, "wet", States.WET_TIME)
 		if spell.has("slow") and is_instance_valid(enemy) and enemy.has_method("apply_slow"):
 			enemy.apply_slow(float(spell.slow), interval + .3)
 	if drained > 0 and spell.has("drain"):
@@ -83,12 +101,10 @@ func _draw() -> void:
 		var p := Vector2.from_angle(a) * radius * (.38 + .46 * t)
 		draw_line(p,p+Vector2.UP*(2+5*t),Color(tint.lightened(.5),fade*sin(t*PI)),1.4)
 	var edge := Color(tint, (.52 + .4 * (1.0 - t)) * fade)
-	draw_circle(Vector2.ZERO, radius, Color(tint, (.07 + .12 * (1.0 - t)) * fade))
-	draw_arc(Vector2.ZERO, radius * t, 0, TAU, 36, Color(tint, (1.0 - t) * .8), 2)
+	_stain.paint(radius, Color(tint, (.36 + .26 * (1.0 - t)) * fade))
 	for i in 8:
 		var a := i * TAU / 8
 		var d := Vector2.from_angle(a)
-		draw_arc(Vector2.ZERO, radius, a + .08, a + TAU / 8 - .08, 8, edge, 2)
 		var p := d * radius
 		var side := d.orthogonal() * 3
 		draw_colored_polygon(PackedVector2Array([p + d * 4, p + side, p - d * 8, p - side]), edge)

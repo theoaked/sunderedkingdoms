@@ -27,6 +27,7 @@
      (`assets/sprites/fx/<fx>.png`) em vez de `fx/<spell_id>.png`.
    - `"slow": { "factor": 0.5, "duration": 2.5 }` — deixa o alvo mais lento
      (0.5 = metade da velocidade) por N segundos.
+   - `"homing": 220` — vira até N graus por segundo atrás do inimigo à frente (`Projectile._seek`).
    - `"bonus_vs": { "skeleton": 2.0 }` — multiplica o dano contra esses `mob_id`.
 
    **Cura própria** (`self_heal`):
@@ -213,7 +214,8 @@ copie um parecido (ex.: `arcane_impact`) e mude o nome e as cores:
   `"param"` = direção da mira, ou `[x,y]`), `gravity`, `scale`, `color`,
   `color_end`, `additive`, `emission` `point/circle/ring/rect`…), `ring`
   (anel que cresce: `radius` ou `radius_mult` × raio da magia, `from`,
-  `width`, `fill`, `ellipse`), `sigil` (círculo mágico girando), `shake`
+  `width`, `fill`, `ellipse`; com `radius_mult` e `width` de 2 ou mais vira uma
+  onda de choque sem contorno), `sigil` (círculo mágico girando), `shake`
   (`strength` em px, `time`) e `spawn` (`id` de outro efeito, `offset`).
   Os demais (`cracks`, `swirl`, `crystals`, `pillar`, `shadow`, `faller`)
   estão descritos no `_doc` do topo do arquivo.
@@ -338,12 +340,14 @@ arquivos à mão: a próxima geração desfaz a mudança.
   `scatter` (`count`, `hit_radius`). `at_aim: true` leva o centro à mira.
 - `zone(...)` usa `scripts/abilities/ground_zone.gd`: `duration`, `every`
   (segundos entre pulsos) e, se quiser, `follow`, `seek`, `targets`, `slow`,
-  `dot`, `heal`, `drain`, `guard`, `restore` e `ramp`. O topo de cada script
+  `dot`, `heal`, `drain`, `guard`, `restore`, `ramp`, `spread` (`[fração inicial, final]` do raio) e `finale`
+  (`kind` `blast` ou `shards`, ao acabar o tempo). O topo de cada script
   explica os campos.
 - `theme` escolhe o desenho. Os 16 temas são funções de
   `tools/build_area_art.py`, que gera o atlas `assets/vfx/area_props.png` e os
   ícones. Tema novo: acrescente a função, o nome em `THEMES` **no fim** e o
-  mesmo nome em `scripts/abilities/area_art.gd`.
+  mesmo nome em `scripts/abilities/area_art.gd`. A forma da borda no chão fica em
+  `EDGES`, de `scripts/vfx/ground_stain.gd`.
 - Ponha o id em `GameAudio.SPELLS` para escolher o som.
 
 Magias suas em outro JSON também podem usar esses scripts. Uma magia com

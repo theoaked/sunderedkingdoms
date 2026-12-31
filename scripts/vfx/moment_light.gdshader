@@ -4,8 +4,8 @@ render_mode unshaded;
 // Um retângulo só para todas as luzes (scripts/vfx/moment_light.gd).
 
 uniform sampler2D screen : hint_screen_texture, filter_nearest;
-uniform vec3 spots[6];  // x, y (px do mundo, a partir do canto da tela), raio
-uniform vec4 inks[6];   // cor, força
+uniform vec3 spots[16];  // x, y (px do mundo, a partir do canto da tela), raio
+uniform vec4 inks[16];   // cor, força
 uniform int count = 0;
 varying vec2 spot;
 

@@ -98,25 +98,26 @@ CLASSES = [
 IDS = [c[0] for c in CLASSES]
 
 ## Passivas que reagem a estados (scripts/combat/states.gd): o que cada uma faz
-## no lugar do número antigo. Quatro por classe.
-B, C, W, P, D, M = ("vs_%s_pct" % s for s in ("burning", "cold", "wet", "poisoned", "bleeding", "marked"))
+## no lugar do número antigo. Só entra o que a própria classe consegue causar;
+## o que ficou de fora guarda o bônus direto que já tinha.
+B, C, W, P, D, M, S = ("vs_%s_pct" % s for s in ("burning", "cold", "wet", "poisoned", "bleeding", "marked", "slowed"))
 REACTIVE = {
-    "warrior": {"Mão Firme": {D: .07}, "Brecha na Guarda": {C: .07}, "Ritmo de Batalha": {"react_stamina_pct": .06}, "Senhor da Guerra": {"melee_damage_pct": .03, "react_power_pct": .2}},
-    "knight": {"Placas Pesadas": {C: .07}, "Contrapeso": {W: .07}, "Inabalável": {"react_barrier_pct": .03}, "Presença Imponente": {"taunt_duration": 3, "taunt_weaken_pct": .12, "react_barrier_pct": .05}},
-    "paladin": {"Justo": {B: .07}, "Radiância": {C: .07}, "Misericórdia": {"react_heal_pct": .02}, "Portador da Luz": {"heal_power": .05, "react_heal_pct": .035}},
-    "healer": {"Pureza": {"react_mana_pct": .04}, "Lança de Luz": {"vs_slowed_pct": .07}, "Bênção": {"react_heal_pct": .02}, "Farol da Luz": {"heal_power": .05, "react_barrier_pct": .05}},
+    "warrior": {"Mão Firme": {D: .07}, "Brecha na Guarda": {S: .07}, "Ritmo de Batalha": {"react_stamina_pct": .06}, "Senhor da Guerra": {"melee_damage_pct": .03, "react_power_pct": .2}},
+    "knight": {"Contrapeso": {S: .07}, "Inabalável": {"react_barrier_pct": .03}, "Presença Imponente": {"taunt_duration": 3, "taunt_weaken_pct": .12, "react_barrier_pct": .05}},
+    "paladin": {"Radiância": {S: .07}},
+    "healer": {"Lança de Luz": {S: .07}},
     "shaman": {"Nuvem de Trovão": {W: .07}, "Campo Estático": {"react_power_pct": .1}, "Seiva": {"react_mana_pct": .04}, "Andarilho Espiritual": {W: .08, "react_speed_pct": .15}},
     "druid": {"Feroz": {D: .07}, "Garras": {P: .07}, "Rebrota": {"react_heal_pct": .02}, "Coração Selvagem": {"max_hp": 15, "state_duration_pct": .25}},
     "necromancer": {"Ossuário": {D: .07}, "Essência Vital": {"react_heal_pct": .02}, "Saber do Lich": {D: .07}, "Colheita de Almas": {"magic_damage_pct": .03, "react_mana_pct": .08}},
-    "warlock": {"Malícia": {M: .07}, "Peso da Maldição": {"state_duration_pct": .12}, "Olhar do Vazio": {B: .07}, "Devorador de Almas": {D: .08, "react_heal_pct": .03}},
+    "warlock": {"Malícia": {M: .07}, "Peso da Maldição": {"state_duration_pct": .12}, "Olhar do Vazio": {B: .07}, "Devorador de Almas": {M: .08, "react_heal_pct": .03}},
     "sorcerer": {"Centelhas": {W: .07}, "Couraça de Estilhaços": {"react_barrier_pct": .03}, "Ruína": {B: .07}, "Senhor do Caos": {"magic_damage_pct": .03, "react_power_pct": .2}},
     "mage": {"Frio Cortante": {C: .07}, "Piromania": {B: .07}, "Refração": {"react_mana_pct": .04}, "Mente Astral": {"max_mana": 15, "react_power_pct": .2}},
-    "battlemage": {"Lâmina Carregada": {W: .07}, "Escudo Arcano": {"react_barrier_pct": .03}, "Foco de Batalha": {B: .07}, "Metal Vivo": {"defense": 2, "react_barrier_pct": .05}},
-    "assassin": {"Flanco Exposto": {M: .07}, "Golpe Vital": {D: .07}, "Cortes Fundos": {"state_duration_pct": .12}, "Lâmina da Noite": {P: .08, "react_speed_pct": .15}},
+    "battlemage": {"Escudo Arcano": {"react_barrier_pct": .03}, "Foco de Batalha": {B: .07}, "Metal Vivo": {"defense": 2, "react_barrier_pct": .05}},
+    "assassin": {"Flanco Exposto": {M: .07}, "Golpe Vital": {D: .07}, "Cortes Fundos": {"state_duration_pct": .12}, "Lâmina da Noite": {M: .08, "react_speed_pct": .15}},
     "thief": {"Esperteza de Rua": {P: .07}, "Passo Fantasma": {"react_speed_pct": .1}, "Truques Sujos": {"state_duration_pct": .12}, "Fantasma": {P: .08, "react_stamina_pct": .1}},
     "archer": {"Mira Firme": {C: .07}, "Olho de Águia": {"far_mark_time": 3, M: .03}, "Patrulheiro": {"react_stamina_pct": .06}, "Saraivada": {"rain_waves": 1, "multishot_extra": 1, B: .08}},
-    "monk": {"Mãos Rápidas": {W: .07}, "Golpe do Tigre": {C: .07}, "Respiração": {"react_heal_pct": .02}, "Iluminação": {"react_stamina_pct": .1, "react_speed_pct": .15}},
-    "barbarian": {"Talho Largo": {D: .07}, "Carnificina": {C: .07}, "Endurecido": {"react_barrier_pct": .03}, "Titã": {"max_hp": 20, "react_power_pct": .2}},
+    "monk": {"Mãos Rápidas": {S: .07}, "Respiração": {"react_heal_pct": .02}, "Iluminação": {"react_stamina_pct": .1, "react_speed_pct": .15}},
+    "barbarian": {"Talho Largo": {D: .07}, "Carnificina": {S: .07}, "Endurecido": {"react_barrier_pct": .03}, "Titã": {"max_hp": 20, "react_power_pct": .2}},
 }
 
 # ------------------------------------------------------------------ anel 2: fronteiras
@@ -733,6 +734,36 @@ for tree, names in REACTIVE.items():
     missing = [n for n in names if not any(o["n"] == n and tree in o["o"] and any(k.startswith(("vs_", "react_", "state_")) for k in o.get("e", {})) for o in nodes.values())]
     if missing:
         problems.append("reação sem nó: %s %s" % (tree, missing))
+
+
+def causes(o, out):
+    """Estados que uma técnica (ou talento) deixa no inimigo."""
+    if isinstance(o, list):
+        for v in o:
+            causes(v, out)
+    elif isinstance(o, dict):
+        kind = {"fire": B, "ice": C, "water": W, "poison": P, "blood": D}.get(o.get("element"))
+        out |= {kind} if kind else set()
+        out |= {key for mark, key in (("bleed", D), ("poison", P), ("venom", P), ("wets", W), ("slow", S), ("stun", S), ("curse", M),
+                                      ("bleed_chance", D), ("far_mark_time", M)) if o.get(mark)}
+        if o.get("kind") == "slow":
+            out.add(S)
+        if o.get("element") == "shadow" and "dps" in o:
+            out.add(M)
+        for k, v in o.items():
+            if k not in ("vfx", "tint", "color"):
+                causes(v, out)
+    return out
+
+
+# Um talento contra um estado só serve se a própria classe causa esse estado.
+for tree in IDS:
+    own = [n for n in nodes.values() if tree in n["o"]]
+    able = set().union(*(causes([SPELLS.get(n.get("s"), {}), n.get("e", {})], set()) for n in own))
+    for n in own:
+        for key in n.get("e", {}):
+            if key.startswith("vs_") and key not in able:
+                problems.append("a classe não causa isso: %s / %s (%s)" % (tree, n["n"], key))
 if len(chain) != 4 or abs(sum(chain.values()) - 1) > 1e-6:
     problems.append("Corrente de Raios: %s" % chain)
 if set(KEYS) != {n["n"] for n in nodes.values() if n["k"] == "keystone"}:

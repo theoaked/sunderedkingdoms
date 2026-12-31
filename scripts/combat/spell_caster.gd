@@ -766,6 +766,7 @@ func _cast_projectile(spell: Dictionary, owner_node: Node, stats: Stats, directi
 			proj.slow_factor = float(slow.get("factor", 1.0))
 			proj.slow_duration = float(slow.get("duration", 0.0))
 		proj.pierce = spell.get("pierce", false)
+		proj.homing = deg_to_rad(float(spell.get("homing", 0.0)))
 		proj.bonus_vs = spell.get("bonus_vs", {})
 		proj.impact_sound = String(spell.get("impact_sound", ""))
 		proj.info = States.spell_hit(spell)
@@ -816,7 +817,7 @@ func _cast_area(spell: Dictionary, owner_node: Node, stats: Stats, direction: Ve
 	else:
 		_apply_area_damage(spell, owner_node, stats, origin, radius)
 	# Visual da área: efeito do campo `vfx.area`; sem ele, o anel simples.
-	if VFX.spawn(VFX.spell_vfx(spell, "area"), origin, {"radius": radius, "dir": direction}) != null:
+	if VFX.spawn(VFX.spell_vfx(spell, "area"), origin, {"radius": radius, "dir": direction, "target": null if spell.get("at_aim", false) else owner_node}) != null:
 		return
 	var color_arr: Array = spell.get("color", [1.0, 1.0, 1.0])
 	var fx := AreaFX.new()
@@ -875,6 +876,8 @@ func _cast_buff(spell: Dictionary, owner_node: Node, stats: Stats) -> void:
 	var buff: Dictionary = spell.get("buff", {}).duplicate()
 	var duration := float(buff.get("duration", 5.0))
 	buff.erase("duration")
+	if spell.has("party_radius"):
+		buff = Shout.boost(buff, stats.get_mod("aura_power_pct"))
 	stats.add_timed_modifier(buff, duration)
 	# `barrier_hp`: uma barreira do tamanho de parte da vida máxima.
 	if spell.has("barrier_hp"):

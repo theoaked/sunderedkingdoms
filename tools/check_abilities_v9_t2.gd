@@ -595,8 +595,15 @@ func _check_damage_abilities() -> void:
 	_lock(a)
 	await _wait(2)
 	var h := [_hp(a), _hp(b), _hp(c)]
+	var existing := get_nodes_in_group("vfx")
 	_cast("chain_lightning")
 	await _wait(2)
+	var counts := []
+	for fx in get_nodes_in_group("vfx"):
+		if not existing.has(fx) and fx.get("effect_id") == "hit_lightning":
+			counts.append(fx._burst._life.size())
+	_check(counts == [39, 19, 19], "Limalhas no impacto e nos dois saltos: %s" % [counts])
+	_check(not b.has_meta("_vfx_chain_jump") and not c.has_meta("_vfx_chain_jump"), "Saltos não marcam o próximo golpe")
 	_check(_hp(a) < h[0] and _hp(b) < h[1] and _hp(c) < h[2], "Corrente de Raios salta por 3 inimigos")
 	h = [_hp(a), _hp(b), _hp(c)]
 	_cast("cataclysm")

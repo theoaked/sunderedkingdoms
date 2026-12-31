@@ -33,6 +33,7 @@ func _check_maps() -> void:
 	camera.make_current()
 	var Art := load("res://scripts/world/architecture.gd")
 	var ids: Array = Art.MATERIALS.slice(5)
+	check(Art.STATUES.get_size() == Vector2(8, Art.MATERIALS.size()) * 64, "Atlas dos Oito")
 	for key in ["wall_end", "gate_e", "gate_s", "merlon"]:
 		check(Art.ITEMS.has(key) and Art.Relics.texture(key) == null, "Peça da muralha trocada por objeto: " + key)
 	check(Art.PROPS.get_size() == Vector2(Art.ITEMS.size(),Art.MATERIALS.size()) * 64, "Dimensões da mobília")

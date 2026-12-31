@@ -110,7 +110,7 @@
 	},
 	"axe_storm": {
 		"name": "Chuva de Aço",
-		"description": "Dois golpes frontais em rápida sucessão. Causam o dobro de dano abaixo de 35% de vida.",
+		"description": "Dois golpes frontais em rápida sucessão. Fazem sangrar por 4 s e causam o dobro de dano abaixo de 35% de vida.",
 		"type": "ability",
 		"skill": "heavy",
 		"skill_track": "melee",
@@ -126,7 +126,11 @@
 			"threshold": 0.35,
 			"mult": 2
 		},
-		"script": "res://scripts/abilities/strike.gd"
+		"script": "res://scripts/abilities/strike.gd",
+		"bleed": {
+			"dps": 4,
+			"duration": 4
+		}
 	},
 	"rupture_ground": {
 		"name": "Terra Rasgada",
@@ -220,7 +224,7 @@
 	},
 	"snow_hunter": {
 		"name": "Lobo da Neve",
-		"description": "Chama um lobo veloz para perseguir presas por 40 s. Escala com Arquearia.",
+		"description": "Chama um lobo veloz para perseguir presas por 40 s. As mordidas deixam o alvo gelado. Escala com Arquearia.",
 		"type": "ability",
 		"skill": "archery",
 		"skill_track": "magic",
@@ -242,7 +246,8 @@
 				1,
 				1
 			],
-			"attack_cooldown": 0.86
+			"attack_cooldown": 0.86,
+			"element": "ice"
 		},
 		"color": [
 			0.49,
@@ -396,7 +401,7 @@
 	},
 	"runic_forge": {
 		"name": "Forja Rúnica",
-		"description": "Cria um anel sob seus pés. Três pulsos somam 40% da defesa ao dano de cada impacto.",
+		"description": "Cria um anel de brasas sob seus pés. Três pulsos de fogo somam 40% da defesa ao dano de cada impacto e deixam o alvo queimando.",
 		"type": "ability",
 		"skill": "elemental",
 		"skill_track": "magic",
@@ -405,12 +410,12 @@
 		"cooldown": 9,
 		"damage": 10,
 		"color": [
-			0.75,
-			0.44,
-			1
+			1,
+			0.55,
+			0.3
 		],
 		"vfx": {
-			"cast": "arcane_cast"
+			"cast": "fire_cast"
 		},
 		"pulses": 3,
 		"radius": 74,
@@ -418,7 +423,8 @@
 		"range": 204,
 		"centered": true,
 		"defense_scale": 0.4,
-		"script": "res://scripts/abilities/sigil.gd"
+		"script": "res://scripts/abilities/sigil.gd",
+		"element": "fire"
 	},
 	"forge_guard": {
 		"name": "Sentinela",
@@ -620,7 +626,7 @@
 	},
 	"pact_hound": {
 		"name": "Cão do Pacto",
-		"description": "Traz um caçador infernal de ataques rápidos por 32 s.",
+		"description": "Traz um caçador infernal de ataques rápidos por 32 s. As mordidas deixam o alvo queimando.",
 		"type": "ability",
 		"skill": "shadow",
 		"skill_track": "magic",
@@ -642,7 +648,8 @@
 				0.76,
 				1
 			],
-			"attack_cooldown": 0.87
+			"attack_cooldown": 0.87,
+			"element": "fire"
 		},
 		"color": [
 			1,
@@ -682,7 +689,7 @@
 	},
 	"root_circle": {
 		"name": "Raízes",
-		"description": "Raízes na área mirada atingem três vezes e reduzem a velocidade em 80%.",
+		"description": "Raízes encharcadas na área mirada atingem três vezes, molham e reduzem a velocidade em 80%.",
 		"type": "ability",
 		"skill": "nature",
 		"skill_track": "magic",
@@ -703,7 +710,8 @@
 		"gear_scale": 0.28,
 		"range": 204,
 		"slow": 0.2,
-		"script": "res://scripts/abilities/sigil.gd"
+		"script": "res://scripts/abilities/sigil.gd",
+		"wets": true
 	},
 	"life_tree": {
 		"name": "Árvore Vital",

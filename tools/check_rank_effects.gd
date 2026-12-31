@@ -210,6 +210,9 @@ func _swing(foe: Node2D) -> int:
 
 ## Dispara `spell` pela barra ou como ataque padrão e espera o projétil.
 func _shoot(foe: Node2D, spell: String, skill := true) -> int:
+	# A flecha pesada atravessa e ainda voa quando o alvo seguinte aparece.
+	for shot in get_nodes_in_group("projectile"):
+		shot.free()
 	_aim(foe)
 	var hp := _hp(foe)
 	caster._cast_spell(spell, skill)

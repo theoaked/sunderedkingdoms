@@ -42,7 +42,13 @@ static func cast(caster: Node, spell: Dictionary, stats: Node, _dir: Vector2, ta
 			var jumps := int(c.get("jumps", 3)) + int(stats.call("get_mod", "chain_jumps"))
 			for i in jumps + 1:
 				U.bolt(prev, cur.global_position, col)
+				var jump := i > 0 and el == "lightning"
+				if jump:
+					cur.set_meta("_vfx_chain_jump", true)
 				U.hit(caster, cur, maxi(1, int(round(U.magic_damage(caster, stats, spell, base) * mult))), el)
+				# A barreira pode absorver tudo e impedir o sinal de dano.
+				if jump and is_instance_valid(cur):
+					cur.remove_meta("_vfx_chain_jump")
 				hit.append(cur)
 				prev = cur.global_position
 				mult *= float(c.get("falloff", 0.85))

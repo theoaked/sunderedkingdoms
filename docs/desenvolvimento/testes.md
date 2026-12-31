@@ -63,6 +63,9 @@ Rode as da área que você mudou. Antes de dar uma rodada por terminada, acresce
 | `check_states` | Seis estados, seis reações, famílias e talentos ligados a eles |
 | `check_ground` | Gelo, poça e choque no chão, nuvem que explode, áreas de fogo nos arbustos |
 | `check_cast` | Conjuração da Faísca do Vento, corda puxada da Flecha Simples e do Disparo, corrida de quem é atingido de longe, sangramento da Maré de Ossos |
+| `check_wheel_fit` | Auras com talentos, estados que cada técnica causa, Projétil Mágico que persegue, poderes das formas do Druida e fins de área |
+| `check_fire_light` | Fogo que ilumina até a última brasa, efeitos de conjuração que acompanham quem lança |
+| `check_ground_stain` | Áreas no chão sem contorno, do tamanho do raio e debaixo dos personagens. Em janela, mede a mancha desenhada |
 | `check_progress` | Curva de níveis, garantia de lendário em mil sorteios e revelação |
 | `check_v9_integration` | Cinco personagens jogando de verdade, com qualquer erro de script contando como falha |
 

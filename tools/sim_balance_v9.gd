@@ -367,6 +367,8 @@ func _area_damage(st: Node, sp: Dictionary, atk: int, mp: int) -> float:
 	if sp.get("zone", false):
 		var n := int(ceil(float(sp.duration) / float(sp.every) - 0.001))
 		var hits := float(n) + float(sp.get("ramp", 0.0)) * n * (n - 1) / 2.0
+		if sp.has("finale"):
+			hits += float(sp.finale.mult)
 		# Queimadura renovada a cada pulso: vale o tempo da zona + a sobra.
 		if sp.has("dot"):
 			extra = float(sp.dot.dps) * (float(sp.duration) + float(sp.dot.duration)) * pw

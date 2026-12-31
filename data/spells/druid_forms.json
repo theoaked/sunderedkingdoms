@@ -37,7 +37,7 @@
 		"cooldown": 29,
 		"skill_track": "magic",
 		"color": [0.84, 0.71, 0.56],
-		"description": "O javali recebe 20% menos dano e causa 30% mais dano corpo a corpo. Move-se 10% mais devagar. Dura 18 s.",
+		"description": "O javali recebe 20% menos dano e causa 30% mais dano corpo a corpo. Move-se 10% mais devagar. Depois de 3 passos sem parar, o próximo golpe básico corpo a corpo é uma investida: 60% mais dano e atordoa por 0,8 s. Dura 18 s.",
 		"form": {
 			"id": "boar",
 			"name": "Forma de Javali",
@@ -45,6 +45,7 @@
 			"tint": [1.12, 0.94, 0.75, 1],
 			"scale": 1.07,
 			"duration": 18,
+			"charge": {"steps": 3, "bonus": 0.6, "stun": 0.8},
 			"mods": {
 				"damage_reduction_pct": 0.2,
 				"melee_damage_pct": 0.3,
@@ -66,7 +67,7 @@
 		"cooldown": 28,
 		"skill_track": "magic",
 		"color": [0.83, 0.77, 0.64],
-		"description": "O chacal corre 28% mais rápido, ganha 16% de chance de crítico e recupera 2 de vigor por segundo. Dura 16 s.",
+		"description": "O chacal corre 28% mais rápido, ganha 16% de chance de crítico e recupera 2 de vigor por segundo. A cada 4 s, o golpe básico corpo a corpo salta até um inimigo a até 3 passos e causa 40% mais dano. Dura 16 s.",
 		"form": {
 			"id": "jackal",
 			"name": "Forma de Chacal",
@@ -74,6 +75,7 @@
 			"tint": [1.1, 1.02, 0.85, 1],
 			"scale": 1.02,
 			"duration": 16,
+			"leap": {"tiles": 3, "bonus": 0.4, "gap": 4},
 			"mods": {
 				"crit_chance": 0.16,
 				"move_speed_pct": 0.28,
@@ -124,7 +126,7 @@
 		"cooldown": 31,
 		"skill_track": "magic",
 		"color": [0.83, 0.68, 0.58],
-		"description": "O escorpião ganha 14% de chance de crítico e causa 31% mais dano corpo a corpo e 20% mais dano à distância. Dura 16 s.",
+		"description": "O escorpião ganha 14% de chance de crítico e causa 31% mais dano corpo a corpo e 20% mais dano à distância. Metade dos seus acertos envenena por 4 s. Dura 16 s.",
 		"form": {
 			"id": "scorpion",
 			"name": "Forma de Escorpião",
@@ -132,6 +134,7 @@
 			"tint": [1.11, 0.91, 0.77, 1],
 			"scale": 1.02,
 			"duration": 16,
+			"venom": {"chance": 0.5, "dps": 4, "duration": 4},
 			"mods": {
 				"crit_chance": 0.14,
 				"melee_damage_pct": 0.31,
@@ -240,7 +243,7 @@
 		"cooldown": 39,
 		"skill_track": "magic",
 		"color": [0.7, 0.89, 0.62],
-		"description": "A raiz ancestral recupera 5 de vida por segundo e recebe 40% menos dano. Move-se 18% mais devagar. Dura 22 s.",
+		"description": "A raiz ancestral recupera 5 de vida por segundo e recebe 40% menos dano. Move-se 18% mais devagar. Ao surgir, e quando apanha de perto, prende por 1,5 s os inimigos a até 3 passos, no máximo uma vez a cada 5 s. Dura 22 s.",
 		"form": {
 			"id": "elder_root",
 			"name": "Forma de Raiz Ancestral",
@@ -248,6 +251,7 @@
 			"tint": [0.93, 1.18, 0.82, 1],
 			"scale": 1,
 			"duration": 22,
+			"grasp": {"radius": 100, "time": 1.5, "gap": 5},
 			"mods": {
 				"hp_regen": 5,
 				"damage_reduction_pct": 0.4,

@@ -27,7 +27,7 @@
 	},
 	"blade_circle": {
 		"name": "Ciranda de Lâminas",
-		"description": "Espadas giram ao seu redor por 6 s e acompanham seus passos, cortando quem chegar perto.",
+		"description": "Espadas giram ao seu redor por 6 s e acompanham seus passos. Cortam quem chegar perto e fazem sangrar por 3 s.",
 		"type": "ability",
 		"skill": "blades",
 		"skill_track": "melee",
@@ -35,7 +35,7 @@
 		"cost": 36,
 		"cooldown": 15,
 		"script": "res://scripts/abilities/ground_zone.gd",
-		"damage": 5,
+		"damage": 4,
 		"theme": "blades",
 		"color": [
 			0.82,
@@ -47,7 +47,12 @@
 		"duration": 6,
 		"every": 0.6,
 		"follow": true,
-		"gear_scale": 0.28
+		"gear_scale": 0.28,
+		"dot": {
+			"element": "blood",
+			"dps": 1,
+			"duration": 3
+		}
 	},
 	"iron_march": {
 		"name": "Marcha de Ferro",
@@ -142,7 +147,7 @@
 	},
 	"solar_pillar": {
 		"name": "Pilar Solar",
-		"description": "Um pilar de luz queima a área mirada por 7 s e cura aliados dentro dele.",
+		"description": "Um pilar estreito de luz queima a área mirada por 6 s e cura aliados dentro dele. No fim ele explode, com duas vezes e meia o dano de um pulso.",
 		"type": "ability",
 		"skill": "holy",
 		"skill_track": "magic",
@@ -158,15 +163,19 @@
 			0.37
 		],
 		"zone": true,
-		"radius": 76,
-		"duration": 7,
+		"radius": 56,
+		"duration": 6,
 		"every": 0.8,
 		"at_aim": true,
 		"range": 204,
 		"heal": 3,
 		"element": "holy",
 		"light": true,
-		"gear_scale": 0.28
+		"gear_scale": 0.28,
+		"finale": {
+			"kind": "blast",
+			"mult": 2.5
+		}
 	},
 	"earth_rift": {
 		"name": "Fenda da Fúria",
@@ -470,7 +479,7 @@
 	},
 	"sea_of_flames": {
 		"name": "Mar de Chamas",
-		"description": "Incendeia a área mirada por 7 s. Quem pisa nas chamas continua queimando por 2 s.",
+		"description": "Incendeia a área mirada por 7 s. O fogo nasce pequeno e se espalha até quase o dobro do raio. Quem pisa nele continua queimando por 2 s.",
 		"type": "ability",
 		"skill": "elemental",
 		"skill_track": "magic",
@@ -498,7 +507,11 @@
 			"duration": 2
 		},
 		"light": true,
-		"gear_scale": 0.28
+		"gear_scale": 0.28,
+		"spread": [
+			0.7,
+			1.35
+		]
 	},
 	"arcane_burst": {
 		"name": "Detonação Arcana",
@@ -524,7 +537,7 @@
 	},
 	"rune_orbit": {
 		"name": "Órbita Rúnica",
-		"description": "Runas giram ao seu redor por 7 s, seguem seus passos e ferem inimigos próximos.",
+		"description": "Runas giram ao seu redor por 7 s, seguem seus passos e ferem inimigos próximos. No fim, oito delas disparam para todos os lados.",
 		"type": "ability",
 		"skill": "elemental",
 		"skill_track": "magic",
@@ -545,7 +558,13 @@
 		"every": 0.6,
 		"follow": true,
 		"light": true,
-		"gear_scale": 0.28
+		"gear_scale": 0.28,
+		"finale": {
+			"kind": "shards",
+			"count": 8,
+			"mult": 1.5,
+			"range": 190
+		}
 	},
 	"star_shards": {
 		"name": "Chuva de Estrelas",
@@ -723,7 +742,7 @@
 	},
 	"thorn_eruption": {
 		"name": "Erupção de Espinhos",
-		"description": "Espinhos rompem o solo ao redor do druida e fazem sangrar por 4 s.",
+		"description": "Espinhos rompem o solo ao redor do druida. Fazem sangrar e envenenam por 4 s.",
 		"type": "ability",
 		"skill": "nature",
 		"skill_track": "magic",
@@ -744,7 +763,11 @@
 			"dps": 4,
 			"duration": 4
 		},
-		"gear_scale": 0.55
+		"gear_scale": 0.55,
+		"poison": {
+			"dps": 2,
+			"duration": 4
+		}
 	},
 	"bramble_grove": {
 		"name": "Bosque de Espinheiros",

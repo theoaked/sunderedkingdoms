@@ -22,6 +22,8 @@ var _draw_parts: Array = []    # partes desenhadas no _draw
 var _fallers: Array = []       # objetos caindo (kind faller)
 var _serial: int = 0
 var _target: Node2D
+## Distância do alvo ao ponto onde nasceu: o círculo fica sob os pés.
+var gap := Vector2.ZERO
 
 # Estilha?os e luz nascem no ponto da colis?o, inclusive nas quedas com atraso.
 const IMPACTS := {
@@ -34,6 +36,9 @@ const IMPACTS := {
 	"summon_arcane": "a4a7ff", "totem_raise": "8fcfff", "shadow_step": "ac72ff",
 	"holy_hammer": "ffe493", "heal_circle": "92ffc2", "ambush_strike": "ff697a",
 }
+const Stain := preload("res://scripts/vfx/ground_stain.gd")
+const ImpactParticles := preload("res://scripts/vfx/impact_particles.gd")
+var _burst: ImpactParticles
 var _impact_light: Node2D
 var _tint := Color.WHITE
 var _reach := 0.0
@@ -69,11 +74,14 @@ func setup(p_id: String, p_def: Dictionary, p_params: Dictionary, vfx: Node) -> 
 			"faller":
 				dur = float(part.get("window", 0.0)) + float(part.get("time", 0.4)) + 0.05
 				_init_faller(part)
-			"cracks", "crystals", "bolt":
+			"cracks", "crystals", "bolt", "ring":
 				_draw_parts.append(_with_seed(part))
 			_:
 				_draw_parts.append(part)
 		_life = maxf(_life, delay + dur)
+	if def.has("burst"):
+		_burst = ImpactParticles.new(def.burst, params, vfx.texture("glow"))
+		_life = maxf(_life, _burst.duration)
 	_life += 0.05
 
 func _with_seed(part: Dictionary) -> Dictionary:
@@ -101,13 +109,14 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	_t += delta
 	if _impact_light:
-		_impact_light.color = _tint * (.53 * (1.0 - smoothstep(.0, .42, _t)))
+		# Apaga junto com a última fagulha, não antes.
+		_impact_light.color = _tint * (.53 * (1.0 - smoothstep(.0, maxf(.42, _life), _t)))
 	if _vfx and _vfx.map_serial() != _serial:
 		queue_free()
 		return
 	if _target:
 		if is_instance_valid(_target) and _target.is_inside_tree():
-			global_position = _target.global_position
+			global_position = _target.global_position + gap
 		else:
 			_target = null
 	_process_pending()
@@ -129,6 +138,8 @@ func _process_pending() -> void:
 			"particles":
 				var p: CPUParticles2D = _vfx.make_particles(part, params)
 				p.position = _vfx.vec_of(part.get("offset", [0, 0]))
+				# Quem acompanha leva junto o que já saiu.
+				p.local_coords = bool(part.get("local", _target != null))
 				add_child(p)
 				p.emitting = true
 			"flash":
@@ -250,7 +261,9 @@ func _draw_impact() -> void:
 			draw_texture_rect(_vfx.texture("glow"),Rect2(p-Vector2(7,7),Vector2(14,14)),false,Color(_tint,a*.52))
 
 func _draw() -> void:
-	if _impact_light and _t < .42:
+	if _burst:
+		_burst.draw(self, _t)
+	elif _impact_light and _t < .42:
 		_draw_impact()
 	for part: Dictionary in _draw_parts:
 		var delay := float(part.get("delay", 0.0))
@@ -335,9 +348,18 @@ func _draw_bolt(part: Dictionary, k: float, c: Color) -> void:
 func _ease_out(k: float) -> float:
 	return 1.0 - (1.0 - k) * (1.0 - k)
 
+## Anel do tamanho da área (`radius_mult`): a frente de choque não tem contorno.
+## Os finos (menos de WAVE_FROM) são avisos de queda e continuam em linha.
+const WAVE_FROM := 2.0
+
 func _draw_ring(part: Dictionary, k: float, c: Color) -> void:
 	var r := _radius(part, "radius", 40.0) * lerpf(float(part.get("from", 0.2)), 1.0, _ease_out(k))
 	var a := c.a * (1.0 - k)
+	if part.has("radius_mult") and params.has("radius") and float(part.get("width", 3.0)) >= WAVE_FROM:
+		if not part.has("_wave"):
+			part["_wave"] = Stain.under(self, "ice" if effect_id.begins_with("frost") else "rocks", Stain.WAVE, Vector2.RIGHT, 0.0, float(part.get("ellipse", 1.0)))
+		part["_wave"].paint(r, Color(c.lightened(0.2), a))
+		return
 	var w := float(part.get("width", 3.0)) * lerpf(1.0, 0.4, k)
 	draw_arc(Vector2.ZERO, r, 0.0, TAU, 48, Color(c.r, c.g, c.b, a), w, true)
 	var fill := float(part.get("fill", 0.0))

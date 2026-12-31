@@ -192,6 +192,9 @@ func _points(sp: Dictionary) -> Array:
 			return [Vector2(r - 8, 0), Vector2(r / 2, float(sp.width) / 2.0 + 10)]
 		"scatter":
 			return [c, c + Vector2(0, r + float(sp.hit_radius) + 12)]
+	# A que se espalha começa menor.
+	if sp.has("spread"):
+		return [c + Vector2(0, r * float(sp.spread[0]) - 8), c + Vector2(0, -r * float(sp.spread[1]) - 12)]
 	# A zona que persegue vai até o de dentro; o de fora fica além do passeio.
 	return [c + Vector2(0, r - 8), c + Vector2(0, -r - (90 if sp.has("seek") else 12))]
 

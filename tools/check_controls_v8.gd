@@ -443,7 +443,8 @@ func _check_target_lock() -> void:
 	_check(_hp(b) == hpb, "ataque padrão não foi pro lado do mouse")
 	hpa = _hp(a)
 	_check(c.cast(0), "magia do slot 1 lançada")
-	await _wait_s(0.5)
+	# Conjura 0,35 s e ainda voa até ele.
+	await _wait_s(0.9)
 	_check(_hp(a) < hpa, "magia (Magic Bolt) foi no alvo travado")
 	_check(p.get_aim_point(500.0).distance_to(a.global_position) < 1.0, "get_aim_point = alvo (magias at_aim)")
 	# Tab de novo troca (o mais perto do mouse entre os não visitados = b).

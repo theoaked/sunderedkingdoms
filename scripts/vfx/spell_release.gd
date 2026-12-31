@@ -1,6 +1,7 @@
 extends "res://scripts/vfx/vfx_effect.gd"
 ## Silhueta, luz e movimento no instante de soltar uma habilidade.
 ## A área de dano continua sendo desenhada pelo efeito do próprio golpe.
+## Acompanha quem lançou; só o chão rachado ("rift") fica onde nasceu.
 const STYLES := {
 	"cut": "melee_strike warrior_execution warrior_riposte split_edge pilfer_blade steel_gale dagger_fan assassin_backstab assassin_hemorrhage gloom_fangs axe_storm iron_verdict dawn_edge arcane_strike",
 	"spin": "barbarian_whirl whirlwind blood_moon steel_orbit blade_circle lotus_kick",
@@ -70,7 +71,7 @@ func configure(id: String, spell: Dictionary, caster: Node2D, dir: Vector2, vfx:
 		ink = Color(ACCENTS[id])
 	var basic := bool(spell.get("basic", false))
 	size = .66 if basic else clampf(.86 + float(spell.get("cooldown", 1)) * .026, .88, 1.24)
-	setup("release_" + id, {"follow": style in ["dash", "form", "guard", "edge", "sun"]}, {"target": caster}, vfx)
+	setup("release_" + id, {"follow": style != "rift"}, {"target": caster}, vfx)
 	_life = .24 if basic else (.36 if style in ["cut", "palm", "bow", "dash"] else .58)
 	if style == "dash":
 		_path.append(caster.global_position)

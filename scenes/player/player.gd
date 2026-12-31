@@ -74,6 +74,7 @@ const AbilityUtil := preload("res://scripts/abilities/ability_util.gd")
 const Punch := preload("res://scripts/combat/punch.gd")
 const ClickMove := preload("res://scripts/player/click_move.gd")
 const Dodge := preload("res://scripts/player/dodge.gd")
+const Form := preload("res://scripts/abilities/transmutation.gd")
 
 const UI_SCENES := {
 	"LootPanel": "res://scenes/ui/loot_panel.tscn",
@@ -678,10 +679,15 @@ func _primary_attack() -> void:
 		return
 	if spell_caster.primary_is_melee():
 		if _attack_cd <= 0.0:
+			# O salto muda de lugar e, com isso, cancela a caçada com o mouse: retoma.
+			var prey := click_move.prey()
+			var leap := Form.pounce(self, get_aim_direction()) if not is_dashing() else Vector2.ZERO
 			if Punch.is_punch(spell_caster.get_primary()):
-				_try_punch()
+				_try_punch(leap)
 			else:
-				_try_attack()
+				_try_attack(leap)
+			if leap != Vector2.ZERO and prey and not _is_dead(prey):
+				click_move.chase(prey)
 	else:
 		spell_caster.cast_primary()
 
@@ -727,7 +733,8 @@ func _pay_attack(cd: float) -> float:
 	Rhythm.teach()
 	return Rhythm.TIRED
 
-func _try_attack() -> void:
+## `aim` = direção do golpe depois do salto de uma forma (ZERO = a da mira).
+func _try_attack(aim := Vector2.ZERO) -> void:
 	# v11: recarga, dano por golpe, crítico, alcance e atordoar vêm do tipo
 	# da arma (Equipment.melee_profile / data/weapon_types.json). O vigor do
 	# golpe escala com a recarga (mesmo vigor por segundo em toda arma).
@@ -749,7 +756,7 @@ func _try_attack() -> void:
 	last_attack_hand = hand
 	# FX visual: arco na direção da mira — feedback do swing mesmo se não
 	# acertar nada.
-	var dir := get_aim_direction()
+	var dir := aim if aim != Vector2.ZERO else get_aim_direction()
 	# v14 (W): no dual wield o golpe tem animação própria por mão (a da
 	# oposta espelha/troca as facas — CharacterVisual "Dual wield"), cabe na
 	# recarga e o arco do MeleeFX sai do lado da mão que golpeia.
@@ -787,14 +794,14 @@ func _try_attack() -> void:
 ## dos punhos (Punch.damage: base + luvas, sem a arma, skill Punhos, +
 ## punch_damage_pct) e recarga própria (Punch.cooldown, com punch_speed_pct).
 ## Sem atordoar nem dual wield. Animação: o mesmo golpe (`play_attack`).
-func _try_punch() -> void:
+func _try_punch(aim := Vector2.ZERO) -> void:
 	var cd := Punch.cooldown(stats)
 	var force := stats.basic_mult() * _pay_attack(cd)
 	_attack_cd = cd
 	_off_hand_next = false
 	last_attack_hand = "main"
 	GameAudio.play_fx("fist", -5)
-	var dir := get_aim_direction()
+	var dir := aim if aim != Vector2.ZERO else get_aim_direction()
 	_visual_call("play_attack", [dir])
 	var step := link_basic("punch", cd, dir)
 	melee_fx.play(dir, -1 if step % 2 == 1 else 1, step, cd, true)

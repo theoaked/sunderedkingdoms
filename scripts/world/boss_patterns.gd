@@ -195,6 +195,17 @@ func _leave(cells: Array, seconds: float, power: float, opts := {}) -> void:
 	_hazards.append({"cells": cells.filter(func(c: Vector2i) -> bool: return Grid.is_walkable(c)), "left": seconds, "power": power,
 		"state": opts.get("state", ""), "root": opts.get("root", 0.0), "color": opts.get("color", Warnings.COLOR), "gap": 0.0, "once": opts.get("once", false)})
 	queue_redraw()
+	if opts.get("state", "") == "burning":
+		_glow(_hazards[-1])
+
+## O fogo do chefe clareia a sala até apagar: uma luz a cada poucos quadrados.
+func _glow(h: Dictionary) -> void:
+	var lit: Array[Vector2i] = []
+	for c: Vector2i in h.cells:
+		if lit.all(func(o: Vector2i) -> bool: return maxi(absi(o.x - c.x), absi(o.y - c.y)) >= 4):
+			lit.append(c)
+			VFX.moment_light().add(Vector2(c * Grid.TILE) + Vector2.ONE * Grid.TILE * 0.5, 88.0, h.color, 0.4, 0.0,
+				func() -> float: return clampf(h.left / 0.4, 0.0, 1.0) if _hazards.any(is_same.bind(h)) else 0.0)
 
 func _burn(delta: float) -> void:
 	if _hazards.is_empty():

@@ -109,6 +109,8 @@ func _check_mark() -> void:
 	vfx.spawn("meteor_explosion", at, {"radius": 70})
 	_check(_marks().size() == 1, "repetir no mesmo lugar não empilha")
 	await _seconds(4.7)
+	_check(vfx.moment_light().active() == 1, "as brasas ainda iluminam")
+	await _seconds(3.8)
 	_check(vfx.moment_light().active() == 0 and not vfx.moment_light().visible, "a luz passa")
 	_check(_marks().size() == 1, "a marca fica")
 	await _clear()

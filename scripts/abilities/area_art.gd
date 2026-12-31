@@ -4,6 +4,7 @@ extends RefCounted
 ## tools/build_area_art.py, sempre em escala 1: aumentar o raio põe mais
 ## elementos na área em vez de esticar os pixels.
 
+const Stain := preload("res://scripts/vfx/ground_stain.gd")
 const SHEET := "res://assets/vfx/area_props.png"
 const CELL := Vector2(16, 24)
 ## Ordem das linhas do atlas (a mesma de build_area_art.THEMES).
@@ -65,19 +66,17 @@ static func scatter(radius: float, theme: String) -> Array:
 	out.sort_custom(func(a, b): return a[0].y < b[0].y)
 	return out
 
-## Chão da zona + elementos. `beat` vai de 1 (pulso) a 0.
+## Elementos da zona; o chão é a mancha dela (ground_stain.gd). `beat` vai de 1 (pulso) a 0.
 static func zone(on: CanvasItem, spell: Dictionary, radius: float, age: float, fade: float, beat: float, props: Array) -> void:
 	var c := tint(spell)
 	var theme := String(spell.theme)
-	_ground(on, radius, c, fade, beat)
-	# O pulso percorre a borda no ritmo dos tiques da zona.
+	# Brilhos soltos perto da borda, no ritmo dos tiques da zona.
 	var glow := VFX.texture("glow")
 	for i in 10:
 		var angle := TAU*i/10 + age*.42
 		var p := Vector2.from_angle(angle) * (radius-3)
-		var strength := fade * (.32 + .45 * beat)
+		var strength := fade * (.13 + .18 * beat)
 		on.draw_texture_rect(glow,Rect2(p-Vector2(11,11),Vector2(22,22)),false,Color(c,strength))
-		on.draw_arc(Vector2.ZERO,radius-3,angle-.16,angle,5,Color(c.lightened(.6),strength),1.5)
 	var frame := int(age * FPS)
 	if spell.get("follow", false):
 		_orbit(on, theme, radius, age, fade, c)
@@ -154,16 +153,6 @@ static func _detail(on: CanvasItem, theme: String, at: Vector2, age: float, phas
 		_:
 			on.draw_line(p,p+u*4,hot,1.6)
 
-static func _ground(on: CanvasItem, radius: float, c: Color, fade: float, beat: float) -> void:
-	var edge := PackedVector2Array()
-	for i in 41:
-		var a := TAU * (i % 40) / 40.0
-		edge.append(Vector2.from_angle(a) * (radius + sin(a * 5.0 + 1.3) * 1.6 + sin(a * 9.0) * 1.2))
-	on.draw_colored_polygon(edge.slice(0, 40), Color(c.darkened(0.45), (0.2 + 0.08 * beat) * fade))
-	on.draw_circle(Vector2.ZERO, radius * 0.62, Color(c.darkened(0.2), 0.12 * fade))
-	on.draw_polyline(edge, Color(c, (0.5 + 0.35 * beat) * fade), 2.0)
-	on.draw_arc(Vector2.ZERO, radius * (1.0 - beat * 0.7), 0, TAU, 40, Color(c, beat * 0.35 * fade), 1.5)
-
 ## Elementos girando ao redor do dono (zonas que o acompanham).
 static func _orbit(on: CanvasItem, theme: String, radius: float, age: float, fade: float, c: Color) -> void:
 	var n := clampi(roundi(radius / 13.0), 5, 9)
@@ -231,12 +220,18 @@ class BurstArt extends Node2D:
 	var _shape := "circle"
 	var _reach := 64.0
 	var _serial := 0
+	var _stain: Node2D
 
 	func _ready() -> void:
 		texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 		_serial = VFX.map_serial()
 		_reach = float(spell.radius)
 		_shape = String(spell.shape) if not falling else "circle"
+		var theme := String(spell.theme)
+		match _shape:
+			"line": _stain = Stain.under(self, theme, Stain.LINE, dir, float(spell.width) / 2.0)
+			"cone": _stain = Stain.under(self, theme, Stain.CONE, dir, deg_to_rad(float(spell.angle)) / 2.0)
+			_: _stain = Stain.under(self, theme)
 		if not falling:
 			_land()
 		match _shape:
@@ -279,7 +274,8 @@ class BurstArt extends Node2D:
 		if falling:
 			if t < FALL:
 				var k := t / FALL
-				draw_arc(Vector2.ZERO, _reach * k, 0, TAU, 24, Color(c, 0.6), 1.5)
+				# Sombra de quem cai, crescendo onde vai bater.
+				_stain.paint(_reach * maxf(k, 0.3), Color(c.darkened(0.35), 0.95 * k))
 				var at := Vector2(-30, -130) * (1.0 - k)
 				draw_line(at, at + Vector2(-9, -40), Color(c, 0.5), 5.0)
 				art.prop(self, theme, int(t * 20.0), at + Vector2(0, 4))
@@ -287,28 +283,12 @@ class BurstArt extends Node2D:
 			t -= FALL
 		var front := clampf(t / 0.26, 0.0, 1.0) * _reach
 		var fade := clampf((LIFE - t) / 0.25, 0.0, 1.0)
-		match _shape:
-			"line":
-				var side := dir.orthogonal() * float(spell.width) / 2.0
-				draw_colored_polygon(PackedVector2Array([-side * 0.5, dir * front - side, dir * (front + 8.0), dir * front + side, side * 0.5]),
-					Color(c, 0.2 * fade))
-				for sign_side in [-1.0,1.0]:
-					var rim: Vector2 = side * sign_side
-					draw_line(rim*.5,dir*front+rim,Color(c.lightened(.4),fade*.7),1.5)
-				var crack := PackedVector2Array([Vector2.ZERO])
-				for i in range(1, 9):
-					crack.append(dir * front * i / 8.0 + dir.orthogonal() * (5.0 if i % 2 else -5.0))
-				draw_polyline(crack, Color(c.darkened(0.6), 0.8 * fade), 4.0)
-			"cone":
-				var open := deg_to_rad(float(spell.angle)) / 2.0
-				var fan := PackedVector2Array([Vector2.ZERO])
-				for i in 15:
-					fan.append(dir.rotated(lerpf(-open, open, i / 14.0)) * maxf(front, 2.0))
-				draw_colored_polygon(fan, Color(c, 0.22 * fade))
-				draw_arc(Vector2.ZERO, front, dir.angle() - open, dir.angle() + open, 20, Color(c.lightened(0.3), 0.9 * fade), 3.0)
-			_:
-				draw_circle(Vector2.ZERO, front, Color(c, 0.18 * fade))
-				draw_arc(Vector2.ZERO, front, 0, TAU, 40, Color(c.lightened(0.3), 0.9 * fade), 3.0)
+		_stain.paint(front, Color(c.lightened(0.15), fade))
+		if _shape == "line":
+			var crack := PackedVector2Array([Vector2.ZERO])
+			for i in range(1, 9):
+				crack.append(dir * front * i / 8.0 + dir.orthogonal() * (5.0 if i % 2 else -5.0))
+			draw_polyline(crack, Color(c.darkened(0.6), 0.8 * fade), 4.0)
 		for i in _points.size():
 			var p: Vector2 = _points[i]
 			var since: float = t - p.length() / _reach * 0.26

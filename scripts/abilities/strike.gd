@@ -71,7 +71,7 @@ static func _spin_tick(caster: Node, spell: Dictionary, stats: Stats, serial: in
 	var body := caster as Node2D
 	# Passivas de raio (area_mods.gd) levam o giro além dos 8 quadrados em volta.
 	var reach := 44.0 * float(spell.get("area_mult", 1.0))
-	VFX.spawn("whirlwind", body.global_position, {"radius": reach})
+	VFX.spawn("whirlwind", body.global_position, {"radius": reach, "target": body})
 	U.play(caster, "play_attack", Vector2.RIGHT.rotated(randf() * TAU))
 	var around := U.enemies_in_cells(caster.get_tree(), U.ring_cells(body))
 	if reach > 44.0:

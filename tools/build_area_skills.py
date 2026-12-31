@@ -65,9 +65,10 @@ burst("warrior", "steel_gale", "Vendaval de Aço",
       26, 8, 17, "blades", STEEL, "cone", 112, ("Braço Longo", dict(melee_damage_pct=.01)),
       angle=120, bleed=dict(dps=3, duration=4), gear_scale=.8)
 zone("warrior", "blade_circle", "Ciranda de Lâminas",
-     "Espadas giram ao seu redor por 6 s e acompanham seus passos, cortando quem chegar perto.",
-     36, 15, 5, "blades", STEEL, 72, 6, .6,
-     ("Lâminas Soltas", "Giro Eterno", "Gume Vivo"), dict(zone_power_pct=.06, crit_chance=.005), follow=True)
+     "Espadas giram ao seu redor por 6 s e acompanham seus passos. Cortam quem chegar perto e fazem sangrar por 3 s.",
+     36, 15, 4, "blades", STEEL, 72, 6, .6,
+     ("Lâminas Soltas", "Giro Eterno", "Gume Vivo"), dict(zone_power_pct=.06, crit_chance=.005), follow=True,
+     dot=dict(element="blood", dps=1, duration=3))
 burst("knight", "iron_march", "Marcha de Ferro",
       "Uma onda de choque avança em linha reta. Soma 70% da defesa ao dano e atordoa por 1 s.",
       26, 9, 20, "shields", IRON, "line", 176, ("Passo Pesado", dict(defense=1)),
@@ -83,10 +84,10 @@ burst("paladin", "dawn_hammers", "Martelos da Alvorada",
       at_aim=True, range=210, hit_radius=42, count=5, interval=.14, gear_scale=.5,
       bonus_vs_tag=dict(mob_ids="@undead", mult=1.5))
 zone("paladin", "solar_pillar", "Pilar Solar",
-     "Um pilar de luz queima a área mirada por 7 s e cura aliados dentro dele.",
-     42, 17, 8, "sunbeams", GOLD, 76, 7, .8,
+     "Um pilar estreito de luz queima a área mirada por 6 s e cura aliados dentro dele. No fim ele explode, com duas vezes e meia o dano de um pulso.",
+     42, 17, 8, "sunbeams", GOLD, 56, 6, .8,
      ("Meio-dia", "Sol Parado", "Luz Severa"), dict(zone_power_pct=.06, mana_regen=.15),
-     at_aim=True, range=204, heal=3, element="holy", light=True)
+     at_aim=True, range=204, heal=3, element="holy", light=True, finale=dict(kind="blast", mult=2.5))
 burst("barbarian", "earth_rift", "Fenda da Fúria",
       "O machado racha o chão em uma linha à frente. Os atingidos ficam 50% mais lentos por 3 s.",
       30, 8, 28, "rocks", EARTH, "line", 184, ("Rachadura", dict(melee_damage_pct=.01)),
@@ -139,19 +140,20 @@ burst("mage", "flame_wave", "Onda Flamejante",
       32, 6, 32, "flames", FIRE, "cone", 124, ("Maré de Fogo", dict(magic_damage_pct=.01)),
       angle=80, dot=dict(element="fire", dps=4, duration=3), gear_scale=.9)
 zone("mage", "sea_of_flames", "Mar de Chamas",
-     "Incendeia a área mirada por 7 s. Quem pisa nas chamas continua queimando por 2 s.",
+     "Incendeia a área mirada por 7 s. O fogo nasce pequeno e se espalha até quase o dobro do raio. Quem pisa nele continua queimando por 2 s.",
      44, 15, 8, "flames", FIRE, 84, 7, .6,
      ("Fogo Alastrado", "Combustão Lenta", "Calor Branco"), dict(zone_power_pct=.06, max_mana=3),
-     at_aim=True, range=220, element="fire", dot=dict(element="fire", dps=3, duration=2), light=True)
+     at_aim=True, range=220, element="fire", dot=dict(element="fire", dps=3, duration=2), light=True,
+     spread=[.7, 1.35])
 burst("battlemage", "arcane_burst", "Detonação Arcana",
       "Energia explode ao redor do conjurador. Soma 40% da defesa ao dano.",
       29, 6, 36, "runes", ARCANE, "circle", 88, ("Eco da Runa", dict(max_mana=3)),
       defense_scale=.4, gear_scale=.9)
 zone("battlemage", "rune_orbit", "Órbita Rúnica",
-     "Runas giram ao seu redor por 7 s, seguem seus passos e ferem inimigos próximos.",
+     "Runas giram ao seu redor por 7 s, seguem seus passos e ferem inimigos próximos. No fim, oito delas disparam para todos os lados.",
      40, 16, 7, "runes", ARCANE, 76, 7, .6,
      ("Órbita Larga", "Runas Perenes", "Inscrição Funda"), dict(zone_power_pct=.05, enchant_power_pct=.02),
-     follow=True, light=True)
+     follow=True, light=True, finale=dict(kind="shards", count=8, mult=1.5, range=190))
 burst("sorcerer", "star_shards", "Chuva de Estrelas",
       "Sete fragmentos caem na área mirada. Cada um explode em um pequeno raio.",
       38, 8, 30, "sparks", STORM, "scatter", 104, ("Céu Partido", dict(crit_chance=.006)),
@@ -182,9 +184,9 @@ zone("warlock", "corruption_pool", "Poça de Corrupção",
      ("Mancha Viva", "Praga Lenta", "Bile Negra"), dict(zone_power_pct=.05, curse_power=.02),
      at_aim=True, range=210, element="shadow", ramp=.1, gear_scale=.22)
 burst("druid", "thorn_eruption", "Erupção de Espinhos",
-      "Espinhos rompem o solo ao redor do druida e fazem sangrar por 4 s.",
+      "Espinhos rompem o solo ao redor do druida. Fazem sangrar e envenenam por 4 s.",
       28, 8, 21, "brambles", THORN, "circle", 90, ("Raízes Fundas", dict(hp_regen=.1)),
-      bleed=dict(dps=4, duration=4), gear_scale=.55)
+      bleed=dict(dps=4, duration=4), poison=dict(dps=2, duration=4), gear_scale=.55)
 zone("druid", "bramble_grove", "Bosque de Espinheiros",
      "Um espinheiro cresce na mira por 9 s. Fere, reduz a velocidade em 45% e cura aliados dentro dele.",
      44, 18, 6, "brambles", THORN, 88, 9, .9,

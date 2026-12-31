@@ -25,7 +25,17 @@ extends Node
 ## continuam nos dados (o que o mob "herdaria"), mas viram bônus nos golpes
 ## do próprio jogador (`auto_to_mods`): mordida/golpe → dano corpo a corpo,
 ## disparo → dano à distância e mágico, aura → dano mágico e corpo a corpo.
+##
+## PODERES (blocos opcionais da forma): só reagem ao que o jogador faz ou sofre.
+##  - `charge` {steps, bonus, stun}: depois de `steps` passos sem parar, o golpe
+##    básico corpo a corpo bate `bonus` a mais e atordoa;
+##  - `leap` {tiles, bonus, gap}: o golpe básico corpo a corpo salta até quem está
+##    a até `tiles` passos na mira, uma vez a cada `gap` s (`pounce`);
+##  - `venom` {chance, dps, duration}: acertos envenenam (ability_effects.gd);
+##  - `grasp` {radius, time, gap}: ao surgir, e quando apanha de perto, prende
+##    quem está em volta, uma vez a cada `gap` s. Não causa dano.
 
+const RootGrip := preload("res://scripts/vfx/root_grip.gd")
 const U := preload("res://scripts/abilities/arcane_util.gd")
 const SELF_PATH := "res://scripts/abilities/transmutation.gd"
 
@@ -40,6 +50,17 @@ var mob_id := ""
 ## segurar o botão do ataque padrão transformaria e desfaria na sequência).
 var age := 0.0
 const MIN_TOGGLE_AGE := 0.4
+## Parado por mais que isto (s), a investida perde o embalo.
+const REST := 0.6
+## Só salta em quem está a até este ângulo da mira.
+const LEAP_CONE := deg_to_rad(40.0)
+var _cell := Vector2i.ZERO
+var _steps := 0
+var _still := 0.0
+var _wait := 0.0
+## Quadro em que o golpe forte saiu: vale para todos os que ele acertar.
+var _charged_at := -1
+var _leapt_at := -1
 
 static func cast(caster: Node, p_spell: Dictionary, stats: Node, _dir: Vector2, target: Vector2) -> void:
 	var f: Dictionary = p_spell.get("form", {})
@@ -134,7 +155,11 @@ func start(f: Dictionary, p_spell: Dictionary, stats: Node) -> void:
 	var vis := get_parent().get_node_or_null("Visual")
 	if vis and vis.has_method("morph"):
 		vis.call("morph", mob_id, U.color_of(f.get("tint", []), Color.WHITE), float(f.get("scale", 1.0)))
-	U.spawn_fx(String(f.get("fx", "transmute_burst")), (get_parent() as Node2D).global_position)
+	U.spawn_fx(String(f.get("fx", "transmute_burst")), (get_parent() as Node2D).global_position, {"target": get_parent()})
+	_cell = Grid.cell_of(get_parent())
+	if f.has("grasp"):
+		stats.connect("damaged", _on_damaged)
+		_grasp()
 	var extra := String(f.get("passive_name", ""))
 	U.toast("%s (%ds)%s" % [String(f.get("name", Lang.t("Transmutação"))), int(time_left), (" — " + extra) if not extra.is_empty() else ""])
 
@@ -164,6 +189,7 @@ func _process(delta: float) -> void:
 	time_left -= delta
 	mods_left -= delta
 	age += delta
+	_wait = maxf(0.0, _wait - delta)
 	if time_left <= 0.0:
 		end()
 		return
@@ -172,6 +198,121 @@ func _process(delta: float) -> void:
 	if st == null or bool(st.get("is_dead")):
 		end()
 		return
+	if form.has("charge"):
+		_gain_pace(me, delta)
+
+# --- Poderes da forma -------------------------------------------------------------
+
+static func _body() -> GDScript:
+	return load("res://scripts/abilities/ability_util.gd")
+
+func _gain_pace(me: Node2D, delta: float) -> void:
+	var cell := Grid.cell_of(me)
+	if cell == _cell:
+		_still += delta
+		if _still > REST:
+			_steps = 0
+		return
+	var way := Vector2(cell - _cell)
+	_cell = cell
+	_still = 0.0
+	_steps += 1
+	if charging():
+		U.spawn_fx("dash_dust", me.global_position, {"dir": -way})
+
+## Embalado: o próximo golpe é uma investida.
+func charging() -> bool:
+	return form.has("charge") and _steps >= int(form.charge.steps)
+
+## Golpe básico corpo a corpo do dono em `target` (ItemEffects.deal_hit).
+func strike(target: Node, damage: int) -> int:
+	var frame := Engine.get_physics_frames()
+	var force := 1.0
+	if charging():
+		_steps = 0
+		_charged_at = frame
+	if _charged_at == frame:
+		force += float(form.charge.bonus)
+		_body().stun(target, float(form.charge.stun))
+		if target is Node2D:
+			U.spawn_fx("charge_impact", (target as Node2D).global_position)
+	if _leapt_at == frame:
+		force += float(form.leap.bonus)
+	return roundi(damage * force)
+
+## Bloco de acerto do veneno, no formato dos itens. {} = a forma não tem.
+func venom() -> Dictionary:
+	var v: Dictionary = form.get("venom", {})
+	if v.is_empty():
+		return {}
+	var st := get_parent().get_node("Stats")
+	return {"type": "on_hit", "kind": "burn", "element": "poison", "chance": float(v.chance),
+		"dps": float(v.dps) * U.skill_mult(st, U.spell_skill(spell)), "duration": float(v.duration)}
+
+## A forma de `who` salta agora sobre `enemy`?
+static func can_pounce(who: Node2D, enemy: Node2D) -> bool:
+	var n := active_on(who)
+	return n != null and n.form.has("leap") and n._wait <= 0.0 and _landing(who, enemy, int(n.form.leap.tiles)) != Grid.cell_of(who)
+
+## Salta até o inimigo mais perto na direção `aim`. Devolve a direção do golpe
+## (ZERO = não saltou: ninguém ao alcance, ou já há alguém ao lado).
+static func pounce(who: Node2D, aim: Vector2) -> Vector2:
+	var n := active_on(who)
+	if n == null or not n.form.has("leap") or n._wait > 0.0:
+		return Vector2.ZERO
+	var prey: Node2D = null
+	for e: Node2D in U.enemies_near(who.get_tree(), who.global_position, (float(n.form.leap.tiles) + 1.5) * Grid.TILE):
+		if Enemy.node_is_calm(e) or absf(aim.angle_to(e.global_position - who.global_position)) > LEAP_CONE:
+			continue
+		if Grid.cell_distance(Grid.cell_of(who), Grid.cell_of(e)) <= 1:
+			return Vector2.ZERO
+		if prey == null and can_pounce(who, e):
+			prey = e
+	if prey == null:
+		return Vector2.ZERO
+	var from := who.global_position
+	var land := _landing(who, prey, int(n.form.leap.tiles))
+	var visual := who.get_node_or_null("Visual")
+	if visual and visual.has_method("leave_echoes"):
+		visual.leave_echoes(from, Grid.cell_to_world(land), U.color_of(n.spell.get("color", [])))
+	U.spawn_fx("dash_dust", from, {"dir": from - prey.global_position})
+	_body().move_to_cell(who, land)
+	n._wait = float(n.form.leap.gap)
+	n._leapt_at = Engine.get_physics_frames()
+	return prey.global_position - who.global_position
+
+## Célula livre ao lado de `enemy`, a mais perto de quem salta. A própria
+## célula = longe demais, perto demais, sem vista ou sem lugar.
+static func _landing(who: Node2D, enemy: Node2D, tiles: int) -> Vector2i:
+	var here := Grid.cell_of(who)
+	var at := Grid.cell_of(enemy)
+	var far := Grid.cell_distance(here, at)
+	if far < 2 or far > tiles or not Grid.has_line_of_sight(here, at):
+		return here
+	var best := here
+	var best_d := INF
+	for d: Vector2i in Grid.DIRS8:
+		var c := at + d
+		var gap := Vector2(c - here).length()
+		if gap < best_d and Grid.can_enter(c, who) and Grid.has_line_of_sight(here, c):
+			best = c
+			best_d = gap
+	return best
+
+func _on_damaged(_amount: int, source: Node) -> void:
+	if _wait <= 0.0 and is_instance_valid(source) and source.is_in_group("enemy") \
+			and Grid.cell_distance(Grid.cell_of(get_parent()), Grid.cell_of(source)) <= 1:
+		_grasp()
+
+func _grasp() -> void:
+	var me := get_parent() as Node2D
+	_wait = float(form.grasp.gap)
+	U.spawn_fx("nature_burst", me.global_position, {"radius": float(form.grasp.radius)})
+	for e: Node2D in U.enemies_near(me.get_tree(), me.global_position, float(form.grasp.radius)):
+		if Enemy.node_is_calm(e) or not e.has_method("apply_slow"):
+			continue
+		e.apply_slow(0.05, float(form.grasp.time))
+		RootGrip.start(e, float(form.grasp.time))
 
 ## Fim da forma: visual volta. Os mods do Stats expiram sozinhos com a
 ## mesma duração; se a forma acabar antes (morte, `end()` direto), um buff
@@ -191,11 +332,13 @@ func end(swapping: bool = false) -> void:
 		st.call("add_timed_modifier", neg, mods_left)
 	time_left = 0.0
 	mods_left = 0.0
+	if st and st.is_connected("damaged", _on_damaged):
+		st.disconnect("damaged", _on_damaged)
 	var vis := get_parent().get_node_or_null("Visual") if get_parent() else null
 	if vis and vis.has_method("unmorph") and not swapping:
 		vis.call("unmorph")
 	if get_parent() is Node2D and not swapping:
-		U.spawn_fx("transmute_burst", (get_parent() as Node2D).global_position)
+		U.spawn_fx("transmute_burst", (get_parent() as Node2D).global_position, {"target": get_parent()})
 	# Sai do nome "Transmutation" já: a forma nova (mesmo frame) usa o nome.
 	name = "TransmutationOld"
 	queue_free()

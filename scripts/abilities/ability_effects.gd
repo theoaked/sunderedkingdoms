@@ -5,7 +5,8 @@ extends RefCounted
 ##  - encantamento de arma ativo (nó filho `V9WeaponEnchant`, criado por
 ##    weapon_enchant.gd): `elemental` + `on_hit` do elemento;
 ##  - passivo `bleed_chance` (árvore do Assassino/Bárbaro): chance de
-##    sangrar no acerto (dps 3 × (1 + bleed_pct), 4 s).
+##    sangrar no acerto (dps 3 × (1 + bleed_pct), 4 s);
+##  - veneno da forma ativa (nó filho `Transmutation`, transmutation.gd).
 ## Não referencia ItemEffects (evita preload circular).
 
 const ENCHANT_NODE := "V9WeaponEnchant"
@@ -19,6 +20,11 @@ static func extra_effects(holder: Node) -> Array:
 	var ench := holder.get_node_or_null(ENCHANT_NODE)
 	if ench != null and not ench.is_queued_for_deletion():
 		out.append_array(ench.get("effects"))
+	var form := holder.get_node_or_null("Transmutation")
+	if form != null and not form.is_queued_for_deletion():
+		var venom: Dictionary = form.call("venom")
+		if not venom.is_empty():
+			out.append(venom)
 	var st := holder.get_node_or_null("Stats")
 	if st != null and st.has_method("get_mod"):
 		var chance := float(st.call("get_mod", "bleed_chance"))

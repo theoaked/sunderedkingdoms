@@ -31,8 +31,6 @@ const ZONES := {
 }
 ## Outro igual no mesmo lugar, antes disto, não repete (áreas que pulsam).
 const REPEAT := 1.2
-## Quanto dura a luz das brasas (as da marca apagam no mesmo passo).
-const EMBERS := 4.5
 ## Quem morre agora vira corpo só no fim da animação: a cicatriz espera por ele.
 const SCAR_WAIT := 2.5
 
@@ -49,19 +47,20 @@ static func play(vfx: Node, id: String, spec: Dictionary, pos: Vector2, params: 
 	_recent.append({"id": id, "at": now, "pos": pos, "radius": radius, "scar": String(spec.get("scar", "")), "map": vfx.map_serial()})
 	var glow: Color = vfx.color_of(spec.get("light", [1, 0.9, 0.7]))
 	vfx.moment_light().add(pos, radius * float(spec.get("reach", 2.4)) + 40.0, glow, float(spec.get("strength", 1.0)), float(spec.get("time", 0.7)))
-	# As brasas ainda iluminam em volta enquanto esfriam.
-	if spec.get("mark", "") == "burn" and not Mark.surface_at(pos).is_empty():
-		vfx.moment_light().add(pos, radius * 1.5, glow, 0.5, EMBERS)
-	_ground(vfx, spec, pos, radius, params)
+	var mark := _ground(vfx, spec, pos, radius, params)
+	# O fogo ilumina em volta até a última brasa apagar.
+	if mark and spec.get("mark", "") == "burn":
+		mark.shine(glow)
+		vfx.moment_light().add(pos, mark.reach() * 1.5, glow, 0.5, 0.0, mark.glow)
 	_subjects(vfx, spec, pos, radius)
 
 ## Zona que nasce em `pos` e dura `seconds`: a marca sobrevive a ela.
-static func zone(vfx: Node, spell: Dictionary, pos: Vector2, radius: float, seconds: float) -> void:
+static func zone(vfx: Node, spell: Dictionary, pos: Vector2, radius: float, seconds: float, fire: Node2D = null) -> void:
 	var spec: Dictionary = ZONES.get(String(spell.theme), {}).duplicate()
 	if not enabled or spec.is_empty():
 		return
 	spec.merge({"light": spell.get("color", [1, 1, 1]), "strength": 0.6, "reach": 1.9, "time": 0.6, "life": seconds + 7.0, "cracks": 8, "push": 4})
-	play(vfx, "zone_" + String(spell.theme), spec, pos, {"radius": radius})
+	play(vfx, "zone_" + String(spell.theme), spec, pos, {"radius": radius, "fire": fire})
 
 ## Camada das marcas no mapa `map`: por cima do piso e sempre por baixo dos
 ## avisos de golpe (EnemySwing). No mundo aberto, que ordena por altura, é o y
@@ -78,12 +77,13 @@ static func ground_layer(map: Node2D) -> Node2D:
 		map.move_child(layer, 0)
 	return layer
 
-static func _ground(vfx: Node, spec: Dictionary, pos: Vector2, radius: float, params: Dictionary) -> void:
+static func _ground(vfx: Node, spec: Dictionary, pos: Vector2, radius: float, params: Dictionary) -> Mark:
 	var surface: String = Mark.surface_at(pos)
 	var parent: Node = vfx._layer("ground")
 	if surface.is_empty() or parent == null:
-		return
+		return null
 	var mark := Mark.new()
+	mark.fire = params.get("fire")
 	mark.setup(radius, spec, params.get("debris", Color(0, 0, 0, 0)))
 	# Antes do add_child: o _ready lê o piso de cada célula sob a marca.
 	var floor_layer := ground_layer(parent)
@@ -105,6 +105,7 @@ static func _ground(vfx: Node, spec: Dictionary, pos: Vector2, radius: float, pa
 		bits.global_position = pos
 		bits.emitting = true
 		bits.finished.connect(bits.queue_free)
+	return mark
 
 static func _subjects(vfx: Node, spec: Dictionary, pos: Vector2, radius: float) -> void:
 	var push := float(spec.get("push", 0.0))

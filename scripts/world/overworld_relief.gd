@@ -16,6 +16,8 @@ const HOUSE_BIOMES := ["forest", "desert", "snow", "plains"]
 const CORNER_UV := [Vector2.ZERO, Vector2(0,64), Vector2(0,128), Vector2.ZERO]
 const WORLD := preload("res://assets/tiles/world_tiles.png")
 const BIOMES := preload("res://assets/tiles/biome_tiles.png")
+const Sacred := preload("res://scripts/world/sacred_art.gd")
+var _sacred := Sacred.new()
 const Art := preload("res://scripts/world/architecture.gd")
 const STYLES := {"town_wall": 0, "stone_wall": 3, "sandstone_wall": 1, "snow_stone_wall": 2, "ruin_wall": 4}
 const CLIFFS := {"mountain_wall": 6, "obsidian_wall": 16}
@@ -96,6 +98,12 @@ func setup(tiles: Node) -> void:
 	_floor.z_index = -1
 	_floor.draw.connect(_draw_floor)
 	add_child(_floor)
+	if tiles.get_parent().get("map_id") == "overworld":
+		_sacred.field(self, _floor)
+		for offset: Vector2i in Sacred.Layout.SHRINE_SOLIDS:
+			var cell := Sacred.Layout.KAELOR + offset
+			if _tile(objects, cell) == "crate":
+				_displays[cell] = ""
 	_door_fronts.z_index = 1
 	_door_fronts.draw.connect(_draw_door_fronts)
 	add_child(_door_fronts)
@@ -150,6 +158,16 @@ func _index_large() -> void:
 		var size := Vector2i(b.size[0], b.size[1])
 		var door := Vector2i(b.door[0], b.door[1])
 		if _tile(objects, door) != "door_open":
+			continue
+		if b.kind == "temple":
+			_lots.append({"kind": b.kind, "rect": Rect2i(origin, size), "door": door,
+				"tex": Sacred.TEMPLES[b.place], "src": Rect2(0,0,384,352)})
+			_sacred.temple(self, b.place, origin, int(b.finish))
+			for offset: Vector2i in Sacred.Layout.TEMPLE_SOLIDS:
+				_displays[origin + offset] = ""
+			for x in 2:
+				for y in [-1, 0, 1]:
+					_passages[door + Vector2i(x,y)] = door
 			continue
 		var civic: bool = CIVIC_PLANS.has(b.kind)
 		var top := int(b.finish) * (CIVIC_ROW if civic else LARGE_ROW)
@@ -320,7 +338,7 @@ func _refresh_beds() -> void:
 func _index_houses() -> void:
 	# As portas das casas ficam em Objects, com piso por dentro e rua por fora.
 	for door in objects.get_used_cells_by_id(0, Vector2i(7, 4)):
-		if _doors.has(door):
+		if _passages.has(door):
 			continue
 		var found := false
 		for plan in ENTRIES.size():
@@ -370,6 +388,9 @@ func doorway_offset(world_position: Vector2) -> Vector2:
 	if not _passages.has(cell):
 		return Vector2.ZERO
 	var door: Vector2i = _passages[cell]
+	# Degraus frontais dos templos acompanham a grade sem desvio lateral.
+	if not _doors.has(door):
+		return Vector2.ZERO
 	var delta := pos - ground.map_to_local(door)
 	var normal: Vector2i = _doors[door]
 	var lateral := normal.x != 0
@@ -499,7 +520,7 @@ func _draw_door_fronts() -> void:
 				Rect2(plan * 32, src.position.y + 160, 32, 32))
 	if _large_tex:
 		for b in _lots:
-			if _area.has_point(b.door):
+			if b.has("front") and _area.has_point(b.door):
 				_door_fronts.draw_texture_rect_region(b.tex, Rect2(Vector2(b.door * 32), Vector2(32,32)), b.front)
 
 ## Frisos de pedra e metal ladeiam a via do antigo portão até o bairro novo:
@@ -672,6 +693,9 @@ func _draw_row(row: Node2D) -> void:
 			continue
 		var p := Vector2(cell * 32)
 		var prop: String = _props[cell]
+		if prop == "statue":
+			_sacred.draw_statue(row, cell)
+			continue
 		if Art.ITEMS.has(prop):
 			var key := "forge" if prop == "market_stall" and _stalls.get(cell, 7) == 6 else prop
 			Art.draw_item(row, p, key, Art.style_for(cell), _stalls.has(cell))

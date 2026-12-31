@@ -9,7 +9,8 @@ extends RefCounted
 ##  - `party_buff` {mods} + `duration` + `radius`: buff no dono e nos
 ##    aliados (grupos "ally"/"summon" com Stats) no raio. Valores × poder da
 ##    skill × (1 + passivo `aura_power_pct`). `aura_vfx` = aura de cada um.
-##  - `self_buff` {mods} + `duration`: só no dono (× poder).
+##  - `self_buff` {mods} + `duration`: só no dono (× poder × (1 +
+##    `aura_power_pct`) no que é positivo).
 ##  - `enemy_debuff` {radius, slow, slow_duration, weaken, weaken_duration}:
 ##    intimidação (lentidão/fraqueza) nos inimigos no raio.
 ##  - `heal` {flat, pct}: cura o dono (flat + pct do HP máx.) × poder.
@@ -40,7 +41,7 @@ static func cast(caster: Node, spell: Dictionary, stats: Stats, _dir: Vector2, _
 				{"target": who, "duration": duration, "mods": mods})
 	var sb: Dictionary = spell.get("self_buff", {})
 	if not sb.is_empty():
-		var mods2 := scale_mods(sb, p)
+		var mods2 := boost(scale_mods(sb, p), U.mod(stats, "aura_power_pct"))
 		stats.add_timed_modifier(mods2, duration)
 		VFX.spawn(String(spell.get("aura_vfx", "iron_skin_aura")), body.global_position,
 			{"target": caster, "duration": duration, "mods": mods2})
@@ -55,7 +56,7 @@ static func cast(caster: Node, spell: Dictionary, stats: Stats, _dir: Vector2, _
 	if not hl.is_empty():
 		var amount := (float(hl.get("flat", 0)) + float(hl.get("pct", 0.0)) * stats.max_hp) * p
 		stats.heal(maxi(1, int(round(amount))))
-	VFX.spawn(String(spell.get("vfx_cast", "")), body.global_position, {"radius": float(spell.get("radius", 96.0))})
+	VFX.spawn(String(spell.get("vfx_cast", "")), body.global_position, {"radius": float(spell.get("radius", 96.0)), "target": body})
 	U.toast(spell, duration if (not pb.is_empty() or not sb.is_empty()) else 0.0)
 
 ## Provoca um inimigo: persegue `who` por `duration` s (meta `v9_taunted`).
@@ -79,6 +80,17 @@ static func party(caster: Node, radius: float) -> Array[Node2D]:
 			if (n as Node2D).global_position.distance_to(origin) <= radius:
 				out.append(n)
 	return out
+
+## Força das auras, gritos e escudos (`aura_power_pct`) num bloco de
+## modificadores. O preço da postura (valores negativos) não cresce junto.
+static func boost(mods: Dictionary, more: float) -> Dictionary:
+	if more <= 0.0:
+		return mods
+	var good := {}
+	for key: String in mods:
+		if float(mods[key]) > 0.0:
+			good[key] = mods[key]
+	return mods.merged(scale_mods(good, 1.0 + more), true)
 
 ## Multiplica os valores de um bloco de modificadores (defesa/máximos
 ## inteiros arredondados).

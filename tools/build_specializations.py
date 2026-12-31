@@ -72,8 +72,8 @@ hit("paladin","dawn_edge","Fio da Aurora","sunblade","A lâmina sagrada cura 35%
     19, 7, 23, heal_pct=.35, stun=.7, vfx_hit="holy_impact")
 field("paladin","sanctum","Solo Sacro","sun","Consagra o chão sob seus pés. Quatro pulsos ferem inimigos e curam aliados próximos.",
       38, 14, 10, GOLD, "holy", 4, 86, heal=6, centered=True)
-hit("barbarian","axe_storm","Chuva de Aço","axes","Dois golpes frontais em rápida sucessão. Causam o dobro de dano abaixo de 35% de vida.",
-    26, 8, 22, mode="flurry", hits=2, hit_mult=.86, interval=.27, execute=dict(threshold=.35,mult=2))
+hit("barbarian","axe_storm","Chuva de Aço","axes","Dois golpes frontais em rápida sucessão. Fazem sangrar por 4 s e causam o dobro de dano abaixo de 35% de vida.",
+    26, 8, 22, mode="flurry", hits=2, hit_mult=.86, interval=.27, execute=dict(threshold=.35,mult=2), bleed=dict(dps=4,duration=4))
 hit("barbarian","rupture_ground","Terra Rasgada","quake","Arremessa o machado no ponto mirado e faz sangrar os inimigos por 4 s.",
     34, 10, 28, mode="aim_area", range=175, radius=54, vfx_area="ground_slam", bleed=dict(dps=6,duration=4))
 hit("monk","still_palm","Palma Serena","palm","Golpe de punho que atordoa o arco frontal por 2 s. Recupera 30% do dano.",
@@ -85,7 +85,7 @@ add("archer","winter_fan","Leque Polar","arrows","Dispara três flechas em leque
     range=365, fx="arrow_shot", color=FROST, slow=dict(factor=.35,duration=3),
     vfx=dict(cast="bow_cast",trail="ice_trail",impact="ice_shatter"))
 pact("archer","snow_hunter","Lobo da Neve","snow_wolf",85,12,19,30,40,FROST,
-     "Chama um lobo veloz para perseguir presas por 40 s. Escala com Arquearia.", attack_cooldown=.86)
+     "Chama um lobo veloz para perseguir presas por 40 s. As mordidas deixam o alvo gelado. Escala com Arquearia.", attack_cooldown=.86, element="ice")
 hit("thief","venom_fan","Dardos Tóxicos","venom","Arremessa dardos em uma pequena área. Aplica veneno por 5 s e reduz a velocidade em 40%.",
     23, 8, 14, mode="aim_area",range=172,radius=49,poison=dict(dps=5,duration=5),
     slow=dict(factor=.6,duration=3),vfx_area="ambush_strike")
@@ -100,8 +100,8 @@ missiles("mage","prism_shards","Estilhaços","crystals","Leque de cinco lascas d
          28,5,15,5,FROST,"ice",slow=dict(factor=.5,duration=2))
 field("mage","ember_seal","Selo de Brasas","flame","Grava uma runa na mira. Cinco pulsos de fogo castigam inimigos que permanecerem no círculo.",
       39,12,14,FIRE,"fire",5,78)
-field("battlemage","runic_forge","Forja Rúnica","forge","Cria um anel sob seus pés. Três pulsos somam 40% da defesa ao dano de cada impacto.",
-      28,9,10,VOID,"arcane",3,74,centered=True,defense_scale=.4)
+field("battlemage","runic_forge","Forja Rúnica","forge","Cria um anel de brasas sob seus pés. Três pulsos de fogo somam 40% da defesa ao dano de cada impacto e deixam o alvo queimando.",
+      28,9,10,[1,.55,.3],"fire",3,74,centered=True,defense_scale=.4,element="fire")
 pact("battlemage","forge_guard","Sentinela","magma_golem",154,16,24,42,42,[.8,.72,1],
      "Anima um guardião de magma por 42 s. Tem 6 de defesa e golpes pesados.", defense=6,attack_cooldown=1.55)
 missiles("sorcerer","cinder_split","Três Sóis","suns","Arremessa três projéteis de fogo divergentes. Mire de perto para concentrar o dano.",
@@ -115,11 +115,11 @@ pact("necromancer","bone_guard","Guarda Óssea","skeleton_warrior",95,10,22,45,4
 pact("necromancer","grave_archon","Arconte","necromancer",110,18,26,48,55,VOID,
      "Chama um arconte que dispara magia sombria à distância por 55 s.",ranged=dict(range=255,fx="dark_bolt",color=VOID),attack_cooldown=1.6)
 pact("warlock","pact_hound","Cão do Pacto","hellhound",76,12,17,29,32,[1,.62,.76],
-     "Traz um caçador infernal de ataques rápidos por 32 s.",attack_cooldown=.87)
+     "Traz um caçador infernal de ataques rápidos por 32 s. As mordidas deixam o alvo queimando.",attack_cooldown=.87,element="fire")
 field("warlock","red_tithe","Dízimo Rubro","blood","Cinco pulsos sob seus pés roubam 25% do dano. O sacrifício é mais eficaz cercado por inimigos.",
       42,16,12,[1,.22,.4],"dark",5,85,drain=.25,centered=True)
-field("shaman","root_circle","Raízes","roots","Raízes na área mirada atingem três vezes e reduzem a velocidade em 80%.",
-      24,9,10,JADE,"nature",3,88,slow=.2)
+field("shaman","root_circle","Raízes","roots","Raízes encharcadas na área mirada atingem três vezes, molham e reduzem a velocidade em 80%.",
+      24,9,10,JADE,"nature",3,88,slow=.2,wets=True)
 pact("shaman","life_tree","Árvore Vital","blighted_treant",104,1,22,43,18,JADE,
      "Planta na mira uma árvore que cura o grupo próximo a cada 2 s por 18 s.",
      static=True,at_aim=True,pulse=dict(kind="heal",every=2,radius=115,amount=6))

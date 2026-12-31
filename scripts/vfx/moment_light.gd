@@ -4,7 +4,7 @@ extends Node2D
 ## Fica acima dos personagens e abaixo dos efeitos e do HUD.
 
 const Z := 4
-const MAX := 6
+const MAX := 16
 const RISE := 0.05
 
 var _lights: Array[Dictionary] = []
@@ -18,11 +18,23 @@ func _init() -> void:
 	material = ink
 	hide()
 
-func add(pos: Vector2, radius: float, color: Color, strength: float, seconds: float) -> void:
+## `glow` (opcional): função que devolve a força de 0 a 1 enquanto a fonte arde;
+## a luz fica até ela devolver 0 ou a fonte sumir, e `seconds` não conta.
+func add(pos: Vector2, radius: float, color: Color, strength: float, seconds: float, glow := Callable()) -> void:
 	if _lights.size() >= MAX:
-		_lights.pop_front()
-	_lights.append({"pos": pos, "radius": radius, "color": color, "strength": strength, "time": seconds, "t": 0.0})
+		# Sai a mais fraca, para um fogo que ainda arde não apagar por outro.
+		var dim := 0
+		for i in _lights.size():
+			if _power(_lights[i]) < _power(_lights[dim]):
+				dim = i
+		_lights.remove_at(dim)
+	_lights.append({"glow": glow, "lasting": glow.is_valid(), "pos": pos, "radius": radius, "color": color, "strength": strength, "time": seconds, "t": 0.0})
 	show()
+
+func _power(l: Dictionary) -> float:
+	if l.lasting:
+		return l.strength * (l.glow.call() if l.glow.is_valid() else 0.0)
+	return l.strength * pow(1.0 - minf(l.t / l.time, 1.0), 1.6)
 
 func clear() -> void:
 	_lights.clear()
@@ -36,7 +48,7 @@ func _process(delta: float) -> void:
 		return
 	for l in _lights:
 		l.t += delta
-	_lights = _lights.filter(func(l: Dictionary) -> bool: return l.t < l.time)
+	_lights = _lights.filter(func(l: Dictionary) -> bool: return _power(l) > 0.0)
 	if _lights.is_empty():
 		hide()
 		return
@@ -46,9 +58,12 @@ func _process(delta: float) -> void:
 	var inks := PackedVector4Array()
 	for l in _lights:
 		var at: Vector2 = l.pos - global_position
-		var fade := minf(l.t / RISE, 1.0) * pow(1.0 - l.t / l.time, 1.6)
+		var power := minf(l.t / RISE, 1.0) * _power(l)
+		if l.lasting:
+			# O fogo treme, cada um no seu ritmo.
+			power *= 1.0 + 0.07 * sin(l.t * 9.0 + l.pos.x) * sin(l.t * 5.3 + l.pos.y)
 		spots.append(Vector3(at.x, at.y, l.radius))
-		inks.append(Vector4(l.color.r, l.color.g, l.color.b, l.strength * fade))
+		inks.append(Vector4(l.color.r, l.color.g, l.color.b, power))
 	spots.resize(MAX)
 	inks.resize(MAX)
 	material.set_shader_parameter("spots", spots)

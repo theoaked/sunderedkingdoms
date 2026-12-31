@@ -418,7 +418,7 @@
 			"path_blade_circle": {
 				"name": "Ciranda de Lâminas",
 				"type": "active",
-				"description": "Espadas giram ao seu redor por 6 s e acompanham seus passos, cortando quem chegar perto.",
+				"description": "Espadas giram ao seu redor por 6 s e acompanham seus passos. Cortam quem chegar perto e fazem sangrar por 3 s.",
 				"spell": "blade_circle",
 				"skill": "blades",
 				"max_rank": 5,
@@ -1704,7 +1704,7 @@
 			"path_solar_pillar": {
 				"name": "Pilar Solar",
 				"type": "active",
-				"description": "Um pilar de luz queima a área mirada por 7 s e cura aliados dentro dele.",
+				"description": "Um pilar estreito de luz queima a área mirada por 6 s e cura aliados dentro dele. No fim ele explode, com duas vezes e meia o dano de um pulso.",
 				"spell": "solar_pillar",
 				"skill": "holy",
 				"max_rank": 5,
@@ -2072,7 +2072,7 @@
 			"path_axe_storm": {
 				"name": "Chuva de Aço",
 				"type": "active",
-				"description": "Dois golpes frontais em rápida sucessão. Causam o dobro de dano abaixo de 35% de vida.",
+				"description": "Dois golpes frontais em rápida sucessão. Fazem sangrar por 4 s e causam o dobro de dano abaixo de 35% de vida.",
 				"spell": "axe_storm",
 				"skill": "heavy",
 				"max_rank": 5,
@@ -3808,7 +3808,7 @@
 			"path_snow_hunter": {
 				"name": "Lobo da Neve",
 				"type": "active",
-				"description": "Chama um lobo veloz para perseguir presas por 40 s. Escala com Arquearia.",
+				"description": "Chama um lobo veloz para perseguir presas por 40 s. As mordidas deixam o alvo gelado. Escala com Arquearia.",
 				"spell": "snow_hunter",
 				"skill": "archery",
 				"max_rank": 5,

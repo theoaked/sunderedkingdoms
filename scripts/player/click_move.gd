@@ -14,6 +14,7 @@ extends Node2D
 ## passo com `next_dir`; aqui só se decide o caminho.
 
 const Pierce := preload("res://scripts/abilities/pierce.gd")
+const Form := preload("res://scripts/abilities/transmutation.gd")
 const Warnings := preload("res://scripts/combat/ground_warnings.gd")
 ## Segurar mais que isto (s) deixa de ser clique e passa a seguir o cursor.
 const HOLD := 0.3
@@ -255,6 +256,8 @@ func _in_range() -> bool:
 	if not follow.is_empty() and Pierce.reaches(player, SpellDB.get_spell(follow), _enemy):
 		return true
 	if caster.primary_is_melee():
+		if Form.can_pounce(player, _enemy):
+			return true
 		var reach := 1 if player.Punch.is_punch(caster.get_primary()) else -1
 		return cell in player.melee_cells(_enemy.global_position - player.global_position, reach)
 	var reach := minf(float(caster.get_primary_spell().get("range", NEAR)), player.LOCK_RANGE) * 0.9

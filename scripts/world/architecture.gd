@@ -3,6 +3,14 @@ extends Node2D
 ## Índices de tools/build_architecture.py. Cada cenário conserva sua TileMap de colisão.
 const WALLS := preload("res://assets/tiles/architecture.png")
 const PROPS := preload("res://assets/tiles/structure_props.png")
+const STATUES := preload("res://assets/tiles/sacred/Oito.png")
+enum God { VULKOR, SOLVIA, MAELGOTH, AURELIA, VAELEN, SYLVARA, NOCTIS, KAELOR }
+const CULTS := {
+	"crypt": [God.MAELGOTH, God.KAELOR, God.MAELGOTH, God.NOCTIS],
+	"dg_catacumbas": [God.MAELGOTH, God.SOLVIA, God.MAELGOTH, God.AURELIA],
+	"dg_tumba": [God.KAELOR, God.NOCTIS, God.SOLVIA, God.MAELGOTH],
+	"dg_cripta_gelo": [God.KAELOR, God.VULKOR, God.KAELOR, God.MAELGOTH],
+}
 const Relics := preload("res://scripts/world/prop_art.gd")
 const MATERIALS := ["forest", "desert", "snow", "plains", "ruin",
 	"crypt", "cave", "dg_raizes", "dg_mina", "dg_catacumbas", "dg_forte", "dg_farol",
@@ -98,6 +106,8 @@ func setup(ground: TileMapLayer, map_id: String) -> void:
 	add_child(_front)
 	var objects: TileMapLayer = ground.get_node("../Objects")
 	objects.self_modulate.a = 0.0
+	var cult: Array = CULTS.get(map_id, God.values())
+	var statue_index := 0
 	for c in objects.get_used_cells():
 		var key := String(objects.get_cell_tile_data(c).get_custom_data("name"))
 		if key in ["torch","campfire"]:
@@ -107,7 +117,12 @@ func setup(ground: TileMapLayer, map_id: String) -> void:
 		sprite.position = objects.map_to_local(c)
 		sprite.region_enabled = true
 		sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-		if Relics.texture(key):
+		if key == "statue":
+			sprite.texture = STATUES
+			sprite.offset = Vector2(-32, -42)
+			sprite.region_rect = Rect2(cult[statue_index % cult.size()] * 64, _style * 64, 64, 64)
+			statue_index += 1
+		elif Relics.texture(key):
 			Relics.sprite(sprite, key)
 		elif ITEMS.has(key):
 			sprite.texture = PROPS

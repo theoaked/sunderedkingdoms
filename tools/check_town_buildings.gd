@@ -145,7 +145,9 @@ func _check_lots() -> void:
 					for w: Array in plan[2]:
 						var along: int = x if w[0] == "x" else y
 						solid = solid or ((y if w[0] == "x" else x) == w[1] and along >= w[2] and along <= w[3] and not along in w[4])
-					_check(_name(_ground, origin + g).begins_with("wood_") != (solid and g != plan[1]), "%s: parede de %s em %s" % [city, use, g])
+					# A porta do templo tem duas casas de largura.
+					var entry: bool = g == plan[1] or use == "templo" and g == plan[1] + Vector2i.RIGHT
+					_check(_name(_ground, origin + g).begins_with("wood_") != (solid and not entry), "%s: parede de %s em %s" % [city, use, g])
 		# Casa à venda: vazia, com placa ao lado da porta.
 		var house: Dictionary = housing.house(city)
 		_check(house.interior.size == Vector2i(6, 5) and house.door == _v(lots.home.door), "%s: lote da casa" % city)

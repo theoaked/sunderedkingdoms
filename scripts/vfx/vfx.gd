@@ -166,6 +166,8 @@ func spawn(effect_id: String, pos: Vector2, params: Dictionary = {}) -> Node:
 			# Posição ANTES do add_child: o _ready já cria partes ("spawn").
 			if parent is Node2D:
 				fx.position = (parent as Node2D).to_local(pos)
+			if fx._target:
+				fx.gap = pos - fx._target.global_position
 			parent.add_child(fx)
 			spawn_count += 1
 			if String(def.get("layer", "top")) == "ground":
@@ -564,7 +566,7 @@ func _on_stats_damaged(amount: int, source: Node, st: Stats) -> void:
 			hit_id = eid
 			if crit:
 				spawn("hit_crit", pos, {"dir": away})
-	spawn(hit_id, pos, {"dir": away})
+	spawn(hit_id, pos, {"dir": away, "chain_jump": who.has_meta("_vfx_chain_jump")})
 	if who is Enemy and MobDB.bleeds(who.enemy_id):
 		_blood_hit(pos, away, crit or st.hp == 0)
 	_knock(who, away)

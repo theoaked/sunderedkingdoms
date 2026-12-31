@@ -495,25 +495,52 @@ class Wildfire extends Node2D:
 	var left: float = WILDFIRE.time
 	var trail := false
 	var _next := 0.0
+	var _age := 0.0
+	var _tongues: Array = []
 
 	func _ready() -> void:
 		add_to_group("ground_flames")
+		# Poucas e baixas: a marca queimada embaixo é o que se quer ver.
+		var many := 3 if trail else 4
+		for i in many:
+			_tongues.append([Vector2.from_angle(TAU * i / many + 0.6) * Vector2(1.0, 0.75) * (13.0 if trail else 20.0), i * 1.7, 12.0 if i % 2 else 9.0])
 		if trail:
-			BigMoment.play(VFX, "ember_trail", {"mark": "burn", "life": 6, "light": [1.0, 0.55, 0.2], "strength": 0.3, "reach": 1.2, "time": 0.4}, global_position, {"radius": 22.0})
+			BigMoment.play(VFX, "ember_trail", {"mark": "burn", "life": 6, "light": [1.0, 0.55, 0.2], "strength": 0.3, "reach": 1.2, "time": 0.4}, global_position, {"radius": 22.0, "fire": self})
 			return
 		VFX.spawn("fire_explosion_small", global_position)
-		BigMoment.play(VFX, "wildfire", {"mark": "burn", "life": 12, "light": [1.0, 0.55, 0.2], "strength": 0.5, "reach": 1.6, "time": 0.5}, global_position, {"radius": 30.0})
+		BigMoment.play(VFX, "wildfire", {"mark": "burn", "life": 12, "light": [1.0, 0.55, 0.2], "strength": 0.5, "reach": 1.6, "time": 0.5}, global_position, {"radius": 30.0, "fire": self})
+
+	func _draw() -> void:
+		var fade := clampf(minf(left / 0.5, _age / 0.2), 0.0, 1.0)
+		for t: Array in _tongues:
+			_tongue(t[0].round(), t[2], t[1], fade)
+			# Uma fagulha que sobe de cada chama.
+			var rise := fposmod(_age * 1.2 + t[1], 1.0)
+			draw_rect(Rect2((t[0] + Vector2(sin(_age * 3.0 + t[1]) * 3.0, -8.0 - rise * 14.0)).round(), Vector2.ONE), Color(1.0, 0.75, 0.35, fade * (1.0 - rise)))
+
+	## Uma chama baixa em pixels inteiros: borda vermelha, meio laranja, miolo claro.
+	func _tongue(at: Vector2, tall: float, phase: float, fade: float) -> void:
+		var beat := floorf(_age * 10.0) + phase * 5.0
+		var h := int(tall + sin(beat * 2.3) * 2.0)
+		for layer: Array in [[1.0, 3.6, Color("e8401c")], [0.72, 2.5, Color("ff8a24")], [0.4, 1.4, Color("ffe07a")]]:
+			var top := int(h * float(layer[0]))
+			for y in top:
+				var k := y / float(top)
+				var wide := roundf(float(layer[1]) * sin(PI * (0.3 + 0.7 * k)))
+				var sway := roundf(sin(beat * 1.7 + y * 0.45) * 1.6 * y / h)
+				draw_rect(Rect2(at + Vector2(sway - wide, -y), Vector2(wide * 2.0 + 1.0, 1.0)), Color(layer[2], fade))
 
 	func _process(delta: float) -> void:
 		left -= delta
 		_next -= delta
+		_age += delta
+		queue_redraw()
 		if left <= 0.0:
 			queue_free()
 			return
 		if _next > 0.0:
 			return
 		_next = 0.5
-		VFX.spawn("burn_fire", global_position, {"duration": 0.6})
 		(load("res://scripts/combat/ground_patch.gd") as GDScript).touch(attacker if is_instance_valid(attacker) else null, "fire", roundi(force), global_position, WILDFIRE.radius * 0.5)
 		var near := get_tree().get_nodes_in_group("enemy")
 		if not trail:

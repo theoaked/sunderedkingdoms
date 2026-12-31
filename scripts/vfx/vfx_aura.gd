@@ -33,6 +33,7 @@ var _check: float = 0.0
 var _ending: bool = false
 var _tinted: Node2D
 var _fade: Tween
+var _lamp: Node2D
 
 func setup(p_id: String, p_def: Dictionary, p_params: Dictionary, vfx: Node) -> void:
 	effect_id = p_id
@@ -69,6 +70,9 @@ func _ready() -> void:
 		_particles.position = _vfx.vec_of(pdef.get("offset", [0, 0]))
 		_front.add_child(_particles)
 		_particles.emitting = true
+	# Quem queima clareia em volta, e a luz some com a chama.
+	if def.has("lamp"):
+		_lamp = DayLight.add_light(self, Vector2.ZERO, float(def.lamp), Color.BLACK)
 	_apply_tint()
 	modulate.a = 0.0
 	create_tween().tween_property(self, "modulate:a", 1.0, 0.15)
@@ -92,6 +96,8 @@ func _exit_tree() -> void:
 
 func _process(delta: float) -> void:
 	_t += delta
+	if _lamp:
+		_lamp.color = _color() * (0.5 * modulate.a)
 	if _ending:
 		return
 	_left -= delta
@@ -185,6 +191,14 @@ func _draw() -> void:
 ## Na frente: bolha, auréola, órbitas.
 func _draw_front() -> void:
 	var c := _color()
+	if def.has("ring") and effect_id.ends_with("_aura") and not def.has("bubble"):
+		var ring: Dictionary = def.ring
+		var radius := float(ring.get("radius", 14.0))
+		for i in 5:
+			var phase := fposmod(_t * 0.65 + i * 0.4, 1.0)
+			var angle := _t * float(ring.get("spin", 1.2)) + TAU * i / 5.0
+			var pos := Vector2(cos(angle) * radius, sin(angle) * radius * 0.42 + 10 - phase * 27)
+			_glint(pos, c, sin(phase * PI))
 	if def.has("bubble"):
 		var b: Dictionary = def["bubble"]
 		var r := float(b.get("radius", 16.0)) * (1.0 + 0.03 * sin(_t * 3.0))
@@ -199,6 +213,7 @@ func _draw_front() -> void:
 		# Brilhos girando na borda da bolha.
 		for i in 3:
 			var a0 := _t * 1.6 + TAU * float(i) / 3.0
+			_glint(center + Vector2.from_angle(a0 + 0.7) * r, c, 0.72 + 0.28 * sin(7 * _t + i * 2))
 			_front.draw_arc(center, r, a0, a0 + 0.7, 8, Color(1, 1, 1, c.a * 0.7), 1.5, true)
 	if def.has("halo"):
 		var h: Dictionary = def["halo"]
@@ -219,3 +234,9 @@ func _draw_front() -> void:
 				_front.draw_texture_rect(tex, Rect2(p - Vector2(size, size) / 2.0, Vector2(size, size)), false, c)
 			else:
 				_front.draw_circle(p, size / 3.0, c)
+
+func _glint(pos: Vector2, tint: Color, power: float) -> void:
+	var c := Color(tint.lightened(0.6), power * tint.a)
+	var ray := Vector2.RIGHT * (1.0 + power * 1.8)
+	_front.draw_line(pos - ray, pos + ray, c, 1.0)
+	_front.draw_line(pos - ray.orthogonal(), pos + ray.orthogonal(), c, 1.0)

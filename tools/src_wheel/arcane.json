@@ -414,7 +414,7 @@
 			"path_sea_of_flames": {
 				"name": "Mar de Chamas",
 				"type": "active",
-				"description": "Incendeia a área mirada por 7 s. Quem pisa nas chamas continua queimando por 2 s.",
+				"description": "Incendeia a área mirada por 7 s. O fogo nasce pequeno e se espalha até quase o dobro do raio. Quem pisa nele continua queimando por 2 s.",
 				"spell": "sea_of_flames",
 				"skill": "elemental",
 				"max_rank": 5,
@@ -795,7 +795,7 @@
 			"path_runic_forge": {
 				"name": "Forja Rúnica",
 				"type": "active",
-				"description": "Cria um anel sob seus pés. Três pulsos somam 40% da defesa ao dano de cada impacto.",
+				"description": "Cria um anel de brasas sob seus pés. Três pulsos de fogo somam 40% da defesa ao dano de cada impacto e deixam o alvo queimando.",
 				"spell": "runic_forge",
 				"skill": "elemental",
 				"max_rank": 5,
@@ -1063,7 +1063,7 @@
 			"path_rune_orbit": {
 				"name": "Órbita Rúnica",
 				"type": "active",
-				"description": "Runas giram ao seu redor por 7 s, seguem seus passos e ferem inimigos próximos.",
+				"description": "Runas giram ao seu redor por 7 s, seguem seus passos e ferem inimigos próximos. No fim, oito delas disparam para todos os lados.",
 				"spell": "rune_orbit",
 				"skill": "elemental",
 				"max_rank": 5,
@@ -2796,7 +2796,7 @@
 			"path_pact_hound": {
 				"name": "Cão do Pacto",
 				"type": "active",
-				"description": "Traz um caçador infernal de ataques rápidos por 32 s.",
+				"description": "Traz um caçador infernal de ataques rápidos por 32 s. As mordidas deixam o alvo queimando.",
 				"spell": "pact_hound",
 				"skill": "shadow",
 				"max_rank": 5,
@@ -3516,7 +3516,7 @@
 			"path_boar_form": {
 				"name": "Forma de Javali",
 				"type": "active",
-				"description": "O javali recebe 20% menos dano e causa 30% mais dano corpo a corpo. Move-se 10% mais devagar. Dura 18 s.",
+				"description": "O javali recebe 20% menos dano e causa 30% mais dano corpo a corpo. Move-se 10% mais devagar. Depois de 3 passos sem parar, o próximo golpe básico corpo a corpo é uma investida: 60% mais dano e atordoa por 0,8 s. Dura 18 s.",
 				"spell": "boar_form",
 				"skill": "nature",
 				"max_rank": 5,
@@ -3650,7 +3650,7 @@
 			"path_jackal_form": {
 				"name": "Forma de Chacal",
 				"type": "active",
-				"description": "O chacal corre 28% mais rápido, ganha 16% de chance de crítico e recupera 2 de vigor por segundo. Dura 16 s.",
+				"description": "O chacal corre 28% mais rápido, ganha 16% de chance de crítico e recupera 2 de vigor por segundo. A cada 4 s, o golpe básico corpo a corpo salta até um inimigo a até 3 passos e causa 40% mais dano. Dura 16 s.",
 				"spell": "jackal_form",
 				"skill": "nature",
 				"max_rank": 5,
@@ -3752,7 +3752,7 @@
 			"path_thorn_eruption": {
 				"name": "Erupção de Espinhos",
 				"type": "active",
-				"description": "Espinhos rompem o solo ao redor do druida e fazem sangrar por 4 s.",
+				"description": "Espinhos rompem o solo ao redor do druida. Fazem sangrar e envenenam por 4 s.",
 				"spell": "thorn_eruption",
 				"skill": "nature",
 				"max_rank": 5,
@@ -3887,7 +3887,7 @@
 			"path_scorpion_form": {
 				"name": "Forma de Escorpião",
 				"type": "active",
-				"description": "O escorpião ganha 14% de chance de crítico e causa 31% mais dano corpo a corpo e 20% mais dano à distância. Dura 16 s.",
+				"description": "O escorpião ganha 14% de chance de crítico e causa 31% mais dano corpo a corpo e 20% mais dano à distância. Metade dos seus acertos envenena por 4 s. Dura 16 s.",
 				"spell": "scorpion_form",
 				"skill": "nature",
 				"max_rank": 5,
@@ -4291,7 +4291,7 @@
 			"path_elder_root_form": {
 				"name": "Forma de Raiz Ancestral",
 				"type": "active",
-				"description": "A raiz ancestral recupera 5 de vida por segundo e recebe 40% menos dano. Move-se 18% mais devagar. Dura 22 s.",
+				"description": "A raiz ancestral recupera 5 de vida por segundo e recebe 40% menos dano. Move-se 18% mais devagar. Ao surgir, e quando apanha de perto, prende por 1,5 s os inimigos a até 3 passos, no máximo uma vez a cada 5 s. Dura 22 s.",
 				"spell": "elder_root_form",
 				"skill": "nature",
 				"max_rank": 5,
@@ -4526,7 +4526,7 @@
 			"path_root_circle": {
 				"name": "Raízes",
 				"type": "active",
-				"description": "Raízes na área mirada atingem três vezes e reduzem a velocidade em 80%.",
+				"description": "Raízes encharcadas na área mirada atingem três vezes, molham e reduzem a velocidade em 80%.",
 				"spell": "root_circle",
 				"skill": "nature",
 				"max_rank": 5,

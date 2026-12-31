@@ -56,6 +56,12 @@ var flames := 0.0
 var frost := 0.0
 ## Atravessa quem acerta e segue até o alcance ou a parede (tiro pesado).
 var pierce := false
+## Curva (rad/s) para perseguir quem está à frente (0 = voa reto).
+var homing := 0.0
+## Só persegue quem está a até isto dele, dentro deste ângulo do rumo.
+const SEEK := 150.0
+const SEEK_CONE := deg_to_rad(65.0)
+var _prey: Node2D
 const Patch := preload("res://scripts/combat/ground_patch.gd")
 ## Efeitos visuais (campo `vfx` da magia: `trail`, `impact`). Vazio = usa o
 ## padrão do `fx_id` em data/vfx.json → `projectiles` (projéteis de mob).
@@ -111,6 +117,8 @@ func setup(p_direction: Vector2, p_damage: int, p_speed: float, p_range: float, 
 func _physics_process(delta: float) -> void:
 	var step := speed * delta
 	_traveled += step
+	if homing > 0.0:
+		_seek(delta)
 	if _streak.a > 0:
 		queue_redraw()
 	if _launch_offset.is_zero_approx():
@@ -124,6 +132,27 @@ func _physics_process(delta: float) -> void:
 		Patch.touch(source if is_instance_valid(source) else null, "fire", damage, global_position)
 	if _traveled >= max_range:
 		_finish("")
+
+## Vira aos poucos para a presa. Quem sai do ângulo escapa.
+func _seek(delta: float) -> void:
+	if not _in_sight(_prey):
+		_prey = null
+		var best := INF
+		for e in get_tree().get_nodes_in_group("enemy"):
+			if _in_sight(e) and not Enemy.node_is_calm(e):
+				var off := absf(direction.angle_to(e.global_position - global_position)) * 60.0 + global_position.distance_to(e.global_position)
+				if off < best:
+					best = off
+					_prey = e
+	if _prey:
+		direction = direction.rotated(clampf(direction.angle_to(_prey.global_position - global_position), -homing * delta, homing * delta))
+		rotation = direction.angle()
+
+func _in_sight(e: Variant) -> bool:
+	if not is_instance_valid(e) or not (e is Node2D) or not e.has_node("Stats") or (e.get_node("Stats") as Stats).is_dead:
+		return false
+	var to: Vector2 = e.global_position - global_position
+	return to.length() <= SEEK and absf(direction.angle_to(to)) <= SEEK_CONE
 
 func _light_bush() -> void:
 	var cell := Grid.world_to_cell(global_position)

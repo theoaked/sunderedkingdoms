@@ -11,6 +11,9 @@ extends Node2D
 ##  - `restore` {stamina, mana}: recurso por pulso em que atingiu alguém;
 ##  - `ramp`: cada pulso soma essa fração ao dano;
 ##  - `opening`: multiplica o dano do primeiro pulso;
+##  - `spread` [de, até]: o raio cresce entre essas partes de `radius`;
+##  - `finale` {kind, mult}: ao acabar o tempo, "blast" acerta de novo quem está
+##    dentro e "shards" lança `count` projéteis em volta, a até `range` px;
 ##  - `flammable`: fogo a explode (`explode`, chamado por ground_patch.gd).
 ## O dano não passa pelos efeitos "ao acertar" dos itens: um pulso repetido em
 ## muitos inimigos multiplicaria o bônus fixo de uma arma lendária.
@@ -21,6 +24,7 @@ const U := preload("res://scripts/abilities/ability_util.gd")
 const Arcane := preload("res://scripts/abilities/arcane_util.gd")
 const Burst := preload("res://scripts/abilities/area_burst.gd")
 const Art := preload("res://scripts/abilities/area_art.gd")
+const PROJECTILE := preload("res://scenes/combat/projectile.tscn")
 const DayLight := preload("res://scripts/world/day_light.gd")
 ## Zonas simultâneas da mesma magia por dono; a mais antiga sai.
 const MAX_SAME := 2
@@ -31,6 +35,7 @@ var source: Node2D
 var stats: Stats
 var spell: Dictionary
 var radius := 64.0
+var _base := 64.0
 var left := 0.0
 var age := 0.0
 var pulses := 0
@@ -38,6 +43,7 @@ var _next := 0.0
 var _serial := 0
 var _props: Array = []
 var _light: Node2D
+var _stain: Node2D
 
 static func cast(caster: Node, definition: Dictionary, attributes: Stats, dir: Vector2, target: Vector2) -> void:
 	var body := caster as Node2D
@@ -50,7 +56,10 @@ static func cast(caster: Node, definition: Dictionary, attributes: Stats, dir: V
 	zone.source = body
 	zone.stats = attributes
 	zone.spell = definition
-	zone.radius = float(definition.radius)
+	zone._base = float(definition.radius)
+	zone.radius = zone._base
+	if definition.has("spread"):
+		zone._widen()
 	zone.left = float(definition.duration)
 	zone._serial = VFX.map_serial()
 	zone.z_index = -1
@@ -58,9 +67,9 @@ static func cast(caster: Node, definition: Dictionary, attributes: Stats, dir: V
 	zone.global_position = body.global_position
 	if definition.get("at_aim", false):
 		zone.global_position += (target - body.global_position).limit_length(float(definition.get("range", 200.0)))
-	zone._light = DayLight.add_light(zone, Vector2.ZERO, zone.radius * 1.5, Color.BLACK)
+	zone._light = DayLight.add_light(zone, Vector2.ZERO, zone._base * 1.5, Color.BLACK)
 	if not definition.get("follow", false) and not definition.has("seek"):
-		VFX.BigMoment.zone(VFX, definition, zone.global_position, zone.radius, zone.left)
+		VFX.BigMoment.zone(VFX, definition, zone.global_position, zone.radius, zone.left, zone)
 	var track := String(definition.get("skill_track", "magic"))
 	if track != "magic":
 		U.play(caster, "play_shoot" if track == "ranged" else "play_attack", dir)
@@ -68,7 +77,8 @@ static func cast(caster: Node, definition: Dictionary, attributes: Stats, dir: V
 func _ready() -> void:
 	add_to_group("ground_zone")
 	texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-	_props = Art.scatter(radius, String(spell.theme))
+	_stain = Art.Stain.under(self, String(spell.theme))
+	_props = Art.scatter(_base * (float(spell.spread[1]) if spell.has("spread") else 1.0), String(spell.theme))
 
 func _process(delta: float) -> void:
 	if not is_instance_valid(source) or not is_instance_valid(stats) or stats.is_dead or _serial != VFX.map_serial():
@@ -76,6 +86,8 @@ func _process(delta: float) -> void:
 		return
 	age += delta
 	left -= delta
+	if spell.has("spread"):
+		_widen()
 	if spell.get("follow", false):
 		global_position = source.global_position
 	elif spell.has("seek"):
@@ -86,8 +98,32 @@ func _process(delta: float) -> void:
 		pulse()
 	if left <= 0.0:
 		queue_free()
+		if spell.has("finale"):
+			_finale(spell.finale)
 		return
 	queue_redraw()
+
+func _widen() -> void:
+	radius = _base * lerpf(float(spell.spread[0]), float(spell.spread[1]), clampf(age / float(spell.duration), 0.0, 1.0))
+
+func _finale(end: Dictionary) -> void:
+	if end.kind == "blast":
+		VFX.spawn(String(Art.IMPACT.get(String(spell.theme), "")), global_position, {"radius": radius * 1.3})
+		GameAudio.at("burst", global_position, -2)
+		for enemy in _enemies(radius):
+			_strike(enemy, float(end.mult))
+		return
+	for i in int(end.count):
+		var shard := PROJECTILE.instantiate() as Projectile
+		shard.vfx = {"trail": "arcane_trail", "impact": "arcane_impact"}
+		shard.fx_id = "magic_bolt"
+		shard.impact_sound = "magic_bolt"
+		var amount := U.damage(source, spell, stats, float(end.mult))
+		shard.crit = stats.last_hit_crit
+		shard.global_position = global_position
+		shard.setup(Vector2.from_angle(TAU * (i + 0.5) / int(end.count)), amount, 330.0, float(end.range), source, Arcane.color_of(spell.color))
+		shard.info = {"element": String(spell.get("element", "")), "heavy": false}
+		get_parent().add_child(shard)
 
 func _hunt(delta: float) -> void:
 	var best: Node2D = null
@@ -177,7 +213,8 @@ func _strike(enemy: Node2D, grow: float) -> int:
 	if spell.has("slow"):
 		_slow(enemy)
 	if spell.has("dot"):
-		ItemEffects.apply_burn(enemy, String(spell.dot.element), float(spell.dot.dps) * U.power(stats, spell), float(spell.dot.duration))
+		var force := U.power(stats, spell) * (1.0 + (stats.get_mod("bleed_pct") if spell.dot.element == "blood" else 0.0))
+		ItemEffects.apply_burn(enemy, String(spell.dot.element), float(spell.dot.dps) * force, float(spell.dot.duration))
 	return before - life.hp
 
 ## O inimigo guarda o fator mais forte até o tempo acabar. Renovar por cima
@@ -196,4 +233,6 @@ func _draw() -> void:
 	var beat := 1.0 - clampf((age - (_next - float(spell.every))) / float(spell.every), 0.0, 1.0)
 	var intensity := .8 if spell.get("light", false) else .34
 	_light.color = Art.tint(spell) * (intensity * fade * (.65 + beat * .35))
-	Art.zone(self, spell, radius, age, fade, beat, _props)
+	var seen := _props if not spell.has("spread") else _props.filter(func(p: Array) -> bool: return p[0].length() <= radius - 4.0)
+	_stain.paint(radius, Color(Art.tint(spell), (0.4 + 0.22 * beat) * fade))
+	Art.zone(self, spell, radius, age, fade, beat, seen)
