@@ -476,11 +476,18 @@ func _on_game_loaded() -> void:
 	show_toast(Lang.t("Jogo carregado!"))
 
 ## Toast simples: aparece, segura por 1.5s, fade out 0.5s.
+const TOAST_WIDTH := 520.0
+
 func show_toast(message: String) -> void:
 	toast.text = message
+	# Mensagem longa quebra em linhas em vez de sumir atrás do minimapa.
+	toast.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	toast.offset_left = -TOAST_WIDTH / 2.0
+	toast.offset_right = TOAST_WIDTH / 2.0
 	if _toast_tween:
 		_toast_tween.kill()
 	toast.modulate.a = 1.0
 	_toast_tween = create_tween()
-	_toast_tween.tween_interval(1.5)
+	# Tempo de ler: cerca de 20 letras por segundo.
+	_toast_tween.tween_interval(maxf(1.5, message.length() / 20.0))
 	_toast_tween.tween_property(toast, "modulate:a", 0.0, 0.5)

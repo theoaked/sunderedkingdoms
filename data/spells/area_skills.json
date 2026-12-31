@@ -361,7 +361,8 @@
 	},
 	"toxic_cloud": {
 		"name": "Nuvem Tóxica",
-		"description": "Quebra um frasco na mira. A nuvem dura 7 s, envenena e reduz a velocidade em 30%.",
+		"flammable": true,
+		"description": "Quebra um frasco na mira. A nuvem dura 7 s, envenena e reduz a velocidade em 30%. Fogo a explode.",
 		"type": "ability",
 		"skill": "stealth",
 		"skill_track": "melee",

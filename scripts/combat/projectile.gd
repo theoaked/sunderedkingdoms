@@ -52,6 +52,9 @@ const BUSH_GAP := 64.0
 var bush := NO_BUSH
 ## Dano por segundo das chamas que ficam onde ele termina (0 = nenhuma).
 var flames := 0.0
+## Segundos da mancha de gelo que fica onde ele termina (0 = nenhuma).
+var frost := 0.0
+const Patch := preload("res://scripts/combat/ground_patch.gd")
 ## Efeitos visuais (campo `vfx` da magia: `trail`, `impact`). Vazio = usa o
 ## padrão do `fx_id` em data/vfx.json → `projectiles` (projéteis de mob).
 var vfx: Dictionary = {}
@@ -63,6 +66,8 @@ var _traveled: float = 0.0
 # Já acertou algo neste frame (queue_free só remove no fim do frame; sem
 # isto, 2 corpos sobrepostos recebem body_entered e os 2 levam dano).
 var _spent: bool = false
+# Acertou uma criatura: o golpe já tocou o chão (States.after).
+var _struck := false
 
 func _ready() -> void:
 	# O WorldManager limpa este grupo na troca de mapa (projéteis do player
@@ -110,6 +115,9 @@ func _physics_process(delta: float) -> void:
 		_position_arrow()
 	if bush != NO_BUSH:
 		_light_bush()
+	# Fogo que atravessa uma nuvem ou o gelo já reage no caminho.
+	if not hostile and info.get("element", "") == "fire" and not _spent:
+		Patch.touch(source if is_instance_valid(source) else null, "fire", damage, global_position)
 	if _traveled >= max_range:
 		_finish("")
 
@@ -157,6 +165,7 @@ func _on_body_entered(body: Node) -> void:
 			if body is Node2D:
 				VFX.spawn(_vfx_id("status"), (body as Node2D).global_position, {"target": body, "duration": slow_duration})
 		_spent = true
+		_struck = true
 		_finish(_vfx_id("impact"))
 		return
 	# Bateu numa parede (layer 1) — só some. TileMapLayer = parede/água/
@@ -262,6 +271,11 @@ func _finish(impact_id: String) -> void:
 			"ice_shatter": GameAudio.at("shatter", global_position, -6)
 			_: GameAudio.at("burst", global_position, -6)
 		VFX.spawn(impact_id, global_position, {"dir": direction})
+	if not hostile and is_instance_valid(source):
+		if not _struck:
+			Patch.touch(source, String(info.get("element", "")), damage, global_position, 8.0)
+		if frost > 0.0:
+			Patch.lay("ice", source, global_position, 40.0, frost)
 	if flames > 0.0:
 		States.leave_flames(source if is_instance_valid(source) else null, global_position, flames)
 	VFX.detach_trail(self)

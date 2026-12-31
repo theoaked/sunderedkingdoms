@@ -3014,3 +3014,14 @@ reais em CC0 ou domínio público; a origem de cada uma está em `assets/audio/S
   `tools/build_skill_wheel.py`.
 - **Altares**: "aposta", "guardar" e "extra" confundiam. Os textos agora dizem "bônus", "receber" e "arriscar", com o
   que acontece ao cair e ao sair. As regras e os valores não mudaram.
+
+## Gelo, poça e raio no chão — 2026-12-31
+
+- **`scripts/combat/ground_patch.gd`** guarda as manchas. `touch` é a entrada única: golpes, projéteis e áreas passam
+  por ela, e as magias novas com `element` já reagem sem código próprio.
+- **Vapor deixa poça** para todas as classes. Só o Tornado Ancestral molhava, e nas lutas gravadas do feiticeiro o raio
+  nunca causou uma Descarga.
+- **Nuvem Tóxica** é `flammable`: o fogo solta o dano que faltava, nem mais nem menos, para explodir não ser desperdício.
+- **Nova de Gelo** não tinha elemento e por isso não deixava ninguém gelado. Corrigido.
+- **Mensagens longas** na tela sumiam atrás do minimapa. Agora quebram em linhas e ficam o tempo de ler.
+- `check_ground` é novo.

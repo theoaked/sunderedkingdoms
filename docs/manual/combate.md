@@ -87,16 +87,31 @@ do elemento certo, causa uma **reação**:
 | **Banquete** | Sombra em quem sangra | Cura você |
 | **Vapor** | Fogo em gelado, gelo em queimando | Apaga os dois e deixa o alvo molhado |
 | **Fogo no mato** | Fogo em quem está ao lado de um arbusto, ou mirado no próprio arbusto | O arbusto queima e fere quem ficar perto |
+| **Água eletrificada** | Raio numa poça ou em água rasa | Choque por 2,4 s em todo inimigo dentro da água: perto de 60% do golpe |
+| **Nuvem em chamas** | Fogo na Nuvem Tóxica | A nuvem explode com todo o dano que ainda faltava |
 
 - **Acenda o mato antes da luta**: mire num arbusto com um projétil de fogo, como a Seta de Fogo, e ele queima por 6 s. Com o
   mouse, vale o arbusto sob o ponteiro; no controle, o primeiro do caminho. As chamas também queimam você. O arbusto
   volta quando o mapa carrega de novo.
 - O talento **Rastro de Brasas**, ligado à Seta de Fogo na roda do Mago, deixa chamas onde a seta termina, com ou sem
   arbusto. Essas duram 3 s e não ferem você.
+- Áreas de fogo, como Meteoro, Onda Flamejante e Mar de Chamas, acendem até 3 arbustos por impacto.
 - Quem está na **água** conta como molhado e não queima.
 - **Marcado** recebe 10% mais dano de tudo.
 - A mesma reação espera 1,5 s para se repetir no mesmo alvo.
 - **Vale contra você também**, com menos força. Se estiver queimando, procure água.
+
+### Gelo, poça e raio no chão
+
+O chão guarda o elemento e reage ao próximo:
+
+1. **Gelo.** O talento **Geada Rasteira**, ligado à Lança de Gelo na roda do Mago, deixa gelo por 4 s onde a lança
+   termina. Inimigos em cima ficam gelados e mais lentos.
+2. **Poça.** Fogo derrete o gelo. A reação **Vapor** também deixa uma poça, sem precisar de talento. Ela dura 5 s e
+   molha quem pisa, você inclusive: serve para apagar o fogo. Gelo na poça a congela de novo.
+3. **Choque.** Raio na poça atinge todos os inimigos dentro dela. O choque não fere você.
+
+Ficam no máximo 6 manchas no chão; a mais antiga some.
 
 ### Famílias e fraquezas
 

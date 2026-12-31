@@ -323,5 +323,6 @@ func _warnings() -> Warnings:
 		map.add_child(_marks)
 		var under := map.get_node_or_null("GroundMarks")
 		map.move_child(_marks, under.get_index() + 1 if under else 0)
-		_marks.global_position = Vector2.ZERO
+		# A fração de pixel os desenha depois do relevo e das manchas do chão.
+		_marks.global_position = Vector2(0, 0.02 if map.y_sort_enabled else 0.0)
 	return _marks

@@ -61,6 +61,7 @@ Rode as da área que você mudou. Antes de dar uma rodada por terminada, acresce
 | `check_v14_punch` | Soco, martelo de uma mão e paladino |
 | `check_spell_release` | Momento em que a magia sai na animação |
 | `check_states` | Seis estados, seis reações, famílias e talentos ligados a eles |
+| `check_ground` | Gelo, poça e choque no chão, nuvem que explode, áreas de fogo nos arbustos |
 | `check_progress` | Curva de níveis, garantia de lendário em mil sorteios e revelação |
 | `check_v9_integration` | Cinco personagens jogando de verdade, com qualquer erro de script contando como falha |
 

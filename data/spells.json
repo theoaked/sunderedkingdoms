@@ -209,6 +209,7 @@
 		"buff": { "duration": 6.0, "defense": 8 }
 	},
 	"frost_nova": {
+		"element": "ice",
 		"name": "Nova de Gelo",
 		"type": "area",
 		"resource": "mana",

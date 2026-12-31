@@ -18,6 +18,7 @@ extends RefCounted
 ## Dano = U.magic_damage (base + poder mágico, skill/crítico, × skill_mult).
 
 const U := preload("res://scripts/abilities/arcane_util.gd")
+const States := preload("res://scripts/combat/states.gd")
 
 static func cast(caster: Node, spell: Dictionary, stats: Node, _dir: Vector2, target: Vector2) -> void:
 	var c: Dictionary = spell.get("chain", {})
@@ -52,6 +53,7 @@ static func cast(caster: Node, spell: Dictionary, stats: Node, _dir: Vector2, ta
 		"strike":
 			var near := U.enemies_near(caster.get_tree(), target, float(c.get("radius", 96.0)))
 			U.spawn_fx(String(c.get("fx", "storm_mark")), target, {"radius": float(c.get("radius", 96.0))})
+			States.strike_ground(caster, el, U.magic_damage(caster, stats, spell, base), target, float(c.get("radius", 96.0)))
 			for i in mini(int(c.get("targets", 3)) + int(stats.call("get_mod", "chain_jumps")), near.size()):
 				var e: Node2D = near[i]
 				U.bolt(e.global_position + Vector2(randf_range(-10, 10), -140), e.global_position, col)
@@ -62,6 +64,7 @@ static func cast(caster: Node, spell: Dictionary, stats: Node, _dir: Vector2, ta
 ## Explosão + explosões filhas (ver topo). Público para testes.
 static func explode(caster: Node, stats: Node, spell: Dictionary, pos: Vector2, radius: float, base: float, depth: int, already: Array, c: Dictionary) -> void:
 	U.spawn_fx(String(c.get("fx", "chain_explosion")), pos, {"radius": radius})
+	States.strike_ground(caster, String(c.get("element", "fire")), U.magic_damage(caster, stats, spell, base), pos, radius)
 	var victims := U.enemies_near(caster.get_tree(), pos, radius, already)
 	for e in victims:
 		already.append(e)

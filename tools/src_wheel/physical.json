@@ -4313,7 +4313,7 @@
 			"path_toxic_cloud": {
 				"name": "Nuvem Tóxica",
 				"type": "active",
-				"description": "Quebra um frasco na mira. A nuvem dura 7 s, envenena e reduz a velocidade em 30%.",
+				"description": "Quebra um frasco na mira. A nuvem dura 7 s, envenena e reduz a velocidade em 30%. Fogo a explode.",
 				"spell": "toxic_cloud",
 				"skill": "stealth",
 				"max_rank": 5,

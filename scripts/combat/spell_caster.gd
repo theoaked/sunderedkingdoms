@@ -658,6 +658,8 @@ func _cast_projectile(spell: Dictionary, owner_node: Node, stats: Stats, directi
 			proj.bush = _aimed_bush(owner_node)
 		if spell_id == "fire_bolt":
 			proj.flames = damage * stats.get_mod("fire_bolt_ground_pct")
+		elif spell_id == "ice_lance" and stats.get_mod("ice_lance_ground") > 0.0:
+			proj.frost = stats.get_mod("ice_lance_ground") * (1.0 + stats.get_mod("zone_duration_pct"))
 		if spell.get("basic", false):
 			proj.basic = String(spell.get("resource", "mana"))
 		proj.fx_id = String(spell.get("fx", ""))
@@ -725,6 +727,7 @@ func _area_impact(spell: Dictionary, origin: Vector2, radius: float, serial: int
 func _apply_area_damage(spell: Dictionary, owner_node: Node, stats: Stats, origin: Vector2, radius: float) -> void:
 	var slow: Dictionary = spell.get("slow", {})
 	var status_fx := VFX.spell_vfx(spell, "status")
+	States.strike_ground(owner_node, States.spell_hit(spell).element, _spell_damage(spell, stats), origin, radius)
 	for enemy in owner_node.get_tree().get_nodes_in_group("enemy"):
 		if not (enemy is Node2D) or not is_instance_valid(enemy) or not enemy.has_node("Stats"):
 			continue

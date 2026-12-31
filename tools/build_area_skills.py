@@ -119,10 +119,10 @@ burst("thief", "shrapnel_bomb", "Bomba de Estilhaços",
       25, 8, 23, "smoke", VENOM, "circle", 62, ("Carga Extra", dict(trap_power_pct=.03)),
       at_aim=True, range=184, delay=.3, stun=.8)
 zone("thief", "toxic_cloud", "Nuvem Tóxica",
-     "Quebra um frasco na mira. A nuvem dura 7 s, envenena e reduz a velocidade em 30%.",
+     "Quebra um frasco na mira. A nuvem dura 7 s, envenena e reduz a velocidade em 30%. Fogo a explode.",
      32, 15, 5, "smoke", VENOM, 78, 7, .7,
      ("Frasco Cheio", "Ar Parado", "Dose Forte"), dict(zone_power_pct=.06, trap_power_pct=.02),
-     at_aim=True, range=184, element="poison", dot=dict(element="poison", dps=3, duration=3), slow=.7)
+     at_aim=True, range=184, element="poison", dot=dict(element="poison", dps=3, duration=3), slow=.7, flammable=True)
 burst("assassin", "dagger_fan", "Leque de Adagas",
       "Lança adagas em todas as direções. Causa 60% a mais em emboscadas ou contra vítimas lentas.",
       27, 8, 20, "shadows", NIGHT, "circle", 94, ("Adagas Longas", dict(backstab_pct=.03)),

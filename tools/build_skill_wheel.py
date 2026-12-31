@@ -152,6 +152,8 @@ CONVERTED = {13: [
 TWISTS = {
     "fire_bolt": ("mage", "Rastro de Brasas", "A Seta de Fogo deixa chamas no chão onde termina, por 3 s. Elas queimam os inimigos que pisarem, não ferem você e não pegam na água.",
                   {"fire_bolt_ground_pct": .1}, .16, 893),
+    "ice_lance": ("mage", "Geada Rasteira", "A Lança de Gelo deixa gelo no chão onde termina. Inimigos em cima dele ficam gelados e mais lentos. Fogo o derrete em poça, e raio na poça dá choque em quem estiver nela.",
+                  {"ice_lance_ground": 4}, -.5, 838),
 }
 
 # ------------------------------------------------------------------ anel 3: caminhos
@@ -445,8 +447,8 @@ for i, (cid, cname, actives, mid, left, right, tops) in enumerate(CLASSES):
     for spell in spells:
         if spell in TWISTS:
             tree, name, text, fx, off, r = TWISTS[spell]
-            add(p + "twist", "notable", i + off, r, 1, name, cname, d=text, fx=fx, o=[tree], new=1, of=spell)
-            link(spell, p + "twist")
+            add(p + "twist_" + spell, "notable", i + off, r, 1, name, cname, d=text, fx=fx, o=[tree], new=1, of=spell)
+            link(spell, p + "twist_" + spell)
 
 for i, (fname, actives, (tree, top), plus, _why) in enumerate(FRONTIERS):
     a, b = IDS[i], IDS[(i + 1) % 16]

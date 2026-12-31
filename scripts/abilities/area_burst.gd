@@ -18,6 +18,7 @@ const U := preload("res://scripts/abilities/ability_util.gd")
 const Arcane := preload("res://scripts/abilities/arcane_util.gd")
 const Strike := preload("res://scripts/abilities/strike.gd")
 const Art := preload("res://scripts/abilities/area_art.gd")
+const States := preload("res://scripts/combat/states.gd")
 
 static func cast(caster: Node, spell: Dictionary, stats: Stats, dir: Vector2, target: Vector2) -> void:
 	var body := caster as Node2D
@@ -56,6 +57,7 @@ static func _wave(caster: Variant, spell: Dictionary, stats: Variant, center: Ve
 	Art.burst(caster, spell, center, dir)
 	for enemy in victims(caster.get_tree(), spell, center, dir):
 		_hit(caster, spell, stats, enemy)
+	_touch(caster, spell, stats, center, float(spell.radius), covers.bind(spell, center, dir))
 	_heal(caster, spell, stats, center, float(spell.radius))
 
 ## Um dos impactos espalhados; os de índice par caem sobre um inimigo da área.
@@ -77,23 +79,33 @@ static func _land(caster: Variant, spell: Dictionary, stats: Variant, at: Vector
 		return
 	for enemy in U.enemies_in_radius(caster.get_tree(), at, float(spell.hit_radius)):
 		_hit(caster, spell, stats, enemy)
+	_touch(caster, spell, stats, at, float(spell.hit_radius))
+
+## O chão também reage ao elemento da magia (arbustos, manchas, nuvens).
+static func _touch(caster: Node, spell: Dictionary, stats: Stats, at: Vector2, radius: float, inside := Callable()) -> void:
+	var element: String = States.spell_hit(spell).element
+	if not element.is_empty():
+		States.strike_ground(caster, element, U.damage(caster, spell, stats, float(spell.get("mult", 1.0))), at, radius, inside)
 
 ## Inimigos atingidos pela forma da magia.
 static func victims(tree: SceneTree, spell: Dictionary, center: Vector2, dir: Vector2) -> Array[Node2D]:
 	var reach := float(spell.radius)
 	var out: Array[Node2D] = []
 	for enemy in U.enemies_in_radius(tree, center, reach):
-		var to := enemy.global_position - center
-		match String(spell.shape):
-			"cone":
-				# Quem está colado no dono conta mesmo um pouco fora do ângulo.
-				if to.length() > 24.0 and absf(dir.angle_to(to)) > deg_to_rad(float(spell.angle)) / 2.0:
-					continue
-			"line":
-				if to.dot(dir) < -8.0 or absf(to.dot(dir.orthogonal())) > float(spell.width) / 2.0:
-					continue
-		out.append(enemy)
+		if covers(enemy.global_position, spell, center, dir):
+			out.append(enemy)
 	return out
+
+## O ponto está dentro do cone ou da faixa? (O raio já foi conferido.)
+static func covers(at: Vector2, spell: Dictionary, center: Vector2, dir: Vector2) -> bool:
+	var to := at - center
+	match String(spell.shape):
+		"cone":
+			# Quem está colado no dono conta mesmo um pouco fora do ângulo.
+			return to.length() <= 24.0 or absf(dir.angle_to(to)) <= deg_to_rad(float(spell.angle)) / 2.0
+		"line":
+			return to.dot(dir) >= -8.0 and absf(to.dot(dir.orthogonal())) <= float(spell.width) / 2.0
+	return true
 
 static func _hit(caster: Node, spell: Dictionary, stats: Stats, enemy: Node2D) -> void:
 	var element := String(spell.get("element", ""))

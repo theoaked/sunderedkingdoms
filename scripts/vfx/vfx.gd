@@ -225,7 +225,8 @@ func word(pos: Vector2, text: String, kind: String) -> void:
 	t.tween_callback(l.queue_free)
 
 const WORD_COLORS := {"conduct": Color(0.8, 0.86, 1.0), "shatter": Color(0.65, 0.95, 1.0), "combust": Color(1.0, 0.65, 0.2),
-	"feast": Color(1.0, 0.4, 0.5), "thaw": Color(0.85, 0.92, 0.95), "wildfire": Color(1.0, 0.55, 0.15)}
+	"feast": Color(1.0, 0.4, 0.5), "thaw": Color(0.85, 0.92, 0.95), "wildfire": Color(1.0, 0.55, 0.15),
+	"charge": Color(0.75, 0.9, 1.0), "blast": Color(0.8, 1.0, 0.3)}
 
 func screen_shake(strength: float, duration: float) -> void:
 	if not screen_shake_enabled or not GameOptions.impact or strength <= 0.0 or duration <= 0.0:

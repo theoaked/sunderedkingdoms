@@ -68,6 +68,7 @@ const EFFECT_ICONS := {
 	"react_speed_pct": "spell:monk_wind_step",
 	"react_power_pct": "spell:prism_shards",
 	"state_duration_pct": "spell:sea_of_flames",
+	"ice_lance_ground": "spell:ice_lance",
 	"fire_bolt_ground_pct": "spell:fire_bolt",
 	"area_radius_pct": "spell:area_reach", "zone_duration_pct": "spell:zone_linger",
 	"zone_power_pct": "spell:zone_force", "zone_rate_pct": "spell:zone_pace",

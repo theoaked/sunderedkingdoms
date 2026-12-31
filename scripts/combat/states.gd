@@ -13,6 +13,9 @@ extends Node
 ##   feast    sangrando + sombra      cura quem bateu
 ##   thaw     fogo em gelado, gelo em queimando, água em fogo: apaga e molha
 ##   wildfire fogo perto de arbusto   o arbusto queima e fere quem estiver perto
+## No chão, sem precisar de alvo (ground_patch.gd e ground_zone.gd):
+##   charge   raio em poça ou água    a água dá choque em quem está nela
+##   blast    fogo na Nuvem Tóxica    a nuvem explode com o dano que faltava
 ## Valem nos dois sentidos: `mob_hit` faz o mesmo com o jogador.
 ##
 ## FAMÍLIAS (`FAMILIES`, campo `family` do mob): WEAK a mais contra uma fraqueza,
@@ -55,14 +58,16 @@ const ORDER := ["wet", "cold", "burning", "poisoned", "bleeding", "marked"]
 static var NAMES := Lang.dict({"burning": "Queimando", "cold": "Gelado", "wet": "Molhado", "poisoned": "Envenenado",
 	"bleeding": "Sangrando", "marked": "Marcado"})
 static var REACTIONS := Lang.dict({"conduct": "Descarga", "shatter": "Estilhaço", "combust": "Combustão", "feast": "Banquete",
-	"thaw": "Vapor", "wildfire": "Fogo no mato"})
+	"thaw": "Vapor", "wildfire": "Fogo no mato", "charge": "Água eletrificada", "blast": "Nuvem em chamas"})
 static var LESSONS := Lang.dict({
 	"conduct": "Descarga: o raio salta de quem está molhado para os vizinhos.",
 	"shatter": "Estilhaço: um golpe pesado quebra o gelo de quem está gelado.",
 	"combust": "Combustão: fogo e veneno juntos explodem.",
 	"feast": "Banquete: sombra em quem sangra cura quem bateu.",
 	"thaw": "Vapor: fogo e gelo se apagam e deixam o alvo molhado.",
-	"wildfire": "Fogo no mato: arbustos queimam e ferem quem estiver perto. Mire num arbusto com uma magia de fogo para acendê-lo."})
+	"wildfire": "Fogo no mato: arbustos queimam e ferem quem estiver perto. Mire num arbusto com uma magia de fogo para acendê-lo.",
+	"charge": "Água eletrificada: raio numa poça ou em água rasa dá choque em todos os inimigos que estiverem nela.",
+	"blast": "Nuvem em chamas: fogo na Nuvem Tóxica explode de uma vez todo o dano que ela ainda causaria."})
 const FX := {"conduct": "hit_lightning", "shatter": "ice_shatter", "combust": "chain_explosion", "feast": "lifesteal", "thaw": "puff_small"}
 
 const FAMILIES := {
@@ -202,6 +207,8 @@ static func before(attacker: Node, who: Node, damage: int, p_element: String) ->
 static func after(attacker: Node, who: Node, dealt: int, p_element: String, heavy: bool) -> void:
 	if dealt <= 0 or not is_instance_valid(who) or not (who is Node2D):
 		return
+	# Primeiro o chão: o Vapor desta mesma pancada já encontra a poça.
+	_ground().touch(attacker if is_instance_valid(attacker) else null, p_element, dealt, who.global_position)
 	if p_element == "lightning" and (has(who, "wet") or in_water(who)):
 		_conduct(attacker, who, dealt)
 	if heavy and has(who, "cold"):
@@ -221,6 +228,10 @@ static func after(attacker: Node, who: Node, dealt: int, p_element: String, heav
 			"water": apply(who, "wet", WET_TIME * _longer(attacker))
 	if has(who, "burning") and has(who, "poisoned"):
 		_combust(attacker, who, dealt)
+
+## Manchas do chão. Carregado na hora: ele também usa este script.
+static func _ground() -> GDScript:
+	return load("res://scripts/combat/ground_patch.gd")
 
 static func _longer(attacker: Node) -> float:
 	var own := attacker.get_node_or_null("Stats") as Stats if is_instance_valid(attacker) else null
@@ -280,7 +291,7 @@ static func _react(attacker: Node, who: Node, reaction: String) -> float:
 	if own == null:
 		return 1.0
 	if attacker.is_in_group("player"):
-		_teach(reaction)
+		teach(reaction)
 		EventBus.state_reaction.emit(reaction, who)
 		if own.get_mod("react_heal_pct") > 0.0:
 			own.heal(roundi(own.max_hp * own.get_mod("react_heal_pct")), false)
@@ -293,7 +304,7 @@ static func _react(attacker: Node, who: Node, reaction: String) -> float:
 	return 1.0 + own.get_mod("react_power_pct")
 
 ## A primeira vez de cada reação explica o que houve.
-static func _teach(reaction: String) -> void:
+static func teach(reaction: String) -> void:
 	if not GameState.get_flag("reacao_" + reaction, false):
 		GameState.set_flag("reacao_" + reaction, true)
 		EventBus.toast_requested.emit(String(LESSONS[reaction]))
@@ -374,6 +385,8 @@ static func _thaw(attacker: Node, who: Node2D) -> void:
 		else:
 			_show("thaw", who)
 	apply(who, "wet", WET_TIME)
+	if who.is_in_group("enemy") and is_instance_valid(attacker) and attacker.is_in_group("player"):
+		_ground().lay("puddle", attacker, who.global_position, 34.0, _ground().PUDDLE_TIME)
 
 # --- Chão --------------------------------------------------------------------
 
@@ -404,16 +417,42 @@ static func light_bush(attacker: Node, cell: Vector2i, damage: int) -> bool:
 		return false
 	var own := attacker.get_node_or_null("Stats") as Stats if is_instance_valid(attacker) else null
 	var at := Grid.cell_to_world(cell)
-	_teach("wildfire")
+	teach("wildfire")
 	VFX.word(at, String(REACTIONS.wildfire), "wildfire")
 	_flames(map, attacker, at, (1.0 + (own.get_mod("react_power_pct") if own else 0.0)) * maxf(1.0, damage * WILDFIRE.pct), WILDFIRE.aimed_time)
 	return true
+
+## Área de fogo: acende até `BUSHES` arbustos dentro dela, longe de quem lançou.
+static func burn_area(attacker: Node, damage: int, at: Vector2, radius: float, covers := Callable()) -> void:
+	if not is_instance_valid(attacker) or not attacker.is_in_group("player"):
+		return
+	var center := Grid.world_to_cell(at)
+	var n := ceili(radius / Grid.TILE)
+	var lit := 0
+	for y in range(-n, n + 1):
+		for x in range(-n, n + 1):
+			var spot := Grid.cell_to_world(center + Vector2i(x, y))
+			if spot.distance_to(at) > radius or spot.distance_to((attacker as Node2D).global_position) < WILDFIRE.radius + 16.0 \
+					or covers.is_valid() and not covers.call(spot):
+				continue
+			if light_bush(attacker, center + Vector2i(x, y), damage):
+				lit += 1
+				if lit >= BUSHES:
+					return
+
+const BUSHES := 3
+
+## Um elemento caiu sobre uma área: arbustos, manchas e nuvens dentro dela.
+static func strike_ground(attacker: Node, p_element: String, damage: int, at: Vector2, radius: float, covers := Callable()) -> void:
+	_ground().touch(attacker, p_element, damage, at, radius, covers)
+	if p_element == "fire":
+		burn_area(attacker, damage, at, radius, covers)
 
 ## Chamas que a Seta de Fogo deixa onde termina (talento Rastro de Brasas):
 ## `per_second` já com a força; não queimam quem as fez nem pegam na água.
 static func leave_flames(attacker: Node, at: Vector2, per_second: float) -> void:
 	var map := WorldManager.get_current_map() as GameMap
-	if map == null or Footing.surface_at(at) == "water":
+	if map == null or Footing.surface_at(at) == "water" or _ground().puddle_at(at):
 		return
 	var own := attacker.get_node_or_null("Stats") as Stats if is_instance_valid(attacker) else null
 	var power := 1.0 + (own.get_mod("zone_power_pct") if own else 0.0)
@@ -456,6 +495,7 @@ class Wildfire extends Node2D:
 			return
 		_next = 0.5
 		VFX.spawn("burn_fire", global_position, {"duration": 0.6})
+		(load("res://scripts/combat/ground_patch.gd") as GDScript).touch(attacker if is_instance_valid(attacker) else null, "fire", roundi(force), global_position, WILDFIRE.radius * 0.5)
 		var near := get_tree().get_nodes_in_group("enemy")
 		if not trail:
 			near += get_tree().get_nodes_in_group("player")

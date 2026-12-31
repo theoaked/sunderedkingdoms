@@ -104,6 +104,8 @@ func _reactions() -> void:
 	_hit(a, 100, "lightning")
 	_check(b.stats.hp < hb and far.stats.hp == hf and a.is_stunned(), "molhado + raio: salta para o vizinho e atordoa")
 	_check(not T.has(a, "wet"), "a descarga gasta a água")
+	# O vapor deixou uma poça, que molharia o alvo de novo.
+	_dry()
 	await create_timer(1.7).timeout
 	T.clear(b)
 	Items.apply_burn(a, "poison", 20.0, 6.0)
@@ -138,6 +140,11 @@ func _reactions() -> void:
 	for e in [a, b, far]:
 		e.queue_free()
 	await _wait(3)
+
+func _dry() -> void:
+	for p in get_nodes_in_group("ground_patch"):
+		p.remove_from_group("ground_patch")
+		p.queue_free()
 
 func _families() -> void:
 	for f: String in T.FAMILIES:

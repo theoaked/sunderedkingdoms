@@ -10,7 +10,8 @@ extends Node2D
 ##  - `guard`: modificadores do dono enquanto ele estiver dentro;
 ##  - `restore` {stamina, mana}: recurso por pulso em que atingiu alguém;
 ##  - `ramp`: cada pulso soma essa fração ao dano;
-##  - `opening`: multiplica o dano do primeiro pulso.
+##  - `opening`: multiplica o dano do primeiro pulso;
+##  - `flammable`: fogo a explode (`explode`, chamado por ground_patch.gd).
 ## O dano não passa pelos efeitos "ao acertar" dos itens: um pulso repetido em
 ## muitos inimigos multiplicaria o bônus fixo de uma arma lendária.
 ## Mobs calmos não são provocados por uma zona que passa por eles.
@@ -113,6 +114,9 @@ func pulse() -> void:
 	if spell.has("heal"):
 		var amount := Arcane.scaled_amount(source, stats, spell, float(spell.heal), .1)
 		Burst.heal_allies(source, global_position, radius, roundi(amount * (1.0 + stats.get_mod("heal_power"))), false)
+	var element := String(spell.get("element", ""))
+	if element in ["fire", "ice", "lightning"]:
+		States.strike_ground(source, element, U.damage(source, spell, stats, grow), global_position, radius)
 	var found := _enemies(radius)
 	if spell.has("targets"):
 		found.shuffle()
@@ -125,6 +129,25 @@ func pulse() -> void:
 	if inside and not found.is_empty() and spell.has("restore"):
 		stats.gain_stamina(float(spell.restore.get("stamina", 0)))
 		stats.gain_mana(float(spell.restore.get("mana", 0)))
+
+## O fogo solta de uma vez o dano dos pulsos que faltavam, e quem está dentro
+## sai queimando em vez de envenenado.
+func explode() -> void:
+	queue_free()
+	var rest := maxi(1, ceili(left / float(spell.every)))
+	var force := rest * (1.0 + stats.get_mod("react_power_pct"))
+	VFX.spawn("chain_explosion", global_position, {"radius": radius})
+	VFX.word(global_position, String(States.REACTIONS.blast), "blast")
+	States.teach("blast")
+	for enemy in _enemies(radius):
+		var amount := States.before(source, enemy, U.damage(source, spell, stats, float(spell.get("mult", 1.0)) * force), "fire")
+		VFX.mark_hit_crit(enemy, stats.last_hit_crit)
+		VFX.mark_hit_element(enemy, "fire")
+		var life := enemy.get_node("Stats") as Stats
+		life.take_damage(amount, source, false, "fire")
+		if not life.is_dead:
+			States.clear(enemy, "poisoned")
+			States.apply(enemy, "burning", States.EMBER_TIME, maxf(1.0, amount * States.EMBER_PCT))
 
 func _strike(enemy: Node2D, grow: float) -> int:
 	var life := enemy.get_node("Stats") as Stats
