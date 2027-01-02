@@ -15,6 +15,7 @@ class_name Chest
 const INTERACT_RANGE := 52.0
 const BossReward := preload("res://scripts/world/boss_reward.gd")
 const Art := preload("res://scripts/world/prop_art.gd")
+const Depth := preload("res://scripts/world/depth_order.gd")
 
 @export var chest_id: String = ""
 
@@ -28,7 +29,10 @@ func _ready() -> void:
 	add_to_group("interactable")
 	collision_layer = 1
 	collision_mask = 0
-	_refresh_look()
+	# O corpo fica no centro da célula; só o desenho ordena pelo pé.
+	y_sort_enabled = true
+	label.z_index = 3
+	InputHints.bind(self, _refresh_look)
 
 func is_opened() -> bool:
 	return WorldManager.is_chest_opened(chest_id)
@@ -43,7 +47,9 @@ func _process(_delta: float) -> void:
 func _refresh_look() -> void:
 	var opened := is_opened()
 	Art.sprite(sprite, "chest_open" if opened else "chest")
-	label.text = Lang.t("Vazio") if opened else Lang.t("Abrir (E / A)")
+	sprite.position.y = Depth.sort_y(Grid.world_to_cell(global_position)) - global_position.y
+	sprite.offset.y -= sprite.position.y
+	label.text = Lang.t("Vazio") if opened else InputHints.adapt(Lang.t("Abrir (E / A)"))
 	label.visible = _player_near
 
 ## Interface `interactable`: o Player escolhe o alvo mais próximo e chama

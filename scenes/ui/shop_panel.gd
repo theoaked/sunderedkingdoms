@@ -49,6 +49,10 @@ var _confirm_no: Button
 var _pending_item := ""
 var _pending_price := 0
 
+func _write_hint() -> void:
+	$Root/Margin/VBox/CloseRow/Hint.text = InputHints.pick(Lang.t("Clique para transferir · Esc para fechar"), Lang.t("A para transferir · B para fechar")) if _bank_mode \
+		else InputHints.pick(Lang.t("Clique: comprar ou vender 1 · Esc: fechar"), Lang.t("A: comprar ou vender 1 · B: fechar"))
+
 func _ready() -> void:
 	Lang.scene(self)
 	process_mode = Node.PROCESS_MODE_ALWAYS
@@ -66,6 +70,8 @@ func _ready() -> void:
 	$Root/Margin/VBox/CloseRow.add_child(_all_units)
 	$Root/Margin/VBox/CloseRow.move_child(_all_units, 1)
 	close_button.pressed.connect(_close)
+	InputHints.bind(close_button, func() -> void: close_button.text = InputHints.adapt(Lang.t("Fechar (Esc)")))
+	InputHints.bind($Root/Margin/VBox/CloseRow/Hint, _write_hint)
 	buy_list.set_meta("focus_list", true)
 	sell_list.set_meta("focus_list", true)
 	details = ItemDetails.new()
@@ -98,7 +104,7 @@ func _open(bank_mode: bool) -> void:
 	_all_units.button_pressed = false
 	_cols.get_node("BuyCol/BuyTitle").text = Lang.t("Guardado") if not _piece.is_empty() else (Lang.t("Cofre") if bank_mode else Lang.t("Comprar"))
 	_cols.get_node("SellCol/SellTitle").text = Lang.t("Mochila") if bank_mode else Lang.t("Vender")
-	$Root/Margin/VBox/CloseRow/Hint.text = Lang.t("A / clique para transferir · B / Esc para fechar") if bank_mode else Lang.t("A / clique: comprar ou vender 1 · B / Esc: fechar")
+	_write_hint()
 	_player_inventory = _find_player_inventory()
 	if _player_inventory == null:
 		push_error("ShopPanel: player.Inventory não encontrado")

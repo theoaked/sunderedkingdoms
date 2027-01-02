@@ -208,7 +208,12 @@ func _check_tab_switch() -> void:
 		await _wait(3)
 		_check(ranks._selected == id, "detalhes da reputação de " + id)
 		_check(viewport.encloses(ranks._scroll.get_global_rect()) and ranks._details.size.x <= ranks._scroll.size.x, "dimensões da aba em " + id)
-		_check(ranks._details.find_children("*", "TextureRect", true, false).size() == 7, "retrato e seis itens em " + id)
+		_check(ranks._details.find_children("*", "TextureRect", true, false).size() == 6, "seis itens em " + id)
+		# O retrato é a sentinela da cidade (patrulha, na guilda), já montada.
+		var look := "folk_%s" % id.replace("market_guilda_", "patrol_").replace("court_", "watch_")
+		var portraits: Array = ranks._details.find_children("*", "Control", true, false).filter(
+			func(c: Node) -> bool: return c.get_meta("appearance_id", "") == look)
+		_check(portraits.size() == 1 and portraits[0].get_child(0)._layers.size() > 1, "retrato de " + id)
 	await _pad(JOY_BUTTON_LEFT_SHOULDER)
 	_check(m.current_tab() == "quests", "LB → Missões")
 	await _pad(JOY_BUTTON_LEFT_SHOULDER)

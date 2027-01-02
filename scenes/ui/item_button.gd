@@ -18,6 +18,8 @@ var item_id: String = "":
 		_apply_rarity()
 ## Fração do valor paga pela loja (texto "Venda: N g").
 var sell_ratio: float = 0.5
+## Slot do boneco em que o item está vestido ("" = não é o boneco).
+var worn_slot := ""
 
 func _init() -> void:
 	focus_entered.connect(_emit_hover)
@@ -54,4 +56,4 @@ func _draw() -> void:
 func _make_custom_tooltip(_for_text: String) -> Object:
 	if item_id.is_empty():
 		return null
-	return ItemInfo.tooltip(item_id, sell_ratio)
+	return ItemInfo.tooltip(item_id, sell_ratio, worn_slot)

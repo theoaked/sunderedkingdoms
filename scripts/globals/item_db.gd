@@ -415,14 +415,33 @@ func compare_with_equipped(item_id: String, equipment, slot := "") -> Array:
 
 ## Bloco BBCode da comparação (tooltip / painel de detalhes): "▲ +4 Ataque"
 ## em verde, "▼ -2 Defesa" em vermelho. Vazio se não for equipável.
-func compare_bbcode(item_id: String, equipment) -> String:
+## `worn_slot`: o item olhado é o que está vestido nesse slot (boneco).
+func compare_bbcode(item_id: String, equipment, worn_slot := "") -> String:
 	var eq := get_equip(item_id)
 	if eq.is_empty() or equipment == null:
 		return ""
 	var slot := String(eq.get("slot", ""))
 	if slot == "ring":
-		return "\n".join([_compare_slot(item_id, equipment, "ring"), _compare_slot(item_id, equipment, "ring2")])
+		return _compare_ring(item_id, equipment, worn_slot)
 	return _compare_slot(item_id, equipment, slot)
+
+## Anel vestido não se compara com o outro. Com um espaço livre, o novo só se
+## compara com ele; com os dois ocupados, com os dois.
+func _compare_ring(item_id: String, equipment, worn_slot: String) -> String:
+	if not worn_slot.is_empty():
+		return _compare_slot(item_id, equipment, worn_slot)
+	var blocks: Array[String] = []
+	var free := ""
+	for slot: String in ["ring", "ring2"]:
+		var current := String(equipment.get_item(slot))
+		if current.is_empty() and free.is_empty():
+			free = slot
+		elif current == item_id:
+			blocks.append(_compare_slot(item_id, equipment, slot))
+	if not free.is_empty():
+		blocks.append(_compare_slot(item_id, equipment, free))
+		return "\n".join(blocks)
+	return "\n".join([_compare_slot(item_id, equipment, "ring"), _compare_slot(item_id, equipment, "ring2")])
 
 func _compare_slot(item_id: String, equipment, slot: String) -> String:
 	var current_id := String(equipment.get_item(slot))
@@ -432,8 +451,6 @@ func _compare_slot(item_id: String, equipment, slot: String) -> String:
 		return Lang.t("[color=%s]Equipado%s.[/color]") % [COLOR_MUTED, Lang.t(" em ") + caption if ring else ""]
 	var lines: Array[String] = []
 	if current_id.is_empty():
-		if ring:
-			return Lang.t("[i]%s livre[/i]") % caption
 		lines.append(Lang.t("Comparado com: [i]%s vazio[/i]") % caption.to_lower())
 	else:
 		var label := caption if ring else Lang.t("Comparado com")

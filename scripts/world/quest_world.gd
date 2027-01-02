@@ -369,6 +369,7 @@ func _start_escort(id: String, live: Dictionary) -> void:
 		return
 	var step: Dictionary = live.step
 	var e := QuestEscort.new()
+	e.set_meta("outfit_actor", "@" + id)
 	e.setup_guest(step, get_tree().get_first_node_in_group("player"))
 	e.position = Grid.cell_to_world(cell_of(step))
 	e.lost.connect(_on_escort_lost.bind(id))
@@ -422,6 +423,7 @@ func _tick_chase(id: String, live: Dictionary, cell: Vector2i) -> void:
 			push_warning("%s: perseguição sem caminho" % id)
 			return
 		var runner := QuestChase.new()
+		runner.set_meta("outfit_actor", "@" + id)
 		runner.setup(step, route)
 		runner.position = Grid.cell_to_world(cell_of(step))
 		runner.caught.connect(func() -> void:

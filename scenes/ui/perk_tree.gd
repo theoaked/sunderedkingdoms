@@ -484,7 +484,8 @@ func _build() -> void:
 	_filter_opt.name = "SkillFilter"
 	_filter_opt.custom_minimum_size = Vector2(200, 36)
 	_filter_opt.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	_filter_opt.add_item(Lang.t("Todas as skills (Y / F)"))
+	_filter_opt.add_item("")
+	InputHints.bind(_filter_opt, func() -> void: _filter_opt.set_item_text(0, InputHints.adapt(Lang.t("Todas as skills (Y / F)"))))
 	for id in SkillUI.SKILL_IDS:
 		_filter_opt.add_icon_item(SkillUI.icon(id), SkillUI.skill_name(id))
 	_filter_opt.item_selected.connect(func(i: int): set_filter_skill("" if i == 0 else SkillUI.SKILL_IDS[i - 1]))
@@ -582,10 +583,13 @@ func _build() -> void:
 	extra.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	bar.add_child(extra)
 	_close_button = Button.new()
-	_close_button.text = Lang.t("Fechar (P / Esc)")
+	InputHints.bind(_close_button, func() -> void: _close_button.text = InputHints.adapt(Lang.t("Fechar (P / Esc)")))
 	_close_button.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	_close_button.pressed.connect(close)
 	bar.add_child(_close_button)
+	InputHints.device().changed.connect(func() -> void:
+		if _primary_button.is_visible_in_tree():
+			_refresh_loadout())
 
 ## A roda e, por cima dela, a faixa com o trecho e o próximo anel.
 func _build_wheel(body: Control) -> void:
@@ -998,13 +1002,14 @@ func _refresh_loadout() -> void:
 		b.pressed.connect(_enter_place_mode.bind(sid))
 		_extra_row.add_child(b)
 	if not _place_spell.is_empty():
-		_hint_label.text = Lang.t("Escolha o slot da barra para %s (substitui a magia que estiver lá). B/Esc cancela.") % String(SpellDB.get_spell(_place_spell).get("name", _place_spell))
+		_hint_label.text = InputHints.adapt(Lang.t("Escolha o slot da barra para %s (substitui a magia que estiver lá). B/Esc cancela.")) % String(SpellDB.get_spell(_place_spell).get("name", _place_spell))
 		_hint_label.add_theme_color_override("font_color", INK_GREEN)
 	elif _swap_from >= 0:
 		_hint_label.text = Lang.t("Escolha outro slot para trocar com o slot %d.") % (_swap_from + 1)
 		_hint_label.add_theme_color_override("font_color", INK_GOLD)
 	else:
-		_hint_label.text = Lang.t("Clique/A compra · Arraste ou use o analógico dir. · Zoom com a roda do mouse, +/- ou LT/RT · L3 visão geral · B sai da roda · / busca · Y/F filtro")
+		_hint_label.text = InputHints.pick(Lang.t("Clique compra · Arraste para mover · Zoom com a roda do mouse ou +/- · / busca · F filtro"),
+			Lang.t("A compra · Analógico dir. move · Zoom com LT/RT · L3 visão geral · B sai da roda · Y filtro"))
 		_hint_label.add_theme_color_override("font_color", INK_MUTED)
 
 func _enter_place_mode(spell_id: String) -> void:

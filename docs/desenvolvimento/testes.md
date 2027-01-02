@@ -87,6 +87,7 @@ Rode as da área que você mudou. Antes de dar uma rodada por terminada, acresce
 | `check_paperdoll`, `check_equipped_designs` | Camadas e modelos das peças equipadas |
 | `check_weapons_art_v11`, `check_v12_art` | Ícones e sheets de armas e peças |
 | `check_appearance_v6` | Criador de personagem |
+| `check_npc_outfits` | Cobertura das fichas e variantes, escalas, caminhada, armas e ações. Com janela e `--shots=<pasta>`, captura as quatro direções e cinco cidades. Confira os arquivos gerados com `python -B tools/build_npc_outfits.py --check`. |
 | `check_player_motion`, `check_v14_dualwield` | Animações de movimento e de duas facas |
 | `check_audio`, `check_footsteps`, `check_enemy_sounds` | Sons do jogo, passos e criaturas |
 | `check_music` | Faixas, troca por intensidade e volume próprio. Rode **sem** `--headless` e com saída de áudio |
@@ -117,7 +118,10 @@ Rode as da área que você mudou. Antes de dar uma rodada por terminada, acresce
 | `check_overworld_v7`, `check_expansion` | Mundo gerado, acessos a pé e migração |
 | `check_regions_v7` | Regiões, nível das criaturas, saque por tier e aviso |
 | `check_city_roads` | Portões, estradas e salas de chefe |
+| `check_draw_order` | Ordem de desenho, âncoras, móveis encobertos pela parede sul, estandartes, clique e masmorras |
+| `check_entrances` | Toda porta atravessada sem deslocar o desenho, e toda saída de mapa sem gatilho duplo nem chegada presa |
 | `check_houses`, `check_town_models`, `check_town_buildings`, `check_architecture` | Casas, cidades e bairro do sul |
+| `check_city_paving` | Calçadas das construções, largura das avenidas e animação das tochas de masmorra |
 | `check_dungeons_v7` | As 11 masmorras de bioma |
 | `check_boss_patterns` | Os dois golpes de cada chefe. `--only=<id>` escolhe um; rode em partes |
 | `check_squads` | Trios: papéis, proteção, canto e ordem de derrubar |

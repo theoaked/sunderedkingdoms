@@ -3,11 +3,13 @@ extends StaticBody2D
 ## Um móvel colocado na casa do jogador: desenho, colisão, luz e uso.
 ## Os dados são o próprio dicionário de `Housing.pieces()`.
 ##
-## O nó fica no meio da borda de baixo do móvel, que é onde a ordenação
-## por Y o compara com os pés do jogador.
+## O nó fica no meio da borda de baixo do móvel. O desenho sai em faixas, uma
+## por fileira da base, cada uma com o próprio lugar na ordenação por Y
+## (ver depth_order.gd).
+
+const Depth := preload("res://scripts/world/depth_order.gd")
 
 const LABEL_COLOR := Color(0.953, 0.902, 0.769)
-const USE_KEYS := "(E / A)"
 static var VERBS := Lang.dict({"sleep": "Dormir", "store": "Abrir", "display": "Expor"})
 static var DISPLAYS := Lang.dict({"showcase": "expõe 1 item", "weapon_rack": "expõe 2 armas", "armor_stand": "expõe elmo, armadura e escudo"})
 
@@ -20,14 +22,21 @@ var _label := Label.new()
 var _hit := Control.new()
 var _shown: Array[Control] = []
 var _frame := 0
+var _bands: Array[Node2D] = []
+## Itens expostos e área de clique: junto da faixa da frente, por cima dela.
+var _front := Node2D.new()
 
 func setup(at_city: String, data: Dictionary) -> void:
 	city = at_city
 	piece = data
 	add_to_group("house_furniture")
+	InputHints.device().changed.connect(func() -> void:
+		if _label.visible:
+			_label.text = get_interact_label())
 	if not verb().is_empty():
 		add_to_group("interactable")
 	texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	y_sort_enabled = true
 	collision_mask = 0
 	collision_layer = 1 if FurnitureArt.info(piece.kind).solid else 0
 	var shape := CollisionShape2D.new()
@@ -45,7 +54,7 @@ func setup(at_city: String, data: Dictionary) -> void:
 	if not verb().is_empty():
 		_hit.tooltip_text = "%s · %s" % [Housing.name_of(piece), verb().to_lower()]
 		_hit.gui_input.connect(_on_hit_input)
-		add_child(_hit)
+		_front.add_child(_hit)
 	set_process(FurnitureArt.info(piece.kind).function == "light")
 	refresh()
 
@@ -69,14 +78,36 @@ func refresh() -> void:
 		light = DayLight.add_light(self, _corner() + glow.pos, glow.radius, glow.color)
 		light.name = "Light"
 	_refresh_shown()
-	queue_redraw()
+	_place_bands(rect)
+
+func _place_bands(rect: Rect2i) -> void:
+	while _bands.size() < rect.size.y:
+		var node := Node2D.new()
+		node.draw.connect(_draw_band.bind(node, _bands.size()))
+		_bands.append(node)
+		add_child(node)
+	if _front.get_parent() == null:
+		add_child(_front)
+	for i in _bands.size():
+		_bands[i].visible = i < rect.size.y
+		_bands[i].position.y = Depth.sort_y(Vector2i(rect.end.x - 1, rect.position.y + i)) - position.y
+	# No mesmo y da faixa da frente: o empate segue a ordem dos filhos.
+	_front.position.y = _bands[rect.size.y - 1].position.y
+	move_child(_front, -1)
+	_hit.position.y = 1 - rect.size.y * Grid.TILE - _front.position.y
+	_redraw()
+
+func _redraw() -> void:
+	for node in _bands:
+		node.queue_redraw()
 
 ## Canto noroeste do móvel em relação ao nó.
 func _corner() -> Vector2:
 	return Vector2(piece.cell * Grid.TILE) - position
 
-func _draw() -> void:
-	FurnitureArt.draw(self, piece.kind, piece.style, _corner(), piece.facing, _frame)
+func _draw_band(node: Node2D, row: int) -> void:
+	FurnitureArt.draw(node, piece.kind, piece.style, _corner() - node.position, piece.facing, _frame,
+		Color.WHITE, FurnitureArt.band(piece.kind, piece.facing, row))
 
 ## O desenho sobe por cima das células ao norte de `rect`? As primeiras
 ## 8 linhas não contam: não chegam a esconder nada.
@@ -93,7 +124,7 @@ func _process(_delta: float) -> void:
 func _set_frame(frame: int) -> void:
 	if frame != _frame:
 		_frame = frame
-		queue_redraw()
+		_redraw()
 
 ## Itens em exposição: o ícone de cada um, com a descrição ao passar o mouse.
 func _refresh_shown() -> void:
@@ -140,8 +171,8 @@ func verb() -> String:
 func get_interact_label() -> String:
 	var names: Array = piece.shown.filter(func(id): return not id.is_empty()).map(func(id): return ItemDB.get_item(id).get("name", id))
 	if names.is_empty():
-		return "%s %s" % [verb(), USE_KEYS]
-	return "%s %s" % [", ".join(names), USE_KEYS]
+		return "%s (%s)" % [verb(), InputHints.hint("interact")]
+	return "%s (%s)" % [", ".join(names), InputHints.hint("interact")]
 
 func set_near(near: bool) -> void:
 	_label.visible = near

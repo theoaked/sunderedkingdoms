@@ -23,6 +23,7 @@ config/features=PackedStringArray("4.6", "GL Compatibility")
 
 GameState="*res://scripts/globals/game_state.gd"
 EventBus="*res://scripts/globals/event_bus.gd"
+InputDevice="*res://scripts/globals/input_device.gd"
 Mounts="*res://scripts/globals/mounts.gd"
 ItemDB="*res://scripts/globals/item_db.gd"
 MobDB="*res://scripts/globals/mob_db.gd"

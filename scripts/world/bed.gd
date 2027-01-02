@@ -28,7 +28,7 @@ func _ready() -> void:
 	add_to_group("interactable")
 	add_to_group("bed")
 	z_index = 3
-	_label.text = Lang.t("Dormir (E)")
+	InputHints.bind(_label, func() -> void: _label.text = InputHints.adapt(Lang.t("Dormir (E)")))
 	_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_label.position = Vector2(-60, -46)
 	_label.size = Vector2(120, 16)

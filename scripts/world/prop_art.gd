@@ -1,6 +1,5 @@
 extends RefCounted
-## Cada folha contém 4 × 4 peças. O importador as reduz para 64 px por
-## peça, a resolução de uma célula de 32 px na câmera de jogo (2×).
+## Recortes e deslocamentos em pixels nativos de build_world_props.py.
 const SHEETS := [
 	preload("res://assets/tiles/town_relics.png"),
 	preload("res://assets/tiles/story_relics.png"),
@@ -26,30 +25,19 @@ const KEYS := [
 	"crystal", "herbs", "lever", "lever_on"
 ]
 const WOOD := preload("res://assets/tiles/woodwork.png")
-const CARVINGS := ["signpost", "book", "satchel", "toy", "cart_toy", "height_marks", "old_wheel", "clue"]
-const SMALL := ["candles", "candles_off", "bones", "knots", "b_stump"]
-## Tamanho do desenho em pixels do mundo. A base fica no centro da
-## borda sul da célula, independentemente da altura do telhado.
-const SIZES := {
-	"well": Vector2(54, 54),
-	"fountain": Vector2(84, 82), "sol_font": Vector2(84, 82),
-	"oven": Vector2(44, 44), "oven_off": Vector2(44, 44),
-	"market_stall": Vector2(54, 48), "forge": Vector2(46, 44),
-}
+const CARVINGS := ["cart_toy", "height_marks", "old_wheel"]
+static var _frames: Dictionary = {}
+
+static func frame(key: String) -> Array:
+	if _frames.is_empty():
+		_frames = JSON.parse_string(FileAccess.get_file_as_string("res://assets/tiles/relics.json"))
+	return _frames.get(key, [])
 
 static func bounds(key: String, counter := false) -> Rect2:
-	if key in ["barrel", "crate"]:
-		return FurnitureArt.bounds(key, "bastiao")
-	var size: Vector2 = SIZES.get(key, Vector2.ONE * (22 if key in SMALL else 32))
-	var base := 40.0 if key in ["fountain", "sol_font"] else 32.0
-	if counter:
-		# O vendedor fica na célula logo atrás do balcão.
-		size = Vector2(44, 36) if key == "forge" else Vector2(50, 40)
-		base = 36.0
-	elif key.begins_with("market_") and key != "market_stall":
-		# Expositores de loja ficam lado a lado com o lojista.
-		size = Vector2(36, 40)
-	return Rect2(Vector2(16 - size.x * 0.5, base - size.y), size)
+	var f := frame(key)
+	if f.is_empty():
+		return Rect2(0, 0, 32, 32)
+	return Rect2(f[5], f[6] + (4 if counter else 0), f[3], f[4])
 
 static var _textures := {}
 
@@ -64,18 +52,19 @@ static func overhang(rect: Rect2) -> Array[Vector2i]:
 	return cells
 
 static func texture(key: String) -> AtlasTexture:
-	if key in ["barrel", "crate"]:
-		return FurnitureArt.texture(key, "bastiao")
 	if _textures.has(key):
 		return _textures[key]
-	var carved := key in CARVINGS
-	var i := CARVINGS.find(key) if carved else KEYS.find(key)
-	if i < 0:
-		return null
 	var tex := AtlasTexture.new()
-	tex.atlas = WOOD if carved else SHEETS[i >> 4]
-	var size := Vector2.ONE * (32 if carved else 64)
-	tex.region = Rect2(Vector2(i % 4, (i >> 2) % 4) * size, size)
+	if key in CARVINGS:
+		var i := CARVINGS.find(key) + 4
+		tex.atlas = WOOD
+		tex.region = Rect2(i % 4 * 32, 32, 32, 32)
+	else:
+		var f := frame(key)
+		if f.is_empty():
+			return null
+		tex.atlas = SHEETS[int(f[0])]
+		tex.region = Rect2(f[1], f[2], f[3], f[4])
 	tex.filter_clip = true
 	_textures[key] = tex
 	return tex
@@ -91,8 +80,8 @@ static func draw(canvas: Node2D, origin: Vector2, key: String, counter := false)
 
 static func sprite(node: Sprite2D, key: String) -> void:
 	node.texture = texture(key)
-	node.centered = true
+	node.centered = false
 	node.region_enabled = false
 	var rect := bounds(key)
-	node.scale = rect.size / node.texture.get_size()
-	node.offset = (rect.get_center() - Vector2(16,16)) / node.scale
+	node.scale = Vector2.ONE
+	node.offset = rect.position - Vector2(16,16)

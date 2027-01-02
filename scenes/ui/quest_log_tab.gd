@@ -81,8 +81,8 @@ func get_tab_content() -> Control:
 func on_tab_shown() -> void:
 	refresh()
 	var first := UIFocus.find_first(_list)
-	if first:
-		UIFocus.grab_deferred(first)
+	# Lista vazia: sem foco nenhum o controle não sai do lugar.
+	UIFocus.grab_deferred(first if first else _pages[1 if _chronicles else 0])
 
 ## Em destaque, demais em andamento e concluídas, estas agrupadas por lugar.
 func quest_ids() -> Array[String]:
@@ -155,6 +155,14 @@ func _show_lore(id: String) -> void:
 	_body.text = "\n\n".join(e.lines)
 	if e.has("place"):
 		_body.text += "\n\n[color=%s]%s[/color]" % [INK_MUTED, e.place]
+
+func _enter_tree() -> void:
+	if not InputHints.device().changed.is_connected(_on_device_changed):
+		InputHints.device().changed.connect(_on_device_changed)
+
+func _on_device_changed() -> void:
+	if is_visible_in_tree():
+		refresh()
 
 func refresh() -> void:
 	for c in _list.get_children():
@@ -266,7 +274,8 @@ func _show(quest_id: String) -> void:
 		if quest_id == QuestLog.get_active_id():
 			lines.append(Lang.t("[color=%s]Em destaque no minimapa.[/color]") % INK_GREEN)
 		else:
-			lines.append(Lang.t("Pressione A ou Enter ou clique na missão para destacá-la no minimapa."))
+			lines.append(InputHints.pick(Lang.t("Pressione Enter ou clique na missão para destacá-la no minimapa."),
+				Lang.t("Pressione A na missão para destacá-la no minimapa.")))
 	_body.text = "\n".join(lines)
 
 ## Etapas cumpridas e a atual. As próximas só contam no total.

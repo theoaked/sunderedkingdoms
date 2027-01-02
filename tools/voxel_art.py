@@ -1,15 +1,15 @@
-"""Volumes em voxels de 1 pixel, desenhados na projeção oblíqua do jogo.
+"""Volumes em voxels de 1 pixel, desenhados na vista reta do jogo.
 
 Usado por build_furniture.py. Eixos: x para leste, y para o sul, z para cima.
-Um ponto aparece em (x - z/4, y - z): vê-se o topo, a face sul e a face
-leste, como nas casas. A luz vem do alto, à esquerda.
+Um ponto aparece em (x, y - z): vê-se o topo e a face sul, como nas casas e
+nos personagens. A luz vem do alto, à esquerda.
 
 Cada voxel guarda (rampa, tom, normal). Sem normal, o tom muda com a face;
 com normal, a peça é arredondada. `skin` pinta uma face sem mudar o volume.
 """
 from PIL import Image, ImageColor
 
-SHADOW = (24, 12, 26)
+SHADOW = (30, 20, 13)
 TURN = {
     "s": lambda x, y, w, h: (x, y),
     "e": lambda x, y, w, h: (y, w - 1 - x),
@@ -44,11 +44,6 @@ def noise(*k):
         v = ((v ^ (int(n) & 0xFFFF)) * 16777619) & 0xFFFFFFFF
         v ^= v >> 13
     return (v ^ (v >> 7)) & 255
-
-
-# A altura recua um quarto para a esquerda. Os móveis altos vistos de leste
-# recuam metade, para a frente deles aparecer.
-LEAN = 4
 
 
 class Volume:
@@ -222,15 +217,12 @@ class Volume:
 
     # ---------------------------------------------------------- desenho
 
-    def project(self, p, facing, lean=LEAN):
+    def project(self, p, facing):
         x, y = TURN[facing](p[0], p[1], self.w, self.h)
-        return x - p[2] / lean, y - p[2]
+        return x, y - p[2]
 
-    def render(self, facing="s", shadow=True, outline=True, lean=LEAN):
+    def render(self, facing="s", shadow=True, outline=True):
         """Devolve (imagem recortada, x, y) em relação ao canto noroeste."""
-        def lift(z):
-            return z // lean
-
         turn = TURN[facing]
         w, h = self.w, self.h
         vox = {}
@@ -256,11 +248,11 @@ class Volume:
                 continue
             if open_t or open_s or open_e:
                 f = "t" if open_t else "s" if open_s else "e"
-                p = (x - lift(z + 1), y - z - 1)
+                p = (x, y - z - 1)
                 if p not in buf or buf[p][0] < 2 * z + 1:
                     buf[p] = (2 * z + 1, x, y, z, f)
                 f = "s" if open_s else "e" if open_e else "t"
-                p = (x - lift(z), y - z)
+                p = (x, y - z)
                 if p not in buf or buf[p][0] < 2 * z:
                     buf[p] = (2 * z, x, y, z, f)
 
@@ -296,12 +288,6 @@ class Volume:
                 lvl -= 1
             px[p] = table[max(0, min(10, 5 + lvl))]
 
-        # Furos de 1 pixel que a inclinação abre nas peças arredondadas.
-        for p, (d, x, y, z, f) in list(buf.items()):
-            a, b = buf.get((p[0] - 1, p[1])), buf.get((p[0] + 1, p[1]))
-            if a and b and min(a[0], b[0]) - d > 3 and vox[a[1:4]][2] and vox[b[1:4]][2]:
-                buf[p], px[p] = a, px[p[0] - 1, p[1]]
-
         # Um degrau de profundidade vira contorno interno no lado de trás.
         for p, (d, x, y, z, f) in list(buf.items()):
             for q in ((p[0] + 1, p[1]), (p[0] - 1, p[1]), (p[0], p[1] + 1), (p[0], p[1] - 1)):
@@ -315,7 +301,7 @@ class Volume:
             if facing not in faces:
                 continue
             a, b = turn(bx, by, w, h)
-            x0 = a - lift(bz) - image.width // 2
+            x0 = a - image.width // 2
             y0 = b - bz - image.height + 1
             data = image.load()
             for j in range(image.height):

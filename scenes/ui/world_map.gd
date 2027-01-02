@@ -31,7 +31,8 @@ class_name WorldMap
 ## menu, abre sozinho como antes.
 
 const TAB_ID := "map"
-const HINT := "Setas/WASD/analógico: mover   +/-/roda/analógico direito: zoom   Enter/A: voltar ao jogador   Clique/G/X: marcar   L/L3: legenda   M/Esc/B: fechar"
+static var KEY_HINT := "Setas/WASD: mover   +/-/roda: zoom   Enter: voltar ao jogador   Clique/G: marcar   L: legenda   M/Esc: fechar"
+static var PAD_HINT := "Analógico: mover   Analógico direito: zoom   A: voltar ao jogador   X: marcar   L3: legenda   B: fechar"
 ## Até onde o mouse pode andar com o botão apertado e ainda ser um clique (px).
 const CLICK_SLOP := 5.0
 const LAYOUT_PATH := "res://data/world_layout.json"
@@ -103,6 +104,9 @@ var _hint: Label
 var _menu: Node = null
 var _center_pending := false
 
+func _write_hint() -> void:
+	_hint.text = InputHints.pick(Lang.t(KEY_HINT), Lang.t(PAD_HINT))
+
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	layer = 9
@@ -131,7 +135,7 @@ func attach_menu(menu: Node) -> void:
 	_menu = menu
 	_content.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_content.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	_hint.text = Lang.t(HINT)
+	InputHints.bind(_hint, _write_hint)
 	if visible:
 		hide()
 		UIPause.release(self)
@@ -611,7 +615,7 @@ func _build() -> void:
 	_overlay.draw.connect(_draw_overlay)
 	_view.add_child(_overlay)
 	_hint = Label.new()
-	_hint.text = Lang.t(HINT)
+	_write_hint()
 	_hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	vbox.add_child(_hint)
 

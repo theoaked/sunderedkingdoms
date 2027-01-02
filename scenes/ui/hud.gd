@@ -55,6 +55,10 @@ var _seal_t := 0.0
 var stats: Stats
 var inventory: Inventory
 
+func _on_device_changed() -> void:
+	_refresh_talent_seal()
+	_refresh_tracker()
+
 func _ready() -> void:
 	Lang.scene(self)
 	_ensure_input()
@@ -66,6 +70,7 @@ func _ready() -> void:
 	# tooltip do selo de nível, pequeno, em cima do orbe de vida.
 	for c: Control in [hp_orb, mana_orb, xp_line]:
 		c.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	InputHints.device().changed.connect(_on_device_changed)
 	var player := get_tree().get_first_node_in_group("player")
 	if player == null:
 		push_warning("HUD: nenhum nó no grupo 'player' encontrado")
@@ -242,7 +247,7 @@ func _on_gold(amount: int) -> void:
 ## dos pontos. Os pontos em si são do PerkSystem (ouve player_leveled_up).
 func _on_leveled_up(level: int) -> void:
 	level_banner_title.text = Lang.t("Nível %d") % level
-	level_banner_sub.text = ((Lang.t("+%d pontos de talento e +1 de skill") if stats and stats.has_signal("skills_changed") else Lang.t("+%d pontos de talento")) % PerkSystem.POINTS_PER_LEVEL) + Lang.t(" — clique no selo ou aperte P")
+	level_banner_sub.text = ((Lang.t("+%d pontos de talento e +1 de skill") if stats and stats.has_signal("skills_changed") else Lang.t("+%d pontos de talento")) % PerkSystem.POINTS_PER_LEVEL) + Lang.t(" — clique no selo ou aperte %s") % InputHints.hint("toggle_perks")
 	if _banner_tween:
 		_banner_tween.kill()
 	level_banner.modulate.a = 0.0
@@ -281,17 +286,17 @@ func _refresh_talent_seal(_p: Variant = null) -> void:
 	badge.visible = k > 0
 	(badge.get_node("Text") as Label).text = str(k)
 	if k > 0 and n > 0:
-		talent_hint.text = Lang.t("Pontos (P)")
+		talent_hint.text = Lang.t("Pontos (%s)") % InputHints.hint("toggle_perks")
 	elif k > 0:
 		talent_hint.text = "Skills"
 	else:
-		talent_hint.text = Lang.t("Talentos (P)")
+		talent_hint.text = Lang.t("Talentos (%s)") % InputHints.hint("toggle_perks")
 	var tip: Array[String] = []
 	if n > 0:
 		tip.append(Lang.t("%d ponto(s) de talento para gastar.") % n)
 	if k > 0:
 		tip.append(Lang.t("%d ponto(s) de skill para distribuir.") % k)
-	tip.append(Lang.t("Clique aqui ou aperte P."))
+	tip.append(Lang.t("Clique aqui ou aperte %s.") % InputHints.hint("toggle_perks"))
 	talent_seal.tooltip_text = "\n".join(tip)
 
 ## Bolinha com os pontos de skill, criada em runtime (sem mexer no .tscn).

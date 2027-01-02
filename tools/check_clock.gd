@@ -248,8 +248,6 @@ class FakeRelief extends Node:
 	var calls := 0
 	func _init() -> void:
 		add_to_group("overworld_relief")
-	func doorway_offset(_cell: Vector2i) -> Vector2:
-		return Vector2.ZERO
 	func light_points(_area: Rect2i) -> Array:
 		calls += 1
 		return [{"pos": near, "color": Color(1, 0.7, 0.4), "radius": 90.0},

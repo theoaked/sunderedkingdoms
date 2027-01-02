@@ -39,7 +39,7 @@ func _process(delta: float) -> void:
 	var gap := player.global_position.distance_to(global_position) if player else INF
 	_label.visible = gap <= interact_range
 	if _label.visible:
-		_label.text = Lang.t("Altar já usado") if pace.is_used(index) else Lang.t("Altar: bônus de XP e ouro (E / A)")
+		_label.text = Lang.t("Altar já usado") if pace.is_used(index) else InputHints.adapt(Lang.t("Altar: bônus de XP e ouro (E / A)"))
 	if gap <= LIGHT_RANGE and (pace.lit == null or pace.lit.index < index):
 		pace.light(self)
 		VFX.spawn("heal_glow", global_position)

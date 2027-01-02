@@ -3131,3 +3131,93 @@ reais em CC0 ou domínio público; a origem de cada uma está em `assets/audio/S
 - **Corrigido no manual**: não existe passo na diagonal; eram 245 missões e 655 itens, são 252 e 658.
 - Nada muda no jogo. O gerador das peças equipadas já estava quebrado e ficou em
   [Pendências](../desenvolvimento/pendencias.md#ferramentas).
+
+## Dicas só do controle em uso — 2027-01-01
+
+- A tela mostra a tecla **ou** o botão do controle, o que foi usado por último: barra, menus, painéis, avisos no
+  mundo, textos de missão e toasts. Antes mostrava os dois.
+- O autoload `InputDevice` guarda o dispositivo. Dica nova usa `InputHints` (`hint`, `pick`, `adapt`, `bind`).
+- Ainda não foi jogado com um controle de verdade.
+
+## Ordem de desenho do cenário — 2027-01-01
+
+- A arte oblíqua cresce para noroeste, mas cada fileira ainda desenhava todas as paredes e depois todos os móveis. Um
+  móvel encostado na parede leste passava por cima dela: 339 casos medidos só na mesma fileira.
+- Agora a fileira vai de oeste para leste, com a camada como desempate (`scripts/world/depth_order.gd`). Cama no sentido
+  norte-sul sai em duas faixas, e as divisórias internas dos prédios ficam de pé (antes existiam só no piso).
+- **Masmorras** entraram na mesma ordenação. Os objetos ficavam sempre sob as criaturas, e a frente das paredes, sempre
+  por cima. Agora a estátua cobre quem está atrás dela.
+- As âncoras já estavam certas e não mudaram. O clique já valia pela célula do chão.
+- Ainda não foi jogado.
+
+## Portas a 45 graus, sem degrau falso — 2027-01-01
+
+- A arte da porta caía 13 px fora da célula, e o jogo empurrava o desenho do jogador até 29 px para compensar. Ele parecia
+  subir um degrau e era cortado pelo batente, nas 271 entradas.
+- Agora o vão é que vai até a célula, e o personagem não sai do lugar. Os postes retos do primeiro teste foram recusados:
+  os dois lados do vão seguem a inclinação da parede, também nas divisórias internas.
+- O vão largo do segundo teste também foi recusado: parecia ter 3 tiles no templo e ficava fora do centro. Ele tem agora
+  1 tile (2 no templo, com o tapete no meio), e quem cruza a porta é desenhado à frente das vigas.
+- A auditoria (`tools/check_entrances.gd`) não achou porta bloqueada, virada para o lado errado nem gatilho duplo.
+- Ainda não foi jogado.
+
+## NPCs na vista do cenário — 2027-01-01
+
+- As 106 folhas de NPC pendem de leve para noroeste, como os móveis, com topo claro e lateral direita na sombra. Tudo por
+  código, a partir das folhas retas, que foram para `assets/chars/src_npc/`.
+- O usuário comparou quatro versões no jogo. A 45°, pela regra do cenário ou pela vista oblíqua do PixelLab, as pessoas
+  pareciam deitadas. O teste com o PixelLab custou 2 gerações e não foi usado.
+- Jogador e criaturas continuam retos. Três inimigos que usam folha de NPC mudaram junto.
+- Ainda não foi jogado.
+
+## Correções do que o usuário achou jogando — 2027-01-01
+
+- Anéis: com um espaço livre, o anel novo só se compara com ele; o anel vestido não se compara com o outro.
+- Controle: `+` das Opções, Missões vazia e decoração sem móveis voltaram a ser alcançáveis; R3 numa poção alterna os
+  atalhos.
+- Criaturas feridas de fora do raio de percepção ficavam paradas. Agora perseguem por 6 s, renovados a cada golpe.
+- Ainda não foi jogado.
+
+## Tapete do templo em dois tiles — 2027-01-01
+
+- O tapete tinha 56 px e estava 13 px à esquerda das duas colunas por onde se anda. Lampiões, bancos e colisão do altar já
+  usavam o eixo certo; só a arte do piso estava fora.
+- Agora ele tem 64 px e leva junto o altar, a estátua, os medalhões e os tapetes laterais, nas cinco cidades
+  (`tools/build_temples.py`). O vão da porta foi ajustado para mostrar as duas barras.
+- Ainda não foi jogado.
+
+## NPCs com o corpo do jogador — 2027-01-01
+
+- As 295 aparências receberam 324 fichas de traje. Personagens que compartilhavam uma referência podem
+  variar por papel ou por missão. Maren, Jafar e Leif repetem o traje nas duas aparições do comparativo.
+- O corpo usa as camadas do jogador e o mesmo movimento das mãos. Uma única textura reúne os acessórios
+  de cabeça e tronco, com quatro vistas. Isso evita repetir os quadros completos de animação para cada ficha.
+- Os retratos de reputação usam as sentinelas do mapa. As folhas antigas continuam disponíveis para os
+  inimigos que dependem delas e para comparação.
+- Conferido por testes automatizados e capturas no Godot nas cinco cidades. Sem partida manual.
+
+## Cenário na vista reta — 2027-01-01
+
+- O cenário crescia a 45° para noroeste e as pessoas eram retas. Inclinar as pessoas não convenceu: a 45° pareciam
+  deitadas, e a inclinação leve era um meio-termo. O usuário escolheu o contrário: tudo reto, como os personagens.
+- Casas, prédios, templos, muralhas, masmorras, penhascos, móveis, árvores, estátuas, veículos e objetos foram refeitos
+  pelos geradores, sem PixelLab. As plantas, as colisões e as portas não mudaram.
+- **A parede cabe na própria célula.** No primeiro desenho a parede de baixo cobria os pés dos móveis, e o usuário pediu
+  para evitar. `check_draw_order` mede isso em todas as casas; achou 16 camas de Fortefrio 1 px baixas demais, já corrigidas.
+- As paredes das construções saíram com 6 px de grossura; o usuário pediu mais, e têm 10.
+- As portas nas paredes laterais pareciam parede, porque a soleira tinha a mesma largura e cor. Ganharam degrau na rua,
+  tapete no vão e folha aberta na cor do tapete.
+- O altar dos templos ainda vinha recortado da arte antiga, torto; o usuário viu no jogo. Agora é desenhado reto, com as
+  cores e o símbolo de cada cidade. A borda do palco de Kaelor e os pedestais do Círculo dos Nove também foram endireitados.
+- Saiu o que só existia por causa dos 45°: o desvio do vão das portas, as vigas redesenhadas, as frentes separadas dos
+  atlas e a sobra de parede sobre a célula vizinha.
+- As folhas de NPC voltaram a ser as de antes da inclinação, e o gerador que as inclinava foi removido.
+- Ainda não foi jogado.
+
+## Calçadas das cidades e tochas das masmorras — 2027-01-01
+
+- As cinco cidades muradas ganharam avenidas de largura constante e calçadas ao redor de 110 construções.
+  Dois poços por cidade mudaram de lugar para liberar a passagem.
+- As 135 tochas das masmorras ganharam suporte de bronze, chama de oito quadros e luz oscilante.
+- As verificações automatizadas e as capturas no Godot cobriram as cinco cidades e as masmorras.
+  Ainda não houve partida manual.

@@ -432,7 +432,7 @@ func _check_game() -> void:
 		await _wait(6)
 		_unpause()
 		_check(wm.current_map_id == pair[0], "entrou em %s" % pair[0])
-		_check(not _main.y_sort_enabled, "preserva a ordem das camadas em %s" % pair[0])
+		_check(_main.y_sort_enabled and wm.get_current_map().y_sort_enabled, "mesma ordenação por Y em %s" % pair[0])
 		var exit: Node = wm.get_current_map().get_node_or_null(pair[1])
 		if exit == null:
 			for n in get_nodes_in_group("map_exit"):

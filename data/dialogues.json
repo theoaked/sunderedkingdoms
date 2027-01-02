@@ -929,7 +929,7 @@
 	},
 	"mage_trainer_info": {
 		"lines": [
-			"A cada nível que você sobe, ganha dois pontos de talento. Gaste-os nas árvores (tecla P, ou Start no controle): as camadas mais fundas de uma árvore só abrem depois que você investe nela.",
+			"A cada nível que você sobe, ganha dois pontos de talento. Gaste-os nas árvores (aperte {key:toggle_perks}): as camadas mais fundas de uma árvore só abrem depois que você investe nela.",
 			"Talentos ativos ensinam técnicas e magias novas; os passivos fortalecem o corpo e a mente.",
 			"Se escolher mal, volte aqui: por um punhado de ouro eu faço você esquecer tudo e devolvo seus pontos."
 		],

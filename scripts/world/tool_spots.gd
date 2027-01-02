@@ -80,7 +80,6 @@ func _raft(info: Dictionary, open: Dictionary) -> void:
 				open[c + Vector2i(x, y)] = true
 	var s := Sprite2D.new()
 	s.texture = Raft
-	s.scale = Vector2(0.5, 0.5)
 	s.position = to_local(Grid.cell_to_world(c))
 	s.z_index = -1 if map.map_id != "overworld" else 0
 	s.y_sort_enabled = false

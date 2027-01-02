@@ -74,7 +74,7 @@ func _ready() -> void:
 		b.custom_minimum_size.y = row.get_combined_minimum_size().y + 20.0
 		_buttons.append(b)
 	var later := Button.new()
-	later.text = Lang.t("Decidir depois (Esc / B)")
+	InputHints.bind(later, func() -> void: later.text = InputHints.adapt(Lang.t("Decidir depois (Esc / B)")))
 	later.pressed.connect(close)
 	box.add_child(later)
 	UIPause.acquire(self)

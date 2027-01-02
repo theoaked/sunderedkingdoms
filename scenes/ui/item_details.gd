@@ -12,6 +12,7 @@ var _icon: TextureRect
 var _text: RichTextLabel
 var _item_id: String = ""
 var _sell_ratio: float = 0.5
+var _worn_slot := ""
 var _hint: String = ""
 
 func _init() -> void:
@@ -44,7 +45,10 @@ func _init() -> void:
 	_text.focus_mode = Control.FOCUS_NONE
 	v.add_child(_text)
 	var bar := _text.get_v_scroll_bar()
-	bar.visibility_changed.connect(func(): scroll_hint.visible = bar.visible)
+	# Só no controle: com o mouse a barra de rolagem já diz o que fazer.
+	var show_hint := func() -> void: scroll_hint.visible = bar.visible and InputHints.using_pad()
+	bar.visibility_changed.connect(show_hint)
+	InputHints.bind(scroll_hint, show_hint)
 
 # O foco continua na lista. As ações de mira já têm zona morta no projeto.
 func _process(delta: float) -> void:
@@ -60,7 +64,7 @@ func set_hint(text: String) -> void:
 	if _item_id.is_empty():
 		clear()
 
-func show_item(item_id: String, sell_ratio: float = 0.5) -> void:
+func show_item(item_id: String, sell_ratio: float = 0.5, worn_slot := "") -> void:
 	if item_id.is_empty() or not ItemDB.has_item(item_id):
 		clear()
 		return
@@ -68,15 +72,16 @@ func show_item(item_id: String, sell_ratio: float = 0.5) -> void:
 		_text.get_v_scroll_bar().value = 0.0
 	_item_id = item_id
 	_sell_ratio = sell_ratio
+	_worn_slot = worn_slot
 	_icon.texture = SpriteLookup.for_item(item_id)
 	_icon.visible = _icon.texture != null
-	_text.text = ItemInfo.bbcode(item_id, sell_ratio)
+	_text.text = ItemInfo.bbcode(item_id, sell_ratio, worn_slot)
 
 ## Recalcula (ex: equipamento mudou → comparação muda).
 func refresh() -> void:
 	if not _item_id.is_empty():
 		if ItemDB.has_item(_item_id):
-			show_item(_item_id, _sell_ratio)
+			show_item(_item_id, _sell_ratio, _worn_slot)
 		else:
 			clear()
 

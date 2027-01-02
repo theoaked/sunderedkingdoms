@@ -19,6 +19,7 @@ const BIOMES := preload("res://assets/tiles/biome_tiles.png")
 const Sacred := preload("res://scripts/world/sacred_art.gd")
 var _sacred := Sacred.new()
 const Art := preload("res://scripts/world/architecture.gd")
+const Depth := preload("res://scripts/world/depth_order.gd")
 const STYLES := {"town_wall": 0, "stone_wall": 3, "sandstone_wall": 1, "snow_stone_wall": 2, "ruin_wall": 4}
 const CLIFFS := {"mountain_wall": 6, "obsidian_wall": 16}
 const TREES := {
@@ -29,7 +30,8 @@ const DETAILS := {"bush_0": 2, "bush_1": 3}
 var ground: TileMapLayer
 var objects: TileMapLayer
 var _area := Rect2i()
-var _rows: Array[Node2D] = []
+## Trechos de fileira à vista, reutilizados ao andar (ver depth_order.gd).
+var _runs: Array[Node2D] = []
 var _walls := {}
 var _cliffs := {}
 var _fences := {}
@@ -37,6 +39,16 @@ var _docks := {}
 var _houses := {}
 var _doors := {}
 var _passages := {}
+## Entradas de construção, só em células lógicas:
+## {kind, tile, width, normal (para fora), rect (construção)}.
+var entrances: Array[Dictionary] = []
+var _entry_tiles := {}
+var _face_at := {}
+## Sombra da casa no chão da rua.
+const SHADOW := Vector2(6, 5)
+var _facades := {}
+var _perimeter := {}
+const PAVED := ["paving", "road_cobble", "sandstone_floor", "snow_path", "limestone", "crypt_floor", "obsidian"]
 var _props := {}
 var _edges_by_cell := {}
 var _accents := {}
@@ -48,19 +60,20 @@ var _displays := {}
 var _avenues: Array[Vector2i] = []
 const COURTS := preload("res://assets/tiles/courts.png")
 const SEATS := ["bastiao", "altarrubra", "porto_bruma", "solmorto", "fortefrio"]
+const CityPaving := preload("res://scripts/world/city_paving.gd")
+const WALK_TILES := preload("res://assets/tiles/city_walks.png")
+var _walks := {} # célula -> recorte da laje com as bordas expostas
 ## Oficina fora das capitais: usa a bancada da capital do mesmo bioma.
 const WORKSHOP_SEAT := {"duna": "solmorto"}
-## Plantas grandes: x em houses_large.png, tamanho e linha da frente da porta.
+## Plantas grandes: coluna em houses_large.png.
 const LARGE_PATH := "res://assets/tiles/houses_large.png"
-const LARGE_PLANS := {"inn": [0, 0], "home": [448, 32], "workshop": [704, 64], "stable": [960, 96], "tavern": [1216, 128]}
+const LARGE_PLANS := {"inn": 0, "home": 448, "workshop": 704, "stable": 960, "tavern": 1216}
 const LARGE_ROW := 320
-## Prédios das cidades (build_houses.py, CIVIC): coluna em houses_civic.png e
-## linha da frente da porta na última coluna.
+## Prédios das cidades (build_houses.py, CIVIC): coluna em houses_civic.png.
 const CIVIC := preload("res://assets/tiles/houses_civic.png")
-const CIVIC_PLANS := {"shop": [0, 0], "bank": [288, 32], "guild": [608, 64], "lodge": [1056, 96], "temple": [1696, 128],
-	"tribunal": [2080, 160], "jail": [2528, 192], "barracks": [2912, 224], "cottage": [3232, 256]}
+const CIVIC_PLANS := {"shop": 0, "bank": 288, "guild": 608, "lodge": 1056, "temple": 1696,
+	"tribunal": 2080, "jail": 2528, "barracks": 2912, "cottage": 3232}
 const CIVIC_ROW := 384
-const CIVIC_FRONTS := 3456
 ## Salão da corte por dentro, em células (build_courts.py, `halls`).
 const HALL := Vector2i(21, 14)
 const HALL_FLOOR := preload("res://assets/tiles/courts_hall.png")
@@ -68,9 +81,9 @@ const FURNITURE_PATH := "res://data/house_furniture.json"
 const FLAME_STEP := 0.16
 const WARM := Color(1.0, 0.7, 0.36)
 var _large_tex: Texture2D
-var _lots: Array[Dictionary] = []    # {rect, src, door, front}
+var _lots: Array[Dictionary] = []    # {kind, rect, door, tex, src}
 var _south_gates: Array[Vector2i] = []
-var _furniture := {}                  # fileira -> móveis parados
+var _furniture := {}                  # fileira -> faixas de móveis parados
 var _rugs: Array[Dictionary] = []
 var _lit: Array[Dictionary] = []      # móveis com chama, um nó por peça visível
 var _flames: Array[Node2D] = []
@@ -83,7 +96,6 @@ var _beds := {}                       # célula noroeste -> Bed perto da tela
 var _halls := {}
 var _court_props := {}
 var _floor := Node2D.new()
-var _door_fronts := Node2D.new()
 const SIDES := [Vector2i.UP, Vector2i.RIGHT, Vector2i.DOWN, Vector2i.LEFT]
 
 func setup(tiles: Node) -> void:
@@ -92,6 +104,7 @@ func setup(tiles: Node) -> void:
 	objects = tiles.get_node("Objects")
 	_index_large()
 	_index_houses()
+	_index_facades()
 	# Só o desenho de Objects é substituído. O streamer copia self_modulate.
 	objects.self_modulate.a = 0.0
 	y_sort_enabled = true
@@ -104,9 +117,6 @@ func setup(tiles: Node) -> void:
 			var cell := Sacred.Layout.KAELOR + offset
 			if _tile(objects, cell) == "crate":
 				_displays[cell] = ""
-	_door_fronts.z_index = 1
-	_door_fronts.draw.connect(_draw_door_fronts)
-	add_child(_door_fronts)
 	for npc in tiles.get_parent().get_children():
 		if not npc is NPC:
 			continue
@@ -115,6 +125,7 @@ func setup(tiles: Node) -> void:
 			var style := SEATS.find(npc.get_meta("place"))
 			_halls[counter + Vector2i(-10,-2)] = style
 			_displays[counter + Vector2i(0,-2)] = ""
+			_court_props[counter + Vector2i(0,-2)] = Vector2(192,style*256+192)
 			# Estandartes nas duas paredes do salão, entre as portas e o trono.
 			for x: int in [-7, -3, 3, 7]:
 				for y: int in [-3, 12]:
@@ -122,12 +133,28 @@ func setup(tiles: Node) -> void:
 			# O trono fica a (-32, -33) do centro da praça em todas as cidades.
 			_avenues.append(counter + Vector2i(32, 23))
 			_south_gates.append(counter + Vector2i(32, 41))
+			_index_walks(counter + Vector2i(32,32), style)
 		if _tile(objects, counter) == "market_stall":
 			npc.name_label.position.y = -59
 			_stalls[counter] = 6 if npc.shop_id.get_slice("_", 1) in ["forja", "armas"] else 7
 	_index_furniture()
 	texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	process_mode = Node.PROCESS_MODE_ALWAYS
+
+func _index_walks(center: Vector2i, style: int) -> void:
+	var lots: Array[Rect2i] = [CityPaving.PALACE]
+	for lot in _lots:
+		if CityPaving.INNER.has_point(lot.rect.position - center):
+			lots.append(Rect2i(lot.rect.position - center, lot.rect.size))
+	var cells := CityPaving.sidewalks(lots)
+	for d: Vector2i in cells:
+		var cell := center + d
+		var mask := 0
+		for i in 4:
+			var next: Vector2i = cell + SIDES[i]
+			if not cells.has(d + SIDES[i]) and not _perimeter.has(next) and not _entry_tiles.has(next):
+				mask |= 1 << i
+		_walks[cell] = Rect2(mask*32, (style*3 + hash(cell)%3)*32, 32, 32)
 
 func _process(delta: float) -> void:
 	var view := get_canvas_transform().affine_inverse() * get_viewport_rect()
@@ -161,7 +188,7 @@ func _index_large() -> void:
 			continue
 		if b.kind == "temple":
 			_lots.append({"kind": b.kind, "rect": Rect2i(origin, size), "door": door,
-				"tex": Sacred.TEMPLES[b.place], "src": Rect2(0,0,384,352)})
+				"tex": Sacred.TEMPLES[b.place], "src": Rect2(0,0,384,352), "style": SEATS.find(b.place)})
 			_sacred.temple(self, b.place, origin, int(b.finish))
 			for offset: Vector2i in Sacred.Layout.TEMPLE_SOLIDS:
 				_displays[origin + offset] = ""
@@ -171,10 +198,9 @@ func _index_large() -> void:
 			continue
 		var civic: bool = CIVIC_PLANS.has(b.kind)
 		var top := int(b.finish) * (CIVIC_ROW if civic else LARGE_ROW)
-		var plan: Array = CIVIC_PLANS[b.kind] if civic else LARGE_PLANS[b.kind]
+		var column: int = CIVIC_PLANS[b.kind] if civic else LARGE_PLANS[b.kind]
 		_lots.append({"kind": b.kind, "rect": Rect2i(origin, size), "door": door, "tex": CIVIC if civic else _large_tex,
-			"src": Rect2(plan[0], top, size.x * 32, size.y * 32),
-			"front": Rect2(CIVIC_FRONTS if civic else 928, top + plan[1], 32, 32)})
+			"src": Rect2(column, top, size.x * 32, size.y * 32)})
 		if b.has("stand"):
 			_index_stand(b)
 		_doors[door] = Vector2i.DOWN
@@ -198,8 +224,8 @@ func _index_stand(b: Dictionary) -> void:
 	else:
 		_displays[cell] = "market_" + String(b.use)
 
-## Móveis fixos: cada peça fica na fileira da célula mais ao sul, como as
-## paredes. O objeto sólido que o gerador pintou por baixo não é desenhado.
+## Móveis fixos: uma faixa em cada fileira da base, ordenada com as paredes.
+## O objeto sólido que o gerador pintou por baixo não é desenhado.
 func _index_furniture() -> void:
 	if not FileAccess.file_exists(FURNITURE_PATH):
 		return
@@ -223,11 +249,10 @@ func _index_furniture() -> void:
 		elif info.function == "light":
 			_lit.append(piece)
 		else:
-			if not _furniture.has(piece.row):
-				_furniture[piece.row] = []
-			_furniture[piece.row].append(piece)
-	for row in _furniture:
-		_furniture[row].sort_custom(func(a, b): return a.cell.x < b.cell.x)
+			for y in range(cell.y, piece.row + 1):
+				if not _furniture.has(y):
+					_furniture[y] = []
+				_furniture[y].append(piece)
 	var tiles := objects.tile_set
 	for i in tiles.get_source_count():
 		var source := tiles.get_source(tiles.get_source_id(i)) as TileSetAtlasSource
@@ -250,13 +275,17 @@ func _index_furniture() -> void:
 			for dir in Art.Relics.overhang(Art.Relics.bounds(key)):
 				prop_overhang[cell+dir] = true
 
-func _draw_piece(canvas: CanvasItem, piece: Dictionary) -> void:
+func _draw_piece(canvas: CanvasItem, piece: Dictionary, rows := FurnitureArt.WHOLE) -> void:
 	FurnitureArt.draw(canvas, piece.kind, piece.style, Vector2(piece.cell * 32), piece.facing,
-		FurnitureArt.flame_frame(piece.kind, piece.cell))
+		FurnitureArt.flame_frame(piece.kind, piece.cell), Color.WHITE, rows)
+
+## A parte do móvel que fica na fileira `y`.
+func _draw_band(canvas: CanvasItem, piece: Dictionary, y: int) -> void:
+	_draw_piece(canvas, piece, FurnitureArt.band(piece.kind, piece.facing, y - piece.cell.y))
 
 func _draw_flame(flame: Node2D) -> void:
 	flame.draw_set_transform(-flame.position)
-	_draw_piece(flame, flame.get_meta("piece"))
+	_draw_band(flame, flame.get_meta("piece"), flame.get_meta("row"))
 
 ## Luzes dentro da área (células), em pixels do mundo, para acender à noite:
 ## portas e janelas, lareiras, luminárias, tochas, fogueiras e poços.
@@ -291,7 +320,7 @@ func _index_lights() -> void:
 	for lot in plots:
 		var p := Vector2(lot.position * 32)
 		var size := Vector2(lot.size * 32)
-		# Luz do cômodo e janelas das fachadas sul e leste.
+		# Luz do cômodo e janelas da fachada sul.
 		if lot.size.x < 11:
 			add.call(p + size / 2.0, size.length() * 0.42)
 		else:
@@ -304,11 +333,9 @@ func _index_lights() -> void:
 		var step := 3 if lot.size.x < 14 else 4
 		for x in range(2, lot.size.x - 1, step):
 			add.call(p + Vector2(x * 32, size.y - 12), 46.0)
-		add.call(p + Vector2(size.x - 12, 64), 46.0)
 	for door: Vector2i in _doors:
-		# Entre as duas lanternas da soleira.
-		var side: bool = _doors[door].x != 0
-		add.call(Vector2(door * 32) + (Vector2(12, 5) if side else Vector2(5, 12)), 64.0)
+		# Entre as duas lanternas, no centro do vão.
+		add.call(Vector2(door * 32) + Vector2(16, 10), 64.0)
 	for origin: Vector2i in _halls:
 		for x: int in [112, 336, 560]:
 			for y: int in [96, 320]:
@@ -321,7 +348,7 @@ func _index_lights() -> void:
 			"well":
 				add.call(Vector2(cell * 32) + Vector2(16, 6), 40.0, Color(0.55, 0.8, 1.0))
 			"torch":
-				add.call(Vector2(cell * 32) + Vector2(10, 4), 88.0)
+				add.call(Vector2(cell * 32) + Vector2(16, 6), 88.0)
 			"campfire":
 				add.call(Vector2(cell * 32) + Vector2(16, 14), 128.0, Color(1.0, 0.6, 0.28))
 
@@ -380,24 +407,53 @@ func _index_houses() -> void:
 func passage_cells() -> Array:
 	return _passages.keys()
 
-func doorway_offset(world_position: Vector2) -> Vector2:
-	# A escada recua para cima e para a esquerda. Acompanhar a projeção
-	# só no desenho, voltando ao centro da grade nos dois extremos do passo.
-	var pos := ground.to_local(world_position)
-	var cell := ground.local_to_map(pos)
-	if not _passages.has(cell):
-		return Vector2.ZERO
-	var door: Vector2i = _passages[cell]
-	# Degraus frontais dos templos acompanham a grade sem desvio lateral.
-	if not _doors.has(door):
-		return Vector2.ZERO
-	var delta := pos - ground.map_to_local(door)
-	var normal: Vector2i = _doors[door]
-	var lateral := normal.x != 0
-	var depth := delta.x if lateral else delta.y
-	var weight := smoothstep(-32.0, -6.0, depth) * (1.0 - smoothstep(4.0, 32.0, depth))
-	var offset := Vector2(0, -8) if lateral else Vector2(-16, -4)
-	return (offset * weight).round()
+## Cada célula de parede fica de pé na própria fileira. O desenho dela não sai da
+## célula, então nenhuma parede cobre o cômodo nem a rua.
+func _index_facades() -> void:
+	for origin: Vector2i in _houses:
+		var src: Rect2 = _houses[origin]
+		var door: Vector2i = origin + ENTRIES[int(src.position.x / 192)]
+		_add_entrance("house", door, 1, _doors[door], Rect2i(origin, Vector2i(src.size / 32)))
+	for lot in _lots:
+		_add_entrance(lot.kind, lot.door, 2 if lot.kind == "temple" else 1, Vector2i.DOWN, lot.rect)
+	for origin: Vector2i in _houses:
+		var src: Rect2 = _houses[origin]
+		_facade(origin, src, HOUSES, src.size.y == 192)
+	for lot in _lots:
+		_facade(lot.rect.position, lot.src, lot.tex, false)
+
+func _add_entrance(kind: String, tile: Vector2i, width: int, normal: Vector2i, rect: Rect2i) -> void:
+	entrances.append({"kind": kind, "tile": tile, "width": width, "normal": normal, "rect": rect})
+	for i in width:
+		_entry_tiles[tile + Vector2i(i, 0)] = true
+
+func _facade(origin: Vector2i, src: Rect2, tex: Texture2D, wing: bool) -> void:
+	var size := Vector2i(src.size / 32)
+	for y in size.y:
+		var start := 2 if wing and y >= 4 else 0
+		for x in range(start, size.x):
+			var cell := origin + Vector2i(x,y)
+			var south := y == size.y-1 or (wing and y == 3 and x <= 2)
+			if not south and y != 0 and x != start and x != size.x-1:
+				if _inner_wall(cell):
+					_stand(cell, tex, src.position + Vector2(x,y)*32)
+				continue
+			# A leste e a oeste a parede é estreita, e a rua de lá aparece ao lado.
+			var outside := Vector2i.RIGHT if x == size.x-1 else (Vector2i.LEFT if x == start else (Vector2i.DOWN if south else Vector2i.UP))
+			_perimeter[cell] = cell + outside
+			if not _entry_tiles.has(cell):
+				_stand(cell, tex, src.position + Vector2(x,y)*32)
+
+## Põe de pé o recorte de parede de uma célula.
+func _stand(cell: Vector2i, tex: Texture2D, uv: Vector2) -> void:
+	if not _facades.has(cell.y):
+		_facades[cell.y] = []
+	var face := {"cell": cell, "tex": tex, "src": uv}
+	_facades[cell.y].append(face)
+	_face_at[cell] = face
+
+func _inner_wall(cell: Vector2i) -> bool:
+	return _tile(ground, cell).trim_suffix("_0").trim_suffix("_1") in HOUSE_WALLS
 
 func _piece(canvas: Node2D, p: Vector2, col: int, row: int) -> void:
 	canvas.draw_texture_rect_region(ATLAS, Rect2(p - Vector2(16, 16), Vector2(64, 64)),
@@ -428,7 +484,7 @@ func _edges(cell: Vector2i, key: String) -> void:
 				if other in ["shallow_water", "sea_shallow"]:
 					kind = 3
 			"paving", "road_cobble", "sandstone_floor":
-				if not other.begins_with(key):
+				if not other.begins_with(key) and not _perimeter.has(cell + SIDES[side]):
 					kind = 4
 		if kind >= 0:
 			var variant := hash(cell) & 3
@@ -447,7 +503,9 @@ func _refresh() -> void:
 		for x in range(_area.position.x, _area.end.x):
 			var cell := Vector2i(x, y)
 			var key := _tile(ground, cell).trim_suffix("_0").trim_suffix("_1")
-			if STYLES.has(key):
+			if _walks.has(cell):
+				_edges_by_cell[cell] = "sidewalk"
+			elif STYLES.has(key):
 				_walls[cell] = STYLES[key]
 			elif CLIFFS.has(key):
 				_cliffs[cell] = CLIFFS[key]
@@ -464,7 +522,7 @@ func _refresh() -> void:
 				var display: String = _displays.get(cell, prop)
 				if not display.is_empty():
 					_props[cell] = display
-			elif (hash(cell) & 7) == 0:
+			elif not _walks.has(cell) and (hash(cell) & 7) == 0:
 				match key:
 					"grass", "grass_2", "forest_floor", "plains_grass", "plains_grass_2":
 						_accents[cell] = (hash(cell) >> 4) & 1
@@ -477,51 +535,47 @@ func _refresh() -> void:
 						_accents[cell] = 4
 					"snow", "snow_2", "snow_path":
 						_accents[cell] = 5
-	# Uma fileira por altura visível, reutilizada ao andar ou trocar o zoom.
-	while _rows.size() < _area.size.y:
-		var row := Node2D.new()
-		row.draw.connect(_draw_row.bind(row))
-		_rows.append(row)
-		add_child(row)
-	for i in _rows.size():
-		var row := _rows[i]
-		row.visible = i < _area.size.y
-		row.position.y = (_area.position.y + i) * 32 + 15
-		row.queue_redraw()
+	_place_runs()
 	var used := 0
 	for piece in _lit:
 		if not _area.has_point(piece.cell):
 			continue
-		if used == _flames.size():
-			var flame := Node2D.new()
-			flame.draw.connect(_draw_flame.bind(flame))
-			_flames.append(flame)
-			add_child(flame)
-		_flames[used].position = Vector2(piece.cell.x * 32, piece.row * 32 + 15)
-		_flames[used].set_meta("piece", piece)
-		_flames[used].visible = true
-		_flames[used].queue_redraw()
-		used += 1
+		for y in range(piece.cell.y, piece.row + 1):
+			if used == _flames.size():
+				var flame := Node2D.new()
+				flame.draw.connect(_draw_flame.bind(flame))
+				_flames.append(flame)
+				add_child(flame)
+			_flames[used].position = Vector2(piece.cell.x * 32, Depth.sort_y(Vector2i(piece.cell.x, y)))
+			_flames[used].set_meta("piece", piece)
+			_flames[used].set_meta("row", y)
+			_flames[used].visible = true
+			_flames[used].queue_redraw()
+			used += 1
 	for i in range(used, _flames.size()):
 		_flames[i].visible = false
 	_floor.queue_redraw()
-	_door_fronts.queue_redraw()
 
-func _draw_door_fronts() -> void:
-	Art.draw_front(_door_fronts, _cliffs)
-	# A ombreira e a lanterna encobrem só os pixels que cruzam a parede.
-	# O recorte é fixo, inclusive entre dois passos da grade.
-	for origin: Vector2i in _houses:
-		var src: Rect2 = _houses[origin]
-		var plan := int(src.position.x / 192)
-		var cell: Vector2i = origin + ENTRIES[plan]
-		if _area.has_point(cell):
-			_door_fronts.draw_texture_rect_region(HOUSES, Rect2(Vector2(cell * 32), Vector2(32,32)),
-				Rect2(plan * 32, src.position.y + 160, 32, 32))
-	if _large_tex:
-		for b in _lots:
-			if b.has("front") and _area.has_point(b.door):
-				_door_fronts.draw_texture_rect_region(b.tex, Rect2(Vector2(b.door * 32), Vector2(32,32)), b.front)
+## Um nó por trecho de cada fileira à vista, de cima para baixo.
+func _place_runs() -> void:
+	var used := 0
+	for y in range(_area.position.y, _area.end.y):
+		for run in Depth.runs(_row_items(y)):
+			used = _place_run(used, run, Depth.sort_y(Vector2i(run.from, y)))
+	for i in range(used, _runs.size()):
+		_runs[i].visible = false
+
+func _place_run(used: int, run: Dictionary, sort_y: float) -> int:
+	if used == _runs.size():
+		var node := Node2D.new()
+		node.draw.connect(func() -> void: Depth.draw_run(node, node.get_meta("run")))
+		_runs.append(node)
+		add_child(node)
+	_runs[used].position.y = sort_y
+	_runs[used].set_meta("run", run)
+	_runs[used].visible = true
+	_runs[used].queue_redraw()
+	return used + 1
 
 ## Frisos de pedra e metal ladeiam a via do antigo portão até o bairro novo:
 ## ao norte, o mercado; ao sul, a estalagem e as casas.
@@ -558,35 +612,25 @@ func _draw_avenue(gate: Vector2i, south := false) -> void:
 		_floor.draw_rect(Rect2(center.x-i-1,y,i*2+3,2), dark)
 		_floor.draw_rect(Rect2(center.x-i,y,i*2+1,1), Color("ffe5aa"))
 
-## Repete o chão de `from` em `cell` (cantos fora da projeção da planta).
-func _copy_floor(cell: Vector2i, from: Vector2i) -> void:
+## Repete o chão de `from` na parte `part` de `cell`.
+func _copy_floor(cell: Vector2i, from: Vector2i, part := Rect2(0, 0, 32, 32)) -> void:
+	if _walks.has(from):
+		var src: Rect2 = _walks[from]
+		# A faixa sob a fachada prolonga a laje, sem repetir o meio-fio.
+		_floor.draw_texture_rect_region(WALK_TILES, Rect2(Vector2(cell*32)+part.position, part.size),
+			Rect2(Vector2(0,src.position.y)+part.position, part.size))
+		return
 	var source := ground.get_cell_source_id(from)
 	if source < 0:
 		return
-	_floor.draw_texture_rect_region(WORLD if source == 0 else BIOMES, Rect2(Vector2(cell * 32), Vector2(32,32)),
-		Rect2(Vector2(ground.get_cell_atlas_coords(from) * 32), Vector2(32,32)))
+	_floor.draw_texture_rect_region(WORLD if source == 0 else BIOMES, Rect2(Vector2(cell * 32) + part.position, part.size),
+		Rect2(Vector2(ground.get_cell_atlas_coords(from) * 32) + part.position, part.size))
 
 func _draw_floor() -> void:
-	# Os cantos de fora da projeção deixam ver o terreno circundante.
-	for origin: Vector2i in _houses:
-		var src: Rect2 = _houses[origin]
-		var bounds := Rect2i(origin, Vector2i(src.size / 32))
-		if not _area.intersects(bounds):
-			continue
-		var biome := int(src.position.y / 192) % HOUSE_BIOMES.size()
-		var base := WORLD if biome == 0 else BIOMES
-		var uv: Vector2 = CORNER_UV[biome]
-		var corners := [Vector2i(bounds.end.x-1, origin.y), origin + Vector2i(0,3)]
-		if bounds.size.y == 6:
-			corners.append(origin + Vector2i(2,5))
-		for cell: Vector2i in corners:
-			_floor.draw_texture_rect_region(base, Rect2(Vector2(cell*32), Vector2(32,32)), Rect2(uv, Vector2(32,32)))
-	if _large_tex:
-		for b in _lots:
-			var lot: Rect2i = b.rect
-			if _area.intersects(lot):
-				_copy_floor(Vector2i(lot.end.x - 1, lot.position.y), Vector2i(lot.end.x, lot.position.y - 1))
-				_copy_floor(Vector2i(lot.position.x, lot.end.y - 1), Vector2i(lot.position.x, lot.end.y))
+	# Restore street beneath the exposed margins without writing to Ground.
+	for cell: Vector2i in _perimeter:
+		if _area.has_point(cell):
+			_copy_floor(cell, _perimeter[cell])
 	for cell: Vector2i in _accents:
 		var seed_value := hash(cell)
 		var offset := Vector2((seed_value >> 8) % 10 - 5, (seed_value >> 12) % 10 - 5)
@@ -594,7 +638,10 @@ func _draw_floor() -> void:
 		_floor.draw_texture_rect_region(ATLAS, Rect2(Vector2(cell * 32) + offset, Vector2(width, 32)),
 			Rect2(_accents[cell] * 32, 512, 32, 32))
 	for cell: Vector2i in _edges_by_cell:
-		_edges(cell, _edges_by_cell[cell])
+		if _walks.has(cell):
+			_floor.draw_texture_rect_region(WALK_TILES, Rect2(Vector2(cell*32), Vector2(32,32)), _walks[cell])
+		else:
+			_edges(cell, _edges_by_cell[cell])
 	for door: Vector2i in _doors:
 		var normal: Vector2i = _doors[door]
 		var cell := door + normal
@@ -614,19 +661,24 @@ func _draw_floor() -> void:
 		for x in range(floori(_area.position.x / 16.0), ceili(_area.end.x / 16.0)):
 			_floor.draw_texture_rect_region(ATLAS, Rect2(x * 512, y * 512, 512, 512), Rect2(0, 768, 512, 512))
 	for cell: Vector2i in _walls:
-		# O contorno projetado não cobre todos os pixels nas extremidades.
+		# A muralha não cobre a célula inteira nas pontas nem nos lados.
 		var biome := int(_walls[cell])
 		if biome == 4:
 			biome = 2
 		var terrain := WORLD if biome == 0 else BIOMES
 		_floor.draw_texture_rect_region(terrain, Rect2(Vector2(cell*32), Vector2(32,32)),
 			Rect2(CORNER_UV[biome], Vector2(32,32)))
+		# De cada lado da muralha continua o chão vizinho.
+		for side in 2:
+			var beside: Vector2i = cell + [Vector2i.LEFT, Vector2i.RIGHT][side]
+			if not _walls.has(beside):
+				_copy_floor(cell, beside, Rect2(side * 16, 0, 16, 32))
 	for cell: Vector2i in _walls:
 		Art.draw_piece(_floor, cell, _walls[cell], Art.Piece.WALL, Art.connections(_walls,cell), true)
 	for cell: Vector2i in _fences:
 		Art.draw_piece(_floor, cell, _fences[cell], Art.Piece.FENCE, Art.connections(_fences,cell), true)
 	for cell: Vector2i in _cliffs:
-		Art.draw_piece(_floor, cell, _cliffs[cell], Art.Piece.MASS, Art.mass_mask(_cliffs, cell))
+		Art.draw_mass(_floor, _cliffs, cell, _cliffs[cell])
 	for cell: Vector2i in _docks:
 		var water := 0
 		for i in 4:
@@ -642,14 +694,14 @@ func _draw_floor() -> void:
 		if not target.intersects(Rect2(_area.position * 32, _area.size * 32)):
 			continue
 		# A sombra acompanha os recuos da fachada, inclusive no anexo em L.
-		var shadow := Rect2(target.position + Vector2(7,8), target.size)
+		var shadow := Rect2(target.position + SHADOW, target.size)
 		_floor.draw_texture_rect_region(HOUSES, shadow, src, Color(0.08,0.06,0.14,0.28))
 		_floor.draw_texture_rect_region(HOUSES, target, src)
 	if _large_tex:
 		for b in _lots:
 			var target := Rect2(Vector2(b.rect.position * 32), b.src.size)
 			if _area.intersects(b.rect):
-				_floor.draw_texture_rect_region(b.tex, Rect2(target.position + Vector2(7,8), target.size), b.src, Color(0.08,0.06,0.14,0.28))
+				_floor.draw_texture_rect_region(b.tex, Rect2(target.position + SHADOW, target.size), b.src, Color(0.08,0.06,0.14,0.28))
 				_floor.draw_texture_rect_region(b.tex, target, b.src)
 	for gate in _south_gates:
 		_draw_avenue(gate, true)
@@ -658,67 +710,88 @@ func _draw_floor() -> void:
 			_draw_piece(_floor, piece)
 	for cell: Vector2i in _props:
 		var prop: String = _props[cell]
-		if not Art.ITEMS.has(prop):
-			_piece(_floor, Vector2(cell * 32), 1 if TREES.has(prop) else 2 if _large(prop) else 3, 7)
+		if TREES.has(prop) or _large(prop):
+			var surface := _tile(ground, cell).trim_suffix("_0").trim_suffix("_1")
+			if surface in PAVED:
+				_piece(_floor, Vector2(cell * 32), 2 + posmod(hash(cell),3), 11)
+			_piece(_floor, Vector2(cell * 32), 1 if TREES.has(prop) else 2, 7)
+		elif not Art.ITEMS.has(prop):
+			_piece(_floor, Vector2(cell * 32), 3, 7)
 
-func _draw_row(row: Node2D) -> void:
-	var y := floori(row.position.y / 32.0)
-	row.draw_set_transform(-row.position)
+## Tudo o que fica de pé na fileira `y`. A ordem entre as peças é só a de
+## `Depth.key`.
+func _row_items(y: int) -> Array:
+	var items := []
+	for face: Dictionary in _facades.get(y, []):
+		if _area.has_point(face.cell):
+			items.append(Depth.item(face.cell.x, face.cell.x, Depth.Layer.WALL, _draw_face.bind(face)))
+	for piece: Dictionary in _furniture.get(y, []):
+		if piece.cell.x >= _area.position.x - 1 and piece.cell.x < _area.end.x:
+			var east: int = piece.cell.x + FurnitureArt.size(piece.kind, piece.facing).x - 1
+			items.append(Depth.item(piece.cell.x, east, Depth.Layer.PROP, _draw_band.bind(piece, y)))
 	for x in range(_area.position.x, _area.end.x):
 		var cell := Vector2i(x, y)
 		if _walls.has(cell):
-			var mask := Art.connections(_walls, cell)
-			Art.draw_piece(row, cell, _walls[cell], Art.Piece.WALL, mask)
-			if mask in [5,10] and _walls[cell] != 4:
-				var axis := Vector2.DOWN if mask == 5 else Vector2.RIGHT
-				for shift in [0, 16]:
-					Art.draw_item(row, Vector2(cell * 32) + axis * shift, "merlon", _walls[cell])
-			if mask in [1,2,4,8] and _walls[cell] != 4:
-				var tower := "gate_e" if mask == 2 else "gate_s" if mask == 4 else "wall_end"
-				Art.draw_item(row, Vector2(cell * 32), tower, _walls[cell])
-				if mask in [2,4]:
-					var side := Vector2.RIGHT if mask == 2 else Vector2.DOWN
-					Art.draw_item(row, Vector2(cell * 32) + side * 16, "merlon", _walls[cell])
+			items.append(Depth.item(x, x, Depth.Layer.WALL, _draw_wall.bind(cell)))
 		elif _fences.has(cell):
-			Art.draw_piece(row, cell, _fences[cell], Art.Piece.FENCE, Art.connections(_fences,cell))
-	for piece: Dictionary in _furniture.get(y, []):
-		if piece.cell.x >= _area.position.x - 1 and piece.cell.x < _area.end.x:
-			_draw_piece(row, piece)
-	for x in range(_area.position.x, _area.end.x):
-		var cell := Vector2i(x, y)
+			items.append(Depth.item(x, x, Depth.Layer.WALL, _draw_fence.bind(cell)))
+		# O estandarte herda a célula da parede em que está pendurado.
 		if _court_props.has(cell):
-			row.draw_texture_rect_region(COURTS, Rect2(Vector2(cell*32)-Vector2(16,26), Vector2(64,64)),
-				Rect2(_court_props[cell],Vector2(64,64)))
-		if not _props.has(cell):
-			continue
-		var p := Vector2(cell * 32)
-		var prop: String = _props[cell]
-		if prop == "statue":
-			_sacred.draw_statue(row, cell)
-			continue
-		if Art.ITEMS.has(prop):
-			var key := "forge" if prop == "market_stall" and _stalls.get(cell, 7) == 6 else prop
-			Art.draw_item(row, p, key, Art.style_for(cell), _stalls.has(cell))
-			continue
-		if TREES.has(prop):
-			var col: int = TREES[prop]
-			if col < 4 and hash(cell) & 1:
-				col = (col + 2) % 4
-			_piece(row, p, col, 6)
-			continue
-		if DETAILS.has(prop):
-			_piece(row, p, DETAILS[prop], 10)
-			continue
+			items.append(Depth.item(x, x, Depth.Layer.HANGING, _draw_court.bind(cell)))
+		if _props.has(cell):
+			items.append(Depth.item(x, x, Depth.Layer.PROP, _draw_prop.bind(cell)))
+	return items
+
+func _draw_face(row: Node2D, face: Dictionary) -> void:
+	row.draw_texture_rect_region(face.tex, Rect2(Vector2(face.cell * 32), Vector2(32, 32)), Rect2(face.src, Vector2(32, 32)))
+
+func _draw_wall(row: Node2D, cell: Vector2i) -> void:
+	var mask := Art.connections(_walls, cell)
+	var base := Vector2(cell * 32)
+	Art.draw_piece(row, cell, _walls[cell], Art.Piece.WALL, mask)
+	if mask in [5,10] and _walls[cell] != 4:
+		var axis := Vector2.DOWN if mask == 5 else Vector2.RIGHT
+		for shift in ([0, 16] if mask == 5 else [-8, 8]):
+			Art.draw_item(row, base + axis * shift, "merlon", _walls[cell])
+	if mask in [1,2,4,8] and _walls[cell] != 4:
+		var tower := "gate_e" if mask == 2 else "gate_s" if mask == 4 else "wall_end"
+		Art.draw_item(row, base, tower, _walls[cell])
+
+func _draw_fence(row: Node2D, cell: Vector2i) -> void:
+	Art.draw_piece(row, cell, _fences[cell], Art.Piece.FENCE, Art.connections(_fences,cell))
+
+func _draw_court(row: Node2D, cell: Vector2i) -> void:
+	var uv: Vector2 = _court_props[cell]
+	var extent := Vector2(96,64) if uv.x == 192 else Vector2(64,64)
+	var pivot := Vector2(36,29) if uv.x == 192 else Vector2(16,26)
+	row.draw_texture_rect_region(COURTS, Rect2(Vector2(cell*32)-pivot, extent), Rect2(uv,extent))
+
+func _draw_prop(row: Node2D, cell: Vector2i) -> void:
+	var p := Vector2(cell * 32)
+	var prop: String = _props[cell]
+	if prop == "statue":
+		_sacred.draw_statue(row, cell)
+	elif Art.ITEMS.has(prop):
+		var key := "forge" if prop == "market_stall" and _stalls.get(cell, 7) == 6 else prop
+		Art.draw_item(row, p, key, Art.style_for(cell), _stalls.has(cell))
+	elif TREES.has(prop):
+		var col: int = TREES[prop]
+		if col < 4 and hash(cell) & 1:
+			col = (col + 2) % 4
+		_piece(row, p - Vector2(0, 17), col, 6)
+	elif _large(prop):
+		_piece(row, p - Vector2(0, 17), 0 if prop == "palm_tree" else 1, 11)
+	elif DETAILS.has(prop):
+		_piece(row, p, DETAILS[prop], 10)
+	else:
 		var tex := WORLD if objects.get_cell_source_id(cell) == 0 else BIOMES
 		var src := Rect2(Vector2(objects.get_cell_atlas_coords(cell) * 32), Vector2(32, 32))
-		var size := 48 if _large(prop) else 32
-		row.draw_texture_rect_region(tex, Rect2(p + Vector2((32-size)/2.0, 32-size), Vector2(size, size)), src)
+		row.draw_texture_rect_region(tex, Rect2(p, Vector2(32,32)), src)
 
 ## O objeto da célula saiu do mapa (arbusto queimado).
 func forget(cell: Vector2i) -> void:
 	if _props.erase(cell):
-		for row in _rows:
-			row.queue_redraw()
+		_place_runs()
 
 func _large(prop: String) -> bool:
 	return prop in ["palm_tree", "dead_tree"]

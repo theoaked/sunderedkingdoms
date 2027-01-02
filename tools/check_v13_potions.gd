@@ -87,8 +87,8 @@ func _check_input_map() -> void:
 	print("=== Input Map")
 	for a in ["potion_1", "potion_2"]:
 		_check(InputMap.has_action(a), "ação %s existe" % a)
-	_check(InputHints.hint("potion_1") == "Q · D<", "potion_1 = Q · D< (%s)" % InputHints.hint("potion_1"))
-	_check(InputHints.hint("potion_2") == "R · D>", "potion_2 = R · D> (%s)" % InputHints.hint("potion_2"))
+	_check(InputHints.key("potion_1") == "Q" and InputHints.pad("potion_1") == "D<", "potion_1 = Q ou D<")
+	_check(InputHints.key("potion_2") == "R" and InputHints.pad("potion_2") == "D>", "potion_2 = R ou D>")
 	for a in ["move_up", "move_down", "move_left", "move_right"]:
 		var dpad := false
 		for e in InputMap.action_get_events(a):

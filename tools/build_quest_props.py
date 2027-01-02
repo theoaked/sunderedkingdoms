@@ -33,7 +33,7 @@ def volume():
     r = {k: ramp(c) for k, c in COLORS.items()}
     r["fire"] = [rgb(c) for c in "4a1220 7a1c20 a82a1f d24a1e ea6a1e f58c24 ffab35 ffc955 ffe07f fff0b0 fffbe6".split()]
     r["glow"] = [rgb(c) for c in "14345e 1c4f86 2a74ac 3f9bcb 5fc0e0 86dcf0 a8ecf8 c4f5fc dcfbff effdff ffffff".split()]
-    return Volume(40, 32, r, rgb("2a1a2c"))
+    return Volume(40, 32, r, rgb("281b14"))
 
 
 def stones(v, spots, mat="stone"):
@@ -304,6 +304,13 @@ def build(kinds, out, source):
             v = volume()
             light = fn(v, on)
             im, left, top = v.render("s")
+            if light:
+                sources = [p for p, voxel in v.vox.items() if voxel[0] in ("fire", "glow")]
+                sources += [(x,y,z) for (x,y,z,face), (mat, level) in v.skin.items() if mat == "glow"]
+                if v.boards:
+                    sources = [board[:3] for board in v.boards]
+                if sources:
+                    light = dict(light, x=round(sum(x-20 for x, y, z in sources)/len(sources)))
             drawn.append((name, im, left, top, light))
     for i, (name, im, *_rest) in enumerate(drawn):
         if x + im.width > 512:

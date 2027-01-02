@@ -1,13 +1,30 @@
 # Estética
 
-Medieval sombrio e mais realista, com cara de jogo retrô. O usuário já recusou uma arte inteira por parecer infantil.
+Fantasia medieval sombria, com proporções realistas e acabamento retrô em pixel art.
+O [Guia de arte do mundo](../arte-mundo/README.md) traz a construção de volumes, as paletas
+regionais e exemplos do cenário no jogo.
 
 ## Pixel e escala
 
 - **Tile de 32 px.** Personagem cabe em 1 tile. Criatura grande tem perto de 40 px e chefe chega a 48.
 - **Escala 1:1.** Não amplie nem reduza sprite no jogo: distorce os pixels. Tamanho errado se resolve na arte. Alguns
   chefes usam `scale` na aparência; não é o modelo a seguir.
-- **Vista de cima levemente inclinada**, com volume nas construções. O pé da figura define a ordem de desenho.
+- **Vista reta, igual para tudo.** A base é uma grade quadrada de 32 × 32 sem rotação, e a altura sobe na vertical:
+  um ponto aparece em `(x, y - z)`. Veem-se o topo e a frente sul. Nada pende para o lado: nem parede, nem móvel, nem
+  pessoa. Gire o modelo no plano do chão e mantenha a câmera fixa.
+- **A parede cabe na própria célula.** Topo e frente somam 32 px, e a lateral é só o topo, estreito. Assim a parede de
+  baixo nunca passa por cima do móvel encostado nela.
+- **NPC usa o corpo e a postura do jogador.** Varie pele, cabelo, barba, traje e equipamentos em
+  `data/npc_outfits.json`. Preserve as cores, os brasões regionais e a escala das crianças.
+- **Portas: o vão é a célula em que se pisa** (1 tile, 2 no templo). Não desloque o personagem para caber na arte.
+- **Ordem de desenho: fileira, depois coluna, depois camada.** Não use `z_index` para resolver sobreposição no cenário:
+  use [depth_order.gd](../desenvolvimento/arquitetura/visual.md#ordem-de-desenho-do-cenário).
+- Use contorno preto ou marrom escuro de 1 px, luz do alto à esquerda e sombra curta
+  para baixo e à direita. Preserve tons de madeira, pedra, musgo e ferro. Use cores
+  discretas e pontilhado, sem suavizar bordas. Confira os pisos em mosaicos de 3 × 3.
+- Guarde o deslocamento da arte em pixels inteiros. O topo de móvel, árvore e
+  estátua pode passar da célula para cima. Preserve a base física, as portas e os pontos de interação ao mudar
+  o recorte. Veja a [verificação dos atlas](../arte-mundo/README.md).
 - **Contorno escuro de 1 px** em personagens, armas e ícones. Em arma girada, o contorno entra
   **depois** da rotação (16 direções).
 - **Um corpo base só** para o jogador (`plb_*`), com o equipamento em camadas. O jogador tem perfil oeste próprio; as
@@ -20,8 +37,8 @@ Medieval sombrio e mais realista, com cara de jogo retrô. O usuário já recuso
 - **Nada de jogo comercial**, e nenhum pedido que mande copiar um. Registre a origem em `assets/CREDITS.md`.
 - Tente primeiro código, shader e as ferramentas grátis do PixelLab. Custos e lições em
   [Arte](../desenvolvimento/conteudo/arte.md#custos-e-lições-leia-antes-de-gastar).
-- **A arte dos prédios cívicos é provisória** (`houses_civic.png`, `courts_hall.png`). O usuário vai trazer texturas de
-  outro modelo. Não gere novas sem pedido e mantenha as medidas das plantas (`PLANS`, `CIVIC`, `CIVIC_PLANS`).
+- **Prédios cívicos e cortes.** Preserve medidas e portas de `PLANS`, `CIVIC` e
+  `CIVIC_PLANS`. O gerador de cortes aceita `--world-only` para reconstruir apenas o cenário.
 - Cada cidade tem estilo próprio: `bastiao`, `altarrubra`, `porto_bruma`, `solmorto` e `fortefrio`. Casas, móveis, veículos
   e templos seguem esse estilo.
 

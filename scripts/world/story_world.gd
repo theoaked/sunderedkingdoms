@@ -109,6 +109,7 @@ func _sync_roles() -> void:
 			_roles[original] = role
 
 func _play_role(npc: NPC, base: Dictionary, info: Dictionary) -> void:
+	var previous_id := npc.npc_id
 	npc.npc_id = String(info.get("npc", base.npc_id))
 	npc.npc_name = String(info.get("name", base.name))
 	npc.dialogue_id = String(info.get("dialogue", base.dialogue))
@@ -125,7 +126,9 @@ func _play_role(npc: NPC, base: Dictionary, info: Dictionary) -> void:
 			npc.add_to_group(group)
 	var look := String(info.get("look", base.look))
 	if look == String(npc.get_meta("appearance_id", base.npc_id)):
-		return
+		var outfits := preload("res://scripts/visual/npc_outfit.gd")
+		if outfits.lookup(look, previous_id) == outfits.lookup(look, npc.npc_id):
+			return
 	npc.set_meta("appearance_id", look)
 	var old := npc.get_node_or_null("Visual")
 	var at := old.get_index() if old else -1

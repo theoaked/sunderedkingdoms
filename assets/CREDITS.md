@@ -2,6 +2,12 @@
 
 O visual do jogo vem de:
 
+- **Objetos do mundo e mobiliário** — modelos originais em volumes de um pixel.
+  `tools/build_world_props.py` gera as quatro folhas de relíquias, os objetos de
+  missão, a jangada e os acessórios de santuário. A mobília, os veículos, as
+  árvores, as tendas e as cortes usam os geradores locais descritos na
+  [auditoria da arte do mundo](../docs/arte-mundo/README.md).
+
 - **Relevo do mundo aberto** — arte original em pixel art desenhada por
   código com Pillow. Para reconstruir os atlas de terreno, transições e
   `tiles/relief.png`, rode `python -B tools/build_relief.py` na raiz e
@@ -12,8 +18,8 @@ O visual do jogo vem de:
 
 - **Casas** — `python -B tools/build_houses.py` desenha `tiles/houses.png`
   localmente com Pillow. As oito plantas têm dois acabamentos para cada
-  bioma habitado (floresta, deserto, neve e planícies), com a mesma projeção
-  oblíqua para painéis, vigas e entradas. Após alterar as plantas ou gerar o mundo,
+  bioma habitado (floresta, deserto, neve e planícies), com a mesma vista
+  reta para painéis, vigas e entradas. Após alterar as plantas ou gerar o mundo,
   reimporte o projeto e execute `godot --headless --path . --script res://tools/check_houses.gd`
   para verificar o acesso e a correspondência entre arte e colisões.
 

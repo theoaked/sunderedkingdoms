@@ -1,8 +1,8 @@
-"""Casas em projeção oblíqua. Uso na raiz do projeto: python tools/build_houses.py.
+"""Casas na vista reta. Uso na raiz do projeto: python tools/build_houses.py.
 
-Cada painel tem duas coordenadas locais: distância ao longo da parede e
-altura sobre a fundação. Projetar o mesmo painel nos eixos X e Y mantém
-soleiras, janelas e vigas alinhadas nas quatro orientações.
+Cada pixel do desenho cai na célula em que está: a parede ocupa só a própria
+célula e nunca entra na fileira do cômodo. De norte a sul veem-se a face sul
+e o topo; a leste e a oeste, só a faixa do topo, no meio da célula.
 """
 from pathlib import Path
 from random import Random
@@ -17,7 +17,7 @@ PLANS = [(5, 4, (0, 1)), (5, 4, (0, 2)), (5, 6, (4, 2)), (5, 4, (4, 2)),
          (6, 4, (2, 0)), (6, 4, (3, 0)), (6, 4, (2, 3)), (6, 4, (3, 3))]
 # Plantas grandes em houses_large.png: tamanho, porta ao sul, coluna no atlas
 # e divisórias (eixo, linha ou coluna, primeira e última célula, vãos).
-# As linhas de 320 px seguem COLORS. As frentes das portas ficam em x = 928.
+# As linhas de 320 px seguem COLORS.
 LARGE = {
     "inn": (14, 10, (6, 9), 0, [("y", 4, 1, 3, ()), ("y", 8, 1, 3, ()), ("x", 4, 1, 12, (2, 6, 10))]),
     "home": (8, 7, (3, 6), 448, []),
@@ -25,10 +25,9 @@ LARGE = {
     "stable": (8, 6, (3, 5), 960, []),
     "tavern": (10, 8, (4, 7), 1216, [("y", 4, 1, 2, ()), ("x", 3, 1, 8, (2, 6))]),
 }
-LARGE_ROW, LARGE_FRONTS = 320, 928
+LARGE_ROW = 320
 # Prédios das cidades em houses_civic.png, uma linha por bioma (mesmas plantas
-# de PLANS em build_overworld.gd e CIVIC_PLANS em overworld_relief.gd). As
-# frentes das portas ficam empilhadas na última coluna.
+# de PLANS em build_overworld.gd e CIVIC_PLANS em overworld_relief.gd).
 CIVIC_OUT = OUT.with_name("houses_civic.png")
 CIVIC = {
     "shop": (9, 7, (4, 6), []),
@@ -58,7 +57,7 @@ STABLE_ROWS = {"gate": (0, 192, 256, 32), "hay": (0, 224, 64, 48), "trough": (64
 EARTH = ("#8b6541", "#c99c62", "#7c5f50", "#a4754d")
 STRAW = ("#e9cb78", "#f6df97", "#dcc58a", "#f0cd74")
 # Linhas de HOUSE_BIOMES em overworld_relief.gd. Duas séries de quatro
-# regiões, com as mesmas plantas e recortes de porta em ambas.
+# regiões, com as mesmas plantas em ambas.
 FOREST, DESERT, SNOW, PLAINS = range(4)
 # Parede, topo, pilar, fundação, piso e tecido.
 COLORS = [
@@ -72,8 +71,11 @@ COLORS = [
     ("#ffedcc", "#b95434", "#85503a", "#94806e", "#c59064", "#386763"),
 ]
 INK = "#382328"
-HEIGHT = 26
-BEAM = 6
+# BEAM é a grossura da parede. Topo e face somam exatamente uma célula.
+BEAM = 10
+HEIGHT = 32 - BEAM
+# Coluna da faixa das paredes leste e oeste, no meio da célula.
+SIDE = 16 - BEAM//2
 
 
 def tint(color, value):
@@ -143,12 +145,14 @@ def panel(material, kind, rng):
             d.line((x-4,y+2,x+2,y+2),tint(surface,-10))
             d.ellipse((x,y+1,x+3,y+3),outline=tint(surface,-24))
     elif biome == DESERT:
+        # Faixa de azulejo no pé da parede.
+        d.rectangle((0,HEIGHT-3,31,HEIGHT-1),"#114d62" if alt else "#12676b")
         for x in range(0,32,8):
-            d.rectangle((x,21,x+7,25),"#66322a")
-            d.rectangle((x,21,x+6,24),"#114d62" if alt else "#12676b")
-            d.polygon([(x,23),(x+3,21),(x+6,23),(x+3,24)],fill="#e6b756")
-            d.point((x+3,23),"#fce7b7")
-        d.line((0,20,31,20),"#ffc478")
+            d.line((x+7,HEIGHT-3,x+7,HEIGHT-1),"#66322a")
+            d.line((x+2,HEIGHT-2,x+4,HEIGHT-2),"#e6b756")
+            d.line((x+3,HEIGHT-3,x+3,HEIGHT-1),"#e6b756")
+            d.point((x+3,HEIGHT-2),"#fce7b7")
+        d.line((0,HEIGHT-4,31,HEIGHT-4),"#ffc478")
         d.line((0,1,31,1),"#bc6535")
         for x in (3,26):
             d.line((x,6,x+4,6),tint(surface,-26))
@@ -312,7 +316,8 @@ def carpet(im, x, y, material):
             d.polygon([(x+j,y-r),(x+j+r,y),(x+j,y+r),(x+j-r,y)], col)
 
 
-def room(w, h, material, rng, plan=""):
+def room(w, h, material, rng, plan="", start=0):
+    """Piso com tapetes e a sombra das paredes. `start` desloca a trama."""
     floor = COLORS[material][4]
     biome = material % 4
     im = Image.new("RGBA", (w,h))
@@ -320,10 +325,10 @@ def room(w, h, material, rng, plan=""):
     # Lajes de calcário no deserto, ladrilhos de barro nas planícies,
     # tábuas largas na neve e assoalho de carvalho na floresta.
     dx,dy = [(32,8),(24,16),(40,12),(16,16)][biome]
-    for i,y in enumerate(range(26,h,dy)):
+    for i,y in enumerate(range(start,h,dy)):
         stagger = 0 if biome == PLAINS else (i%2)*dx//2
-        for x in range(26-stagger,w,dx):
-            a = max(26,x)
+        for x in range(start-stagger,w,dx):
+            a = max(start,x)
             shade = rng.randint(-9,8)
             end = x+dx-2
             d.rectangle((a,y,end+1,y+dy-1),tint(floor,-53))
@@ -371,7 +376,9 @@ def room(w, h, material, rng, plan=""):
     shade = Image.new("RGBA",im.size)
     d = ImageDraw.Draw(shade)
     for i in range(11):
-        d.rectangle((31+i,31+i,w-1-i,h-1-i),outline=(30,10,24,90-8*i))
+        # Sombra das paredes norte e oeste.
+        d.line((SIDE+BEAM+i,32+i,w,32+i),(30,10,24,90-8*i))
+        d.line((SIDE+BEAM+i,33+i,SIDE+BEAM+i,h),(30,10,24,90-8*i))
     im.alpha_composite(shade)
     return im
 
@@ -385,14 +392,23 @@ def straw(d, box, material, rng, amount):
 
 
 def rail(d, a, b, wood, height, boards, step=16):
-    """Cerca de tábuas na projeção das paredes, do ponto `a` ao ponto `b`."""
+    """Cerca de tábuas, do ponto `a` ao ponto `b`. De lado, só o topo aparece."""
     if not isinstance(wood, str):
         wood = "#%02x%02x%02x" % wood
-    side = a[0] == b[0]
-    first, last = (a[1],b[1]) if side else (a[0],b[0])
+    if a[0] == b[0]:
+        x, top = a[0], a[1]-height
+        d.rectangle((x-3,top,x,b[1]-height),INK)
+        d.line((x-2,top,x-2,b[1]-height),tint(wood,30))
+        d.line((x-1,top,x-1,b[1]-height),wood)
+        d.rectangle((x-3,b[1]-height,x,b[1]),INK)
+        d.rectangle((x-2,b[1]-height,x-1,b[1]-1),tint(wood,-8))
+        for y in list(range(top,b[1]-height,step))+[b[1]-height]:
+            d.rectangle((x-4,y-1,x+1,y+2),tint(wood,48),INK)
+        return
+    first, last = a[0], b[0]
 
     def pos(u, z):
-        return (a[0]-z,u-z) if side else (u-z,a[1]-z)
+        return (u,a[1]-z)
     for z in boards:
         for k,delta in enumerate((-44,-10,12,30)):
             d.line((pos(first,z+k),pos(last,z+k)),tint(wood,delta))
@@ -409,7 +425,7 @@ def stalls(im, material, rng):
     w,h = im.size
     d = ImageDraw.Draw(im)
     earth = EARTH[material % 4]
-    d.rectangle((26,26,w-1,h-1),earth)
+    d.rectangle((0,0,w-1,h-1),earth)
     for _ in range(900):
         x, y = rng.randint(26,w-4), rng.randint(26,h-3)
         d.line((x,y,x+rng.randint(0,4),y),tint(earth,rng.randint(-20,16)))
@@ -430,8 +446,8 @@ def stalls(im, material, rng):
         for _ in range(26):
             u = rng.randint(x-15,x+9)
             d.line((u,rng.randint(33,37),u+2,rng.randint(33,38)),tint(STRAW[material % 4],rng.choice((-40,-10,14))))
-    for x in (99,163):
-        rail(d,(x,40),(x,96),tint(wood,14),15,(4,10),28)
+    for x in (97,161):
+        rail(d,(x,48),(x,96),tint(wood,14),15,(4,10),28)
 
 
 def stable_pieces(material):
@@ -442,7 +458,7 @@ def stable_pieces(material):
     out = {}
     gate = Image.new("RGBA",(256,32))
     d = ImageDraw.Draw(gate)
-    for a in (35,99,163):
+    for a in (34,98,162):
         rail(d,(a,31),(a+60,31),tint(wood,26),13,(2,8),20)
     out["gate"] = gate
     pile = Image.new("RGBA",(64,48))
@@ -513,7 +529,7 @@ def stable_pieces(material):
 
 
 def coping(d, x, y, side, material, rng):
-    """Trecho de 26 x 6 entre dois pilares, no plano horizontal."""
+    """Topo entre dois pilares: 26 px de comprimento."""
     biome = material % 4
     light = COLORS[material][1]
 
@@ -523,179 +539,242 @@ def coping(d, x, y, side, material, rng):
     if biome == PLAINS:
         for u in range(26):
             delta = (-58,22,33,5,-12,-32)[u%6]
-            d.line((pos(u,0),pos(u,4)),tint(light,delta))
-            d.point(pos(u,5),tint(light,delta-35))
+            d.line((pos(u,0),pos(u,BEAM-2)),tint(light,delta))
+            d.point(pos(u,BEAM//2),tint(light,delta-24))
+            d.point(pos(u,BEAM-1),tint(light,delta-35))
     elif biome == DESERT:
         for u in (0,9,18):
-            d.line((pos(u,0),pos(u,5)),tint(light,-74))
-            d.line((pos(u+1,1),pos(u+1,4)),tint(light,33))
-        d.line((pos(0,4),pos(25,4)),"#229292")
+            d.line((pos(u,0),pos(u,BEAM-1)),tint(light,-74))
+            d.line((pos(u+1,1),pos(u+1,BEAM-2)),tint(light,33))
+        d.line((pos(0,BEAM-2),pos(25,BEAM-2)),"#229292")
     elif biome == SNOW:
         for u in range(26):
-            d.line((pos(u,0),pos(u,4)),light)
-            d.point(pos(u,rng.choice((3,4))),"#c2e5fa")
-            d.point(pos(u,5),"#99b7dc")
+            d.line((pos(u,0),pos(u,BEAM-2)),light)
+            d.point(pos(u,rng.choice((BEAM-3,BEAM-2))),"#c2e5fa")
+            d.point(pos(u,BEAM-1),"#99b7dc")
     else:
-        for _ in range(5):
-            u,v = rng.randint(0,17),rng.randint(1,4)
+        for _ in range(BEAM):
+            u,v = rng.randint(0,17),rng.randint(1,BEAM-2)
             d.line((pos(u,v),pos(u+6,v)),tint(light,rng.choice((-23,14))))
 
 
-def house(width, height, door, material, plan="", inner=()):
+def cap(d, x, y, material, w=BEAM, h=BEAM):
+    """Topo de um pilar."""
+    wood = COLORS[material][2]
     biome = material % 4
-    surface,light,wood,stone,floor,_ = COLORS[material]
+    r,b = x+w-1,y+h-1
+    d.rectangle((x,y,r,b),wood)
+    d.line((x,y,r,y),tint(wood,47))
+    d.line((x,y+1,x,b),tint(wood,18))
+    d.rectangle((x+w//2-1,y+h//2-1,x+w//2,y+h//2),tint(wood,-21))
+    if biome == SNOW:
+        d.rectangle((x,y,r,b-2),"#edffff")
+        d.line((x+1,b-1,r-1,b-1),"#bfdef5")
+    elif biome == DESERT:
+        d.rectangle((x+1,y+1,r-1,b-1),"#ffe299")
+        d.rectangle((x+2,y+2,r-2,b-2),"#155362")
+
+
+def post(d, x, y, material, w=BEAM):
+    """Face de um pilar, da viga ao chão."""
+    wood = COLORS[material][2]
+    d.rectangle((x,y,x+w-1,y+HEIGHT-1),wood)
+    for j,c in ((0,INK),(1,tint(wood,28)),(w-3,tint(wood,-5)),(w-2,tint(wood,-17)),(w-1,INK)):
+        d.line((x+j,y,x+j,y+HEIGHT-1),c)
+
+
+def edge_color(material, j):
+    surface,light,wood = COLORS[material][:3]
+    return {0: tint(surface,-41), BEAM//2-1: tint(light,-9), BEAM-1: tint(wood,-10)}.get(j,light)
+
+
+def facade(im, row, x0, x1, material, rng, kinds, gaps=(), ends=(True,True)):
+    """Parede ao longo da fileira `row`, de `x0` a `x1`, com pilares nas
+    divisas das células. `kinds(coluna)` escolhe o painel, `gaps` são os vãos
+    e `ends` diz se cada ponta tem pilar."""
+    strip = Image.new("RGBA",(im.width,32))
+    d = ImageDraw.Draw(strip)
+    for c in range(x0//32,(x1-1)//32+1):
+        strip.paste(panel(material,kinds(c),rng),(32*c,BEAM))
+    for j in range(BEAM):
+        d.line((0,j,im.width,j),edge_color(material,j))
+    for c in range(x0//32,(x1-1)//32+1):
+        coping(d,32*c+3,0,False,material,rng)
+    joints = [32*c-3 for c in range(x0//32+1,(x1-1)//32+1)]
+    for x,w in [(x,6) for x in joints if x0 < x < x1-BEAM]+[(x,BEAM) for x,on in zip((x0,x1-BEAM),ends) if on]:
+        post(d,x,BEAM,material,w)
+        cap(d,x,0,material,w)
+    y = row*32
+    start = x0
+    for gap in sorted(gaps)+[None]:
+        stop = x1 if gap is None else gap*32+3
+        if gap is None or gap-1 not in gaps:
+            im.paste(strip.crop((start,0,stop,32)),(start,y))
+        start = 0 if gap is None else gap*32+29
+
+
+def ridge(im, column, y0, y1, material, rng, end=False):
+    """Parede vista de topo, de `y0` a `y1`. Com `end`, termina num vão e
+    mostra a face do último pilar."""
+    d = ImageDraw.Draw(im)
+    x = column*32+SIDE
+    last = y1-HEIGHT if end else y1
+    if last > y0:
+        strip = Image.new("RGBA",(BEAM,y1-y0+64))
+        s = ImageDraw.Draw(strip)
+        for j in range(BEAM):
+            s.line((j,0,j,strip.height),edge_color(material,j))
+        for y in range(0,strip.height-32,32):
+            coping(s,0,y+3,True,material,rng)
+        for y in range(32,strip.height-32,32):
+            cap(s,0,y-3,material,h=6)
+        im.paste(strip.crop((0,0,BEAM,last-y0)),(x,y0))
+        cap(d,x,y0,material)
+    if end:
+        cap(d,x,max(y0,last-BEAM),material)
+        post(d,x,last,material)
+
+
+def lantern(d, x, y, material):
+    wood = COLORS[material][2]
+    d.rectangle((x-3,y-4,x+3,y+4),INK)
+    d.rectangle((x-2,y-3,x+2,y+3),wood)
+    d.rectangle((x-2,y-2,x+2,y+1),"#ef7625")
+    d.rectangle((x-1,y-2,x+1,y),"#fff3a4")
+
+
+def side_door(d, x, y, west, material):
+    """Entrada numa parede vista de topo. Ali a soleira se confunde com a
+    parede: degrau na rua, tapete no vão e folha aberta mostram a passagem."""
+    _,_,wood,stone,_,cloth = COLORS[material]
+
+    def box(u0, v0, u1, v1, color):
+        # u cresce da rua para dentro de casa.
+        a,b = (x+u0,x+u1) if west else (x+31-u1,x+31-u0)
+        d.rectangle((a,y+v0,b,y+v1),color)
+
+    # Degrau de pedra, do lado de fora da parede.
+    box(1,1,SIDE-1,30,tint(stone,-55))
+    for v in (2,12,21):
+        box(2,v,SIDE-2,v+8,tint(stone,34))
+        box(2,v,SIDE-2,v,tint(stone,62))
+    box(SIDE-1,0,SIDE-1,31,INK)
+    # Tapete do degrau ao cômodo.
+    box(4,6,30,26,INK)
+    box(5,7,29,25,cloth)
+    box(5,7,29,7,tint(cloth,34))
+    box(7,9,27,9,"#f0c868")
+    box(7,23,27,23,"#f0c868")
+    for u in range(9,27,6):
+        box(u,15,u+2,17,"#f0c868")
+        box(u+1,16,u+1,16,tint(cloth,-20))
+    for v in range(7,26,2):
+        box(3,v,3,v,"#f6e3b0")
+        box(31,v,31,v,"#f6e3b0")
+    # Folha aberta para a rua, presa ao batente de cima.
+    top = 2-HEIGHT
+    box(0,top,SIDE-1,2,INK)
+    box(1,top+1,SIDE-1,1,tint(cloth,18))
+    for u in (4,8):
+        box(u,top+1,u,1,tint(cloth,-24))
+    box(1,top+1,SIDE-1,top+1,tint(cloth,60))
+    for v in (top+5,-4):
+        box(1,v,SIDE-1,v+1,tint(wood,-38))
+    box(2,top+11,3,top+12,"#ffd66c")
+
+
+def house(width, height, door, material, plan="", inner=(), span=1, paint=None):
+    """Planta inteira. `span` é a largura da porta em células e `paint` pinta
+    o piso antes das paredes."""
+    stone = COLORS[material][3]
     rng = Random(183+material*27+width)
     w,h = width*32,height*32
     im = room(w,h,material,rng,plan)
-    d = ImageDraw.Draw(im)
+    if paint:
+        paint(im)
     wing = height == 6 and not plan
-    if wing:
-        d.rectangle((0,128,89,h-1),(0,0,0,0))
-        # Sombra interna da parede do anexo.
-        for x in range(8):
-            d.line((96+x,120,96+x,164),tint(floor,-39+x*4))
 
     for axis, line, first, last, gaps in inner:
         # Sombra da divisória no piso à direita ou abaixo dela.
         shade = Image.new("RGBA",im.size)
         dark = ImageDraw.Draw(shade)
-        base = line*32+32
         for k in range(9):
             tone = (30,10,24,84-9*k)
+            if axis == "y":
+                x = line*32+SIDE+BEAM+k
+                dark.line((x,first*32,x,last*32+31),tone)
+                continue
             for c in range(first,last+1):
-                if axis == "y":
-                    dark.line((base+k,c*32,base+k,c*32+31),tone)
-                elif c not in gaps:
-                    dark.line((c*32,base+k,c*32+31,base+k),tone)
+                if c not in gaps:
+                    a = c*32+(SIDE if c == first > 1 else 0)
+                    b = c*32+(SIDE+BEAM if c == last < width-2 else 32)
+                    dark.line((a,line*32+32+k,b-1,line*32+32+k),tone)
         im.alpha_composite(shade)
 
-    def wall(side, end, start, stop, gaps=None):
-        # Projeção comum (x-z, y-z). As juntas são verticais no espaço
-        # da construção e diagonais no desenho. Cada extremidade inclui
-        # o mesmo pilar de 6 x 6, até nas portas de canto.
-        def project(u,z):
-            return (end-z,u-z) if side else (u-z,end-z)
+    # Fora das paredes leste e oeste aparece a rua.
+    d = ImageDraw.Draw(im)
+    left, right = SIDE, w-32+SIDE+BEAM
+    d.rectangle((0,0,left-1,h),(0,0,0,0))
+    d.rectangle((right,0,w,h),(0,0,0,0))
+    if wing:
+        d.rectangle((0,128,64+SIDE-1,h),(0,0,0,0))
 
-        for i in range(start,stop):
-            cell = (end//32,i+1) if side else (i+1,end//32)
-            if cell == door:
-                continue
-            elif gaps is not None:
-                if i+1 in gaps:
-                    continue
-                kind = "lamp" if not side and i+2 in gaps else "plain"
-            elif i == 0 and (side or end == 31):
-                kind = "lamp"
-            elif i == stop-1 and (end == 31 or (wing and end in (95,127))):
-                # A parede transversal oculta parte deste painel. Evitar
-                # cortar a meio um escudo, estandarte ou medalhão.
-                kind = "corner"
-            elif i%2 or side:
-                kind = "window"
-            else:
-                kind = "plain"
-            tile = panel(material,kind,rng)
-            u = 32*(i+1)
-            for y in range(HEIGHT):
-                z = HEIGHT-1-y
-                if side:
-                    for x in range(32):
-                        r,g,b,_ = tile.getpixel((x,y))
-                        im.putpixel(project(u+x,z),(int(r*.81),int(g*.81),int(b*.85),255))
-                else:
-                    im.paste(tile.crop((0,y,32,y+1)),project(u,z))
+    def outer(north):
+        def kind(c):
+            if c in (0,width-1) or wing and c == 2:
+                return "corner"
+            if c == 1 and north:
+                return "lamp"
+            return "plain" if c%2 else "window"
+        return kind
 
-        for i in range(start,stop+1):
-            u = 32*i+31
-            for j in range(BEAM):
-                c = [INK,tint(wood,28),wood,tint(wood,-5),tint(wood,-17),INK][j]
-                d.line((project(u-j,0),project(u-j,HEIGHT)),c)
-        # Aresta superior contínua. A madeira fica exposta sobre os pilares.
-        for j in range(BEAM):
-            c = [tint(surface,-41),light,tint(light,-9),light,light,tint(wood,-10)][j]
-            d.line((project(start*32+26+j,HEIGHT+j),project(stop*32+31+j,HEIGHT+j)),c)
-        for i in range(start,stop+1):
-            a,b = project(32*i+31,HEIGHT)
-            if i < stop:
-                coping(d,a-5 if side else a+1,b+1 if side else b-5,side,material,rng)
-            d.rectangle((a-5,b-5,a,b),wood)
-            d.line((a-5,b-5,a,b-5),tint(wood,47))
-            d.line((a-5,b-4,a-5,b),tint(wood,18))
-            d.point((a-2,b-2),tint(wood,-21))
-            if biome == SNOW:
-                d.rectangle((a-5,b-5,a,b-2),"#edffff")
-                d.line((a-4,b-1,a-1,b-1),"#bfdef5")
-            elif biome == DESERT:
-                d.rectangle((a-4,b-4,a-1,b-1),"#ffe299")
-                d.rectangle((a-3,b-3,a-2,b-2),"#155362")
+    doors = [door[0]+i for i in range(span)] if door[1] in (0,height-1) else []
 
-    wall(False,31,0,width-1)
-    wall(True,31,0,3 if wing else height-1)
+    def side(column, top, bottom):
+        """Parede leste ou oeste entre duas fileiras de parede."""
+        if door[0] != column or doors:
+            ridge(im,column,top*32,bottom*32,material,rng)
+            return
+        if door[1]-1 > top:
+            ridge(im,column,top*32,door[1]*32,material,rng,True)
+        if door[1]+1 < bottom:
+            ridge(im,column,door[1]*32+32,bottom*32,material,rng)
+
+    facade(im,0,left,right,material,rng,outer(True),doors if door[1] == 0 else ())
+    side(0,0,3 if wing else height-1)
+    side(width-1,0,height-1)
+    for axis, line, first, last, gaps in inner:
+        if axis == "x":
+            a = SIDE+BEAM if first == 1 else first*32+SIDE
+            b = w-32+SIDE if last == width-2 else last*32+SIDE+BEAM
+            facade(im,line,a,b,material,rng,
+                lambda c: "lamp" if c+1 in gaps else "plain" if first <= c <= last else "corner",
+                gaps,(first > 1,last < width-2))
     for axis, line, first, last, gaps in inner:
         if axis == "y":
-            # Vai até a divisória do salão, que fecha a quina por cima.
-            wall(True,line*32+31,first-1,last+1,())
-            continue
-        clean = im.copy()
-        # Entra uma célula sob a parede leste, desenhada depois.
-        wall(False,line*32+31,first-1,last+1,gaps)
-        for gap in gaps:
-            # O vão fica livre na célula inteira. Um batente reto arremata
-            # a parede seguinte, que viria inclinada sobre a passagem.
-            a, b = gap*32, line*32
-            im.paste(clean.crop((a-1,b,a+32,b+32)),(a-1,b))
-            d.line((a,b+31,a+31,b+31),tint(floor,-34))
-            for x in (a-6,a+32):
-                d.rectangle((x,b,x+5,b+31),wood,INK)
-                d.line((x+1,b+1,x+1,b+30),tint(wood,34))
-                d.line((x+4,b+1,x+4,b+30),tint(wood,-18))
-                d.rectangle((x,b,x+5,b+5),light,INK)
-                d.line((x+1,b+1,x+4,b+1),tint(light,30))
-    wall(True,w-1,0,height-1)
+            ridge(im,line,first*32-32,last*32+32,material,rng)
     if wing:
-        wall(False,127,0,2)
-        wall(True,95,3,5)
-    wall(False,h-1,2 if wing else 0,width-1)
+        facade(im,3,left,64+SIDE+BEAM,material,rng,outer(False))
+        ridge(im,2,96,160,material,rng)
+    facade(im,height-1,64+SIDE if wing else left,right,material,rng,outer(False),doors if door[1] else ())
 
-    # Todo o vão usa o mesmo deslocamento da parede, inclusive os degraus
-    # e as ombreiras. Assim ele nunca recorta a janela do painel vizinho.
-    side = door[0] in (0,width-1)
-    u = (door[1] if side else door[0])*32
-    v = (door[0] if side else door[1])*32
-    def entry(s,t):
-        a,b = u+s+max(0,t-5)-26,v+t
-        return (b,a) if side else (a,b)
-    # Recorte da parede que passa à frente de quem atravessa o vão.
-    # A mesma projeção dos degraus determina a borda pixel a pixel.
-    mask = Image.new("L", im.size)
-    front = ImageDraw.Draw(mask)
-    for t in range(32):
-        front.line((entry(26,t),entry(57,t)),255)
-        color = tint(floor,[-28,20,0,6,2,-3][t%6]-max(0,12-t)*3)
-        if 14 <= t:
-            color = tint(stone,[92,67,59,50,-28,-49][(t-14)%6])
-        d.line((entry(0,t),entry(25,t)),color)
-        for s in (0,24):
-            d.point(entry(s,t),INK)
-            d.point(entry(s+1,t),tint(wood,21))
-    for s in (-2,28):
-        x,y = entry(s,7)
-        if s > 0:
-            front.rectangle((x-3,y-4,x+3,y+4),255)
-        d.rectangle((x-3,y-4,x+3,y+4),INK)
-        d.rectangle((x-2,y-3,x+2,y+3),wood)
-        d.rectangle((x-2,y-2,x+2,y+1),"#ef7625")
-        d.rectangle((x-1,y-2,x+1,y),"#fff3a4")
+    # Soleira de pedra na linha da parede e um lampião de cada lado do vão.
+    d = ImageDraw.Draw(im)
     x,y = door[0]*32,door[1]*32
-    box = (x,y,x+32,y+32)
-    jamb = Image.new("RGBA",(32,32))
-    jamb.paste(im.crop(box),mask=mask.crop(box))
-    return im,jamb
+    if doors:
+        for j,delta in enumerate((92,67,59,50,-28,-49)):
+            d.line((x+3,y+26+j,x+32*span-4,y+26+j),tint(stone,delta))
+        for u in (x-1,x+32*span):
+            lantern(d,u,y+14,material)
+    else:
+        side_door(d,x,y,door[0] == 0,material)
+        lantern(d,x+15,y-14,material)
+        lantern(d,x+15,y+37,material)
+    return im
 
 
 def solid_rows(sprite, name):
-    """A silhueta pode recuar nas quinas, mas nenhuma fileira pode deixar o
-    tile de baixo aparecer entre os painéis."""
+    """Nenhuma fileira pode deixar o tile de baixo aparecer entre os painéis."""
     alpha = sprite.getchannel("A")
     for y in range(sprite.height):
         strip = alpha.crop((0,y,sprite.width,y+1))
@@ -707,11 +786,10 @@ def solid_rows(sprite, name):
 def build_large():
     atlas = Image.new("RGBA",(LARGE_WIDTH,LARGE_ROW*len(COLORS)))
     for j in range(len(COLORS)):
-        for i,(plan,(width,height,door,x,inner)) in enumerate(LARGE.items()):
-            sprite,jamb = house(width,height,door,j,plan,inner)
+        for plan,(width,height,door,x,inner) in LARGE.items():
+            sprite = house(width,height,door,j,plan,inner)
             solid_rows(sprite,f"{plan}, material {j}")
             atlas.paste(sprite,(x,LARGE_ROW*j))
-            atlas.paste(jamb,(LARGE_FRONTS,LARGE_ROW*j+32*i))
         for name,piece in stable_pieces(j).items():
             x,y,_,_ = STABLE_ROWS[name]
             atlas.paste(piece,(STABLE_X+x,LARGE_ROW*j+y))
@@ -720,14 +798,13 @@ def build_large():
 
 def build_civic():
     width = sum(p[0] for p in CIVIC.values())*32
-    atlas = Image.new("RGBA",(width+32,CIVIC_ROW*4))
+    atlas = Image.new("RGBA",(width,CIVIC_ROW*4))
     for j in range(4):
         x = 0
-        for i,(plan,(w,h,door,inner)) in enumerate(CIVIC.items()):
-            sprite,jamb = house(w,h,door,j,plan,inner)
+        for plan,(w,h,door,inner) in CIVIC.items():
+            sprite = house(w,h,door,j,plan,inner)
             solid_rows(sprite,f"{plan}, material {j}")
             atlas.paste(sprite,(x,CIVIC_ROW*j))
-            atlas.paste(jamb,(width,CIVIC_ROW*j+32*i))
             x += w*32
     atlas.save(CIVIC_OUT)
 
@@ -736,11 +813,9 @@ def main():
     atlas = Image.new("RGBA",(192*len(PLANS),192*len(COLORS)))
     for j in range(len(COLORS)):
         for i,(width,height,door) in enumerate(PLANS):
-            sprite,jamb = house(width,height,door,j)
+            sprite = house(width,height,door,j)
             solid_rows(sprite,f"planta {i}, material {j}")
             atlas.paste(sprite,(192*i,192*j))
-            # Faixa livre sob as duas primeiras casas de cada material.
-            atlas.paste(jamb,(32*i,192*j+160))
     # Na área livre sob a primeira planta, lajes de acesso (N, L, S, O).
     step = Image.new("RGBA",(32,32))
     d = ImageDraw.Draw(step)

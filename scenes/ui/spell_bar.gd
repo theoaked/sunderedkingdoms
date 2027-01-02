@@ -3,9 +3,9 @@ extends HBoxContainer
 ## loadout do `SpellCaster` do player e desenha uma moldura contínua com os
 ## slots quadrados encostados. Cada slot mostra:
 ##   - o ícone da magia (TextureRect "Icon");
-##   - a TECLA no canto de cima à direita e o BOTÃO DO CONTROLE num selo
-##     colorido no canto de baixo à esquerda (lidos do Input Map por
-##     `InputHints`, então acompanham um remapeamento);
+##   - a TECLA no canto de cima à direita ou o BOTÃO DO CONTROLE num selo
+##     colorido no canto de baixo à esquerda, o que o jogador estiver usando
+##     (`InputHints`, então acompanha um remapeamento);
 ##   - a recarga como varredura escura no sentido horário + segundos no meio;
 ##   - ícone azulado quando falta mana/vigor para lançar;
 ##   - um brilho rápido quando a magia é lançada (EventBus.spell_cast).
@@ -66,6 +66,7 @@ func _ready() -> void:
 	EventBus.loadout_changed.connect(_rebuild_slots)
 	Mounts.changed.connect(_rebuild_slots)
 	Housing.changed.connect(_refresh_recall)
+	InputHints.device().changed.connect(_on_device_changed)
 	# v14 U: rank novo de uma ativa muda o tooltip (poder/recarga).
 	EventBus.perk_purchased.connect(func(_id, _r): _rebuild_slots())
 	EventBus.spell_cast.connect(_on_spell_cast)
@@ -84,6 +85,15 @@ func _try_bind_caster() -> void:
 
 func _on_class_applied(_class_id: String) -> void:
 	_rebuild_slots()
+
+## Refaz as dicas sem reiniciar a varredura das recargas em andamento.
+func _on_device_changed() -> void:
+	var maxima := {}
+	for p: Node in _parts:
+		maxima[p.name] = _parts[p]["max"]
+	_rebuild_slots()
+	for p: Node in _parts:
+		_parts[p]["max"] = maxima.get(p.name, 0.0)
 
 func _rebuild_slots() -> void:
 	# remove_child antes do queue_free: os slots novos entram já na ordem
@@ -313,11 +323,12 @@ func _make_slot(spell_id: String, key_text: String, pad_text: String, primary :=
 	panel.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	panel.add_theme_stylebox_override("panel", _slot_style(PRIMARY_BORDER if primary else SLOT_BORDER, primary))
 	panel.tooltip_text = spell_name if is_empty else "%s\n%s" % [spell_name, _cost_text(spell)]
-	var key_parts: Array[String] = []
-	for s in [key_text, pad_text]:
-		if not String(s).is_empty():
-			key_parts.append(String(s))
-	var keys := " · ".join(key_parts)
+	# Só o dispositivo em uso; o outro, se a ação só existir nele.
+	if InputHints.using_pad() and not pad_text.is_empty():
+		key_text = ""
+	elif not key_text.is_empty():
+		pad_text = ""
+	var keys := key_text + pad_text
 	if not keys.is_empty():
 		panel.tooltip_text += Lang.t("\nTecla: %s") % keys
 	# v14 U: rank da ativa (talento) — poder e recarga reais do rank.

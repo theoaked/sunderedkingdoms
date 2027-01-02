@@ -1,5 +1,6 @@
 """Arquitetura em pixel art. Rodar py tools/build_architecture.py e reimportar no Godot.
-A câmera e os eixos seguem build_houses: um ponto (x,y,z) aparece em (x-z,y-z).
+A vista segue build_houses: um ponto (x,y,z) aparece em (x,y-z), e cada célula de
+muralha, cerca ou rocha é desenhada inteira dentro dela mesma.
 """
 from pathlib import Path
 from random import Random
@@ -128,98 +129,90 @@ def masonry(k,alt,top=False):
         for x in (8,14,17,22): d.polygon([(x-2,3),(x,11-x%5),(x+3,3)],cap)
     return im
 
-def surface(k,alt,fence=False):
-    if fence:
-        _,cap,wood,cloth,light,ink=P[k]
-        im,d=canvas()
-        for y in (5,12):
-            for j,c in enumerate([ink,tint(wood,48),wood,ink]):
-                d.line((0,y+j,31,y+j),c)
-        for x in (4,20):
-            d.polygon([(x-2,18),(x-2,5),(x+1,1),(x+4,5),(x+4,18)],wood,ink)
-            d.line((x-1,5,x-1,16),tint(wood,39))
-            d.line((x-1,6,x+3,6),cap)
-            d.point((x+1,13),light)
-        return im
-    return masonry(k,alt)
+# Topo de 12 px e face de 20: a parede cabe na própria célula.
+TOP = 12
+# Bits da máscara: norte, leste, sul, oeste (SIDES em architecture.gd).
+N,E,S,W = 1,2,4,8
 
-def rock_cell(k,mask,face,top,occupied):
-    """Observa um único volume nos dois lados da fronteira chão/parede.
-    Os quatro bits informam quais quadrantes têm rocha sob o raio. A
-    coordenada (32,32) é sempre o mesmo vértice nas quatro células.
-    """
+def rock_cell(k,mask,face,top):
+    """Massa de rocha ou parede de masmorra. A face só aparece sem rocha ao sul."""
     im,d=canvas()
     stone,cap,wood,cloth,light,ink=P[k]
-    height=14
-    def solid(a,b):
-        if a<32 and b<32: return occupied
-        return bool(mask & (4 if a>=32 and b>=32 else 2 if a>=32 else 1))
+    end=32 if mask&S else TOP
     for y in range(32):
         for x in range(32):
-            for z in range(height,-1,-1):
-                a,b=x+z,y+z
-                if not solid(a,b):
-                    continue
-                if z==height:
-                    c=top.getpixel((x,y))
-                    # Distância à borda do volume no plano superior. Incluir
-                    # o quadrante diagonal fecha também as quinas côncavas.
-                    dx=31-a if a<32 else a-32
-                    dy=31-b if b<32 else b-32
-                    edge=20
-                    if not solid(63-a,b): edge=dx
-                    if not solid(a,63-b): edge=min(edge,dy)
-                    if not solid(63-a,63-b): edge=min(edge,max(dx,dy))
-                    if edge<5:
-                        c=[ink,tint(cap,28),cap,tint(cap,-24),tint(stone,-40)][edge]
-                        if edge in (2,3) and k in (1,12): c=cloth
-                        if k in ROCK and edge==3 and (a+b)%7<3: c=stone
-                else:
-                    side=not solid(a+1,b)
-                    u=((b if side else a)-10)%32
-                    c=face.getpixel((u,round((height-1-z)*19/(height-1))))
-                    if side: c=tuple(int(v*.75) for v in c[:3])
-                    if a==32 or b==32:
-                        c=ink
-                d.point((x,y),c)
-                break
+            if y<end:
+                c=top.getpixel((x,y))
+                edge=min([20]+[n for n,bit in ((y,N),(31-x,E),(end-1-y,S),(x,W)) if not mask&bit])
+                if edge<5:
+                    c=rim(k,edge,x+y)
+            else:
+                c=face.getpixel((x,y-TOP))
+                if x==0 and not mask&W or x==31 and not mask&E or y==31: c=ink
+            d.point((x,y),c)
     return im
 
-def tile(k,mask,alt,kind,face,top):
-    # Visibilidade por raio do píxel em direção ao topo. Um quadrado sólido
-    # representa rocha, duas faixas ligadas no pilar representam a muralha.
-    if kind=="mass": return rock_cell(k,mask,face,top,True)
-    fence = kind=='fence'
+def rim(k,edge,at):
+    """Beirada do topo, de fora para dentro."""
+    stone,cap,_,cloth,_,ink=P[k]
+    if edge in (2,3) and k in (1,12): return cloth
+    if k in ROCK and edge==3 and at%7<3: return stone
+    return [ink,tint(cap,28),cap,tint(cap,-24),tint(stone,-40)][edge]
+
+def rock_corner(k,i):
+    """Remate da quina côncava i (NE, SE, SO, NO), por cima da célula."""
     im,d=canvas()
-    stone,cap,wood,cloth,light,ink=P[k]
-    h=14 if fence else 20
-    def solid(x,y):
-        a,b=(17,21) if fence else (20,31)
-        return ((a<=x<=b and (0 if mask&1 else a)<=y<=(60 if mask&4 else b))
-             or (a<=y<=b and (0 if mask&8 else a)<=x<=(60 if mask&2 else b)))
+    right,south=i<2,i in (1,2)
     for y in range(32):
         for x in range(32):
-            for z in range(h,-1,-1):
-                a,b=x+z,y+z
-                if not solid(a,b): continue
-                if z==h:
-                    if fence: break
-                    c=top.getpixel((x,y))
-                    if not solid(a+1,b) or not solid(a,b+1): c=ink
-                    elif not solid(a+2,b) or not solid(a,b+2): c=tint(cap,25)
-                    elif ((x%8==0 and y<11) or (y%8==0 and x<11)): c=tint(stone,-37)
-                else:
-                    side=not solid(a+1,b)
-                    c=face.getpixel((((b if side else a)-(0 if fence else 10))%32, h-1-z+(4 if fence else 0)))
-                    if side: c=tuple(int(v*.75) for v in c[:3])+(c[3],)
-                d.point((x,y),c)
-                break
-    if fence:
-        # O remate no cruzamento fixa as duas travessas.
-        for i,col in enumerate([ink,tint(wood,40),wood,wood,ink]):
-            d.line((4+i,5,18+i,19),col)
-        d.rectangle((3,3,8,8),cap,ink)
-        d.point((5,5),light)
+            dx=31-x if right else x
+            # Ao sul da quina está a face da célula vizinha, mais baixa que o topo.
+            dy=(0 if y>=TOP else TOP-1-y) if south else y
+            if max(dx,dy)<5: d.point((x,y),rim(k,max(dx,dy),x+y))
+    return im
+
+def wall(k,mask,alt):
+    """Muralha: faixa de 12 px de topo, com a face sul onde ela fica à mostra."""
+    im,d=canvas()
+    stone,cap,wood,cloth,light,ink=P[k]
+    face,top=masonry(k,alt),masonry(k,alt,True)
+    a,b=10,21
+    x0,x1=(0 if mask&W else a),(31 if mask&E else b)
+    def walk(x,y):
+        """O topo passa por aqui? `y` pode cair fora da célula."""
+        return 0<=y<TOP and (x0<=x<=x1) or a<=x<=b and (y<0 and mask&N or y>=TOP and mask&S)
+    for y in range(32):
+        for x in range(x0,x1+1):
+            if walk(x,y):
+                c=top.getpixel((x,y))
+                sides=[(1,0),(-1,0),(0,1),(0,-1)]
+                open_=lambda n: any(not walk(x+i*n,y+j*n) and 0<=x+i*n<32 or
+                    (x+i*n<0 and not mask&W or x+i*n>31 and not mask&E) for i,j in sides)
+                if open_(1): c=ink
+                elif open_(2): c=tint(cap,25)
+            else:
+                c=face.getpixel((x,y-TOP))
+                if x in (x0,x1) and not (x==0 or x==31): c=ink
+                if y==31: c=ink
+            d.point((x,y),c)
+    return im
+
+def fence(k,mask):
+    """Duas travessas entre mourões. De norte a sul, só o topo da travessa."""
+    im,d=canvas()
+    _,cap,wood,cloth,light,ink=P[k]
+    def along(y0,y1):
+        for i,c in enumerate((ink,tint(wood,48),wood,ink)): d.line((14+i,y0,14+i,y1),c)
+    if mask&N: along(0,13)
+    x0,x1=(0 if mask&W else 16),(31 if mask&E else 16)
+    if x1>x0:
+        for y in (14,21):
+            for j,c in enumerate((ink,tint(wood,48),wood,ink)): d.line((x0,y+j,x1,y+j),c)
+    d.polygon([(13,28),(13,12),(16,8),(19,12),(19,28)],wood,ink)
+    d.line((14,12,14,26),tint(wood,39))
+    d.line((14,13,18,13),cap)
+    d.point((16,20),light)
+    if mask&S: along(16,31)
     return im
 
 def dock(k,mask):
@@ -246,18 +239,23 @@ def dock(k,mask):
     return im
 
 def dock_edge(k,side):
-    # Face externa do cais, alinhada com a direção das vigas de amarração.
+    """Face sul do cais, com as estacas; a leste só a beirada do topo."""
     im,d=canvas()
     _,cap,wood,_,_,ink=P[k]
     for i in range(8):
         d.line((0,i,31,i),[ink,wood,tint(wood,-12),tint(wood,-28),ink,
                             (11,10,28,123),(11,10,28,88),(11,10,28,48)][i])
-    for x in (4,20):
-        d.polygon([(x,0),(x+6,0),(x+11,9),(x+5,9)],wood,ink)
-        d.line((x+2,1,x+6,8),tint(wood,47))
-        d.line((x+4,5,x+9,5),cap)
-        d.line((x+6,10,x+10,10),(163,225,224,142))
-    return im if side==2 else im.transpose(Image.Transpose.TRANSPOSE)
+    if side==1:
+        im,d=canvas()
+        for i,c in enumerate((ink,(11,10,28,110),(11,10,28,60))):
+            d.line((i,0,i,31),c)
+        return im
+    for x in (5,21):
+        d.rectangle((x,0,x+6,10),wood,ink)
+        d.line((x+2,1,x+2,9),tint(wood,47))
+        d.line((x+1,5,x+5,5),cap)
+        d.line((x-1,11,x+7,11),(163,225,224,142))
+    return im
 
 def barrel(k):
     """Aros elípticos acompanham a barriga do tonel, com luz da esquerda."""
@@ -371,18 +369,64 @@ def chest(k,opened):
     d.point((31,45),ink)
     return im
 
+def tribal(k, name):
+    from build_quest_props import volume
+    from voxel_art import ramp
+    v = volume()
+    stone, cap, wood, cloth, light, ink = P[k]
+    v.ramps.update(wood=ramp(wood), hide=ramp(cloth), trim=ramp(cap))
+    if name == "tribal_tent":
+        # Square footing, stitched hide panels and a slit facing south.
+        for z in range(24):
+            r = 15 - z//2
+            v.box(20-r,18-r,z,20+r,18+r,z,"hide",0)
+            v.box(20-r,18+r,z,20+r,18+r,z,"hide",1 if z%6 else -1)
+            for dx in (-r, r):
+                v.box(20+dx,18+r,z,20+dx,18+r,z,"rope")
+            if z<16:
+                w = 5-z//3
+                v.box(20-w,18+r,z,20+w,18+r,z,"black",-2)
+                for dx in (-w-1,w+1):
+                    v.box(20+dx,18+r,z,20+dx,18+r,z,"trim",1)
+        v.box(16,14,24,24,22,24,"wood")
+        v.cyl(20,18,25,27,1.5,"rope")
+    else:
+        v.cyl(20,18,0,3,8,"stone",1)
+        v.box(16,15,4,24,21,22,"wood",0,"z",3)
+        for z in (6,14,21):
+            v.box(15,14,z,25,22,z+1,"hide")
+        v.box(10,17,16,30,19,18,"wood")
+        v.ball(20,18,24,5,4,4,"bone")
+        v.front(17,25,["##.##","##.##","..#..","#.#.#"],{"#":("black",-1)})
+        for x in (11,29):
+            v.ball(x,18,13,2,2,3,"trim")
+    im,x,y = v.render()
+    pos = (14+x, 22+y)
+    assert 0<=pos[0]<=64-im.width and 0<=pos[1]<=64-im.height, (name,pos,im.size)
+    out = Image.new("RGBA",(64,64))
+    out.paste(im,pos)
+    return out
+
+
 def prop(k,name):
+    if name in ("tribal_tent","tribal_totem"): return tribal(k,name)
+    if name=="fountain":
+        from build_relief import fountain
+        return fountain()
+    if name=="statue":
+        from world_stone import statue
+        return statue(k%8,k)
     if name=='barrel': return barrel(k)
     if name in ('chest','chest_open'): return chest(k,name=='chest_open')
     im,d=canvas(64)
     stone,cap,wood,cloth,light,ink=P[k]
     rng=Random(937+k)
     def block(x,y,w,b,h,c,top=None):
-        # x, y são o canto dos fundos na base. Altura recua nos dois eixos.
-        d.polygon([(x-h,y+b-h),(x+w-h,y+b-h),(x+w,y+b),(x,y+b)],c,ink)
-        d.polygon([(x+w-h,y-h),(x+w,y),(x+w,y+b),(x+w-h,y+b-h)],tint(c,-33),ink)
-        d.rectangle((x-h,y-h,x+w-h,y+b-h),top or tint(c,36),ink)
-        d.line((x-h+1,y-h+b-1,x-h+1,y-h+1,x-h+w-1,y-h+1),tint(top or c,40))
+        # x, y são o canto dos fundos na base; w, b e h, largura, fundo e altura.
+        d.rectangle((x,y+b-h,x+w,y+b),c,ink)
+        d.line((x+w-1,y+b-h+1,x+w-1,y+b-1),tint(c,-33))
+        d.rectangle((x,y-h,x+w,y+b-h),top or tint(c,36),ink)
+        d.line((x+1,y-h+b-1,x+1,y-h+1,x+w-1,y-h+1),tint(top or c,40))
     def brazier(x,y):
         d.ellipse((x-7,y-12,x+7,y+1),(255,137,47,50))
         d.polygon([(x-4,y),(x-6,y-6),(x-3,y-5),(x,y-14),(x+2,y-6),(x+4,y-8),(x+5,y-2),(x+3,y)],'#dc4922',ink)
@@ -390,12 +434,13 @@ def prop(k,name):
         d.line((x-1,y-1,x,y-5,x+1,y-1),'#ffffad',2)
         d.point((x+3,y-13),'#ff9e22')
     def flag(x,y):
-        d.line((x,y,x,y-24),ink,3)
-        d.line((x,y,x,y-23),'#e6b960')
-        d.polygon([(x+1,y-21),(x+10,y-23),(x+19,y-20),(x+14,y-16),(x+19,y-11),(x+9,y-13),(x+1,y-10)],cloth,ink)
-        d.line((x+2,y-20,x+10,y-22,x+16,y-20),light)
-        diamond(d,x+8,y-17,3,light)
-        diamond(d,x,y-24,2,'#ffe47a',ink)
+        a,b=x,y-20
+        d.line((x,y,a,b),ink,3)
+        d.line((x,y,a,b),cap)
+        d.polygon([(a+1,b+1),(a+15,b+1),(a+22,b+8),(a+15,b+6),(a+10,b+9)],cloth,ink)
+        d.line((a+3,b+2,a+14,b+2),light)
+        diamond(d,a+10,b+4,2,light)
+        diamond(d,a,b,2,light,ink)
     if name.startswith('market_') and name!='market_stall':
         d.ellipse((18,40,49,54),(18,10,28,85))
         block(21,38,24,12,6,wood)
@@ -448,117 +493,97 @@ def prop(k,name):
                     d.line((x-2,h-3,x+1,h-3),'#fff6a8')
         return im
     if name=='merlon':
-        # As ameias saem do plano superior e avançam sobre o tile de trás.
-        block(16,26,8,8,9,stone,cap)
-        d.line((9,26,15,26),tint(stone,28))
-        if k==1: diamond(d,11,21,2,cloth)
-        if k in ICE: d.line((8,23,14,23),'#edffff')
+        # Apoiada no topo da muralha, no meio da célula.
+        block(28,35,8,6,6,stone,cap)
+        d.line((29,36,35,36),tint(stone,28))
+        if k==1: diamond(d,32,38,2,cloth)
+        if k in ICE: d.line((29,30,35,30),'#edffff')
         return im
     if name in ('gate','gate_e','gate_s'):
-        # A torre ocupa [14,31] em cada eixo. A alvenaria recua 26 pixels
-        # no topo. A base termina no limite da célula em vez de invadir a rua.
-        block(30,40,17,17,26,stone,cap)
-        for z in (0,6,12,18,24):
-            x,y=47-z,57-z
-            d.line((x-17,y,x,y,x,y-17),ink)
-            d.line((x-17,y-1,x-2,y-1),tint(stone,23))
-            d.line((x-1,y-16,x-1,y-2),tint(stone,-12))
-            u=6 if z%12 else 11
-            d.line((x-u,y,x-u-5,y-5),tint(stone,-42))
-            d.line((x,y-u,x-5,y-u-5),tint(stone,-57))
-        d.line((21,31,47,57),ink)
-        d.line((20,31,46,57),tint(stone,39))
-        for x,y in ((20,39),(30,33)):
-            d.line((x-3,y-3,x+2,y+2),ink,3)
-            d.line((x-2,y-2,x+2,y+2),cloth)
-        # A muralha que sai para leste/sul passa À FRENTE da base.
-        # Repõe somente os pontos em que o raio atinge a parede primeiro.
-        if name!='gate':
-            east=name=='gate_e'
-            joint=tile(k,2 if east else 4,0,'wall',masonry(k,0),masonry(k,0,True))
-            for y in range(32):
-                for x in range(32):
-                    a,b=(x,y) if east else (y,x)
-                    if a>=12 and a>b and joint.getpixel((x,y))[3]:
-                        im.putpixel((16+x,26+y),joint.getpixel((x,y)))
-        block(7,17,21,21,5,stone,cap)
-        d.rectangle((5,15,20,30),tint(stone,-31),ink)
-        d.rectangle((7,17,18,28),stone)
-        for x in (2,18):
-            for y in (12,28):
+        # Torre de 24 px no meio da célula, mais alta que a muralha.
+        block(20,45,23,12,30,stone,cap)
+        for z in range(4,26,7):
+            y=57-z
+            d.line((20,y,43,y),ink)
+            d.line((21,y+1,42,y+1),tint(stone,23))
+            for x in range(25 if z%2 else 30,43,10):
+                d.line((x,y-5,x,y-1),tint(stone,-42))
+        d.rectangle((30,36,33,46),ink)
+        d.line((31,37,31,45),cloth)
+        if name=='gate_s':
+            # A muralha que segue para o sul passa na frente da base.
+            joint=wall(k,S,0).crop((10,TOP,22,32))
+            im.paste(joint,(26,26+TOP),joint)
+        block(18,32,27,14,5,stone,cap)
+        d.rectangle((21,30,42,38),tint(stone,-31),ink)
+        d.rectangle((23,32,40,37),stone)
+        for x in (18,40):
+            for y in (25,36):
                 d.rectangle((x,y,x+5,y+5),cap,ink)
                 d.line((x+1,y+4,x+1,y+1,x+4,y+1),tint(cap,39))
-        d.rectangle((10,26,16,29),wood,ink)
-        flag(13,27)
+        flag(31,34)
         return im
     if name in ('stairs','entry'):
-        # Soleira central sempre dentro da célula transitável.
-        d.ellipse((9,36,55,61),(15,9,24,98))
-        d.polygon([(11,32),(42,32),(55,57),(22,57)],ink)
+        # Degraus dentro da célula transitável: quem sobe clareia, quem desce escurece.
+        d.rectangle((15,34,49,57),ink)
         for i in range(6):
-            x,y=14+i*2,34+i*4
-            shade=(i if name=='stairs' else 5-i)*18-69
-            d.rectangle((x,y,x+25,y+2),tint(stone,shade))
-            d.line((x,y,x+25,y),tint(cap,shade))
-        for x in (15,45):
-            d.line((x-4,32,x+10,57),ink,5)
-            d.line((x-4,32,x+10,57),cap,2)
+            y=35+i*4-i//3
+            shade=(44-i*19) if name=='stairs' else i*18-69
+            d.rectangle((17,y,47,y+2),tint(stone,shade))
+            d.line((17,y,47,y),tint(cap,shade))
         if name=='stairs':
-            for x in (13,43):
-                d.line((x,27,x+10,52),ink,3)
-                d.line((x,27,x+10,52),cap)
-                d.line((x,27,x,33),light,2)
-                d.line((x+10,52,x+10,56),ink,2)
-                block(x,32,6,6,6,stone,cap)
-                diamond(d,x-3,28,2,light)
+            for x in (15,49):
+                d.line((x,30,x,52),ink,5)
+                d.line((x,30,x,52),cap,2)
+                for y in (36,56):
+                    block(x-3,y-4,6,5,8,stone,cap)
+                    diamond(d,x,y-10,2,light)
             return im
-        # Pórtico sobre a escada, com pilares e motivos próprios de cada destino.
-        d.polygon([(10,35),(9,22),(15,12),(25,8),(38,9),(47,19),(49,34)],ink)
-        for x in (16,46):
-            block(x,28,8,8,14,stone,cap)
-            block(x,32,9,6,4,stone,cap)
-            d.line((x-9,21,x+2,31),light)
-        for r,c in [(20,ink),(19,stone),(17,cap),(15,stone),(13,ink)]:
-            d.pieslice((23-r,26-r,23+r,26+r),180,360,c)
-        for x,y in ((9,15),(15,10),(31,10),(37,15)):
-            d.line((x-1 if x<23 else x+1,y-2,x+2 if x<23 else x-2,y+2),ink)
-        for x in (15,31):
-            d.line((x,21,x,31),tint(stone,-36),2)
+        # Pórtico ao fundo da escada, com motivos próprios de cada destino.
+        for r,c in [(21,ink),(20,stone),(18,cap),(16,stone),(14,ink)]:
+            d.pieslice((32-r,24-r,32+r,24+r),180,360,c)
+        d.rectangle((18,24,46,36),ink)
+        for x,y in ((18,13),(24,8),(40,8),(46,13)):
+            d.line((x,y,x+(2 if x<32 else -2),y+3),ink)
+        for x in (11,45):
+            block(x,34,8,6,14,stone,cap)
+            block(x-1,36,10,6,4,stone,cap)
+            d.line((x+2,29,x+2,36),light)
         if k in (6,7,8,10):
-            d.rectangle((6,13,41,18),wood,ink)
-            d.line((7,14,40,14),tint(wood,55))
-            for x in (10,36):
-                d.rectangle((x-2,11,x+2,20),cloth,ink)
-                d.point((x,14),light)
-                if k==7: foliage(d,x,12,17,rng,light)
+            d.rectangle((13,11,51,16),wood,ink)
+            d.line((14,12,50,12),tint(wood,55))
+            for x in (18,46):
+                d.rectangle((x-2,9,x+2,18),cloth,ink)
+                d.point((x,12),light)
+                if k==7: foliage(d,x,10,17,rng,light)
             if k==8:
-                for x in (26,36): d.line((x,39,x+10,56),ink,2)
-            if k==10: flag(40,28)
+                for x in (27,37): d.line((x,38,x,56),ink,2)
+            if k==10: flag(49,28)
         if k in (12,13):
-            d.polygon([(2,16),(23,2),(45,16)],cap,ink)
-            d.polygon([(10,14),(23,6),(36,14)],cloth,ink)
-            d.line((4,17,42,17),light,2)
+            d.polygon([(10,14),(32,0),(54,14)],cap,ink)
+            d.polygon([(19,12),(32,4),(45,12)],cloth,ink)
+            d.line((12,15,52,15),light,2)
             if k==13:
-                for x in (13,18,27,32): d.polygon([(x-2,18),(x+2,18),(x,26)],cap)
+                for x in (22,28,36,42): d.polygon([(x-2,17),(x+2,17),(x,25)],cap)
         if k in (14,15,16,17,6):
-            for x,h in ((7,12),(12,16),(37,13),(42,9)): shard(d,x,21,h,light if k!=6 else cap)
+            for x,h in ((16,12),(21,16),(44,13),(49,9)): shard(d,x,20,h,light if k!=6 else cap)
         if k in (5,9):
-            for x in (14,19,24,29,34):
-                d.line((x,17,x,24+(x%3)*2),stone,2)
-            d.ellipse((16,7,30,18),'#e1d2ae',ink)
-            d.rectangle((20,16,26,20),'#b5997b')
-            for x in (19,25): d.rectangle((x,12,x+2,14),ink)
+            for x in (22,27,32,37,42):
+                d.line((x,15,x,22+(x%3)*2),stone,2)
+            d.ellipse((25,5,39,16),'#e1d2ae',ink)
+            d.rectangle((29,14,35,18),'#b5997b')
+            for x in (28,34): d.rectangle((x,10,x+2,12),ink)
         else:
-            diamond(d,23,12,6,cloth,ink)
-            diamond(d,23,12,3,light)
+            diamond(d,32,10,6,cloth,ink)
+            diamond(d,32,10,3,light)
         if k==11:
-            d.rectangle((15,4,31,15),ink)
-            d.rectangle((17,5,29,12),'#ff9c39')
-            d.rectangle((19,5,27,11),'#fff798')
-            d.polygon([(11,5),(23,0),(35,5)],wood,ink)
-        for x in (13,45):
-            if k in (16,8,5): brazier(x,36)
-            else: diamond(d,x,34,3,light,ink)
+            d.rectangle((24,2,40,13),ink)
+            d.rectangle((26,3,38,10),'#ff9c39')
+            d.rectangle((28,3,36,9),'#fff798')
+            d.polygon([(20,3),(32,-2),(44,3)],wood,ink)
+        for x in (15,49):
+            if k in (16,8,5): brazier(x,24)
+            else: diamond(d,x,22,3,light,ink)
         return im
     wide=name in ('market_stall','forge','tribal_tent','fountain')
     w=23 if wide else 15
@@ -591,73 +616,36 @@ def prop(k,name):
             d.line((x+1,12,x+5,12),tint(c,45))
             d.line((x+6,24,x+11,24),tint(c,-40))
         d.line((4,10,52,10),ink,2)
-    if name in ('fountain','well'):
+    if name=='well':
         for y in range(51,40,-2):
-            r=19 if wide else 14
-            d.ellipse((31-r,y-7,31+r,y+7),stone,ink if y in (51,45,41) else None)
-        d.ellipse((33-r,35,29+r,46),'#257181' if wide else ink,cap,2)
-        if wide:
-            for x in (19,43):
-                d.arc((x-6,29,x+6,54),180,359,'#b8ffec',2)
-            d.rectangle((27,21,34,41),stone,ink)
-            d.ellipse((19,20,43,30),stone,ink)
-            d.ellipse((20,18,42,26),'#57cdd9',cap,2)
-            d.line((31,10,31,22),'#dbffff',2)
-            for x in (24,37): d.line((x,23,x,38),'#baffff',2)
-        else:
-            for x in (17,42): d.rectangle((x,20,x+3,41),wood,ink)
-            d.line((17,28,42,28),wood,3)
-            d.line((32,28,32,41),cap)
-            d.polygon([(7,24),(19,10),(37,10),(51,24)],cloth,ink)
-            d.polygon([(7,24),(19,10),(25,24)],tint(wood,-20),ink)
-            for x in (21,26,31,36): d.line((x,11,x+11,23),tint(cloth,35))
-            d.line((8,24,50,24),cap,2)
-            if k==1:
-                for x in (14,21,28,35,42): diamond(d,x,24,2,light,ink)
-            elif k==0:
-                foliage(d,14,20,10,rng,light)
-            elif k in ICE:
-                for x in range(11,50,3): d.line((x,23,x,23+rng.randrange(2,7)),cap,2)
-    if name in ('statue','tribal_totem','signpost'):
-        if name=='signpost':
-            d.rectangle((30,19,34,51),wood,ink)
-            for i in range(2):
-                y=22+i*10
-                d.polygon([(18,y),(40,y),(46,y+4),(40,y+8),(18,y+8)],tint(wood,36),ink)
-                d.line((20,y+1,39,y+1),cap)
-                d.line((23,y+4,36,y+4),ink)
-            return im
-        block(25,40,20,14,6,stone,cap)
-        body=wood if name=='tribal_totem' else stone
-        d.polygon([(20,43),(25,28),(19,21),(27,18),(40,22),(36,30),(41,43)],body,ink)
-        d.line((23,41,29,28,22,22),tint(body,40),2)
-        d.line((35,41,32,28,38,23),tint(body,-28),3)
-        d.polygon([(22,18),(23,12),(29,8),(36,11),(38,18),(31,24)],body,ink)
-        d.line((24,14,30,11,36,14),cap,2)
-        for x in (26,33): d.point((x,17),light)
-        diamond(d,30,27,4,cloth,ink)
-        if name=='tribal_totem':
-            for a in (-1,1):
-                d.polygon([(30+a*5,17),(30+a*16,7),(30+a*13,18),(30+a*5,21)],cap,ink)
-                d.line((30+a*5,20,30+a*12,19),cloth,2)
-        else:
-            d.line((40,18,40,43),ink,3)
-            diamond(d,40,17,5,cap,ink)
-    if name=='tribal_tent':
-        d.polygon([(5,50),(24,14),(37,14),(58,48),(44,54),(20,54)],cloth,ink)
-        d.polygon([(6,49),(24,15),(20,53)],tint(cloth,-31),ink)
-        d.polygon([(24,53),(30,28),(43,53)],ink)
-        for x in (18,47):
-            d.line((x,54,60-x,8),ink,3)
-            d.line((x,54,60-x,8),cap)
-        for x in (17,43): diamond(d,x,37,4,light,ink)
-        d.line((21,19,38,19),light,2)
+            d.ellipse((17,y-7,45,y+7),stone,ink if y in (51,45,41) else None)
+        d.ellipse((19,35,43,46),ink,cap,2)
+        for x in (17,42): d.rectangle((x,20,x+3,41),wood,ink)
+        d.line((17,28,42,28),wood,3)
+        d.line((32,28,32,41),cap)
+        d.polygon([(7,24),(19,10),(37,10),(51,24)],cloth,ink)
+        d.polygon([(7,24),(19,10),(25,24)],tint(wood,-20),ink)
+        for x in (21,26,31,36): d.line((x,11,x+11,23),tint(cloth,35))
+        d.line((8,24,50,24),cap,2)
+        if k==1:
+            for x in (14,21,28,35,42): diamond(d,x,24,2,light,ink)
+        elif k==0:
+            foliage(d,14,20,10,rng,light)
+        elif k in ICE:
+            for x in range(11,50,3): d.line((x,23,x,23+rng.randrange(2,7)),cap,2)
+    if name=='signpost':
+        d.rectangle((30,19,34,51),wood,ink)
+        for i in range(2):
+            y=22+i*10
+            d.polygon([(18,y),(40,y),(46,y+4),(40,y+8),(18,y+8)],tint(wood,36),ink)
+            d.line((20,y+1,39,y+1),cap)
+            d.line((23,y+4,36,y+4),ink)
     if name in ('campfire','torch'):
         if name=='torch':
-            block(33,44,7,6,11,wood)
-            d.rectangle((21,29,32,36),stone,ink)
-            d.line((22,32,31,32),cap,2)
-            brazier(26,31)
+            block(29,46,6,5,14,wood)
+            d.rectangle((26,30,38,37),stone,ink)
+            d.line((27,33,37,33),cap,2)
+            brazier(32,32)
         else:
             for x,y in [(17,43),(24,38),(33,37),(40,39),(44,45),(41,50),(31,52),(22,50)]:
                 d.ellipse((x-4,y-3,x+4,y+3),stone,ink)
@@ -744,7 +732,7 @@ def floor_panel(k,n):
     return im
 
 def main():
-    walls=Image.new('RGBA',(32*32,32*(15+len(P)-5)))
+    walls=Image.new('RGBA',(32*32,32*(15+2*(len(P)-5))))
     props=Image.new('RGBA',(64*len(PROPS),64*len(P)))
     for k in range(len(P)):
         if k<5:
@@ -752,8 +740,9 @@ def main():
                 walls.paste(dock_edge(k,side),((16+side)*32,(k*3+2)*32))
         if k>=5:
             for n in range(8):
-                walls.paste(rock_cell(k,n,masonry(k,0),masonry(k,0,True),False),((24+n)*32,(k+10)*32))
-                walls.paste(floor_panel(k,n),((8+n)*32,(k+10)*32))
+                walls.paste(floor_panel(k,n),(n*32,(k+23)*32))
+            for n in range(4):
+                walls.paste(rock_corner(k,n),((8+n)*32,(k+23)*32))
         for i,name in enumerate(PROPS):
             im=prop(k,name)
             assert im.getbbox(),name
@@ -761,10 +750,9 @@ def main():
         for j,kind in enumerate(('wall','fence','dock','mass')):
             if (k>=5) != (kind=='mass'): continue
             for alt in range(1 if kind in ('dock','fence') else 2):
-                top=masonry(k,alt,True)
-                face=surface(k,alt,kind=='fence')
-                for mask in range(8 if kind=='mass' else 16):
-                    im=dock(k,mask) if kind=='dock' else tile(k,mask,alt,kind,face,top)
+                for mask in range(16):
+                    im=(dock(k,mask) if kind=='dock' else fence(k,mask) if kind=='fence' else
+                        wall(k,mask,alt) if kind=='wall' else rock_cell(k,mask,masonry(k,alt),masonry(k,alt,True)))
                     walls.paste(im,((mask+alt*16)*32,(k*3+j if k<5 else k+10)*32))
     walls.save(OUT/'architecture.png')
     props.save(OUT/'structure_props.png')

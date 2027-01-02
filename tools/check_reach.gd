@@ -35,11 +35,30 @@ func _run() -> void:
 	await _limits()
 	await _stun()
 	await _run_away()
+	await _sniped()
 	_g("GameAudio").stop_all()
 	_main.queue_free()
 	await _wait(4)
 	print("check_reach: %d ok, %d falha(s)" % [_oks, _fails.size()])
 	quit(0 if _fails.is_empty() else 1)
+
+## Ferido de fora do raio de percepção: vem atrás em vez de ficar parado.
+func _sniped() -> void:
+	for id: String in ["wolf", "skeleton"]:
+		var e := await _wild(id, Vector2i(3, 0))
+		e.set_physics_process(false)
+		await _place(AT)
+		e._mover.teleport(G.cell_to_world(AT + Vector2i(11, 0)))
+		e.disengage()
+		e.set_physics_process(true)
+		await _wait(20)
+		var before: float = e.global_position.distance_to(P.global_position)
+		_check(before > e.aggro_range and not e._engaged, "%s: de longe não percebe" % id)
+		e.stats.take_damage(1, P)
+		await _wait(60)
+		_check(e.global_position.distance_to(P.global_position) < before - 32.0, "%s: ferido de longe, persegue" % id)
+		e.queue_free()
+		await _wait(3)
 
 func _check_styles() -> void:
 	var biomes := {"forest": ["spider", "wolf", "blighted_treant"], "plains": ["plains_wolf", "wild_boar", "troll"],

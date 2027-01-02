@@ -3,6 +3,7 @@ extends Node2D
 ## e modo de decorar. Criado por game_map.gd.
 
 const Art := preload("res://scripts/world/architecture.gd")
+const Depth := preload("res://scripts/world/depth_order.gd")
 const SIGN_RANGE := 64.0
 
 var decor: CanvasLayer
@@ -73,10 +74,10 @@ func piece_node(piece: Dictionary) -> HousePiece:
 
 func _make_sign(cell: Vector2i) -> Node2D:
 	var node := Node2D.new()
-	node.position = Vector2(cell * Grid.TILE) + Vector2(16, 31)
+	node.position = Vector2(cell.x * Grid.TILE + 16, Depth.sort_y(cell))
 	var objects := get_parent().get_node_or_null("OverworldTiles/Objects") as TileMapLayer
 	if objects == null or objects.get_cell_source_id(cell) < 0:
-		node.draw.connect(func(): Art.draw_item(node, Vector2(-16, -31), "signpost", Art.style_for(cell)))
+		node.draw.connect(func(): Art.draw_item(node, Vector2(cell * Grid.TILE) - node.position, "signpost", Art.style_for(cell)))
 	add_child(node)
 	return node
 

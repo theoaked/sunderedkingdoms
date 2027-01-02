@@ -57,8 +57,8 @@ func _run() -> void:
 	for key in art.KEYS + art.CARVINGS:
 		var tex: AtlasTexture = art.texture(key)
 		_check(tex.region.has_area() and Rect2(Vector2.ZERO,tex.atlas.get_size()).encloses(tex.region),key+" recorte "+str(tex.region))
-		if key not in ["barrel","crate"]:
-			_check(tex.region.size == Vector2.ONE * (32 if key in art.CARVINGS else 64),key+" escala da folha "+str(tex.region))
+		_check(tex.region.size == art.bounds(key).size, key+" escala nativa "+str(tex.region))
+		_check(tex.atlas.get_size() == (Vector2(128,64) if key in art.CARVINGS else Vector2(320,320)), key+" atlas redimensionado")
 	for point in get_nodes_in_group("quest_point"):
 		var c: Vector2i = grid.cell_of(point)
 		var at := "%s %s (%s)" % [point.info.kind, c, point.anchor_cell]

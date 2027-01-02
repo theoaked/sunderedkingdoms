@@ -8,6 +8,8 @@ var _button := Button.new()
 var _sign := PanelContainer.new()
 var _text := Label.new()
 
+var _keys := false
+
 func _ready() -> void:
 	var box := VBoxContainer.new()
 	box.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -27,11 +29,18 @@ func _ready() -> void:
 	for control: Control in [_button, _sign]:
 		control.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 		box.add_child(control)
+	InputHints.device().changed.connect(func() -> void:
+		if visible and _button.visible:
+			_write_button())
 	hide()
+
+func _write_button() -> void:
+	_button.text = Lang.t("Decorar a casa") + ("  (%s)" % InputHints.hint("interact") if _keys else "")
 
 ## `keys`: a tecla de interagir abre a decoração (nenhum móvel por perto).
 func show_home(keys: bool) -> void:
-	_button.text = Lang.t("Decorar a casa") + ("  (E / A)" if keys else "")
+	_keys = keys
+	_write_button()
 	_button.show()
 	_sign.hide()
 	show()

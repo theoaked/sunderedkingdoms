@@ -33,19 +33,19 @@ func _check_maps() -> void:
 	camera.make_current()
 	var Art := load("res://scripts/world/architecture.gd")
 	var ids: Array = Art.MATERIALS.slice(5)
-	check(Art.STATUES.get_size() == Vector2(8, Art.MATERIALS.size()) * 64, "Atlas dos Oito")
+	check(Art.STATUES.get_size() == Vector2(8 * 64, Art.MATERIALS.size() * 64), "Atlas dos Oito")
 	for key in ["wall_end", "gate_e", "gate_s", "merlon"]:
 		check(Art.ITEMS.has(key) and Art.Relics.texture(key) == null, "Peça da muralha trocada por objeto: " + key)
 	check(Art.PROPS.get_size() == Vector2(Art.ITEMS.size(),Art.MATERIALS.size()) * 64, "Dimensões da mobília")
-	check(Art.WALLS.get_size() == Vector2(32,15+ids.size()) * 32, "Dimensões das paredes")
-	# O recorte opaco avança sobre os pés do personagem, nunca sobre o centro.
+	check(Art.WALLS.get_size() == Vector2(32,15+2*ids.size()) * 32, "Dimensões das paredes")
+	# A parede enche a própria célula, e as quinas só cobrem a beirada.
 	var atlas: Image = Art.WALLS.get_image()
 	for style in range(5,Art.MATERIALS.size()):
-		for mask in 8:
-			var origin := Vector2i(24+mask, style+10)*32
-			check(atlas.get_pixelv(origin+Vector2i(16,16)).a==0, "Centro do piso encoberto")
-			check((atlas.get_pixelv(origin+Vector2i(16,27)).a>0)==bool(mask&1), "Face sul incorreta")
-			check((atlas.get_pixelv(origin+Vector2i(27,16)).a>0)==bool(mask&2), "Face leste incorreta")
+		for mask in 32:
+			var wall := atlas.get_region(Rect2i(Vector2i(mask, style+10)*32, Vector2i(32,32)))
+			check(wall.detect_alpha() == Image.ALPHA_NONE, "Parede furada no estilo %d, máscara %d" % [style, mask])
+		for corner in 4:
+			check(atlas.get_pixelv(Vector2i(8+corner, style+23)*32 + Vector2i(16,5)).a == 0, "Quina cobre o topo")
 	var world := (load("res://scenes/world/world_overworld.tscn") as PackedScene).instantiate()
 	root.add_child(world)
 	await process_frame
@@ -145,7 +145,6 @@ func _check_front(interior: Node, relief: Node, id: String) -> void:
 			wall = c
 			best = c.distance_to(camera_cell)
 	check(best < INF, "Sem parede de teste em "+id)
-	check(relief._front.z_index+relief.z_index > 0, "Parede atrás do jogador em "+id)
 	if shots.is_empty() or best == INF:
 		return
 	var actor := Node2D.new()

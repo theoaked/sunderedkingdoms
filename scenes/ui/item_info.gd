@@ -13,25 +13,25 @@ class_name ItemInfo
 const TOOLTIP_WIDTH := 300.0
 
 ## BBCode completo: descrição + comparação com o equipado (se equipável).
-static func bbcode(item_id: String, sell_ratio: float = 0.5) -> String:
+static func bbcode(item_id: String, sell_ratio: float = 0.5, worn_slot := "") -> String:
 	var text := ItemDB.describe(item_id, "", sell_ratio)
 	var item := ItemDB.get_item(item_id)
 	if item.get("type") == "furniture":
 		text += Lang.t("\nTamanho: [b]%s[/b]\n[color=%s]Para colocar, abra o modo de decorar dentro da sua casa.[/color]") % [HousePiece.describe(item.kind), ItemDB.COLOR_EFFECT]
-	var cmp := ItemDB.compare_bbcode(item_id, player_equipment())
+	var cmp := ItemDB.compare_bbcode(item_id, player_equipment(), worn_slot)
 	if not cmp.is_empty():
 		text += "\n[color=#7a5c34]────────────[/color]\n" + cmp
 	return text
 
 ## Control do tooltip rico.
-static func tooltip(item_id: String, sell_ratio: float = 0.5) -> Control:
+static func tooltip(item_id: String, sell_ratio: float = 0.5, worn_slot := "") -> Control:
 	var rtl := RichTextLabel.new()
 	rtl.bbcode_enabled = true
 	rtl.fit_content = true
 	rtl.scroll_active = false
 	rtl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	rtl.custom_minimum_size = Vector2(TOOLTIP_WIDTH, 0)
-	rtl.text = bbcode(item_id, sell_ratio)
+	rtl.text = bbcode(item_id, sell_ratio, worn_slot)
 	# O Godot posiciona (e mantém dentro da tela) o tooltip pelo tamanho
 	# mínimo do Control na hora de abrir; com fit_content a altura só sai
 	# depois do layout, e o tooltip vazava pra fora da tela. Mede antes.

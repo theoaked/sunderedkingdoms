@@ -87,7 +87,10 @@ func _build() -> void:
 	_hint.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_hint.custom_minimum_size = Vector2(0, 64)
 	box.add_child(_hint)
-	_close_button.text = Lang.t("Pronto (Esc / B)")
+	InputHints.bind(_close_button, _write_close)
+	InputHints.device().changed.connect(func() -> void:
+		if visible:
+			_refresh_hint())
 	_close_button.pressed.connect(close)
 	box.add_child(_close_button)
 
@@ -114,7 +117,8 @@ func open(at_city: String, item_id := "") -> void:
 	_say("")
 	_refresh()
 	if item_id.is_empty():
-		UIFocus.focus_first(_list)
+		# Sem móvel nenhum, o foco vai para o botão de fechar.
+		UIFocus.focus_first(_list if UIFocus.find_first(_list) else _panel)
 	else:
 		hold_item(item_id)
 
@@ -329,13 +333,17 @@ func _say(text: String, good := true) -> void:
 	_status.text = text
 	_status.add_theme_color_override("font_color", Color("2e6b1e") if good else Color("b0281a"))
 
+func _write_close() -> void:
+	_close_button.text = InputHints.adapt(Lang.t("Pronto (Esc / B)") if held.is_empty() else Lang.t("Desistir (Esc / B)"))
+
 func _refresh_hint() -> void:
 	_scroll.modulate.a = 1.0 if held.is_empty() else 0.45
-	_close_button.text = Lang.t("Pronto (Esc / B)") if held.is_empty() else Lang.t("Desistir (Esc / B)")
+	_write_close()
 	if held.is_empty():
 		_hint.text = Lang.t("Escolha um móvel na lista ou clique nele dentro da casa.")
 	else:
-		_hint.text = Lang.t("Setas, WASD, direcional ou mouse: mover\nE / A / clique: colocar · R / X / botão direito: girar")
+		_hint.text = InputHints.pick(Lang.t("Setas, WASD ou mouse: mover\nE / clique: colocar · R / botão direito: girar"),
+			Lang.t("Direcional: mover\nA: colocar · X: girar"))
 
 # ---------------------------------------------------------------- entrada
 

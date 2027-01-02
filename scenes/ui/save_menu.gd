@@ -272,14 +272,19 @@ func _options() -> void:
 ## Linha com − valor +: os nós se chamam less_<id>, <id> e more_<id>.
 func _stepper(title: String, id: String, action: Callable) -> void:
 	var row := _row(title)
+	var pair: Array[Button] = []
 	for step in [-1, 1]:
 		var b := _option_button(row, "−" if step < 0 else "+", action.bind(step), 50)
+		pair.append(b)
 		b.name = ("less_" if step < 0 else "more_") + id
 		_repeat_while_held(b, action.bind(step))
 		if step < 0:
 			var value := _label("", 32, GOLD, false, row)
 			value.name = id
 			value.custom_minimum_size.x = 94
+	# O valor no meio afasta os dois, e o direcional pulava para outra linha.
+	pair[0].focus_neighbor_right = pair[0].get_path_to(pair[1])
+	pair[1].focus_neighbor_left = pair[1].get_path_to(pair[0])
 
 ## Nada muda na janela até Aplicar: percorrer as opções não pisca a tela.
 func _video_options() -> void:

@@ -118,6 +118,17 @@ mapa vai de x −175..817 e y −340..320 (`origin` + `size`).
 | `snow` | `fortefrio`, `valgelo` (ruin) | `pinhal`, `nevasca`, `lareira` | — | `cripta_gelo`, `wyrm` |
 | `cataclysm` | — | — | — | `coracao`, `abismo` |
 
+### Ruas e calçadas
+
+As cinco cidades muradas usam a planta de 85 × 74 células de `scripts/world/city_paving.gd`.
+As avenidas reservam três células para a rua e uma para cada calçada. Nos vãos de duas
+células entre prédios, as calçadas se encontram e formam uma passagem de pedestres.
+
+Para reaplicar a pavimentação e ajustar os objetos na cena existente, execute
+`tools/build_overworld.gd` com `--streets-only` depois de `--`, usando o ambiente de
+teste e um save temporário. Rode `check_city_paving` e confira as artes com
+`python -B tools/build_street_art.py --check`.
+
 ### Novo assentamento (cidade, vilarejo, porto)
 
 1. Em `settlements`, acrescente (escolha uma `cell` **dentro do bioma**:

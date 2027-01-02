@@ -2,8 +2,7 @@
 de sinalização do cais.
 
 Cada modelo é montado em volume (x para leste, y para o sul, z para cima) e
-desenhado na mesma projeção das casas: o topo recua para cima e para a
-esquerda, então aparecem o tampo, a face sul e a face leste. Sem IA e sem
+desenhado na mesma vista das casas: aparecem o topo e a face sul. Sem IA e sem
 serviço externo; só numpy e Pillow.
 
   python tools/build_vehicles.py
@@ -19,13 +18,12 @@ import numpy as np
 from PIL import Image
 
 OUT = Path(__file__).resolve().parents[1] / "assets/tiles"
-FRAME = (208, 176)
-PIVOT = (112, 166)
+FRAME = (224, 176)
+PIVOT = (128, 166)
 COLS = 4
-LEAN = 0.3
 SIZE = (190, 72, 118)          # volume em pixels
 OX, OY = 40, 6                 # folga do volume para a esquerda e para o norte
-OUTLINE = (34, 22, 30, 255)
+OUTLINE = (34, 22, 15, 255)
 
 
 def ramp(*hexes):
@@ -498,7 +496,7 @@ def render(v, base, boat=False):
     soft = blur(solid.astype(np.float32), 2)
     g = np.stack(np.gradient(-soft))
     g /= np.sqrt((g * g).sum(0)) + 1e-6
-    light = np.array([-.18, .42, .89])
+    light = np.array([-.44, -.18, .89])
     lum = np.tensordot(light, g, 1)
     level = np.clip(np.round(1.0 + lum * 3.4), 0, 5)
     level = np.where(v.flat > 0, v.flat, level) + v.tone
@@ -521,9 +519,9 @@ def render(v, base, boat=False):
             shade[sy[ok], sx[ok]] = True
     for z in range(SIZE[2]):
         xs, ys = np.nonzero(solid[:, :, z])
-        px, py = xs + left - int(z * LEAN), ys + top - z
+        px, py = xs + left, ys + top - z
         ok = (px >= 0) & (px < w) & (py >= 0) & (py < h)
-        xs, ys, px, py = xs[ok], ys[ok], px[ok], py[ok]
+        assert ok.all(), "Vehicle extends beyond its frame"
         m = v.mat[xs, ys, z] - 1
         img[py, px, :3] = table[m, level[xs, ys, z]]
         img[py, px, 3] = 255

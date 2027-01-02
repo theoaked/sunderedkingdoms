@@ -36,6 +36,14 @@ def stones(base, width=16, height=8, mortar="#413d42"):
     return im
 
 
+def wrapped(draw, method, box, color):
+    # Repeat strokes crossing a boundary at the opposite edge.
+    a,b,c,d = box
+    for dx in (0, 32) if a < 0 else (0, -32) if c >= 32 else (0,):
+        for dy in (0, 32) if b < 0 else (0, -32) if d >= 32 else (0,):
+            getattr(draw, method)((a+dx,b+dy,c+dx,d+dy),color)
+
+
 def meadow(plains=False):
     colors = (["#495629","#677737","#74853d","#849044","#a5a953","#c6be67"] if plains else
               ["#233d2c","#335534","#3c6036","#466a37","#5b813e","#89a64b"])
@@ -44,8 +52,8 @@ def meadow(plains=False):
     for _ in range(105):
         x, y = rand(0,31), rand(0,31)
         c = pick(colors[1:4])
-        d.ellipse((x-2,y-1,x+2,y+1), c)
-        d.point((x+3,y), c)
+        wrapped(d, "ellipse", (x-2,y-1,x+2,y+1), c)
+        d.point(((x+3)%32,y), c)
     for _ in range(21):
         x, y = rand(1,30), rand(1,30)
         d.line((x-1,y,x+1,y), colors[0 if rand(0,3)==0 else 1])
@@ -90,6 +98,7 @@ def ground(t):
             if k in t:
                 t[k] = sediment("#976740","#ca9760")
     if "snow_0" in t:
+        t["house_roof_1"] = slate_roof()
         t["sandstone_floor"] = flags("#d5aa76","#9b6c4b")
         t["snow_path"] = flags("#8993a1","#596775",cobbles=True)
         t["ash_0"] = sediment("#5d4c52","#80666a")
@@ -104,11 +113,12 @@ def ground(t):
         t["obsidian_0"] = flags("#443653","#20172c")
         for name in ["mountain_wall","ruin_wall_0","ruin_wall_1","cracked_earth","obsidian_wall"]:
             t[name] = ImageEnhance.Brightness(t[name]).enhance(1.18)
-        lava = sediment("#dc4820","#fbaa20")
+        lava = sediment("#ae442a","#df8638")
         d = ImageDraw.Draw(lava)
         for _ in range(15):
             x,y = rand(0,29),rand(0,29)
-            d.line((x,y,x+2,y,x+3,y-1),"#ffdb5d")
+            wrapped(d,"line",(x,y,x+2,y),"#efbc64")
+            d.point(((x+3)%32,(y-1)%32),"#efbc64")
         t["lava"] = lava
     else:
         t["limestone"] = flags("#887f68","#574e41")
@@ -124,11 +134,11 @@ def ground(t):
             d = ImageDraw.Draw(im)
             for _ in range(55):
                 x,y = rand(0,31),rand(0,31)
-                d.ellipse((x-4,y-1,x+5,y+2),tone("#237d89" if shallow else "#194962",rand(-7,6)))
+                wrapped(d,"ellipse",(x-4,y-1,x+5,y+2),tone("#237d89" if shallow else "#194962",rand(-7,6)))
             for _ in range(11):
                 x,y = rand(1,30),rand(1,30)
-                d.line((x,y,x+rand(1,4),y),pick(["#64c1bc","#3ca3a6"] if shallow else ["#276782","#225673"]))
-                d.point((x-2,y+1),"#42a09f" if shallow else "#23687a")
+                wrapped(d,"line",(x,y,x+rand(1,4),y),pick(["#64c1bc","#3ca3a6"] if shallow else ["#276782","#225673"]))
+                d.point(((x-2)%32,y+1),"#42a09f" if shallow else "#23687a")
             t[key] = im
 
 
@@ -167,13 +177,13 @@ def sediment(base, fleck, dunes=False, snow=False):
     d = ImageDraw.Draw(im)
     for _ in range(95):
         x,y = rand(0,31),rand(0,31)
-        d.ellipse((x-3,y-1,x+rand(1,5),y+2),tone(base,rand(-6,6)))
+        wrapped(d,"ellipse",(x-3,y-1,x+rand(1,5),y+2),tone(base,rand(-6,6)))
     for _ in range(7 if dunes or snow else 3):
         x,y = rand(1,20),rand(3,29)
         for i in range(rand(5,12)):
             h = y+round(1.2*math.sin(i*.36))
-            d.point((x+i,h),tone(base,rand(10,16)))
-            d.point((x+i,h+1),tone(base,-10))
+            d.point(((x+i)%32,h%32),tone(base,rand(10,16)))
+            d.point(((x+i)%32,(h+1)%32),tone(base,-10))
     for _ in range(18):
         x,y = rand(1,29),rand(1,29)
         d.point((x,y),pick([fleck,tone(base,-12),tone(base,12)]))
@@ -201,6 +211,22 @@ def daylight():
         level = round((a*.17+b*.11+c*.08-46)/5)*5
         return (255,218,132,level) if level>0 else (13,18,43,-level)
     im.putdata([shade(*v) for v in zip(*(f.tobytes() for f in fields))])
+    return im
+
+
+def slate_roof():
+    im = Image.new("RGBA", (32,32), "#373137")
+    d = ImageDraw.Draw(im)
+    for row in range(4):
+        y = row*8
+        for col in range(4):
+            x = col*8 - (row%2)*4
+            shade = tone("#605763", ((col+row*3)%5-2)*3)
+            for start in (x, x+32):
+                d.rectangle((start,y,start+6,y+5),shade)
+                d.line((start+1,y+6,start+5,y+6),"#49404b")
+                d.line((start,y,start+5,y),"#837784")
+                d.line((start,y+1,start,y+4),"#706771")
     return im
 
 
@@ -347,69 +373,85 @@ def architecture(row):
     yield im
 
 
-def tree(pine, snow=False):
-    im,d = panel()
-    bark = ["#281d26","#57352b","#965738","#d18a4b"]
-    for x in [19,25,33,43]:
-        d.line((29,30,x,rand(41,45)),bark[0],4)
-        d.line((29,30,x,42),bark[2],2)
-    d.polygon([(24,19),(35,22),(34,40),(38,43),(23,43),(26,39)],bark[0])
-    for x in range(25,34):
-        d.line((x,20,x+1,rand(38,42)),pick(bark[1:3]) if x<30 else bark[1])
-    d.line((26,30,27,39),bark[3])
-    if pine:
-        colors = ["#142631","#1a3939","#245344","#337055","#5d925b","#96bd66"]
-        if snow:
-            colors = ["#172839","#274256","#447085","#78a2b4","#badbe4","#ebffff"]
-        for tier in range(4):
-            y,w = 37-tier*8, 21-tier*5
-            for k in range(4):
-                outline = []
-                for dx in range(-w,w+1):
-                    h = y-k*2-abs(dx)*5//w-abs((dx+3)%7-3)//2
-                    outline.append((28+dx,h))
-                d.polygon([(28,y-14),*outline],colors[k])
-                d.polygon([(28,y-14),*outline[:w+2]],colors[k+1])
-            for dx in range(-w+1,w,3):
-                h = y-abs(dx)*5//w-rand(4,7)
-                d.line((28+dx,h,28+dx-dx//4,h-2),colors[5 if dx<0 else 3])
-                d.point((28+dx,h+1),colors[4 if dx<0 else 2])
+def tree(kind, seed):
+    from build_quest_props import volume
+    from voxel_art import ramp
+    v = volume()
+    r = Random(277 + seed)
+    v.ramps["leaf"] = ramp(["#496a35", "#305842", "#557536", "#325b48",
+                            "#91aeb5", "#83a4b5", "#64843e", "#765642"][seed])
+    v.cyl(20, 18, 0, 23, 3.8, "bark", 0, r1=1.5)
+    for dx,dy in [(1,0),(-1,0),(0,1),(0,-1)]:
+        for i in range(7):
+            v.ball(20+dx*i,18+dy*i,2,2,2,3-i*.35,"bark")
+    if kind in ("pine", "snow"):
+        for i in range(4):
+            z = 13+i*7
+            radius = 14-i*3
+            v.cyl(20,18,z,z+9,radius,"leaf",-1,r1=1)
+            for j in range(26):
+                a = math.tau*j/26
+                x,y = 20+math.cos(a)*(radius-2),18+math.sin(a)*(radius-2)
+                v.ball(x,y,z+r.randint(-2,1),2,2,2,"leaf",r.randint(-1,2))
+                for t in range(5):
+                    v.ball(x+(20-x)*t/10,y+(18-y)*t/10,z+t,1.6,1.6,1.3,"leaf",r.randint(-1,2))
+                if kind == "snow":
+                    v.ball(x,y,z+2,2,2,1,"white",r.randint(0,2))
+    elif kind in ("palm", "dead"):
+        for j in range(8):
+            a = math.tau*j/8
+            for i in range(14):
+                z = 25 + round(5*math.sin(i/4)) if kind=="palm" else 13+i+j%4
+                x,y = 20+round(i*math.cos(a)),18+round(i*math.sin(a))
+                w = 1 if kind=="dead" else 1+int(2*math.sin(i/5))
+                v.ball(x,y,z,w,w,1.3,"leaf",r.randint(-1,1))
+                if kind=="dead" and i>8:
+                    v.ball(x,y,z+(i-8)//3,1,1,1,"bark")
     else:
-        colors = ["#12292a","#1b3c32","#255535","#39733c","#57943c","#80ae43","#b7cc57"]
-        for x,y,r in [(16,26,10),(38,26,12),(28,30,10),(44,19,9),(11,18,9),(24,20,13),(35,13,11),(20,11,10)]:
-            d.ellipse((x-r,y-r,x+r,y+r),colors[0])
-            for _ in range(105):
-                dx,dy = rand(-r,r),rand(-r,r)
-                if dx*dx+dy*dy>r*r:
+        for dx,dy,z in [(9,3,22),(-9,4,21),(0,-9,23),(0,9,22),(0,0,30)]:
+            v.ball(20+dx,18+dy,z,10,10,8,"leaf")
+            for i in range(70):
+                a,b = r.randint(-9,9),r.randint(-9,9)
+                if a*a+b*b>81:
                     continue
-                c = max(1,min(5, int(3-(dx+dy)*1.8/r)+rand(-1,0)))
-                a,b = x+dx,y+dy
-                d.ellipse((a-2,b-1,a+2,b+2),colors[c])
-                d.line((a-1,b-1,a,b-1),colors[c+1])
-                d.point((a+2,b+1),colors[c-1])
-    return im
+                h = round(math.sqrt(81-a*a-b*b))
+                v.ball(20+dx+a,18+dy+b,z+h,2,2,2,"leaf",r.randint(-2,1))
+    im, x, y = v.render(shadow=False)
+    frame = Image.new("RGBA",(64,64))
+    pos = (x+12, y+31)
+    assert min(pos)>=0 and pos[0]+im.width<=64 and pos[1]+im.height<=64, (kind,pos,im.size)
+    frame.paste(im,pos)
+    return frame
 
 
 def fountain():
+    from build_quest_props import volume
+    from world_stone import fountain as basin
+    v = volume()
+    basin(v, compact=True)
+    sprite,x,y = v.render()
+    result,_ = panel()
+    assert 0<=22+x<=64-sprite.width and 0<=19+y<=64-sprite.height
+    result.paste(sprite,(22+x,19+y))
+    return result
+
+
+def tree_ground(seed):
+    # The trunk is centered at (32,32) in the ground overlay.
+    r = Random(seed)
     im,d = panel()
-    def basin(x,y,w,h):
-        for j,c in [(5,"#252435"),(4,"#494459"),(2,"#787684"),(0,"#ded0ae")]:
-            d.ellipse((x-w,y-h+j,x+w,y+h+j),c)
-        d.ellipse((x-w+3,y-h+2,x+w-3,y+h-2),"#424759")
-        d.ellipse((x-w+4,y-h+4,x+w-4,y+h-2),"#21899b")
-        d.arc((x-w+6,y-h+4,x+w-6,y+h-3),0,165,"#85ece4")
-    basin(32,33,24,11)
-    d.rectangle((27,18,37,34),"#484558")
-    d.rectangle((28,18,33,34),"#a8a399")
-    d.line((29,18,29,33),"#eee1c1")
-    basin(30,18,13,7)
-    for x in [19,24,36,40]:
-        d.line((x,22,x+1,34),"#5399af",2)
-        d.line((x,23,x,30),"#a7f4ff")
-        d.arc((x-4,31,x+5,35),10,190,"#d4ffff")
-    for dx in [-9,-4,4,9]:
-        for t in range(16):
-            d.point((30+dx*t//16,16-int(math.sin(math.pi*t/16)*(14-abs(dx)//2))),"#adfaff")
+    for y in range(18,47):
+        for x in range(18,47):
+            dist = max(abs(x-32),abs(y-32)) + r.randrange(3)
+            if dist>14:
+                continue
+            colors = ("#433427","#645035","#806039","#795535") if dist<10 else ("#46542b","#52622e","#697739","#7d803c")
+            d.point((x,y),r.choice(colors))
+    for i in range(24):
+        x,y = r.randrange(20,44),r.randrange(21,45)
+        if max(abs(x-32),abs(y-32))>8:
+            d.line((x,y,x+1,y-2),"#90914c")
+            d.point((x-1,y),"#303c21")
     return im
 
 
@@ -670,15 +712,18 @@ def compass():
 
 
 def banner():
+    from build_courts import insignia
     im,d = panel()
-    d.polygon([(23,15),(42,15),(42,42),(33,49),(23,42)],"#301a29")
-    d.polygon([(24,16),(40,16),(40,40),(32,46),(24,40)],"#9d2d29","#e4b457")
-    d.line((26,16,26,40),"#c4452c")
-    d.line((38,16,38,40),"#711d2c",2)
-    d.polygon([(32,21),(36,30),(32,37),(28,30)],"#ffe491")
-    d.polygon([(32,26),(34,30),(32,33),(30,30)],"#7a3323")
-    d.rectangle((20,14,44,17),"#43272a")
-    d.line((20,14,44,14),"#f5c574")
+    for t in range(23):
+        x,y=8+t,14+t
+        w=max(1,12-max(0,t-16)*2)
+        d.line((x+12-w,y,x+12+w,y),"#351e18")
+        d.line((x+13-w,y,x+11+w,y),"#963b31")
+        if w>=4:
+            for a in (-w+2,w-2):
+                d.point((x+12+a,y),"#d9aa65")
+    d.rectangle((6,12,34,14),"#ba8f51","#311e14")
+    insignia(d,30,24,2,"#c69341")
     return im
 
 
@@ -696,6 +741,7 @@ def chimney():
 
 
 def main():
+    rng.seed(483)
     layout = {name: (x,y) for y,row in enumerate(world.LAYOUT) for x,name in enumerate(row)}
     biome_layout = json.loads(Path(biomes.LAYOUT_JSON).read_text(encoding="utf8"))["tiles"]
     for source, coords, rows in [(world, layout, 6), (biomes, biome_layout, 9)]:
@@ -703,8 +749,15 @@ def main():
         ground(tiles)
         for name, tile in tiles.items():
             if name != "chest" and tile.getextrema()[3][0] == 0:
-                tile = ImageEnhance.Color(tile).enhance(1.12)
-                tiles[name] = ImageEnhance.Brightness(tile).enhance(1.17)
+                tile = ImageEnhance.Color(tile).enhance(.87)
+                tiles[name] = ImageEnhance.Brightness(tile).enhance(1.05)
+        if source is world:
+            # Small fallbacks for maps using the original 32 px TileSet.
+            from world_stone import statue
+            for key, model in (("fountain",fountain()),("statue",statue(3,0))):
+                tiles[key] = Image.new("RGBA",(32,32))
+                model.thumbnail((32,32),Image.Resampling.NEAREST)
+                tiles[key].paste(model,((32-model.width)//2,32-model.height))
         sheet = Image.new("RGBA", (256, rows*32))
         for key, (x,y,*_) in coords.items():
             sheet.paste(tiles[key], (32*x,32*y))
@@ -714,8 +767,11 @@ def main():
     for row in range(6):
         for i, spr in enumerate(architecture(row)):
             atlas.paste(spr,(i*64+(16 if i==5 else 0),row*64+(16 if i==5 else 0)))
-    for i,spr in enumerate([tree(False),tree(True),tree(False),tree(True),tree(True,True),tree(True,True),fountain()]):
-        atlas.paste(spr,(64*i,384))
+    for i, kind in enumerate(["oak","pine","oak","pine","snow","snow","palm","dead"]):
+        atlas.paste(tree(kind,i), (64*(i%6),384 if i<6 else 704))
+    atlas.paste(fountain(),(384,384))
+    for i in range(3):
+        atlas.paste(tree_ground(i),((2+i)*64,704))
     # Sombras projetadas e sombra de contato
     for i in range(4):
         im,d = panel()
@@ -723,7 +779,14 @@ def main():
             d.rectangle((25,25,56,56),(21,12,34,86))
             d.rectangle((25,25,47,47),(21,12,34,112))
         else:
-            w = [0,21,14,10][i]
+            if i in (1,2):
+                # Branches cast a short shadow SE. Keep contact under the roots.
+                w = 16 if i==1 else 12
+                d.ellipse((40-w,29,40+w,48),(24,18,14,78))
+                d.ellipse((24,26,43,40),(23,15,11,128))
+                atlas.paste(im,(64*i,448))
+                continue
+            w = 10
             d.ellipse((38-w,43-w//2,38+w,43+w//2),(14,12,30,89))
             d.ellipse((32-w//2,38,32+w//2,46),(14,12,30,127))
         atlas.paste(im,(64*i,448))

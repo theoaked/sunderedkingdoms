@@ -135,7 +135,7 @@
 	"Quero esquecer meus talentos ({reset_cost} ouro).": "I want to forget my talents ({reset_cost} gold).",
 	"Quero ver seus itens arcanos.": "Show me your arcane items.",
 	"Como funcionam os talentos?": "How do talents work?",
-	"A cada nível que você sobe, ganha dois pontos de talento. Gaste-os nas árvores (tecla P, ou Start no controle): as camadas mais fundas de uma árvore só abrem depois que você investe nela.": "With every level you gain, you earn two talent points. Spend them in the trees (P key, or Start on a controller): the deeper tiers of a tree only open once you've invested in it.",
+	"A cada nível que você sobe, ganha dois pontos de talento. Gaste-os nas árvores (aperte {key:toggle_perks}): as camadas mais fundas de uma árvore só abrem depois que você investe nela.": "With every level you gain, you earn two talent points. Spend them in the trees (press {key:toggle_perks}): the deeper tiers of a tree only open once you've invested in it.",
 	"Talentos ativos ensinam técnicas e magias novas; os passivos fortalecem o corpo e a mente.": "Active talents teach new techniques and spells; passive ones strengthen body and mind.",
 	"Se escolher mal, volte aqui: por um punhado de ouro eu faço você esquecer tudo e devolvo seus pontos.": "If you choose badly, come back here: for a handful of gold I'll make you forget everything and return your points.",
 	"Esquecer custa {reset_cost} moedas de ouro. Todos os seus talentos serão apagados e os pontos devolvidos.": "Forgetting costs {reset_cost} gold coins. All your talents will be erased and the points returned.",

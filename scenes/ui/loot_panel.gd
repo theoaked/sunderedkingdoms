@@ -34,6 +34,7 @@ func _ready() -> void:
 	EventBus.loot_requested.connect(open)
 	take_all_button.pressed.connect(_on_take_all)
 	close_button.pressed.connect(close)
+	InputHints.bind(close_button, func() -> void: close_button.text = InputHints.adapt(Lang.t("Fechar (Esc)")))
 
 func is_open() -> bool:
 	return visible

@@ -24,6 +24,22 @@ Toda a arte de personagem é própria, gerada no PixelLab e montada por
   escudo tem **duas camadas** (frente z 40, `_back` z −1).
 - `data/appearance.json` — quem usa quais sheets (`"native": true`).
 
+### NPCs com o corpo do jogador
+
+`CharacterVisual` consulta `npc_outfit.gd` ao resolver a aparência. Em `data/npc_outfits.json`,
+`looks` liga cada aparência à ficha padrão. `variants` diferencia atores que usam o mesmo visual de origem
+por `aparência/npc_id` ou `aparência/@quest_id`. A ficha em `outfits` escolhe cores, cabelo, roupa e itens.
+Os nomes traduzidos não participam da escolha. A escala vem da entrada original.
+
+O corpo, os equipamentos e os punhos usam as animações do jogador. O shader `npc_dye` aplica as cores por peça.
+O atlas de acessórios tem duas faixas por ficha, cada uma com quatro direções em células de 24 px.
+`poses.json` guarda os deslocamentos do cabelo e do cinto em cada quadro. O visual mantém a montagem
+sob demanda e só atualiza os sprites quando muda a pose. O retrato de reputação usa a mesma montagem em repouso.
+
+Sem ficha, a aparência usa a folha antiga `assets/chars/pl_npc_*` (também em três inimigos: `final_escudo_palacio`,
+`final_guarda_palacio` e `tesoureiro_odres`). Os interlocutores com aparência de criatura usam a base do jogador com
+máscaras e acessórios.
+
 ### Correções por código (`tools/fix_sheets_v6.py`)
 
 Retoques em sheets e ícones PixelLab **sem gerar nada**: lobo reduzido
@@ -99,7 +115,7 @@ importar.
 
 1. **Base**: `layers` da entrada (classe, NPC ou mob). No player:
    `plb_base`, `plb_pants`, `plb_boots`.
-2. **Slots** (só player), na ordem `armor`, `helmet`, `shield`, `weapon`:
+2. **Slots** do jogador e dos NPCs, na ordem de `EQUIP_ORDER`:
    `LpcAppearance.native_slot_layers(item_id, slot, slot_defaults)` →
    o `pl` do item equipado; se o slot estiver vazio ou o item não tiver
    `pl`, `slot_defaults[slot]` da classe (`armor` → `plb_tunic`, `helmet`
@@ -270,6 +286,43 @@ Arquivo ausente → `null` → quem chama mantém o placeholder. Filtro Nearest
   muda por onde player e mobs andam, sem outro passo.
 
 Passo a passo: [Mundo e mapas](../conteudo/mundo.md).
+
+## Ordem de desenho do cenário
+
+Tudo em `scripts/world/depth_order.gd`, no mundo aberto e nas masmorras. A altura sobe na vertical, como se a câmera
+estivesse ao sul, então o que está ao norte é desenhado antes.
+
+| Passo | Regra | Onde |
+|---|---|---|
+| 1 | Chão por `z_index`: tiles, piso e tapetes, marcas e avisos. Sempre negativo | `_floor` (relevo), `_base` (masmorra) |
+| 2 | De pé, z 0: fileira de cima para baixo | `Depth.sort_y`, ordenação por Y do Godot |
+| 3 | Na fileira: coluna da esquerda para a direita | `Depth.key` dentro do trecho; 1/512 px por coluna entre nós |
+| 4 | Na célula: parede, o que pende dela (+0,1), objeto | `Depth.Layer` |
+
+- **Trecho** (`Depth.runs`): colunas vizinhas da mesma fileira viram um nó. Nos vãos entram os nós que não são do relevo:
+  móvel do jogador, objeto de missão, baú, chama, veículo. Todos usam `sort_y` da célula e descontam a diferença no desenho.
+- **Criatura** ordena pelo centro da célula (16) e o cenário pelo pé (30). Na mesma fileira o cenário vem depois. Se a arma
+  ou o corpo largo de uma criatura passar para a célula a oeste, o objeto de lá cobre essa ponta.
+- **Móvel de duas fileiras** sai em duas faixas (`FurnitureArt.band`), uma em cada fileira.
+- **Parede** não sai da própria célula. Na casa são 10 px de topo e 22 de frente (`BEAM` em
+  `tools/build_houses.py`); na muralha, na masmorra e no penhasco,
+  12 e 20. A lateral mostra só o topo, no meio da célula. Por isso a parede sul não encobre móvel nenhum, e a checagem
+  cobra zero casos.
+- **Masmorra e penhasco** (`Architecture.draw_mass`): a célula escolhe o desenho pelos quatro vizinhos, e os cantos de
+  dentro entram por cima.
+- **Porta** (`OverworldRelief.entrances`): cada entrada guarda a célula em que se pisa (`tile`), a largura, a direção para
+  fora (`normal`), a área da construção (`rect`) e a mudança de andar (`floor_delta`, hoje sempre 0). O vão pintado
+  na arte é a própria célula, com a soleira e os lampiões, e o personagem nunca sai do lugar na travessia. Não há viga
+  por cima, porque as paredes são cortadas. Na parede lateral, vista só de topo, quem mostra a passagem é o degrau, o
+  tapete e a folha aberta (`side_door` em `tools/build_houses.py`).
+- **Templo**: tapete, altar e medalhões ficam no eixo das células 5 e 6, e o tapete tem exatamente dois tiles. A arte sai
+  de `tools/build_temples.py`, a partir de `assets/tiles/src_sacred/temples/`. Não edite `sacred/<cidade>.png` à mão.
+- **Dentro de casa** vale pela área lógica da construção (`Riding.indoors`). Não há telhado para esconder.
+- **Âncora**: a base opaca termina no canto sudeste da célula. O recorte tem margem para sombra, então o deslocamento vem
+  dos metadados de cada peça, e não do tamanho da imagem.
+- **Clique e colisão** usam só a célula da base (`Grid.world_to_cell`). A parte alta da arte não recebe clique.
+
+Checagem: `tools/check_draw_order.gd`.
 
 ## Efeitos visuais
 

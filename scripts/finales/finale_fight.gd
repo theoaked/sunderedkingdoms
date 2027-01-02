@@ -57,6 +57,8 @@ func setup(at: Vector2i, info: Dictionary, room: Rect2i, enemy: Node2D) -> void:
 
 func _ready() -> void:
 	add_to_group("finale_fight")
+	# As peças da luta ordenam uma a uma com quem está na arena.
+	y_sort_enabled = true
 	# O piso das masmorras é pintado em -1 e cobriria os avisos; no mundo
 	# aberto, com células negativas, 0 ficaria por cima das pessoas.
 	_marks.z_index = 0 if arena.position.y >= 0 else -1

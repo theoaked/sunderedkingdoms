@@ -82,6 +82,8 @@ func _ready() -> void:
 		var architecture := preload("res://scripts/world/architecture.gd")
 		var ground := get_ground()
 		if ground and ground.has_node("../Objects") and architecture.MATERIALS.has(FinaleMap.material(map_id)):
+			# Mesma ordenação do mundo aberto (ver depth_order.gd).
+			y_sort_enabled = true
 			var relief := architecture.new()
 			relief.name = "DungeonRelief"
 			add_child(relief)

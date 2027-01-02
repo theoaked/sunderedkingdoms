@@ -5,6 +5,13 @@ asset novo.
 
 > **Economia**: resolva primeiro por código. Gere no PixelLab só o que o código não resolver.
 
+## Arte do cenário
+
+Para desenhar terrenos, edifícios, móveis, vegetação, veículos e objetos do mapa, siga o
+[Guia de arte do mundo](../../arte-mundo/README.md). Ele mostra como desenhar a altura,
+escolher a paleta da cidade e posicionar a base do desenho. A seção de
+[reconstrução](../../arte-mundo/README.md#reconstrução) reúne os comandos que preservam a arte de personagens e ícones.
+
 ## Aparência dos personagens (PixelLab)
 
 **Toda a arte de personagem é própria**, gerada no
@@ -28,7 +35,7 @@ Dois tipos de sheet:
 | `plb_pants`, `plb_boots` | calça e botas, sempre por baixo (`layers` da classe) | idem |
 | `plb_tunic`, `plb_hair` | roupa padrão do slot vazio (`slot_defaults`: armadura → túnica, elmo → cabelo) | idem |
 | `plb_<item_id>` | uma camada por item equipável (armaduras e elmos do PixelLab; armas e escudos desenhados em código) | idem |
-| `pl_npc_<npc_id>` | NPC inteiro numa sheet (só `walk`) | `build_pixellab.py <zip> <id>` |
+| `pl_npc_<npc_id>` | folha antiga de reserva (só `walk`) | `build_pixellab.py <zip> <id>` |
 | `pl_mob_<mob_id>` | mob/chefe inteiro numa sheet | idem |
 
 Exemplos no `data/appearance.json`:
@@ -341,7 +348,15 @@ animações.
 > apaga o risco acima da cabeça no tiro para o norte do `plb_base`
 > (`fix_bare_shoot_north`). Nada disso gasta geração.
 
-### Mob ou NPC novo (PixelLab)
+### Traje de NPC
+
+Cadastre o ID de aparência e sua escala em `data/appearance.json` ou na respectiva frente.
+Em `data/npc_outfits.json`, associe o ID em `looks` a uma ficha existente ou copie uma ficha em
+`outfits` com um novo número. Use `variants` para individualizar um papel da história ou de uma missão.
+Rode `python -B tools/build_npc_outfits.py` e reimporte no Godot. A composição e a ordem das peças
+estão em [Visual](../arquitetura/visual.md#npcs-com-o-corpo-do-jogador).
+
+### Mob ou folha antiga de NPC (PixelLab)
 
 Exemplo: mob `ghoul`. Custo ≈ 5–15 gerações (**≈ 10–12
 por mob** — ver os custos reais logo abaixo).
@@ -371,7 +386,7 @@ por mob** — ver os custos reais logo abaixo).
    ```powershell
    python tools/build_pixellab.py ghoul.zip pl_mob_ghoul
    ```
-   (NPC: `pl_npc_<npc_id>`.) Cria `assets/chars/pl_mob_ghoul.png` e `.json`.
+   Cria `assets/chars/pl_mob_ghoul.png` e `.json`. NPC usa `pl_npc_<npc_id>`.
 5. Em `data/appearance.json` → `mobs` (ou `npcs`):
    ```json
    "ghoul": {"native": true, "layers": ["pl_mob_ghoul"]}
@@ -650,12 +665,13 @@ novo no PixelLab, veja a [receita (c)](#ícone-novo-3232).)
 | Chefes recoloridos | `python tools/build_bosses_v7.py <id> --no-data` |
 | Lendários | `python tools/build_legendaries.py` |
 | Montarias | `python tools/build_mounts.py` |
-| Atlas do mapa e dos biomas | `build_tiles_v6.py`, `build_biome_tiles.py` e, sempre no fim, `build_relief.py` |
-| Casas, palácios, templos | `build_houses.py`, `build_architecture.py`, `build_courts.py` |
-| Móveis | `python tools/build_furniture.py` |
+| Terrenos, biomas, transições e árvores | `python -B tools/build_relief.py` |
+| Casas, arquitetura e cortes | `build_houses.py`, `build_architecture.py`, `build_courts.py --world-only` |
+| Móveis do cenário | `python -B tools/build_furniture.py --world-only`. Sem a opção, também gera dados de itens e ícones. |
 | Carroças e barcos | `python tools/build_vehicles.py` |
-| Objetos de missão | `python tools/build_quest_props.py` e `build_quest_props_<frente>.py` |
-| NPCs por cor | `build_npcs_v7.py`, `build_regional_npcs.py`, `build_inn_npcs.py`, `build_chars_<frente>.py` |
+| Objetos de missão, relíquias, acessórios de templo e jangada | `python -B tools/build_world_props.py` |
+| Trajes de NPCs | `python -B tools/build_npc_outfits.py` |
+| Folhas antigas por cor | `build_npcs_v7.py`, `build_regional_npcs.py`, `build_inn_npcs.py`, `build_chars_<frente>.py` |
 | Ícones por código | `build_icons_v8.py`, `_v9_t1`, `_v9_t2`, `_v14`, `build_specialization_icons.py`, `build_ring_icons.py`, `build_elixir_icons.py`, `build_invisibility_icons.py`, `build_clock_icons.py`, `build_map_icons.py` |
 | Áreas no chão | `python tools/build_area_art.py` |
 | Formas do Druida | `python tools/build_druid_forms.py` |

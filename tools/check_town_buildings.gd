@@ -242,7 +242,8 @@ func _check_lights() -> void:
 		var r: Array = _data.inns[city].rect
 		var area := Rect2i(int(r[0]), int(r[1]), int(r[2]), int(r[3]))
 		var lights: Array = relief.light_points(area)
-		_check(lights.size() >= 8 and lights.size() <= 30, "%s: %d luzes na estalagem" % [city, lights.size()])
+		# Só a fachada sul aparece: a parede leste não tem janela acesa.
+		_check(lights.size() >= 7 and lights.size() <= 30, "%s: %d luzes na estalagem" % [city, lights.size()])
 		for l: Dictionary in lights:
 			_check(area.has_point(_grid.world_to_cell(l.pos)) and l.radius > 0.0 and l.color is Color, "%s: luz %s" % [city, l])
 

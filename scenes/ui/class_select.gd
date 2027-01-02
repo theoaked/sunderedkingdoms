@@ -206,7 +206,7 @@ func _build() -> void:
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	banner.add_child(title)
 	var back := Button.new()
-	back.text = Lang.t("Voltar (Esc / B)")
+	InputHints.bind(back, func() -> void: back.text = InputHints.adapt(Lang.t("Voltar (Esc / B)")))
 	back.position = Vector2(20, 18)
 	back.pressed.connect(_back_to_title)
 	add_child(back)

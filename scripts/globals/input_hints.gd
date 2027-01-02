@@ -1,7 +1,7 @@
 class_name InputHints
-## v10: texto curto dos botões de uma ação do Input Map (teclado/mouse e
-## controle), lido do projeto — se o mapa mudar, as dicas acompanham.
-## Ex.: `InputHints.hint("cast_3")` → "3 · LT".
+## Texto curto do botão de uma ação do Input Map, lido do projeto (se o mapa
+## mudar, as dicas acompanham). Mostra só o do que o jogador está usando
+## (InputDevice): `InputHints.hint("cast_3")` → "3" ou "LT".
 
 const PAD_NAMES := {
 	JOY_BUTTON_A: "A", JOY_BUTTON_B: "B", JOY_BUTTON_X: "X", JOY_BUTTON_Y: "Y",
@@ -57,15 +57,55 @@ static func fill(text: String) -> String:
 		var action := text.substr(at + 5, end - at - 5)
 		var shown := hint(action)
 		if action == "move":
-			shown = Lang.t("%s · analógico esquerdo") % "".join(["move_up", "move_left", "move_down", "move_right"].map(key))
+			shown = pick("".join(["move_up", "move_left", "move_down", "move_right"].map(key)), Lang.t("analógico esquerdo"))
 		text = text.substr(0, at) + shown + text.substr(end + 1)
 		at = text.find("{key:", at + shown.length())
 	return text
 
-## "tecla · controle" (o que existir).
+## Botão da ação no dispositivo em uso; o outro, se ela só existir nele.
 static func hint(action: String) -> String:
-	var parts: Array[String] = []
-	for s in [key(action), pad(action)]:
-		if not String(s).is_empty():
-			parts.append(String(s))
-	return " · ".join(parts)
+	var keys := key(action)
+	var button := pad(action)
+	var shown := pick(keys, button)
+	return shown if not shown.is_empty() else pick(button, keys)
+
+## O autoload InputDevice, sem citar o nome: as checagens compilam este script
+## antes de o motor registrar os autoloads.
+static func device() -> Node:
+	return (Engine.get_main_loop() as SceneTree).root.get_node("InputDevice")
+
+static func using_pad() -> bool:
+	return device().pad
+
+static func pick(keys: String, button: String) -> String:
+	return button if InputHints.using_pad() else keys
+
+## Textos fixos que citam os dois ("Fechar (Esc / B)", "E para sair"): deixa só
+## o botão em uso. Recebe o texto já traduzido.
+static func adapt(text: String) -> String:
+	var act := hint("interact")
+	var cancel := pick("Esc", "B")
+	for pair: Array in [["P / Esc", pick("P / Esc", "B")], ["E / A", act], ["Esc / B", cancel],
+			["B / Esc", cancel], ["B/Esc", cancel], ["(Esc)", "(%s)" % cancel], ["(E)", "(%s)" % act],
+			["Y / F", pick("F", "Y")], ["R / R3", pick("R", "R3")]]:
+		text = text.replace(pair[0], pair[1])
+	if text.begins_with("E ") or text.begins_with("E:"):
+		text = act + text.substr(1)
+	return text
+
+## Escreve agora e de novo a cada troca de dispositivo, enquanto `node` existir.
+static func bind(node: Node, update: Callable) -> void:
+	node.add_child(Watch.new(update), false, Node.INTERNAL_MODE_BACK)
+	update.call()
+
+class Watch extends Node:
+	var _update: Callable
+
+	func _init(update: Callable) -> void:
+		_update = update
+
+	func _ready() -> void:
+		InputHints.device().changed.connect(_run)
+
+	func _run() -> void:
+		_update.call()

@@ -54,6 +54,8 @@ const ROW_LEFT := 1
 const ROW_DOWN := 2
 const ROW_RIGHT := 3
 const HandRig := preload("res://scripts/visual/held_pose.gd")
+const NpcOutfit := preload("res://scripts/visual/npc_outfit.gd")
+var _outfit: NpcOutfit
 var _hands: HandRig
 
 ## Quadros por segundo de cada animação.
@@ -146,6 +148,12 @@ func _ready() -> void:
 		"npc":
 			var npc_id := String(p.get_meta("appearance_id", p.get("npc_id")))
 			var e := LpcAppearance.entry("npcs", npc_id)
+			var actor := String(p.get_meta("outfit_actor", p.get("npc_id") if p is NPC else ""))
+			var key := NpcOutfit.lookup(npc_id, actor)
+			if not key.is_empty():
+				_outfit = NpcOutfit.new(key)
+				e = _outfit.entry(float(e.get("scale", 1.0)))
+				_equipped = _outfit.equipment()
 			if e.is_empty():
 				_setup_static(SpriteLookup.for_npc(npc_id), false, 0.9)
 			elif p.get_meta("resident", "") == "event" or not p is NPC:
@@ -394,6 +402,8 @@ func visual_top() -> float:
 		return NAN
 	if is_nan(_content_top):
 		_content_top = 0.0
+		if _outfit:
+			_content_top = 26.0 # pluma mais alta no alto da passada
 		for l: Dictionary in _layers:
 			_content_top = maxf(_content_top, LpcAppearance.content_top(l, "walk"))
 	return position.y + _rig.position.y - _content_top * _rig.scale.y + (_ride.lift() if _ride else 0.0)
@@ -490,8 +500,11 @@ func _rebuild() -> void:
 		s.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 		s.region_enabled = true
 		s.centered = true
-		s.material = LpcAppearance.palette_material(String(l["part"]), appearance)
-		if kind == "npc" and s.material == null:
+		if _outfit:
+			s.material = _outfit.material(l.part)
+		else:
+			s.material = LpcAppearance.palette_material(String(l["part"]), appearance)
+		if kind == "npc" and not _outfit and s.material == null:
 			s.material = preload("res://assets/shaders/npc_light.tres")
 		_rig.add_child(s)
 		var layer := {"sprite": s, "anims": l["anims"], "part": l["part"], "texture": l["texture"], "tex": s.texture}
@@ -501,9 +514,10 @@ func _rebuild() -> void:
 		if alt_tex.has(String(l["texture"])):
 			layer["alt"] = load(alt_tex[String(l["texture"])])
 		_layers.append(layer)
+	var draw_order := _outfit.attach(_rig, _layers) if _outfit else _layers
 	if not held.is_empty() and _base_layers.has("plb_base"):
 		var gloves := LpcAppearance.native_slot_layers(String(_equipped.get("gloves", "")), "gloves", {})
-		_hands = HandRig.new(_rig, _layers, gloves)
+		_hands = HandRig.new(_rig, draw_order, gloves)
 	_has_lpc = true
 	_rig.scale = Vector2(lpc_scale, lpc_scale)
 	_rig_origin = Vector2(0, roundf(_foot_y - foot * lpc_scale))
@@ -785,14 +799,12 @@ func _process(delta: float) -> void:
 		_npc_look(delta)
 	if _has_lpc:
 		if kind == "player" and not _dead and p.is_in_group("player"):
-			var relief := get_tree().get_first_node_in_group("overworld_relief")
-			var offset: Vector2 = relief.doorway_offset(p.global_position) if relief else Vector2.ZERO
-			_rig.position = _rig_origin + offset
+			_rig.position = _rig_origin
 			if _reach_left > 0:
 				_reach_left = maxf(0, _reach_left - delta) if not _moving and _action.is_empty() and not _ride else 0.0
 				_rig.position += _reach * sin(PI * _reach_left / .32)
 			if _ride:
-				_ride.position = offset
+				_ride.position = Vector2.ZERO
 		if _link > 0:
 			_tick_link(delta)
 		elif _evade_dir.is_zero_approx() or not _action.is_empty():
@@ -860,6 +872,8 @@ func _frame_count(anim: String) -> int:
 ## usa a pose parada do walk na mesma direção (ex: manto sem "thrust",
 ## escudo sem "spellcast"); sem walk, ou na morte, some.
 func _apply_frame() -> void:
+	if _outfit and _has_lpc and not _outfit.changed(_anim, _row, _frame):
+		return
 	if _hands:
 		_hands.begin_frame(_row)
 	for l: Dictionary in _layers:

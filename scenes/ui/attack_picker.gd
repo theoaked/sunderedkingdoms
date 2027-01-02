@@ -36,7 +36,15 @@ func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	layer = 12
 	_build()
+	InputHints.device().changed.connect(func() -> void:
+		if visible and not _orders:
+			_write_hint())
 	hide()
+
+func _write_hint() -> void:
+	_hint.text = Lang.t("Depois de uma esquiva perfeita, o ataque padrão corpo a corpo solta o que estiver aqui.") if _counter \
+		else Lang.t("Sai no %s (segure para repetir). Escolha um ataque básico ou uma magia que você conhece.") \
+			% InputHints.pick(Lang.t("clique esquerdo"), "RT")
 
 func is_open() -> bool:
 	return visible
@@ -50,8 +58,7 @@ func open_picker(counter := false) -> void:
 	_prev_focus = vp.gui_get_focus_owner() if vp else null
 	_counter = counter
 	_title.text = Lang.t("Contragolpe") if counter else Lang.t("Ataque padrão")
-	_hint.text = Lang.t("Depois de uma esquiva perfeita, o ataque padrão corpo a corpo solta o que estiver aqui.") if counter \
-		else Lang.t("Sai no clique esquerdo / RT (segure para repetir). Escolha um ataque básico ou uma magia que você conhece.")
+	_write_hint()
 	show()
 	UIPause.acquire(self)
 	_refresh()
@@ -119,7 +126,7 @@ func _build() -> void:
 	_list.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_scroll.add_child(_list)
 	var close_b := Button.new()
-	close_b.text = Lang.t("Fechar (Esc / B)")
+	InputHints.bind(close_b, func() -> void: close_b.text = InputHints.adapt(Lang.t("Fechar (Esc / B)")))
 	close_b.pressed.connect(close)
 	vbox.add_child(close_b)
 

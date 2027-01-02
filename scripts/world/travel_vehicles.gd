@@ -14,6 +14,7 @@ extends Node2D
 ##
 ## A arte vem de tools/build_vehicles.py. Parada sem arte própria (vilarejo
 ## futuro) usa a do bioma, em BIOME_ART.
+const Depth := preload("res://scripts/world/depth_order.gd")
 const SHEET := preload("res://assets/tiles/vehicles.png")
 const META_PATH := "res://assets/tiles/vehicles.json"
 const TILE := 32
@@ -66,6 +67,9 @@ func setup(map: Node2D, relief: Node, life: Node) -> void:
 	_marks.z_index = -1
 	_marks.draw.connect(_draw_marks)
 	add_child(_marks)
+	# A nova silhueta altera a escolha de vaga. Preserve os acessos das missoes.
+	var layout := preload("res://scripts/world/prop_layout.gd").new()
+	_reserved.merge(layout.anchors(map.map_id))
 	var stops: Array[Node2D] = []
 	for n in map.get_children():
 		if not n is Node2D:
@@ -209,23 +213,23 @@ func _spawn(sprite: String, base: Rect2i) -> StaticBody2D:
 	body.name = sprite.to_pascal_case()
 	body.collision_layer = 1
 	body.collision_mask = 0
-	# Ordena pelo centro da fileira sul da base, como os NPCs e as fileiras
-	# do cenário: quem está ao norte fica atrás da lona, quem está ao sul, na
-	# frente.
-	body.position = _pivot(base) - Vector2(0, TILE / 2.0)
+	# Ordena pela célula sudeste da base, como as fileiras do cenário: quem
+	# está ao norte fica atrás da lona, quem está ao sul, na frente.
+	body.position = Vector2(_pivot(base).x, Depth.sort_y(base.end - Vector2i.ONE))
+	var ground_line := Vector2(0, _pivot(base).y - body.position.y)
 	var art := Sprite2D.new()
 	art.name = "Art"
 	art.texture = SHEET
 	art.region_enabled = true
 	art.region_rect = Rect2(Vector2(index % int(_meta["columns"]), index / int(_meta["columns"])) * frame, frame)
 	art.centered = false
-	art.offset = Vector2(0, TILE / 2.0) - pivot
+	art.offset = ground_line - pivot
 	body.add_child(art)
 	var shape := RectangleShape2D.new()
 	shape.size = Vector2(base.size * TILE)
 	var col := CollisionShape2D.new()
 	col.shape = shape
-	col.position = Vector2(0, (TILE - shape.size.y) / 2.0)
+	col.position = ground_line - Vector2(0, shape.size.y / 2.0)
 	body.add_child(col)
 	add_child(body)
 	return body
@@ -410,7 +414,7 @@ func _moor(entry: Dictionary, at: Vector2i, arrive: Vector2i) -> void:
 	if spot != shore:
 		_spawn(post, Rect2i(spot, Vector2i.ONE))
 		_reserved[spot] = true
-		var from := _pivot(Rect2i(spot, Vector2i.ONE)) + Vector2(-6, -14)
+		var from := _pivot(Rect2i(spot, Vector2i.ONE)) + Vector2(0, -14)
 		var hull := Rect2(base.position * TILE, base.size * TILE).grow(-12)
 		var to := from.clamp(hull.position, hull.end)
 		var sag := (from + to) / 2.0 + Vector2(0, 7)
@@ -465,7 +469,7 @@ func _label(node: Node2D, text: String) -> void:
 	label.add_theme_constant_override("outline_size", 4)
 	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	label.size = Vector2(100, 16)
-	label.position = Vector2(-62, -74)
+	label.position = Vector2(-50, -74)
 	label.z_index = 1
 	node.add_child(label)
 

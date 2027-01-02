@@ -21,10 +21,13 @@ func setup_lore(id: String) -> void:
 	var e := Story.entry(id)
 	setup("", -1, {"kind": e.get("kind", "tablet"), "verb": e.get("verb", Lang.t("Ler")), "label": e.title})
 
+func _write_label() -> void:
+	_label.text = "%s\n%s (%s)" % [info.label, info.verb, InputHints.hint("interact")]
+
 func refresh() -> void:
 	_fresh = not Story.is_read(lore_id)
 	_done = false
-	_label.text = "%s\n%s (E / A)" % [info.label, info.verb]
+	_write_label()
 	_update_light()
 	queue_redraw()
 

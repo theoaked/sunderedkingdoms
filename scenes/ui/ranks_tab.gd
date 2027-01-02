@@ -83,13 +83,18 @@ func _show_faction(id: String) -> void:
 	var guild := id.begins_with("market_guilda_")
 	var header := HBoxContainer.new()
 	_details.add_child(header)
-	# Retrato frontal da sentinela local, extraído do atlas de caminhada.
+	# Mesma sentinela da praça, parada e de frente.
 	var city := id.trim_prefix("market_guilda_").trim_prefix("court_")
-	var portrait := AtlasTexture.new()
-	portrait.atlas = load("res://assets/chars/pl_npc_%s_%s.png" % ["patrol" if guild else "watch", city])
-	var side := portrait.atlas.get_height() / 4.0
-	portrait.region = Rect2(0, 2 * side, side, side)
-	_icon(header, portrait, 88)
+	var portrait := Control.new()
+	portrait.custom_minimum_size = Vector2(88, 88)
+	portrait.size_flags_vertical = SIZE_SHRINK_CENTER
+	portrait.set_meta("appearance_id", "folk_%s_%s" % ["patrol" if guild else "watch", city])
+	header.add_child(portrait)
+	var visual := CharacterVisual.new()
+	visual.position = Vector2(44, 58)
+	visual.scale = Vector2(2, 2)
+	visual.process_mode = Node.PROCESS_MODE_DISABLED
+	portrait.add_child(visual)
 	var title := VBoxContainer.new()
 	title.size_flags_vertical = SIZE_SHRINK_CENTER
 	header.add_child(title)

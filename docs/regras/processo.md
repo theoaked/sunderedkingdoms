@@ -30,6 +30,8 @@ Não edite à mão. Mude a fonte e rode o gerador.
 |---|---|
 | `scenes/world/world_overworld.tscn`, `overworld_tiles.tscn`, `data/hunt_sites.json`, `data/house_furniture.json` e as regiões do mundo em `data/regions.json` | `data/world_layout.json` e `tools/build_overworld.gd` |
 | `data/perks/wheel.json` | `tools/build_skill_wheel.py` e `tools/src_wheel/` |
+| `assets/sprites/npcs/outfits.png` e `poses.json` | `data/npc_outfits.json` e `python -B tools/build_npc_outfits.py` |
+| `assets/tiles/city_walks.png`, `wall_torch.png` e `torch_light.png` | `python -B tools/build_street_art.py` |
 | `docs/catalogo.html` | `tools/build_catalog.py` |
 | `docs/analise-mecanicas/arvore-dados.js` | `tools/build_skill_wheel.py` |
 | Temas da interface | `tools/build_ui_textures.py` e `tools/build_ui_theme.gd` |

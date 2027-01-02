@@ -281,7 +281,7 @@ func _build() -> void:
 	top.add_child(_bag_label)
 	_sort_btn = Button.new()
 	_sort_btn.name = "Sort"
-	_sort_btn.tooltip_text = Lang.t("Trocar a ordem da lista (Y no controle)")
+	InputHints.bind(_sort_btn, func() -> void: _sort_btn.tooltip_text = InputHints.pick(Lang.t("Trocar a ordem da lista"), Lang.t("Trocar a ordem da lista (Y no controle)")))
 	_sort_btn.pressed.connect(cycle_sort)
 	top.add_child(_sort_btn)
 	var filters := HBoxContainer.new()
@@ -369,7 +369,6 @@ func _build() -> void:
 	_offhand_btn = Button.new()
 	_offhand_btn.name = "Offhand"
 	_offhand_btn.text = Lang.t("Mão oposta")
-	_offhand_btn.tooltip_text = Lang.t("Equipar esta faca na mão oposta (R / R3)")
 	_offhand_btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_offhand_btn.pressed.connect(equip_selected_offhand)
 	_offhand_btn.visible = false
@@ -399,9 +398,10 @@ func _build() -> void:
 	var hint := Label.new()
 	hint.theme_type_variation = &"MutedLabel"
 	hint.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	hint.text = Lang.t("A / Enter / duplo clique: usar · R / R3: outro anel ou faca na mão oposta · X / Delete: soltar · Y: ordenar")
+	InputHints.bind(hint, func() -> void: hint.text = InputHints.pick(Lang.t("Duplo clique / Enter: usar · R: outro anel, faca na mão oposta ou atalho de poção · Delete: soltar"),
+		Lang.t("A: usar · R3: outro anel, faca na mão oposta ou atalho de poção · X: soltar · Y: ordenar")))
 	right.add_child(hint)
-	_refresh_actions()
+	InputHints.bind(_quick_row, _refresh_actions)
 
 ## Boneco no meio, slots em volta (posições em DOLL_SLOTS).
 func _build_doll(doll: Control) -> void:
@@ -443,7 +443,8 @@ func _build_doll(doll: Control) -> void:
 		b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		b.clip_text = true
 		UIFocus.set_key(b, "eq:" + slot)
-		b.item_hovered.connect(_on_item_hovered)
+		b.worn_slot = slot
+		b.item_hovered.connect(_on_item_hovered.bind(slot))
 		b.mouse_exited.connect(_sync_details)
 		b.focus_entered.connect(_select_equip.bind(slot))
 		b.gui_input.connect(_on_row_gui_input.bind(b, func(): _select_equip(slot), func(): _unequip(slot)))
@@ -865,7 +866,7 @@ func _refresh_offhand_btn(id: String, kind: String) -> void:
 		_offhand_btn.visible = true
 		_offhand_btn.disabled = false
 		_offhand_btn.text = Equipment.SLOT_NAMES[equipment.target_slot_for(id, true)]
-		_offhand_btn.tooltip_text = Lang.t("Equipar no outro espaço de anel (R / R3)")
+		_offhand_btn.tooltip_text = InputHints.adapt(Lang.t("Equipar no outro espaço de anel (R / R3)"))
 		return
 	_offhand_btn.text = Lang.t("Mão oposta")
 	var show := kind == "bag" and not id.is_empty() and WeaponTypes.can_offhand(id)
@@ -874,13 +875,18 @@ func _refresh_offhand_btn(id: String, kind: String) -> void:
 		return
 	var reason := equipment.offhand_block_reason(id) if equipment else Lang.t("Sem equipamento.")
 	_offhand_btn.disabled = not reason.is_empty()
-	_offhand_btn.tooltip_text = reason if not reason.is_empty() else Lang.t("Equipar esta faca na mão oposta (R / R3)")
+	_offhand_btn.tooltip_text = reason if not reason.is_empty() else InputHints.adapt(Lang.t("Equipar esta faca na mão oposta (R / R3)"))
 
 ## O atalho segue adiante se a seleção não tem destino alternativo.
 func equip_selected_offhand() -> bool:
 	if String(_selected.get("kind", "")) != "bag" or equipment == null:
 		return false
 	var id := selected_item()
+	# Em poção, o mesmo atalho alterna entre as poções rápidas 1 e 2: pelo
+	# controle, o foco não chega aos botões delas sem trocar a seleção.
+	if Inventory.can_quick(id):
+		set_selected_quick(1 if inventory.quick[0] == id else 0)
+		return true
 	if id.is_empty() or (not WeaponTypes.can_offhand(id) and ItemDB.get_equip(id).get("slot") != "ring"):
 		return false
 	equipment.equip_offhand_from_inventory(int(_selected["index"]))
@@ -979,7 +985,8 @@ func _sync_details() -> void:
 	if id.is_empty():
 		details.clear()
 	else:
-		details.show_item(id)
+		var worn := String(_selected["slot"]) if _selected["kind"] == "equip" else ""
+		details.show_item(id, 0.5, worn)
 
-func _on_item_hovered(item_id: String) -> void:
-	details.show_item(item_id)
+func _on_item_hovered(item_id: String, worn_slot := "") -> void:
+	details.show_item(item_id, 0.5, worn_slot)

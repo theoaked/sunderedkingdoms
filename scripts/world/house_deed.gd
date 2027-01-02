@@ -36,7 +36,7 @@ static func page(npc: NPC) -> Dictionary:
 	var where := where_text(city, npc.global_position)
 	if Housing.owns(city):
 		return {"lines": [texts.owned, where,
-			Lang.t("Compre a mobília na carpintaria da cidade e leve na mochila. Dentro de casa, aperte E ou A longe dos móveis para decorar.")],
+			Lang.t("Compre a mobília na carpintaria da cidade e leve na mochila. Dentro de casa, aperte %s longe dos móveis para decorar.") % InputHints.hint("interact")],
 			"choices": [back, leave]}
 	var missing := missing_quests(city)
 	if not missing.is_empty():

@@ -158,36 +158,34 @@ def court(n,place,colors):
     for y in range(17,192,32):
         gem(d,176,y,16,tint(cloth,19),tint(cloth,-30))
         insignia(d,176,y,n,jewel)
-    # Trono com encosto entalhado e braços projetados.
-    d.rectangle((155,-10,185,35),hide,INK)
-    d.rectangle((158,0,182,31),GOLD,INK)
-    d.rectangle((160,2,180,29),tint(cloth,-25),INK)
-    insignia(d,170,10,n,jewel)
-    d.polygon([(155,30),(184,30),(195,41),(166,41)],cloth,INK)
-    for x in [154,183]:
-        d.polygon([(x,1),(x+5,1),(x+5,21),(x+15,31),(x+15,43),(x+10,43),(x,33)],hide,INK)
-        d.line((x+1,1,x+1,21,x+11,31,x+11,41),GOLD,2)
-        gem(d,x+2,4,4,jewel)
-        gem(d,x+12,31,4,LIGHT)
-    # Coluna isométrica e estandarte em recortes de 64 pixels.
-    for x,y in [(32,192),(96,192)]:
-        if x==32:
-            for w,z,h,color in [(22,0,5,stone),(13,5,21,stone),(21,26,6,stone)]:
-                a=x-w//2-z//2
-                b=y+37-z
-                d.polygon([(a+w-h//2,b-h),(a+w,b),(a+w,b+11),(a+w-h//2,b+11-h)],tint(color,-58),INK)
-                d.polygon([(a,b+11),(a+w,b+11),(a+w-h//2,b+11-h),(a-h//2,b+11-h)],tint(color,-38),INK)
-                d.rectangle((a-h//2,b-h,a+w-h//2,b+11-h),color,INK)
-                d.line((a-h//2+1,b-h+1,a+w-h//2-1,b-h+1),LIGHT)
-            for dx in [-4,4]:
-                d.line((x-13+dx,y+23,x-5+dx,y+38),tint(stone,-75))
-            d.line((x-12,y+20,x-3,y+37),GOLD,3)
-            gem(d,x-8,y+28,4,jewel)
-        else:
-            d.polygon([(x-14,y+10),(x+13,y+10),(x+13,y+40),(x,y+51),(x-14,y+40)],cloth,INK)
-            d.line((x-12,y+10,x-12,y+39,x,y+48,x+11,y+39,x+11,y+10),GOLD,2)
-            d.rectangle((x-16,y+8,x+15,y+11),GOLD,INK)
-            insignia(d,x,y+28,n,jewel)
+    from voxel_art import Volume, ramp
+    palette = {k: ramp(c) for k,c in dict(cloth=cloth, wood=hide, stone=stone, gold=GOLD, gem=jewel).items()}
+    throne = Volume(40, 40, palette, (37, 22, 15))
+    throne.box(4, 8, 0, 35, 30, 7, "wood", 0, "x")
+    throne.box(6, 9, 8, 33, 29, 10, "cloth", 1)
+    throne.box(4, 6, 8, 35, 10, 30, "wood", 0, "z")
+    throne.box(6, 10, 11, 33, 11, 28, "gold", 1)
+    throne.box(8, 11, 12, 31, 12, 26, "cloth")
+    for a in (4, 32):
+        throne.box(a, 10, 7, a+3, 30, 15, "wood")
+        throne.box(a, 10, 16, a+3, 30, 16, "gold")
+        throne.ball(a+1, 29, 18, 2, 2, 2, "gem", 1)
+        throne.ball(a+1, 8, 32, 2, 2, 2, "gold", 2)
+    for z in range(15, 26):
+        width = 5 - abs(z-20)
+        throne.box(20-width, 13, z, 20+width, 13, z, "gem", 1)
+    sprite, dx, dy = throne.render()
+    # Separate throne on the blocked tile north of the ruler.
+    assert 0 <= 32+dx <= 96-sprite.width and 0 <= 28+dy <= 64-sprite.height, (dx,dy,sprite.size)
+    im.alpha_composite(sprite, (192+32+dx, 192+28+dy))
+    # Estandarte pendurado na face da parede.
+    banner = Image.new("RGBA",(24,22))
+    face = ImageDraw.Draw(banner)
+    face.polygon([(2,0),(21,0),(21,16),(12,21),(2,16)],cloth,INK)
+    face.line((4,1,4,15,12,19,19,15,19,1),GOLD)
+    insignia(face,12,9,n,jewel)
+    face.rectangle((0,0,23,2),GOLD,INK)
+    im.alpha_composite(banner,(84,192+26+9))
     d.rectangle((139,228,180,241),hide,INK)
     d.rectangle((139,226,180,231),GOLD,INK)
     bag(im,160,216,hide,jewel)
@@ -220,13 +218,15 @@ def halls(atlas):
     out.save(ASSETS/'tiles/courts_hall.png')
 
 
-def build():
+def build(world_only=False):
     atlas=Image.new('RGBA',(384,256*len(PALETTES)))
     for i,(place,colors) in enumerate(PALETTES.items()):
+        atlas.paste(court(i,place,colors),(0,256*i))
+        if world_only:
+            continue
         for role in BASE:
             costume(role,place,colors)
         cloth,jewel,hide,stone=colors
-        atlas.paste(court(i,place,colors),(0,256*i))
         for kind in ('regalia','relic'):
             im=Image.new('RGBA',(32,32))
             d=ImageDraw.Draw(im)
@@ -242,11 +242,14 @@ def build():
             im.save(ITEMS/f'{kind}_{place}.png')
     atlas.save(ASSETS/'tiles/courts.png')
     halls(atlas)
+    if world_only:
+        return
     im=Image.new('RGBA',(32,32))
     bag(im,16,16,'#593477','#59ebd3')
     im.save(ITEMS/'folded_satchel.png')
 
 
 if __name__=='__main__':
-    build()
+    import sys
+    build("--world-only" in sys.argv)
 

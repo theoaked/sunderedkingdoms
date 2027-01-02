@@ -27,6 +27,7 @@ no navegador.
 | Página | Assunto |
 |---|---|
 | [Regras do jogo](regras/README.md) | Padrões de estética, lore, gameplay, som e processo |
+| [Guia de arte do mundo](arte-mundo/README.md) | Vista reta, paletas das capitais e geração dos cenários |
 | [Ambiente](desenvolvimento/ambiente.md) | Rodar, isolar o save, modo de teste, exportar e estrutura de pastas |
 | [Como adicionar conteúdo](desenvolvimento/conteudo/README.md) | Receitas: itens, magias, criaturas, missões, mapas, arte |
 | [Arquitetura](desenvolvimento/arquitetura/README.md) | Como o código funciona |

@@ -7,6 +7,7 @@ signal used(index: int)
 
 const SHEET_DATA := "res://assets/tiles/quest_props.json"
 const Relics := preload("res://scripts/world/prop_art.gd")
+const Depth := preload("res://scripts/world/depth_order.gd")
 const LIT := ["campfire", "brazier", "candles", "rune", "oven"]
 const VisualScript := preload("res://scripts/visual/character_visual.gd")
 const FONT_COLOR := Color(0.953, 0.902, 0.769)
@@ -28,6 +29,7 @@ var _spent := false
 var _progress := -1.0
 var _from := Vector2i.ZERO
 var _label := Label.new()
+var _prop: Node2D
 var _light: Node2D
 var _t := 0.0
 
@@ -55,13 +57,22 @@ func setup(id: String, at: int, data: Dictionary) -> void:
 	info = data
 
 func _ready() -> void:
+	InputHints.device().changed.connect(func() -> void:
+		if not info.is_empty() and not _settled:
+			_write_label())
 	anchor_cell = Grid.world_to_cell(global_position)
 	approach_cell = anchor_cell
 	add_to_group("quest_point")
 	add_to_group("interactable")
 	texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	if not is_living():
+		y_sort_enabled = true
+		_prop = Node2D.new()
+		_prop.draw.connect(_draw_prop)
+		add_child(_prop)
 	if info.has("npc"):
 		set_meta("appearance_id", String(info.npc))
+		set_meta("outfit_actor", "@" + quest_id)
 		var vis := VisualScript.new()
 		vis.name = "Visual"
 		add_child(vis)
@@ -88,6 +99,16 @@ func _ready() -> void:
 	EventBus.player_damaged.connect(func(_a: int, _s: Node) -> void: _stop(Lang.t("Interrompido.")))
 	refresh()
 
+## O objeto ordena pelo pé da célula em que está, como o resto do cenário. Quem
+## muda o ponto de lugar chama de novo (ver PropLayout).
+func sort_prop() -> void:
+	if _prop:
+		_prop.position.y = Depth.sort_y(Grid.world_to_cell(global_position)) - global_position.y
+		_prop.queue_redraw()
+
+func _write_label() -> void:
+	_label.text = "%s\n%s (%s)" % [info.get("label", ""), info.get("verb", Lang.t("Usar")), InputHints.hint("interact")]
+
 func refresh() -> void:
 	if _settled:
 		return
@@ -95,7 +116,7 @@ func refresh() -> void:
 	if info.get("pickup", false):
 		# PropLayout ignora pontos invisíveis. Uma sequência reiniciada os repõe.
 		visible = not _done
-	_label.text = "%s\n%s (E / A)" % [info.get("label", ""), info.get("verb", Lang.t("Usar"))]
+	_write_label()
 	_update_light()
 	queue_redraw()
 
@@ -227,7 +248,7 @@ func _top() -> float:
 		return Relics.bounds(key).position.y - 16.0
 	if _is_mount():
 		return -36.0
-	return -34.0 if info.has("npc") else 16.0 - minf(32, float(_frame().rect[3]))
+	return -34.0 if info.has("npc") else 16.0 - float(_frame().anchor[1])
 
 func _relic() -> String:
 	if info.has("npc") or _is_mount():
@@ -249,6 +270,7 @@ func _relic() -> String:
 	return key if Relics.texture(key) else ""
 
 func _update_light() -> void:
+	sort_prop()
 	_label.position.y = _top() - 32
 	if _light:
 		_light.queue_free()
@@ -260,22 +282,24 @@ func _update_light() -> void:
 		glow = art().kinds[info.kind].frames[1].get("light", {})
 	if not glow.is_empty():
 		var c: Array = glow.color
-		_light = DayLight.add_light(self, Vector2(0, float(glow.y)), float(glow.radius), Color(c[0], c[1], c[2]))
+		_light = DayLight.add_light(self, Vector2(float(glow.get("x", 0)), float(glow.y)), float(glow.radius), Color(c[0], c[1], c[2]))
+
+func _draw_prop() -> void:
+	_prop.draw_set_transform(-_prop.position)
+	var key := _relic()
+	if not key.is_empty():
+		Relics.draw(_prop, Vector2(-16,-16), key)
+		return
+	var f := _frame()
+	var r := Rect2(f.rect[0], f.rect[1], f.rect[2], f.rect[3])
+	var anchor := Vector2(f.anchor[0], f.anchor[1])
+	_prop.draw_texture_rect_region(_texture(), Rect2(Vector2(0, 16) - anchor, r.size), r)
 
 func _draw() -> void:
 	if info.has("npc"):
 		draw_set_transform(Vector2(0, 11), 0.0, Vector2(1.0, 0.36))
 		draw_circle(Vector2.ZERO, 10.0, Color(0.048, 0.026, 0.09, 0.54))
 		draw_set_transform(Vector2.ZERO)
-	elif _is_mount():
-		pass  # o MountSprite desenha o animal e a sombra
-	elif _relic().is_empty():
-		var f := _frame()
-		var r := Rect2(f.rect[0], f.rect[1], f.rect[2], f.rect[3])
-		var size := r.size * minf(1.0, 32.0 / maxf(r.size.x, r.size.y))
-		draw_texture_rect_region(_texture(), Rect2(Vector2(-size.x*0.5, 16-size.y), size), r)
-	else:
-		Relics.draw(self, Vector2(-16, -16), _relic())
 	if can_interact() and _fresh and not _label.visible:
 		# Losango dourado: é aqui.
 		var y := _top() - 9.0 + sin(_t * 3.0) * 2.0

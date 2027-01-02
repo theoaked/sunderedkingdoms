@@ -4,12 +4,13 @@ class_name FurnitureArt
 ## vêm de tools/build_furniture.py (furniture.png e furniture.json).
 ##
 ## Pose: `pos` é sempre o canto noroeste, em pixels, da célula noroeste do
-## móvel (célula * 32). O desenho pode subir e sair para a esquerda dessa
+## móvel (célula * 32). O desenho pode subir além dessa
 ## célula. A sombra vem pintada.
 ##
-## Ordem: desenhe na fileira da última célula ao sul (`cell.y + size.y - 1`),
-## para cobrir quem está atrás. `layer(kind) == "floor"` (tapete) vai antes
-## de tudo, no piso.
+## Ordem: um móvel de duas fileiras (cama) é desenhado em duas faixas, cada
+## uma na sua fileira (ver `band` e depth_order.gd). Inteiro na fileira de
+## baixo, ele passaria por cima de quem está ao lado da fileira de cima.
+## `layer(kind) == "floor"` (tapete) vai antes de tudo, no piso.
 ##
 ## Faces: "s", "e", "w", "n". Para leste e oeste, largura e altura trocam.
 ## Quadros: baú 0 fechado e 1 aberto; lareira e luminária 0 a 3, em laço.
@@ -17,6 +18,7 @@ class_name FurnitureArt
 const DATA_PATH := "res://assets/tiles/furniture.json"
 const FACINGS: Array[String] = ["s", "e", "n", "w"]
 const FLAME_TIME := 0.16
+const WHOLE := Vector2(-INF, INF)
 
 static var _data: Dictionary = {}
 static var _sheet: Texture2D
@@ -71,12 +73,21 @@ static func _frame(kind: String, style: String, facing: String, frame: int) -> A
 	var list: Array = _load().sprites.get(kind, {}).get(style, {}).get(facing, [])
 	return [] if list.is_empty() else list[posmod(frame, list.size())]
 
-static func draw(canvas: CanvasItem, kind: String, style: String, pos: Vector2, facing := "s", frame := 0, tint := Color.WHITE) -> void:
+## `rows`: linhas do desenho a pintar, contadas a partir de `pos` (ver `band`).
+static func draw(canvas: CanvasItem, kind: String, style: String, pos: Vector2, facing := "s", frame := 0, tint := Color.WHITE, rows := WHOLE) -> void:
 	var f := _frame(kind, style, facing, frame)
 	if f.is_empty():
 		return
-	var area := Vector2(f[2], f[3])
-	canvas.draw_texture_rect_region(_sheet, Rect2(pos + Vector2(f[4], f[5]), area), Rect2(Vector2(f[0], f[1]), area), tint)
+	var top := maxf(f[5], rows.x)
+	var area := Vector2(f[2], minf(f[5] + f[3], rows.y) - top)
+	if area.y <= 0.0:
+		return
+	canvas.draw_texture_rect_region(_sheet, Rect2(pos + Vector2(f[4], top), area), Rect2(Vector2(f[0], f[1] + top - f[5]), area), tint)
+
+## Faixa do desenho que pertence à fileira `row` da base (0 = a mais ao norte).
+## A de cima leva também tudo o que sobe, e a de baixo, a sombra.
+static func band(kind: String, facing: String, row: int) -> Vector2:
+	return Vector2(-INF if row == 0 else row * 32.0, INF if row == size(kind, facing).y - 1 else (row + 1) * 32.0)
 
 ## Retângulo do desenho em relação a `pos` (para seleção e recorte).
 static func bounds(kind: String, style: String, facing := "s", frame := 0) -> Rect2:

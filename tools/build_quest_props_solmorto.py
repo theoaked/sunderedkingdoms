@@ -124,15 +124,9 @@ def sol_house(v, on):
 
 
 def sol_font(v, on):
-    v.cyl(20, 18, 0, 7, 11, "stone", 0, ry=7.5, bands={5: ("sea", 0)})
-    v.cyl(20, 18, 8, 8, 9.6, "sea" if on else "black", 0, ry=6)
-    v.cyl(20, 17, 8, 22, 2.6, "stone", 1)
-    v.cyl(20, 17, 23, 25, 4.2, "gold", 0, ry=3.4, cap="gold")
+    from world_stone import fountain
+    fountain(v, on)
     if on:
-        for side in (-1, 1):
-            for i in range(12):
-                x = 20 + side * (3 + i // 3)
-                v.box(x, 21, 21 - i, x, 21, 21 - i, "white", i % 2)
         return {**COLD, "radius": 80, "y": -2}
 
 

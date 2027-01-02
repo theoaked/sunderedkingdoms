@@ -58,7 +58,7 @@ func open(dests: Array) -> void:
 		_list.add_child(b)
 		buttons.append(b)
 	var cancel := Button.new()
-	cancel.text = Lang.t("Cancelar (Esc / B)")
+	InputHints.bind(cancel, func() -> void: cancel.text = InputHints.adapt(Lang.t("Cancelar (Esc / B)")))
 	cancel.pressed.connect(_cancel)
 	box.add_child(cancel)
 	var ui_pause: Script = load("res://scenes/ui/ui_pause.gd")

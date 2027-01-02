@@ -355,7 +355,9 @@ func _build() -> void:
 	var header := HBoxContainer.new()
 	header.add_theme_constant_override("separation", 6)
 	vbox.add_child(header)
-	header.add_child(_hint_label("◀ Q / LB"))
+	var prev := _hint_label("")
+	header.add_child(prev)
+	InputHints.bind(prev, func() -> void: prev.text = InputHints.pick("◀ Q", "◀ LB"))
 	_tab_bar = HBoxContainer.new()
 	_tab_bar.name = "Tabs"
 	_tab_bar.add_theme_constant_override("separation", 4)
@@ -387,12 +389,14 @@ func _build() -> void:
 		b.add_child(bar)
 		_tab_bar.add_child(b)
 		_buttons[id] = b
-	header.add_child(_hint_label("E / RB ▶"))
+	var next := _hint_label("")
+	header.add_child(next)
+	InputHints.bind(next, func() -> void: next.text = InputHints.pick("E ▶", "RB ▶"))
 	var spacer := Control.new()
 	spacer.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	header.add_child(spacer)
 	_close_btn = Button.new()
-	_close_btn.text = Lang.t("Fechar (Esc / B)")
+	InputHints.bind(_close_btn, func() -> void: _close_btn.text = InputHints.adapt(Lang.t("Fechar (Esc / B)")))
 	_close_btn.focus_mode = Control.FOCUS_NONE
 	_close_btn.pressed.connect(close)
 	header.add_child(_close_btn)

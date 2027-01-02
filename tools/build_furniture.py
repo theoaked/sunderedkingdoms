@@ -15,7 +15,7 @@ import sys
 
 from PIL import Image, ImageDraw
 
-from voxel_art import LEAN, Volume, mix, noise, ramp
+from voxel_art import Volume, mix, noise, ramp
 
 ROOT = Path(__file__).resolve().parents[1]
 TILES = ROOT / "assets/tiles"
@@ -40,7 +40,7 @@ EXTRA = {
     "black": "2c2430", "soot": "3a3038", "rope": "d3b57c", "snow": "e3f3fb", "bone": "e6dcc0",
     "teal": "23858a", "moss": "6b8f3f", "pine": "2f6650", "coal": "4a3340", "brick": "b0533a",
 }
-INK = {OAK: "2b1a1c", WHEAT: "3b2023", NAVY: "1c2036", CEDAR: "331620", FROST: "1e1a2a"}
+INK = {style: "241810" for style in STYLES}
 
 
 def rgb(code):
@@ -1969,8 +1969,6 @@ SLOTS = {
     "armor_stand": [("helmet", 20), ("armor", 26), ("shield", 20)],
     "showcase": [("any", 26)],
 }
-SLIM = {"lamp": 12, "armor_stand": 12, "plant": 12, "chair": 8, "stool": 8, "barrel": 12, "showcase": 8}
-TALL = ("wardrobe", "bookshelf", "fireplace", "weapon_rack")
 # Iguais de qualquer lado: as quatro faces usam o mesmo desenho.
 ROUND = ("lamp", "plant", "stool", "barrel")
 LIGHTS = {"fireplace": (112, "#ff9a45"), "lamp": (88, "#ffc46b")}
@@ -1984,15 +1982,15 @@ def build_model(kind, style, frame=0):
     return v
 
 
-def lean_of(kind, facing):
-    return 2 if facing == "e" and kind in TALL else SLIM.get(kind, LEAN)
-
-
 def sprite(v, kind, facing, shadow=True):
     if v.flat:
         turned = v.flat.rotate({"s": 0, "e": 90, "n": 180, "w": 270}[facing])
         return turned, 0, 0
-    return v.render(facing, shadow, True, lean_of(kind, facing))
+    im, x, y = v.render(facing, shadow, True)
+    # O pé não passa da base: a parede ao sul começa logo abaixo.
+    w, h = CATALOG[kind][0]
+    foot = im.getchannel("A").point(lambda a: 255 if a == 255 else 0).getbbox()[3]
+    return im, x, y - max(0, y + foot - (w if facing in "ew" else h) * 32)
 
 
 def build_atlas():
@@ -2007,12 +2005,11 @@ def build_atlas():
                 for face in FACINGS:
                     art.setdefault((kind, style, face), []).append(front or sprite(v, kind, face))
                     if f == 0:
-                        lean = lean_of(kind, face)
                         if kind in SLOTS:
                             anchors.setdefault(kind, {}).setdefault(face, [
-                                [round(c) for c in v.project(v.points[f"slot{i}"], face, lean)] for i in range(len(SLOTS[kind]))])
+                                [round(c) for c in v.project(v.points[f"slot{i}"], face)] for i in range(len(SLOTS[kind]))])
                         if "light" in v.points:
-                            lights[kind, style, face] = [round(c) for c in v.project(v.points["light"], "s" if front else face, lean)]
+                            lights[kind, style, face] = [round(c) for c in v.project(v.points["light"], "s" if front else face)]
     return art, anchors, lights
 
 
@@ -2076,12 +2073,19 @@ KIND_NAMES = {
 }
 
 
-def main():
+def build_world():
     art, anchors, lights = build_atlas()
     atlas, places = pack(art)
     atlas.save(TILES / "furniture.png", optimize=True)
     write_json(TILES / "furniture.json", catalog_json(places, anchors, lights))
     print(f"furniture.png {atlas.size}, {len(art)} desenhos")
+    return art, anchors
+
+
+def main():
+    art, anchors = build_world()
+    if "--world-only" in sys.argv:
+        return
     from furniture_items import write_items
     write_items(ROOT, CATALOG, STYLES, lambda kind, style: sprite(build_model(kind, style), kind, "s", False)[0], write_json)
     for a in sys.argv[1:]:

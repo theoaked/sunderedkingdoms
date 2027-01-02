@@ -63,11 +63,11 @@ func _build() -> void:
 	box.add_child(row)
 	var hint := Label.new()
 	hint.theme_type_variation = &"MutedLabel"
-	hint.text = Lang.t("A / clique: expor ou retirar · B / Esc: fechar")
+	InputHints.bind(hint, func() -> void: hint.text = InputHints.pick(Lang.t("Clique: expor ou retirar · Esc: fechar"), Lang.t("A: expor ou retirar · B: fechar")))
 	hint.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	row.add_child(hint)
 	var close_button := Button.new()
-	close_button.text = Lang.t("Fechar (Esc)")
+	InputHints.bind(close_button, func() -> void: close_button.text = InputHints.adapt(Lang.t("Fechar (Esc)")))
 	close_button.pressed.connect(close)
 	row.add_child(close_button)
 

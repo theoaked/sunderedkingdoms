@@ -69,7 +69,7 @@ func _process(delta: float) -> void:
 	_lit = kind != "post" and gap <= LANTERN_RANGE and Tools.has("lantern")
 	_label.visible = _near
 	if _near:
-		_label.text = "%s (E / A)" % get_interact_label()
+		_label.text = InputHints.adapt("%s (E / A)" % get_interact_label())
 	if gap < 700.0:
 		queue_redraw()
 

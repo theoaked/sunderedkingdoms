@@ -44,7 +44,7 @@ func _ready() -> void:
 	body_exited.connect(_on_body_exited)
 	_label = Label.new()
 	prompt = Lang.t(prompt)
-	_label.text = prompt
+	InputHints.bind(_label, func() -> void: _label.text = InputHints.adapt(prompt))
 	_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_label.position = Vector2(-60, -area_size.y / 2.0 - 22)
 	_label.size = Vector2(120, 16)

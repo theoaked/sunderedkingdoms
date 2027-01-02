@@ -437,7 +437,7 @@ func _check_decor() -> void:
 	_give(_item("bed"))
 	_stand(o + Vector2i(5, 4))
 	await _wait(2)
-	_check(_homes()._prompt.visible and "E / A" in _homes()._prompt._button.text, "aviso de decorar dentro de casa")
+	_check(_homes()._prompt.visible and "(E)" in _homes()._prompt._button.text, "aviso de decorar dentro de casa")
 	await _key(KEY_E)
 	await _wait(2)
 	_check(_decor.visible and paused and root.get_camera_2d() == _decor._camera, "E abre a decoração")

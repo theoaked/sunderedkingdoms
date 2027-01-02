@@ -30,6 +30,7 @@ const Sacred := preload("res://scripts/world/sacred_layout.gd")
 ## Opções (depois de `--`): --tileset (regrava a source 1), --placeholder
 ## (regrava o PNG placeholder e sai), --preview=<pasta> (PNG do mapa inteiro
 ## 1 px por célula + recortes 1:1 de uma cidade e de um vilarejo).
+## --streets-only aplica apenas a pavimentação na cena existente.
 ##
 ## Entrada: data/world_layout.json (biomas, assentamentos, acampamentos,
 ## entradas de dungeon, estradas, rios, lagos, cratera, biome_mobs, npcs,
@@ -296,6 +297,11 @@ func _run() -> int:
 	W = int(_layout["size"][0])
 	H = int(_layout["size"][1])
 	ORIGIN = Vector2i(int(_layout["origin"][0]), int(_layout["origin"][1]))
+	if "--streets-only" in args:
+		_build_tile_table()
+		var tiles := (load(TILES_SCENE) as PackedScene).instantiate()
+		_finish_streets(tiles.get_node("Ground"), tiles.get_node("Objects"))
+		return _save_tiles(tiles)
 	var seed_v := int(_layout.get("seed", 20261222))
 	_rng.seed = seed_v
 	for i in 4:
@@ -956,8 +962,9 @@ func _plan_dungeon(d: Dictionary) -> void:
 ## muralha, o palácio e um prédio por serviço. As casas têm a porta ao sul e
 ## uma rua na frente. Mudou aqui, mude também LARGE/CIVIC em build_houses.py
 ## se o tamanho de uma planta mudar.
-const CITY_RECT := Rect2i(-46, -38, 85, 74)
-const PALACE := Rect2i(-43, -35, 23, 16)
+const CityPaving := preload("res://scripts/world/city_paving.gd")
+const CITY_RECT := CityPaving.BOUNDS
+const PALACE := CityPaving.PALACE
 const THRONE := Vector2i(-32, -33)
 ## Planta -> tamanho, porta e divisórias (eixo, linha ou coluna, primeira e
 ## última célula, vãos).
@@ -994,7 +1001,8 @@ const LOTS := {
 	"casa_5": ["cottage", Vector2i(13, 14), ""], "casa_6": ["cottage", Vector2i(21, 14), ""],
 	"casa_7": ["cottage", Vector2i(30, 14), ""],
 }
-## Ruas e praças calçadas. O resto do chão é jardim.
+## Máscara inicial usada pelo sorteio de jardins e rotas. A pintura final
+## vem depois de fixar os NPCs para preservar a semente fora das cidades.
 const PAVED: Array[Rect2i] = [
 	Rect2i(-2, -38, 5, 74), Rect2i(-46, -2, 85, 5), Rect2i(-11, -9, 23, 19),
 	Rect2i(-45, -37, 83, 2), Rect2i(-45, 33, 83, 2), Rect2i(-45, -37, 2, 72), Rect2i(36, -37, 2, 72),
@@ -1004,6 +1012,49 @@ const PAVED: Array[Rect2i] = [
 	Rect2i(3, 20, 34, 2), Rect2i(3, 29, 34, 5), Rect2i(-17, 5, 2, 12),
 ]
 const YARD := Rect2i(25, 22, 11, 6)
+
+func _finish_streets(ground: TileMapLayer, objects: TileMapLayer) -> void:
+	var lots: Array[Rect2i] = [PALACE]
+	for use: String in LOTS:
+		lots.append(Rect2i(LOTS[use][1], PLANS[LOTS[use][0]][0]))
+	var paved := CityPaving.paving(lots)
+	for place: Dictionary in _layout.settlements:
+		if not place.type in ["city", "port"]:
+			continue
+		var center := _v2(place.cell)
+		var biome := String(place.biome)
+		var street: Array = _style(biome, false).street
+		var plants: Array = GARDEN_TREES[biome] + [GARDEN_BUSH[biome]]
+		# Os dois poços ficavam no eixo da rua e na calçada da cadeia.
+		# Mova a própria célula de colisão junto com o desenho.
+		for pair in [[Vector2i(28,12),Vector2i(11,10)], [Vector2i(-37,30),Vector2i(-37,29)]]:
+			var old: Vector2i = center + pair[0]
+			var target: Vector2i = center + pair[1]
+			var well := _c("well")
+			if _code_from_layer(objects, old) == well and objects.get_cell_source_id(target) == -1:
+				objects.erase_cell(old)
+				objects.set_cell(target, _src[well], _atlas[well])
+		for y in range(CityPaving.INNER.position.y, CityPaving.INNER.end.y):
+			for x in range(CityPaving.INNER.position.x, CityPaving.INNER.end.x):
+				var d := Vector2i(x,y)
+				var g := center + d
+				if lots.any(func(r: Rect2i) -> bool: return r.has_point(d)):
+					continue
+				var tile := _code_from_layer(ground, g)
+				if tile < 0 or _names[tile].begins_with("dock_") or _blocked_code(tile):
+					continue
+				var code := -1
+				if paved.has(d):
+					if _names[tile] in street:
+						continue
+					code = _c(street[1 if hash(g) % 4 == 0 else 0])
+					var prop := _code_from_layer(objects, g)
+					if prop >= 0 and _names[prop] in plants:
+						objects.erase_cell(g)
+				elif not YARD.has_point(d) and _names[tile] in street:
+					code = _c(GARDEN[biome][0][hash(g) % 2])
+				if code >= 0:
+					ground.set_cell(g, _src[code], _atlas[code])
 
 func _is_city(sid: String) -> bool:
 	return _settle[sid].type in ["city", "port"]
@@ -3788,6 +3839,10 @@ func _write_tiles_scene() -> int:
 				blend_layers[0].set_cell(g, BLEND_SOURCE, _blend_coords[_blend_e[i]])
 			if _blend_k[i] >= 0:
 				blend_layers[1].set_cell(g, BLEND_SOURCE, _blend_coords[_blend_k[i]])
+	_finish_streets(ground, objects)
+	return _save_tiles(root)
+
+func _save_tiles(root: Node) -> int:
 	var packed := PackedScene.new()
 	packed.pack(root)
 	var err := ResourceSaver.save(packed, TILES_SCENE)

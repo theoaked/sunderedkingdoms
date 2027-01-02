@@ -194,7 +194,7 @@ def props():
     frames = []
     for i, on in enumerate((False, True)):
         grown.paste(tide(on), (i * 33, sheet.height + 1))
-        frames.append({"rect": [i * 33, sheet.height + 1, 32, 32], "anchor": [16, 31]})
+        frames.append({"rect": [i * 33, sheet.height + 1, 32, 32], "anchor": [16, 32]})
     data["kinds"]["porto_tide"] = {"frames": frames}
     grown.save(out.with_suffix(".png"))
     out.with_suffix(".json").write_text(json.dumps(data, ensure_ascii=False, indent="\t") + "\n", encoding="utf-8")

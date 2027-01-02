@@ -66,6 +66,8 @@ const RANGED_MIN_TILES := 4
 ## v10: depois de engajar (alvo entrou no aggro_range), persegue até
 ## aggro_range × CHASE_MULT antes de desistir.
 const CHASE_MULT := 2.2
+## Ferido pelo player ou aliado, persegue por este tempo a qualquer distância.
+const HURT_ALERT := 6.0
 ## Colisão (CharacterBody2D) no máximo deste tamanho — cabe no tile. Só
 ## serve pra projéteis/áreas; o movimento é pela grade.
 const MAX_COLLISION := 26.0
@@ -299,6 +301,7 @@ func _physics_process(delta: float) -> void:
 	_repath_wait = maxf(0.0, _repath_wait - delta)
 	_wander_wait = maxf(0.0, _wander_wait - delta)
 	_rush_left = maxf(0.0, _rush_left - delta)
+	_hurt_alert = maxf(0.0, _hurt_alert - delta)
 	if _slow_time > 0.0:
 		_slow_time = maxf(0.0, _slow_time - delta)
 		if _slow_time == 0.0:
@@ -396,6 +399,7 @@ func calm_down() -> void:
 	_provoked = false
 	_aggressor = null
 	_engaged = false
+	_hurt_alert = 0.0
 
 func _wander(left: float) -> void:
 	_path.clear()
@@ -435,7 +439,7 @@ func _think(left: float) -> void:
 		if not _engaged:
 			_voice.play(global_position, EnemyVoice.Cue.ALERT)
 		_engaged = true
-	elif not taunted and (not _engaged or distance > aggro_range * CHASE_MULT):
+	elif not taunted and _hurt_alert <= 0.0 and (not _engaged or distance > aggro_range * CHASE_MULT):
 		_engaged = false
 		_path.clear()
 		if neutral:
@@ -493,9 +497,11 @@ func _pick_target() -> Node2D:
 
 ## v10: perseguindo (alvo já entrou no aggro). O leash do spawner zera.
 var _engaged := false
+var _hurt_alert := 0.0
 
 func disengage() -> void:
 	_engaged = false
+	_hurt_alert = 0.0
 	if swing:
 		swing.cancel()
 
@@ -761,10 +767,20 @@ func apply_slow(factor: float, duration: float) -> void:
 func _on_impact(kind: String) -> void:
 	GameAudio.impact(_voice.impact_material(), kind, global_position)
 
+## Tiro de fora do aggro_range também acorda.
+func _alert_to(source: Node) -> void:
+	if not (source is Node2D) or not (source.is_in_group("player") or source.is_in_group("ally")):
+		return
+	if not _engaged:
+		_voice.play(global_position, EnemyVoice.Cue.ALERT)
+	_engaged = true
+	_hurt_alert = HURT_ALERT
+
 ## O Visual já escuta Stats.damaged e chama play_hurt sozinho; aqui só o
 ## flash do placeholder (Body) quando não há Visual/arte.
 func _on_damaged(_amount: int, source: Node) -> void:
 	provoke(source)
+	_alert_to(source)
 	_rush_at(source)
 	if body == null or not body.visible:
 		return

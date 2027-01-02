@@ -69,7 +69,7 @@ func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	layer = 115
 	_standalone = get_tree().current_scene == self
-	_pad = not Input.get_connected_joypads().is_empty()
+	_pad = InputHints.using_pad()
 	var black := ColorRect.new()
 	black.color = Color.BLACK
 	black.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)

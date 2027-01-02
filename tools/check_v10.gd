@@ -52,6 +52,7 @@ func _run() -> void:
 	_check_data()
 	await _new_game()
 	await _go_clear_spot()
+	await _check_device_switch()
 	await _check_transmutation_toggle()
 	await _check_dash_roll()
 	await _check_chase()
@@ -153,9 +154,38 @@ func _check_data() -> void:
 			"%s = %s (evade.gd)" % [sid, want[sid]])
 		_check(ResourceLoader.exists("res://assets/sprites/spells/%s.png" % sid), "%s tem ícone" % sid)
 	_check(ps.has_perk("barbarian_dash"), "a investida que ficou na roda")
-	_check(InputHints.hint("cast_1") == "1 · X", "InputHints cast_1 = '1 · X' (%s)" % InputHints.hint("cast_1"))
-	_check(InputHints.hint("cast_3") == "3 · LT", "InputHints cast_3 = '3 · LT' (%s)" % InputHints.hint("cast_3"))
-	_check(InputHints.hint("attack") == "Clique · RT", "InputHints attack = 'Clique · RT' (%s)" % InputHints.hint("attack"))
+## Dica das ações e, na barra, só a tecla ou só o selo do controle.
+func _check_hints(want: Array, device: String) -> void:
+	var actions := ["cast_1", "cast_3", "attack"]
+	for i in actions.size():
+		_check(InputHints.hint(actions[i]) == want[i], "%s no %s = %s (%s)" % [actions[i], device, want[i], InputHints.hint(actions[i])])
+	await _wait(2)
+	var bar := root.find_child("PrimarySlot", true, false)
+	_check(bar != null, "barra montada")
+	if bar:
+		var pad: bool = _g("InputDevice").pad
+		_check(bar.find_child("Pad", true, false) != null if pad else bar.find_child("Pad", true, false) == null, "selo do controle na barra: %s" % device)
+		_check(bar.find_child("Key", true, false) == null if pad else bar.find_child("Key", true, false) != null, "tecla na barra: %s" % device)
+
+## Precisa do jogo carregado: confere a barra nos dois dispositivos.
+func _check_device_switch() -> void:
+	await _check_hints(["1", "3", "Clique"], "teclado e mouse")
+	var press := InputEventJoypadButton.new()
+	press.button_index = JOY_BUTTON_Y
+	press.pressed = true
+	Input.parse_input_event(press)
+	await _wait(3)
+	_check(_g("InputDevice").pad, "apertar um botão do controle troca as dicas")
+	await _check_hints(["X", "LT", "RT"], "controle")
+	var release := press.duplicate() as InputEventJoypadButton
+	release.pressed = false
+	Input.parse_input_event(release)
+	var key := InputEventKey.new()
+	key.physical_keycode = KEY_F24
+	key.pressed = true
+	Input.parse_input_event(key)
+	await _wait(3)
+	_check(not _g("InputDevice").pad, "apertar uma tecla volta para o teclado")
 
 # --- 2. transformação --------------------------------------------------------------
 
@@ -322,4 +352,4 @@ func _check_menu_tiles() -> void:
 		var r := b.custom_minimum_size
 		_check(r.x / r.y < 1.3, "slot %d é quase quadrado (%s)" % [i + 1, r])
 	var prim: Button = pt.get("_primary_button")
-	_check((prim.get_node("Face/Key") as Label).text == InputHints.hint("attack"), "Ataque padrão mostra 'Clique · RT'")
+	_check((prim.get_node("Face/Key") as Label).text == InputHints.hint("attack"), "Ataque padrão mostra o botão em uso")

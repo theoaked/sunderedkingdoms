@@ -22,12 +22,18 @@ func _run() -> void:
 	var relief := world.get_node("OverworldRelief")
 	var doors := props.get_used_cells_by_id(0, Vector2i(7,4))
 	var layouts: Dictionary = relief._houses
+	# A calçada da oficina fica livre ao lado da parede.
+	var corner := Vector2i(-15,-35)
+	check(relief._perimeter.has(corner) and not grid.is_walkable(corner), "Base sem colisão")
+	var west := corner + Vector2i.LEFT
+	var northwest := corner - Vector2i.ONE
+	check(grid.is_walkable(northwest) and grid.is_walkable(west), "Parede bloqueou a calçada")
+	check(grid.find_path(northwest, west, null, true) == [northwest,west], "Desvio ao lado da parede")
 	var atlas := Image.new()
 	if atlas.load_png_from_buffer(FileAccess.get_file_as_bytes("res://assets/tiles/houses.png")) != OK:
 		printerr("Não foi possível ler o atlas das casas")
 		quit(1)
 		return
-	check(relief._door_fronts.z_index > 0, "Parede da entrada atrás dos personagens")
 	var layout: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/world_layout.json"))
 	check(doors.size() == 17 * 8 + 5 * 21 + 13 + 17 and layouts.size() == 17 * 8, "Quantidade incorreta de entradas ou plantas")
 	var sacred := preload("res://scripts/world/sacred_layout.gd")
@@ -43,14 +49,24 @@ func _run() -> void:
 			continue
 		temples += 1
 		check(b.tex.get_size() == Vector2(b.rect.size * 32), "Planta de templo incorreta em %s" % b.door)
+		# O tapete vai de pilar a pilar da porta (tools/build_temples.py).
+		var art: Image = b.tex.get_image()
+		if art != null and not art.is_empty():
+			if art.is_compressed():
+				art.decompress()
+			var edge: int = (b.door.x - b.rect.position.x) * 32 + 4
+			for y in [140, 150, 240, 340]:
+				var line := art.get_pixel(edge, y)
+				check(line.get_luminance() < 0.25 and art.get_pixel(edge + 55, y).get_luminance() < 0.25, "Tapete fora da porta em %s" % b.door)
+		else:
+			check(false, "Textura do templo ilegível em %s" % b.door)
 		for x in 2:
 			var step: Vector2i = b.door + Vector2i(x, 0)
 			var lane := [step + Vector2i.DOWN, step, step + Vector2i.UP]
 			check(grid.find_path(lane[0], lane[2], null, true) == lane, "Templo inacessível em %s" % step)
 			lane.reverse()
 			check(grid.find_path(lane[0], lane[2], null, true) == lane, "Saída bloqueada em %s" % step)
-			check(relief.passage_cells().has(step) and relief.doorway_offset(ground.map_to_local(step)) == Vector2.ZERO,
-				"Degraus fora do eixo em %s" % step)
+			check(relief.passage_cells().has(step) and not relief._face_at.has(step), "Parede no vão do templo em %s" % step)
 		for offset: Vector2i in relief.Sacred.Layout.TEMPLE_SOLIDS:
 			var pos: Vector2i = b.rect.position + offset
 			check(relief._displays.get(pos) == "" and props.get_cell_source_id(pos) >= 0, "Base sem colisão em %s" % pos)
@@ -75,20 +91,7 @@ func _run() -> void:
 			facing = Vector2i.UP if door.y == 0 else Vector2i.DOWN
 		var outside := cell + facing
 		var inside := cell - facing
-		var door_center := ground.to_global(ground.map_to_local(cell))
-		var offset: Vector2 = relief.doorway_offset(door_center)
-		check(offset.y < 0 if facing.x != 0 else offset.x < 0, "Desenho fora do vão em %s" % cell)
-		for end in [inside, outside]:
-			check(relief.doorway_offset(ground.to_global(ground.map_to_local(end))) == Vector2.ZERO,
-				"Desvio visual fora da porta em %s" % cell)
-		# No meio da escada, o vão fica livre e a viga cobre o jogador.
-		var cutout := Vector2i(int(src.position.x / 192) * 32, int(src.position.y) + 160)
-		var opening := Vector2i(16, 5) if facing.x != 0 else Vector2i(5, 16)
-		var beam := Vector2i(16, 11) if facing.x != 0 else Vector2i(11, 16)
-		check(atlas.get_pixelv(cutout + opening).a == 0.0, "Escada encoberta em %s" % cell)
-		var pixel := atlas.get_pixelv(cutout + beam)
-		check(pixel.a == 1.0 and pixel == atlas.get_pixelv(Vector2i(src.position) + door * 32 + beam),
-			"Viga desalinhada em %s" % cell)
+		check(not relief._face_at.has(cell), "Parede desenhada no vão em %s" % cell)
 		var plaza := Vector2i.ZERO
 		var biome := "forest"
 		for place in layout["settlements"]:

@@ -88,7 +88,7 @@ func _check_art() -> void:
 					last = data
 				var area: Rect2 = _art.bounds(kind, style, face)
 				var cells := Rect2(Vector2.ZERO, Vector2(_art.size(kind, face) * 32))
-				_check(area.intersects(cells) and cells.grow_individual(24, 60, 16, 12).encloses(area), "%s encaixa na célula (%s)" % [where, area])
+				_check(area.intersects(cells) and cells.grow_individual(48, 48, 16, 12).encloses(area), "%s encaixa na célula (%s)" % [where, area])
 				if face == "s":
 					looks[last.hex_encode().sha256_text()] = true
 				var slots: Array = _art.slots(kind, face)
@@ -138,7 +138,6 @@ func _check_houses() -> void:
 	var plans := {"inn": [0, Vector2i(14, 10), Vector2i(6, 9)], "home": [448, Vector2i(8, 7), Vector2i(3, 6)], "workshop": [704, Vector2i(7, 5), Vector2i(3, 4)],
 		"stable": [960, Vector2i(8, 6), Vector2i(3, 5)], "tavern": [1216, Vector2i(10, 8), Vector2i(4, 7)]}
 	for row in 8:
-		var n := 0
 		for plan: String in plans:
 			var origin := Vector2i(plans[plan][0], row * 320)
 			var door: Vector2i = plans[plan][2]
@@ -147,12 +146,10 @@ func _check_houses() -> void:
 				for x in range(1, plans[plan][1].x - 1):
 					hole += int(img.get_pixelv(origin + Vector2i(x, y) * 32 + Vector2i(16, 16)).a < 1.0)
 			_check(hole == 0, "%s %d: piso completo" % [plan, row])
-			# A frente repete a parede no batente e deixa a escada livre.
-			var front := Vector2i(928, row * 320 + n * 32)
-			var beam := Vector2i(11, 16)
-			_check(img.get_pixelv(front + Vector2i(5, 16)).a == 0.0 and img.get_pixelv(front + beam).a == 1.0
-				and img.get_pixelv(front + beam) == img.get_pixelv(origin + door * 32 + beam), "%s %d: frente da porta" % [plan, row])
-			n += 1
+			# A rua aparece dos dois lados, e o vão fica entre dois pilares.
+			var at := origin + door * 32
+			_check(img.get_pixelv(origin + Vector2i(5, 40)).a == 0.0 and img.get_pixelv(at + Vector2i(-3, 20)) != img.get_pixelv(at + Vector2i(16, 20)),
+				"%s %d: vão da porta" % [plan, row])
 
 func _check_npcs() -> void:
 	var app: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/appearance.json")).npcs

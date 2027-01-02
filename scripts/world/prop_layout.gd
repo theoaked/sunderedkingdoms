@@ -14,7 +14,8 @@ func _keep(entry: Dictionary, key := "cell") -> void:
 	if entry.has(key) and entry.get("map", "overworld") == map_id:
 		reserved[FinaleMap.place(map_id, entry[key])] = true
 
-func _anchors() -> void:
+func anchors(id_map: String) -> Dictionary:
+	map_id = id_map
 	for id: String in Story.lore():
 		_keep(Story.entry(id))
 	for entry: Dictionary in StoryWorld.cast().values():
@@ -30,11 +31,12 @@ func _anchors() -> void:
 					if point.has("cell"):
 						reserved[FinaleMap.place(map_id, point.cell)] = true
 
+	return reserved
+
 func arrange(world: Node) -> Array:
-	map_id = world.map_id
+	anchors(world.map_id)
 	objects = world.get_ground().get_node_or_null("../Objects")
 	relief = world.get_node_or_null("OverworldRelief")
-	_anchors()
 	var points: Array[QuestPoint] = []
 	for node: Node in world.get_tree().get_nodes_in_group("quest_point"):
 		if not world.is_ancestor_of(node) or node.is_queued_for_deletion() or not node.visible:
@@ -54,6 +56,9 @@ func arrange(world: Node) -> Array:
 	var town := world.get_node_or_null("TownLife")
 	if town:
 		reserved.merge(town._claimed)
+		for walker in town._people:
+			for stop in walker.stops:
+				reserved[stop] = true
 	var homes := world.get_node_or_null("Homes")
 	if homes:
 		for sign: Node2D in homes._signs.values():
@@ -65,10 +70,14 @@ func arrange(world: Node) -> Array:
 	for point in points:
 		var key := point._relic()
 		overhang.clear()
-		if key in QuestPoint.Relics.SIZES:
+		if not key.is_empty():
 			overhang = QuestPoint.Relics.overhang(QuestPoint.Relics.bounds(key))
+		elif not point.info.has("npc") and not point._is_mount():
+			var f := point._frame()
+			overhang = QuestPoint.Relics.overhang(Rect2(16-f.anchor[0], 32-f.anchor[1], f.rect[2], f.rect[3]))
 		var at := _choose(point)
 		point.position = Grid.cell_to_world(at)
+		point.sort_prop()
 		reserved[at] = true
 		if at != point.anchor_cell:
 			solid[at] = true

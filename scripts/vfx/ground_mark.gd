@@ -86,7 +86,7 @@ func _ready() -> void:
 	if all.size() > MAX:
 		all[0].queue_free()
 	var map := get_parent().get_parent() as Node2D
-	var indoors := map != null and not map.y_sort_enabled
+	var indoors: bool = map != null and map.get("is_dungeon") == true
 	var reach := radius * 1.3
 	var from := Vector2i(((global_position - Vector2.ONE * reach) / CELL).floor())
 	var to := Vector2i(((global_position + Vector2.ONE * reach) / CELL).floor())
